@@ -1,17 +1,13 @@
 package defpackage;
-public final class asg implements s08 {
-    public static final asg a = new Object();
+public abstract class asg {
+    public static final sa4 a;
+    public static final sa4[] b;
 
     static {
-        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        sa4 sa4Var = new sa4("sms_code_autofill", 2L);
+        sa4 sa4Var2 = new sa4("sms_code_browser", 2L);
+        sa4 sa4Var3 = new sa4("sms_retrieve", 1L);
+        a = sa4Var3;
+        b = new sa4[]{sa4Var, sa4Var2, sa4Var3, new sa4("user_consent", 3L)};
     }
 }

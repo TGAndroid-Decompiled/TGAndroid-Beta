@@ -1,14 +1,11 @@
 package defpackage;
-public final class m1f {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float[] g;
-    public float[] h;
-    public float[] i;
-    public float[] j;
-    public float[] k;
+public enum m1f extends s3f {
+    public m1f() {
+        super("ScriptDataEndTagName", 18);
+    }
+
+    @Override
+    public final void c(c1f c1fVar, fl1 fl1Var) {
+        s3f.b(c1fVar, fl1Var, s3f.f);
+    }
 }

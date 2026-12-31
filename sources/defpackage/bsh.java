@@ -1,20 +1,17 @@
 package defpackage;
+public final class bsh implements lw7 {
+    public static final bsh a = new Object();
 
-import android.os.Build;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-public abstract class bsh {
-    public static InputConnection a(InputConnection inputConnection, EditorInfo editorInfo, yw5 yw5Var) {
-        if (editorInfo != null) {
-            if (Build.VERSION.SDK_INT >= 25) {
-                return new ww5(inputConnection, yw5Var);
-            }
-            if (py3.a(editorInfo).length == 0) {
-                return inputConnection;
-            }
-            return new xw5(inputConnection, yw5Var);
+    static {
+        emg.o(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, new rwg(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
         }
-        i3g.j("editorInfo must be non-null");
-        return null;
+        throw new ClassCastException();
     }
 }

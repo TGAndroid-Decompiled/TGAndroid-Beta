@@ -1,8 +1,7 @@
 package defpackage;
 
-import android.media.MediaRouter;
-public abstract class d47 {
-    public static MediaRouter.VolumeCallback a(b47 b47Var) {
-        return new c47(b47Var);
-    }
+import android.content.BroadcastReceiver;
+public abstract class d47 extends BroadcastReceiver {
+    public static final int a = 0;
+    public static final int b = 0;
 }

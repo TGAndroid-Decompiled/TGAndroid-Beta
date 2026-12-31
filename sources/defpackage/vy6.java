@@ -1,31 +1,67 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class vy6 implements ubf {
-    public final byte a;
-    public final zz6 b;
-    public final TLRPC.StickerSet c;
+import android.os.Bundle;
+public final class vy6 {
+    public final Bundle a;
+    public rz6 b;
 
-    public vy6(zz6 zz6Var, TLRPC.StickerSet stickerSet, byte b) {
-        this.a = b;
-        this.b = zz6Var;
-        this.c = stickerSet;
+    public vy6(rz6 rz6Var, boolean z) {
+        if (rz6Var != null) {
+            Bundle bundle = new Bundle();
+            this.a = bundle;
+            this.b = rz6Var;
+            bundle.putBundle("selector", rz6Var.a);
+            bundle.putBoolean("activeScan", z);
+            return;
+        }
+        qf6.j("selector must not be null");
+        throw null;
     }
 
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        TLRPC.StickerSet stickerSet = this.c;
-        zz6 zz6Var = this.b;
-        ArrayList arrayList = (ArrayList) obj;
-        switch (b) {
-            case 0:
-                zz6Var.i1(stickerSet.id, false);
-                return;
-            default:
-                zz6Var.j1(stickerSet.id, false);
-                return;
+    public final void a() {
+        if (this.b == null) {
+            rz6 b = rz6.b(this.a.getBundle("selector"));
+            this.b = b;
+            if (b == null) {
+                this.b = rz6.c;
+            }
         }
+    }
+
+    public final boolean b() {
+        return this.a.getBoolean("activeScan");
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof vy6) {
+            vy6 vy6Var = (vy6) obj;
+            a();
+            rz6 rz6Var = this.b;
+            vy6Var.a();
+            if (rz6Var.equals(vy6Var.b) && b() == vy6Var.b()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        a();
+        return this.b.hashCode() ^ b();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("DiscoveryRequest{ selector=");
+        a();
+        sb.append(this.b);
+        sb.append(", activeScan=");
+        sb.append(b());
+        sb.append(", isValid=");
+        a();
+        rz6 rz6Var = this.b;
+        rz6Var.a();
+        sb.append(!rz6Var.b.contains(null));
+        sb.append(" }");
+        return sb.toString();
     }
 }

@@ -1,58 +1,88 @@
 package defpackage;
-public abstract class t2a {
-    public final yr7 a;
-    public final int b;
-    public final on7 c;
-    public boolean d;
 
-    public t2a(et4 et4Var, yr7 yr7Var) {
-        this.a = yr7Var;
-        this.c = et4Var.m;
-        this.b = l4i.b(et4Var.t);
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.HashMap;
+import java.util.WeakHashMap;
+public abstract class t2a extends View.AccessibilityDelegate {
+    public static final String c = "android.widget.SeekBar";
+    public final HashMap a = new HashMap(4);
+    public final ie b = new ie(this, (byte) 17);
+
+    public boolean a() {
+        return true;
     }
 
-    public static String i(et4 et4Var, fv5 fv5Var) {
-        String str = et4Var.t;
-        xn2 xn2Var = et4Var.L;
-        str.getClass();
-        boolean m = xn7.m(str);
-        ?? yu5Var = new yu5(4);
-        yu5Var.f(str);
-        if (m) {
-            yu5Var.c("video/hevc");
-            yu5Var.c("video/avc");
-        }
-        yu5Var.g(fv5Var);
-        fv5 c = yu5Var.h().c();
-        for (int i = 0; i < c.size(); i++) {
-            String str2 = (String) c.get(i);
-            if (fv5Var.contains(str2)) {
-                if (m && xn2.h(xn2Var)) {
-                    if (!v64.f(str2, xn2Var).isEmpty()) {
-                        return str2;
-                    }
-                } else if (!v64.e(str2).isEmpty()) {
-                    return str2;
-                }
-            }
-        }
+    public boolean b() {
+        return true;
+    }
+
+    public abstract void c(boolean z);
+
+    public CharSequence d() {
         return null;
     }
 
-    public abstract jd5 j(ky3 ky3Var, et4 et4Var, int i);
-
-    public abstract xb3 k();
-
-    public abstract et4 l();
-
-    public abstract boolean m();
-
-    public boolean n() {
-        return false;
+    public void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
+        accessibilityNodeInfo.setClassName(c);
+        CharSequence d = d();
+        if (!TextUtils.isEmpty(d)) {
+            accessibilityNodeInfo.setText(d);
+        }
+        if (a()) {
+            accessibilityNodeInfo.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_BACKWARD);
+        }
+        if (b()) {
+            accessibilityNodeInfo.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_FORWARD);
+        }
     }
 
-    public abstract void p();
+    public final void f(AccessibilityNodeInfo accessibilityNodeInfo) {
+        e(null, accessibilityNodeInfo);
+    }
 
-    public void o() {
+    public boolean g(View view, int i, Bundle bundle) {
+        boolean z;
+        if (i != 4096 && i != 8192) {
+            return false;
+        }
+        if (i == 8192) {
+            z = true;
+        } else {
+            z = false;
+        }
+        c(z);
+        if (view != null) {
+            WeakHashMap weakHashMap = fqf.a;
+            if (view.isAttachedToWindow()) {
+                HashMap hashMap = this.a;
+                Runnable runnable = (Runnable) hashMap.get(view);
+                if (runnable == null) {
+                    runnable = new s2a(this, view, (byte) 0);
+                    hashMap.put(view, runnable);
+                    view.addOnAttachStateChangeListener(this.b);
+                } else {
+                    view.removeCallbacks(runnable);
+                }
+                view.postDelayed(runnable, 400L);
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
+        e(view, accessibilityNodeInfo);
+    }
+
+    @Override
+    public final boolean performAccessibilityAction(View view, int i, Bundle bundle) {
+        if (super.performAccessibilityAction(view, i, bundle)) {
+            return true;
+        }
+        return g(view, i, bundle);
     }
 }

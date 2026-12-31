@@ -1,17 +1,121 @@
 package defpackage;
-public abstract class ish {
-    public static wy2 a(wy2 wy2Var) {
-        xy2 xy2Var;
-        wy2 intercepted;
-        wy2Var.getClass();
-        if (wy2Var instanceof xy2) {
-            xy2Var = (xy2) wy2Var;
-        } else {
-            xy2Var = null;
+
+import sun.misc.Unsafe;
+public final class ish extends dhf {
+    public final byte b;
+
+    public ish(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
+    }
+
+    @Override
+    public final double k(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                return Double.longBitsToDouble(unsafe.getLong(obj, j));
+            default:
+                return Double.longBitsToDouble(unsafe.getLong(obj, j));
         }
-        if (xy2Var != null && (intercepted = xy2Var.intercepted()) != null) {
-            return intercepted;
+    }
+
+    @Override
+    public final float p(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                return Float.intBitsToFloat(unsafe.getInt(obj, j));
+            default:
+                return Float.intBitsToFloat(unsafe.getInt(obj, j));
         }
-        return wy2Var;
+    }
+
+    @Override
+    public final void s(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (wsh.g) {
+                    wsh.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    wsh.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+            default:
+                if (wsh.g) {
+                    wsh.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    wsh.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final void u(Object obj, long j, byte b) {
+        switch (this.b) {
+            case 0:
+                if (wsh.g) {
+                    wsh.c(obj, j, b);
+                    return;
+                } else {
+                    wsh.d(obj, j, b);
+                    return;
+                }
+            default:
+                if (wsh.g) {
+                    wsh.c(obj, j, b);
+                    return;
+                } else {
+                    wsh.d(obj, j, b);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final void v(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+        }
+    }
+
+    @Override
+    public final void w(Object obj, long j, float f) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+            default:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+        }
+    }
+
+    @Override
+    public final boolean x(Object obj, long j) {
+        switch (this.b) {
+            case 0:
+                if (wsh.g) {
+                    return wsh.j(obj, j);
+                }
+                return wsh.k(obj, j);
+            default:
+                if (wsh.g) {
+                    return wsh.j(obj, j);
+                }
+                return wsh.k(obj, j);
+        }
     }
 }

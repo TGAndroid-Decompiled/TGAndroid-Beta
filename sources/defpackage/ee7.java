@@ -1,88 +1,60 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 public final class ee7 implements RequestDelegate {
-    public final byte a;
-    public final je7 b;
+    public final byte a = 0;
+    public final int b;
+    public final boolean c;
+    public final s8d d;
+    public final ss7 e;
+    public final Object f;
 
-    public ee7(je7 je7Var, byte b) {
-        this.a = b;
-        this.b = je7Var;
+    public ee7(gg7 gg7Var, int i, iqb iqbVar, s8d s8dVar, boolean z) {
+        this.e = gg7Var;
+        this.b = i;
+        this.f = iqbVar;
+        this.d = s8dVar;
+        this.c = z;
     }
 
     @Override
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+    public final void run(TLObject tLObject, jxb jxbVar) {
+        long j;
         byte b = this.a;
-        final je7 je7Var = this.b;
+        Object obj = this.f;
+        ss7 ss7Var = this.e;
         switch (b) {
             case 0:
-                nm.h3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        je7 je7Var2 = je7Var;
-                        switch (b2) {
-                            case 0:
-                                je7Var2.o0(tLObject2, tL_error2);
-                                return;
-                            case 1:
-                                je7Var2.m0(tLObject2, tL_error2);
-                                return;
-                            default:
-                                je7Var2.n0(tLObject2, tL_error2);
-                                return;
-                        }
+                gg7 gg7Var = (gg7) ss7Var;
+                iqb iqbVar = (iqb) obj;
+                gg7Var.getClass();
+                if (jxbVar == null) {
+                    ArrayList arrayList = new ArrayList();
+                    arrayList.add(Integer.valueOf(this.b));
+                    wi7 messagesStorage = gg7Var.getMessagesStorage();
+                    if (iqbVar != null) {
+                        j = -iqbVar.id;
+                    } else {
+                        j = this.d.id;
                     }
-                });
-                return;
-            case 1:
-                nm.h3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        je7 je7Var2 = je7Var;
-                        switch (b2) {
-                            case 0:
-                                je7Var2.o0(tLObject2, tL_error2);
-                                return;
-                            case 1:
-                                je7Var2.m0(tLObject2, tL_error2);
-                                return;
-                            default:
-                                je7Var2.n0(tLObject2, tL_error2);
-                                return;
-                        }
-                    }
-                });
+                    messagesStorage.k2(j, arrayList, !this.c, -1, 0, false, null);
+                    gg7Var.d4((g8d) tLObject, false);
+                    return;
+                }
                 return;
             default:
-                nm.h3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        je7 je7Var2 = je7Var;
-                        switch (b2) {
-                            case 0:
-                                je7Var2.o0(tLObject2, tL_error2);
-                                return;
-                            case 1:
-                                je7Var2.m0(tLObject2, tL_error2);
-                                return;
-                            default:
-                                je7Var2.n0(tLObject2, tL_error2);
-                                return;
-                        }
-                    }
-                });
+                pm.h3(new j75((pe8) ss7Var, (String) obj, this.b, tLObject, this.c, this.d));
                 return;
         }
+    }
+
+    public ee7(pe8 pe8Var, String str, int i, boolean z, s8d s8dVar) {
+        this.e = pe8Var;
+        this.f = str;
+        this.b = i;
+        this.c = z;
+        this.d = s8dVar;
     }
 }

@@ -1,53 +1,97 @@
 package defpackage;
+public final class fc0 {
+    public static final int h = 0;
+    public final String a;
+    public final int b;
+    public final String c;
+    public final String d;
+    public final long e;
+    public final long f;
+    public final String g;
 
-import java.util.ArrayList;
-public final class fc0 extends vl6 {
-    public final long a;
-    public final long b;
-    public final ba0 c;
-    public final Integer d;
-    public final String e;
-    public final ArrayList f;
+    static {
+        byte b = (byte) (((byte) (0 | 2)) | 1);
+        if (b == 3) {
+            return;
+        }
+        StringBuilder sb = new StringBuilder();
+        if ((b & 1) == 0) {
+            sb.append(" expiresInSecs");
+        }
+        if ((b & 2) == 0) {
+            sb.append(" tokenCreationEpochInSecs");
+        }
+        une.b(os2.o("Missing required properties:", sb));
+    }
 
-    public fc0(long j, long j2, ba0 ba0Var, Integer num, String str, ArrayList arrayList) {
-        x89 x89Var = x89.a;
-        this.a = j;
-        this.b = j2;
-        this.c = ba0Var;
-        this.d = num;
-        this.e = str;
-        this.f = arrayList;
+    public fc0(String str, int i, String str2, String str3, long j, long j2, String str4) {
+        this.a = str;
+        this.b = i;
+        this.c = str2;
+        this.d = str3;
+        this.e = j;
+        this.f = j2;
+        this.g = str4;
+    }
+
+    public final ec0 a() {
+        ?? obj = new Object();
+        obj.a = this.a;
+        obj.b = this.b;
+        obj.c = this.c;
+        obj.d = this.d;
+        obj.e = this.e;
+        obj.f = this.f;
+        obj.g = this.g;
+        obj.h = (byte) 3;
+        return obj;
     }
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof vl6) {
-                fc0 fc0Var = (fc0) ((vl6) obj);
-                if (this.a == fc0Var.a && this.b == fc0Var.b && this.c.equals(fc0Var.c)) {
-                    Integer num = fc0Var.d;
-                    Integer num2 = this.d;
-                    if (num2 == null) {
-                        if (num != null) {
-                            return false;
-                        }
-                    } else if (!num2.equals(num)) {
+            if (obj instanceof fc0) {
+                fc0 fc0Var = (fc0) obj;
+                String str = fc0Var.a;
+                String str2 = this.a;
+                if (str2 == null) {
+                    if (str != null) {
                         return false;
                     }
-                    String str = fc0Var.e;
-                    String str2 = this.e;
-                    if (str2 == null) {
-                        if (str != null) {
+                } else if (!str2.equals(str)) {
+                    return false;
+                }
+                if (qp8.c(this.b, fc0Var.b)) {
+                    String str3 = fc0Var.c;
+                    String str4 = this.c;
+                    if (str4 == null) {
+                        if (str3 != null) {
                             return false;
                         }
-                    } else if (!str2.equals(str)) {
+                    } else if (!str4.equals(str3)) {
                         return false;
                     }
-                    if (this.f.equals(fc0Var.f)) {
-                        Object obj2 = x89.a;
-                        if (obj2.equals(obj2)) {
+                    String str5 = fc0Var.d;
+                    String str6 = this.d;
+                    if (str6 == null) {
+                        if (str5 != null) {
+                            return false;
+                        }
+                    } else if (!str6.equals(str5)) {
+                        return false;
+                    }
+                    if (this.e == fc0Var.e && this.f == fc0Var.f) {
+                        String str7 = fc0Var.g;
+                        String str8 = this.g;
+                        if (str8 == null) {
+                            if (str7 == null) {
+                                return true;
+                            }
+                            return false;
+                        } else if (str8.equals(str7)) {
                             return true;
+                        } else {
+                            return false;
                         }
-                        return false;
                     }
                     return false;
                 }
@@ -60,25 +104,76 @@ public final class fc0 extends vl6 {
 
     public final int hashCode() {
         int hashCode;
-        long j = this.a;
-        long j2 = this.b;
-        int hashCode2 = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode()) * 1000003;
+        int hashCode2;
+        int hashCode3;
         int i = 0;
-        Integer num = this.d;
-        if (num == null) {
+        String str = this.a;
+        if (str == null) {
             hashCode = 0;
         } else {
-            hashCode = num.hashCode();
+            hashCode = str.hashCode();
         }
-        int i2 = (hashCode2 ^ hashCode) * 1000003;
-        String str = this.e;
-        if (str != null) {
-            i = str.hashCode();
+        int F = (((hashCode ^ 1000003) * 1000003) ^ qp8.F(this.b)) * 1000003;
+        String str2 = this.c;
+        if (str2 == null) {
+            hashCode2 = 0;
+        } else {
+            hashCode2 = str2.hashCode();
         }
-        return ((((i2 ^ i) * 1000003) ^ this.f.hashCode()) * 1000003) ^ x89.a.hashCode();
+        int i2 = (F ^ hashCode2) * 1000003;
+        String str3 = this.d;
+        if (str3 == null) {
+            hashCode3 = 0;
+        } else {
+            hashCode3 = str3.hashCode();
+        }
+        long j = this.e;
+        long j2 = this.f;
+        int i3 = (((((i2 ^ hashCode3) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003;
+        String str4 = this.g;
+        if (str4 != null) {
+            i = str4.hashCode();
+        }
+        return i3 ^ i;
     }
 
     public final String toString() {
-        return "LogRequest{requestTimeMs=" + this.a + ", requestUptimeMs=" + this.b + ", clientInfo=" + this.c + ", logSource=" + this.d + ", logSourceName=" + this.e + ", logEvents=" + this.f + ", qosTier=" + x89.a + "}";
+        String str;
+        StringBuilder sb = new StringBuilder("PersistedInstallationEntry{firebaseInstallationId=");
+        sb.append(this.a);
+        sb.append(", registrationStatus=");
+        int i = this.b;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        if (i != 5) {
+                            str = "null";
+                        } else {
+                            str = "REGISTER_ERROR";
+                        }
+                    } else {
+                        str = "REGISTERED";
+                    }
+                } else {
+                    str = "UNREGISTERED";
+                }
+            } else {
+                str = "NOT_GENERATED";
+            }
+        } else {
+            str = "ATTEMPT_MIGRATION";
+        }
+        sb.append(str);
+        sb.append(", authToken=");
+        sb.append(this.c);
+        sb.append(", refreshToken=");
+        sb.append(this.d);
+        sb.append(", expiresInSecs=");
+        sb.append(this.e);
+        sb.append(", tokenCreationEpochInSecs=");
+        sb.append(this.f);
+        sb.append(", fisError=");
+        return c50.k(sb, this.g, "}");
     }
 }

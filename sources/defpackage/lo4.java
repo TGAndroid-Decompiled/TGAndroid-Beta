@@ -1,19 +1,21 @@
 package defpackage;
-public final class lo4 {
-    public byte a;
-    public byte b;
-    public byte c;
-    public byte d;
-    public byte e;
-    public byte f;
-    public float g;
-    public float h;
-    public short i;
-    public float j;
-    public float k;
-    public final mo4 l;
 
-    public lo4(mo4 mo4Var) {
-        this.l = mo4Var;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.ImageButton;
+public final class lo4 extends ImageButton {
+    public final qo4 a;
+
+    public lo4(qo4 qo4Var, Context context) {
+        super(context);
+        this.a = qo4Var;
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.a.N) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

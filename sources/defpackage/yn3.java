@@ -1,152 +1,111 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import android.widget.ViewSwitcher;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.a;
-public final class yn3 extends LinearLayout {
-    public float a;
-    public Runnable b;
-    public pv2 c;
-    public boolean d;
-    public ValueAnimator e;
-    public final lc9 f;
-    public final TextView h;
-    public final vke n;
-    public int r;
-    public int s;
-    public final int w;
+import java.util.Iterator;
+import java.util.concurrent.Callable;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
+import org.telegram.ui.Dictation.DictationAsr;
+public final class yn3 implements Runnable {
+    public final byte a;
+    public final boolean b;
+    public final io3 c;
 
-    public yn3(Context context) {
-        super(context);
-        this.r = -1;
-        this.w = t9f.w0;
-        setGravity(17);
-        setOrientation(1);
-        setOnTouchListener(new r52((byte) 4));
-        ?? imageView = new ImageView(context);
-        this.f = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView((View) imageView, euh.d(100, 100.0f, 17, 52.0f, 4.0f, 52.0f, 0.0f));
-        imageView.setOnClickListener(new uh3(this, (byte) 4));
-        TextView textView = new TextView(context);
-        this.h = textView;
-        sh4.w(textView, yle.g9, null, 1, 20.0f);
-        textView.setGravity(17);
-        addView(textView, euh.d(-1, -2.0f, 51, 52.0f, 10.0f, 52.0f, 0.0f));
-        ?? viewSwitcher = new ViewSwitcher(context);
-        this.n = viewSwitcher;
-        viewSwitcher.setFactory(new vn3(context, (byte) 0));
-        viewSwitcher.setInAnimation(context, 2130771980);
-        viewSwitcher.setOutAnimation(context, 2130771981);
-        addView((View) viewSwitcher, euh.d(-1, -2.0f, 51, 52.0f, 7.0f, 52.0f, 0.0f));
+    public yn3(boolean z, io3 io3Var, byte b) {
+        this.a = b;
+        this.b = z;
+        this.c = io3Var;
     }
 
-    public final void a(boolean z) {
-        ValueAnimator valueAnimator = this.e;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        this.d = true;
-        if (z) {
-            String M0 = fj6.M0(2131747765, null);
-            if (nm.S1() && !nm.R1()) {
-                M0 = M0.replace('\n', ' ');
-            }
-            this.n.a(M0, true, false);
-        }
-        ValueAnimator duration = ValueAnimator.ofFloat(this.a, 1.0f).setDuration(250L);
-        this.e = duration;
-        duration.setInterpolator(tw3.d);
-        this.e.addUpdateListener(new wn3(this, (byte) 0));
-        this.e.addListener(new xn3(this, (byte) 1));
-        this.e.start();
-    }
-
-    public final void b() {
+    @Override
+    public final void run() {
         int i;
+        CountDownLatch e;
+        boolean z = true;
         int i2 = 0;
-        if ((getParent() instanceof View) && (((i = this.r) == 2 || i == 3 || i == 4) && ((View) getParent()).getPaddingTop() != 0)) {
-            i2 = 0 - (getTop() / 2);
-        }
-        int i3 = this.r;
-        if (i3 == 0 || i3 == 1) {
-            i2 -= (int) ((1.0f - this.a) * (a.getCurrentActionBarHeight() / 2.0f));
-        }
-        float f = i2;
-        this.f.setTranslationY(f);
-        this.h.setTranslationY(f);
-        this.n.setTranslationY(f);
-    }
-
-    @Override
-    public final void offsetTopAndBottom(int i) {
-        super.offsetTopAndBottom(i);
-        b();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        b();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size;
-        int size2;
-        int i3 = this.r;
-        if (i3 != 0 && i3 != 1) {
-            if (i3 != 2 && i3 != 3 && i3 != 4) {
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(166.0f), 1073741824));
-                return;
-            }
-            if (getParent() instanceof View) {
-                View view = (View) getParent();
-                size2 = view.getMeasuredHeight();
-                if (view.getPaddingTop() != 0) {
-                    size2 -= nm.m;
+        switch (this.a) {
+            case 0:
+                boolean z2 = this.b;
+                io3 io3Var = this.c;
+                io3[] io3VarArr = DictationAsr.a;
+                if (io3Var.f == 0) {
+                    z = false;
                 }
-            } else {
-                size2 = View.MeasureSpec.getSize(i2);
-            }
-            if (size2 == 0) {
-                size2 = (nm.q.y - a.getCurrentActionBarHeight()) - nm.m;
-            }
-            if (getParent() instanceof sn0) {
-                size2 -= ((sn0) getParent()).i3;
-            }
-            ArrayList arrayList = mk7.w1(this.w).s;
-            if (!arrayList.isEmpty()) {
-                int M = nm.M(72.0f);
-                size2 = nu8.C(50.0f, (arrayList.size() + (arrayList.size() * M)) - 1, size2);
-            }
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
-            return;
+                if (z2 == z) {
+                    ArrayList arrayList = new ArrayList(io3Var.o);
+                    io3Var.o.clear();
+                    int size = arrayList.size();
+                    while (i2 < size) {
+                        Object obj = arrayList.get(i2);
+                        i2++;
+                        ((jo3) obj).a(z2);
+                    }
+                    return;
+                }
+                return;
+            default:
+                final boolean z3 = this.b;
+                io3 io3Var2 = this.c;
+                DictationAsr.D().mkdirs();
+                if (np3.d() && (e = np3.e()) != null) {
+                    try {
+                        e.await(20000L, TimeUnit.MILLISECONDS);
+                    } catch (InterruptedException unused) {
+                    }
+                }
+                final ArrayList a = np3.a();
+                Future submit = DictationAsr.g.submit(new Callable() {
+                    @Override
+                    public final Object call() {
+                        ArrayList arrayList2 = a;
+                        boolean z4 = z3;
+                        io3[] io3VarArr2 = DictationAsr.a;
+                        return Integer.valueOf(DictationAsr.G("silero_vad.onnx", np3.f(arrayList2, "silero-vad"), null, z4));
+                    }
+                });
+                int G = DictationAsr.G(io3Var2.b(), np3.f(a, io3Var2.c), io3Var2, z3);
+                try {
+                    i = ((Integer) submit.get()).intValue();
+                } catch (Exception unused2) {
+                    i = -1;
+                }
+                int[] iArr = {i, G};
+                boolean z4 = true;
+                boolean z5 = false;
+                for (int i3 = 0; i3 < 2; i3++) {
+                    int i4 = iArr[i3];
+                    if (i4 < 0) {
+                        z4 = false;
+                    }
+                    if (i4 > 0) {
+                        z5 = true;
+                    }
+                }
+                io3Var2.m = false;
+                if (z4) {
+                    gg7.g1().edit().putLong("tinyasr_checked_" + io3Var2.a, System.currentTimeMillis()).apply();
+                }
+                boolean N = DictationAsr.N(io3Var2);
+                synchronized (io3Var2.p) {
+                    if (N) {
+                        Iterator it = io3Var2.p.iterator();
+                        while (it.hasNext()) {
+                            DictationAsr.f0((String) it.next());
+                        }
+                    }
+                    io3Var2.p.clear();
+                }
+                if (N) {
+                    if (z5 || io3Var2.f == 0) {
+                        io3Var2.l = true;
+                        DictationAsr.e.execute(new do3(io3Var2, (byte) 0));
+                    }
+                } else {
+                    pm.h3(new yn3(false, io3Var2, (byte) 0));
+                }
+                DictationAsr.v();
+                return;
         }
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-        if (getParent() instanceof View) {
-            View view2 = (View) getParent();
-            size = (view2.getMeasuredHeight() - view2.getPaddingTop()) - view2.getPaddingBottom();
-        } else {
-            size = View.MeasureSpec.getSize(i2);
-        }
-        if (size == 0) {
-            size = (nm.q.y - a.getCurrentActionBarHeight()) - nm.m;
-        }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec((int) (((nm.M(320.0f) - size) * this.a) + size), 1073741824));
-    }
-
-    public void setOnUtyanAnimationEndListener(Runnable runnable) {
-        this.b = runnable;
-    }
-
-    public void setOnUtyanAnimationUpdateListener(pv2 pv2Var) {
-        this.c = pv2Var;
     }
 }

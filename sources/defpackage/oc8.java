@@ -1,606 +1,565 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.graphics.RectF;
-import android.graphics.SurfaceTexture;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.view.WindowManager;
-import android.webkit.WebView;
-import android.widget.ImageView;
-import j$.util.Objects;
-import java.io.File;
+import android.net.Uri;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.Serializable;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 import java.util.ArrayList;
 import java.util.HashMap;
-import org.telegram.messenger.Utilities;
+import java.util.List;
+import java.util.Locale;
 import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.m;
-import org.telegram.ui.p;
-import org.telegram.ui.s;
-public final class oc8 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+public final class oc8 {
+    public static volatile oc8 j;
+    public final boolean a;
+    public final HashMap b;
+    public final HashMap c;
+    public final HashMap d;
+    public final Object e;
+    public Object f;
+    public Serializable g;
+    public Serializable h;
+    public Serializable i;
 
-    public oc8(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public oc8() {
+        InputStream inputStream;
+        ByteArrayOutputStream byteArrayOutputStream;
+        this.a = false;
+        ByteArrayOutputStream byteArrayOutputStream2 = null;
+        try {
+            inputStream = a.b.getAssets().open("PhoneFormats.dat");
+            try {
+                try {
+                    byteArrayOutputStream = new ByteArrayOutputStream();
+                } catch (Exception e) {
+                    e = e;
+                }
+            } catch (Throwable th) {
+                th = th;
+            }
+            try {
+                byte[] bArr = new byte[1024];
+                while (true) {
+                    int read = inputStream.read(bArr, 0, 1024);
+                    if (read == -1) {
+                        break;
+                    }
+                    byteArrayOutputStream.write(bArr, 0, read);
+                }
+                byte[] byteArray = byteArrayOutputStream.toByteArray();
+                this.e = byteArray;
+                ByteBuffer wrap = ByteBuffer.wrap(byteArray);
+                this.f = wrap;
+                wrap.order(ByteOrder.LITTLE_ENDIAN);
+                try {
+                    byteArrayOutputStream.close();
+                } catch (Exception e2) {
+                    qe4.g(e2, true);
+                }
+                try {
+                    inputStream.close();
+                } catch (Exception e3) {
+                    qe4.g(e3, true);
+                }
+                this.g = Locale.getDefault().getCountry().toLowerCase();
+                this.b = new HashMap(255);
+                this.c = new HashMap(255);
+                this.d = new HashMap(10);
+                this.i = new HashMap(255);
+                int l = l(0);
+                int i = 4;
+                int i2 = (l * 12) + 4;
+                for (int i3 = 0; i3 < l; i3++) {
+                    String m = m(i);
+                    String m2 = m(i + 4);
+                    int l2 = l(i + 8) + i2;
+                    i += 12;
+                    if (m2.equals((String) this.g)) {
+                        this.h = m;
+                    }
+                    ((HashMap) this.i).put(m2, m);
+                    this.b.put(m, Integer.valueOf(l2));
+                    ArrayList arrayList = (ArrayList) this.c.get(m);
+                    if (arrayList == null) {
+                        arrayList = new ArrayList();
+                        this.c.put(m, arrayList);
+                    }
+                    arrayList.add(m2);
+                }
+                String str = (String) this.h;
+                if (str != null) {
+                    a(str);
+                }
+                this.a = true;
+            } catch (Exception e4) {
+                e = e4;
+                byteArrayOutputStream2 = byteArrayOutputStream;
+                e.printStackTrace();
+                if (byteArrayOutputStream2 != null) {
+                    try {
+                        byteArrayOutputStream2.close();
+                    } catch (Exception e5) {
+                        qe4.g(e5, true);
+                    }
+                }
+                if (inputStream != null) {
+                    try {
+                        inputStream.close();
+                    } catch (Exception e6) {
+                        qe4.g(e6, true);
+                    }
+                }
+            } catch (Throwable th2) {
+                th = th2;
+                byteArrayOutputStream2 = byteArrayOutputStream;
+                if (byteArrayOutputStream2 != null) {
+                    try {
+                        byteArrayOutputStream2.close();
+                    } catch (Exception e7) {
+                        qe4.g(e7, true);
+                    }
+                }
+                if (inputStream != null) {
+                    try {
+                        inputStream.close();
+                    } catch (Exception e8) {
+                        qe4.g(e8, true);
+                    }
+                }
+                throw th;
+            }
+        } catch (Exception e9) {
+            e = e9;
+            inputStream = null;
+        } catch (Throwable th3) {
+            th = th3;
+            inputStream = null;
+        }
     }
 
-    @Override
-    public final void run() {
-        String G;
-        boolean z;
-        boolean z2;
-        bxb O0;
-        int i;
-        int i2;
-        String M0;
-        String a0;
-        o41 Q;
-        String str;
-        gd8 gd8Var;
-        gd8 gd8Var2;
-        long j;
-        int i3;
-        int i4;
-        qlb qlbVar;
-        kmb kmbVar;
-        ts1 ts1Var;
-        String str2 = "";
-        int i5 = 0;
-        switch (this.a) {
-            case 0:
-                m mVar = (m) this.b;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) this.c;
-                mVar.V0(true, false);
-                if (tL_error == null) {
-                    if (mVar.getParentActivity() != null) {
-                        ic8 ic8Var = mVar.h0;
-                        if (ic8Var != null) {
-                            nm.r(ic8Var);
-                            mVar.h0 = null;
-                        }
-                        mVar.q0();
-                        return;
-                    }
-                    return;
-                } else if (tL_error.text.startsWith("CODE_INVALID")) {
-                    cy3 cy3Var = mVar.W;
-                    try {
-                        cy3Var.performHapticFeedback(3, 2);
-                    } catch (Exception unused) {
-                    }
-                    nm.F3(2.5f, cy3Var, null);
-                    cy3 cy3Var2 = mVar.W;
-                    cy3Var2.a.setText("");
-                    cy3Var2.setWillNotDraw(true);
-                    return;
-                } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
-                    int intValue = Utilities.A(tL_error.text).intValue();
-                    if (intValue < 60) {
-                        G = fj6.G(intValue, "Seconds", new Object[0]);
-                    } else {
-                        G = fj6.G(intValue / 60, "Minutes", new Object[0]);
-                    }
-                    mVar.T0(fj6.M0(2131689472, null), fj6.a0("FloodWaitTime", null, 2131750604, G));
-                    return;
-                } else {
-                    mVar.T0(fj6.M0(2131689472, null), tL_error.text);
-                    return;
+    public static oc8 g() {
+        oc8 oc8Var;
+        oc8 oc8Var2 = j;
+        if (oc8Var2 == null) {
+            synchronized (oc8.class) {
+                oc8Var = j;
+                if (oc8Var == null) {
+                    oc8Var = new oc8();
+                    j = oc8Var;
                 }
-            case 1:
-                ((m) this.b).D0((gjd) this.c);
-                return;
-            case 2:
-                m mVar2 = (m) this.b;
-                TLRPC.Message[] messageArr = (TLRPC.Message[]) this.c;
-                Context parentActivity = mVar2.getParentActivity();
-                if (parentActivity == null) {
-                    parentActivity = a.b;
-                }
-                if (parentActivity == null) {
-                    parentActivity = LaunchActivity.N1;
-                }
-                if (parentActivity != null) {
-                    mVar2.e1 = true;
-                    mVar2.j1 = 1;
-                    c7c c7cVar = mVar2.f1;
-                    boolean z3 = c7cVar instanceof q7c;
-                    if (z3 && (((q7c) c7cVar).purpose instanceof jbc)) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    if (z3 && (((q7c) c7cVar).purpose instanceof kbc)) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    if (!z3 && (gd8Var2 = mVar2.d1) != null) {
-                        gd8Var2.d(1);
-                    }
-                    mVar2.q0();
-                    if (z3 && (gd8Var = mVar2.d1) != null) {
-                        gd8Var.d(mVar2.j1);
-                    }
-                    long n0 = mVar2.n0();
-                    int i6 = (n0 > 0L ? 1 : (n0 == 0L ? 0 : -1));
-                    if (i6 > 0) {
-                        str2 = faf.l(mVar2.getMessagesController().b2(Long.valueOf(n0)));
-                    } else if (i6 < 0 && (O0 = mVar2.getMessagesController().O0(Long.valueOf(-n0))) != null) {
-                        str2 = O0.title;
-                    }
-                    long m0 = mVar2.m0();
-                    if (z3) {
-                        if (!z && !z2) {
-                            i = 2131624238;
-                        } else {
-                            i = 2131624237;
-                        }
-                    } else {
-                        i = 2131624135;
-                    }
-                    int i7 = i;
-                    if (!z3) {
-                        M0 = null;
-                    } else {
-                        if (z2) {
-                            i2 = 2131744512;
-                        } else if (z) {
-                            i2 = 2131744520;
-                        } else {
-                            i2 = 2131744579;
-                        }
-                        M0 = fj6.M0(i2, null);
-                    }
-                    if (z3) {
-                        if (z2) {
-                            a0 = fj6.H(',', "StarsGiveawaySentPopupInfo", (int) m0);
-                        } else {
-                            if (z) {
-                                str = "StarsGiftSentPopupInfo";
-                            } else {
-                                str = "StarsAcquiredInfo";
-                            }
-                            a0 = fj6.K(str, (int) m0, ',', str2);
-                        }
-                    } else {
-                        a0 = fj6.a0(null, null, 2131746933, mVar2.V0[0], mVar2.u0);
-                    }
-                    SpannableStringBuilder X2 = nm.X2(a0);
-                    e T = LaunchActivity.T();
-                    if (T != null) {
-                        v41 b0 = v41.b0(T);
-                        if (i6 != 0 && M0 != null && !z2) {
-                            Q = b0.L(i7, M0, X2, fj6.M0(2131742963, null), new ni6((byte) 3, n0));
-                        } else {
-                            String str3 = M0;
-                            if (str3 != null) {
-                                Q = b0.I(i7, str3, X2);
-                            } else {
-                                Q = b0.Q(i7, 36, X2);
-                            }
-                        }
-                        Q.s = false;
-                        Q.j = 5000;
-                        if (messageArr[0] != null) {
-                            f93 f93Var = new f93(mVar2, Q, z, messageArr, (byte) 4);
-                            t31 t31Var = Q.e;
-                            if (t31Var != null) {
-                                t31Var.setOnClickListener(f93Var);
-                            }
-                        }
-                        Q.k(z2);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 3:
-                m mVar3 = (m) this.b;
-                bid bidVar = (bid) this.c;
-                ubf ubfVar = mVar3.h1;
-                if (ubfVar != null) {
-                    ubfVar.a(bidVar);
-                }
-                mVar3.R0(false);
-                mVar3.D0 = true;
-                mVar3.V0(true, true);
-                ty2 ty2Var = mVar3.r;
-                if (ty2Var != null) {
-                    ty2Var.setVisibility(0);
-                }
-                r7 r7Var = mVar3.n;
-                if (r7Var != null) {
-                    r7Var.setEnabled(false);
-                    mVar3.n.getContentView().setVisibility(4);
-                }
-                mVar3.getMessagesController().h4 = new fw2(mVar3, mVar3.getParentLayout(), mVar3.getParentActivity(), (byte) 21);
-                WebView webView = mVar3.x;
-                if (webView != null) {
-                    webView.setVisibility(0);
-                    WebView webView2 = mVar3.x;
-                    String str4 = bidVar.url;
-                    mVar3.y = str4;
-                    webView2.loadUrl(str4);
-                }
-                mVar3.e1 = true;
-                mVar3.j1 = 3;
-                gd8 gd8Var3 = mVar3.d1;
-                if (gd8Var3 != null) {
-                    gd8Var3.d(3);
-                    return;
-                }
-                return;
-            case 4:
-                ne8 ne8Var = (ne8) this.b;
-                ArrayList arrayList = (ArrayList) this.c;
-                int size = arrayList.size();
-                while (i5 < size) {
-                    Object obj = arrayList.get(i5);
-                    i5++;
-                    mk7 messagesController = ne8Var.getMessagesController();
-                    messagesController.D4++;
-                    messagesController.E4++;
-                    ne8Var.getConnectionsManager().sendRequest((zpd) obj, new re7(messagesController, (byte) 27));
-                }
-                return;
-            case 5:
-                tg8 tg8Var = (tg8) this.b;
-                an5 an5Var = (an5) this.c;
-                tg8Var.removeView(an5Var);
-                if (tg8Var.H1 == an5Var) {
-                    tg8Var.H1 = null;
-                    return;
-                }
-                return;
-            case 6:
-                tg8 tg8Var2 = (tg8) this.b;
-                rlb D = rlb.D((Activity) this.c, tg8Var2.g2);
-                d50 d50Var = tg8Var2.q2;
-                if (d50Var != null && (kmbVar = (kmb) d50Var.c) != null) {
-                    j = kmbVar.currentPosition;
-                } else {
-                    j = 0;
-                }
-                File f = tg8Var2.s1.f();
-                TL_stories.StoryItem storyItem = tg8Var2.s1.a;
-                fib fibVar = new fib();
-                fibVar.n = true;
-                fibVar.t = storyItem.media;
-                int i8 = fibVar.a;
-                fibVar.q = mk7.w1(i8).C1(storyItem.dialogId);
-                fibVar.r = storyItem.id;
-                fibVar.s = storyItem.caption;
-                fibVar.L = f;
-                fibVar.M = false;
-                fibVar.k0 = 720;
-                fibVar.l0 = 1280;
-                TLRPC.MessageMedia messageMedia = storyItem.media;
-                if (messageMedia instanceof TLRPC.TL_messageMediaPhoto) {
-                    fibVar.K = false;
-                    if (f != null) {
-                        fibVar.h(f.getAbsolutePath());
-                    }
-                } else if (messageMedia instanceof TLRPC.TL_messageMediaDocument) {
-                    fibVar.K = true;
-                    TLRPC.Document document = messageMedia.document;
-                    if (document != null && document.attributes != null) {
-                        int i9 = 0;
-                        while (true) {
-                            if (i9 < storyItem.media.document.attributes.size()) {
-                                u0c u0cVar = storyItem.media.document.attributes.get(i9);
-                                if (u0cVar instanceof b1c) {
-                                    fibVar.k0 = u0cVar.w;
-                                    fibVar.l0 = u0cVar.h;
-                                    fibVar.i = u0cVar.duration;
-                                } else {
-                                    i9++;
-                                }
-                            }
-                        }
-                    }
-                    TLRPC.Document document2 = storyItem.media.document;
-                    if (document2 != null) {
-                        String str5 = storyItem.firstFramePath;
-                        if (str5 != null) {
-                            fibVar.N = str5;
-                        } else if (document2.thumbs != null) {
-                            for (int i10 = 0; i10 < storyItem.media.document.thumbs.size(); i10++) {
-                                TLRPC.PhotoSize photoSize = storyItem.media.document.thumbs.get(i10);
-                                if (photoSize instanceof TLRPC.TL_photoStrippedSize) {
-                                    fibVar.O = zt5.B(null, photoSize.bytes);
-                                } else {
-                                    pg4.I(i8);
-                                    File M = pg4.M(photoSize, null, true, true);
-                                    if (M != null && M.exists()) {
-                                        fibVar.N = M.getAbsolutePath();
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-                fibVar.z();
-                fibVar.e(storyItem);
-                llb d = nlb.d(tg8Var2.n0);
-                RectF rectF = D.L;
-                WindowManager.LayoutParams layoutParams = D.h;
-                WindowManager windowManager = D.f;
-                int i11 = D.c;
-                if (!D.d) {
-                    if (mk7.w1(i11).B2()) {
-                        csg.b(i11);
-                    } else {
-                        D.y0 = false;
-                        D.e = false;
-                        D.G2 = false;
-                        if (windowManager != null && (qlbVar = D.n) != null && qlbVar.getParent() == null) {
-                            nm.x3(windowManager, D.n, layoutParams);
-                            windowManager.addView(D.n, layoutParams);
-                            D.g0();
-                        }
-                        D.O1 = fibVar;
-                        gb1.a(i11, fibVar);
-                        fib fibVar2 = D.O1;
-                        if (fibVar2 != null && fibVar2.K) {
-                            i3 = 1;
-                        } else {
-                            i3 = 0;
-                        }
-                        D.S1 = i3;
-                        D.w0.g = false;
-                        if (d != null) {
-                            D.J = d;
-                            D.N = d.a;
-                            rectF.set(d.c);
-                            D.K = d.b;
-                            D.J.e();
-                        } else {
-                            D.N = false;
-                            Point point = nm.q;
-                            rectF.set(0.0f, nm.M(100.0f), point.x, nm.M(100.0f) + point.y);
-                            D.K = nm.M(8.0f);
-                        }
-                        D.r.c();
-                        flb flbVar = D.l0;
-                        boolean z4 = D.N;
-                        if (!z4 && z4) {
-                            i4 = -14737633;
-                        } else {
-                            i4 = 0;
-                        }
-                        flbVar.setBackgroundColor(i4);
-                        D.r.setTranslationX(0.0f);
-                        D.r.setTranslationY(0.0f);
-                        D.r.b(0.0f);
-                        D.r.setScaleX(1.0f);
-                        D.r.setScaleY(1.0f);
-                        D.O = 0.0f;
-                        nm.i2(D.b);
-                        fib fibVar3 = D.O1;
-                        if (fibVar3 != null) {
-                            D.g1.setText(fibVar3.C0);
-                        }
-                        D.K(new bkb(D, (byte) 20), j);
-                        D.f1.b(true, false);
-                        D.J(1, false);
-                        D.l0(-1, false, false);
-                        D.b();
-                        D.z0 = 0L;
-                        D.A0 = "";
-                    }
-                }
-                D.U = new bf8(tg8Var2, (byte) 12);
-                D.V = new x95(tg8Var2, D, (byte) 1);
-                return;
-            case 7:
-                ((cmb) ((og8) this.b).x.u1).h(new dv8(((lmb) this.c).f, 14, false));
-                return;
-            case 8:
-                ((wj8) this.b).s((Bitmap) this.c);
-                return;
-            case 9:
-                PhotoViewer photoViewer = (PhotoViewer) this.b;
-                Drawable[] drawableArr = PhotoViewer.m9;
-                nk5.V0(photoViewer.I, photoViewer.o4, (y73) this.c, null);
-                return;
-            case 10:
-                PhotoViewer photoViewer2 = (PhotoViewer) this.b;
-                vl8 vl8Var = (vl8) this.c;
-                Drawable[] drawableArr2 = PhotoViewer.m9;
-                if (vl8Var.getWindow() != null) {
-                    vl8Var.s0(true);
-                    yv1 yv1Var = photoViewer2.n4;
-                    if (yv1Var != null && (ts1Var = yv1Var.e0) != null) {
-                        ts1Var.Q0(false);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 11:
-                Drawable[] drawableArr3 = PhotoViewer.m9;
-                ((k3f) this.b).a((Bitmap) this.c);
-                return;
-            case 12:
-                PhotoViewer photoViewer3 = (PhotoViewer) this.b;
-                im8 im8Var = (im8) this.c;
-                Drawable[] drawableArr4 = PhotoViewer.m9;
-                im8Var.e.h();
-                im8Var.c.postRunnable(new ln6((byte) 3));
-                photoViewer3.i0.removeView(photoViewer3.R1);
-                return;
-            case 13:
-                rn rnVar = (rn) this.b;
-                Bitmap bitmap = (Bitmap) this.c;
-                Drawable[] drawableArr5 = PhotoViewer.m9;
-                ArrayList arrayList2 = rnVar.h;
-                on onVar = rnVar.n;
-                if (onVar != null) {
-                    arrayList2.add(onVar);
-                }
-                on onVar2 = rnVar.r;
-                if (onVar2 != null) {
-                    arrayList2.add(onVar2);
-                }
-                on onVar3 = rnVar.s;
-                if (onVar3 != null) {
-                    arrayList2.add(onVar3);
-                }
-                rnVar.n = new on(bitmap);
-                rnVar.r = null;
-                rnVar.s = null;
-                rnVar.t();
-                return;
-            case 14:
-                ((View) this.c).setOutlineProvider(null);
-                PhotoViewer photoViewer4 = ((xl8) this.b).c;
-                ImageView imageView = photoViewer4.A3;
-                if (imageView != null) {
-                    imageView.setOutlineProvider(null);
-                }
-                an8 an8Var = photoViewer4.I2;
-                if (an8Var != null) {
-                    an8Var.setOutlineProvider(null);
-                    return;
-                }
-                return;
-            case 15:
-                em8 em8Var = (em8) this.b;
-                yff yffVar = (yff) this.c;
-                if (yffVar.U() > 0 && yffVar.S() >= yffVar.U() - 590) {
-                    em8Var.a.i0.invalidate();
-                    return;
-                }
-                return;
-            case 16:
-                p pVar = (p) this.b;
-                im8 im8Var2 = (im8) this.c;
-                im8Var2.e.h();
-                im8Var2.c.postRunnable(new ln6((byte) 3));
-                try {
-                    pVar.b.i0.removeView(im8Var2);
-                    return;
-                } catch (Exception e) {
-                    ug4.g(e, true);
-                    return;
-                }
-            case 17:
-                ((s) this.b).r.y7.d();
-                ((AnimatorSet) this.c).start();
-                return;
-            case 18:
-                gn8 gn8Var = (gn8) this.c;
-                ((s) this.b).r.u4 = false;
-                if (!gn8Var.s) {
-                    gn8Var.a.t0(false, true);
-                    return;
-                }
-                return;
-            case 19:
-                Runnable runnable = (Runnable) this.c;
-                if (((yl8) this.b).b.r4 == runnable) {
-                    runnable.run();
-                    return;
-                }
-                return;
-            case 20:
-                qo8 qo8Var = (qo8) this.b;
-                SurfaceTexture surfaceTexture = (SurfaceTexture) this.c;
-                if (qo8Var.a == surfaceTexture && qo8Var.getSurfaceTexture() == null) {
-                    qo8Var.setSurfaceTexture(surfaceTexture);
-                    return;
-                }
-                return;
-            case 21:
-                ((wgf) this.b).e((ahf) this.c);
-                return;
-            case 22:
-                nm.g((String) this.c);
-                ((ns8) this.b).b(true);
-                return;
-            case 23:
-                nm.g(dc7.i0(((TLRPC.PollAnswer) this.c).text, false));
-                ((ns8) this.b).b(true);
-                return;
-            case 24:
-                ns8 ns8Var = (ns8) this.b;
-                byte[] bArr = (byte[]) this.c;
-                oha B = oha.B(ns8Var.L.K1);
-                dc7 dc7Var = ns8Var.L;
-                if (dc7Var != null && (dc7.r1(dc7Var) instanceof TLRPC.TL_messageMediaPoll)) {
-                    long E0 = dc7.E0(dc7Var.k);
-                    int j1 = dc7Var.j1();
-                    ?? tLMethod = new TLMethod();
-                    tLMethod.peer = B.getMessagesController().n1(E0);
-                    tLMethod.msg_id = j1;
-                    tLMethod.option = bArr;
-                    ConnectionsManager connectionsManager = B.getConnectionsManager();
-                    js3 js3Var = Utilities.d;
-                    Objects.requireNonNull(js3Var);
-                    connectionsManager.sendRequestTyped(tLMethod, new jg2(js3Var, (byte) 0), new ps8(B, (byte) 22));
-                }
-                ns8Var.b(true);
-                return;
-            case 25:
-                nk4 nk4Var = (nk4) this.b;
-                xc2 xc2Var = (xc2) this.c;
-                nk4Var.getClass();
-                xc2Var.run();
-                ((HashMap) nk4Var.a).remove(xc2Var);
-                return;
-            case 26:
-                rt8 rt8Var = (rt8) this.b;
-                TLObject tLObject = (TLObject) this.c;
-                rt8Var.Q = false;
-                if (tLObject instanceof dpc) {
-                    dpc dpcVar = (dpc) tLObject;
-                    rt8Var.d = dpcVar;
-                    if (dpcVar.query_is_free) {
-                        rt8Var.a(false);
-                        return;
-                    }
-                    rt8Var.d();
-                    rt8Var.c.j3.O(true);
-                    return;
-                }
-                return;
-            case 27:
-                ((ubf) this.b).a((Bitmap) this.c);
-                return;
-            case 28:
-                ((tw8) this.b).k((fib) this.c);
-                return;
-            default:
-                fib fibVar4 = (fib) this.c;
-                tw8 tw8Var = (tw8) ((cc7) this.b).d;
-                Bitmap bitmap2 = tw8Var.a;
-                if (bitmap2 != null) {
-                    bitmap2.recycle();
-                    if (fibVar4.M0 == tw8Var.a) {
-                        fibVar4.M0 = null;
-                    }
-                    tw8Var.a = null;
-                    tw8Var.invalidate();
-                    return;
-                }
-                return;
+            }
+            return oc8Var;
         }
+        return oc8Var2;
+    }
+
+    public static String i(String str, boolean z) {
+        String str2;
+        if (str == null) {
+            return null;
+        }
+        StringBuilder sb = new StringBuilder(str);
+        if (z) {
+            str2 = "0123456789+";
+        } else {
+            str2 = "0123456789";
+        }
+        for (int length = sb.length() - 1; length >= 0; length--) {
+            if (!str2.contains(sb.substring(length, length + 1))) {
+                sb.deleteCharAt(length);
+            }
+        }
+        return sb.toString();
+    }
+
+    public static void j(String str, String str2, HashMap hashMap) {
+        if (hashMap.containsKey(str) && !str2.equals(hashMap.get(str))) {
+            throw k48.b("The group ID " + str + " is associated with more than one pathway from variants", null);
+        }
+        hashMap.put(str, str2);
+    }
+
+    public final ya1 a(String str) {
+        Integer num;
+        oc8 oc8Var = this;
+        HashMap hashMap = oc8Var.d;
+        ya1 ya1Var = (ya1) hashMap.get(str);
+        if (ya1Var == null && (num = (Integer) oc8Var.b.get(str)) != null) {
+            byte[] bArr = (byte[]) oc8Var.e;
+            int intValue = num.intValue();
+            ?? obj = new Object();
+            obj.a = new ArrayList();
+            obj.b = "";
+            obj.c = new ArrayList();
+            obj.d = new ArrayList();
+            obj.e = new ArrayList();
+            obj.b = str;
+            obj.a = (ArrayList) oc8Var.c.get(str);
+            hashMap.put(str, obj);
+            short k = oc8Var.k(intValue);
+            short k2 = oc8Var.k(intValue + 4);
+            short k3 = oc8Var.k(intValue + 8);
+            int i = intValue + 12;
+            ArrayList arrayList = new ArrayList(5);
+            while (true) {
+                String m = oc8Var.m(i);
+                if (m.length() == 0) {
+                    break;
+                }
+                arrayList.add(m);
+                i += m.length() + 1;
+            }
+            obj.c = arrayList;
+            int i2 = i + 1;
+            ArrayList arrayList2 = new ArrayList(5);
+            while (true) {
+                String m2 = oc8Var.m(i2);
+                if (m2.length() == 0) {
+                    break;
+                }
+                arrayList2.add(m2);
+                i2 += m2.length() + 1;
+            }
+            obj.d = arrayList2;
+            ArrayList arrayList3 = new ArrayList(k3);
+            int i3 = intValue + k;
+            int i4 = i3;
+            int i5 = 0;
+            while (i5 < k3) {
+                ?? obj2 = new Object();
+                obj2.b = new ArrayList();
+                obj2.a = oc8Var.k(i4);
+                short k4 = oc8Var.k(i4 + 2);
+                i4 += 4;
+                ArrayList arrayList4 = new ArrayList(k4);
+                int i6 = 0;
+                while (i6 < k4) {
+                    ?? obj3 = new Object();
+                    obj3.a = oc8Var.l(i4);
+                    obj3.b = oc8Var.l(i4 + 4);
+                    byte b = bArr[i4 + 8];
+                    obj3.c = bArr[i4 + 9];
+                    byte b2 = bArr[i4 + 10];
+                    byte b3 = bArr[i4 + 11];
+                    obj3.d = bArr[i4 + 12];
+                    byte b4 = bArr[i4 + 13];
+                    short k5 = oc8Var.k(i4 + 14);
+                    i4 += 16;
+                    String m3 = oc8Var.m(i3 + k2 + k5);
+                    obj3.e = m3;
+                    int indexOf = m3.indexOf("[[");
+                    if (indexOf != -1) {
+                        obj3.e = obj3.e.substring(0, indexOf).concat(obj3.e.substring(obj3.e.indexOf("]]") + 2));
+                    }
+                    arrayList4.add(obj3);
+                    i6++;
+                    oc8Var = this;
+                }
+                obj2.b = arrayList4;
+                arrayList3.add(obj2);
+                i5++;
+                oc8Var = this;
+            }
+            obj.e = arrayList3;
+            return obj;
+        }
+        return ya1Var;
+    }
+
+    public final vr5 b(List list, HashMap hashMap) {
+        boolean z;
+        oc8 oc8Var;
+        ArrayList arrayList = new ArrayList();
+        HashMap hashMap2 = new HashMap();
+        HashMap hashMap3 = new HashMap();
+        int i = 0;
+        while (true) {
+            int size = list.size();
+            z = this.a;
+            String str = null;
+            if (i >= size) {
+                break;
+            }
+            sk5 sk5Var = (sk5) list.get(i);
+            Uri uri = sk5Var.a;
+            al5 al5Var = new al5(sk5Var.b, sk5Var.e, sk5Var.d);
+            if (z && (str = (String) hashMap.get(sk5Var.c)) == null) {
+                oc8Var = this;
+            } else {
+                Uri uri2 = sk5Var.a;
+                oc8Var = this;
+                oc8Var.h(uri2, str, i, arrayList, al5Var, hashMap2, hashMap3);
+            }
+            i++;
+            this = oc8Var;
+        }
+        oc8 oc8Var2 = this;
+        if (z) {
+            bl5 bl5Var = (bl5) ((vr5) oc8Var2.f).get(0);
+            bl5Var.getClass();
+            hs5 a = bl5Var.a();
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                if (!((bl5) arrayList.get(i2)).a().equals(a)) {
+                    throw k48.b("The set of available pathway IDs of a rendition redundant group is inconsistent with variant redundant groups", null);
+                }
+            }
+        }
+        return vr5.q(arrayList);
+    }
+
+    public final vr5 c(int i) {
+        uk5 uk5Var = (uk5) this.e;
+        d();
+        if (i != 1) {
+            if (i != 2) {
+                if (i == 3) {
+                    vr5 vr5Var = (vr5) this.i;
+                    if (vr5Var == null) {
+                        vr5 b = b(uk5Var.h, this.d);
+                        this.i = b;
+                        return b;
+                    }
+                    return vr5Var;
+                }
+                qf6.j("Invalid type for creating rendition redundant group list");
+                return null;
+            }
+            vr5 vr5Var2 = (vr5) this.h;
+            if (vr5Var2 == null) {
+                vr5 b2 = b(uk5Var.g, this.c);
+                this.h = b2;
+                return b2;
+            }
+            return vr5Var2;
+        }
+        vr5 vr5Var3 = (vr5) this.g;
+        if (vr5Var3 == null) {
+            vr5 b3 = b(uk5Var.f, this.b);
+            this.g = b3;
+            return b3;
+        }
+        return vr5Var3;
+    }
+
+    public final void d() {
+        boolean z;
+        uk5 uk5Var = (uk5) this.e;
+        if (((vr5) this.f) == null) {
+            ArrayList arrayList = new ArrayList();
+            HashMap hashMap = new HashMap();
+            HashMap hashMap2 = new HashMap();
+            int i = 0;
+            while (true) {
+                int size = uk5Var.e.size();
+                z = this.a;
+                if (i >= size) {
+                    break;
+                }
+                tk5 tk5Var = (tk5) uk5Var.e.get(i);
+                oc8 oc8Var = this;
+                String h = oc8Var.h(tk5Var.a, tk5Var.g, i, arrayList, new al5(tk5Var.b, tk5Var.h, null), hashMap, hashMap2);
+                if (z) {
+                    String str = tk5Var.c;
+                    if (str != null) {
+                        j(str, h, oc8Var.b);
+                    }
+                    String str2 = tk5Var.d;
+                    if (str2 != null) {
+                        j(str2, h, oc8Var.c);
+                    }
+                    String str3 = tk5Var.e;
+                    if (str3 != null) {
+                        j(str3, h, oc8Var.d);
+                    }
+                }
+                i++;
+                this = oc8Var;
+            }
+            oc8 oc8Var2 = this;
+            vr5 q = vr5.q(arrayList);
+            oc8Var2.f = q;
+            if (z) {
+                bl5 bl5Var = (bl5) q.get(0);
+                bl5Var.getClass();
+                hs5 a = bl5Var.a();
+                for (int i2 = 1; i2 < ((vr5) oc8Var2.f).size(); i2++) {
+                    if (!((bl5) ((vr5) oc8Var2.f).get(i2)).a().equals(a)) {
+                        throw k48.b("The set of available pathway IDs is inconsistent among variant redundant groups", null);
+                    }
+                }
+            }
+        }
+    }
+
+    public final ya1 e(String str) {
+        ya1 ya1Var = null;
+        int i = 0;
+        while (i < 3 && i < str.length()) {
+            i++;
+            ya1Var = a(str.substring(0, i));
+            if (ya1Var != null) {
+                break;
+            }
+        }
+        return ya1Var;
+    }
+
+    public final String f(String str) {
+        String str2;
+        if (this.a) {
+            try {
+                StringBuilder sb = new StringBuilder(str);
+                for (int length = sb.length() - 1; length >= 0; length--) {
+                    if (!"0123456789+*#".contains(sb.substring(length, length + 1))) {
+                        sb.deleteCharAt(length);
+                    }
+                }
+                String sb2 = sb.toString();
+                if (sb2.startsWith("+")) {
+                    String substring = sb2.substring(1);
+                    ya1 e = e(substring);
+                    if (e != null) {
+                        return "+" + e.a(substring);
+                    }
+                } else {
+                    ya1 a = a((String) this.h);
+                    if (a != null) {
+                        ArrayList arrayList = a.d;
+                        int size = arrayList.size();
+                        int i = 0;
+                        while (true) {
+                            if (i < size) {
+                                Object obj = arrayList.get(i);
+                                i++;
+                                str2 = (String) obj;
+                                if (sb2.startsWith(str2)) {
+                                    break;
+                                }
+                            } else {
+                                str2 = null;
+                                break;
+                            }
+                        }
+                        if (str2 != null) {
+                            String substring2 = sb2.substring(str2.length());
+                            ya1 e2 = e(substring2);
+                            if (e2 != null) {
+                                substring2 = e2.a(substring2);
+                            }
+                            if (substring2.length() == 0) {
+                                return str2;
+                            }
+                            return str2 + " " + substring2;
+                        }
+                        return a.a(sb2);
+                    }
+                }
+            } catch (Exception e3) {
+                qe4.g(e3, true);
+                return str;
+            }
+        }
+        return str;
+    }
+
+    public final String h(Uri uri, String str, int i, ArrayList arrayList, al5 al5Var, HashMap hashMap, HashMap hashMap2) {
+        int i2;
+        String str2;
+        Integer num = (Integer) hashMap.get(al5Var);
+        boolean z = false;
+        int i3 = 1;
+        if (num == null) {
+            if (str == null) {
+                hashMap2.put(al5Var, 1);
+                str = ".";
+            } else {
+                hashMap2.put(al5Var, 0);
+            }
+            bl5 bl5Var = new bl5(al5Var, str, uri, i);
+            hashMap.put(al5Var, Integer.valueOf(arrayList.size()));
+            arrayList.add(bl5Var);
+            return str;
+        }
+        if (str == null) {
+            Integer num2 = (Integer) hashMap2.get(al5Var);
+            num2.getClass();
+            int intValue = num2.intValue();
+            if (this.a && intValue >= 1) {
+                throw k48.b("At most one playlist URL within an HlsRedundantGroup can have an undefined pathway when Content Steering is enabled", null);
+            }
+            int i4 = intValue + 1;
+            if (i4 <= 1) {
+                if (i4 >= 0) {
+                    z = true;
+                }
+                a7i.c(i4, "invalid count: %s", z);
+                if (i4 != 0) {
+                    str2 = ".";
+                } else {
+                    str2 = "";
+                }
+            } else {
+                long j2 = i4;
+                int i5 = (int) j2;
+                if (i5 == j2) {
+                    char[] cArr = new char[i5];
+                    ".".getChars(0, 1, cArr, 0);
+                    while (true) {
+                        i2 = i5 - i3;
+                        if (i3 >= i2) {
+                            break;
+                        }
+                        System.arraycopy(cArr, 0, cArr, i3, i3);
+                        i3 <<= 1;
+                    }
+                    System.arraycopy(cArr, 0, cArr, i3, i2);
+                    str2 = new String(cArr);
+                } else {
+                    throw new ArrayIndexOutOfBoundsException(zo6.n(j2, "Required array size too large: "));
+                }
+            }
+            hashMap2.put(al5Var, Integer.valueOf(i4));
+            str = str2;
+        }
+        bl5 bl5Var2 = (bl5) arrayList.get(num.intValue());
+        Uri uri2 = (Uri) bl5Var2.b.get(str);
+        if (uri2 != null && !uri.equals(uri2)) {
+            throw k48.b("Different playlist URLs are found for pathway ID " + str + " within the HlsRedundantGroup", null);
+        }
+        bl5Var2.b.put(str, uri);
+        if (i != -1) {
+            bl5Var2.c.add(Integer.valueOf(i));
+        }
+        return str;
+    }
+
+    public final short k(int i) {
+        if (i + 2 <= ((byte[]) this.e).length) {
+            ((ByteBuffer) this.f).position(i);
+            return ((ByteBuffer) this.f).getShort();
+        }
+        return (short) 0;
+    }
+
+    public final int l(int i) {
+        if (i + 4 <= ((byte[]) this.e).length) {
+            ((ByteBuffer) this.f).position(i);
+            return ((ByteBuffer) this.f).getInt();
+        }
+        return 0;
+    }
+
+    public final java.lang.String m(int r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oc8.m(int):java.lang.String");
+    }
+
+    public oc8(uk5 uk5Var) {
+        this.e = uk5Var;
+        this.a = uk5Var.n != null;
+        this.b = new HashMap();
+        this.c = new HashMap();
+        this.d = new HashMap();
     }
 }

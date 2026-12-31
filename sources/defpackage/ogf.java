@@ -1,34 +1,42 @@
 package defpackage;
+public final class ogf extends ad3 {
+    public final pgf F;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-public final class ogf extends ry {
-    private final Path h;
-    public final qgf n;
-
-    public ogf(qgf qgfVar, Context context) {
-        super(context);
-        this.n = qgfVar;
-        this.h = new Path();
+    public ogf(pgf pgfVar) {
+        this.F = pgfVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.h);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    public final void M() {
+        pgf pgfVar = this.F;
+        if (pgfVar.h1()) {
+            pgfVar.invalidate();
+        }
+        pgfVar.O1();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        RectF rectF = nm.P;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        Path path = this.h;
-        qgf qgfVar = this.n;
-        qgf.a(path, rectF, qgfVar.U, 0.6f, qgfVar.n);
+    public final void O() {
+        pgf pgfVar = this.F;
+        if (pgfVar.h1()) {
+            pgfVar.invalidate();
+        }
+        pgfVar.O1();
+    }
+
+    @Override
+    public final void P(rc9 rc9Var) {
+        pgf pgfVar = this.F;
+        pgfVar.invalidate();
+        pgfVar.O1();
+    }
+
+    @Override
+    public final void Q() {
+        pgf pgfVar = this.F;
+        if (pgfVar.h1()) {
+            pgfVar.invalidate();
+        }
+        pgfVar.O1();
     }
 }

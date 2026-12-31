@@ -1,64 +1,63 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Typeface;
-import android.text.style.ReplacementSpan;
-public final class r6f extends ReplacementSpan {
-    public final m14 b;
-    public final Paint.FontMetricsInt a = new Paint.FontMetricsInt();
-    public float c = 1.0f;
+import j$.util.Objects;
+import java.util.ArrayList;
+public final class r6f implements tjf {
+    public final b7f a;
+    public final String b;
+    public final long c;
+    public final Boolean d;
 
-    public r6f(m14 m14Var) {
-        azh.a(m14Var, "metadata cannot be null");
-        this.b = m14Var;
+    public r6f(b7f b7fVar, String str, long j, Boolean bool) {
+        this.a = b7fVar;
+        this.b = str;
+        this.c = j;
+        this.d = bool;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        d14.a().getClass();
-        m14 m14Var = this.b;
-        zia ziaVar = m14Var.b;
-        Typeface typeface = paint.getTypeface();
-        paint.setTypeface((Typeface) ziaVar.e);
-        int i6 = m14Var.a << 1;
-        canvas.drawText((char[]) ziaVar.c, i6, 2, f, i4, paint);
-        paint.setTypeface(typeface);
-    }
-
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        short s;
-        Paint.FontMetricsInt fontMetricsInt2 = this.a;
-        paint.getFontMetricsInt(fontMetricsInt2);
-        float abs = Math.abs(fontMetricsInt2.descent - fontMetricsInt2.ascent) * 1.0f;
-        m14 m14Var = this.b;
-        rn7 b = m14Var.b();
-        int a = b.a(14);
-        short s2 = 0;
-        if (a != 0) {
-            s = b.b.getShort(a + b.a);
-        } else {
-            s = 0;
+    public final void a(Object obj, Object obj2, Object obj3) {
+        ArrayList arrayList = (ArrayList) obj;
+        q5f q5fVar = (q5f) obj2;
+        Integer num = (Integer) obj3;
+        b7f b7fVar = this.a;
+        ArrayList arrayList2 = b7fVar.Q;
+        boolean z = false;
+        b7fVar.R = 0;
+        if (this.b.equals(b7fVar.P)) {
+            if (this.c == b7fVar.b0) {
+                if (Objects.equals(this.d, b7fVar.c0)) {
+                    int size = arrayList.size();
+                    boolean z2 = false;
+                    int i = 0;
+                    while (i < size) {
+                        Object obj4 = arrayList.get(i);
+                        i++;
+                        fyb fybVar = (fyb) obj4;
+                        int size2 = arrayList2.size();
+                        int i2 = 0;
+                        while (true) {
+                            if (i2 < size2) {
+                                Object obj5 = arrayList2.get(i2);
+                                i2++;
+                                if (((fyb) obj5).id == fybVar.id) {
+                                    break;
+                                }
+                            } else {
+                                arrayList2.add(fybVar);
+                                z2 = true;
+                                break;
+                            }
+                        }
+                    }
+                    b7fVar.T = q5fVar;
+                    if (q5fVar == null || !z2) {
+                        z = true;
+                    }
+                    b7fVar.U = z;
+                    b7fVar.n();
+                }
+            }
         }
-        this.c = abs / s;
-        rn7 b2 = m14Var.b();
-        int a2 = b2.a(14);
-        if (a2 != 0) {
-            b2.b.getShort(a2 + b2.a);
-        }
-        rn7 b3 = m14Var.b();
-        int a3 = b3.a(12);
-        if (a3 != 0) {
-            s2 = b3.b.getShort(a3 + b3.a);
-        }
-        short s3 = (short) (s2 * this.c);
-        if (fontMetricsInt != null) {
-            fontMetricsInt.ascent = fontMetricsInt2.ascent;
-            fontMetricsInt.descent = fontMetricsInt2.descent;
-            fontMetricsInt.top = fontMetricsInt2.top;
-            fontMetricsInt.bottom = fontMetricsInt2.bottom;
-        }
-        return s3;
     }
 }

@@ -1,60 +1,48 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.view.ViewGroup;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
 import org.telegram.ui.ActionBar.a;
-public final class v5 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final a b;
+public final class v5 extends t6 {
+    public final a h;
 
-    public v5(a aVar, byte b) {
-        this.a = b;
-        this.b = aVar;
+    public v5(a aVar, Context context, a aVar2) {
+        super(context, aVar2);
+        this.h = aVar;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 0:
-                a aVar = this.b;
-                AnimatorSet animatorSet = aVar.T;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    aVar.T = null;
-                    return;
-                }
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        a aVar = this.h;
+        Paint paint = aVar.Q0;
+        Rect rect = aVar.R0;
+        if (aVar.P0 && this.a && aVar.x != 0) {
+            rect.set(0, 0, getMeasuredWidth(), getMeasuredHeight());
+            paint.setColor(aVar.x);
+            aVar.O0.b(canvas, 0.0f, rect, paint);
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final void setAlpha(float f) {
+        super.setAlpha(f);
+        a aVar = this.h;
+        aVar.invalidate();
+        Runnable runnable = aVar.h1;
+        if (runnable != null) {
+            runnable.run();
         }
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        a aVar = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = aVar.T;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    aVar.T = null;
-                    aVar.J.setVisibility(4);
-                    return;
-                }
-                return;
-            default:
-                bwa bwaVar = aVar.n[1];
-                if (bwaVar != null && bwaVar.getParent() != null) {
-                    ((ViewGroup) aVar.n[1].getParent()).removeView(aVar.n[1]);
-                }
-                aVar.S0.J(aVar.n[1]);
-                aVar.n[1] = null;
-                aVar.m1 = false;
-                Object[] objArr = aVar.k0;
-                aVar.T((String) objArr[0], ((Integer) objArr[1]).intValue(), (Runnable) aVar.k0[2]);
-                return;
+    public final void setBackgroundColor(int i) {
+        a aVar = this.h;
+        aVar.x = i;
+        if (!aVar.P0) {
+            super.setBackgroundColor(i);
         }
     }
 }

@@ -1,41 +1,92 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.util.Log;
-public final class uk2 {
-    public static final mp j = new mp("ClearcutLogger.API", new sy5((byte) 10), new Object());
-    public final Context a;
-    public final String b;
-    public final int c;
-    public final String d;
-    public final int e;
-    public final ddh f;
-    public final if4 g;
-    public final d5i h;
-    public final idi i;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class uk2 implements ActionMode.Callback {
+    public final byte a;
+    public final EditTextBoldCursor b;
 
-    public uk2(Context context) {
-        ?? u75Var = new u75(context, j, (jp) null, new ll2((byte) 14));
-        d5i d5iVar = d5i.c;
-        idi idiVar = new idi(context);
-        this.e = -1;
-        ddh ddhVar = ddh.DEFAULT;
-        this.f = ddhVar;
-        this.a = context;
-        this.b = context.getPackageName();
-        int i = 0;
-        try {
-            i = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
-        } catch (PackageManager.NameNotFoundException e) {
-            Log.wtf("ClearcutLogger", "This can't happen.", e);
+    public uk2(EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.b = editTextBoldCursor;
+    }
+
+    @Override
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+        ik2 ik2Var;
+        ClipboardManager clipboardManager;
+        ClipData primaryClip;
+        int i;
+        switch (this.a) {
+            case 0:
+                vk2 vk2Var = (vk2) this.b;
+                if (menuItem.getItemId() == 16908322) {
+                    if (vk2Var.getParent() instanceof ik2) {
+                        ik2Var = (ik2) vk2Var.getParent();
+                    } else {
+                        ik2Var = null;
+                    }
+                    if (ik2Var != null && (clipboardManager = (ClipboardManager) vk2Var.getContext().getSystemService(ClipboardManager.class)) != null && (primaryClip = clipboardManager.getPrimaryClip()) != null) {
+                        String charSequence = primaryClip.getItemAt(0).getText().toString();
+                        try {
+                            i = Integer.parseInt(charSequence);
+                        } catch (Exception unused) {
+                            i = -1;
+                        }
+                        if (i > 0) {
+                            ik2Var.c(charSequence, true);
+                        }
+                    }
+                    vk2Var.m();
+                }
+                return true;
+            default:
+                return false;
         }
-        this.c = i;
-        this.e = -1;
-        this.d = "VISION";
-        this.g = u75Var;
-        this.h = d5iVar;
-        this.f = ddhVar;
-        this.i = idiVar;
+    }
+
+    @Override
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+        switch (this.a) {
+            case 0:
+                menu.add(0, 16908322, 0, 17039371);
+                return true;
+            default:
+                return true;
+        }
+    }
+
+    @Override
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                if (((gk9) this.b).length() != 0) {
+                    return false;
+                }
+                for (int size = menu.size() - 1; size >= 0; size--) {
+                    int itemId = menu.getItem(size).getItemId();
+                    if (itemId != 16908322 && itemId != 16908337) {
+                        menu.removeItem(itemId);
+                    }
+                }
+                return true;
+        }
+    }
+
+    private final void a(ActionMode actionMode) {
+    }
+
+    private final void b(ActionMode actionMode) {
     }
 }

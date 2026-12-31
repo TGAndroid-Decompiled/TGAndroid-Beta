@@ -1,10 +1,6 @@
 package defpackage;
-public final class as7 {
-    public final int a;
-    public final int b;
-
-    public as7(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+public final class as7 extends by4 {
+    public as7(CharSequence charSequence) {
+        super(charSequence, "android.credentials.GetCredentialException.TYPE_NO_CREDENTIAL");
     }
 }

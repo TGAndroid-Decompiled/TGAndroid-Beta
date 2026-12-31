@@ -1,35 +1,33 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class f78 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final q78 b;
-
-    public f78(q78 q78Var, byte b) {
-        this.a = b;
-        this.b = q78Var;
+import java.util.ArrayList;
+import java.util.regex.Pattern;
+public abstract class f78 {
+    static {
+        Pattern.compile("(....|\\.\\.)(\\[(.*)\\])?");
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        q78 q78Var = this.b;
-        switch (b) {
-            case 0:
-                q78Var.H1 = 0.0f;
-                q78Var.F1.setAlpha(1.0f);
-                q78Var.F1.setVisibility(8);
-                q78Var.F1.k();
-                return;
-            case 1:
-                q78Var.Z1.setTranslationY(0.0f);
-                return;
-            default:
-                q78Var.c2 = false;
-                q78Var.Z1.setTranslationY(0.0f);
-                q78Var.n0();
-                return;
+    public static String a(vz0 vz0Var, String str) {
+        zv2 parent = vz0Var.getParent();
+        ArrayList arrayList = ((si0) parent).b;
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            vz0 vz0Var2 = (vz0) obj;
+            if (vz0Var2.getType().equals(vz0Var.getType())) {
+                if (vz0Var2 == vz0Var) {
+                    break;
+                }
+                i++;
+            }
         }
+        String concat = String.format("/%s[%d]", vz0Var.getType(), Integer.valueOf(i)).concat(str);
+        if (parent instanceof vz0) {
+            return a((vz0) parent, concat);
+        }
+        return concat;
     }
 }

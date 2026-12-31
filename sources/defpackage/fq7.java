@@ -1,44 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-public final class fq7 extends w61 {
-    public final byte p0;
-    public final d01 q0;
-
-    public fq7(d01 d01Var, Context context, ule uleVar, byte b) {
-        super(uleVar, context, true);
-        this.p0 = b;
-        this.q0 = d01Var;
+import android.view.MotionEvent;
+import android.view.View;
+public final class fq7 extends qi4 {
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        getParent().requestDisallowInterceptTouchEvent(true);
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
     @Override
-    public final float b(float f, float f2) {
-        byte b = this.p0;
-        boolean z = true;
-        d01 d01Var = this.q0;
-        switch (b) {
-            case 0:
-                hq7 hq7Var = (hq7) d01Var;
-                if (hq7Var.h2 != 0.0f) {
-                    z = false;
-                }
-                hq7Var.h2 = f;
-                if (z) {
-                    hq7Var.i2 = new pi2(hq7Var, (byte) 2);
-                    hq7Var.V0(false);
-                }
-                return f;
-            default:
-                naf nafVar = (naf) d01Var;
-                if (nafVar.m2 != 0.0f) {
-                    z = false;
-                }
-                nafVar.m2 = f;
-                if (z) {
-                    nafVar.n2 = new pi2(nafVar, (byte) 4);
-                    nafVar.a1(false);
-                }
-                return f;
+    public final void onMeasure(int i, int i2) {
+        mi4 mi4Var;
+        int paddingRight = getPaddingRight() + getPaddingLeft() + (pm.M(11.5f) << 1);
+        int i3 = 0;
+        int i4 = 0;
+        for (int i5 = 0; i5 < getTabsCount(); i5++) {
+            if (i5 >= 0 && i5 < getTabsCount()) {
+                mi4Var = (mi4) this.h.get(i5);
+            } else {
+                mi4Var = null;
+            }
+            i4 = dd8.v(24.0f, mi4Var.a(false), i4);
         }
+        if (getTabsCount() > 0) {
+            i3 = Math.round((i4 * 0.25f) / getTabsCount());
+        }
+        setExtraTabWidth(i3);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((getTabsCount() * i3) + i4 + paddingRight, 1073741824), i2);
     }
 }

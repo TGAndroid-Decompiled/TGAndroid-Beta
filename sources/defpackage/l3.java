@@ -1,58 +1,44 @@
 package defpackage;
 
-import java.util.List;
-import java.util.ListIterator;
-public final class l3 extends d3 implements ListIterator {
-    public final m3 e;
+import java.util.Comparator;
+import java.util.SortedMap;
+import java.util.SortedSet;
+public class l3 extends g3 implements SortedSet {
+    public final rm7 d;
 
-    public l3(m3 m3Var, int i) {
-        super(m3Var, ((List) m3Var.c).listIterator(i));
-        this.e = m3Var;
+    public l3(rm7 rm7Var, SortedMap sortedMap) {
+        super(rm7Var, sortedMap);
+        this.d = rm7Var;
+    }
+
+    public SortedMap c() {
+        return (SortedMap) this.b;
     }
 
     @Override
-    public final void add(Object obj) {
-        m3 m3Var = this.e;
-        boolean isEmpty = m3Var.isEmpty();
-        c().add(obj);
-        ((z2) m3Var.h).f++;
-        if (isEmpty) {
-            m3Var.c();
-        }
-    }
-
-    public final ListIterator c() {
-        a();
-        return (ListIterator) this.b;
+    public final Comparator comparator() {
+        return c().comparator();
     }
 
     @Override
-    public final boolean hasPrevious() {
-        return c().hasPrevious();
+    public final Object first() {
+        return c().firstKey();
+    }
+
+    public SortedSet headSet(Object obj) {
+        return new l3(this.d, c().headMap(obj));
     }
 
     @Override
-    public final int nextIndex() {
-        return c().nextIndex();
+    public final Object last() {
+        return c().lastKey();
     }
 
-    @Override
-    public final Object previous() {
-        return c().previous();
+    public SortedSet subSet(Object obj, Object obj2) {
+        return new l3(this.d, c().subMap(obj, obj2));
     }
 
-    @Override
-    public final int previousIndex() {
-        return c().previousIndex();
-    }
-
-    @Override
-    public final void set(Object obj) {
-        c().set(obj);
-    }
-
-    public l3(m3 m3Var) {
-        super(m3Var);
-        this.e = m3Var;
+    public SortedSet tailSet(Object obj) {
+        return new l3(this.d, c().tailMap(obj));
     }
 }

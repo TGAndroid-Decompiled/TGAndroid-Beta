@@ -1,12 +1,7 @@
 package defpackage;
-public abstract class rci {
-    public static boolean a(Object obj, Object obj2) {
-        if (obj == obj2) {
-            return true;
-        }
-        if (obj != null && obj.equals(obj2)) {
-            return true;
-        }
-        return false;
-    }
+
+import java.io.Closeable;
+public abstract class rci implements Closeable {
+    public static final int a = 0;
+    public static final int b = 0;
 }

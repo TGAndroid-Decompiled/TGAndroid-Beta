@@ -1,84 +1,55 @@
 package defpackage;
 
-import java.util.Locale;
-import java.util.concurrent.TimeUnit;
-public final class gjg {
-    public final pgg a;
-    public boolean b;
-    public long c;
-    public long d;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class gjg extends xcg {
+    public final byte b;
+    public final TaskCompletionSource c;
 
-    public gjg(pgg pggVar) {
-        if (pggVar != null) {
-            this.a = pggVar;
-        } else {
-            i3g.j("ticker");
-            throw null;
-        }
+    public gjg(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 14);
+        this.b = b;
+        this.c = taskCompletionSource;
     }
 
-    public final void a() {
-        if (!this.b) {
-            this.b = true;
-            this.d = this.a.a();
-            return;
-        }
-        rfe.b("This stopwatch is already running.");
-    }
-
-    public final String toString() {
-        long j;
-        TimeUnit timeUnit;
-        String str;
-        if (this.b) {
-            j = (this.a.a() - this.d) + this.c;
-        } else {
-            j = this.c;
-        }
-        int i = ((j / 86400000000000L) > 0L ? 1 : ((j / 86400000000000L) == 0L ? 0 : -1));
-        TimeUnit timeUnit2 = TimeUnit.NANOSECONDS;
-        if (i > 0) {
-            timeUnit = TimeUnit.DAYS;
-        } else if (j / 3600000000000L > 0) {
-            timeUnit = TimeUnit.HOURS;
-        } else if (j / 60000000000L > 0) {
-            timeUnit = TimeUnit.MINUTES;
-        } else if (j / 1000000000 > 0) {
-            timeUnit = TimeUnit.SECONDS;
-        } else if (j / 1000000 > 0) {
-            timeUnit = TimeUnit.MILLISECONDS;
-        } else if (j / 1000 > 0) {
-            timeUnit = TimeUnit.MICROSECONDS;
-        } else {
-            timeUnit = timeUnit2;
-        }
-        String format = String.format(Locale.ROOT, "%.4g", Double.valueOf(j / timeUnit2.convert(1L, timeUnit)));
-        switch (bjg.a[timeUnit.ordinal()]) {
+    @Override
+    public final void Q(Status status, boolean z) {
+        switch (this.b) {
             case 1:
-                str = "ns";
-                break;
-            case 2:
-                str = "μs";
-                break;
-            case 3:
-                str = "ms";
-                break;
-            case 4:
-                str = "s";
-                break;
-            case 5:
-                str = "min";
-                break;
-            case 6:
-                str = "h";
-                break;
-            case 7:
-                str = "d";
-                break;
+                jci.a(status, Boolean.valueOf(z), this.c);
+                return;
             default:
-                wa5.i();
-                return null;
+                return;
         }
-        return zt6.o(format, " ", str);
+    }
+
+    @Override
+    public final void R(Status status, p78 p78Var) {
+        switch (this.b) {
+            case 0:
+                int i = k90.b;
+                boolean b = status.b();
+                TaskCompletionSource taskCompletionSource = this.c;
+                if (b) {
+                    taskCompletionSource.setResult(p78Var);
+                    return;
+                } else {
+                    taskCompletionSource.setException(j0h.a(status));
+                    return;
+                }
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void S(int i, boolean z) {
+        switch (this.b) {
+            case 1:
+                jci.a(new Status(i, null, null, null), Boolean.valueOf(z), this.c);
+                return;
+            default:
+                return;
+        }
     }
 }

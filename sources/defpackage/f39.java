@@ -1,6 +1,6 @@
 package defpackage;
-public final class f39 {
-    public boolean a;
-    public g39 b;
-    public d39 c;
+
+import java.util.List;
+public interface f39 {
+    void a(zj0 zj0Var, List list);
 }

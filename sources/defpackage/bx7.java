@@ -1,4 +1,9 @@
 package defpackage;
-public interface bx7 {
-    void a();
+
+import java.util.concurrent.LinkedBlockingDeque;
+public final class bx7 extends LinkedBlockingDeque {
+    @Override
+    public final boolean offer(Object obj) {
+        return offerFirst((Runnable) obj);
+    }
 }

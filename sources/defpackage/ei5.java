@@ -1,41 +1,48 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class ei5 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final hi5 b;
+import android.content.Context;
+import android.util.SparseArray;
+public final class ei5 extends tla {
+    public final hi5 n2;
 
-    public ei5(hi5 hi5Var, byte b) {
-        this.a = b;
-        this.b = hi5Var;
+    public ei5(hi5 hi5Var, Context context, nla nlaVar, hi5 hi5Var2, jri jriVar, wue wueVar) {
+        super(context, 0L, nlaVar, 0, null, null, null, 8, 0, hi5Var2, jriVar, 0, wueVar, null);
+        this.n2 = hi5Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float f;
-        byte b = this.a;
-        hi5 hi5Var = this.b;
-        switch (b) {
-            case 0:
-                hi5Var.M0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hi5Var.invalidate();
-                return;
-            default:
-                hi5Var.getClass();
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hi5Var.c = floatValue;
-                og5 og5Var = hi5Var.n0;
-                og5Var.t3.setAlpha(1.0f - floatValue);
-                a01 a01Var = og5Var.G1;
-                if (a01Var.getTag() != null) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
-                }
-                a01Var.setAlpha((1.0f - og5Var.S3.c) * f);
-                og5Var.u1(og5Var.r2);
-                hi5Var.j();
-                return;
-        }
+    public final int getInitialTab() {
+        return 8;
+    }
+
+    @Override
+    public final String getStoriesHashtag() {
+        return this.n2.b;
+    }
+
+    @Override
+    public final String getStoriesHashtagUsername() {
+        return this.n2.c;
+    }
+
+    @Override
+    public final boolean x0() {
+        return true;
+    }
+
+    @Override
+    public final void Q0(SparseArray sparseArray) {
+    }
+
+    @Override
+    public final void Y0(boolean z) {
+    }
+
+    @Override
+    public final void a1(float f) {
+    }
+
+    @Override
+    public final void s1(boolean z) {
     }
 }

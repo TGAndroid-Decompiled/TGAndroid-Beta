@@ -1,52 +1,200 @@
 package defpackage;
 
-import android.os.Parcel;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.Status;
-public final class lag extends ji0 {
-    public final byte q;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.Layout;
+public final class lag extends Layout {
+    public final kag a;
 
-    public lag(b8g b8gVar, byte b) {
-        super(s60.a, b8gVar);
-        this.q = b;
+    public lag(kag kagVar) {
+        super(kagVar.a, mag.b, Math.max(1, kagVar.d), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f);
+        this.a = kagVar;
     }
 
     @Override
-    public final void a(do9 do9Var) {
-        a(do9Var);
+    public final int getBottomPadding() {
+        return 0;
     }
 
     @Override
-    public final do9 d(Status status) {
-        byte b = this.q;
-        return status;
+    public final int getEllipsisCount(int i) {
+        return 0;
     }
 
     @Override
-    public final void n(q75 q75Var) {
-        switch (this.q) {
-            case 0:
-                fag fagVar = (fag) q75Var;
-                pag pagVar = (pag) fagVar.k();
-                iag iagVar = new iag(this, (byte) 0);
-                GoogleSignInOptions googleSignInOptions = fagVar.F;
-                Parcel e = pagVar.e();
-                int i = cag.a;
-                e.writeStrongBinder(iagVar);
-                cag.c(e, googleSignInOptions);
-                pagVar.f(e, 102);
-                return;
-            default:
-                fag fagVar2 = (fag) q75Var;
-                pag pagVar2 = (pag) fagVar2.k();
-                iag iagVar2 = new iag(this, (byte) 1);
-                GoogleSignInOptions googleSignInOptions2 = fagVar2.F;
-                Parcel e2 = pagVar2.e();
-                int i2 = cag.a;
-                e2.writeStrongBinder(iagVar2);
-                cag.c(e2, googleSignInOptions2);
-                pagVar2.f(e2, 103);
-                return;
+    public final int getEllipsisStart(int i) {
+        return 0;
+    }
+
+    @Override
+    public final boolean getLineContainsTab(int i) {
+        return false;
+    }
+
+    @Override
+    public final int getLineCount() {
+        return this.a.g.length;
+    }
+
+    @Override
+    public final int getLineDescent(int i) {
+        return 0;
+    }
+
+    @Override
+    public final Layout.Directions getLineDirections(int i) {
+        return null;
+    }
+
+    @Override
+    public final int getLineForOffset(int i) {
+        int i2 = 0;
+        while (true) {
+            kag kagVar = this.a;
+            float[][] fArr = kagVar.g;
+            if (i2 < fArr.length) {
+                int i3 = i2 + 1;
+                if (i < kagVar.e[i3]) {
+                    return i2;
+                }
+                i2 = i3;
+            } else {
+                return fArr.length - 1;
+            }
         }
+    }
+
+    @Override
+    public final float getLineLeft(int i) {
+        float[][] fArr = this.a.g;
+        return fArr[Math.max(0, Math.min(i, fArr.length - 1))][0];
+    }
+
+    @Override
+    public final float getLineMax(int i) {
+        return getLineRight(i);
+    }
+
+    @Override
+    public final float getLineRight(int i) {
+        float[][] fArr = this.a.g;
+        float[] fArr2 = fArr[Math.max(0, Math.min(i, fArr.length - 1))];
+        return fArr2[fArr2.length - 1];
+    }
+
+    @Override
+    public final int getLineStart(int i) {
+        kag kagVar = this.a;
+        return kagVar.e[Math.max(0, Math.min(i, kagVar.g.length))];
+    }
+
+    @Override
+    public final int getLineTop(int i) {
+        kag kagVar = this.a;
+        return kagVar.f[Math.max(0, Math.min(i, kagVar.g.length))];
+    }
+
+    @Override
+    public final float getLineWidth(int i) {
+        return getLineRight(i) - getLineLeft(i);
+    }
+
+    @Override
+    public final int getOffsetForHorizontal(int i, float f) {
+        float[][] fArr;
+        kag kagVar = this.a;
+        int max = Math.max(0, Math.min(i, kagVar.g.length - 1));
+        float[] fArr2 = kagVar.g[max];
+        int[] iArr = kagVar.e;
+        int i2 = iArr[max + 1] - iArr[max];
+        int i3 = 0;
+        for (int i4 = 0; i4 <= i2 && i4 < fArr2.length; i4++) {
+            if (i4 < i2) {
+                int i5 = i4 + 1;
+                if (f >= (fArr2[i4] + fArr2[i5]) / 2.0f) {
+                    i3 = i5;
+                }
+            }
+        }
+        if (i3 == i2 && i2 > 0 && max < fArr.length - 1 && Character.isWhitespace(kagVar.a.charAt((iArr[max] + i2) - 1))) {
+            i3--;
+        }
+        return iArr[max] + i3;
+    }
+
+    @Override
+    public final int getParagraphDirection(int i) {
+        return 1;
+    }
+
+    @Override
+    public final float getPrimaryHorizontal(int i) {
+        int lineForOffset = getLineForOffset(i);
+        kag kagVar = this.a;
+        float[] fArr = kagVar.g[lineForOffset];
+        return fArr[Math.max(0, Math.min(i - kagVar.e[lineForOffset], fArr.length - 1))];
+    }
+
+    @Override
+    public final float getSecondaryHorizontal(int i) {
+        return getPrimaryHorizontal(i);
+    }
+
+    @Override
+    public final void getSelectionPath(int i, int i2, Path path) {
+        float lineLeft;
+        float lineRight;
+        Path path2;
+        path.reset();
+        if (i != i2) {
+            if (i2 < i) {
+                i2 = i;
+                i = i2;
+            }
+            int lineForOffset = getLineForOffset(i);
+            int lineForOffset2 = getLineForOffset(i2);
+            int i3 = lineForOffset;
+            while (i3 <= lineForOffset2) {
+                if (i3 == lineForOffset) {
+                    lineLeft = getPrimaryHorizontal(i);
+                } else {
+                    lineLeft = getLineLeft(i3);
+                }
+                float f = lineLeft;
+                if (i3 == lineForOffset2) {
+                    lineRight = getPrimaryHorizontal(i2);
+                } else {
+                    lineRight = getLineRight(i3);
+                }
+                float f2 = lineRight;
+                if (f2 > f) {
+                    path2 = path;
+                    path2.addRect(f, getLineTop(i3), f2, getLineTop(i3 + 1), Path.Direction.CW);
+                } else {
+                    path2 = path;
+                }
+                i3++;
+                path = path2;
+            }
+        }
+    }
+
+    @Override
+    public final int getTopPadding() {
+        return 0;
+    }
+
+    @Override
+    public final boolean isRtlCharAt(int i) {
+        return false;
+    }
+
+    @Override
+    public final void draw(Canvas canvas, Path path, Paint paint, int i) {
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
     }
 }

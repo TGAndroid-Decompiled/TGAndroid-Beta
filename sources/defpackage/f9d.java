@@ -1,11 +1,109 @@
 package defpackage;
 
-import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public abstract class f9d extends TLObject {
-    public int count;
-    public ArrayList<TLRPC.ChannelParticipant> participants = new ArrayList<>();
-    public ArrayList<k2d> users = new ArrayList<>();
-    public ArrayList<bxb> chats = new ArrayList<>();
+import org.telegram.tgnet.Vector;
+public final class f9d extends u8d {
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.blocked = TLObject.hasFlag(readInt32, 1);
+        this.phone_calls_available = TLObject.hasFlag(this.flags, 16);
+        this.phone_calls_private = TLObject.hasFlag(this.flags, 32);
+        this.can_pin_message = TLObject.hasFlag(this.flags, 128);
+        this.has_scheduled = TLObject.hasFlag(this.flags, 4096);
+        this.video_calls_available = TLObject.hasFlag(this.flags, 8192);
+        this.voice_messages_forbidden = TLObject.hasFlag(this.flags, 1048576);
+        this.translations_disabled = TLObject.hasFlag(this.flags, 8388608);
+        this.stories_pinned_available = TLObject.hasFlag(this.flags, 67108864);
+        this.blocked_my_stories_from = TLObject.hasFlag(this.flags, 134217728);
+        this.wallpaper_overridden = TLObject.hasFlag(this.flags, 268435456);
+        this.contact_require_premium = TLObject.hasFlag(this.flags, 536870912);
+        this.read_dates_private = TLObject.hasFlag(this.flags, 1073741824);
+        int readInt322 = inputSerializedData.readInt32(z) & (-536858625);
+        this.flags2 = readInt322;
+        this.sponsored_enabled = TLObject.hasFlag(readInt322, 128);
+        this.can_view_revenue = TLObject.hasFlag(this.flags2, 512);
+        this.bot_can_manage_emoji_status = TLObject.hasFlag(this.flags2, 1024);
+        this.id = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.about = inputSerializedData.readString(z);
+        }
+        this.settings = nnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 2097152)) {
+            this.personal_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.profile_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 4194304)) {
+            this.fallback_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.notify_settings = knc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.bot_info = qlb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.pinned_msg_id = inputSerializedData.readInt32(z);
+        }
+        this.common_chats_count = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            this.folder_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16384)) {
+            this.ttl_period = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 32768)) {
+            this.theme = jbi.a(inputSerializedData.readString(z));
+        }
+        if (TLObject.hasFlag(this.flags, 65536)) {
+            this.private_forward_name = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 131072)) {
+            this.bot_group_admin_rights = jqb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 262144)) {
+            this.bot_broadcast_admin_rights = jqb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 524288)) {
+            Vector.deserialize(inputSerializedData, new zgc((byte) 28), z);
+            this.flags &= -524289;
+        }
+        if (TLObject.hasFlag(this.flags, 16777216)) {
+            this.wallpaper = ibd.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 33554432)) {
+            this.stories = qnc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags2, 1)) {
+            this.business_work_hours = rnb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags2, 2)) {
+            this.business_location = onb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags2, 4)) {
+            this.business_greeting_message = mnb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags2, 8)) {
+            this.business_away_message = enb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags2, 16)) {
+            this.business_intro = nnb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags2, 32)) {
+            this.birthday = elb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags2, 64)) {
+            this.personal_channel_id = inputSerializedData.readInt64(z);
+            this.personal_channel_message = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags2, 256)) {
+            this.stargifts_count = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags2, 2048)) {
+            this.starref_program = wxc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+    }
 }

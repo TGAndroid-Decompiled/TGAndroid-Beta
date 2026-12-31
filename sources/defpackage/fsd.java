@@ -2,22 +2,26 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class fsd extends TLMethod {
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new nfe((byte) 5));
-    }
+public final class fsd extends TLObject {
+    public String key;
+    public String url;
 
     @Override
     public final String getName() {
-        return "bots.getAdminedBots";
+        return "phone.groupCallStreamRtmpUrl";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.url = inputSerializedData.readString(z);
+        this.key = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1334764157);
+        outputSerializedData.writeInt32(767505458);
+        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeString(this.key);
     }
 }

@@ -1,49 +1,38 @@
 package defpackage;
 
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.view.MenuItem;
-public interface gqb extends MenuItem {
-    gqb a(u97 u97Var);
-
-    u97 b();
-
-    @Override
-    int getAlphabeticModifiers();
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class gqb extends cqb {
+    public int flags;
+    public int top_msg_id;
 
     @Override
-    CharSequence getContentDescription();
+    public final String getName() {
+        return "channelParticipantsMentions";
+    }
 
     @Override
-    ColorStateList getIconTintList();
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.q = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.top_msg_id = inputSerializedData.readInt32(z);
+        }
+    }
 
     @Override
-    PorterDuff.Mode getIconTintMode();
-
-    @Override
-    int getNumericModifiers();
-
-    @Override
-    CharSequence getTooltipText();
-
-    @Override
-    MenuItem setAlphabeticShortcut(char c, int i);
-
-    @Override
-    gqb setContentDescription(CharSequence charSequence);
-
-    @Override
-    MenuItem setIconTintList(ColorStateList colorStateList);
-
-    @Override
-    MenuItem setIconTintMode(PorterDuff.Mode mode);
-
-    @Override
-    MenuItem setNumericShortcut(char c, int i);
-
-    @Override
-    MenuItem setShortcut(char c, char c2, int i, int i2);
-
-    @Override
-    gqb setTooltipText(CharSequence charSequence);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-531931925);
+        outputSerializedData.writeInt32(this.flags);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.q);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.top_msg_id);
+        }
+    }
 }

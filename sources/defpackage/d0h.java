@@ -1,10 +1,17 @@
 package defpackage;
-public final class d0h {
-    public final vog a;
-    public final e0h b;
+public final class d0h implements lw7 {
+    public static final d0h a = new Object();
 
-    public d0h(vog vogVar, String str, Object[] objArr) {
-        this.a = vogVar;
-        this.b = new e0h(vogVar.getClass(), str, objArr);
+    static {
+        emg.o(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, new tkg(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

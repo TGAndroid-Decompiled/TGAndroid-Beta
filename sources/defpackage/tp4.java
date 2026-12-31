@@ -1,39 +1,179 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
 import android.view.View;
-public final class tp4 {
-    public final er4 a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public boolean e = true;
-    public boolean f;
-    public long g;
+import java.util.HashSet;
+public final class tp4 extends View implements tue {
+    public Matrix H;
+    public wo I;
+    public TextPaint a;
+    public TextPaint b;
+    public Paint c;
+    Path d;
+    public float[] e;
+    public ore f;
+    public ore h;
+    public ore n;
+    public LinearGradient r;
+    public LinearGradient s;
+    public Paint w;
+    public Paint x;
+    public Matrix y;
 
-    public tp4(er4 er4Var) {
-        this.a = er4Var;
+    public static CharSequence a(CharSequence charSequence) {
+        if ("ALL_CHATS".equals(charSequence.toString())) {
+            return rf6.M0(2131750730, null);
+        }
+        return charSequence;
     }
 
-    public final void a() {
-        if (this.f) {
-            boolean z = this.b;
-            er4 er4Var = this.a;
-            if (!z && !this.c && !this.d && this.e) {
-                View view = er4Var.a;
-                rq4 rq4Var = er4Var.l;
-                view.removeOnLayoutChangeListener(rq4Var);
-                er4Var.a.addOnLayoutChangeListener(rq4Var);
-                er4Var.c();
-                this.g = System.currentTimeMillis();
-                return;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        float f6;
+        Paint paint = this.c;
+        Matrix matrix = this.H;
+        Matrix matrix2 = this.y;
+        ore oreVar = this.n;
+        ore oreVar2 = this.f;
+        wo woVar = this.I;
+        super.onDraw(canvas);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), 255, 31);
+        float measuredWidth = getMeasuredWidth() / 2.0f;
+        float measuredHeight = getMeasuredHeight() / 2.0f;
+        ore oreVar3 = this.h;
+        if (oreVar3 != null) {
+            canvas.save();
+            float f7 = oreVar3.c;
+            CharSequence charSequence = woVar.i;
+            if (charSequence != null && charSequence.length() != 0) {
+                f6 = woVar.c() + pm.M(15.32f);
+            } else {
+                f6 = 0.0f;
             }
-            cr4 cr4Var = er4Var.b;
-            if (!cr4Var.e()) {
-                return;
-            }
-            cr4Var.G = true;
-            cr4Var.x.start();
-            cr4Var.D.setEmpty();
+            float f8 = f7 + f6;
+            f2 = measuredWidth - (f8 / 2.0f);
+            f = 15.32f;
+            canvas.translate(f2, measuredHeight - (oreVar3.h() / 2.0f));
+            oreVar3.d(canvas);
+            canvas.restore();
+            f3 = f8;
+        } else {
+            f = 15.32f;
+            f2 = measuredWidth;
+            f3 = 0.0f;
         }
+        CharSequence charSequence2 = woVar.i;
+        if (charSequence2 != null && charSequence2.length() != 0) {
+            Rect rect = pm.Q;
+            f5 = 2.0f;
+            f4 = measuredHeight;
+            rect.set((int) (oreVar3.c + f2 + pm.M(4.66f)), (int) (measuredHeight - pm.M(9.0f)), (int) (woVar.c() + oreVar3.c + f2 + pm.M(f)), (int) (f4 + pm.M(9.0f)));
+            RectF rectF = pm.P;
+            rectF.set(rect);
+            canvas.drawRoundRect(rectF, pm.M(9.0f), pm.M(9.0f), paint);
+            rect.offset(-pm.M(0.33f), -pm.M(0.66f));
+            woVar.setBounds(rect);
+            woVar.draw(canvas);
+        } else {
+            f4 = measuredHeight;
+            f5 = 2.0f;
+        }
+        float M = pm.M(30.0f);
+        float f9 = (f2 - M) - oreVar2.c;
+        canvas.save();
+        canvas.translate(f9, (f4 - (oreVar2.h() / f5)) + pm.M(1.0f));
+        oreVar2.d(canvas);
+        canvas.restore();
+        float f10 = f2 + f3;
+        if (oreVar != null) {
+            canvas.save();
+            canvas.translate(f10 + M, (f4 - (oreVar.h() / f5)) + pm.M(1.0f));
+            oreVar.d(canvas);
+            canvas.restore();
+            f10 += M + oreVar.c;
+        }
+        float M2 = pm.M(12.0f) + (oreVar3.h() / f5) + f4;
+        canvas.drawRect(0.0f, M2, getMeasuredWidth(), 1.0f + M2, this.a);
+        this.d.rewind();
+        RectF rectF2 = pm.P;
+        float f11 = f3 / f5;
+        float f12 = measuredWidth + f11;
+        rectF2.set((measuredWidth - f11) - pm.M(4.0f), M2 - pm.M(4.0f), pm.M(4.0f) + f12, M2);
+        this.d.addRoundRect(rectF2, this.e, Path.Direction.CW);
+        canvas.drawPath(this.d, paint);
+        canvas.save();
+        float max = Math.max(pm.M(8.0f), f9);
+        matrix2.reset();
+        matrix2.postTranslate(Math.min(f2, max + pm.M(8.0f)), 0.0f);
+        this.r.setLocalMatrix(matrix2);
+        float min = Math.min(getMeasuredWidth() - pm.M(8.0f), f10);
+        matrix.reset();
+        matrix.postTranslate(Math.max(f12, min - pm.M(88.0f)), 0.0f);
+        this.s.setLocalMatrix(matrix);
+        canvas.drawRect(0.0f, 0.0f, measuredWidth, getMeasuredHeight(), this.w);
+        canvas.drawRect(measuredWidth, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.x);
+        canvas.restore();
+        canvas.restore();
+    }
+
+    @Override
+    public final void updateColors() {
+        Paint paint = this.c;
+        TextPaint textPaint = this.b;
+        TextPaint textPaint2 = this.a;
+        if (textPaint2 != null && textPaint != null && paint != null) {
+            int i = ave.ni;
+            textPaint2.setColor(ave.q1(0.8f, ave.v0(null, i, false)));
+            int i2 = ave.i6;
+            textPaint.setColor(ave.v0(null, i2, false));
+            paint.setColor(ave.v0(null, ave.Ci, false));
+            try {
+                wo woVar = this.I;
+                if (woVar != null) {
+                    woVar.u(ave.v0(null, ave.X5, false));
+                }
+                int q1 = ave.q1(0.8f, ave.v0(null, i, false));
+                ore oreVar = this.f;
+                if (oreVar != null) {
+                    oreVar.m(q1);
+                }
+                ore oreVar2 = this.h;
+                if (oreVar2 != null) {
+                    oreVar2.m(ave.v0(null, i2, false));
+                }
+                ore oreVar3 = this.n;
+                if (oreVar3 != null) {
+                    oreVar3.m(q1);
+                }
+            } catch (Exception e) {
+                qe4.g(e, true);
+            }
+            invalidate();
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.I && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

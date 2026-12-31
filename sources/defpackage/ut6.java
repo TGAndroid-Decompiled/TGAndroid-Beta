@@ -1,37 +1,17 @@
 package defpackage;
+public final class ut6 implements Runnable {
+    public final byte a;
+    public final cw6 b;
+    public final String c;
 
-import j$.util.Objects;
-public final class ut6 implements Comparable {
-    public final long a;
-    public final long b;
-    public final long c;
-
-    public ut6(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
+    public ut6(cw6 cw6Var, String str, byte b) {
+        this.a = b;
+        this.b = cw6Var;
+        this.c = str;
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        return Long.compare(this.a, ((ut6) obj).a);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof ut6)) {
-            return false;
-        }
-        ut6 ut6Var = (ut6) obj;
-        if (this.a == ut6Var.a && this.b == ut6Var.b && this.c == ut6Var.c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Long.valueOf(this.c));
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ut6.run():void");
     }
 }

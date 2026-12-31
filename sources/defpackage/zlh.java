@@ -1,19 +1,17 @@
 package defpackage;
-public abstract class zlh {
-    public static long a(double d) {
-        wyh.e("not a normal value", b(d));
-        int exponent = Math.getExponent(d);
-        long doubleToRawLongBits = Double.doubleToRawLongBits(d) & 4503599627370495L;
-        if (exponent == -1023) {
-            return doubleToRawLongBits << 1;
-        }
-        return doubleToRawLongBits | 4503599627370496L;
+public final class zlh implements lw7 {
+    public static final zlh a = new Object();
+
+    static {
+        emg.o(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, new rwg(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
     }
 
-    public static boolean b(double d) {
-        if (Math.getExponent(d) <= 1023) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
         }
-        return false;
+        throw new ClassCastException();
     }
 }

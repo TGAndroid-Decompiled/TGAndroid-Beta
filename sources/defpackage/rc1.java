@@ -1,16 +1,32 @@
 package defpackage;
 
-import android.animation.TimeInterpolator;
-public final class rc1 implements TimeInterpolator {
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
+public final class rc1 implements Runnable {
     public final byte a;
+    public final uc1 b;
+
+    public rc1(uc1 uc1Var, byte b) {
+        this.a = b;
+        this.b = uc1Var;
+    }
 
     @Override
-    public final float getInterpolation(float f) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        uc1 uc1Var = this.b;
+        switch (b) {
             case 0:
-                return ((((6.0f * f) - 15.0f) * f) + 10.0f) * f * f * f;
+                if (uc1Var.r1) {
+                    uc1Var.r1 = false;
+                    uc1Var.invalidate();
+                    return;
+                }
+                return;
             default:
-                return f;
+                Drawable[] drawableArr = PhotoViewer.m9;
+                uc1Var.setVisibility(8);
+                return;
         }
     }
 }

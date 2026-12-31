@@ -1,44 +1,118 @@
 package defpackage;
 
-import com.google.android.gms.tasks.CancellationTokenSource;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
+import java.io.ByteArrayInputStream;
 import java.io.Closeable;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
-public abstract class io7 implements Closeable, ga6 {
-    public static final r75 e = new r75("MobileVisionBase", "", (byte) 0);
-    public final AtomicBoolean a = new AtomicBoolean(false);
-    public final jq6 b;
-    public final CancellationTokenSource c;
-    public final Executor d;
+import java.io.IOException;
+import java.io.UnsupportedEncodingException;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.net.URLDecoder;
+import java.nio.charset.Charset;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import java.util.regex.Pattern;
+public abstract class io7 {
+    public static final Logger d;
+    public volatile ServerSocket a;
+    public Thread b;
+    public hh2 c;
 
-    public io7(jq6 jq6Var, Executor executor) {
-        this.b = jq6Var;
-        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-        this.c = cancellationTokenSource;
-        this.d = executor;
-        ((AtomicInteger) jq6Var.b).incrementAndGet();
-        jq6Var.a(executor, ohg.a, cancellationTokenSource.getToken()).addOnFailureListener(yji.f);
+    static {
+        Pattern.compile("([ |\t]*Content-Disposition[ |\t]*:)(.*)", 2);
+        Pattern.compile("([ |\t]*content-type[ |\t]*:)(.*)", 2);
+        Pattern.compile("[ |\t]*([a-zA-Z]*)[ |\t]*=[ |\t]*['|\"]([^\"^']*)['|\"]");
+        d = Logger.getLogger(io7.class.getName());
     }
 
-    @Override
-    @k28(x96.ON_DESTROY)
-    public synchronized void close() {
-        if (!this.a.getAndSet(true)) {
-            this.c.cancel();
-            this.b.t(this.d);
+    public static String a(String str) {
+        try {
+            return URLDecoder.decode(str, "UTF8");
+        } catch (UnsupportedEncodingException e) {
+            d.log(Level.WARNING, "Encoding not supported, ignored", (Throwable) e);
+            return null;
         }
     }
 
-    public final synchronized Task d(bx5 bx5Var) {
-        if (this.a.get()) {
-            return Tasks.forException(new eo7("This detector is already closed!", 14));
-        } else if (bx5Var.b >= 32 && bx5Var.c >= 32) {
-            return this.b.a(this.d, new sta(this, bx5Var), this.c.getToken());
+    public static go7 b(int i, String str, String str2) {
+        String str3;
+        byte[] bArr;
+        eo7 eo7Var = new eo7(str);
+        if (str2 == null) {
+            return new go7(i, str, new ByteArrayInputStream(new byte[0]), 0L);
+        }
+        String str4 = "US-ASCII";
+        String str5 = eo7Var.b;
+        if (str5 == null) {
+            str3 = "US-ASCII";
         } else {
-            return Tasks.forException(new eo7("InputImage width and height should be at least 32!", 3));
+            str3 = str5;
         }
+        try {
+            if (!Charset.forName(str3).newEncoder().canEncode(str2) && str5 == null) {
+                eo7Var = new eo7(str + "; charset=UTF-8");
+            }
+            String str6 = eo7Var.b;
+            if (str6 != null) {
+                str4 = str6;
+            }
+            bArr = str2.getBytes(str4);
+        } catch (UnsupportedEncodingException e) {
+            d.log(Level.SEVERE, "encoding problem, responding nothing", (Throwable) e);
+            bArr = new byte[0];
+        }
+        return new go7(i, eo7Var.a, new ByteArrayInputStream(bArr), bArr.length);
+    }
+
+    public static final void c(Object obj) {
+        if (obj != null) {
+            try {
+                if (obj instanceof Closeable) {
+                    ((Closeable) obj).close();
+                } else if (obj instanceof Socket) {
+                    ((Socket) obj).close();
+                } else if (obj instanceof ServerSocket) {
+                    ((ServerSocket) obj).close();
+                } else {
+                    throw new IllegalArgumentException("Unknown object to close");
+                }
+            } catch (IOException e) {
+                d.log(Level.SEVERE, "Could not close", (Throwable) e);
+            }
+        }
+    }
+
+    public static boolean f(go7 go7Var) {
+        String str = go7Var.b;
+        if (str != null) {
+            if (str.toLowerCase().contains("text/") || str.toLowerCase().contains("/json")) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public abstract go7 d(qz1 qz1Var);
+
+    public final void e() {
+        this.a = new ServerSocket();
+        this.a.setReuseAddress(true);
+        r6 r6Var = new r6(this);
+        Thread thread = new Thread(r6Var);
+        this.b = thread;
+        thread.setDaemon(true);
+        this.b.setName("NanoHttpd Main Listener");
+        this.b.start();
+        while (!r6Var.b && ((IOException) r6Var.c) == null) {
+            try {
+                Thread.sleep(10L);
+            } catch (Throwable unused) {
+            }
+        }
+        IOException iOException = (IOException) r6Var.c;
+        if (iOException == null) {
+            return;
+        }
+        throw iOException;
     }
 }

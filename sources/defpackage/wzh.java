@@ -1,14 +1,14 @@
 package defpackage;
-public abstract class wzh {
-    public static final bo9 a(Throwable th) {
-        th.getClass();
-        return new bo9(th);
-    }
 
-    public static final void b(Object obj) {
-        if (!(obj instanceof bo9)) {
-            return;
+import java.io.Closeable;
+import java.io.IOException;
+public abstract class wzh {
+    public static void a(Closeable closeable) {
+        if (closeable != null) {
+            try {
+                closeable.close();
+            } catch (IOException unused) {
+            }
         }
-        throw ((bo9) obj).a;
     }
 }

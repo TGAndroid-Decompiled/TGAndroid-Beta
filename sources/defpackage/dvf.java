@@ -1,12 +1,27 @@
 package defpackage;
-public final class dvf {
-    public final String a;
-    public final boolean b;
-    public final evf c;
 
-    public dvf(fvf fvfVar, String str, boolean z, evf evfVar) {
-        this.a = str;
-        this.b = z;
-        this.c = new evf(fvfVar, evfVar, evfVar.a, true);
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class dvf extends AnimatorListenerAdapter {
+    public final byte a;
+    public final evf b;
+
+    public dvf(evf evfVar, byte b) {
+        this.a = b;
+        this.b = evfVar;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        evf evfVar = this.b;
+        switch (b) {
+            case 0:
+                evfVar.b.setVisibility(8);
+                return;
+            default:
+                evfVar.c.setVisibility(8);
+                return;
+        }
     }
 }

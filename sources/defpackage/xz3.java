@@ -1,300 +1,408 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.PorterDuff;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.Window;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import org.telegram.messenger.Utilities;
-public final class xz3 extends FrameLayout {
-    public final byte a = 1;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public Object e;
-    public Object f;
-    public Object h;
-    public final Object n;
-    public final Object r;
-    public Object s;
-    public final Object w;
+import android.graphics.BitmapFactory;
+import java.nio.MappedByteBuffer;
+import java.util.zip.DataFormatException;
+import java.util.zip.Inflater;
+public final class xz3 {
+    public final MappedByteBuffer a;
+    public final int b;
+    public final int c;
+    public final Inflater d = new Inflater(true);
+    public final BitmapFactory.Options e = new BitmapFactory.Options();
+    public byte[] f = new byte[4096];
+    public final byte[] g = new byte[4608];
+    public final byte[] h = new byte[4096];
+    public final int[] i = new int[4096];
+    public final int[] j = new int[4096];
+    public final int[] k = new int[256];
+    public final byte[] l = new byte[1024];
+    public final int[] m = new int[8];
+    public final long[] n = new long[8];
+    public final byte[][] o = new byte[8];
+    public long p;
 
-    public xz3(voa voaVar, Activity activity, ule uleVar) {
-        super(activity);
-        this.w = voaVar;
-        LinearLayout linearLayout = new LinearLayout(activity);
-        this.b = linearLayout;
-        linearLayout.setOrientation(0);
-        linearLayout.setBackground(yle.Y(yle.u0(yle.c6, uleVar), 20, 20, 6, 6));
-        u0i.b(linearLayout, 0.02f, 1.2f);
-        addView(linearLayout, euh.d(-1, -1.0f, 119, 4.0f, 4.0f, 4.0f, 4.0f));
-        ImageView imageView = new ImageView(activity);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        ane.s(imageView, yle.ef, uleVar, PorterDuff.Mode.MULTIPLY);
-        linearLayout.addView(imageView, euh.r(40, 38, 51));
-        FrameLayout frameLayout = new FrameLayout(activity);
-        this.h = frameLayout;
-        linearLayout.addView(frameLayout, euh.t(-2, -1, 115, 6, 0, 0, 0));
-        this.n = new cg0[3];
-        for (int i = 2; i >= 0; i--) {
-            ((cg0[]) this.n)[i] = new cg0(activity);
-            ((cg0[]) this.n)[i].setRoundRadius(nm.M(6.0f));
-            ((cg0[]) this.n)[i].setVisibility(8);
-            int i2 = 32 - (i << 2);
-            ((FrameLayout) this.h).addView(((cg0[]) this.n)[i], euh.d(i2, i2, 19, i * 12, 0.0f, 0.0f, 0.0f));
-        }
-        cg0 cg0Var = new cg0(activity);
-        this.r = cg0Var;
-        cg0Var.setRoundRadius(nm.M(4.0f));
-        cg0Var.setVisibility(8);
-        ((LinearLayout) this.b).addView(cg0Var, euh.t(34, 34, 19, 6, 0, 0, 0));
-        FrameLayout frameLayout2 = new FrameLayout(activity);
-        ((LinearLayout) this.b).addView(frameLayout2, euh.p(0, -1, 1.0f, 119));
-        bwa bwaVar = new bwa(activity);
-        this.d = bwaVar;
-        bwaVar.setTextSize(14);
-        bwaVar.setTypeface(nm.o());
-        ane.W(bwaVar, yle.gf, uleVar);
-        frameLayout2.addView(bwaVar, euh.d(-1, 18.0f, 51, 8.0f, 2.0f, 8.0f, 0.0f));
-        bwa bwaVar2 = new bwa(activity);
-        this.e = bwaVar2;
-        bwaVar2.setTextSize(14);
-        int i3 = yle.Gl;
-        ane.W(bwaVar2, i3, uleVar);
-        frameLayout2.addView(bwaVar2, euh.d(-1, 18.0f, 51, 8.0f, 20.0f, 8.0f, 0.0f));
-        bwa bwaVar3 = new bwa(activity);
-        this.f = bwaVar3;
-        bwaVar3.setTextSize(14);
-        ane.W(bwaVar3, i3, uleVar);
-        bwaVar3.setAlpha(0.0f);
-        frameLayout2.addView(bwaVar3, euh.d(-1, 18.0f, 51, 8.0f, 20.0f, 8.0f, 0.0f));
-        ImageView imageView2 = new ImageView(activity);
-        this.s = imageView2;
-        imageView2.setScaleType(ImageView.ScaleType.CENTER);
-        imageView2.setImageResource(2131231509);
-        ane.s(imageView2, yle.Fl, uleVar, PorterDuff.Mode.MULTIPLY);
-        imageView2.setBackground(yle.d0(yle.u0(yle.c6, uleVar), 1, nm.M(18.0f)));
-        imageView2.setVisibility(8);
-        imageView2.setOnClickListener(new yka(this, (byte) 1));
-        ((LinearLayout) this.b).addView(imageView2, euh.t(36, 36, 21, 0, 0, 4, 0));
+    public xz3() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xz3.<init>():void");
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        float f2;
+    public static IllegalStateException a(String str) {
+        return new IllegalStateException("Damaged emoji.pack: ".concat(str));
+    }
+
+    public static int f(int i) {
+        return (i * 20) + 32;
+    }
+
+    public static int n(int i, int i2) {
+        int i3 = i & 63;
+        int i4 = i >>> 6;
+        if ((i2 & 1) != 0) {
+            i3 = 63 - i3;
+        }
+        if ((i2 & 2) != 0) {
+            i4 = 63 - i4;
+        }
+        if ((i2 & 4) != 0) {
+            return (i3 << 6) | i4;
+        }
+        return (i4 << 6) | i3;
+    }
+
+    public final Bitmap b(int i, int i2) {
+        Bitmap decodeByteArray = BitmapFactory.decodeByteArray(this.f, i, i2, this.e);
+        if (decodeByteArray != null) {
+            if (decodeByteArray.getWidth() == 64 && decodeByteArray.getHeight() == 64) {
+                return decodeByteArray;
+            }
+            decodeByteArray.recycle();
+            throw a("Unexpected bitmap dimensions");
+        }
+        throw a("Bitmap decoder rejected image");
+    }
+
+    public final void c(int r28, byte[] r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xz3.c(int, byte[]):void");
+    }
+
+    public final void d(int[] iArr, int i) {
+        Bitmap b;
         boolean z;
-        switch (this.a) {
-            case 0:
-                RectF rectF = (RectF) this.r;
-                Paint paint = (Paint) this.d;
-                Paint paint2 = (Paint) this.b;
-                int i = yle.b5;
-                w04 w04Var = (w04) this.w;
-                os1 os1Var = w04Var.o1;
-                paint2.setColor(yle.u0(i, w04Var.K0));
-                if (((Bitmap) this.e) == null) {
-                    f = 1.0f;
-                } else {
-                    f = 0.85f;
-                }
-                paint2.setAlpha((int) (f * 255.0f));
-                View[] viewPages = os1Var.getViewPages();
-                w04Var.w1 = 0.0f;
-                for (View view : viewPages) {
-                    if (view instanceof g04) {
-                        g04 g04Var = (g04) view;
-                        w04Var.w1 = (Utilities.i(1.0f - Math.abs(g04Var.getTranslationX() / g04Var.getMeasuredWidth()), 1.0f, 0.0f) * g04Var.b()) + w04Var.w1;
-                        if (g04Var.getVisibility() == 0) {
-                            g04Var.c();
-                        }
-                    }
-                }
-                sn snVar = (sn) this.n;
-                if (w04Var.w1 <= 0.0f) {
-                    f2 = 1.0f;
-                } else {
-                    f2 = 0.0f;
-                }
-                boolean z2 = false;
-                float f3 = snVar.f(false, f2);
-                float paddingTop = (w04Var.w1 + os1Var.getPaddingTop()) - nm.Y1(f3, nm.M(8.0f), os1Var.getPaddingTop());
-                RectF rectF2 = nm.P;
-                rectF2.set(w04Var.v0, paddingTop, getWidth() - w04Var.v0, nm.M(8.0f) + getHeight());
-                if (((Bitmap) this.e) != null) {
-                    ((Matrix) this.h).reset();
-                    ((Matrix) this.h).postScale(16.0f, 16.0f);
-                    ((Matrix) this.h).postTranslate(0.0f, -getY());
-                    ((BitmapShader) this.f).setLocalMatrix((Matrix) this.h);
-                    canvas.drawRoundRect(rectF2, nm.M(14.0f), nm.M(14.0f), (Paint) this.c);
-                }
-                if (rectF2.top < nm.m) {
+        int[] iArr2;
+        int i2;
+        int p;
+        int p2;
+        int i3;
+        int f = f(i);
+        MappedByteBuffer mappedByteBuffer = this.a;
+        int i4 = mappedByteBuffer.getInt(f + 4);
+        int o = o(f + 8);
+        int p3 = p(f + 16);
+        if (p3 != 2) {
+            int i5 = 3;
+            if (p3 != 3) {
+                byte[] bArr = this.h;
+                c(i, bArr);
+                int o2 = o(f + 14);
+                int i6 = f + 18;
+                int p4 = p(i6) & 127;
+                int i7 = o2 * p4;
+                if ((p(i6) & 128) != 0) {
                     z = true;
                 } else {
                     z = false;
                 }
-                Boolean bool = (Boolean) this.s;
-                if (bool == null || bool.booleanValue() != z) {
-                    this.s = Boolean.valueOf(z);
-                    Window window = w04Var.getWindow();
-                    if (z && nm.B(paint2.getColor()) >= 0.721f) {
-                        z2 = true;
+                if (z) {
+                    int j = j(f) - 2;
+                    l(i4 + 2, j);
+                    if ((p(f + 19) & 1) != 0) {
+                        i3 = ((i7 * 7) + 7) / 8;
+                    } else {
+                        i3 = i7;
                     }
-                    nm.s3(window, z2);
+                    i(j, i3);
                 }
-                float f4 = 1.0f - f3;
-                canvas.drawRoundRect(rectF2, nm.M(14.0f) * f4, nm.M(14.0f) * f4, paint2);
-                rectF.set((getWidth() - nm.M(36.0f)) / 2.0f, nm.M(9.66f) + paddingTop, (nm.M(36.0f) + getWidth()) / 2.0f, paddingTop + nm.M(13.66f));
-                paint.setColor(1367573379);
-                paint.setAlpha((int) (f4 * 81.0f));
-                canvas.drawRoundRect(rectF, nm.M(4.0f), nm.M(4.0f), paint);
-                canvas.save();
-                canvas.clipRect(rectF2);
-                super.dispatchDraw(canvas);
-                canvas.restore();
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                if (motionEvent.getAction() == 0) {
-                    float y = motionEvent.getY();
-                    w04 w04Var = (w04) this.w;
-                    if (y < w04Var.w1) {
-                        w04Var.dismiss();
-                        return true;
+                int p5 = p(f + 19) & 1;
+                byte[] bArr2 = this.g;
+                byte[] bArr3 = this.l;
+                if (p5 != 0) {
+                    int i8 = 0;
+                    while (i8 < i7) {
+                        int i9 = i8 * 7;
+                        int i10 = i9 & 7;
+                        int i11 = i9 >>> i5;
+                        if (z) {
+                            p = bArr2[i11] & 255;
+                        } else {
+                            p = p(i4 + i11);
+                        }
+                        int i12 = p >>> i10;
+                        if (i10 > 1) {
+                            if (z) {
+                                p2 = bArr2[i11 + 1] & 255;
+                            } else {
+                                p2 = p(i11 + i4 + 1);
+                            }
+                            i12 |= p2 << (8 - i10);
+                        }
+                        int i13 = i12 & 127;
+                        bArr3[i8] = (byte) ((i13 << 1) | (i13 >>> 6));
+                        i8++;
+                        i5 = 3;
+                    }
+                } else if (z) {
+                    System.arraycopy(bArr2, 0, bArr3, 0, i7);
+                } else {
+                    for (int i14 = 0; i14 < i7; i14++) {
+                        bArr3[i14] = mappedByteBuffer.get(i4 + i14);
                     }
                 }
-                return super.dispatchTouchEvent(motionEvent);
-            default:
-                return super.dispatchTouchEvent(motionEvent);
+                int i15 = 0;
+                int i16 = 0;
+                while (true) {
+                    iArr2 = this.k;
+                    if (i15 >= o2) {
+                        break;
+                    }
+                    if (p4 == 0) {
+                        iArr2[i15] = (65793 * i15) | (-16777216);
+                    } else if (p4 == 1) {
+                        iArr2[i15] = ((bArr3[i16] & 255) * 65793) | (-16777216);
+                        i16++;
+                    } else {
+                        int i17 = bArr3[i16] & 255;
+                        int i18 = bArr3[i16 + 1] & 255;
+                        int i19 = i16 + 3;
+                        int i20 = bArr3[i16 + 2] & 255;
+                        if (p4 == 4) {
+                            i16 += 4;
+                            i2 = bArr3[i19] & 255;
+                        } else {
+                            i16 = i19;
+                            i2 = 255;
+                        }
+                        iArr2[i15] = (i2 << 24) | (i17 << 16) | (i18 << 8) | i20;
+                    }
+                    i15++;
+                }
+                for (int i21 = 0; i21 < 4096; i21++) {
+                    int i22 = bArr[i21] & 255;
+                    if (i22 < o2) {
+                        iArr[i21] = iArr2[i22];
+                    } else {
+                        throw a("Palette index out of range");
+                    }
+                }
+                return;
+            }
         }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 0:
-                super.onDetachedFromWindow();
-                Bitmap bitmap = (Bitmap) this.e;
+        l(i4, o);
+        BitmapFactory.Options options = this.e;
+        options.inPremultiplied = false;
+        Bitmap bitmap = null;
+        try {
+            if (p3 == 2) {
+                b = e(20, o);
+            } else {
+                b = b(20, o);
+            }
+            Bitmap bitmap2 = b;
+            try {
+                bitmap2.getPixels(iArr, 0, 64, 0, 0, 64, 64);
+                options.inPremultiplied = true;
+                bitmap2.recycle();
+            } catch (Throwable th) {
+                th = th;
+                bitmap = bitmap2;
+                options.inPremultiplied = true;
                 if (bitmap != null) {
                     bitmap.recycle();
                 }
-                ((Paint) this.c).setShader(null);
-                return;
-            default:
-                super.onDetachedFromWindow();
-                return;
+                throw th;
+            }
+        } catch (Throwable th2) {
+            th = th2;
         }
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                super.onLayout(z, i, i2, i3, i4);
-                w04 w04Var = (w04) this.w;
-                if (((Bitmap) this.e) == null) {
-                    ule uleVar = w04Var.K0;
-                    if (uleVar == null) {
-                        if (!yle.I.o()) {
-                            return;
-                        }
-                    } else if (!uleVar.a()) {
-                        return;
-                    }
-                    if (w04Var.v1 != null && apa.o() > 0 && !tuh.f()) {
-                        Point point = nm.q;
-                        Bitmap createBitmap = Bitmap.createBitmap(point.x / 16, point.y / 16, Bitmap.Config.ARGB_8888);
-                        ((qlb) w04Var.v1.b).Q(16.0f, createBitmap);
-                        Utilities.stackBlurBitmap(createBitmap, 8);
-                        this.e = createBitmap;
-                        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                        BitmapShader bitmapShader = new BitmapShader((Bitmap) this.e, tileMode, tileMode);
-                        this.f = bitmapShader;
-                        ((Paint) this.c).setShader(bitmapShader);
-                        Matrix matrix = (Matrix) this.h;
-                        if (matrix == null) {
-                            matrix = new Matrix();
-                            this.h = matrix;
-                        }
-                        matrix.postScale(16.0f, 16.0f);
-                        ((BitmapShader) this.f).setLocalMatrix((Matrix) this.h);
-                        invalidate();
-                        return;
-                    }
-                    return;
+    public final Bitmap e(int i, int i2) {
+        int i3 = i - 20;
+        int i4 = i2 & 1;
+        k(i3, 1179011410);
+        k(i - 16, i2 + 12 + i4);
+        k(i - 12, 1346520407);
+        k(i - 8, 1278758998);
+        k(i - 4, i2);
+        if (i4 != 0) {
+            this.f[i + i2] = 0;
+        }
+        return b(i3, i2 + 20 + i4);
+    }
+
+    public final int g(int i, int i2, int i3) {
+        int i4 = i3 - 1;
+        while (i2 <= i4) {
+            int i5 = (i2 + i4) >>> 1;
+            int o = o(f(i5));
+            if (o < i) {
+                i2 = i5 + 1;
+            } else if (o > i) {
+                i4 = i5 - 1;
+            } else {
+                return i5;
+            }
+        }
+        return -1;
+    }
+
+    public final synchronized Bitmap h(int i, int i2) {
+        int i3;
+        Bitmap b;
+        int i4 = 0;
+        if (i >= 0 && i <= 15 && i2 >= 0 && i2 < 4096) {
+            i3 = g((i << 12) + i2, 0, this.c);
+        } else {
+            i3 = -1;
+        }
+        if (i3 < 0) {
+            return null;
+        }
+        int o = o(f(i3) + 2);
+        if (o == 65535) {
+            int[] iArr = this.i;
+            int f = f(i3);
+            int i5 = this.a.getInt(f + 4);
+            int o2 = o(f + 8);
+            int p = p(f + 16);
+            if (p != 2 && p != 3) {
+                d(iArr, i3);
+                b = Bitmap.createBitmap(iArr, 64, 64, Bitmap.Config.ARGB_8888);
+            } else {
+                l(i5, o2);
+                if (p == 2) {
+                    b = e(20, o2);
+                } else {
+                    b = b(20, o2);
                 }
-                return;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                return;
+            }
+            return b;
+        }
+        d(this.j, i3);
+        d(this.i, g(o, this.c, this.b));
+        while (true) {
+            int[] iArr2 = this.j;
+            if (i4 < 4096) {
+                int i6 = iArr2[i4];
+                iArr2[i4] = (i6 & 16777215) | (((((i6 >>> 24) * (this.i[i4] & 255)) + 127) / 255) << 24);
+                i4++;
+            } else {
+                return Bitmap.createBitmap(iArr2, 64, 64, Bitmap.Config.ARGB_8888);
+            }
         }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                int size = View.MeasureSpec.getSize(i);
-                int size2 = View.MeasureSpec.getSize(i2);
-                float min = Math.min(size2 * 0.45f, (nm.M(350.0f) / 0.55f) * 0.45f);
-                w04 w04Var = (w04) this.w;
-                w04Var.q1 = min;
-                os1 os1Var = w04Var.o1;
-                os1Var.setPadding(0, nm.m, 0, 0);
-                os1Var.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
-                v04 v04Var = w04Var.p1;
-                if (v04Var != null) {
-                    v04Var.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), 0);
+    public final void i(int i, int i2) {
+        Inflater inflater = this.d;
+        inflater.reset();
+        inflater.setInput(this.f, 20, i);
+        int i3 = 0;
+        while (i3 < i2) {
+            try {
+                int inflate = inflater.inflate(this.g, i3, i2 - i3);
+                if (inflate != 0) {
+                    i3 += inflate;
+                } else {
+                    throw a("Truncated DEFLATE stream");
                 }
-                setMeasuredDimension(size, size2);
+            } catch (DataFormatException e) {
+                lq3.e("Damaged EPK3 DEFLATE stream", e);
                 return;
-            default:
-                super.onMeasure(i, i2);
-                return;
+            }
+        }
+        if (!inflater.finished() && (inflater.inflate(this.h, 0, 1) != 0 || !inflater.finished())) {
+            throw a("Oversized DEFLATE stream");
+        }
+        if (inflater.getRemaining() == 0) {
+            return;
+        }
+        throw a("Trailing DEFLATE bytes");
+    }
+
+    public final int j(int i) {
+        int i2;
+        int i3 = i + 18;
+        if ((p(i3) & 128) != 0) {
+            int i4 = i + 8;
+            if (o(i4) >= 3) {
+                int o = o(this.a.getInt(i + 4));
+                if (o != 0 && (i2 = o + 2) <= o(i4)) {
+                    return i2;
+                }
+                throw a("Invalid compressed palette");
+            }
+            throw a("Truncated compressed palette");
+        }
+        int o2 = o(i + 14) * (p(i3) & 127);
+        if ((p(i + 19) & 1) != 0) {
+            return ((o2 * 7) + 7) / 8;
+        }
+        return o2;
+    }
+
+    public final void k(int i, int i2) {
+        byte[] bArr = this.f;
+        bArr[i] = (byte) i2;
+        bArr[i + 1] = (byte) (i2 >>> 8);
+        bArr[i + 2] = (byte) (i2 >>> 16);
+        bArr[i + 3] = (byte) (i2 >>> 24);
+    }
+
+    public final void l(int i, int i2) {
+        byte[] bArr = this.f;
+        int i3 = i2 + 21;
+        if (bArr.length < i3) {
+            int length = bArr.length;
+            while (length < i3) {
+                length <<= 1;
+            }
+            this.f = new byte[length];
+        }
+        MappedByteBuffer mappedByteBuffer = this.a;
+        mappedByteBuffer.position(i);
+        mappedByteBuffer.get(this.f, 20, i2);
+    }
+
+    public final byte[] m(int i) {
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            long[] jArr = this.n;
+            byte[][] bArr = this.o;
+            int[] iArr = this.m;
+            if (i2 < 8) {
+                if (iArr[i2] == i) {
+                    long j = this.p + 1;
+                    this.p = j;
+                    jArr[i2] = j;
+                    return bArr[i2];
+                }
+                if (jArr[i2] < jArr[i3]) {
+                    i3 = i2;
+                }
+                i2++;
+            } else {
+                if (bArr[i3] == null) {
+                    bArr[i3] = new byte[4096];
+                }
+                iArr[i3] = -1;
+                c(i, bArr[i3]);
+                iArr[i3] = i;
+                long j2 = this.p + 1;
+                this.p = j2;
+                jArr[i3] = j2;
+                return bArr[i3];
+            }
         }
     }
 
-    @Override
-    public final void setTranslationY(float f) {
-        switch (this.a) {
-            case 0:
-                super.setTranslationY(f);
-                invalidate();
-                return;
-            default:
-                super.setTranslationY(f);
-                return;
-        }
+    public final int o(int i) {
+        return this.a.getShort(i) & 65535;
     }
 
-    public xz3(w04 w04Var, Context context) {
-        super(context);
-        this.w = w04Var;
-        this.b = new Paint(1);
-        this.c = new Paint(3);
-        this.d = new Paint(1);
-        this.n = new sn(this, 0L, 250L, i63.h);
-        this.r = new RectF();
+    public final int p(int i) {
+        return this.a.get(i) & 255;
+    }
+
+    public final void q(int i, int i2) {
+        if (i < this.b && i != i2) {
+            int f = f(i);
+            if (p(f + 16) <= 1 && p(f + 17) == 0 && o(f + 10) == 65535 && o(f + 12) == 65535) {
+                return;
+            }
+            qf6.o("EPK3 dependency chains are forbidden");
+            return;
+        }
+        qf6.o("Invalid root reference");
     }
 }

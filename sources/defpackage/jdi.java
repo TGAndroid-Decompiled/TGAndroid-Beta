@@ -1,50 +1,14 @@
 package defpackage;
 
-import android.os.Bundle;
+import android.content.ComponentName;
+import android.content.ServiceConnection;
 import android.os.IBinder;
-import android.os.IInterface;
-public final class jdi extends q75 {
+public final class jdi implements ServiceConnection {
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.fido.fido2.internal.regular.IFido2AppService");
-        if (queryLocalInterface instanceof kii) {
-            return (kii) queryLocalInterface;
-        }
-        return new kii(iBinder, "com.google.android.gms.fido.fido2.internal.regular.IFido2AppService");
+    public final void onServiceDisconnected(ComponentName componentName) {
     }
 
     @Override
-    public final tc4[] f() {
-        return new tc4[]{hkg.b, hkg.a};
-    }
-
-    @Override
-    public final Bundle h() {
-        Bundle bundle = new Bundle();
-        bundle.putString("FIDO2_ACTION_START_SERVICE", "com.google.android.gms.fido.fido2.regular.START");
-        return bundle;
-    }
-
-    @Override
-    public final int i() {
-        return 13000000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.fido.fido2.internal.regular.IFido2AppService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.fido.fido2.regular.START";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
     }
 }

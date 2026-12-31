@@ -1,146 +1,114 @@
 package defpackage;
 
-import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
-import android.database.sqlite.SQLiteDatabaseLockedException;
-import android.os.SystemClock;
-import android.util.Base64;
-import j$.util.Objects;
-import java.io.Closeable;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Iterator;
-public final class a2a implements Closeable {
-    public static final w64 f = new w64("proto");
-    public final g4a a;
-    public final jl2 b;
-    public final jl2 c;
-    public final ub0 d;
-    public final e79 e;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.SecretMediaViewer;
+public final class a2a extends FrameLayout {
+    public static final int H = 0;
+    public final Paint a;
+    public final Paint b;
+    public final RectF c;
+    public final xze d;
+    public boolean e;
+    public long f;
+    public long h;
+    public final a79 n;
+    public final TextPaint r;
+    public StaticLayout s;
+    public float w;
+    public float x;
+    public final SecretMediaViewer y;
 
-    public a2a(jl2 jl2Var, jl2 jl2Var2, ub0 ub0Var, g4a g4aVar, e79 e79Var) {
-        this.a = g4aVar;
-        this.b = jl2Var;
-        this.c = jl2Var2;
-        this.d = ub0Var;
-        this.e = e79Var;
+    public a2a(SecretMediaViewer secretMediaViewer, Activity activity) {
+        super(activity);
+        this.y = secretMediaViewer;
+        this.c = new RectF();
+        this.d = new xze();
+        this.r = new TextPaint(1);
+        setWillNotDraw(false);
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setStrokeWidth(pm.M(1.5f));
+        paint.setColor(-1644826);
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint.setStrokeCap(cap);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        Paint paint2 = new Paint(1);
+        this.a = paint2;
+        paint2.setStyle(style);
+        paint2.setStrokeCap(cap);
+        paint2.setColor(-1644826);
+        paint2.setStrokeWidth(pm.M(2.0f));
+        new Paint(1).setColor(2130706432);
+        a79 a79Var = new a79(2131624021, pm.M(16.0f), pm.M(16.0f));
+        this.n = a79Var;
+        a79Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        a79Var.N(this);
+        a79Var.start();
     }
 
-    public static Long b(SQLiteDatabase sQLiteDatabase, vc0 vc0Var) {
-        Long valueOf;
-        StringBuilder sb = new StringBuilder("backend_name = ? and priority = ?");
-        ArrayList arrayList = new ArrayList(Arrays.asList(vc0Var.a, String.valueOf(xw8.a(vc0Var.c))));
-        byte[] bArr = vc0Var.b;
-        if (bArr != null) {
-            sb.append(" and extras = ?");
-            arrayList.add(Base64.encodeToString(bArr, 0));
-        } else {
-            sb.append(" and extras is null");
-        }
-        Cursor query = sQLiteDatabase.query("transport_contexts", new String[]{"_id"}, sb.toString(), (String[]) arrayList.toArray(new String[0]), null, null, null);
-        try {
-            if (!query.moveToNext()) {
-                valueOf = null;
-            } else {
-                valueOf = Long.valueOf(query.getLong(0));
-            }
-            return valueOf;
-        } finally {
-            query.close();
-        }
-    }
-
-    public static String j(Iterable iterable) {
-        StringBuilder sb = new StringBuilder("(");
-        Iterator it = iterable.iterator();
-        while (it.hasNext()) {
-            sb.append(((ic0) it.next()).a);
-            if (it.hasNext()) {
-                sb.append(',');
-            }
-        }
-        sb.append(')');
-        return sb.toString();
-    }
-
-    public static Object l(Cursor cursor, y1a y1aVar) {
-        try {
-            return y1aVar.apply(cursor);
-        } finally {
-            cursor.close();
-        }
-    }
-
-    public final SQLiteDatabase a() {
-        g4a g4aVar = this.a;
-        Objects.requireNonNull(g4aVar);
-        jl2 jl2Var = this.c;
-        long f2 = jl2Var.f();
-        while (true) {
-            try {
-                return g4aVar.getWritableDatabase();
-            } catch (SQLiteDatabaseLockedException e) {
-                if (jl2Var.f() < this.d.c + f2) {
-                    SystemClock.sleep(50L);
+    @Override
+    public final void onDraw(Canvas canvas) {
+        SecretMediaViewer secretMediaViewer;
+        float max;
+        z77 z77Var = this.y.j0;
+        if (z77Var != null) {
+            fac facVar = z77Var.k;
+            if (facVar.destroyTime != 0 || facVar.ttl == Integer.MAX_VALUE) {
+                if (this.f == 0) {
+                    max = 1.0f;
                 } else {
-                    throw new RuntimeException("Timed out while trying to open db.", e);
+                    max = ((float) Math.max(0L, this.f - (System.currentTimeMillis() + (ConnectionsManager.getInstance(secretMediaViewer.a).getTimeDifference() * 1000)))) / (((float) this.h) * 1000.0f);
                 }
+                boolean z = this.e;
+                Paint paint = this.b;
+                Paint paint2 = this.a;
+                RectF rectF = this.c;
+                if (z) {
+                    canvas.save();
+                    loa.r(this.x, 2.0f, rectF.centerY(), rectF.centerX() - (this.w / 2.0f), canvas);
+                    this.s.draw(canvas);
+                    canvas.restore();
+                    canvas.drawArc(rectF, 90.0f, 180.0f, false, paint2);
+                    float f = 19.285715f;
+                    for (int i = 0; i < 5; i++) {
+                        canvas.drawArc(rectF, f + 270.0f, 12.857143f, false, paint2);
+                        f += 32.14286f;
+                    }
+                    this.d.a(0.0f, 1.0f, canvas, paint, rectF);
+                } else {
+                    float centerX = rectF.centerX();
+                    float centerY = rectF.centerY() - pm.M(1.0f);
+                    float M = pm.M(8.0f);
+                    a79 a79Var = this.n;
+                    a79Var.setBounds((int) (centerX - M), (int) (centerY - M), (int) (centerX + M), (int) (centerY + M));
+                    a79Var.draw(canvas);
+                    float f2 = max * (-360.0f);
+                    canvas.drawArc(rectF, -90.0f, f2, false, paint2);
+                    this.d.a(f2, 1.0f, canvas, paint, rectF);
+                }
+                invalidate();
             }
         }
     }
 
     @Override
-    public final void close() {
-        this.a.close();
-    }
-
-    public final Object d(y1a y1aVar) {
-        SQLiteDatabase a = a();
-        a.beginTransaction();
-        try {
-            Object apply = y1aVar.apply(a);
-            a.setTransactionSuccessful();
-            return apply;
-        } finally {
-            a.endTransaction();
-        }
-    }
-
-    public final ArrayList e(SQLiteDatabase sQLiteDatabase, vc0 vc0Var, int i) {
-        ArrayList arrayList = new ArrayList();
-        Long b = b(sQLiteDatabase, vc0Var);
-        if (b == null) {
-            return arrayList;
-        }
-        l(sQLiteDatabase.query("events", new String[]{"_id", "transport_name", "timestamp_ms", "uptime_ms", "payload_encoding", "payload", "code", "inline", "product_id", "pseudonymous_id", "experiment_ids_clear_blob", "experiment_ids_encrypted_blob"}, "context_id = ?", new String[]{b.toString()}, null, null, null, String.valueOf(i)), new ue8(this, arrayList, vc0Var, (byte) 9));
-        return arrayList;
-    }
-
-    public final void f(long j, tl6 tl6Var, String str) {
-        d(new hu0(str, tl6Var, j, (byte) 8));
-    }
-
-    public final Object i(frb frbVar) {
-        SQLiteDatabase a = a();
-        jl2 jl2Var = this.c;
-        long f2 = jl2Var.f();
-        while (true) {
-            try {
-                a.beginTransaction();
-                try {
-                    Object h = frbVar.h();
-                    a.setTransactionSuccessful();
-                    return h;
-                } finally {
-                    a.endTransaction();
-                }
-            } catch (SQLiteDatabaseLockedException e) {
-                if (jl2Var.f() < this.d.c + f2) {
-                    SystemClock.sleep(50L);
-                } else {
-                    throw new RuntimeException("Timed out while trying to acquire the lock.", e);
-                }
-            }
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        float measuredWidth = getMeasuredWidth() - pm.M(35.0f);
+        float measuredHeight = getMeasuredHeight() / 2.0f;
+        float O = pm.O(10.5f);
+        this.c.set(measuredWidth - O, measuredHeight - O, measuredWidth + O, O + measuredHeight);
+        setPivotX(measuredWidth);
+        setPivotY(measuredHeight);
     }
 }

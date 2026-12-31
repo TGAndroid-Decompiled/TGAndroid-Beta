@@ -1,22 +1,33 @@
 package defpackage;
-public final class iva {
-    public static final iva a;
-    public static final iva b;
-    public static final iva[] c;
+public final class iva implements Runnable {
+    public final byte a;
+    public final d0b b;
+    public final nxc c;
 
-    static {
-        ?? r0 = new Enum("GLASS", 0);
-        a = r0;
-        ?? r1 = new Enum("ACCENT", 1);
-        b = r1;
-        c = new iva[]{r0, r1};
+    public iva(d0b d0bVar, nxc nxcVar, byte b) {
+        this.a = b;
+        this.b = d0bVar;
+        this.c = nxcVar;
     }
 
-    public static iva valueOf(String str) {
-        return (iva) Enum.valueOf(iva.class, str);
-    }
-
-    public static iva[] values() {
-        return (iva[]) c.clone();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        nxc nxcVar = this.c;
+        d0b d0bVar = this.b;
+        switch (b) {
+            case 0:
+                if (d0bVar instanceof kh9) {
+                    ((kh9) d0bVar).t(nxcVar);
+                    return;
+                }
+                return;
+            default:
+                if (d0bVar instanceof kh9) {
+                    ((kh9) d0bVar).t(nxcVar);
+                    return;
+                }
+                return;
+        }
     }
 }

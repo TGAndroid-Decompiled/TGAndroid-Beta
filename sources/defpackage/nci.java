@@ -1,57 +1,27 @@
 package defpackage;
+
+import android.content.Context;
+import android.widget.TextView;
 public abstract class nci {
-    public static String a(noh nohVar) {
-        StringBuilder sb = new StringBuilder(nohVar.g());
-        for (int i = 0; i < nohVar.g(); i++) {
-            byte c = nohVar.c(i);
-            if (c != 34) {
-                if (c != 39) {
-                    if (c != 92) {
-                        switch (c) {
-                            case 7:
-                                sb.append("\\a");
-                                continue;
-                            case 8:
-                                sb.append("\\b");
-                                continue;
-                            case 9:
-                                sb.append("\\t");
-                                continue;
-                            case 10:
-                                sb.append("\\n");
-                                continue;
-                            case 11:
-                                sb.append("\\v");
-                                continue;
-                            case 12:
-                                sb.append("\\f");
-                                continue;
-                            case 13:
-                                sb.append("\\r");
-                                continue;
-                            default:
-                                if (c >= 32 && c <= 126) {
-                                    sb.append((char) c);
-                                    continue;
-                                } else {
-                                    sb.append('\\');
-                                    sb.append((char) (((c >>> 6) & 3) + 48));
-                                    sb.append((char) (((c >>> 3) & 7) + 48));
-                                    sb.append((char) ((c & 7) + 48));
-                                    break;
-                                }
-                                break;
-                        }
-                    } else {
-                        sb.append("\\\\");
-                    }
-                } else {
-                    sb.append("\\'");
-                }
-            } else {
-                sb.append("\\\"");
-            }
+    public static aa6 a(Context context, float f, int i, boolean z, wue wueVar) {
+        int i2 = ave.Rc;
+        aa6 aa6Var = new aa6(context, null);
+        aa6Var.setTextSize(1, f);
+        bwe.X(aa6Var, i, wueVar);
+        bwe.G(aa6Var, i2, wueVar);
+        if (z) {
+            aa6Var.setTypeface(pm.o());
         }
-        return sb.toString();
+        return aa6Var;
+    }
+
+    public static TextView b(Context context, float f, int i, boolean z, wue wueVar) {
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, f);
+        bwe.X(textView, i, wueVar);
+        if (z) {
+            textView.setTypeface(pm.o());
+        }
+        return textView;
     }
 }

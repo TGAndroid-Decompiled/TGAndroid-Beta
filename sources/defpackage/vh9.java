@@ -1,3 +1,3 @@
 package defpackage;
-public interface vh9 {
+public final class vh9 extends Exception {
 }

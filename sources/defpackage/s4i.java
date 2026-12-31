@@ -1,43 +1,56 @@
 package defpackage;
 
-import android.content.Context;
+import j$.util.DesugarCollections;
 import java.util.ArrayList;
-public final class s4i extends a43 {
-    public final byte b;
-
-    public s4i(byte b) {
-        super((byte) 4);
-        this.b = b;
-    }
+import java.util.Collections;
+import java.util.List;
+public final class s4i extends i4i {
+    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
 
     @Override
-    public final Object a(Object obj) {
-        switch (this.b) {
-            case 0:
-                b2i b2iVar = (b2i) obj;
-                do7 c = do7.c();
-                return new n3i(c.b(), (ssa) c.a(ssa.class), new u2i(do7.c().b(), b2iVar), b2iVar.a);
-            case 1:
-                do7 c2 = do7.c();
-                return new a7i(c2.b(), (ssa) c2.a(ssa.class), new r6i(do7.c().b(), (e6i) obj));
-            case 2:
-                do7 c3 = do7.c();
-                return new v9i(c3.b(), (ssa) c3.a(ssa.class), new j9i(do7.c().b(), (c9i) obj));
-            case 3:
-                do7 c4 = do7.c();
-                Context b = do7.c().b();
-                ArrayList arrayList = new ArrayList();
-                ((eii) obj).getClass();
-                Object obj2 = new Object();
-                k71 k71Var = k71.e;
-                h4f.b(b);
-                h4f.a().c(k71Var);
-                k71.d.contains(new w64("json"));
-                arrayList.add(obj2);
-                return new bji(c4.b(), (ssa) c4.a(ssa.class));
-            default:
-                do7 c5 = do7.c();
-                return new mki(c5.b(), (ssa) c5.a(ssa.class), new hki(do7.c().b(), (aki) obj));
+    public final void a(w0i w0iVar, w0i w0iVar2, long j) {
+        ArrayList arrayList;
+        List list = (List) rdi.l(w0iVar2, j);
+        int size = list.size();
+        List list2 = (List) rdi.l(w0iVar, j);
+        if (list2.isEmpty()) {
+            if (list2 instanceof n4i) {
+                list2 = new y3i(size);
+            } else if ((list2 instanceof h9i) && (list2 instanceof u2i)) {
+                list2 = ((u2i) list2).zza(size);
+            } else {
+                list2 = new ArrayList(size);
+            }
+            rdi.d(j, w0iVar, list2);
+        } else {
+            if (c.isAssignableFrom(list2.getClass())) {
+                ArrayList arrayList2 = new ArrayList(list2.size() + size);
+                arrayList2.addAll(list2);
+                rdi.d(j, w0iVar, arrayList2);
+                arrayList = arrayList2;
+            } else if (list2 instanceof cdi) {
+                cdi cdiVar = (cdi) list2;
+                List y3iVar = new y3i(cdiVar.a.size() + size);
+                y3iVar.addAll(cdiVar);
+                rdi.d(j, w0iVar, y3iVar);
+                arrayList = y3iVar;
+            } else if ((list2 instanceof h9i) && (list2 instanceof u2i)) {
+                u2i u2iVar = (u2i) list2;
+                if (!u2iVar.zza()) {
+                    list2 = u2iVar.zza(list2.size() + size);
+                    rdi.d(j, w0iVar, list2);
+                }
+            }
+            list2 = arrayList;
         }
+        int size2 = list2.size();
+        int size3 = list.size();
+        if (size2 > 0 && size3 > 0) {
+            list2.addAll(list);
+        }
+        if (size2 > 0) {
+            list = list2;
+        }
+        rdi.d(j, w0iVar, list);
     }
 }

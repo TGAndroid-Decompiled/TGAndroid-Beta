@@ -1,44 +1,17 @@
 package defpackage;
-public final class auh extends a8h {
-    private static final auh zzb;
-    private int zzd;
-    private y8h zze = kgh.e;
-    private String zzf = "";
-    private boolean zzg;
+public final class auh implements lw7 {
+    public static final auh a = new Object();
 
     static {
-        auh auhVar = new auh();
-        zzb = auhVar;
-        a8h.k(auh.class, auhVar);
-    }
-
-    public static void n(auh auhVar, boolean z) {
-        auhVar.zzd |= 2;
-        auhVar.zzg = z;
-    }
-
-    public static auh o() {
-        return zzb;
+        emg.o(emg.j(yxg.class, new rwg(1)));
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new c6h(zzb);
-                }
-                return new auh();
-            }
-            return new qgh(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001b\u0002ဈ\u0000\u0003ဇ\u0001", new Object[]{"zzd", "zze", qth.class, "zzf", "zzg"});
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

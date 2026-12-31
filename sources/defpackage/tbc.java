@@ -2,22 +2,30 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public class tbc extends sbc {
+import org.telegram.tgnet.TLObject;
+public class tbc extends gac {
+    public long stars;
+
     @Override
     public final String getName() {
-        return "inputUser";
+        return "messageActionGiveawayLaunch";
     }
 
     @Override
     public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.user_id = inputSerializedData.readInt64(z);
-        this.access_hash = inputSerializedData.readInt64(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.stars = inputSerializedData.readInt64(z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-233744186);
-        outputSerializedData.writeInt64(this.user_id);
-        outputSerializedData.writeInt64(this.access_hash);
+        outputSerializedData.writeInt32(-1475391004);
+        outputSerializedData.writeInt32(this.flags);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt64(this.stars);
+        }
     }
 }

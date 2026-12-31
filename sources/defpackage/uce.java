@@ -4,25 +4,32 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 public final class uce extends TLMethod {
-    public TLRPC.TL_inputStickerSetItem new_sticker;
-    public y5c sticker;
+    public k1c file;
+    public int media_count;
+    public h4c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.messages_StickerSet.TLdeserialize(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (375566091 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (ind) TLObject.TLdeserialize("messages.historyImport", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "stickers.replaceSticker";
+        return "messages.initHistoryImport";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1184253338);
-        this.sticker.serializeToStream(outputSerializedData);
-        this.new_sticker.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(873008187);
+        this.peer.serializeToStream(outputSerializedData);
+        this.file.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.media_count);
     }
 }

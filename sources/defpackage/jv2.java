@@ -1,55 +1,23 @@
 package defpackage;
-public final class jv2 extends iv2 implements g9a {
-    public final long i;
-    public final long j;
 
-    public jv2(long j, long j2, int i, int i2, boolean z, boolean z2, long j3) {
-        super(j, j2, i, i2, z, z2);
-        this.i = j3;
-        this.j = j == -1 ? -1L : j;
+import java.io.Serializable;
+public final class jv2 implements Runnable {
+    public final byte a;
+    public final byte b;
+    public final Object c;
+    public final Object d;
+    public final Serializable e;
+
+    public jv2(Object obj, Object obj2, int i, Serializable serializable, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = i;
+        this.e = serializable;
     }
 
     @Override
-    public final long a() {
-        return this.j;
-    }
-
-    @Override
-    public final long b(long j) {
-        return ((Math.max(0L, j - this.b) << 3) * 1000000) / this.e;
-    }
-
-    @Override
-    public final long c() {
-        return this.b;
-    }
-
-    @Override
-    public final a9a f(long j) {
-        long j2 = this.i;
-        if (j2 != -9223372036854775807L && j >= j2) {
-            long j3 = this.j;
-            if (j3 != -1) {
-                long j4 = this.c;
-                long j5 = this.b;
-                d9a d9aVar = new d9a(Math.max(0L, j2 - (((Math.max(0L, (j4 + j5) - j5) << 3) * 1000000) / this.e)), Math.max(j5, j3 - j4));
-                return new a9a(d9aVar, d9aVar);
-            }
-        }
-        return super.f(j);
-    }
-
-    @Override
-    public final int g() {
-        return this.e;
-    }
-
-    @Override
-    public final long h() {
-        long j = this.i;
-        if (j != -9223372036854775807L) {
-            return j;
-        }
-        return this.f;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jv2.run():void");
     }
 }

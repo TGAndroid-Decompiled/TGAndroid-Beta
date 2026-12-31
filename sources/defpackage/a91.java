@@ -1,29 +1,20 @@
 package defpackage;
 
-import android.view.View;
-public final class a91 implements qg9 {
-    public final ch9 a;
-    public final b91 b;
+import android.content.Context;
+public final class a91 extends mia {
+    public final v81 p0;
+    public final b91 q0;
 
-    public a91(b91 b91Var, ch9 ch9Var) {
-        this.b = b91Var;
-        this.a = ch9Var;
+    public a91(b91 b91Var, Context context, v81 v81Var) {
+        super(0, null, context);
+        this.q0 = b91Var;
+        this.p0 = v81Var;
     }
 
     @Override
-    public final void f(int i, View view) {
-        q91 q91Var = this.b.f;
-        ch9 ch9Var = this.a;
-        c91 c91Var = (c91) ch9Var.getAdapter();
-        j91 j91Var = (j91) c91Var.e.get(i);
-        if (view instanceof qsa) {
-            int i2 = q91.K;
-            q91Var.c(j91Var, (l91) c91Var, ch9Var);
-            return;
-        }
-        f91 f91Var = q91Var.J;
-        if (f91Var != null) {
-            f91Var.a(j91Var.c, j91Var.d, false);
-        }
+    public final void a() {
+        e91 e91Var = this.q0.n;
+        v81 v81Var = this.p0;
+        e91Var.b((k81) v81Var.getTag(), v81Var);
     }
 }

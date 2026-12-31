@@ -1,32 +1,57 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class gcd extends TLObject {
-    public ArrayList<bxb> chats;
-    public ArrayList<xnc> urls;
-    public ArrayList<k2d> users;
+public final class gcd extends dcd {
+    public pbd action;
 
     @Override
     public final String getName() {
-        return "help.recentMeUrls";
+        return "walletTransactionPeerOnchainGift";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.urls = Vector.deserialize(inputSerializedData, new u9d((byte) 14), z);
-        this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
-        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
+        TLObject tLObject;
+        int readInt32 = inputSerializedData.readInt32(z);
+        switch (readInt32) {
+            case -1710739570:
+                tLObject = new TLObject();
+                break;
+            case -978823956:
+                tLObject = new TLObject();
+                break;
+            case -628781360:
+                tLObject = new TLObject();
+                break;
+            case -451948018:
+                tLObject = new TLObject();
+                break;
+            case -187298232:
+                tLObject = new TLObject();
+                break;
+            case -114117331:
+                tLObject = new TLObject();
+                break;
+            case 1208637885:
+                tLObject = new TLObject();
+                break;
+            case 1707653005:
+                tLObject = new TLObject();
+                break;
+            default:
+                tLObject = null;
+                break;
+        }
+        pbd pbdVar = (pbd) TLObject.TLdeserialize("WalletOnchainGiftAction", tLObject, inputSerializedData, readInt32, z);
+        this.action = pbdVar;
+        this.address = nz7.a(pbdVar);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(235081943);
-        Vector.serialize(outputSerializedData, this.urls);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(1257549816);
+        this.action.serializeToStream(outputSerializedData);
     }
 }

@@ -1,4 +1,11 @@
 package defpackage;
-public interface qq5 {
-    void c(int i);
+
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class qq5 {
+    public TLRPC.Document a;
+    public String b;
+    public ArrayList c;
+    public ArrayList d;
+    public boolean e;
 }

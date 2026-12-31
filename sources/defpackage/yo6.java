@@ -1,63 +1,65 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.drawable.BitmapDrawable;
-import android.view.ViewGroup;
-import org.telegram.messenger.Utilities;
-public final class yo6 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final zo6 b;
+import java.util.AbstractMap;
+import java.util.Collection;
+import java.util.Map;
+import java.util.Set;
+public final class yo6 extends AbstractMap {
+    public final Map a;
+    public final q56 b;
 
-    public yo6(zo6 zo6Var, byte b) {
-        this.a = b;
-        this.b = zo6Var;
+    public yo6(Map map, q56 q56Var) {
+        map.getClass();
+        this.a = map;
+        this.b = q56Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        zo6 zo6Var = this.b;
-        switch (b) {
-            case 0:
-                if (nm.E1()) {
-                    zo6Var.h.requestFocus();
-                    return;
-                }
-                return;
-            default:
-                if (zo6Var.getParent() instanceof ViewGroup) {
-                    ((ViewGroup) zo6Var.getParent()).removeView(zo6Var);
-                }
-                zo6Var.c.setVisibility(0);
-                return;
-        }
+    public final void clear() {
+        this.a.clear();
     }
 
     @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                zo6 zo6Var = this.b;
-                zo6Var.c.setVisibility(8);
-                int measuredWidth = (int) (zo6Var.b.getMeasuredWidth() / 10.0f);
-                int measuredHeight = (int) (zo6Var.b.getMeasuredHeight() / 10.0f);
-                Bitmap createBitmap = Bitmap.createBitmap(measuredWidth, measuredHeight, Bitmap.Config.ARGB_8888);
-                Canvas canvas = new Canvas(createBitmap);
-                canvas.scale(0.1f, 0.1f);
-                canvas.drawColor(yle.v0(null, yle.X5, false));
-                zo6Var.b.draw(canvas);
-                Utilities.stackBlurBitmap(createBitmap, Math.max(8, Math.max(measuredWidth, measuredHeight) / 150));
-                zo6Var.d.setBackground(new BitmapDrawable(zo6Var.getContext().getResources(), createBitmap));
-                zo6Var.d.setAlpha(0.0f);
-                zo6Var.d.setVisibility(0);
-                zo6Var.b.addView(zo6Var);
-                return;
-            default:
-                super.onAnimationStart(animator);
-                return;
+    public final boolean containsKey(Object obj) {
+        return this.a.containsKey(obj);
+    }
+
+    @Override
+    public final Set entrySet() {
+        return new d3(this, (byte) 1);
+    }
+
+    @Override
+    public final Object get(Object obj) {
+        Map map = this.a;
+        Object obj2 = map.get(obj);
+        if (obj2 == null && !map.containsKey(obj)) {
+            return null;
         }
+        return this.b.l(obj, obj2);
+    }
+
+    @Override
+    public final Set keySet() {
+        return this.a.keySet();
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        Map map = this.a;
+        if (map.containsKey(obj)) {
+            return this.b.l(obj, map.remove(obj));
+        }
+        return null;
+    }
+
+    @Override
+    public final int size() {
+        return this.a.size();
+    }
+
+    @Override
+    public final Collection values() {
+        return new r3((AbstractMap) this, (byte) 3);
     }
 }

@@ -1,18 +1,27 @@
 package defpackage;
-public final class the {
-    public pj9 a;
-    public boolean b;
-    public tc4[] c;
-    public char d;
 
-    public final n8g a() {
-        boolean z;
-        if (this.a != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        ryh.a("execute parameter required", z);
-        return new n8g(this, this.c, this.b, this.d);
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class the extends TLMethod {
+    public ArrayList<y5c> stargift = new ArrayList<>();
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return uqd.a(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "payments.getSavedStarGift";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1269456634);
+        Vector.serialize(outputSerializedData, this.stargift);
     }
 }

@@ -1,8 +1,42 @@
 package defpackage;
-public abstract class t23 extends Exception {
-    public static final int a = 0;
 
-    public t23(java.lang.CharSequence r1, java.lang.String r2) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t23.<init>(java.lang.CharSequence, java.lang.String):void");
+import android.os.Bundle;
+import android.os.ResultReceiver;
+public final class t23 {
+    public static e13 a(String str, String str2) {
+        if (lv5.a(str, "CREATE_CANCELED")) {
+            return new c13(str2);
+        }
+        if (lv5.a(str, "CREATE_INTERRUPTED")) {
+            return new g13(str2);
+        }
+        return new d13(str2, (byte) 2);
+    }
+
+    public static by4 b(String str, String str2) {
+        if (str != null) {
+            int hashCode = str.hashCode();
+            if (hashCode != -1567968963) {
+                if (hashCode != -154594663) {
+                    if (hashCode == 1996705159 && str.equals("GET_NO_CREDENTIALS")) {
+                        return new as7(str2);
+                    }
+                } else if (str.equals("GET_INTERRUPTED")) {
+                    return new cy4(str2);
+                }
+            } else if (str.equals("GET_CANCELED_TAG")) {
+                return new yx4(str2);
+            }
+        }
+        return new ay4(str2, (byte) 2);
+    }
+
+    public static void c(ResultReceiver resultReceiver, String str, String str2) {
+        resultReceiver.getClass();
+        Bundle bundle = new Bundle();
+        bundle.putBoolean("FAILURE_RESPONSE", true);
+        bundle.putString("EXCEPTION_TYPE", str);
+        bundle.putString("EXCEPTION_MESSAGE", str2);
+        resultReceiver.send(Integer.MAX_VALUE, bundle);
     }
 }

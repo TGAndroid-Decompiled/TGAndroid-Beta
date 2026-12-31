@@ -1,22 +1,23 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public abstract class ded extends TLObject {
-    public static ded a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != 1155883043) {
-            if (i != 1508266805) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.params = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (ded) TLObject.TLdeserialize("messages.EmojiGameInfo", tLObject, inputSerializedData, i, z);
+import org.telegram.tgnet.OutputSerializedData;
+public final class ded extends ced {
+    public String email;
+
+    @Override
+    public final String getName() {
+        return "account.emailVerified";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.email = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(731303195);
+        outputSerializedData.writeString(this.email);
     }
 }

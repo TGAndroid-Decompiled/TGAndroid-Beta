@@ -1,23 +1,35 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class d9e extends TLMethod {
+    public h4c peer;
+
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new akd((byte) 25));
+        TLObject tLObject;
+        if (-1231326505 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.admins = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (pld) TLObject.TLdeserialize("messages.chatAdminsWithInvites", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "payments.getStarsGiveawayOptions";
+        return "messages.getAdminsWithInvites";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1122042562);
+        outputSerializedData.writeInt32(958457583);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

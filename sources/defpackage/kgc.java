@@ -1,40 +1,42 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class kgc extends aec {
-    public ukc boost_peer;
-    public int giveaway_msg_id;
-    public long stars;
-    public String transaction_id;
-    public boolean unclaimed;
+import org.telegram.tgnet.Vector;
+public final class kgc extends mfc {
+    public ArrayList<m1d> completions = new ArrayList<>();
+    public q1d todo;
 
     @Override
     public final String getName() {
-        return "messageActionPrizeStars";
+        return "messageMediaToDo";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        q1d q1dVar;
+        this.flags = inputSerializedData.readInt32(z);
         int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.unclaimed = TLObject.hasFlag(readInt32, 1);
-        this.stars = inputSerializedData.readInt64(z);
-        this.transaction_id = inputSerializedData.readString(z);
-        this.boost_peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.giveaway_msg_id = inputSerializedData.readInt32(z);
+        if (1236871718 != readInt32) {
+            q1dVar = null;
+        } else {
+            q1dVar = new q1d();
+        }
+        this.todo = (q1d) TLObject.TLdeserialize("todoList", q1dVar, inputSerializedData, readInt32, z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.completions = Vector.deserialize(inputSerializedData, new nkb((byte) 28), z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1341372510);
-        int flag = TLObject.setFlag(this.flags, 1, this.unclaimed);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.stars);
-        outputSerializedData.writeString(this.transaction_id);
-        this.boost_peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.giveaway_msg_id);
+        outputSerializedData.writeInt32(-1974226924);
+        outputSerializedData.writeInt32(this.flags);
+        this.todo.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            Vector.serialize(outputSerializedData, this.completions);
+        }
     }
 }

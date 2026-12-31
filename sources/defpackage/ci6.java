@@ -1,30 +1,21 @@
 package defpackage;
-public final class ci6 implements di6 {
-    public final ei6 a;
-    public final gi6 b;
+public enum ci6 implements n19 {
+    REASON_UNKNOWN(0),
+    MESSAGE_TOO_OLD(1),
+    CACHE_FULL(2),
+    PAYLOAD_TOO_BIG(3),
+    MAX_RETRIES_REACHED(4),
+    INVALID_PAYLOD(5),
+    SERVER_ERROR(6);
+    
+    public final byte a;
 
-    public ci6(ei6 ei6Var, gi6 gi6Var) {
-        this.a = ei6Var;
-        this.b = gi6Var;
+    ci6(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(String str) {
-        ei6 ei6Var = this.a;
-        if (str == null) {
-            ei6Var.n = true;
-            if (ei6Var.r) {
-                nm.r(ei6Var);
-            }
-            ei6Var.r = false;
-            this.b.b(null);
-            return;
-        }
-        ei6Var.a(str, true);
-    }
-
-    @Override
-    public final void b(String str) {
-        this.a.a(str, false);
+    public final int a() {
+        return this.a;
     }
 }

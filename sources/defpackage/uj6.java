@@ -1,176 +1,202 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Intent;
-import android.graphics.PorterDuff;
-import android.location.Location;
-import android.net.Uri;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.ImageView;
+import android.graphics.drawable.Drawable;
+import android.os.Environment;
+import android.os.Looper;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.File;
+import org.telegram.messenger.CallReceiver;
+import org.telegram.messenger.MediaController;
 import org.telegram.messenger.a;
-public final class uj6 implements oq5, eq5, re, qq5, ni0 {
+import org.telegram.messenger.voip.OpusDred;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class uj6 implements Runnable {
     public final byte a;
-    public final lk6 b;
 
-    public uj6(lk6 lk6Var, byte b) {
-        this.a = b;
-        this.b = lk6Var;
+    public uj6(xs8 xs8Var, Long l) {
+        this.a = (byte) 17;
     }
 
     @Override
-    public final boolean a(MotionEvent motionEvent, n85 n85Var) {
-        MotionEvent motionEvent2;
-        Location location;
-        byte b = this.a;
-        lk6 lk6Var = this.b;
-        switch (b) {
+    public final void run() {
+        j41 b0;
+        e R;
+        switch (this.a) {
             case 0:
-                lk6Var.L0();
-                if (lk6Var.N != 0.0f) {
-                    motionEvent = MotionEvent.obtain(motionEvent);
-                    motionEvent.offsetLocation(0.0f, (-lk6Var.N) / 2.0f);
-                    motionEvent2 = motionEvent;
-                } else {
-                    motionEvent2 = null;
+                return;
+            case 1:
+                CallReceiver.a();
+                return;
+            case 2:
+                CallReceiver.a();
+                return;
+            case 3:
+                Looper myLooper = Looper.myLooper();
+                if (myLooper != null) {
+                    myLooper.quit();
+                    return;
                 }
-                boolean booleanValue = n85Var.a(motionEvent).booleanValue();
-                if (motionEvent2 != null) {
-                    motionEvent2.recycle();
-                }
-                return booleanValue;
-            default:
-                if (lk6Var.M0 == null && lk6Var.K0 == null) {
-                    if (motionEvent.getAction() == 0) {
-                        AnimatorSet animatorSet = lk6Var.v0;
-                        if (animatorSet != null) {
-                            animatorSet.cancel();
-                        }
-                        AnimatorSet animatorSet2 = new AnimatorSet();
-                        lk6Var.v0 = animatorSet2;
-                        animatorSet2.setDuration(200L);
-                        lk6Var.v0.playTogether(ObjectAnimator.ofFloat(lk6Var.X, View.TRANSLATION_Y, lk6Var.E0 - nm.M(10.0f)));
-                        lk6Var.v0.start();
-                    } else if (motionEvent.getAction() == 1) {
-                        AnimatorSet animatorSet3 = lk6Var.v0;
-                        if (animatorSet3 != null) {
-                            animatorSet3.cancel();
-                        }
-                        lk6Var.N = 0.0f;
-                        AnimatorSet animatorSet4 = new AnimatorSet();
-                        lk6Var.v0 = animatorSet4;
-                        animatorSet4.setDuration(200L);
-                        lk6Var.v0.playTogether(ObjectAnimator.ofFloat(lk6Var.X, View.TRANSLATION_Y, lk6Var.E0));
-                        lk6Var.v0.start();
-                        lk6Var.T.H();
-                    }
-                    if (motionEvent.getAction() == 2) {
-                        if (!lk6Var.N0) {
-                            ImageView imageView = lk6Var.a;
-                            int i = yle.dj;
-                            ane.s(imageView, i, lk6Var.getResourceProvider(), PorterDuff.Mode.MULTIPLY);
-                            lk6Var.a.setTag(Integer.valueOf(i));
-                            lk6Var.N0 = true;
-                        }
-                        k85 k85Var = lk6Var.I;
-                        if (k85Var != null && (location = lk6Var.D0) != null) {
-                            location.setLatitude(((pq5) k85Var.d().b).a);
-                            lk6Var.D0.setLongitude(((pq5) lk6Var.I.d().b).b);
-                        }
-                        lk6Var.T.L(lk6Var.D0);
-                    }
-                }
-                return n85Var.a(motionEvent).booleanValue();
-        }
-    }
-
-    @Override
-    public final void b() {
-        lk6 lk6Var = this.b;
-        lk6Var.z0 = false;
-        lk6Var.W0();
-    }
-
-    @Override
-    public final void c(int i) {
-        View childAt;
-        ci9 W;
-        int M;
-        lk6 lk6Var = this.b;
-        byte b = lk6Var.Q0;
-        if (i == 1) {
-            lk6Var.t0 = -1L;
-            if (lk6Var.u0) {
-                lk6Var.u0 = false;
-                lk6Var.Z0();
-            }
-            if (!lk6Var.Q) {
-                if ((b == 0 || b == 1) && lk6Var.U.getChildCount() > 0 && (childAt = lk6Var.U.getChildAt(0)) != null) {
-                    ov ovVar = lk6Var.U;
-                    View I = ovVar.I(childAt);
-                    if (I == null) {
-                        W = null;
-                    } else {
-                        W = ovVar.W(I);
-                    }
-                    if (W != null && W.b() == 0) {
-                        if (b == 0) {
-                            M = 0;
-                        } else {
-                            M = nm.M(66.0f);
-                        }
-                        int top = childAt.getTop();
-                        if (top < (-M)) {
-                            m25 d = lk6Var.I.d();
-                            lk6Var.L = ((jbi) a.j()).newCameraUpdateLatLngZoom((pq5) d.b, d.a);
-                            lk6Var.U.C0(0, top + M, null);
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    @Override
-    public final void onLocationChanged(Location location) {
-        if (location == null) {
-            return;
-        }
-        lk6 lk6Var = this.b;
-        lk6Var.M0(location);
-        lk6Var.getLocationController().n(location, lk6Var.o0);
-        lk6Var.o0 = false;
-    }
-
-    @Override
-    public final void u(ze zeVar, int i) {
-        byte b = this.a;
-        lk6 lk6Var = this.b;
-        switch (b) {
+                return;
             case 4:
-                if (lk6Var.getParentActivity() != null) {
-                    try {
-                        Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                        intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                        lk6Var.getParentActivity().startActivity(intent);
-                        return;
-                    } catch (Exception e) {
-                        ug4.g(e, true);
-                        return;
-                    }
+                ConcurrentHashMap concurrentHashMap = MediaController.N1;
+                cx4.a().b(0);
+                return;
+            case 5:
+                try {
+                    bna.o(a.b);
+                    return;
+                } catch (Exception e) {
+                    qe4.g(e, true);
+                    return;
+                }
+            case 6:
+                ws7.e().k(322, new Object[0]);
+                return;
+            case 7:
+                ave.B(false);
+                return;
+            case 8:
+                j41.Y().N(rf6.M0(2131745390, null), rf6.M0(2131751028, null)).j();
+                return;
+            case 9:
+                j41.Y().N(rf6.M0(2131745390, null), rf6.M0(2131751028, null)).j();
+                return;
+            case 10:
+                ws7.e().k(264, new Object[0]);
+                return;
+            case 11:
+                c41 t = uy7.h().t(rf6.M0(2131749422, null), null);
+                t.u = true;
+                t.j();
+                return;
+            case 12:
+                OpusDred.downloadEnded();
+                return;
+            case 13:
+                y18.c();
+                return;
+            case 14:
+                Looper myLooper2 = Looper.myLooper();
+                if (myLooper2 != null) {
+                    myLooper2.quit();
+                    return;
                 }
                 return;
-            default:
-                if (lk6Var.getParentActivity() != null) {
-                    try {
-                        lk6Var.getParentActivity().startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
-                        return;
-                    } catch (Exception unused) {
+            case 15:
+                return;
+            case 16:
+                Drawable[] drawableArr = PhotoViewer.m9;
+                return;
+            case 17:
+                throw null;
+            case 18:
+                throw null;
+            case 19:
+                j41.Y().N(rf6.M0(2131745390, null), rf6.M0(2131751028, null)).j();
+                return;
+            case 20:
+                i15.c1(false, null);
+                return;
+            case 21:
+                e T = LaunchActivity.T();
+                if (T != null && (b0 = j41.b0(T)) != null) {
+                    c41 I = b0.I(2131624110, rf6.M0(2131745751, null), rf6.M0(2131745714, null));
+                    I.j = 5000;
+                    I.j();
+                    return;
+                }
+                return;
+            case 22:
+                return;
+            case 23:
+                iv9.n();
+                return;
+            case 24:
+                ws7.e().k(177, new Object[0]);
+                return;
+            case 25:
+                return;
+            case 26:
+                e R2 = LaunchActivity.R();
+                if (R2 != 0) {
+                    ?? obj = new Object();
+                    obj.a = true;
+                    R2.showAsSheet(new PremiumPreviewFragment(0, "noncontacts"), obj);
+                    return;
+                }
+                return;
+            case 27:
+                oia.z();
+                return;
+            case 28:
+                try {
+                    File file = new File(Environment.getExternalStorageDirectory(), "Telegram");
+                    File file2 = new File(file, "Telegram Images");
+                    file2.mkdir();
+                    File file3 = new File(file, "Telegram Video");
+                    file3.mkdir();
+                    if (!n21.b) {
+                        if (file2.isDirectory()) {
+                            new File(file2, ".nomedia").delete();
+                        }
+                        if (file3.isDirectory()) {
+                            new File(file3, ".nomedia").delete();
+                            return;
+                        }
                         return;
                     }
+                    if (file2.isDirectory()) {
+                        pm.H(new File(file2, ".nomedia"));
+                    }
+                    if (file3.isDirectory()) {
+                        pm.H(new File(file3, ".nomedia"));
+                        return;
+                    }
+                    return;
+                } catch (Throwable th) {
+                    qe4.g(th, true);
+                    return;
+                }
+            default:
+                if (!oia.a && (R = LaunchActivity.R()) != null && R.getParentActivity() != null) {
+                    oia.c0 = null;
+                    oia.z();
+                    sq5.z().e(new ud((byte) 10));
+                    oia.a = true;
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(R.getParentActivity());
+                    alertDialog$Builder.a.V = rf6.M0(2131745367, null);
+                    alertDialog$Builder.a.W = rf6.M0(2131745366, null);
+                    alertDialog$Builder.j(rf6.M0(2131751278, null), new qba((byte) 7));
+                    bf bfVar = alertDialog$Builder.a;
+                    bfVar.setCanceledOnTouchOutside(false);
+                    bfVar.show();
+                    return;
                 }
                 return;
         }
+    }
+
+    public uj6(byte b) {
+        this.a = b;
+    }
+
+    public uj6(Object obj, byte b) {
+        this.a = b;
+    }
+
+    private final void a() {
+    }
+
+    private final void b() {
+    }
+
+    private final void c() {
+    }
+
+    private final void d() {
     }
 }

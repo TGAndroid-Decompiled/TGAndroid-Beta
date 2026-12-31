@@ -1,23 +1,39 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class wzg extends c4 {
-    public static final Parcelable.Creator<wzg> CREATOR = new pvg((byte) 20);
-    public final int a;
-    public final String b;
+import java.io.Serializable;
+public final class wzg extends yyg implements Serializable {
+    public final yyg a;
 
-    public wzg(int i, String str) {
-        this.a = i;
-        this.b = str;
+    public wzg(yyg yygVar) {
+        this.a = yygVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        n0i.l(parcel, 3, this.b);
-        n0i.s(parcel, r);
+    public final yyg a() {
+        return this.a;
+    }
+
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj2, obj);
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof wzg) {
+            return this.a.equals(((wzg) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return -this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString().concat(".reverse()");
     }
 }

@@ -1,31 +1,36 @@
 package defpackage;
-public final class yh5 implements Runnable {
-    public final byte a;
-    public final zh5 b;
 
-    public yh5(zh5 zh5Var, byte b) {
+import java.util.LinkedHashMap;
+public final class yh5 implements er3 {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+
+    public yh5(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = zh5Var;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        zh5 zh5Var = this.b;
-        switch (b) {
+    public final void dispose() {
+        switch (this.a) {
             case 0:
-                int width = zh5Var.getWidth();
-                int height = zh5Var.getHeight();
-                if (zh5Var.w && !zh5Var.y && width > 0 && height > 0 && !zh5Var.a.isEmpty() && zh5Var.I > 0.0f && zh5Var.b() && Math.abs(Math.log((width / height) / zh5Var.I)) > 0.06d) {
-                    zh5Var.f(true);
-                    return;
-                }
+                ((zh5) this.b).c.removeCallbacks((rze) this.c);
                 return;
             default:
-                if (zh5Var.y) {
-                    zh5Var.g();
-                    zh5Var.post(new yh5(zh5Var, (byte) 0));
-                    return;
+                String str = (String) this.b;
+                om7 om7Var = (om7) this.c;
+                synchronized (pm7.b) {
+                    LinkedHashMap linkedHashMap = pm7.c;
+                    pm7 pm7Var = (pm7) linkedHashMap.get(str);
+                    if (pm7Var != null) {
+                        pm7Var.a.remove(om7Var);
+                        if (pm7Var.a.isEmpty()) {
+                            linkedHashMap.remove(str);
+                            pm7Var.stopWatching();
+                        }
+                    }
                 }
                 return;
         }

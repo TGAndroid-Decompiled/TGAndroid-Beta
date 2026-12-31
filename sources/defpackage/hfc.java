@@ -2,37 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class hfc extends aec {
-    public String transaction_id;
+public final class hfc extends gfc {
+    public mfc media;
 
     @Override
     public final String getName() {
-        return "messageActionGiftTon";
+        return "messageExtendedMedia";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.currency = inputSerializedData.readString(z);
-        this.amount = inputSerializedData.readInt64(z);
-        this.cryptoCurrency = inputSerializedData.readString(z);
-        this.cryptoAmount = inputSerializedData.readInt64(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.transaction_id = inputSerializedData.readString(z);
-        }
+        this.media = mfc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1465661799);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeString(this.currency);
-        outputSerializedData.writeInt64(this.amount);
-        outputSerializedData.writeString(this.cryptoCurrency);
-        outputSerializedData.writeInt64(this.cryptoAmount);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.transaction_id);
-        }
+        outputSerializedData.writeInt32(-297296796);
+        this.media.serializeToStream(outputSerializedData);
     }
 }

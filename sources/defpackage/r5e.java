@@ -1,44 +1,31 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class r5e extends TLMethod {
-    public NativeByteBuffer data;
     private int flags;
-    public a6c peer;
-    public long random_id;
-    public boolean silent;
+    public h4c id;
+    public boolean my_stories_from;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ogd.a(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final void freeResources() {
-        NativeByteBuffer nativeByteBuffer;
-        if (!this.disableFree && (nativeByteBuffer = this.data) != null) {
-            nativeByteBuffer.reuse();
-            this.data = null;
-        }
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "messages.sendEncrypted";
+        return "contacts.unblock";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1157265941);
-        int flag = TLObject.setFlag(this.flags, 1, this.silent);
+        outputSerializedData.writeInt32(-1252994264);
+        int flag = TLObject.setFlag(this.flags, 1, this.my_stories_from);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.random_id);
-        outputSerializedData.writeByteBuffer(this.data);
+        this.id.serializeToStream(outputSerializedData);
     }
 }

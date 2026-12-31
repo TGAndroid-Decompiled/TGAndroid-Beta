@@ -1,12 +1,14 @@
 package defpackage;
-public final class aq8 {
-    public final long a;
-    public final int b;
-    public final long c;
-
-    public aq8(long j, int i, long j2) {
-        this.a = j;
-        this.b = i;
-        this.c = j2;
+public final class aq8 extends kr8 {
+    @Override
+    public final void setOffset(float f) {
+        boolean z;
+        if (f == 0.0f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        setAutoPlayEnabled(z);
+        super.setOffset(f);
     }
 }

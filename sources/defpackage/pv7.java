@@ -1,103 +1,47 @@
 package defpackage;
+public final class pv7 implements t06 {
+    public final t06 a;
+    public final ica b;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class pv7 implements RequestDelegate {
-    public final byte a;
-    public final int b;
-    public final ubf c;
-
-    public pv7(int i, ubf ubfVar, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = ubfVar;
+    public pv7(t06 t06Var) {
+        t06Var.getClass();
+        this.a = t06Var;
+        this.b = new ica(t06Var.d());
     }
 
     @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final ubf ubfVar = this.c;
-        final int i = this.b;
-        switch (b) {
-            case 0:
-                nm.h3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        d3c d3cVar;
-                        boolean z;
-                        byte b2 = r4;
-                        ubf ubfVar2 = ubfVar;
-                        int i2 = i;
-                        TLObject tLObject2 = tLObject;
-                        switch (b2) {
-                            case 0:
-                                if (tLObject2 instanceof qad) {
-                                    d3cVar = rv7.p((qad) tLObject2);
-                                } else {
-                                    d3cVar = null;
-                                }
-                                rv7.a(i2, d3cVar);
-                                if (d3cVar != null) {
-                                    z = true;
-                                } else {
-                                    z = false;
-                                }
-                                ubfVar2.a(Boolean.valueOf(z));
-                                return;
-                            default:
-                                boolean z2 = tLObject2 instanceof d3c;
-                                if (z2) {
-                                    rv7.a(i2, (d3c) tLObject2);
-                                }
-                                if (ubfVar2 != null) {
-                                    ubfVar2.a(Boolean.valueOf(z2));
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-                return;
-            default:
-                nm.h3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        d3c d3cVar;
-                        boolean z;
-                        byte b2 = r4;
-                        ubf ubfVar2 = ubfVar;
-                        int i2 = i;
-                        TLObject tLObject2 = tLObject;
-                        switch (b2) {
-                            case 0:
-                                if (tLObject2 instanceof qad) {
-                                    d3cVar = rv7.p((qad) tLObject2);
-                                } else {
-                                    d3cVar = null;
-                                }
-                                rv7.a(i2, d3cVar);
-                                if (d3cVar != null) {
-                                    z = true;
-                                } else {
-                                    z = false;
-                                }
-                                ubfVar2.a(Boolean.valueOf(z));
-                                return;
-                            default:
-                                boolean z2 = tLObject2 instanceof d3c;
-                                if (z2) {
-                                    rv7.a(i2, (d3c) tLObject2);
-                                }
-                                if (ubfVar2 != null) {
-                                    ubfVar2.a(Boolean.valueOf(z2));
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-                return;
+    public final void b(y40 y40Var, Object obj) {
+        if (obj != null) {
+            y40Var.j(this.a, obj);
+        } else {
+            y40Var.g();
         }
+    }
+
+    @Override
+    public final Object c(nti ntiVar) {
+        if (ntiVar.i()) {
+            return ntiVar.l(this.a);
+        }
+        return null;
+    }
+
+    @Override
+    public final hca d() {
+        return this.b;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && pv7.class == obj.getClass() && lv5.a(this.a, ((pv7) obj).a)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

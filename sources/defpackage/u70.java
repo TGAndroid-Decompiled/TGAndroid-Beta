@@ -1,14 +1,10 @@
 package defpackage;
-public final class u70 implements s08 {
+public final class u70 implements lw7 {
     public static final u70 a = new Object();
-    public static final lf4 b = lf4.c("key");
-    public static final lf4 c = lf4.c("value");
+    public static final hd4 b = hd4.c("trigger");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        z03 z03Var = (z03) obj;
-        t08 t08Var = (t08) obj2;
-        t08Var.a(b, ((ja0) z03Var).a);
-        t08Var.a(c, ((ja0) z03Var).b);
+        ((mw7) obj2).e(b, ((ia0) ((nz2) obj)).a);
     }
 }

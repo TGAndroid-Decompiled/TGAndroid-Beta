@@ -1,70 +1,107 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.List;
-public final class on7 {
-    public final mn7[] a;
-    public final long b;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+import sun.misc.Unsafe;
+public final class on7 extends f8a implements mn7 {
+    public static final AtomicReferenceFieldUpdater h = AtomicReferenceFieldUpdater.newUpdater(on7.class, Object.class, "owner$volatile");
+    public static final long i = jy.a.objectFieldOffset(on7.class.getDeclaredField("owner$volatile"));
+    private volatile Object owner$volatile = ipg.a;
 
-    public on7(List list) {
-        this((mn7[]) list.toArray(new mn7[0]));
+    public final boolean c() {
+        if (Math.max(jy.a.getIntVolatile(this, f8a.e), 0) != 0) {
+            return false;
+        }
+        return true;
     }
 
-    public final on7 a(mn7... mn7VarArr) {
-        if (mn7VarArr.length == 0) {
-            return this;
-        }
-        String str = lbf.a;
-        mn7[] mn7VarArr2 = this.a;
-        Object[] copyOf = Arrays.copyOf(mn7VarArr2, mn7VarArr2.length + mn7VarArr.length);
-        System.arraycopy(mn7VarArr, 0, copyOf, mn7VarArr2.length, mn7VarArr.length);
-        return new on7(this.b, (mn7[]) copyOf);
-    }
-
-    public final on7 b(on7 on7Var) {
-        if (on7Var == null) {
-            return this;
-        }
-        return a(on7Var.a);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && on7.class == obj.getClass()) {
-            on7 on7Var = (on7) obj;
-            if (Arrays.equals(this.a, on7Var.a) && this.b == on7Var.b) {
-                return true;
+    public final Object d(hx2 hx2Var) {
+        boolean e = e();
+        fgf fgfVar = fgf.a;
+        if (!e) {
+            xb1 a = m6h.a(c1i.a(hx2Var));
+            try {
+                a(new nn7(this, a));
+                Object q = a.q();
+                dy2 dy2Var = dy2.a;
+                if (q != dy2Var) {
+                    q = fgfVar;
+                }
+                if (q == dy2Var) {
+                    return q;
+                }
+            } catch (Throwable th) {
+                a.z();
+                throw th;
             }
         }
-        return false;
+        return fgfVar;
     }
 
-    public final int hashCode() {
-        return yuh.b(this.b) + (Arrays.hashCode(this.a) * 31);
+    public final boolean e() {
+        on7 on7Var;
+        while (true) {
+            Unsafe unsafe = jy.a;
+            long j = f8a.e;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile > 1) {
+                while (true) {
+                    Unsafe unsafe2 = jy.a;
+                    long j2 = f8a.e;
+                    int intVolatile2 = unsafe2.getIntVolatile(this, j2);
+                    if (intVolatile2 > 1) {
+                        on7 on7Var2 = this;
+                        on7Var = on7Var2;
+                        if (!unsafe2.compareAndSwapInt(on7Var2, j2, intVolatile2, 1)) {
+                            this = on7Var;
+                        }
+                    } else {
+                        on7Var = this;
+                        break;
+                    }
+                }
+            } else {
+                on7Var = this;
+                if (intVolatile <= 0) {
+                    return false;
+                }
+                if (unsafe.compareAndSwapInt(on7Var, j, intVolatile, intVolatile - 1)) {
+                    unsafe.putObjectVolatile(on7Var, i, (Object) null);
+                    return true;
+                }
+            }
+            this = on7Var;
+        }
+    }
+
+    public final void f(Object obj) {
+        while (this.c()) {
+            Unsafe unsafe = jy.a;
+            long j = i;
+            Object objectVolatile = unsafe.getObjectVolatile(this, j);
+            xt2 xt2Var = ipg.a;
+            if (objectVolatile != xt2Var) {
+                if (objectVolatile != obj && obj != null) {
+                    throw new IllegalStateException(("This mutex is locked by " + objectVolatile + ", but " + obj + " is expected").toString());
+                }
+                while (true) {
+                    Unsafe unsafe2 = jy.a;
+                    on7 on7Var = this;
+                    if (unsafe2.compareAndSwapObject(on7Var, i, objectVolatile, xt2Var)) {
+                        on7Var.b();
+                        return;
+                    } else if (unsafe2.getObjectVolatile(on7Var, j) != objectVolatile) {
+                        this = on7Var;
+                        break;
+                    } else {
+                        this = on7Var;
+                    }
+                }
+            }
+        }
+        une.b("This mutex is not locked");
     }
 
     public final String toString() {
-        String n;
-        StringBuilder sb = new StringBuilder("entries=");
-        sb.append(Arrays.toString(this.a));
-        long j = this.b;
-        if (j == -9223372036854775807L) {
-            n = "";
-        } else {
-            n = zt6.n(j, ", presentationTimeUs=");
-        }
-        sb.append(n);
-        return sb.toString();
-    }
-
-    public on7(long j, mn7... mn7VarArr) {
-        this.b = j;
-        this.a = mn7VarArr;
-    }
-
-    public on7(mn7... mn7VarArr) {
-        this(-9223372036854775807L, mn7VarArr);
+        return "Mutex@" + x93.a(this) + "[isLocked=" + c() + ",owner=" + jy.a.getObjectVolatile(this, i) + ']';
     }
 }

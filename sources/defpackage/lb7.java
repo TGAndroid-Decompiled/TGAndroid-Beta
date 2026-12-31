@@ -1,177 +1,187 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-public final class lb7 implements ule {
-    public final TextPaint a = new TextPaint();
-    public final TextPaint b = new TextPaint();
-    public final TextPaint c = new TextPaint();
-    public final via d = new via();
-    public final i78 e;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.AbstractMap;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class lb7 implements RequestDelegate {
+    public final byte a;
+    public final boolean b;
+    public final long c;
+    public final Object d;
+    public final Object e;
 
-    public lb7(i78 i78Var) {
-        this.e = i78Var;
-        for (int i : nu8.G(3)) {
-            this.d.i(i).c.a(-16777216);
-        }
-        this.a.setTextSize(nm.M(Math.max(16, apa.S0) - 2));
-        this.b.setTextSize(nm.M(Math.max(16, apa.S0) - 2));
-        this.c.setTextSize(nm.M(15.0f));
-        this.c.setTypeface(nm.o());
+    public lb7(wz5 wz5Var, long j, boolean z, tce tceVar) {
+        this.a = (byte) 2;
+        this.d = wz5Var;
+        this.c = j;
+        this.b = z;
+        this.e = tceVar;
     }
 
     @Override
-    public final boolean a() {
-        return this.e.G0;
-    }
-
-    @Override
-    public final ColorFilter b() {
-        return yle.p3;
-    }
-
-    @Override
-    public final Paint c(String str) {
-        str.getClass();
-        char c = 65535;
-        switch (str.hashCode()) {
-            case -1490966183:
-                if (str.equals("paintChatActionText2")) {
-                    c = 0;
-                    break;
-                }
-                break;
-            case 1712385955:
-                if (str.equals("paintChatBotButton")) {
-                    c = 1;
-                    break;
-                }
-                break;
-            case 2030114297:
-                if (str.equals("paintChatActionText")) {
-                    c = 2;
-                    break;
-                }
-                break;
-        }
-        switch (c) {
+    public final void run(TLObject tLObject, jxb jxbVar) {
+        ArrayList arrayList;
+        gac gacVar;
+        byte b = this.a;
+        boolean z = this.b;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        switch (b) {
             case 0:
-                return this.b;
+                gg7 gg7Var = (gg7) obj2;
+                iqb iqbVar = (iqb) obj;
+                ghd ghdVar = (ghd) tLObject;
+                if (ghdVar != null) {
+                    TLRPC.ChannelParticipant channelParticipant = ghdVar.participant;
+                    if (channelParticipant instanceof TLRPC.TL_channelParticipantSelf) {
+                        TLRPC.TL_channelParticipantSelf tL_channelParticipantSelf = (TLRPC.TL_channelParticipantSelf) channelParticipant;
+                        if (iqbVar.megagroup) {
+                            wi7 messagesStorage = gg7Var.getMessagesStorage();
+                            long j = iqbVar.id;
+                            messagesStorage.getClass();
+                            CountDownLatch countDownLatch = new CountDownLatch(1);
+                            boolean[] zArr = new boolean[1];
+                            messagesStorage.a.b(new vg7(messagesStorage, j, zArr, countDownLatch, (byte) 0));
+                            try {
+                                countDownLatch.await();
+                            } catch (Exception e) {
+                                messagesStorage.p(e, true);
+                            }
+                            if (zArr[0]) {
+                                return;
+                            }
+                        }
+                        pm.h3(new a27(gg7Var, ghdVar, (byte) 19));
+                        gg7Var.getMessagesStorage().s1(ghdVar.users, ghdVar.chats, true, true);
+                        long j2 = this.c;
+                        if (z && Math.abs(gg7Var.getConnectionsManager().getCurrentTime() - ghdVar.participant.date) < 86400) {
+                            wi7 messagesStorage2 = gg7Var.getMessagesStorage();
+                            messagesStorage2.getClass();
+                            CountDownLatch countDownLatch2 = new CountDownLatch(1);
+                            boolean[] zArr2 = new boolean[1];
+                            messagesStorage2.a.b(new vg7(messagesStorage2, j2, zArr2, countDownLatch2, (byte) 1));
+                            try {
+                                countDownLatch2.await();
+                            } catch (Exception e2) {
+                                messagesStorage2.p(e2, true);
+                            }
+                            if (!zArr2[0]) {
+                                fac facVar = new fac();
+                                facVar.flags = 256;
+                                int i = gg7Var.getUserConfig().i();
+                                facVar.id = i;
+                                facVar.local_id = i;
+                                facVar.date = ghdVar.participant.date;
+                                ?? tLObject2 = new TLObject();
+                                facVar.from_id = tLObject2;
+                                tLObject2.user_id = ghdVar.participant.inviter_id;
+                                ?? tLObject3 = new TLObject();
+                                facVar.peer_id = tLObject3;
+                                tLObject3.channel_id = j2;
+                                facVar.media_unread = true;
+                                facVar.unread = true;
+                                facVar.post = true;
+                                if (tL_channelParticipantSelf.via_invite && tL_channelParticipantSelf.inviter_id == gg7Var.getUserConfig().e()) {
+                                    gacVar = new gac();
+                                    facVar.action = gacVar;
+                                } else {
+                                    gacVar = new gac();
+                                    facVar.action = gacVar;
+                                }
+                                gacVar.users.add(Long.valueOf(gg7Var.getUserConfig().e()));
+                                facVar.dialog_id = -j2;
+                                gg7Var.getUserConfig().u(false);
+                                arrayList = new ArrayList();
+                                ArrayList arrayList2 = new ArrayList();
+                                ConcurrentHashMap concurrentHashMap = new ConcurrentHashMap();
+                                for (int i2 = 0; i2 < ghdVar.users.size(); i2++) {
+                                    s8d s8dVar = ghdVar.users.get(i2);
+                                    concurrentHashMap.put(Long.valueOf(s8dVar.id), s8dVar);
+                                }
+                                arrayList2.add(facVar);
+                                arrayList.add(new z77(gg7Var.currentAccount, facVar, (AbstractMap) concurrentHashMap, (AbstractMap) null, true, false));
+                                if (facVar.from_id.user_id != gg7Var.getUserConfig().e()) {
+                                    gg7Var.getMessagesStorage().a.b(new ta7(gg7Var, arrayList, (byte) 2));
+                                }
+                                gg7Var.getMessagesStorage().p1(arrayList2, true, true, false, 0, false, 0, 0L);
+                                ArrayList arrayList3 = arrayList;
+                                wi7 messagesStorage3 = gg7Var.getMessagesStorage();
+                                messagesStorage3.a.b(new zg7(messagesStorage3, ghdVar.participant.inviter_id, j2, (byte) 1));
+                                pm.h3(new dd7(gg7Var, j2, arrayList3, ghdVar, (byte) 15));
+                                return;
+                            }
+                        }
+                        arrayList = null;
+                        ArrayList arrayList32 = arrayList;
+                        wi7 messagesStorage32 = gg7Var.getMessagesStorage();
+                        messagesStorage32.a.b(new zg7(messagesStorage32, ghdVar.participant.inviter_id, j2, (byte) 1));
+                        pm.h3(new dd7(gg7Var, j2, arrayList32, ghdVar, (byte) 15));
+                        return;
+                    }
+                    return;
+                }
+                return;
             case 1:
-                return this.c;
+                gu0 gu0Var = (gu0) obj2;
+                gu0Var.getClass();
+                pm.h3(new bu0(gu0Var, jxbVar, tLObject, (TwoStepVerificationActivity) obj, this.b, this.c));
+                return;
             case 2:
-                return this.a;
+                wz5 wz5Var = (wz5) obj2;
+                tce tceVar = (tce) obj;
+                if (tLObject instanceof tld) {
+                    gg7.w1(wz5Var.a).d4(((tld) tLObject).updates, false);
+                } else if (tLObject instanceof uld) {
+                    pm.h3(new sz5(wz5Var, (uld) tLObject, this.c, (byte) 1));
+                }
+                pm.h3(new gi(wz5Var, jxbVar, this.b, tceVar, (byte) 22));
+                return;
+            case 3:
+                pm.h3(new bu0((p96) obj2, tLObject, this.c, (String) obj, this.b, jxbVar));
+                return;
             default:
-                return yle.W0(str);
+                gg7 gg7Var2 = (gg7) obj2;
+                s8d s8dVar2 = (s8d) obj;
+                if (jxbVar == null) {
+                    if (tLObject instanceof g8d) {
+                        gg7Var2.d4((g8d) tLObject, false);
+                    }
+                    if (z && !iif.D(s8dVar2)) {
+                        pm.i3(new ce7(gg7Var2, this.c, (byte) 14), 1000L);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
     }
 
-    @Override
-    public final via d() {
-        return this.d;
+    public lb7(byte b, long j, ss7 ss7Var, Object obj, boolean z) {
+        this.a = b;
+        this.d = ss7Var;
+        this.e = obj;
+        this.b = z;
+        this.c = j;
     }
 
-    @Override
-    public final boolean e() {
-        return apa.B0;
+    public lb7(p96 p96Var, long j, String str, boolean z) {
+        this.a = (byte) 3;
+        this.d = p96Var;
+        this.c = j;
+        this.e = str;
+        this.b = z;
     }
 
-    @Override
-    public final int f(int i) {
-        return h(i);
-    }
-
-    @Override
-    public final boolean g() {
-        return false;
-    }
-
-    @Override
-    public final Drawable getDrawable(String str) {
-        i78 i78Var = this.e;
-        lb7 lb7Var = i78Var.I0;
-        if (str.equals("drawableMsgIn")) {
-            db7 db7Var = i78Var.J0;
-            if (db7Var == null) {
-                db7 db7Var2 = new db7(0, false, false, lb7Var);
-                i78Var.J0 = db7Var2;
-                return db7Var2;
-            }
-            return db7Var;
-        } else if (str.equals("drawableMsgInSelected")) {
-            db7 db7Var3 = i78Var.K0;
-            if (db7Var3 == null) {
-                db7 db7Var4 = new db7(0, false, true, lb7Var);
-                i78Var.K0 = db7Var4;
-                return db7Var4;
-            }
-            return db7Var3;
-        } else if (str.equals("drawableMsgOut")) {
-            db7 db7Var5 = i78Var.L0;
-            if (db7Var5 == null) {
-                db7 db7Var6 = new db7(0, true, false, lb7Var);
-                i78Var.L0 = db7Var6;
-                return db7Var6;
-            }
-            return db7Var5;
-        } else if (str.equals("drawableMsgOutSelected")) {
-            db7 db7Var7 = i78Var.M0;
-            if (db7Var7 == null) {
-                db7 db7Var8 = new db7(0, true, true, lb7Var);
-                i78Var.M0 = db7Var8;
-                return db7Var8;
-            }
-            return db7Var7;
-        } else if (str.equals("drawableMsgInMedia")) {
-            db7 db7Var9 = i78Var.N0;
-            if (db7Var9 == null) {
-                db7Var9 = new db7(1, false, false, lb7Var);
-                i78Var.N0 = db7Var9;
-            }
-            db7Var9.invalidateSelf();
-            return i78Var.N0;
-        } else if (str.equals("drawableMsgInMediaSelected")) {
-            db7 db7Var10 = i78Var.O0;
-            if (db7Var10 == null) {
-                db7 db7Var11 = new db7(1, false, true, lb7Var);
-                i78Var.O0 = db7Var11;
-                return db7Var11;
-            }
-            return db7Var10;
-        } else if (str.equals("drawableMsgOutMedia")) {
-            db7 db7Var12 = i78Var.P0;
-            if (db7Var12 == null) {
-                db7 db7Var13 = new db7(1, true, false, lb7Var);
-                i78Var.P0 = db7Var13;
-                return db7Var13;
-            }
-            return db7Var12;
-        } else if (str.equals("drawableMsgOutMediaSelected")) {
-            db7 db7Var14 = i78Var.Q0;
-            if (db7Var14 == null) {
-                db7 db7Var15 = new db7(1, true, true, lb7Var);
-                i78Var.Q0 = db7Var15;
-                return db7Var15;
-            }
-            return db7Var14;
-        } else {
-            return yle.R0(str);
-        }
-    }
-
-    @Override
-    public final int h(int i) {
-        return this.e.H0.get(i, yle.v0(null, i, false));
-    }
-
-    @Override
-    public final int j(int i) {
-        return h(i);
-    }
-
-    @Override
-    public final void i(int i, int i2) {
+    public lb7(gg7 gg7Var, boolean z, s8d s8dVar, long j) {
+        this.a = (byte) 4;
+        this.d = gg7Var;
+        this.b = z;
+        this.e = s8dVar;
+        this.c = j;
     }
 }

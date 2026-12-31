@@ -2,26 +2,19 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-public abstract class ndc extends TLObject {
-    public int flags;
-    public double h;
-    public double radius;
-    public double rotation;
-    public double w;
-    public double x;
-    public double y;
-
-    public static ndc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -808853502) {
-            if (i != 64088654) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            tLObject = new TLObject();
+import org.telegram.tgnet.TLRPC;
+public final class ndc extends hdc {
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = (inputSerializedData.readInt32(z) & (-1048353)) | 16;
+        this.flags = readInt32;
+        this.name_hidden = TLObject.hasFlag(readInt32, 1);
+        this.saved = TLObject.hasFlag(this.flags, 4);
+        this.converted = TLObject.hasFlag(this.flags, 8);
+        this.gift = fwc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.message = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        return (ndc) TLObject.TLdeserialize("MediaAreaCoordinates", tLObject, inputSerializedData, i, z);
+        this.convert_stars = inputSerializedData.readInt64(z);
     }
 }

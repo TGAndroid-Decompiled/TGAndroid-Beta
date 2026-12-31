@@ -20,92 +20,92 @@ public class NotificationsDisabledReceiver extends BroadcastReceiver {
                     a.v();
                     int intValue = Utilities.A(split[0]).intValue();
                     if (intValue >= 0 && intValue < 4) {
-                        if (z21.a) {
-                            ug4.b("received disabled notification channel event for " + stringExtra + " state = " + booleanExtra);
+                        if (n21.a) {
+                            qe4.b("received disabled notification channel event for " + stringExtra + " state = " + booleanExtra);
                         }
-                        if (SystemClock.elapsedRealtime() - dz7.n(j5.a(intValue).a).S <= 1000) {
-                            if (z21.a) {
-                                ug4.b("received disable notification event right after creating notification channel, ignoring");
+                        if (SystemClock.elapsedRealtime() - vu7.o(l5.a(intValue).a).S <= 1000) {
+                            if (n21.a) {
+                                qe4.b("received disable notification event right after creating notification channel, ignoring");
                                 return;
                             }
                             return;
                         }
-                        SharedPreferences d = j5.a(intValue).d();
+                        SharedPreferences d = l5.a(intValue).d();
                         int i2 = Integer.MAX_VALUE;
                         if (split[1].startsWith("channel")) {
                             if (stringExtra.equals(d.getString("channels", null))) {
-                                if (z21.a) {
-                                    ug4.b("apply channel{channel} " + stringExtra + " state");
+                                if (n21.a) {
+                                    qe4.b("apply channel{channel} " + stringExtra + " state");
                                 }
                                 SharedPreferences.Editor edit = d.edit();
-                                String k = dz7.k(2);
+                                String l = vu7.l(2);
                                 if (booleanExtra) {
                                     i = Integer.MAX_VALUE;
                                 }
-                                edit.putInt(k, i).commit();
-                                dz7.n(j5.a(intValue).a).b0(2);
+                                edit.putInt(l, i).commit();
+                                vu7.o(l5.a(intValue).a).f0(2);
                             } else {
                                 return;
                             }
                         } else if (split[1].startsWith("groups")) {
                             if (stringExtra.equals(d.getString("groups", null))) {
-                                if (z21.a) {
-                                    ug4.b("apply channel{groups} " + stringExtra + " state");
+                                if (n21.a) {
+                                    qe4.b("apply channel{groups} " + stringExtra + " state");
                                 }
                                 SharedPreferences.Editor edit2 = d.edit();
-                                String k2 = dz7.k(0);
+                                String l2 = vu7.l(0);
                                 if (!booleanExtra) {
                                     i2 = 0;
                                 }
-                                edit2.putInt(k2, i2).commit();
-                                dz7.n(j5.a(intValue).a).b0(0);
+                                edit2.putInt(l2, i2).commit();
+                                vu7.o(l5.a(intValue).a).f0(0);
                             } else {
                                 return;
                             }
                         } else if (split[1].startsWith("private")) {
                             if (stringExtra.equals(d.getString("private", null))) {
-                                if (z21.a) {
-                                    ug4.b("apply channel{private} " + stringExtra + " state");
+                                if (n21.a) {
+                                    qe4.b("apply channel{private} " + stringExtra + " state");
                                 }
                                 SharedPreferences.Editor edit3 = d.edit();
-                                String k3 = dz7.k(1);
+                                String l3 = vu7.l(1);
                                 if (booleanExtra) {
                                     i = Integer.MAX_VALUE;
                                 }
-                                edit3.putInt(k3, i).commit();
-                                dz7.n(j5.a(intValue).a).b0(1);
+                                edit3.putInt(l3, i).commit();
+                                vu7.o(l5.a(intValue).a).f0(1);
                             } else {
                                 return;
                             }
                         } else if (split[1].startsWith("stories")) {
                             if (stringExtra.equals(d.getString("stories", null))) {
-                                if (z21.a) {
-                                    ug4.b("apply channel{stories} " + stringExtra + " state");
+                                if (n21.a) {
+                                    qe4.b("apply channel{stories} " + stringExtra + " state");
                                 }
-                                d.edit().putBoolean(dz7.k(3), !booleanExtra).commit();
-                                dz7.n(j5.a(intValue).a).b0(1);
+                                d.edit().putBoolean(vu7.l(3), !booleanExtra).commit();
+                                vu7.o(l5.a(intValue).a).f0(1);
                             } else {
                                 return;
                             }
                         } else {
                             long longValue = Utilities.B(split[1]).longValue();
                             if (longValue != 0) {
-                                String p = dz7.p(longValue, 0L, false);
+                                String r = vu7.r(longValue, 0L, false);
                                 if (stringExtra.equals(d.getString("org.telegram.key" + longValue, null))) {
-                                    if (z21.a) {
-                                        ug4.b("apply channel{else} " + stringExtra + " state");
+                                    if (n21.a) {
+                                        qe4.b("apply channel{else} " + stringExtra + " state");
                                     }
                                     SharedPreferences.Editor edit4 = d.edit();
-                                    String i3 = h50.i("notify2_", p);
+                                    String i3 = c50.i("notify2_", r);
                                     if (booleanExtra) {
                                         i = 2;
                                     }
                                     edit4.putInt(i3, i);
                                     if (!booleanExtra) {
-                                        edit4.remove("notifyuntil_" + p);
+                                        edit4.remove("notifyuntil_" + r);
                                     }
                                     edit4.commit();
-                                    dz7.n(j5.a(intValue).a).c0(longValue, 0L, true);
+                                    vu7.o(l5.a(intValue).a).g0(longValue, 0L, true);
                                 } else {
                                     return;
                                 }
@@ -113,7 +113,7 @@ public class NotificationsDisabledReceiver extends BroadcastReceiver {
                                 return;
                             }
                         }
-                        ConnectionsManager.getInstance(j5.a(intValue).a).resumeNetworkMaybe();
+                        ConnectionsManager.getInstance(l5.a(intValue).a).resumeNetworkMaybe();
                     }
                 }
             }

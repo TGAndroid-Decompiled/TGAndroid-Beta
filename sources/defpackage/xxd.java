@@ -1,36 +1,34 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class xxd extends TLMethod {
-    public String referer;
+    private int flags;
+    public boolean high;
+    public boolean low;
+    public zkb settings;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (235081943 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.urls = new ArrayList<>();
-            tLObject2.chats = new ArrayList<>();
-            tLObject2.users = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (gcd) TLObject.TLdeserialize("help.recentMeUrls", tLObject, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "help.getRecentMeUrls";
+        return "account.saveAutoDownloadSettings";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1036054804);
-        outputSerializedData.writeString(this.referer);
+        outputSerializedData.writeInt32(1995661875);
+        int flag = TLObject.setFlag(this.flags, 1, this.low);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.high);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.settings.serializeToStream(outputSerializedData);
     }
 }

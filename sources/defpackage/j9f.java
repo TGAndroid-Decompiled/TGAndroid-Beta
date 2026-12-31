@@ -1,47 +1,54 @@
 package defpackage;
-public final class j9f implements hz2 {
-    public final j9f a;
-    public final pa3 b;
 
-    public j9f(j9f j9fVar, pa3 pa3Var) {
-        this.a = j9fVar;
-        this.b = pa3Var;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.text.TextPaint;
+public final class j9f extends Drawable {
+    public final a79 a;
+    public int b;
+    public final TextPaint c;
+
+    public j9f(TextPaint textPaint) {
+        yo yoVar = new yo(this, (byte) 13);
+        this.c = textPaint;
+        float textSize = textPaint.getTextSize() * 0.89f;
+        a79 a79Var = new a79(2131624001, (int) textSize, (int) (textSize * 1.25f));
+        this.a = a79Var;
+        a79Var.setCallback(yoVar);
+        a79Var.G(1);
+        a79Var.I((int) ((((float) SystemClock.elapsedRealtime()) / 16.0f) % 60.0f));
+        a79Var.F(true);
+        a79Var.start();
     }
 
-    public final void a(pa3 pa3Var) {
-        if (this.b != pa3Var) {
-            j9f j9fVar = this.a;
-            if (j9fVar != null) {
-                j9fVar.a(pa3Var);
-                return;
-            }
-            return;
+    @Override
+    public final void draw(Canvas canvas) {
+        int color = this.c.getColor();
+        int i = this.b;
+        a79 a79Var = this.a;
+        if (color != i) {
+            a79Var.d0 = true;
+            a79Var.M(color, "Comp 1");
+            a79Var.j();
+            a79Var.F(true);
+            a79Var.R(0L);
+            this.b = color;
         }
-        rfe.b("Calling updateData inside updateData on the same DataStore instance is not supported\nsince updates made in the parent updateData call will not be visible to the nested\nupdateData call. See https://issuetracker.google.com/issues/241760537 for details.");
+        a79Var.draw(canvas);
     }
 
     @Override
-    public final Object fold(Object obj, lx4 lx4Var) {
-        return lx4Var.invoke(obj, this);
+    public final int getOpacity() {
+        return -2;
     }
 
     @Override
-    public final hz2 get(iz2 iz2Var) {
-        return ghh.a(this, iz2Var);
+    public final void setAlpha(int i) {
     }
 
     @Override
-    public final iz2 getKey() {
-        return d5i.e;
-    }
-
-    @Override
-    public final jz2 minusKey(iz2 iz2Var) {
-        return ghh.b(this, iz2Var);
-    }
-
-    @Override
-    public final jz2 plus(jz2 jz2Var) {
-        return ghh.c(this, jz2Var);
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

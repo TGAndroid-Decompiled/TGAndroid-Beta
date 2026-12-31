@@ -1,74 +1,21 @@
 package defpackage;
+public abstract class oe3 {
+    public final int a;
+    public final i8f b;
+    public final int c;
+    public final qq4 d;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-public final class oe3 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final pe3 b;
-    public final ViewPropertyAnimator c;
-    public final View d;
-    public final re3 e;
-
-    public oe3(re3 re3Var, pe3 pe3Var, ViewPropertyAnimator viewPropertyAnimator, View view, byte b) {
-        this.a = b;
-        this.e = re3Var;
-        this.b = pe3Var;
-        this.c = viewPropertyAnimator;
-        this.d = view;
+    public oe3(int i, i8f i8fVar, int i2) {
+        this.a = i;
+        this.b = i8fVar;
+        this.c = i2;
+        this.d = i8fVar.d[i2];
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        re3 re3Var = this.e;
-        View view = this.d;
-        ViewPropertyAnimator viewPropertyAnimator = this.c;
-        pe3 pe3Var = this.b;
-        switch (b) {
-            case 0:
-                viewPropertyAnimator.setListener(null);
-                view.setAlpha(1.0f);
-                if (re3Var.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
-                }
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                ci9 ci9Var = pe3Var.a;
-                re3Var.O();
-                re3Var.d(pe3Var.a);
-                re3Var.B.remove(pe3Var.a);
-                re3Var.G();
-                return;
-            default:
-                viewPropertyAnimator.setListener(null);
-                view.setAlpha(1.0f);
-                if (re3Var.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
-                }
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                ci9 ci9Var2 = pe3Var.b;
-                re3Var.O();
-                re3Var.d(pe3Var.b);
-                re3Var.B.remove(pe3Var.b);
-                re3Var.G();
-                return;
-        }
-    }
+    public abstract int a();
 
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                ci9 ci9Var = this.b.a;
-                return;
-            default:
-                ci9 ci9Var2 = this.b.b;
-                return;
-        }
+    public boolean b(oe3 oe3Var) {
+        ie3 ie3Var = (ie3) oe3Var;
+        return false;
     }
 }

@@ -1,94 +1,145 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class fxe implements he2 {
-    public final TLRPC.TL_forumTopic a;
-    public final xxe b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.util.StateSet;
+import android.view.MotionEvent;
+import android.view.View;
+public final class fxe extends View {
+    public ore a;
+    public ore b;
+    public boolean c;
+    public final un d;
+    public final rq9 e;
+    public final Paint f;
+    public final Paint h;
+    public final Paint n;
+    public final qca r;
+    public final kxe s;
 
-    public fxe(xxe xxeVar, TLRPC.TL_forumTopic tL_forumTopic) {
-        this.b = xxeVar;
-        this.a = tL_forumTopic;
+    public fxe(kxe kxeVar, Context context) {
+        super(context);
+        this.s = kxeVar;
+        this.d = new un(this, 0L, 350L, t43.h);
+        rq9 W = ave.W(285212671, 8, 8);
+        this.e = W;
+        Paint paint = new Paint(3);
+        this.f = paint;
+        this.h = new Paint(1);
+        this.n = new Paint(1);
+        this.r = new qca(kxeVar.a);
+        W.setCallback(this);
+        ColorMatrix colorMatrix = new ColorMatrix();
+        pm.i(colorMatrix, 0.35f);
+        pm.p2(colorMatrix, 0.9f);
+        paint.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+    }
+
+    public final CharSequence a() {
+        ore oreVar = this.a;
+        if (oreVar != null) {
+            return oreVar.i();
+        }
+        return null;
+    }
+
+    public final void b(SpannableStringBuilder spannableStringBuilder, boolean z) {
+        boolean z2;
+        if (spannableStringBuilder != null) {
+            this.b = new ore(spannableStringBuilder, 12.0f, null);
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.c = z2;
+        if (!z) {
+            this.d.g(z2, true);
+        }
+        invalidate();
+    }
+
+    public final void c(CharSequence charSequence) {
+        this.a = new ore(charSequence, 14.0f, pm.o());
     }
 
     @Override
-    public final void dismiss() {
-        this.b.finishPreviewFragment();
-    }
-
-    @Override
-    public final void p() {
-        int i;
-        int i2;
-        xxe xxeVar = this.b;
-        xxeVar.finishPreviewFragment();
-        mk7 messagesController = xxeVar.getMessagesController();
-        long j = xxeVar.a;
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        boolean t2 = messagesController.t2(-j, tL_forumTopic.id, null);
-        xxeVar.getNotificationsController().G(-j, tL_forumTopic.id, !t2);
-        if (v41.a(xxeVar)) {
-            if (!t2) {
-                i = 3;
-                i2 = Integer.MAX_VALUE;
-            } else {
-                i = 4;
-                i2 = 0;
+    public final void onDraw(Canvas canvas) {
+        float height = getHeight() / 2.0f;
+        RectF rectF = pm.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        kxe kxeVar = this.s;
+        exe exeVar = kxeVar.C0;
+        qca qcaVar = this.r;
+        ave.H1(this, exeVar, qcaVar);
+        Paint paint = this.f;
+        qcaVar.a(paint, 1.0f);
+        canvas.drawRoundRect(rectF, height, height, paint);
+        if (kxeVar.R1) {
+            float f = kxeVar.s1;
+            if (f > 0.0f) {
+                int p = en2.p(-16777216, (int) (f * 255.0f * kxeVar.t1));
+                Paint paint2 = this.n;
+                paint2.setColor(p);
+                canvas.drawRoundRect(rectF, height, height, paint2);
             }
-            v41.z(xxeVar, i, i2, xxeVar.getResourceProvider()).j();
         }
-    }
-
-    @Override
-    public final void r() {
-        this.b.finishPreviewFragment();
-        nm.i3(new lne(this, this.a, (byte) 8), 500L);
-    }
-
-    @Override
-    public final void w() {
-        int i;
-        xxe xxeVar = this.b;
-        i = ((e) xxeVar).currentAccount;
-        SharedPreferences sharedPreferences = mk7.w1(i).c4;
-        StringBuilder sb = new StringBuilder("sound_enabled_");
-        long j = xxeVar.a;
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        sb.append(dz7.p(-j, tL_forumTopic.id, false));
-        boolean z = sharedPreferences.getBoolean(sb.toString(), true);
-        boolean z2 = !z ? 1 : 0;
-        SharedPreferences.Editor edit = sharedPreferences.edit();
-        edit.putBoolean("sound_enabled_" + dz7.p(-j, tL_forumTopic.id, false), z2).apply();
-        xxeVar.finishPreviewFragment();
-        if (v41.a(xxeVar)) {
-            v41.S(z ? 1 : 0, xxeVar.getResourceProvider(), xxeVar).j();
+        Paint paint3 = this.h;
+        paint3.setColor(520093695);
+        canvas.drawRoundRect(rectF, height, height, paint3);
+        float e = this.d.e(this.c);
+        ore oreVar = this.a;
+        if (oreVar != null) {
+            oreVar.p = getWidth() - pm.M(14.0f);
+            oreVar.c((getWidth() - this.a.j()) / 2.0f, ((pm.M(24.0f) * 0.0f) + (getHeight() / 2.0f)) - (pm.M(7.0f) * e), 1.0f, -1, canvas);
         }
+        if (this.b != null) {
+            canvas.save();
+            canvas.scale(e, e, getWidth() / 2.0f, (getHeight() / 2.0f) + pm.M(11.0f));
+            ore oreVar2 = this.b;
+            oreVar2.p = getWidth() - pm.M(14.0f);
+            float M = 0.0f * pm.M(24.0f);
+            oreVar2.c((getWidth() - this.b.j()) / 2.0f, pm.M(11.0f) + M + (getHeight() / 2.0f), 1.0f, ave.q1(0.75f, -1), canvas);
+            canvas.restore();
+        }
+        int width = getWidth();
+        int height2 = getHeight();
+        rq9 rq9Var = this.e;
+        rq9Var.setBounds(0, 0, width, height2);
+        rq9Var.draw(canvas);
     }
 
     @Override
-    public final void z(int i) {
-        xxe xxeVar = this.b;
-        long j = xxeVar.a;
-        xxeVar.finishPreviewFragment();
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        if (i == 0) {
-            if (xxeVar.getMessagesController().t2(-j, tL_forumTopic.id, null)) {
-                xxeVar.getNotificationsController().G(-j, tL_forumTopic.id, false);
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        int action = motionEvent.getAction();
+        rq9 rq9Var = this.e;
+        if (action == 0) {
+            rq9Var.setHotspot(motionEvent.getX(), motionEvent.getY());
+            rq9Var.setState(new int[]{16842910, 16842919});
+            z = true;
+        } else {
+            if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                rq9Var.setState(StateSet.NOTHING);
             }
-            if (v41.a(xxeVar)) {
-                v41.z(xxeVar, 4, i, xxeVar.getResourceProvider()).j();
-                return;
-            }
-            return;
+            z = false;
         }
-        xxeVar.getNotificationsController().H(-j, i, tL_forumTopic.id);
-        if (v41.a(xxeVar)) {
-            v41.z(xxeVar, 5, i, xxeVar.getResourceProvider()).j();
+        if (super.onTouchEvent(motionEvent) || z) {
+            return true;
         }
+        return false;
     }
 
     @Override
-    public final void n() {
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.e && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

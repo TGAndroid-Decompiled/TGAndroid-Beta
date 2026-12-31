@@ -1,72 +1,81 @@
 package defpackage;
-public final class puh extends a8h {
-    private static final puh zzb;
-    private int zzd;
-    private int zze = 0;
-    private Object zzf;
-    private grh zzg;
-    private srh zzh;
 
-    static {
-        puh puhVar = new puh();
-        zzb = puhVar;
-        a8h.k(puh.class, puhVar);
-    }
-
-    public static void n(puh puhVar, anh anhVar) {
-        puhVar.zzf = anhVar;
-        puhVar.zze = 2;
-    }
-
-    public static void o(puh puhVar, aoh aohVar) {
-        puhVar.zzf = aohVar;
-        puhVar.zze = 3;
-    }
-
-    public static void p(puh puhVar, qph qphVar) {
-        qphVar.getClass();
-        puhVar.zzf = qphVar;
-        puhVar.zze = 7;
-    }
-
-    public static void q(puh puhVar, grh grhVar) {
-        grhVar.getClass();
-        puhVar.zzg = grhVar;
-        puhVar.zzd |= 1;
-    }
-
-    public static void r(puh puhVar, uvh uvhVar) {
-        puhVar.zzf = uvhVar;
-        puhVar.zze = 8;
-    }
-
-    public static void s(puh puhVar, jwh jwhVar) {
-        puhVar.zzf = jwhVar;
-        puhVar.zze = 4;
-    }
-
-    public static guh t() {
-        return (guh) zzb.f();
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new c6h(zzb);
-                }
-                return new puh();
+import java.math.RoundingMode;
+public abstract class puh {
+    public static boolean a(double d) {
+        if (tuh.b(d)) {
+            if (d == 0.0d || 52 - Long.numberOfTrailingZeros(tuh.a(d)) <= Math.getExponent(d)) {
+                return true;
             }
-            return new qgh(zzb, "\u0004\b\u0001\u0001\u0001\b\b\u0000\u0000\u0000\u0001ဉ\u0000\u0002<\u0000\u0003<\u0000\u0004<\u0000\u0005<\u0000\u0006ဉ\u0001\u0007<\u0000\b<\u0000", new Object[]{"zzf", "zze", "zzd", "zzg", anh.class, aoh.class, jwh.class, qqh.class, "zzh", qph.class, uvh.class});
+            return false;
         }
-        return (byte) 1;
+        return false;
+    }
+
+    public static boolean b(double d) {
+        if (d > 0.0d && tuh.b(d)) {
+            long a = tuh.a(d);
+            if ((a & (a - 1)) == 0) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static int c(double d) {
+        boolean z;
+        boolean b;
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        boolean z2 = false;
+        if (d > 0.0d && tuh.b(d)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        a7i.e("x must be positive and finite", z);
+        int exponent = Math.getExponent(d);
+        if (Math.getExponent(d) >= -1022) {
+            switch (ur3.a[roundingMode.ordinal()]) {
+                case 1:
+                    l3i.b(b(d));
+                    break;
+                case 2:
+                    break;
+                case 3:
+                    z2 = !b(d);
+                    break;
+                case 4:
+                    if (exponent < 0) {
+                        z2 = true;
+                    }
+                    b = b(d);
+                    z2 &= !b;
+                    break;
+                case 5:
+                    if (exponent >= 0) {
+                        z2 = true;
+                    }
+                    b = b(d);
+                    z2 &= !b;
+                    break;
+                case 6:
+                case 7:
+                case 8:
+                    double longBitsToDouble = Double.longBitsToDouble((Double.doubleToRawLongBits(d) & 4503599627370495L) | 4607182418800017408L);
+                    if (longBitsToDouble * longBitsToDouble > 2.0d) {
+                        z2 = true;
+                        break;
+                    }
+                    break;
+                default:
+                    c85.i();
+                    return 0;
+            }
+            if (z2) {
+                return exponent + 1;
+            }
+            return exponent;
+        }
+        return c(d * 4.503599627370496E15d) - 52;
     }
 }

@@ -1,133 +1,208 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class p35 {
-    public final TLRPC.TL_premiumGiftOption a;
-    public final umc b;
-    public final umc c;
-    public int d;
-    public long e;
-    public long f;
-    public zy8 g;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.os.Build;
+public final class p35 extends z25 {
+    public q35 H;
+    public q35 I;
+    public q35 J;
+    public g45 K;
+    public int L;
+    public short M;
+    public int N;
+    public short O;
+    public final RectF P;
+    public final b45 f;
+    public final k35 h;
+    public final qyh n;
+    public final qyh r;
+    public qyh s;
+    public boolean w = true;
+    public boolean x = true;
+    public int y = 1;
 
-    public p35(umc umcVar, umc umcVar2) {
-        this.a = null;
-        this.b = umcVar;
-        this.c = nu8.B(umcVar2) ? umcVar2 : null;
-    }
-
-    public final String a() {
-        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
-        if (tL_premiumGiftOption != null) {
-            if (z21.b() || tL_premiumGiftOption.store_product == null) {
-                return tL_premiumGiftOption.currency;
-            }
+    public p35(b45 b45Var) {
+        k35 k35Var;
+        boolean z;
+        qyh l35Var;
+        q35 q35Var = q35.b;
+        this.H = q35Var;
+        this.I = q35Var;
+        this.J = q35Var;
+        this.M = (short) 255;
+        this.O = (short) 255;
+        this.P = new RectF();
+        this.f = b45Var;
+        if (b45Var instanceof k35) {
+            k35Var = (k35) b45Var;
         } else {
-            umc umcVar = this.b;
-            if (umcVar != null && (z21.b() || umcVar.store_product == null)) {
-                return umcVar.currency;
-            }
+            k35Var = null;
         }
-        zy8 zy8Var = this.g;
-        if (zy8Var == null) {
-            return "";
-        }
-        return zy8Var.a().c;
-    }
-
-    public final int b() {
-        if (this.d == 0) {
-            if (f() == 0) {
-                return 0;
-            }
-            if (this.f != 0) {
-                int f = (int) ((1.0d - (f() / this.f)) * 100.0d);
-                this.d = f;
-                if (f == 0) {
-                    this.d = -1;
-                }
-            }
-        }
-        return this.d;
-    }
-
-    public final String c() {
-        TLRPC.TL_premiumGiftOption tL_premiumGiftOption;
-        umc umcVar;
-        if (!z21.b() && (((tL_premiumGiftOption = this.a) == null || tL_premiumGiftOption.store_product != null) && ((umcVar = this.b) == null || umcVar.store_product != null))) {
-            if (this.g == null) {
-                return "";
-            }
-            ck0.h();
-            return ck0.f(a(), 6, e(), false);
-        }
-        return ck0.h().e(e(), a());
-    }
-
-    public final int d() {
-        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
-        if (tL_premiumGiftOption != null) {
-            return tL_premiumGiftOption.months;
-        }
-        umc umcVar = this.b;
-        if (umcVar != null) {
-            return umcVar.months;
-        }
-        return 1;
-    }
-
-    public final long e() {
-        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
-        if (tL_premiumGiftOption != null) {
-            if (z21.b() || tL_premiumGiftOption.store_product == null) {
-                return tL_premiumGiftOption.amount;
-            }
+        this.h = k35Var;
+        if (b45Var instanceof i45) {
+            z = true;
         } else {
-            umc umcVar = this.b;
-            if (umcVar != null && (z21.b() || umcVar.store_product == null)) {
-                return umcVar.amount;
+            z = true;
+        }
+        int i = Build.VERSION.SDK_INT;
+        if (z) {
+            if (i >= 29) {
+                l35Var = new m35(this);
+            } else {
+                l35Var = new l35(this, false);
             }
+            this.n = l35Var;
+            this.r = l35Var;
+        } else if (i >= 33) {
+            this.n = new o35(this);
+            this.r = new m35(this);
+        } else if (i >= 31) {
+            this.n = new n35(this);
+            this.r = new m35(this);
+        } else {
+            this.n = new l35(this, true);
+            this.r = new l35(this, false);
         }
-        zy8 zy8Var = this.g;
-        if (zy8Var == null) {
-            return 0L;
-        }
-        return zy8Var.a().b;
+        g(this.b);
     }
 
-    public final long f() {
-        if (this.e == 0) {
-            long e = e();
-            if (e != 0) {
-                this.e = e / d();
+    public static float k(float f, int i, int i2) {
+        float f2;
+        float f3;
+        return (((float) Math.floor((f - f2) / f3)) * i2) + i;
+    }
+
+    @Override
+    public final void a() {
+        Rect bounds = getBounds();
+        if (bounds.isEmpty()) {
+            this.s.b();
+            return;
+        }
+        RectF rectF = this.P;
+        rectF.set(bounds);
+        rectF.offset(this.d, this.e);
+        this.s.a(bounds, rectF);
+    }
+
+    @Override
+    public final void draw(android.graphics.Canvas r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p35.draw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final boolean e() {
+        return this.s.d();
+    }
+
+    @Override
+    public final void f(int i) {
+        this.s.e(i / 255.0f);
+        invalidateSelf();
+    }
+
+    @Override
+    public final void g(a45 a45Var) {
+        qyh qyhVar;
+        boolean z = a45Var.a;
+        qyh qyhVar2 = this.r;
+        if (z) {
+            qyhVar = this.n;
+        } else {
+            qyhVar = qyhVar2;
+        }
+        qyh qyhVar3 = this.s;
+        if (qyhVar3 != qyhVar) {
+            if (qyhVar3 != null) {
+                qyhVar3.b();
             }
+            this.s = qyhVar;
+            qyhVar.e(this.c / 255.0f);
+            if (this.s == qyhVar2) {
+                this.x = true;
+            } else {
+                this.w = true;
+            }
+            invalidateSelf();
         }
-        return this.e;
     }
 
-    public final long g() {
-        umc umcVar = this.c;
-        if (umcVar != null) {
-            return umcVar.amount;
-        }
-        return 0L;
+    @Override
+    public final int getOpacity() {
+        return -3;
     }
 
-    public final String h() {
-        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
-        if (tL_premiumGiftOption != null) {
-            return tL_premiumGiftOption.store_product;
-        }
-        umc umcVar = this.b;
-        if (umcVar != null) {
-            return umcVar.store_product;
-        }
-        return null;
+    @Override
+    public final boolean j() {
+        qyh qyhVar = this.s;
+        qyhVar.getClass();
+        return !(qyhVar instanceof l35);
     }
 
-    public p35(TLRPC.TL_premiumGiftOption tL_premiumGiftOption) {
-        this.a = tL_premiumGiftOption;
-        this.b = null;
-        this.c = null;
+    public final LinearGradient l(q35 q35Var, float f, float f2, int i, int i2) {
+        int i3;
+        boolean z;
+        if (q35Var == null) {
+            i3 = -1;
+        } else {
+            i3 = q35Var.a;
+        }
+        float f3 = 0.0f;
+        float f4 = f - 0.0f;
+        float max = Math.max(0.0f, f4 - f2);
+        if (i3 != -1) {
+            max = Math.min(i3, max);
+        }
+        float f5 = 1.0f;
+        float f6 = 1.0f / i2;
+        int i4 = this.y;
+        if (i4 != 1 && i4 != 2) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (z) {
+            f3 = -0.0f;
+        } else {
+            f4 = 0.0f;
+        }
+        float f7 = (f4 + f3) * f6;
+        if (z) {
+            f5 = -1.0f;
+        }
+        float max2 = (Math.max(max * f6, 0.001f) * f5) + f7;
+        int[] iArr = new int[8];
+        f65.a(f65.i, i, iArr);
+        int i5 = this.y;
+        if (i5 != 1 && i5 != 4) {
+            return new LinearGradient(max2, 0.0f, f7, 0.0f, iArr, (float[]) null, Shader.TileMode.CLAMP);
+        }
+        return new LinearGradient(0.0f, max2, 0.0f, f7, iArr, (float[]) null, Shader.TileMode.CLAMP);
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.w = true;
+        this.x = true;
+    }
+
+    @Override
+    public final void updateColors() {
+        g45 g45Var = this.K;
+        if (g45Var != null) {
+            this.L = ave.q1(this.M / 255.0f, g45Var.b);
+            this.N = ave.q1(this.O / 255.0f, this.K.b);
+        }
+        this.w = true;
+        this.x = true;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

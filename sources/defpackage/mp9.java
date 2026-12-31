@@ -1,43 +1,43 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.view.View;
-import java.util.HashSet;
-public final class mp9 extends View implements rle {
-    public final ule a;
-    public final Paint b;
-    public nm0 c;
+public final class mp9 extends zef {
+    public static final int b = 0;
 
-    public mp9(Context context, ule uleVar) {
-        super(context);
-        this.b = new Paint();
-        this.a = uleVar;
-        updateColors();
+    static {
+        zef.h(new zef());
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(yle.ol));
-    }
-
-    public nm0 getRow() {
-        return this.c;
+    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+        urc urcVar;
+        np9 np9Var = (np9) view;
+        hm0 hm0Var = (hm0) affVar.H;
+        vl9 vl9Var = (vl9) affVar.I;
+        gk9 gk9Var = np9Var.r;
+        np9Var.a = hm0Var;
+        np9Var.s = vl9Var;
+        np9Var.g(pm.M(16.0f), pm.M(1.0f), pm.M(16.0f), pm.M(8.0f));
+        np9Var.c(hm0Var);
+        if (vl9Var != null) {
+            urcVar = (urc) vl9Var.a.x3.get(Long.valueOf(hm0Var.t));
+        } else {
+            urcVar = null;
+        }
+        if (!String.valueOf(gk9Var.getText()).equals(eq9.l(urcVar))) {
+            gk9Var.setTextSilently(wx3.m(eq9.r(urcVar, null, true), gk9Var.getPaint().getFontMetricsInt(), false, null, 0));
+            gk9Var.f();
+        }
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.drawRect(0.0f, nm.M(6.0f), getMeasuredWidth(), nm.M(6.0f) + 1, this.b);
+    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+        return new np9(context, wueVar);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), nm.M(6.0f) + 1);
-    }
-
-    @Override
-    public final void updateColors() {
-        this.b.setColor(yle.u0(yle.ol, this.a));
+    public final boolean f() {
+        return false;
     }
 }

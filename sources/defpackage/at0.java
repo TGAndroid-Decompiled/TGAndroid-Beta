@@ -1,214 +1,328 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.tl.TL_stories;
-public abstract class at0 extends kg9 {
-    public final Context c;
-    public jfb e;
-    public us2 f;
-    public boolean n;
-    public final bt0 r;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList h = new ArrayList();
+import android.widget.FrameLayout;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.Arrays;
+import java.util.Locale;
+import org.json.JSONObject;
+public final class at0 extends FrameLayout implements aag, hm5 {
+    public boolean H;
+    public boolean I;
+    public boolean J;
+    public final int a;
+    public final long b;
+    public final wue c;
+    public final tm6 d;
+    public final bag e;
+    public final je f;
+    public final wb h;
+    public final FrameLayout n;
+    public final k61 r;
+    public final int s;
+    public w9g w;
+    public final Rect x;
+    public int y;
 
-    public at0(bt0 bt0Var, Context context) {
-        this.r = bt0Var;
-        this.c = context;
-        M();
+    public at0(Context context, int i, long j, wue wueVar, tm6 tm6Var) {
+        super(context);
+        this.x = new Rect();
+        this.I = true;
+        this.a = i;
+        this.b = j;
+        this.c = wueVar;
+        this.d = tm6Var;
+        this.e = new bag(this, pm.p);
+        this.s = ave.u0(ave.X5, wueVar);
+        je jeVar = new je(context, tm6Var);
+        this.f = jeVar;
+        jeVar.setFillViewport(true);
+        jeVar.setVerticalScrollBarEnabled(false);
+        jeVar.setOverScrollMode(2);
+        wb wbVar = new wb((byte) 3, context, this);
+        this.h = wbVar;
+        jeVar.addView(wbVar, new FrameLayout.LayoutParams(-1, -2));
+        addView(jeVar, g2i.c(-1.0f, -1));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.n = frameLayout;
+        k61 i2 = loa.i(24, wueVar, context, true);
+        this.r = i2;
+        i2.setOnClickListener(new j1(this, (byte) 24));
+        frameLayout.addView(i2, g2i.d(-1, 48.0f, 119, 16.0f, 12.0f, 16.0f, 12.0f));
+        addView(frameLayout, g2i.e(-1, -2, 80));
+        j();
     }
 
     @Override
-    public final boolean D(ci9 ci9Var) {
-        return false;
+    public final void a(thb thbVar, RectF rectF) {
+        thbVar.b = true;
     }
 
     @Override
-    public final String F(int i) {
-        dc7 dc7Var;
-        TL_stories.StoryItem storyItem;
-        jfb jfbVar = this.e;
-        if (jfbVar != null && i >= 0 && i < jfbVar.i.size() && (dc7Var = (dc7) this.e.i.get(i)) != null && (storyItem = dc7Var.l) != null) {
-            return fj6.e0(storyItem.date, true);
-        }
-        return null;
+    public final void b(boolean z) {
+        this.f.requestDisallowInterceptTouchEvent(z);
     }
 
     @Override
-    public final void G(ch9 ch9Var, float f, int[] iArr) {
-        int measuredHeight = ch9Var.getChildAt(0).getMeasuredHeight();
-        bt0 bt0Var = this.r;
-        int i = measuredHeight + bt0Var.f.b;
-        int i2 = bt0Var.b;
-        int ceil = (int) (Math.ceil(b() / i2) * i);
-        int measuredHeight2 = ch9Var.getMeasuredHeight() - ch9Var.getPaddingTop();
-        if (i == 0) {
-            iArr[1] = 0;
-            iArr[0] = 0;
+    public final void d() {
+        this.h.invalidate();
+        this.d.C();
+    }
+
+    @Override
+    public final void e(Canvas canvas, RectF rectF) {
+        canvas.drawColor(this.s);
+        if (!canvas.isHardwareAccelerated()) {
             return;
         }
-        float f2 = f * (ceil - measuredHeight2);
-        iArr[0] = ((int) (f2 / i)) * i2;
-        iArr[1] = ((int) f2) % i;
+        canvas.save();
+        wb wbVar = this.h;
+        int left = wbVar.getLeft();
+        je jeVar = this.f;
+        canvas.translate(left - jeVar.getScrollX(), wbVar.getTop() - jeVar.getScrollY());
+        this.e.c(canvas, wbVar.getWidth());
+        canvas.restore();
     }
 
-    public final boolean L(int i) {
-        k2d b2;
-        dqa dqaVar = this.r.J;
-        if (this.e != null && (b2 = mk7.w1(dqaVar.b).b2(Long.valueOf(dqaVar.d))) != null && b2.bot && b2.bot_has_main_app && b2.bot_can_edit) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void M() {
-        if (this.e != null) {
-            bt0 bt0Var = this.r;
-            if ((!bt0Var.H || (bt0Var.y && b() > 1)) && b() > 0) {
-                boolean z = false;
-                if (b() < 5) {
-                    int max = Math.max(1, b());
-                    bt0Var.b = max;
-                    if (max == 1) {
-                        z = true;
-                    }
-                    bt0Var.y = z;
-                } else if (bt0Var.y || bt0Var.b == 1) {
-                    bt0Var.y = false;
-                    bt0Var.b = Utilities.j(apa.q1, 6, 2);
-                }
-                vd5 vd5Var = bt0Var.h;
-                if (vd5Var != null) {
-                    vd5Var.c();
-                }
-                bt0Var.d.x1(bt0Var.b);
-                bt0Var.H = true;
+    public final void f() {
+        h();
+        w9g w9gVar = this.w;
+        if (w9gVar != null) {
+            n9g g = q9g.g(w9gVar);
+            if (g != null) {
+                g.p = null;
             }
-        }
-    }
-
-    @Override
-    public final int b() {
-        if (this.e == null) {
-            return 0;
-        }
-        return this.e.i.size() + this.d.size();
-    }
-
-    @Override
-    public final int d(int i) {
-        return 19;
-    }
-
-    @Override
-    public final int e() {
-        return b();
-    }
-
-    @Override
-    public void f() {
-        jfb jfbVar = this.e;
-        boolean B = nu8.B(jfbVar);
-        bt0 bt0Var = this.r;
-        if (B) {
-            ArrayList arrayList = this.d;
-            arrayList.clear();
-            ArrayList E = mk7.w1(this.e.c).S1().E(bt0Var.J.d);
-            if (E != null) {
-                for (int i = 0; i < E.size(); i++) {
-                    wfb wfbVar = (wfb) E.get(i);
-                    fib fibVar = wfbVar.c;
-                    if (fibVar != null && !fibVar.g && TextUtils.equals(fibVar.K0, jfbVar.E)) {
-                        arrayList.add(wfbVar);
-                    }
-                }
+            w9g w9gVar2 = this.w;
+            n9g g2 = q9g.g(w9gVar2);
+            if (g2 != null && g2.o) {
+                q9g.i();
+                g2.p = null;
+                q9g.a.remove(g2.a);
+                w9gVar2.n();
+                w9gVar2.f = null;
+                w9gVar2.g = null;
+                w9gVar2.d = null;
+                q9g.E();
             }
+            this.w = null;
         }
-        super.f();
-        M();
-        int i2 = bt0.K;
-        bt0Var.c();
+        this.e.r();
     }
 
-    @Override
-    public final void t(ci9 ci9Var, int i) {
-        boolean z;
-        if (this.e != null) {
-            View view = ci9Var.a;
-            if (!(view instanceof qsa)) {
-                return;
+    public final void g() {
+        boolean o;
+        String d;
+        String str;
+        if (!this.J && this.w != null && this.H && this.I && getWidth() > 0 && getHeight() > 0) {
+            this.J = true;
+            this.w.m(getWidth());
+            i();
+            w9g w9gVar = this.w;
+            int[] iArr = hag.a;
+            wue wueVar = this.c;
+            if (wueVar != null) {
+                o = wueVar.a();
+            } else {
+                o = ave.I.o();
             }
-            qsa qsaVar = (qsa) view;
-            qsaVar.h0 = true;
-            ArrayList arrayList = this.d;
-            bt0 bt0Var = this.r;
-            if (i >= 0 && i < arrayList.size()) {
-                wfb wfbVar = (wfb) arrayList.get(i);
-                qsaVar.j0 = false;
-                dc7 dc7Var = wfbVar.O;
-                if (dc7Var == null) {
-                    TL_stories.TL_storyItem tL_storyItem = new TL_stories.TL_storyItem();
-                    long j = wfbVar.a;
-                    int i2 = (int) (j ^ (j >>> 32));
-                    tL_storyItem.messageId = i2;
-                    tL_storyItem.id = i2;
-                    tL_storyItem.attachPath = wfbVar.f;
-                    dc7 dc7Var2 = new dc7(this.e.c, tL_storyItem);
-                    wfbVar.O = dc7Var2;
-                    dc7Var2.m = wfbVar;
-                    dc7Var = dc7Var2;
-                }
-                qsaVar.k(bt0Var.b, dc7Var, false);
-                qsaVar.h0 = true;
-                qsaVar.setReorder(false);
-                qsaVar.j(false, false);
-                return;
-            }
-            int size = i - arrayList.size();
-            if (size >= 0 && size < this.e.i.size()) {
-                dc7 dc7Var3 = (dc7) this.e.i.get(size);
-                if (dc7Var3 != null && this.e.m(dc7Var3.j1())) {
-                    z = true;
+            try {
+                JSONObject jSONObject = new JSONObject();
+                if (o) {
+                    str = "dark";
                 } else {
-                    z = false;
+                    str = "light";
                 }
-                qsaVar.j0 = z;
-                qsaVar.setReorder(true);
-                qsaVar.k(bt0Var.b, dc7Var3, false);
-                dqa dqaVar = bt0Var.J;
-                if (dqaVar.L.r1 && dc7Var3 != null) {
-                    qsaVar.j(dqaVar.c(dc7Var3), true);
-                    return;
-                } else {
-                    qsaVar.j(false, false);
+                jSONObject.put("colorScheme", str);
+                JSONObject u = cy0.u(wueVar, true);
+                if (u != null) {
+                    jSONObject.put("params", u);
+                }
+                JSONObject f = hag.f();
+                f.put("padding", "8px 16px");
+                jSONObject.put("text", f);
+                d = jSONObject.toString();
+            } catch (Exception e) {
+                qe4.g(e, true);
+                d = hag.d(o);
+            }
+            w9gVar.k(d);
+            w9g w9gVar2 = this.w;
+            bag bagVar = this.e;
+            bagVar.b(w9gVar2);
+            bagVar.q(true);
+            n9g g = q9g.g(this.w);
+            if (g != null) {
+                g.p = this;
+            }
+            q9g.u(this.w);
+            wb wbVar = this.h;
+            wbVar.requestLayout();
+            wbVar.invalidate();
+        }
+    }
+
+    public View getBottomBar() {
+        return this.n;
+    }
+
+    public View getWidgetView() {
+        return this.h;
+    }
+
+    public final void h() {
+        if (this.J) {
+            this.J = false;
+            bag bagVar = this.e;
+            bagVar.q(false);
+            bagVar.r();
+            w9g w9gVar = this.w;
+            if (w9gVar != null) {
+                q9g.r(w9gVar);
+            }
+        }
+    }
+
+    public final void i() {
+        if (this.w != null && getHeight() > 0) {
+            float f = pm.p;
+            w9g w9gVar = this.w;
+            Rect rect = this.x;
+            float f2 = rect.top / f;
+            float f3 = rect.bottom / f;
+            float f4 = rect.left / f;
+            float f5 = rect.right / f;
+            float f6 = this.y / f;
+            float M = pm.M(72.0f) / f;
+            float height = getHeight() / f;
+            synchronized (w9gVar) {
+                String format = String.format(Locale.US, "{\"device\":{\"top\":%.2f,\"right\":%.2f,\"bottom\":%.2f,\"left\":%.2f},\"content\":{\"top\":%.2f,\"right\":0,\"bottom\":%.2f,\"left\":0,\"cornerLeft\":0,\"cornerRight\":0},\"viewportHeight\":%.2f}", Float.valueOf(f2), Float.valueOf(f5), Float.valueOf(f3), Float.valueOf(f4), Float.valueOf(f6), Float.valueOf(M), Float.valueOf(height));
+                if (format.equals(w9gVar.w)) {
                     return;
                 }
+                w9gVar.w = format;
+                w9gVar.x = true;
+                pm.h3(new v9g(w9gVar, (byte) 1));
             }
-            qsaVar.j0 = false;
-            qsaVar.k(bt0Var.b, null, false);
-            qsaVar.h0 = true;
         }
     }
 
-    @Override
-    public final ci9 x(ViewGroup viewGroup, int i) {
-        dqa dqaVar = this.r.J;
-        if (this.f == null) {
-            this.f = new us2(viewGroup.getContext(), dqaVar.c);
+    public final void j() {
+        String M0;
+        tm6 tm6Var = this.d;
+        zs0 zs0Var = (zs0) tm6Var.b;
+        zs0 zs0Var2 = (zs0) tm6Var.b;
+        qub U0 = zs0Var.getMessagesController().U0(zs0Var.a);
+        if (U0 != null && U0.top_message != 0 && !zs0Var2.l0()) {
+            s8d b2 = zs0Var2.getMessagesController().b2(Long.valueOf(zs0Var2.a));
+            if (b2 != null && b2.bot_has_main_app) {
+                M0 = rf6.M0(2131746239, null);
+            } else {
+                M0 = rf6.M0(2131752955, null);
+            }
+        } else {
+            M0 = rf6.M0(2131744333, null);
         }
-        qsa qsaVar = new qsa(this.c, this.f, dqaVar.b);
-        qsaVar.setSpaced(true);
-        qsaVar.A0 = true;
-        qsaVar.setGradientView(null);
-        qsaVar.h0 = true;
-        return new ci9(qsaVar);
+        this.r.i(M0, false, true);
     }
 
     @Override
-    public final void I() {
+    public final void k() {
+        this.h.requestLayout();
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.H = true;
+        g();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.H = false;
+        h();
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        w9g w9gVar = this.w;
+        if (w9gVar != null && this.J) {
+            w9gVar.m(i);
+            i();
+        }
+        pm.h3(new mz(this, (byte) 28));
+    }
+
+    public void setActive(boolean z) {
+        if (this.I == z) {
+            return;
+        }
+        this.I = z;
+        if (z) {
+            g();
+        } else {
+            h();
+        }
+    }
+
+    public void setChromeTop(int i) {
+        if (this.y == i) {
+            return;
+        }
+        this.y = i;
+        i();
+    }
+
+    public void setWidget(xmb xmbVar) {
+        w9g w9gVar;
+        ConcurrentHashMap concurrentHashMap = q9g.a;
+        if (xmbVar != null && xmbVar.payload != null) {
+            StringBuilder sb = new StringBuilder("tg-widget:profile/");
+            int i = this.a;
+            sb.append(i);
+            sb.append("/");
+            long j = this.b;
+            sb.append(j);
+            sb.append("/");
+            sb.append(Arrays.hashCode(xmbVar.payload));
+            sb.append("/");
+            sb.append(xmbVar.can_query ? 1 : 0);
+            sb.append(xmbVar.background_query ? 1 : 0);
+            String sb2 = sb.toString();
+            ConcurrentHashMap concurrentHashMap2 = q9g.a;
+            n9g n9gVar = (n9g) concurrentHashMap2.get(sb2);
+            if (n9gVar == null) {
+                n9g n9gVar2 = new n9g(sb2, i, j, xmbVar);
+                concurrentHashMap2.put(sb2, n9gVar2);
+                wi7 c0 = wi7.c0(n9gVar2.b);
+                c0.a.b(new d5g(c0, n9gVar2, (byte) 15));
+            } else {
+                n9gVar.s = xmbVar.public_data_hash;
+                q9g.a(n9gVar, q9g.C(xmbVar.chat_data), q9g.C(xmbVar.public_data));
+            }
+            w9gVar = q9g.h(sb2);
+        } else {
+            w9gVar = null;
+        }
+        if (w9gVar == this.w) {
+            return;
+        }
+        f();
+        this.w = w9gVar;
+        g();
+    }
+
+    @Override
+    public final void c() {
+    }
+
+    @Override
+    public void setCursor(String str) {
     }
 }

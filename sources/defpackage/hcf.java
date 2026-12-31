@@ -1,182 +1,192 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.widget.FrameLayout;
-import java.lang.ref.WeakReference;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.security.MessageDigest;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class hcf implements d44 {
-    public static final long[] d = {128, 64, 32, 16, 8, 4, 2, 1};
-    public boolean a;
-    public int b;
-    public Object c;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.LocalTranslate.LocalTranslate;
+public final class hcf extends mgf {
+    public String e;
+    public String f;
+    public ArrayList r;
+    public String[] h = new String[0];
+    public fcf[] n = new fcf[0];
+    public final u8f s = new u8f(this, (byte) 8);
 
-    public hcf(MessageDigest messageDigest, int i) {
-        ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN);
-        this.c = messageDigest;
-        this.b = i;
+    public hcf(String str) {
+        this.e = str;
     }
 
-    public static long b(int i, boolean z, byte[] bArr) {
-        long j = bArr[0] & 255;
-        if (z) {
-            j &= ~d[i - 1];
-        }
-        for (int i2 = 1; i2 < i; i2++) {
-            j = (j << 8) | (bArr[i2] & 255);
-        }
-        return j;
-    }
-
-    public final boolean a() {
-        m54 m54Var;
-        vy1 vy1Var;
-        ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
-        if (chatActivityEnterView.p4) {
-            if ((chatActivityEnterView.r4 || (vy1Var = chatActivityEnterView.I0) == null || vy1Var.length() <= 0) && (m54Var = chatActivityEnterView.Y0.C0) != null && m54Var.b() > 0 && !chatActivityEnterView.c4) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final boolean c(Bitmap bitmap) {
-        Bitmap bitmap2;
-        int i;
-        if (this.a) {
-            WeakReference weakReference = (WeakReference) this.c;
-            if (weakReference != null) {
-                bitmap2 = (Bitmap) weakReference.get();
-            } else {
-                bitmap2 = null;
-            }
-            if (bitmap2 == bitmap) {
-                if (bitmap != null && !bitmap.isRecycled()) {
-                    i = bitmap.getGenerationId();
+    @Override
+    public final View createView(Context context) {
+        Context context2;
+        boolean z;
+        setHasOwnBackground(true);
+        if (LocalTranslate.g()) {
+            String[] l0 = ute.l0(context, this.currentAccount);
+            this.h = l0;
+            this.n = new fcf[l0.length];
+            String i = LocalTranslate.i(paf.D0());
+            int i2 = 0;
+            while (true) {
+                String[] strArr = this.h;
+                if (i2 >= strArr.length) {
+                    break;
+                }
+                String str = strArr[i2];
+                fcf[] fcfVarArr = this.n;
+                String[] u = cf6.u(str);
+                if (i2 < this.h.length - 1) {
+                    z = true;
                 } else {
-                    i = 0;
+                    z = false;
                 }
-                if (i == this.b) {
-                    return false;
-                }
-                return true;
+                Context context3 = context;
+                fcf fcfVar = new fcf(context3, str, u, z, true);
+                fcfVarArr[i2] = fcfVar;
+                fcfVar.setChecked(str.equals(i));
+                fcfVar.f0 = new gcf(this, str, (byte) 0);
+                fcfVar.h0 = new mwe(this, fcfVar, (byte) 19);
+                fcfVar.setOnClickListener(new kpe(this, str, (byte) 7));
+                i2++;
+                context = context3;
             }
-            return true;
+            context2 = context;
+            cf6.a(this.s);
+            cf6.q();
+        } else {
+            context2 = context;
+            this.r = ecf.p();
         }
+        this.fragmentView = super.createView(context2);
+        this.a.z1();
+        this.a.setSectionsDrawBackground(true);
+        return this.fragmentView;
+    }
+
+    @Override
+    public final void e0(ArrayList arrayList, kgf kgfVar) {
+        kgfVar.V();
+        int i = 0;
+        if (this.n.length > 0) {
+            while (true) {
+                fcf[] fcfVarArr = this.n;
+                if (i >= fcfVarArr.length) {
+                    break;
+                }
+                arrayList.add(aff.j(i + 100, fcfVarArr[i]));
+                i++;
+            }
+        } else if (this.r != null) {
+            String D0 = paf.D0();
+            while (i < this.r.size()) {
+                xbf xbfVar = (xbf) this.r.get(i);
+                String str = xbfVar.b;
+                String str2 = xbfVar.c;
+                aff affVar = new aff(10);
+                affVar.d = i + 100;
+                affVar.m = str;
+                affVar.o = str2;
+                affVar.N(TextUtils.equals(xbfVar.a, D0));
+                arrayList.add(affVar);
+                i++;
+            }
+        }
+        kgfVar.U();
+        if (this.n.length > 0) {
+            arrayList.add(aff.E(rf6.M0(2131748368, null)));
+        } else {
+            arrayList.add(aff.E(null));
+        }
+    }
+
+    @Override
+    public final CharSequence f0() {
+        return rf6.M0(2131743366, null);
+    }
+
+    @Override
+    public final rb9 getListViewForSimpleGlass() {
+        return this.a;
+    }
+
+    @Override
+    public final void i0(aff affVar, View view) {
+        int i;
+        ArrayList arrayList = this.r;
+        if (arrayList != null && (i = affVar.d) >= 100 && i - 100 < arrayList.size()) {
+            paf.P0(((xbf) this.r.get(affVar.d - 100)).a);
+            this.a.j3.O(true);
+            finishFragment();
+        }
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
         return true;
     }
 
-    public final void d() {
-        int i;
-        ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
-        uwa uwaVar = chatActivityEnterView.e2;
-        if (a()) {
-            AnimatorSet animatorSet = chatActivityEnterView.t4;
-            if (animatorSet != null) {
-                animatorSet.cancel();
-            }
-            chatActivityEnterView.w4 = true;
-            this.a = chatActivityEnterView.r4;
-            chatActivityEnterView.r4 = true;
-            ex7.e().k(ex7.l1, 1);
-            int height = ((((uwaVar.getHeight() - nm.m) - nm.n) - nm.M(6.0f)) - a.getCurrentActionBarHeight()) - chatActivityEnterView.getHeight();
-            chatActivityEnterView.v4 = height;
-            if (chatActivityEnterView.J2 == 2) {
-                int M = nm.M(175.0f);
-                Point point = nm.q;
-                if (point.x > point.y) {
-                    i = chatActivityEnterView.q3;
-                } else {
-                    i = chatActivityEnterView.p3;
-                }
-                chatActivityEnterView.v4 = Math.min(height, M + i);
-            }
-            if (chatActivityEnterView.d9 == null) {
-                chatActivityEnterView.Y0.getLayoutParams().height = chatActivityEnterView.v4;
-            }
-            chatActivityEnterView.Y0.setLayerType(2, null);
-            uwaVar.requestLayout();
-            if (chatActivityEnterView.l6) {
-                uwaVar.setForeground(new pc1(chatActivityEnterView));
-            }
-            this.b = (int) chatActivityEnterView.getTranslationY();
-            zz1 zz1Var = chatActivityEnterView.R3;
-            if (zz1Var != null) {
-                zz1Var.D0();
-            }
+    @Override
+    public final boolean j0(aff affVar, View view) {
+        return false;
+    }
+
+    public final void k0(String str) {
+        fcf[] fcfVarArr;
+        paf.P0(str);
+        String i = LocalTranslate.i(paf.D0());
+        for (fcf fcfVar : this.n) {
+            fcfVar.setChecked(fcfVar.a.equals(i));
+        }
+        String[] u = cf6.u(str);
+        if (cf6.b(u)) {
+            this.f = null;
+            finishFragment();
+            return;
+        }
+        this.f = str;
+        cf6.g(u, new li9(this, str, (byte) 27));
+        for (fcf fcfVar2 : this.n) {
+            fcfVar2.e();
         }
     }
 
-    public final long e(td3 td3Var, boolean z, boolean z2, int i) {
-        int i2;
-        byte[] bArr = (byte[]) this.c;
-        if (!this.a) {
-            if (!td3Var.g(bArr, 0, 1, z)) {
-                return -1L;
-            }
-            int i3 = bArr[0] & 255;
-            int i4 = 0;
+    @Override
+    public final void onFragmentDestroy() {
+        cf6.m.remove(this.s);
+        super.onFragmentDestroy();
+    }
+
+    @Override
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        int i;
+        int J1;
+        super.onTransitionAnimationEnd(z, z2);
+        if (z && !z2 && this.e != null && this.a != null) {
+            int i2 = -1;
+            int i3 = 0;
             while (true) {
-                if (i4 < 8) {
-                    if ((d[i4] & i3) != 0) {
-                        i2 = i4 + 1;
-                        break;
-                    }
-                    i4++;
-                } else {
-                    i2 = -1;
+                String[] strArr = this.h;
+                if (i3 >= strArr.length) {
                     break;
                 }
+                if (strArr[i3].equals(this.e)) {
+                    i2 = i3;
+                }
+                i3++;
             }
-            this.b = i2;
-            if (i2 != -1) {
-                this.a = true;
-            } else {
-                rfe.b("No valid varint length mask found");
-                return 0L;
+            this.e = null;
+            if (i2 >= 0 && (J1 = this.a.J1((i = i2 + 100))) >= 0) {
+                if (this.a.getLayoutManager() instanceof l86) {
+                    ((l86) this.a.getLayoutManager()).g1(J1, pm.M(120.0f));
+                }
+                pm.i3(new y9f(this, i, (byte) 2), 200L);
             }
         }
-        int i5 = this.b;
-        if (i5 > i) {
-            this.a = false;
-            return -2L;
-        }
-        if (i5 != 1) {
-            td3Var.g(bArr, 1, i5 - 1, false);
-        }
-        this.a = false;
-        return b(this.b, z2, bArr);
     }
 
-    public final void f(Bitmap bitmap) {
-        WeakReference weakReference;
-        int i;
-        if (bitmap != null) {
-            weakReference = new WeakReference(bitmap);
-        } else {
-            weakReference = null;
-        }
-        this.c = weakReference;
-        if (bitmap != null && !bitmap.isRecycled()) {
-            i = bitmap.getGenerationId();
-        } else {
-            i = 0;
-        }
-        this.b = i;
-        this.a = true;
-    }
-
-    public hcf(FrameLayout frameLayout) {
-        this.c = frameLayout;
-    }
-
-    public hcf() {
-        this.c = new byte[8];
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

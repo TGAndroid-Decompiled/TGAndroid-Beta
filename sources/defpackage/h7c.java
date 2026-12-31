@@ -1,38 +1,42 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class h7c extends c7c {
-    public int flags;
-    public TLRPC.TL_textWithEntities message;
-    public int months;
-    public sbc user_id;
-
-    @Override
-    public final String getName() {
-        return "inputInvoicePremiumGiftStars";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.user_id = sbc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.months = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.message = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+public abstract class h7c extends TLObject {
+    public static h7c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        switch (i) {
+            case -1502273946:
+                tLObject = new TLObject();
+                break;
+            case -572715178:
+                tLObject = new TLObject();
+                break;
+            case -106780981:
+                tLObject = new TLObject();
+                break;
+            case -75955309:
+                tLObject = new k7c();
+                break;
+            case 369444042:
+                tLObject = new l7c();
+                break;
+            case 494149367:
+                tLObject = new TLObject();
+                break;
+            case 1069645911:
+                tLObject = new TLObject();
+                break;
+            case 1634697192:
+                tLObject = new TLObject();
+                break;
+            case 1964968186:
+                tLObject = new o7c();
+                break;
+            default:
+                tLObject = null;
+                break;
         }
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-625298705);
-        outputSerializedData.writeInt32(this.flags);
-        this.user_id.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.months);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.message.serializeToStream(outputSerializedData);
-        }
+        return (h7c) TLObject.TLdeserialize("InputStorePaymentPurpose", tLObject, inputSerializedData, i, z);
     }
 }

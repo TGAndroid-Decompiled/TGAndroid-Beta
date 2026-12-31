@@ -1,35 +1,15 @@
 package defpackage;
-public final class xei extends pki {
-    private static final xei zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
 
-    static {
-        ?? pkiVar = new pki();
-        zzb = pkiVar;
-        pki.e(xei.class, pkiVar);
-    }
+import java.util.TimeZone;
+public abstract class xei {
+    public static String a;
+    public static a6g b;
 
-    @Override
-    public final Object h(int i, pki pkiVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new oki(zzb);
-                }
-                return new pki();
-            }
-            return new mmi(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003င\u0002", new Object[]{"zzd", "zze", "zzf", wki.w, "zzg"});
+    public static boolean a() {
+        String id = TimeZone.getDefault().getID();
+        if (!id.startsWith("US/") && !"America/Nassau".equals(id) && !"America/Belize".equals(id) && !"America/Cayman".equals(id) && !"Pacific/Palau".equals(id)) {
+            return true;
         }
-        return (byte) 1;
+        return false;
     }
 }

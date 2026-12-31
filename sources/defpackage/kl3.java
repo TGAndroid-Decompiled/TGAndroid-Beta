@@ -1,73 +1,72 @@
 package defpackage;
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class kl3 extends ChatActivityEnterView {
-    public final an3 A9;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.a;
+public final class kl3 extends View implements tue {
+    public final zn0 a;
+    public final Paint b;
+    public final RectF c;
+    public final RectF d;
+    public final RectF e;
+    public final qb3 f;
 
-    public kl3(an3 an3Var, Activity activity, tm3 tm3Var) {
-        super(activity, tm3Var, null, false, null);
-        this.A9 = an3Var;
+    public kl3(Context context) {
+        super(context);
+        this.a = new zn0(380L, this, t43.h);
+        this.b = new Paint(1);
+        this.c = new RectF();
+        this.d = new RectF();
+        this.e = new RectF();
+        this.f = new qb3(this, (byte) 15);
+        updateColors();
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        int i;
-        if (motionEvent.getAction() == 0) {
-            an3 an3Var = this.A9;
-            Activity parentActivity = an3Var.getParentActivity();
-            i = ((e) an3Var).classGuid;
-            nm.a3(parentActivity, i);
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        pm.i3(this.f, 3000L);
     }
 
     @Override
-    public final int getMessagesCount() {
-        CharSequence fieldText;
-        an3 an3Var = this.A9;
-        int i = an3Var.X0;
-        kl3 kl3Var = an3Var.G1;
-        if (kl3Var == null) {
-            fieldText = "";
-        } else {
-            fieldText = kl3Var.getFieldText();
-        }
-        return Math.max(1, i + (!TextUtils.isEmpty(fieldText) ? 1 : 0));
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        pm.r(this.f);
     }
 
     @Override
-    public final long getStarsPrice() {
-        an3 an3Var = this.A9;
-        ArrayList arrayList = an3Var.N2;
-        if (arrayList == null) {
-            return 0L;
-        }
-        int size = arrayList.size();
-        int i = 0;
-        long j = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            long longValue = ((Long) obj).longValue();
-            long Q1 = an3Var.getMessagesController().Q1(longValue);
-            if (Q1 <= 0 && longValue > 0) {
-                Q1 = gj3.j(an3Var.getMessagesController().R2(longValue));
-            }
-            j += Q1;
-        }
-        return j;
+    public final void onDraw(Canvas canvas) {
+        float f = this.a.e;
+        RectF rectF = this.d;
+        RectF rectF2 = this.c;
+        RectF rectF3 = this.e;
+        pm.Z1(f, rectF, rectF2, rectF3);
+        float Y1 = pm.Y1(f, pm.M(15.0f), 0);
+        canvas.drawRoundRect(rectF3, Y1, Y1, this.b);
     }
 
     @Override
-    public final void l1(float f) {
-        an3 an3Var = this.A9;
-        an3Var.D1.setInputBubbleHeight(f);
-        an3Var.V2();
-        an3Var.W2();
+    public final void onMeasure(int i, int i2) {
+        int currentActionBarHeight = a.getCurrentActionBarHeight();
+        int paddingTop = getPaddingTop();
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(paddingTop + currentActionBarHeight, 1073741824));
+        this.c.set(0.0f, 0.0f, getMeasuredWidth(), paddingTop);
+        int M = ((currentActionBarHeight / 2) + paddingTop) - pm.M(15.0f);
+        int M2 = pm.M(12.0f);
+        this.d.set(pm.M(12.0f), M, pm.M(30.0f) + M2, pm.M(30.0f) + M);
+    }
+
+    @Override
+    public final void updateColors() {
+        this.b.setColor(ave.v0(null, ave.Ql, false));
+        invalidate();
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

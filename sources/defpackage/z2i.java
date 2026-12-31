@@ -1,17 +1,21 @@
 package defpackage;
-public final class z2i implements s08 {
-    public static final z2i a = new Object();
 
-    static {
-        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)), 4)), 5)));
-    }
+import java.io.Serializable;
+public enum z2i {
+    VOID(Void.class, null),
+    INT(Integer.class, 0),
+    LONG(Long.class, 0L),
+    FLOAT(Float.class, Float.valueOf(0.0f)),
+    DOUBLE(Double.class, Double.valueOf(0.0d)),
+    BOOLEAN(Boolean.class, Boolean.FALSE),
+    STRING(String.class, ""),
+    BYTE_STRING(bwh.class, bwh.c),
+    ENUM(Integer.class, null),
+    MESSAGE(Object.class, null);
+    
+    public final Class a;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    z2i(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

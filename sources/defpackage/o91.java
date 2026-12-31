@@ -1,12 +1,19 @@
 package defpackage;
-public final class o91 {
-    public final String a;
-    public final byte b;
-    public final c91 c;
 
-    public o91(String str, int i, c91 c91Var) {
-        this.a = str;
-        this.b = i;
-        this.c = c91Var;
-    }
+import java.util.ArrayList;
+public final class o91 {
+    public z77 a;
+    public ArrayList b;
+    public int c;
+    public boolean f;
+    public int h;
+    public float i;
+    public float j;
+    public float k;
+    public float l;
+    public float m;
+    public float n;
+    public float d = 1.0f;
+    public float e = 1.0f;
+    public boolean g = true;
 }

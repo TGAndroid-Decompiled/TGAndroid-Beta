@@ -1,14 +1,30 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class ptc extends ntc {
+import org.telegram.tgnet.TLObject;
+public final class ptc extends TLObject {
+    public byte[] data;
+    public byte[] hash;
+    public byte[] secret;
+
     @Override
     public final String getName() {
-        return "starsTransactionPeerAPI";
+        return "secureCredentialsEncrypted";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.data = inputSerializedData.readByteArray(z);
+        this.hash = inputSerializedData.readByteArray(z);
+        this.secret = inputSerializedData.readByteArray(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-110658899);
+        outputSerializedData.writeInt32(871426631);
+        outputSerializedData.writeByteArray(this.data);
+        outputSerializedData.writeByteArray(this.hash);
+        outputSerializedData.writeByteArray(this.secret);
     }
 }

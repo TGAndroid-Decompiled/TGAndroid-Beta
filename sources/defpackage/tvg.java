@@ -1,42 +1,17 @@
 package defpackage;
+public final class tvg implements lw7 {
+    public static final tvg a = new Object();
 
-import android.graphics.Bitmap;
-import android.os.Parcel;
-import android.os.RemoteException;
-public abstract class tvg {
-    public static knh a;
-
-    public static kq6 a(Bitmap bitmap) {
-        try {
-            knh knhVar = a;
-            ryh.i(knhVar, "IBitmapDescriptorFactory is not initialized");
-            vbh vbhVar = (vbh) knhVar;
-            Parcel R = vbhVar.R();
-            smg.b(R, bitmap);
-            Parcel Q = vbhVar.Q(R, 6);
-            pr5 T = u08.T(Q.readStrongBinder());
-            Q.recycle();
-            return new kq6(T);
-        } catch (RemoteException e) {
-            i3g.k(e);
-            return null;
-        }
+    static {
+        emg.o(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, new tkg(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    public static kq6 b(int i) {
-        try {
-            knh knhVar = a;
-            ryh.i(knhVar, "IBitmapDescriptorFactory is not initialized");
-            vbh vbhVar = (vbh) knhVar;
-            Parcel R = vbhVar.R();
-            R.writeInt(i);
-            Parcel Q = vbhVar.Q(R, 1);
-            pr5 T = u08.T(Q.readStrongBinder());
-            Q.recycle();
-            return new kq6(T);
-        } catch (RemoteException e) {
-            i3g.k(e);
-            return null;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

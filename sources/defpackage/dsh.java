@@ -1,38 +1,55 @@
 package defpackage;
-public abstract class dsh {
-    public static final int[] a;
-    public static final int[] b;
 
-    static {
-        int[] iArr = new int[kvh.values().length];
-        b = iArr;
-        try {
-            iArr[kvh.BYTE_STRING.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+import java.util.Arrays;
+public final class dsh extends bth {
+    public final long a;
+
+    public dsh(long j) {
+        this.a = j;
+    }
+
+    @Override
+    public final int compareTo(Object obj) {
+        bth bthVar = (bth) obj;
+        if (zza() != bthVar.zza()) {
+            return zza() - bthVar.zza();
         }
-        try {
-            b[kvh.MESSAGE.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
+        int i = (Math.abs(this.a) > Math.abs(((dsh) bthVar).a) ? 1 : (Math.abs(this.a) == Math.abs(((dsh) bthVar).a) ? 0 : -1));
+        if (i < 0) {
+            return -1;
         }
-        try {
-            int[] iArr2 = b;
-            kvh kvhVar = kvh.VOID;
-            iArr2[6] = 3;
-        } catch (NoSuchFieldError unused3) {
+        if (i > 0) {
+            return 1;
         }
-        int[] iArr3 = new int[nu8.G(4).length];
-        a = iArr3;
-        try {
-            iArr3[3] = 1;
-        } catch (NoSuchFieldError unused4) {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        try {
-            a[1] = 2;
-        } catch (NoSuchFieldError unused5) {
+        if (obj != null && dsh.class == obj.getClass() && this.a == ((dsh) obj).a) {
+            return true;
         }
-        try {
-            a[0] = 3;
-        } catch (NoSuchFieldError unused6) {
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(zza()), Long.valueOf(this.a)});
+    }
+
+    public final String toString() {
+        return Long.toString(this.a);
+    }
+
+    @Override
+    public final int zza() {
+        byte b;
+        if (this.a >= 0) {
+            b = 0;
+        } else {
+            b = 32;
         }
+        return bth.c(b);
     }
 }

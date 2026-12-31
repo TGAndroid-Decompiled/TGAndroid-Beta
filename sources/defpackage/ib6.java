@@ -1,15 +1,7 @@
 package defpackage;
 
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class ib6 extends LinearLayout {
-    public TextView a;
-    public TextView b;
-    public final mo0 c;
-    public LinearLayout d;
-    public final kb6 e;
-
-    public ib6(defpackage.kb6 r43, android.content.Context r44) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ib6.<init>(kb6, android.content.Context):void");
-    }
+import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
+public interface ib6 extends Future {
+    void b(Runnable runnable, Executor executor);
 }

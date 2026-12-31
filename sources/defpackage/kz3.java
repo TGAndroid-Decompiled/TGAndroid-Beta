@@ -1,11 +1,32 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-public abstract class kz3 extends Drawable {
-    public boolean a = false;
-    public int b = 268435456;
+import java.util.ArrayList;
+import java.util.List;
+public final class kz3 implements Runnable {
+    public final ArrayList a;
+    public final byte b;
 
-    public abstract boolean a();
+    public kz3(List list, int i, Throwable th) {
+        e7i.a(list, "initCallbacks cannot be null");
+        this.a = new ArrayList(list);
+        this.b = i;
+    }
 
-    public abstract void b();
+    @Override
+    public final void run() {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        if (this.b != 1) {
+            while (i < size) {
+                ((jz3) arrayList.get(i)).getClass();
+                i++;
+            }
+            return;
+        }
+        while (i < size) {
+            ((jz3) arrayList.get(i)).a();
+            i++;
+        }
+    }
 }

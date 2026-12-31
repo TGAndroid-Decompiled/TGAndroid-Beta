@@ -1,28 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-public final class xs1 extends fw1 {
-    public final yv1 Q;
+import android.app.Activity;
+import android.graphics.Canvas;
+public final class xs1 extends ote {
+    public final wu1 O;
 
-    public xs1(yv1 yv1Var, Context context, ule uleVar, ur1 ur1Var, kn0 kn0Var) {
-        super(context, uleVar, ur1Var, kn0Var);
-        this.Q = yv1Var;
+    public xs1(wu1 wu1Var, wue wueVar, Activity activity) {
+        super(activity, wueVar);
+        this.O = wu1Var;
+    }
+
+    public final void d() {
+        int i = -(pm.M(16.0f) + getMeasuredHeight());
+        wu1 wu1Var = this.O;
+        int top = wu1Var.e0.getTop() - wu1Var.q1.getMeasuredHeight();
+        setTranslationY(top - ((1.0f - getPrepareProgress()) * (top + i)));
     }
 
     @Override
-    public final void setVisibility(int i) {
-        boolean z;
-        super.setVisibility(i);
-        cmi cmiVar = this.Q.Sd;
-        boolean z2 = false;
-        if (i == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (getMeasuredWidth() > 0) {
-            z2 = true;
-        }
-        cmiVar.s(3, z, z2);
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        d();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        d();
     }
 }

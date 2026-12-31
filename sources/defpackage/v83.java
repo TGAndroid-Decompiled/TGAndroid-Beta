@@ -1,19 +1,26 @@
 package defpackage;
-public final class v83 extends g2 {
-    public static final be3 e;
 
-    static {
-        nc4 nc4Var = new nc4(v83.class, "DataEntryUrlBox.java");
-        e = nc4Var.e(nc4Var.d("toString", "com.coremedia.iso.boxes.DataEntryUrlBox", "", "", "java.lang.String"));
+import java.io.Serializable;
+public final class v83 extends ix2 {
+    public Object a;
+    public Object b;
+    public Serializable c;
+    public cd9 d;
+    public boolean e;
+    public int f;
+    public Object h;
+    public final a93 n;
+    public int r;
+
+    public v83(a93 a93Var, ix2 ix2Var) {
+        super(ix2Var);
+        this.n = a93Var;
     }
 
     @Override
-    public final long getContentSize() {
-        return 4L;
-    }
-
-    public final String toString() {
-        oq1.q(nc4.b(e, this, this));
-        return "DataEntryUrlBox[]";
+    public final Object invokeSuspend(Object obj) {
+        this.h = obj;
+        this.r |= Integer.MIN_VALUE;
+        return this.n.h(false, this);
     }
 }

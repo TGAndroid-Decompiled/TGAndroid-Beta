@@ -1,52 +1,57 @@
 package defpackage;
 
-import java.util.Map;
-public final class c20 implements ut8 {
-    public final byte a;
+import android.graphics.Bitmap;
+import java.io.BufferedInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.RandomAccessFile;
+public abstract class c20 {
+    public String a;
+    public long b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public short g;
+    public String h;
+    public String i;
+    public short j;
+    public short k;
+    public String l;
+    public String m;
+    public String n;
+    public Bitmap o;
+    public Bitmap p;
+    public File q;
 
-    public c20(byte b) {
-        this.a = b;
-    }
-
-    @Override
-    public final boolean apply(Object obj) {
-        switch (this.a) {
-            case 0:
-                return !((d20) obj).a.m;
-            case 1:
-                if (((Map.Entry) obj).getKey() == null) {
-                    return false;
+    public static c20 a(File file) {
+        byte b;
+        try {
+            byte[] bArr = new byte[12];
+            RandomAccessFile randomAccessFile = new RandomAccessFile(file, "r");
+            randomAccessFile.readFully(bArr, 0, 8);
+            randomAccessFile.close();
+            BufferedInputStream bufferedInputStream = new BufferedInputStream(new FileInputStream(file));
+            if (bArr[4] == 102 && bArr[5] == 116 && bArr[6] == 121 && bArr[7] == 112) {
+                return new nm6(bufferedInputStream);
+            }
+            if (bArr[0] == 102 && bArr[1] == 76 && bArr[2] == 97 && bArr[3] == 99) {
+                j08 j08Var = new j08(file);
+                if (!j08Var.s) {
+                    return j08Var;
                 }
-                return true;
-            case 2:
-                if (((String) obj) == null) {
-                    return false;
+                return null;
+            } else if (!file.getAbsolutePath().endsWith("mp3") && (((b = bArr[0]) != 73 || bArr[1] != 68 || bArr[2] != 51) && (b != 84 || bArr[1] != 65 || bArr[2] != 71))) {
+                j08 j08Var2 = new j08(file);
+                if (!j08Var2.s) {
+                    return j08Var2;
                 }
-                return true;
-            case 3:
-                if (((eb4) obj).b == null) {
-                    return false;
-                }
-                return true;
-            case 4:
-                if (((eb4) obj).c == null) {
-                    return false;
-                }
-                return true;
-            case 5:
-                ry5 ry5Var = (ry5) obj;
-                if (!ry5Var.b.equals("com.apple.iTunes") || !ry5Var.c.equals("iTunSMPB")) {
-                    return false;
-                }
-                return true;
-            case 6:
-                return gth.a(((ly3) obj).a, new c20((byte) 9));
-            case 7:
-                return gth.a(((ly3) obj).a, new c20((byte) 8));
-            case 8:
-                return !((ky3) obj).f.b.isEmpty();
-            default:
-                return !((ky3) obj).f.a.isEmpty();
+                return null;
+            } else {
+                return new xm6(bufferedInputStream, file.length());
+            }
+        } catch (Exception unused) {
+            return null;
         }
     }
 }

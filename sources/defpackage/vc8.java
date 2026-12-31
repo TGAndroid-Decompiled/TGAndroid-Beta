@@ -1,44 +1,85 @@
 package defpackage;
 
-import org.telegram.ui.m;
-public final class vc8 implements fd8 {
-    public final m a;
+import android.animation.AnimatorSet;
+import android.graphics.Paint;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class vc8 extends sy0 {
+    public static final int H1 = 0;
+    public final int A1;
+    public final int B1;
+    public final boolean C1;
+    public w22 D1;
+    public final ArrayList E1;
+    public final ArrayList F1;
+    public final TLRPC.TL_userContact_old2 G1;
+    public final g88 k1;
+    public final sc8 l1;
+    public final LinearLayout m1;
+    public final t30 n1;
+    public final View o1;
+    public final View p1;
+    public final TextView q1;
+    public final e r1;
+    public boolean s1;
+    public final Paint t1;
+    public int u1;
+    public AnimatorSet v1;
+    public AnimatorSet w1;
+    public final int x1;
+    public final int y1;
+    public final int z1;
 
-    public vc8(m mVar) {
-        this.a = mVar;
+    public vc8(org.telegram.ui.ActionBar.e r20, defpackage.rv2 r21, defpackage.s8d r22, android.net.Uri r23, java.io.File r24, java.lang.String r25, java.lang.String r26, java.lang.String r27, final defpackage.wue r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vc8.<init>(org.telegram.ui.ActionBar.e, rv2, s8d, android.net.Uri, java.io.File, java.lang.String, java.lang.String, java.lang.String, wue):void");
     }
 
     @Override
-    public final void N(eae eaeVar) {
-        m mVar = this.a;
-        mVar.M0 = eaeVar;
-        mVar.P0(eaeVar.info);
-    }
-
-    public final void a(Exception exc) {
-        m mVar = this.a;
-        if (mVar.U0) {
-            return;
-        }
-        mVar.V0(true, false);
-        mVar.R0(false);
-        if (!(exc instanceof e1) && !(exc instanceof f1)) {
-            qk.t0(exc.getMessage(), mVar);
-        } else {
-            qk.t0(fj6.M0(2131746936, null), mVar);
+    public final void l0() {
+        super.l0();
+        try {
+            y0();
+        } catch (Exception e) {
+            qe4.g(e, true);
         }
     }
 
     @Override
-    public final boolean v(String str, String str2, boolean z, e8c e8cVar, tkc tkcVar) {
+    public final void onStart() {
+        super.onStart();
+        c41.a((FrameLayout) this.b, new k00((byte) 10));
+    }
+
+    @Override
+    public final void onStop() {
+        super.onStop();
+        c41.h((FrameLayout) this.b);
+    }
+
+    public final void y0() {
+        TextView textView = this.q1;
+        if (textView != null) {
+            int u0 = ave.u0(ave.Bi, this.K0);
+            if (!textView.isEnabled()) {
+                u0 &= Integer.MAX_VALUE;
+            }
+            if (textView.getCurrentTextColor() != u0) {
+                textView.setTextColor(u0);
+            }
+        }
+    }
+
+    @Override
+    public final boolean z() {
         return false;
     }
 
-    @Override
-    public final void t() {
-    }
-
-    @Override
-    public final void w(j6d j6dVar) {
+    public final void z0(boolean r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vc8.z0(boolean):void");
     }
 }

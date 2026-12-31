@@ -1,175 +1,127 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import java.util.ArrayList;
-public final class wm2 extends Drawable {
+import android.graphics.Shader;
+import android.view.MotionEvent;
+import android.view.View;
+public final class wm2 extends View {
     public final Paint a;
     public final Paint b;
-    public final Paint c;
-    public final Path d;
-    public final float[] e;
-    public final boolean f;
+    public byte c;
+    public int d;
+    public final cn2 e;
 
-    public wm2(vm2 vm2Var, boolean z) {
-        float f;
-        float f2;
-        float f3;
-        vm2 vm2Var2 = vm2Var;
+    public wm2(cn2 cn2Var, Context context) {
+        super(context);
+        this.e = cn2Var;
+        this.a = new Paint(1);
         Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        this.c = new Paint(1);
-        Path path = new Path();
-        this.d = path;
-        this.e = new float[8];
-        this.f = z;
+        this.b = paint;
         paint.setColor(-1);
-        float O = nm.O(13.333333f);
-        float O2 = nm.O(18.666666f);
-        float O3 = nm.O(3.0f);
-        float O4 = nm.O(10.0f);
-        float O5 = nm.O(15.333333f);
-        float O6 = nm.O(1.0f);
-        float f4 = 1.33f;
-        float O7 = nm.O(1.33f);
-        path.setFillType(Path.FillType.EVEN_ODD);
-        RectF rectF = nm.P;
-        float f5 = 2.0f;
-        rectF.set((-O) / 2.0f, (-O2) / 2.0f, O / 2.0f, O2 / 2.0f);
-        path.addRoundRect(rectF, O3, O3, Path.Direction.CW);
-        ArrayList arrayList = vm2Var2.e;
-        int i = vm2Var2.c;
-        int size = arrayList.size();
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            int i4 = i3 + 1;
-            um2 um2Var = (um2) obj;
-            int[] iArr = vm2Var2.d;
-            float f6 = f4;
-            int i5 = um2Var.c;
-            int i6 = um2Var.b;
-            int i7 = iArr[i5];
-            float f7 = f5;
-            int i8 = i7 - 1;
-            float max = (O4 - (Math.max(i2, i8) * O7)) / i7;
-            int i9 = i - 1;
-            int i10 = i2;
-            float max2 = (O5 - (Math.max(i2, i9) * O7)) / i;
-            RectF rectF2 = nm.P;
-            ArrayList arrayList2 = arrayList;
-            float f8 = (-O4) / f7;
-            int i11 = i;
-            float f9 = i6;
-            float f10 = f9 * O7;
-            int i12 = size;
-            float f11 = (-O5) / f7;
-            float f12 = O4;
-            float f13 = i5;
-            float f14 = f13 * O7;
-            float f15 = O5;
-            float f16 = O6;
-            rectF2.set(f10 + (max * f9) + f8, f14 + (max2 * f13) + f11, eu2.i(max, i6 + 1, f8, f10), eu2.i(max2, i5 + 1, f11, f14));
-            float[] fArr = this.e;
-            float f17 = 0.0f;
-            if (i6 == 0 && i5 == 0) {
-                f = f16;
-            } else {
-                f = 0.0f;
-            }
-            fArr[1] = f;
-            fArr[i10] = f;
-            if (i6 == i8 && i5 == 0) {
-                f2 = f16;
-            } else {
-                f2 = 0.0f;
-            }
-            fArr[3] = f2;
-            fArr[2] = f2;
-            if (i6 == i8 && i5 == i9) {
-                f3 = f16;
-            } else {
-                f3 = 0.0f;
-            }
-            fArr[5] = f3;
-            fArr[4] = f3;
-            if (i6 == 0 && i5 == i9) {
-                f17 = f16;
-            }
-            fArr[7] = f17;
-            fArr[6] = f17;
-            this.d.addRoundRect(rectF2, fArr, Path.Direction.CW);
-            vm2Var2 = vm2Var;
-            f4 = f6;
-            f5 = f7;
-            i2 = i10;
-            arrayList = arrayList2;
-            i = i11;
-            i3 = i4;
-            size = i12;
-            O4 = f12;
-            O6 = f16;
-            O5 = f15;
-        }
-        Paint paint2 = this.b;
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        this.b.setStrokeWidth(nm.M(3.33f));
-        this.b.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        this.c.setStyle(style);
-        this.c.setStrokeWidth(nm.M(f4));
-        this.c.setColor(-1);
-        this.c.setStrokeCap(Paint.Cap.ROUND);
-        this.c.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStyle(Paint.Style.FILL_AND_STROKE);
+        paint.setStrokeWidth(pm.M(3.0f));
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        boolean z = this.f;
-        if (z) {
-            canvas.saveLayerAlpha(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, 255, 31);
+    public final void a() {
+        int argb;
+        int argb2;
+        byte b = this.c;
+        cn2 cn2Var = this.e;
+        if (b != 1) {
+            int i = cn2Var.o1;
+            if (b != 2) {
+                argb = Color.argb(255, 0, Color.green(i), Color.blue(cn2Var.o1));
+                argb2 = Color.argb(255, 255, Color.green(cn2Var.o1), Color.blue(cn2Var.o1));
+            } else {
+                argb = Color.argb(255, Color.red(i), Color.green(cn2Var.o1), 0);
+                argb2 = Color.argb(255, Color.red(cn2Var.o1), Color.green(cn2Var.o1), 255);
+            }
         } else {
-            canvas.save();
+            argb = Color.argb(255, Color.red(cn2Var.o1), 0, Color.blue(cn2Var.o1));
+            argb2 = Color.argb(255, Color.red(cn2Var.o1), 255, Color.blue(cn2Var.o1));
         }
-        canvas.translate(getBounds().centerX(), getBounds().centerY());
-        canvas.drawPath(this.d, this.a);
-        if (z) {
-            canvas.drawLine(-nm.M(8.66f), -nm.M(8.66f), nm.M(8.66f), nm.M(8.66f), this.b);
-            canvas.drawLine(-nm.M(8.66f), -nm.M(8.66f), nm.M(8.66f), nm.M(8.66f), this.c);
+        this.a.setShader(new LinearGradient(0.0f, 0.0f, getWidth(), 0.0f, new int[]{argb, argb2}, (float[]) null, Shader.TileMode.CLAMP));
+    }
+
+    public final void b(float f) {
+        int argb;
+        float M = pm.M(6.0f);
+        float a = o3i.a(((f - M) + (pm.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
+        byte b = this.c;
+        cn2 cn2Var = this.e;
+        if (b != 1) {
+            int i = cn2Var.o1;
+            if (b != 2) {
+                argb = Color.argb(255, (int) (a * 255.0f), Color.green(i), Color.blue(cn2Var.o1));
+            } else {
+                argb = Color.argb(255, Color.red(i), Color.green(cn2Var.o1), (int) (a * 255.0f));
+            }
+        } else {
+            argb = Color.argb(255, Color.red(cn2Var.o1), (int) (a * 255.0f), Color.blue(cn2Var.o1));
         }
-        canvas.restore();
+        cn2Var.z0(en2.p(argb, Color.alpha(cn2Var.o1)), 4);
+        invalidate();
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return nm.M(32.0f);
+    public final void onDraw(Canvas canvas) {
+        int green;
+        super.onDraw(canvas);
+        float height = getHeight() / 2.0f;
+        float M = pm.M(6.0f);
+        RectF rectF = pm.P;
+        rectF.set(M, height - M, getWidth() - M, height + M);
+        canvas.drawRoundRect(rectF, pm.M(16.0f), pm.M(16.0f), this.a);
+        byte b = this.c;
+        cn2 cn2Var = this.e;
+        if (b != 1) {
+            int i = cn2Var.o1;
+            if (b != 2) {
+                green = Color.red(i);
+            } else {
+                green = Color.blue(i);
+            }
+        } else {
+            green = Color.green(cn2Var.o1);
+        }
+        float f = green / 255.0f;
+        float M2 = pm.M(13.0f);
+        Paint paint = this.b;
+        float strokeWidth = M2 - (paint.getStrokeWidth() / 2.0f);
+        float max = Math.max(M + strokeWidth, (((getWidth() - (2.0f * M)) * f) + M) - strokeWidth);
+        canvas.drawCircle(max, height, M2, paint);
+        i18.J1(max, height, strokeWidth, this.d, canvas);
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        return nm.M(32.0f);
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        a();
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked != 0) {
+            if (actionMasked != 1) {
+                if (actionMasked != 2) {
+                    if (actionMasked == 3) {
+                        getParent().requestDisallowInterceptTouchEvent(false);
+                    }
+                }
+            } else {
+                b(motionEvent.getX());
+                getParent().requestDisallowInterceptTouchEvent(false);
+            }
+            return true;
+        }
+        getParent().requestDisallowInterceptTouchEvent(true);
+        b(motionEvent.getX());
+        return true;
     }
 }

@@ -1,17 +1,51 @@
 package defpackage;
-public final class qyg implements s08 {
-    public static final qyg a = new Object();
 
-    static {
-        zkg.l(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, new cpg(1)), 2)), 3)));
+import java.io.Serializable;
+public final class qyg extends yyg implements Serializable {
+    public static final qyg b = new qyg((byte) 0);
+    public static final qyg c = new qyg((byte) 1);
+    public final byte a;
+
+    public qyg(byte b2) {
+        this.a = b2;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
+    public final yyg a() {
+        switch (this.a) {
+            case 0:
+                return c;
+            default:
+                return b;
         }
-        throw new ClassCastException();
+    }
+
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                Comparable comparable = (Comparable) obj;
+                Comparable comparable2 = (Comparable) obj2;
+                comparable.getClass();
+                comparable2.getClass();
+                return comparable.compareTo(comparable2);
+            default:
+                Comparable comparable3 = (Comparable) obj;
+                Comparable comparable4 = (Comparable) obj2;
+                comparable3.getClass();
+                if (comparable3 == comparable4) {
+                    return 0;
+                }
+                return comparable4.compareTo(comparable3);
+        }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                return "Ordering.natural()";
+            default:
+                return "Ordering.natural().reverse()";
+        }
     }
 }

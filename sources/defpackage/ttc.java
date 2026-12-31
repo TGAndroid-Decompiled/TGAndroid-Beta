@@ -1,14 +1,14 @@
 package defpackage;
 
 import org.telegram.tgnet.OutputSerializedData;
-public final class ttc extends ntc {
+public final class ttc extends rtc {
     @Override
     public final String getName() {
-        return "starsTransactionPeerPlayMarket";
+        return "secureFileEmpty";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2069236235);
+        outputSerializedData.writeInt32(1679398724);
     }
 }

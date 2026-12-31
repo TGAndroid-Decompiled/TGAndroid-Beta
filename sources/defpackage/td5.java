@@ -1,213 +1,63 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import java.util.WeakHashMap;
-public final class td5 extends ih9 {
-    public final byte a;
-    public final Object b;
+public final class td5 extends zth {
+    public final ArrayList a;
+    public final ArrayList b;
+    public final wd5 c;
 
-    public td5(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public td5(wd5 wd5Var, ArrayList arrayList, ArrayList arrayList2) {
+        this.c = wd5Var;
+        this.a = arrayList;
+        this.b = arrayList2;
     }
 
     @Override
-    public final void a() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((vd5) obj).h();
-                return;
-            case 1:
-                ((h58) obj).f();
-                return;
-            case 2:
-                ch9 ch9Var = (ch9) obj;
-                ch9Var.R0(true);
-                if (ch9Var.u2) {
-                    ch9Var.u1 = -1;
-                    if (ch9Var.X1 == null) {
-                        ch9Var.I1.setEmpty();
-                    }
-                }
-                ch9Var.invalidate();
-                return;
-            default:
-                RecyclerView recyclerView = (RecyclerView) obj;
-                recyclerView.n(null);
-                recyclerView.y0.f = true;
-                boolean z = z21.a;
-                recyclerView.d.h("notifyDataSetChanged()");
-                recyclerView.s0(true);
-                if (!recyclerView.d.g()) {
-                    recyclerView.requestLayout();
-                    return;
-                }
-                return;
+    public final boolean b(int i, int i2) {
+        xyb xybVar;
+        xyb xybVar2;
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        wd5 wd5Var = this.c;
+        if (i < size && i2 < wd5Var.e.size()) {
+            return ((fd2) arrayList.get(i)).equals(wd5Var.e.get(i2));
         }
+        int size2 = i - arrayList.size();
+        ArrayList arrayList2 = wd5Var.e;
+        ArrayList arrayList3 = wd5Var.e;
+        ArrayList arrayList4 = wd5Var.f;
+        int size3 = i2 - arrayList2.size();
+        ArrayList arrayList5 = this.b;
+        if (size3 >= 0 && size3 < arrayList4.size() && size2 >= 0 && size2 < arrayList5.size()) {
+            if (z77.G1(((xyb) arrayList5.get(size2)).peer) == z77.G1(((xyb) arrayList4.get(size3)).peer)) {
+                return true;
+            }
+            return false;
+        }
+        if (i < arrayList.size()) {
+            xybVar = ((fd2) arrayList.get(i)).a;
+        } else {
+            xybVar = (xyb) arrayList5.get(size2);
+        }
+        if (i2 < arrayList3.size()) {
+            xybVar2 = ((fd2) arrayList3.get(i2)).a;
+        } else {
+            xybVar2 = (xyb) arrayList4.get(size3);
+        }
+        if (z77.G1(xybVar.peer) == z77.G1(xybVar2.peer)) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void b(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                ((h58) this.b).m(i + 1, i2);
-                return;
-            default:
-                return;
-        }
+    public final int c() {
+        wd5 wd5Var = this.c;
+        return wd5Var.f.size() + wd5Var.e.size();
     }
 
     @Override
-    public final void c(int i, int i2, Object obj) {
-        switch (this.a) {
-            case 3:
-                RecyclerView recyclerView = (RecyclerView) this.b;
-                recyclerView.n(null);
-                ja jaVar = recyclerView.d;
-                ArrayList arrayList = (ArrayList) jaVar.d;
-                if (i2 >= 1) {
-                    boolean z = z21.a;
-                    StringBuilder p = eu2.p("onItemRangeChanged(", i, ", ", i2, ", ");
-                    p.append(obj);
-                    p.append(")");
-                    jaVar.h(p.toString());
-                    arrayList.add(jaVar.i(obj, 4, i, i2));
-                    jaVar.b |= 4;
-                    if (arrayList.size() == 1) {
-                        g();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.c(i, i2, obj);
-                return;
-        }
-    }
-
-    @Override
-    public final void d(int i, int i2) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((vd5) obj).h();
-                return;
-            case 1:
-                ((h58) obj).p(i + 1, i2);
-                return;
-            case 2:
-                ch9 ch9Var = (ch9) obj;
-                ch9Var.R0(true);
-                View view = ch9Var.t1;
-                if (view != null && view.getAlpha() == 0.0f) {
-                    ch9Var.u1 = -1;
-                    ch9Var.n1();
-                    return;
-                }
-                return;
-            default:
-                RecyclerView recyclerView = (RecyclerView) obj;
-                recyclerView.n(null);
-                ja jaVar = recyclerView.d;
-                ArrayList arrayList = (ArrayList) jaVar.d;
-                if (i2 >= 1) {
-                    boolean z = z21.a;
-                    jaVar.h("onItemRangeInserted(" + i + ", " + i2 + ")");
-                    arrayList.add(jaVar.i(null, 1, i, i2));
-                    jaVar.b = jaVar.b | 1;
-                    if (arrayList.size() == 1) {
-                        g();
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void e(int i, int i2) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((vd5) obj).h();
-                return;
-            case 1:
-                ((h58) obj).m(i + 1, i2 + 2);
-                return;
-            case 2:
-            default:
-                return;
-            case 3:
-                RecyclerView recyclerView = (RecyclerView) obj;
-                recyclerView.n(null);
-                ja jaVar = recyclerView.d;
-                ArrayList arrayList = (ArrayList) jaVar.d;
-                if (i != i2) {
-                    boolean z = z21.a;
-                    jaVar.h("onItemRangeMoved(" + i + ", " + i2 + ", 1)");
-                    arrayList.add(jaVar.i(null, 8, i, i2));
-                    jaVar.b = jaVar.b | 8;
-                    if (arrayList.size() == 1) {
-                        g();
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void f(int i, int i2) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((vd5) obj).h();
-                return;
-            case 1:
-                ((h58) obj).q(i + 1, i2);
-                return;
-            case 2:
-                ((ch9) obj).R0(true);
-                return;
-            default:
-                RecyclerView recyclerView = (RecyclerView) obj;
-                recyclerView.n(null);
-                ja jaVar = recyclerView.d;
-                ArrayList arrayList = (ArrayList) jaVar.d;
-                if (i2 >= 1) {
-                    boolean z = z21.a;
-                    jaVar.h("onItemRangeRemoved(" + i + ", " + i2 + ")");
-                    arrayList.add(jaVar.i(null, 2, i, i2));
-                    jaVar.b = jaVar.b | 2;
-                    if (arrayList.size() == 1) {
-                        g();
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
-    }
-
-    public final void g() {
-        int[] iArr = RecyclerView.U0;
-        RecyclerView recyclerView = (RecyclerView) this.b;
-        if (recyclerView.L && recyclerView.K) {
-            fh9 fh9Var = recyclerView.n;
-            WeakHashMap weakHashMap = cif.a;
-            recyclerView.postOnAnimation(fh9Var);
-            return;
-        }
-        recyclerView.requestLayout();
+    public final int d() {
+        return this.b.size() + this.a.size();
     }
 }

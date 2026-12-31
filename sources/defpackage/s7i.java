@@ -1,6 +1,15 @@
 package defpackage;
+
+import android.view.View;
 public abstract class s7i {
-    public static int a(int i) {
-        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
+    public abstract void a();
+
+    public void b() {
+    }
+
+    public void c() {
+    }
+
+    public void d(View view) {
     }
 }

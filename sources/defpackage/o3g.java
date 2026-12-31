@@ -1,55 +1,26 @@
 package defpackage;
 
-import android.view.WindowInsets;
-public class o3g extends r3g {
-    public final WindowInsets.Builder c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+public final class o3g extends FrameLayout {
+    public final q3g a;
 
-    public o3g(b4g b4gVar) {
-        super(b4gVar);
-        WindowInsets.Builder h;
-        WindowInsets g = b4gVar.g();
-        if (g != null) {
-            h = aw1.i(g);
-        } else {
-            h = aw1.h();
+    public o3g(q3g q3gVar, Context context) {
+        super(context);
+        this.a = q3gVar;
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(-getLeft(), -getTop());
+        g3g g3gVar = this.a.j;
+        g3gVar.c(canvas);
+        canvas.restore();
+        super.dispatchDraw(canvas);
+        if (g3gVar.d()) {
+            postInvalidateOnAnimation();
         }
-        this.c = h;
-    }
-
-    @Override
-    public b4g b() {
-        a();
-        b4g h = b4g.h(null, this.c.build());
-        h.a.q(this.b);
-        return h;
-    }
-
-    @Override
-    public void e(ex5 ex5Var) {
-        this.c.setMandatorySystemGestureInsets(ex5Var.d());
-    }
-
-    @Override
-    public void f(ex5 ex5Var) {
-        this.c.setStableInsets(ex5Var.d());
-    }
-
-    @Override
-    public void g(ex5 ex5Var) {
-        this.c.setSystemGestureInsets(ex5Var.d());
-    }
-
-    @Override
-    public void h(ex5 ex5Var) {
-        this.c.setSystemWindowInsets(ex5Var.d());
-    }
-
-    @Override
-    public void i(ex5 ex5Var) {
-        this.c.setTappableElementInsets(ex5Var.d());
-    }
-
-    public o3g() {
-        this.c = aw1.h();
     }
 }

@@ -1,128 +1,290 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.text.Layout;
-import android.text.Spannable;
-import android.text.Spanned;
-import android.text.style.CharacterStyle;
-import android.text.style.ClickableSpan;
-import android.view.MotionEvent;
-import android.widget.TextView;
-public final class ac1 extends TextView {
-    public ed6 a;
-    public pd6 b;
-    public final ld6 c;
-    public final Paint d;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.animation.AnimationUtils;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class ac1 extends Drawable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public ac1(Context context, Paint paint) {
-        super(context);
-        this.d = paint;
-        this.c = new ld6(this);
+    public ac1(boolean z) {
+        this.a = (byte) 2;
+        Paint paint = new Paint();
+        this.b = paint;
+        Paint paint2 = new Paint();
+        this.c = paint2;
+        paint2.setStrokeWidth(pm.M(1.0f));
+        if (z) {
+            paint.setColor(-14865331);
+            paint2.setColor(-15854042);
+            return;
+        }
+        paint.setColor(-2172970);
+        paint2.setColor(-3752002);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        ed6 ed6Var = this.a;
-        if (ed6Var != null) {
-            canvas.drawPath(ed6Var, this.d);
-        }
-        if (this.c.g(canvas)) {
-            invalidate();
-        }
-        super.onDraw(canvas);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int i4;
-        float f;
-        super.onMeasure(i, i2);
-        if (getText() instanceof Spanned) {
-            Spanned spanned = (Spanned) getText();
-            z6f[] z6fVarArr = (z6f[]) spanned.getSpans(0, spanned.length(), z6f.class);
-            if (z6fVarArr != null && z6fVarArr.length > 0) {
-                ed6 ed6Var = new ed6(true);
-                this.a = ed6Var;
-                ed6Var.n = false;
-                for (int i5 = 0; i5 < z6fVarArr.length; i5++) {
-                    int spanStart = spanned.getSpanStart(z6fVarArr[i5]);
-                    int spanEnd = spanned.getSpanEnd(z6fVarArr[i5]);
-                    this.a.d(getLayout(), spanStart, 0.0f);
-                    if (getText() != null) {
-                        i3 = getPaint().baselineShift;
+    public final void draw(Canvas canvas) {
+        float offsetY;
+        boolean z;
+        Canvas canvas2 = canvas;
+        byte b = this.a;
+        boolean z2 = false;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                bc1 bc1Var = (bc1) obj2;
+                if (bc1Var.c > 1) {
+                    bc1Var.c(canvas2, bc1Var.o);
+                    return;
+                } else {
+                    bc1Var.c(canvas2, (Paint) obj);
+                    return;
+                }
+            case 1:
+                Paint paint = (Paint) obj;
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj2;
+                if (chatActivityEnterView.Y0 != null) {
+                    paint.setAlpha(Math.round(chatActivityEnterView.u4 * 102.0f));
+                    float width = chatActivityEnterView.getWidth();
+                    float y = (chatActivityEnterView.Y0.getY() - chatActivityEnterView.getHeight()) + ave.c3.getIntrinsicHeight();
+                    ux1 ux1Var = chatActivityEnterView.I0;
+                    if (ux1Var == null) {
+                        offsetY = 0.0f;
                     } else {
-                        i3 = 0;
+                        offsetY = ux1Var.getOffsetY();
                     }
-                    ed6 ed6Var2 = this.a;
-                    if (i3 != 0) {
-                        if (i3 > 0) {
-                            f = 5.0f;
+                    canvas.drawRect(0.0f, 0.0f, width, y + offsetY, paint);
+                    return;
+                }
+                return;
+            case 2:
+                Paint paint2 = (Paint) obj2;
+                canvas2.drawRect(getBounds(), (Paint) obj);
+                int M = pm.M(9.0f);
+                int width2 = getBounds().width() / M;
+                int height = getBounds().height() / M;
+                int i = getBounds().left;
+                int i2 = getBounds().top;
+                int i3 = 0;
+                while (i3 < width2) {
+                    int i4 = i3 + 1;
+                    float f = (M * i4) + i;
+                    canvas2.drawLine(f, i2, f, getBounds().height() + i2, paint2);
+                    canvas2 = canvas;
+                    i3 = i4;
+                }
+                int i5 = 0;
+                while (i5 < height) {
+                    i5++;
+                    float f2 = (M * i5) + i2;
+                    canvas.drawLine(i, f2, getBounds().width() + i, f2, paint2);
+                }
+                return;
+            case 3:
+                ore oreVar = (ore) obj;
+                oreVar.c(getBounds().centerX() - (oreVar.c / 2.0f), getBounds().centerY(), 1.0f, ave.u0(ave.A6, (wue) obj2), canvas2);
+                return;
+            case 4:
+                ImageReceiver imageReceiver = (ImageReceiver) obj;
+                imageReceiver.g(canvas2);
+                Drawable drawable = (Drawable) obj2;
+                int intrinsicWidth = (int) (drawable.getIntrinsicWidth() * 0.8f);
+                int intrinsicHeight = (int) (drawable.getIntrinsicHeight() * 0.8f);
+                int x = (int) vp1.x(imageReceiver.Q0, intrinsicWidth, 2.0f, imageReceiver.O0);
+                int interpolation = (int) ((((imageReceiver.R0 / 2.0f) - intrinsicHeight) + imageReceiver.P0) - ((1.0f - t43.k.getInterpolation(imageReceiver.l1)) * pm.M(16.0f)));
+                drawable.setAlpha((int) (imageReceiver.getAlpha() * Math.min(1.0f, imageReceiver.l1 * 5.0f) * 255.0f));
+                drawable.setBounds(x, interpolation, intrinsicWidth + x, intrinsicHeight + interpolation);
+                drawable.draw(canvas2);
+                return;
+            default:
+                knf knfVar = (knf) obj2;
+                inf infVar = knfVar.W;
+                int[] iArr = knfVar.e0;
+                int[] iArr2 = knfVar.d0;
+                if (infVar != null) {
+                    knfVar.getLocationInWindow(iArr2);
+                    ((View) obj).getLocationInWindow(iArr);
+                    canvas2.save();
+                    canvas2.translate(iArr2[0] - iArr[0], iArr2[1] - iArr[1]);
+                    Paint paint3 = knfVar.i0;
+                    RectF rectF = knfVar.h0;
+                    RectF rectF2 = knfVar.g0;
+                    Bitmap bitmap = knfVar.f0;
+                    if (bitmap != null) {
+                        float min = Math.min(1.0f, ((float) (AnimationUtils.currentAnimationTimeMillis() - knfVar.j0)) / 220.0f);
+                        if (min >= 1.0f) {
+                            knfVar.f0 = null;
+                            bitmap.recycle();
+                            z2 = false;
                         } else {
-                            f = -2.0f;
+                            float f3 = 1.0f - min;
+                            float f4 = 1.0f - (f3 * f3);
+                            float f5 = 1.0f - (0.15f * f4);
+                            float width3 = (rectF2.width() / 2.0f) * f5;
+                            float height2 = (rectF2.height() / 2.0f) * f5;
+                            rectF.set(rectF2.centerX() - width3, rectF2.centerY() - height2, rectF2.centerX() + width3, rectF2.centerY() + height2);
+                            paint3.setAlpha((int) ((1.0f - f4) * 255.0f));
+                            canvas2.drawBitmap(bitmap, (Rect) null, rectF, paint3);
+                            z2 = true;
                         }
-                        i4 = nm.M(f) + i3;
-                    } else {
-                        i4 = 0;
                     }
-                    ed6Var2.o = i4;
-                    getLayout().getSelectionPath(spanStart, spanEnd, this.a);
+                    if (!infVar.a(canvas2) && !z2) {
+                        z = false;
+                    } else {
+                        z = true;
+                    }
+                    canvas2.restore();
+                    if (z) {
+                        invalidateSelf();
+                        return;
+                    } else {
+                        knfVar.post(new u8f(knfVar, (byte) 22));
+                        return;
+                    }
                 }
-                this.a.n = true;
-            }
+                return;
         }
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        Layout layout = getLayout();
-        int x = (int) (motionEvent.getX() - 0.0f);
-        int y = (int) (motionEvent.getY() - 0.0f);
-        int action = motionEvent.getAction();
-        ld6 ld6Var = this.c;
-        if (action == 0 || motionEvent.getAction() == 1) {
-            int lineForVertical = layout.getLineForVertical(y);
-            float f = x;
-            int offsetForHorizontal = layout.getOffsetForHorizontal(lineForVertical, f);
-            float lineLeft = layout.getLineLeft(lineForVertical);
-            if (lineLeft <= f && layout.getLineWidth(lineForVertical) + lineLeft >= f && y >= 0 && y <= layout.getHeight()) {
-                Spannable spannable = (Spannable) layout.getText();
-                ClickableSpan[] clickableSpanArr = (ClickableSpan[]) spannable.getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
-                if (clickableSpanArr.length != 0) {
-                    ld6Var.e(true);
-                    if (motionEvent.getAction() == 0) {
-                        pd6 pd6Var = new pd6(clickableSpanArr[0], null, motionEvent.getX(), motionEvent.getY(), 0);
-                        this.b = pd6Var;
-                        pd6Var.d(771751935);
-                        ld6Var.a(this.b, null);
-                        int spanStart = spannable.getSpanStart(this.b.i);
-                        int spanEnd = spannable.getSpanEnd(this.b.i);
-                        ed6 b = this.b.b();
-                        b.d(layout, spanStart, 0.0f);
-                        layout.getSelectionPath(spanStart, spanEnd, b);
-                        return true;
-                    }
-                    if (motionEvent.getAction() == 1) {
-                        pd6 pd6Var2 = this.b;
-                        if (pd6Var2 != null) {
-                            CharacterStyle characterStyle = pd6Var2.i;
-                            ClickableSpan clickableSpan = clickableSpanArr[0];
-                            if (characterStyle == clickableSpan) {
-                                clickableSpan.onClick(this);
-                            }
-                        }
-                        this.b = null;
-                    }
-                    return true;
-                }
-            }
+    public final int getAlpha() {
+        switch (this.a) {
+            case 4:
+                return (int) (((ImageReceiver) this.b).getAlpha() * 255.0f);
+            default:
+                return super.getAlpha();
         }
-        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            ld6Var.e(true);
-            this.b = null;
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 2:
+                return 0;
+            default:
+                return super.getIntrinsicHeight();
         }
-        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 2:
+                return 0;
+            default:
+                return super.getIntrinsicWidth();
+        }
+    }
+
+    @Override
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 3:
+                return -2;
+            case 2:
+            case 4:
+                return 0;
+            default:
+                return -3;
+        }
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        switch (this.a) {
+            case 4:
+                ((ImageReceiver) this.b).g0(pm.M(2.0f) + rect.left, pm.M(2.0f) + rect.top, qp8.C(2.0f, rect.left, rect.right - pm.M(2.0f)), qp8.C(2.0f, rect.top, rect.bottom - pm.M(2.0f)));
+                return;
+            default:
+                super.onBoundsChange(rect);
+                return;
+        }
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+                return;
+            case 4:
+                ((ImageReceiver) this.b).setAlpha(i / 255.0f);
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void b(int i) {
+    }
+
+    private final void c(int i) {
+    }
+
+    private final void d(int i) {
+    }
+
+    private final void e(int i) {
+    }
+
+    private final void f(ColorFilter colorFilter) {
+    }
+
+    private final void g(ColorFilter colorFilter) {
+    }
+
+    private final void h(ColorFilter colorFilter) {
+    }
+
+    private final void i(ColorFilter colorFilter) {
+    }
+
+    private final void j(ColorFilter colorFilter) {
+    }
+
+    private final void k(ColorFilter colorFilter) {
+    }
+
+    public ac1(Object obj, Object obj2, boolean z, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+    }
+
+    public ac1(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
+    }
+
+    public ac1(ChatActivityEnterView chatActivityEnterView) {
+        this.a = (byte) 1;
+        this.c = chatActivityEnterView;
+        Paint paint = new Paint();
+        this.b = paint;
+        paint.setColor(0);
     }
 }

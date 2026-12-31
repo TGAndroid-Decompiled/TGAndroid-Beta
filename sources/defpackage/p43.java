@@ -1,39 +1,28 @@
 package defpackage;
-public final class p43 implements Runnable {
-    public final byte a;
-    public final s43 b;
-    public final Throwable c;
 
-    public p43(s43 s43Var, Throwable th, byte b) {
-        this.a = b;
-        this.b = s43Var;
-        this.c = th;
-    }
+import android.media.MediaCodec;
+import android.os.Build;
+public final class p43 {
+    public byte[] a;
+    public byte[] b;
+    public byte c;
+    public int[] d;
+    public int[] e;
+    public int f;
+    public int g;
+    public int h;
+    public final MediaCodec.CryptoInfo i;
+    public final o43 j;
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Throwable th = this.c;
-        s43 s43Var = this.b;
-        switch (b) {
-            case 0:
-                d43 d43Var = s43Var.f;
-                if (d43Var != null) {
-                    d43Var.r(new o33(new h1((byte) 26), th.getMessage()));
-                    return;
-                } else {
-                    vy5.f("callback");
-                    throw null;
-                }
-            default:
-                d43 d43Var2 = s43Var.f;
-                if (d43Var2 != null) {
-                    d43Var2.r(new s23(th.getMessage(), (byte) 2));
-                    return;
-                } else {
-                    vy5.f("callback");
-                    throw null;
-                }
+    public p43() {
+        o43 o43Var;
+        MediaCodec.CryptoInfo cryptoInfo = new MediaCodec.CryptoInfo();
+        this.i = cryptoInfo;
+        if (Build.VERSION.SDK_INT >= 24) {
+            o43Var = new o43(cryptoInfo);
+        } else {
+            o43Var = null;
         }
+        this.j = o43Var;
     }
 }

@@ -1,67 +1,48 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.util.Pair;
-import java.util.Arrays;
-import java.util.List;
-public abstract class mt2 {
-    public static final List a = Arrays.asList("🏻", "🏼", "🏽", "🏾", "🏿");
-    public static final Paint b = new Paint(2);
+import org.telegram.messenger.voip.OpusDred;
+import org.telegram.tgnet.ConnectionsManager;
+public final class mt2 implements Runnable {
+    public final byte a;
+    public final Runnable b;
 
-    public static kt2 a(String str, Integer num, Integer num2) {
-        Pair c;
-        if (str != null && (c = c(str)) != null) {
-            if (num == null) {
-                num = (Integer) c.first;
-            }
-            lt2 lt2Var = new lt2(num.intValue(), 0);
-            if (num2 == null) {
-                num2 = (Integer) c.second;
-            }
-            lt2 lt2Var2 = new lt2(num2.intValue(), 1);
-            ?? kz3Var = new kz3();
-            kz3Var.c = lt2Var;
-            kz3Var.d = lt2Var2;
-            return kz3Var;
-        }
-        return null;
+    public mt2(Runnable runnable, byte b) {
+        this.a = b;
+        this.b = runnable;
     }
 
-    public static int b(String str) {
-        if (str == null) {
-            return -1;
-        }
-        return a.indexOf(str.substring(str.length() - 2));
-    }
-
-    public static Pair c(String str) {
-        int i;
-        String[] split;
-        int i2 = -1;
-        if (str.startsWith("🤝")) {
-            if (str.length() != 2) {
-                if (str.length() == 4) {
-                    i = b(str);
-                    if (i >= 0) {
-                        i2 = i;
-                    }
-                    split = str.split("\u200d");
-                    if (split.length != 2 && split[0].startsWith("🫱") && split[1].startsWith("🫲")) {
-                        if (split[0].length() == 2 || (split[0].length() == 4 && (i = b(split[0])) >= 0)) {
-                            if (split[1].length() == 2 || (split[1].length() == 4 && (i2 = b(split[1])) >= 0)) {
-                                return new Pair(Integer.valueOf(i), Integer.valueOf(i2));
-                            }
-                            return null;
-                        }
-                        return null;
-                    }
-                    return null;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Runnable runnable = this.b;
+        switch (b) {
+            case 0:
+                ConnectionsManager.lambda$cancelRequest$8(runnable);
+                return;
+            case 1:
+                runnable.run();
+                return;
+            case 2:
+                if (runnable != null) {
+                    runnable.run();
+                    return;
                 }
-            }
-            return new Pair(Integer.valueOf(i2), Integer.valueOf(i2));
+                return;
+            case 3:
+                OpusDred.lambda$whenReadyForGroupCall$2(runnable);
+                return;
+            case 4:
+                pm.r(runnable);
+                pm.h3(runnable);
+                return;
+            case 5:
+                pm.r(runnable);
+                pm.h3(runnable);
+                return;
+            default:
+                pm.r(runnable);
+                pm.h3(runnable);
+                return;
         }
-        i = -1;
-        split = str.split("\u200d");
-        return split.length != 2 ? null : null;
     }
 }

@@ -3,33 +3,27 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
-public final class lpd extends TLMethod {
-    public x8c key;
-    public ArrayList<y8c> rules = new ArrayList<>();
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        o6d o6dVar;
-        if (1352683077 != i) {
-            o6dVar = null;
-        } else {
-            o6dVar = new o6d();
-        }
-        return (o6d) TLObject.TLdeserialize("account.privacyRules", o6dVar, inputSerializedData, i, z);
-    }
+public final class lpd extends kpd {
+    public long hash;
+    public ArrayList<TLRPC.Document> stickers;
 
     @Override
     public final String getName() {
-        return "account.setPrivacy";
+        return "messages.stickers";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt64(z);
+        this.stickers = Vector.deserialize(inputSerializedData, new une((byte) 9), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-906486552);
-        this.key.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.rules);
+        outputSerializedData.writeInt32(816245886);
+        outputSerializedData.writeInt64(this.hash);
+        Vector.serialize(outputSerializedData, this.stickers);
     }
 }

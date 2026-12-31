@@ -1,23 +1,12 @@
 package defpackage;
+public final class c91 {
+    public final String a;
+    public final byte b;
+    public final q81 c;
 
-import java.util.ArrayList;
-public abstract class c91 extends ma {
-    public final byte d;
-    public final ArrayList e = new ArrayList();
-
-    public c91(int i) {
-        this.d = i;
-    }
-
-    public abstract void F();
-
-    @Override
-    public final int b() {
-        return this.e.size();
-    }
-
-    @Override
-    public final int d(int i) {
-        return ((j91) this.e.get(i)).a;
+    public c91(String str, int i, q81 q81Var) {
+        this.a = str;
+        this.b = i;
+        this.c = q81Var;
     }
 }

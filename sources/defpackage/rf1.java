@@ -1,26 +1,35 @@
 package defpackage;
-public final class rf1 extends bpb implements Comparable {
-    public long s;
+
+import android.app.Activity;
+import android.content.Context;
+public final class rf1 extends uf1 {
+    public final byte O = 0;
+    public final qb9 P;
+
+    public rf1(xc xcVar, Activity activity, wue wueVar) {
+        super(activity, wueVar);
+        this.P = xcVar;
+        this.a = true;
+    }
 
     @Override
-    public final int compareTo(Object obj) {
-        rf1 rf1Var = (rf1) obj;
-        if (isEndOfStream() != rf1Var.isEndOfStream()) {
-            if (isEndOfStream()) {
-                return 1;
-            }
-            return -1;
+    public final String getUsernameEditable() {
+        byte b = this.O;
+        qb9 qb9Var = this.P;
+        switch (b) {
+            case 0:
+                return ((yf1) ((xc) qb9Var).d).r;
+            default:
+                n7 n7Var = ((fa2) ((xc) qb9Var).d).l3.b;
+                if (n7Var == null) {
+                    return null;
+                }
+                return n7Var.getText().toString();
         }
-        long j = this.e - rf1Var.e;
-        if (j == 0) {
-            j = this.s - rf1Var.s;
-            if (j == 0) {
-                return 0;
-            }
-        }
-        if (j > 0) {
-            return 1;
-        }
-        return -1;
+    }
+
+    public rf1(xc xcVar, Context context, wue wueVar) {
+        super(context, wueVar);
+        this.P = xcVar;
     }
 }

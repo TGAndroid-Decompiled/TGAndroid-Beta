@@ -1,48 +1,116 @@
 package defpackage;
-public final class sci extends pki {
-    private static final sci zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private ski zzg;
-    private ski zzh;
-    private xki zzi;
-    private xki zzj;
-    private int zzk;
 
-    static {
-        sci sciVar = new sci();
-        zzb = sciVar;
-        pki.e(sci.class, sciVar);
-    }
-
-    public sci() {
-        qki qkiVar = qki.d;
-        this.zzg = qkiVar;
-        this.zzh = qkiVar;
-        lmi lmiVar = lmi.d;
-        this.zzi = lmiVar;
-        this.zzj = lmiVar;
-    }
-
-    @Override
-    public final Object h(int i, pki pkiVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new oki(zzb);
-                }
-                return new sci();
-            }
-            return new mmi(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0004\u0000\u0001င\u0000\u0002᠌\u0001\u0003\u0016\u0004\u0016\u0005\u001a\u0006\u001a\u0007᠌\u0002", new Object[]{"zzd", "zze", "zzf", yji.s, "zzg", "zzh", "zzi", "zzj", "zzk", lo7.n});
+import android.graphics.Paint;
+import android.os.Build;
+import android.text.TextDirectionHeuristic;
+import android.text.TextDirectionHeuristics;
+import android.text.TextPaint;
+import android.text.method.PasswordTransformationMethod;
+import android.view.ActionMode;
+import android.widget.TextView;
+public abstract class sci {
+    public static vo8 a(gs gsVar) {
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 28) {
+            return new vo8(up.s(gsVar));
         }
-        return (byte) 1;
+        TextPaint textPaint = new TextPaint(gsVar.getPaint());
+        TextDirectionHeuristic textDirectionHeuristic = TextDirectionHeuristics.FIRSTSTRONG_LTR;
+        int breakStrategy = gsVar.getBreakStrategy();
+        int hyphenationFrequency = gsVar.getHyphenationFrequency();
+        if (gsVar.getTransformationMethod() instanceof PasswordTransformationMethod) {
+            textDirectionHeuristic = TextDirectionHeuristics.LTR;
+        } else {
+            boolean z = true;
+            if (i >= 28 && (gsVar.getInputType() & 15) == 3) {
+                byte directionality = Character.getDirectionality(up.i(ej0.i(gsVar.getTextLocale()))[0].codePointAt(0));
+                textDirectionHeuristic = (directionality == 1 || directionality == 2) ? TextDirectionHeuristics.RTL : TextDirectionHeuristics.LTR;
+            } else {
+                if (gsVar.getLayoutDirection() != 1) {
+                    z = false;
+                }
+                switch (gsVar.getTextDirection()) {
+                    case 2:
+                        textDirectionHeuristic = TextDirectionHeuristics.ANYRTL_LTR;
+                        break;
+                    case 3:
+                        textDirectionHeuristic = TextDirectionHeuristics.LTR;
+                        break;
+                    case 4:
+                        textDirectionHeuristic = TextDirectionHeuristics.RTL;
+                        break;
+                    case 5:
+                        textDirectionHeuristic = TextDirectionHeuristics.LOCALE;
+                        break;
+                    case 6:
+                        break;
+                    case 7:
+                        textDirectionHeuristic = TextDirectionHeuristics.FIRSTSTRONG_RTL;
+                        break;
+                    default:
+                        if (z) {
+                            textDirectionHeuristic = TextDirectionHeuristics.FIRSTSTRONG_RTL;
+                            break;
+                        }
+                        break;
+                }
+            }
+        }
+        return new vo8(textPaint, textDirectionHeuristic, breakStrategy, hyphenationFrequency);
+    }
+
+    public static void b(TextView textView, int i) {
+        int i2;
+        if (i >= 0) {
+            if (Build.VERSION.SDK_INT >= 28) {
+                up.A(textView, i);
+                return;
+            }
+            Paint.FontMetricsInt fontMetricsInt = textView.getPaint().getFontMetricsInt();
+            if (textView.getIncludeFontPadding()) {
+                i2 = fontMetricsInt.top;
+            } else {
+                i2 = fontMetricsInt.ascent;
+            }
+            if (i > Math.abs(i2)) {
+                textView.setPadding(textView.getPaddingLeft(), i + i2, textView.getPaddingRight(), textView.getPaddingBottom());
+                return;
+            }
+            return;
+        }
+        h58.d();
+    }
+
+    public static void c(TextView textView, int i) {
+        int i2;
+        if (i >= 0) {
+            Paint.FontMetricsInt fontMetricsInt = textView.getPaint().getFontMetricsInt();
+            if (textView.getIncludeFontPadding()) {
+                i2 = fontMetricsInt.bottom;
+            } else {
+                i2 = fontMetricsInt.descent;
+            }
+            if (i > Math.abs(i2)) {
+                textView.setPadding(textView.getPaddingLeft(), textView.getPaddingTop(), textView.getPaddingRight(), i - i2);
+                return;
+            }
+            return;
+        }
+        h58.d();
+    }
+
+    public static ActionMode.Callback d(ActionMode.Callback callback) {
+        if ((callback instanceof vte) && Build.VERSION.SDK_INT >= 26) {
+            return ((vte) callback).a;
+        }
+        return callback;
+    }
+
+    public static ActionMode.Callback e(ActionMode.Callback callback, TextView textView) {
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 26 && i <= 27 && !(callback instanceof vte) && callback != null) {
+            return new vte(callback, textView);
+        }
+        return callback;
     }
 }

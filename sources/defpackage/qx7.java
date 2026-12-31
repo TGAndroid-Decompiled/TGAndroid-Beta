@@ -1,24 +1,14 @@
 package defpackage;
 
-import android.media.AudioAttributes;
-public abstract class qx7 {
-    public static AudioAttributes a(AudioAttributes.Builder builder) {
-        return builder.build();
-    }
+import android.window.OnBackInvokedCallback;
+public final class qx7 {
+    public static final qx7 a = new Object();
 
-    public static AudioAttributes.Builder b() {
-        return new AudioAttributes.Builder();
-    }
-
-    public static AudioAttributes.Builder c(AudioAttributes.Builder builder, int i) {
-        return builder.setContentType(i);
-    }
-
-    public static AudioAttributes.Builder d(AudioAttributes.Builder builder, int i) {
-        return builder.setLegacyStreamType(i);
-    }
-
-    public static AudioAttributes.Builder e(AudioAttributes.Builder builder, int i) {
-        return builder.setUsage(i);
+    public final OnBackInvokedCallback a(hu4 hu4Var, hu4 hu4Var2, fu4 fu4Var, fu4 fu4Var2) {
+        hu4Var.getClass();
+        hu4Var2.getClass();
+        fu4Var.getClass();
+        fu4Var2.getClass();
+        return new px7(hu4Var, hu4Var2, fu4Var, fu4Var2);
     }
 }

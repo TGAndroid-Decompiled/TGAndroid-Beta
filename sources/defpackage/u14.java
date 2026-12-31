@@ -1,51 +1,31 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class u14 extends kq {
-    public final f24 c;
+public final class u14 extends mq {
+    public final w34 c;
 
-    public u14(f24 f24Var) {
-        this.c = f24Var;
+    public u14(w34 w34Var) {
+        this.c = w34Var;
     }
 
     @Override
     public final int i(int i) {
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet;
-        TLRPC.StickerSet stickerSet;
-        f24 f24Var = this.c;
-        pd5 pd5Var = f24Var.w1;
-        t14 t14Var = f24Var.n1;
-        qx qxVar = f24Var.p1;
-        if (qxVar.getAdapter() != null && qxVar.getAdapter().d(i) == 1) {
-            int i2 = 0;
-            int i3 = 0;
-            while (true) {
-                ArrayList[] arrayListArr = t14Var.c;
-                if (i2 >= arrayListArr.length) {
-                    break;
-                }
-                int size = arrayListArr[i2].size();
-                if (t14Var.c.length > 1) {
-                    size = Math.min(pd5Var.J << 1, size);
-                }
-                i3 += size + 2;
-                if (i < i3) {
-                    break;
-                }
-                i2++;
+        w34 w34Var = this.c;
+        s34 s34Var = w34Var.D0;
+        vb9 adapter = w34Var.H0.getAdapter();
+        p34 p34Var = w34Var.C0;
+        if (adapter == p34Var) {
+            if (i == 0) {
+                return p34Var.d;
             }
-            ArrayList arrayList = t14Var.b;
-            if (arrayList != null && i2 < arrayList.size()) {
-                tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) t14Var.b.get(i2);
-            } else {
-                tL_messages_stickerSet = null;
+            if (i == p34Var.s || (p34Var.h.get(i) != null && !(p34Var.h.get(i) instanceof TLRPC.Document))) {
+                return p34Var.d;
             }
-            if (tL_messages_stickerSet != null && (stickerSet = tL_messages_stickerSet.set) != null && !stickerSet.emojis) {
-                return 8;
-            }
-            return 5;
+            return 1;
+        } else if (i != s34Var.y && (s34Var.r.get(i) == null || (s34Var.r.get(i) instanceof TLRPC.Document))) {
+            return 1;
+        } else {
+            return p34Var.d;
         }
-        return pd5Var.J;
     }
 }

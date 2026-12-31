@@ -2,23 +2,37 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public class jec extends aec {
-    public static final int constructor = 365886720;
-
+import org.telegram.tgnet.json.TLJsonBuilder;
+import org.telegram.tgnet.json.TLJsonParser;
+public final class jec extends fec {
     @Override
-    public String getName() {
-        return "messageActionChatAddUser";
+    public final void deserializeFromJson(TLJsonParser tLJsonParser) {
+        this.offset = tLJsonParser.readInt32("offset", 0);
+        this.length = tLJsonParser.readInt32("length", 0);
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.users = Vector.deserializeLong(inputSerializedData, z);
+    public final String getName() {
+        return "messageEntityBold";
     }
 
     @Override
-    public void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(365886720);
-        Vector.serializeLong(outputSerializedData, this.users);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.offset = inputSerializedData.readInt32(z);
+        this.length = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToJson(TLJsonBuilder tLJsonBuilder) {
+        tLJsonBuilder.writeString("_", "messageEntityBold");
+        tLJsonBuilder.writeInt32("offset", this.offset);
+        tLJsonBuilder.writeInt32("length", this.length);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1117713463);
+        outputSerializedData.writeInt32(this.offset);
+        outputSerializedData.writeInt32(this.length);
     }
 }

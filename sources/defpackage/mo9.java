@@ -1,194 +1,235 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
-import android.graphics.Shader;
-import android.graphics.drawable.BitmapDrawable;
-import android.text.TextPaint;
+import android.graphics.RectF;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
 import android.view.View;
-import android.view.animation.AccelerateDecelerateInterpolator;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-public final class mo9 extends FrameLayout {
-    public final byte a = 0;
-    public int b;
-    public int c;
-    public final Object d;
-    public Object e;
-    public final Object f;
+import android.view.ViewConfiguration;
+import android.widget.OverScroller;
+public final class mo9 extends bo9 {
+    public final flc c0;
+    public final Bitmap d0;
+    public final int e0;
+    public final int f0;
+    public final int g0;
+    public final int h0;
+    public final int i0;
+    public int j0;
+    public float k0;
+    public int l0;
+    public boolean m0;
+    public int n0;
+    public final Paint o0;
+    public int p0;
+    public int q0;
+    public VelocityTracker r0;
+    public OverScroller s0;
+    public final js6 t0;
 
-    public mo9(Context context, zlb zlbVar) {
-        super(context);
-        this.b = -1;
-        int i = 0;
-        this.c = 0;
-        this.f = new qwa(this, (byte) 24);
-        ImageView imageView = new ImageView(context);
-        imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        addView(imageView, -1, -1);
-        View view = new View(context);
-        view.setBackgroundColor(1677721600);
-        addView(view, -1, -1);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.setPadding(0, nm.M(48.0f), 0, nm.M(48.0f));
-        linearLayout.setGravity(1);
-        TextView textView = new TextView(context);
-        textView.setTextColor(-1);
-        textView.setTypeface(nm.o());
-        textView.setText(fj6.M0(2131744183, null));
-        textView.setTextSize(1, 20.0f);
-        linearLayout.addView(textView, euh.o(-2, -2));
-        TextView textView2 = new TextView(context);
-        textView2.setTextColor(-1761607681);
-        textView2.setText(fj6.M0(2131744180, null));
-        textView2.setTextSize(1, 14.0f);
-        textView2.setGravity(1);
-        linearLayout.addView(textView2, euh.k(68.0f, 8.0f, 68.0f, 36.0f, -2, -2));
-        ArrayList arrayList = new ArrayList(4);
-        this.d = arrayList;
-        arrayList.add(new agb(context, 2131624244, fj6.M0(2131744187, null), fj6.M0(2131744186, null)));
-        arrayList.add(new agb(context, 2131624246, fj6.M0(2131744182, null), fj6.M0(2131744181, null)));
-        arrayList.add(new agb(context, 2131624243, fj6.M0(2131744189, null), fj6.M0(2131744188, null)));
-        arrayList.add(new agb(context, 2131624245, fj6.M0(2131744185, null), fj6.M0(2131744184, null)));
-        int measuredWidth = zlbVar.getMeasuredWidth() - nm.M(100.0f);
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            agb agbVar = (agb) obj;
-            TextPaint textPaint = agbVar.e;
-            String str = agbVar.a;
-            int length = str.length();
-            Rect rect = agbVar.r;
-            textPaint.getTextBounds(str, 0, length, rect);
-            int width = rect.width();
-            TextPaint textPaint2 = agbVar.f;
-            String str2 = agbVar.b;
-            textPaint2.getTextBounds(str2, 0, str2.length(), rect);
-            int max = Math.max(width, rect.width()) + nm.M(8.0f) + nm.M(88.0f);
-            if (max > measuredWidth) {
-                measuredWidth = max;
-            }
+    public mo9(fp9 fp9Var, Rect rect, int i, flc flcVar) {
+        super(fp9Var, rect, i);
+        g36 g36Var;
+        this.o0 = new Paint(3);
+        this.t0 = new js6(this, (byte) 23);
+        this.c0 = flcVar;
+        int i2 = this.c;
+        this.g0 = i2;
+        if (!TextUtils.isEmpty(flcVar.source)) {
+            g36Var = g36.a(flcVar.source, pm.M(fp9Var.M + 4), false);
+        } else {
+            g36Var = null;
         }
-        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(nm.M(8.0f) + measuredWidth > zlbVar.getMeasuredWidth() ? zlbVar.getMeasuredWidth() - nm.M(8.0f) : measuredWidth, nm.M(64.0f));
-        layoutParams.setMargins(0, nm.M(5.0f), 0, nm.M(5.0f));
-        ArrayList arrayList2 = (ArrayList) this.d;
-        int size2 = arrayList2.size();
-        while (i < size2) {
-            Object obj2 = arrayList2.get(i);
-            i++;
-            linearLayout.addView((agb) obj2, layoutParams);
+        if (g36Var != null) {
+            this.d0 = g36Var.a;
+            this.e0 = g36Var.b;
+            this.f0 = g36Var.c;
         }
-        TextView textView3 = new TextView(context);
-        textView3.setTextColor(-1);
-        textView3.setTypeface(nm.o());
-        textView3.setText(fj6.M0(2131744190, null));
-        textView3.setTextSize(1, 14.0f);
-        linearLayout.addView(textView3, euh.k(0.0f, 73.0f, 0.0f, 0.0f, -2, -2));
-        addView(linearLayout, euh.e(-1, -2, 17));
-        BitmapDrawable bitmapDrawable = new BitmapDrawable(getContext().getResources(), nm.l2(12.0f, 10, zlbVar));
-        bitmapDrawable.setColorFilter(new PorterDuffColorFilter(-587202560, PorterDuff.Mode.DST_OVER));
-        imageView.setImageDrawable(bitmapDrawable);
-        getViewTreeObserver().addOnGlobalLayoutListener(new zfb(this, textView3, zlbVar, textView2));
-    }
-
-    public final void a(boolean z) {
-        ValueAnimator valueAnimator = (ValueAnimator) this.e;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.e = ofFloat;
-        if (z) {
-            ofFloat.setStartDelay(50L);
-        }
-        ((ValueAnimator) this.e).setDuration(350L);
-        ((ValueAnimator) this.e).setInterpolator(new AccelerateDecelerateInterpolator());
-        ((ValueAnimator) this.e).getCurrentPlayTime();
-        ((ValueAnimator) this.e).addListener(new eza(this, (byte) 8));
-        ((ValueAnimator) this.e).addUpdateListener(new f8a(this, (byte) 28));
-        ((ValueAnimator) this.e).start();
-        nm.i3((qwa) this.f, (((agb) ((ArrayList) this.d).get(this.c)).c.n() << 1) + 100);
-    }
-
-    public final void b() {
-        ArrayList arrayList = (ArrayList) this.d;
-        nm.r((qwa) this.f);
-        ValueAnimator valueAnimator = (ValueAnimator) this.e;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.e = null;
-        }
-        int i = this.b;
-        if (i != -1) {
-            agb agbVar = (agb) arrayList.get(i);
-            ic9 ic9Var = agbVar.c;
-            ic9Var.I(0);
-            ic9Var.stop();
-            agbVar.n = 0.0f;
-            agbVar.invalidate();
-        }
-        agb agbVar2 = (agb) arrayList.get(this.c);
-        ic9 ic9Var2 = agbVar2.c;
-        ic9Var2.I(0);
-        ic9Var2.stop();
-        agbVar2.n = 0.0f;
-        agbVar2.invalidate();
-        c();
-    }
-
-    public final void c() {
-        int i = this.c + 1;
-        this.c = i;
-        ArrayList arrayList = (ArrayList) this.d;
-        if (i >= arrayList.size()) {
-            this.c = 0;
-        }
-        int i2 = this.b + 1;
-        this.b = i2;
-        if (i2 >= arrayList.size()) {
-            this.b = 0;
-        }
+        int M = this.e0 + (pm.M(0.0f) << 1);
+        this.h0 = M;
+        this.i0 = Math.max(0, M - i2);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                int u0 = yle.u0(yle.b5, (ule) this.e);
-                Paint paint = (Paint) this.d;
-                if (paint.getShader() == null || this.b != u0 || this.c != getHeight()) {
-                    this.b = u0;
-                    this.c = getHeight();
-                    int alpha = Color.alpha(u0);
-                    paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, nm.M(24.0f), new int[]{so2.p(u0, 0), so2.p(u0, (alpha * 153) / 255), so2.p(u0, (alpha * 230) / 255), u0}, new float[]{0.0f, 0.45f, 0.8f, 1.0f}, Shader.TileMode.CLAMP));
-                }
-                paint.setAlpha((int) (((float[]) this.f)[0] * 255.0f));
-                canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
-        }
+    public final int J() {
+        Rect rect = this.b;
+        return rect.top + this.f0 + (pm.M(8.0f) << 1) + rect.bottom;
     }
 
-    public mo9(Context context, ule uleVar, float[] fArr) {
-        super(context);
-        this.e = uleVar;
-        this.f = fArr;
-        this.d = new Paint();
-        setWillNotDraw(false);
+    @Override
+    public final int K() {
+        return L();
+    }
+
+    @Override
+    public final int L() {
+        Rect rect = this.b;
+        return Math.min(this.g0, this.h0) + rect.left + rect.right;
+    }
+
+    @Override
+    public final boolean Q() {
+        if (!this.m0) {
+            OverScroller overScroller = this.s0;
+            if (overScroller == null || overScroller.isFinished()) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final void X(Canvas canvas) {
+        int i;
+        float f;
+        Canvas canvas2;
+        int i2;
+        int i3;
+        Bitmap bitmap = this.d0;
+        if (bitmap == null) {
+            return;
+        }
+        fp9 fp9Var = this.a;
+        boolean D = fp9Var.D();
+        oh2 oh2Var = fp9Var.z;
+        if (D) {
+            i = ave.Qc;
+        } else {
+            i = ave.Pc;
+        }
+        int u0 = ave.u0(i, fp9Var.D);
+        Paint paint = this.o0;
+        paint.setColor(u0);
+        int M = this.f0 + (pm.M(8.0f) << 1);
+        int i4 = this.i0;
+        Rect rect = this.b;
+        if (i4 > 0) {
+            f = 0.0f;
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(-fp9Var.S, 0.0f, ((fp9Var.C + fp9Var.T) - rect.left) - rect.right, M, 255, 31);
+            canvas2.save();
+            canvas2.translate(pm.M(0.0f) - this.j0, pm.M(8.0f));
+        } else {
+            f = 0.0f;
+            canvas2 = canvas;
+            canvas2.save();
+            canvas2.translate(((fp9Var.C / 2.0f) - rect.left) - (this.e0 / 2.0f), pm.M(8.0f));
+        }
+        float f2 = f;
+        canvas2.drawBitmap(bitmap, f2, f2, paint);
+        if (i4 > 0) {
+            canvas2.restore();
+            RectF rectF = pm.P;
+            float f3 = M;
+            rectF.set(-fp9Var.S, f2, pm.M(12.0f) + i2, f3);
+            oh2Var.l(canvas2, rectF, 0, 1.0f);
+            rectF.set(i3 - pm.M(12.0f), f2, ((fp9Var.C + fp9Var.T) - rect.left) - rect.right, f3);
+            oh2Var.l(canvas2, rectF, 2, 1.0f);
+        }
+        canvas2.restore();
+    }
+
+    @Override
+    public final boolean Z(MotionEvent motionEvent) {
+        VelocityTracker velocityTracker;
+        View view;
+        int i = 0;
+        int i2 = this.i0;
+        if (i2 > 0) {
+            int actionMasked = motionEvent.getActionMasked();
+            if (actionMasked == 0) {
+                if (this.n0 == 0 && (view = this.b0) != null) {
+                    ViewConfiguration viewConfiguration = ViewConfiguration.get(view.getContext());
+                    this.n0 = viewConfiguration.getScaledTouchSlop();
+                    this.p0 = viewConfiguration.getScaledMinimumFlingVelocity();
+                    this.q0 = viewConfiguration.getScaledMaximumFlingVelocity();
+                }
+                OverScroller overScroller = this.s0;
+                if (overScroller == null && this.b0 != null) {
+                    overScroller = new OverScroller(this.b0.getContext());
+                    this.s0 = overScroller;
+                }
+                if (overScroller != null && !overScroller.isFinished()) {
+                    this.s0.forceFinished(true);
+                }
+                this.k0 = motionEvent.getX();
+                this.l0 = this.j0;
+                this.m0 = false;
+                VelocityTracker velocityTracker2 = this.r0;
+                if (velocityTracker2 == null) {
+                    this.r0 = VelocityTracker.obtain();
+                } else {
+                    velocityTracker2.clear();
+                }
+                this.r0.addMovement(motionEvent);
+                return true;
+            } else if (actionMasked == 2) {
+                VelocityTracker velocityTracker3 = this.r0;
+                if (velocityTracker3 != null) {
+                    velocityTracker3.addMovement(motionEvent);
+                }
+                float x = motionEvent.getX() - this.k0;
+                if (!this.m0 && Math.abs(x) > this.n0) {
+                    this.m0 = true;
+                    b0(true);
+                }
+                if (this.m0) {
+                    int i3 = (int) (this.l0 - x);
+                    if (i3 >= 0) {
+                        i = i3;
+                    }
+                    if (i <= i2) {
+                        i2 = i;
+                    }
+                    if (i2 != this.j0) {
+                        this.j0 = i2;
+                        View view2 = this.b0;
+                        if (view2 != null) {
+                            view2.invalidate();
+                            return true;
+                        }
+                    }
+                    return true;
+                }
+            } else if (actionMasked == 1 || actionMasked == 3) {
+                boolean z = this.m0;
+                this.m0 = false;
+                if (z) {
+                    b0(false);
+                    if (actionMasked == 1 && (velocityTracker = this.r0) != null && this.s0 != null && this.b0 != null) {
+                        velocityTracker.addMovement(motionEvent);
+                        this.r0.computeCurrentVelocity(1000, this.q0);
+                        float f = -this.r0.getXVelocity();
+                        if (Math.abs(f) > this.p0) {
+                            this.s0.fling(this.j0, 0, (int) f, 0, 0, this.i0, 0, 0);
+                            this.b0.postOnAnimation(this.t0);
+                        }
+                    }
+                }
+                VelocityTracker velocityTracker4 = this.r0;
+                if (velocityTracker4 != null) {
+                    velocityTracker4.recycle();
+                    this.r0 = null;
+                }
+                if (z || actionMasked == 1) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final void l(SpannableStringBuilder spannableStringBuilder) {
+        flc flcVar = this.c0;
+        if (flcVar != null && !TextUtils.isEmpty(flcVar.source)) {
+            spannableStringBuilder.append((CharSequence) flcVar.source);
+        }
     }
 }

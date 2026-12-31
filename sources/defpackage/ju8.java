@@ -1,112 +1,125 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.util.Map;
-public final class ju8 extends c05 {
-    private static final ju8 DEFAULT_INSTANCE;
-    private static volatile t88 PARSER = null;
-    public static final int PREFERENCES_FIELD_NUMBER = 1;
-    private xr6 preferences_ = xr6.b;
+import android.graphics.RectF;
+import android.os.Bundle;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class ju8 implements View.OnClickListener {
+    public final byte a;
+    public final ProfileActivity b;
 
-    static {
-        ju8 ju8Var = new ju8();
-        DEFAULT_INSTANCE = ju8Var;
-        c05.j(ju8.class, ju8Var);
-    }
-
-    public static hu8 n() {
-        return (hu8) ((a05) DEFAULT_INSTANCE.c(5));
-    }
-
-    public static ju8 o(FileInputStream fileInputStream) {
-        ju8 ju8Var = DEFAULT_INSTANCE;
-        pm2 pm2Var = new pm2(fileInputStream);
-        nb4 a = nb4.a();
-        c05 i = ju8Var.i();
-        try {
-            x69 x69Var = x69.c;
-            x69Var.getClass();
-            e4a a2 = x69Var.a(i.getClass());
-            bh0 bh0Var = pm2Var.b;
-            if (bh0Var == null) {
-                bh0Var = new bh0(pm2Var);
-            }
-            a2.i(i, bh0Var, a);
-            a2.c(i);
-            if (c05.f(i, true)) {
-                return (ju8) i;
-            }
-            throw new IOException(new z7f().getMessage());
-        } catch (ez5 e) {
-            if (e.a) {
-                throw new IOException(e.getMessage(), e);
-            }
-            throw e;
-        } catch (IOException e2) {
-            if (e2.getCause() instanceof ez5) {
-                throw ((ez5) e2.getCause());
-            }
-            throw new IOException(e2.getMessage(), e2);
-        } catch (z7f e3) {
-            throw new IOException(e3.getMessage());
-        } catch (RuntimeException e4) {
-            if (e4.getCause() instanceof ez5) {
-                throw ((ez5) e4.getCause());
-            }
-            throw e4;
-        }
+    public ju8(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
     @Override
-    public final Object c(int i) {
-        t88 t88Var;
-        switch (nu8.F(i)) {
+    public final void onClick(View view) {
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
             case 0:
-                return (byte) 1;
-            case 1:
-                return null;
-            case 2:
-                return new dd9(DEFAULT_INSTANCE, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u00012", new Object[]{"preferences_", iu8.a});
-            case 3:
-                return new ju8();
-            case 4:
-                return new a05(DEFAULT_INSTANCE);
-            case 5:
-                return DEFAULT_INSTANCE;
-            case 6:
-                t88 t88Var2 = PARSER;
-                if (t88Var2 == null) {
-                    synchronized (ju8.class) {
-                        t88 t88Var3 = PARSER;
-                        t88Var = t88Var3;
-                        if (t88Var3 == null) {
-                            ?? obj = new Object();
-                            PARSER = obj;
-                            t88Var = obj;
-                        }
-                    }
-                    return t88Var;
+                RectF rectF = ProfileActivity.o7;
+                if (profileActivity.s.getTag() == null) {
+                    profileActivity.u3();
+                    return;
                 }
-                return t88Var2;
+                return;
+            case 1:
+                RectF rectF2 = ProfileActivity.o7;
+                profileActivity.finishPreviewFragment();
+                return;
+            case 2:
+                RectF rectF3 = ProfileActivity.o7;
+                profileActivity.c4();
+                return;
+            case 3:
+                RectF rectF4 = ProfileActivity.o7;
+                t8d t8dVar = profileActivity.z2;
+                if (t8dVar != null && t8dVar.wallet_card != null && profileActivity.getParentActivity() != null) {
+                    profileActivity.showDialog(new u09(profileActivity, profileActivity.g0, profileActivity.getMessagesController().b2(Long.valueOf(profileActivity.h1)), profileActivity.z2.wallet_card));
+                    return;
+                }
+                return;
+            case 4:
+                RectF rectF5 = ProfileActivity.o7;
+                profileActivity.P2();
+                return;
+            case 5:
+                RectF rectF6 = ProfileActivity.o7;
+                Bundle bundle = new Bundle();
+                bundle.putLong("chat_id", profileActivity.i1);
+                bundle.putLong("user_id", profileActivity.h1);
+                profileActivity.presentFragment(new t49(bundle));
+                return;
+            case 6:
+                RectF rectF7 = ProfileActivity.o7;
+                profileActivity.f3();
+                return;
+            case 7:
+                RectF rectF8 = ProfileActivity.o7;
+                profileActivity.b4();
+                return;
+            case 8:
+                RectF rectF9 = ProfileActivity.o7;
+                profileActivity.b4();
+                return;
+            case 9:
+                RectF rectF10 = ProfileActivity.o7;
+                if (profileActivity.getParentLayout() != null && profileActivity.getParentLayout().getFragmentStack() != null) {
+                    int i = 0;
+                    while (i < profileActivity.getParentLayout().getFragmentStack().size()) {
+                        e eVar = (e) profileActivity.getParentLayout().getFragmentStack().get(i);
+                        if (eVar instanceof jl3) {
+                            jl3 jl3Var = (jl3) eVar;
+                            ek3 ek3Var = jl3Var.K3;
+                            if (ek3Var != null) {
+                                e fragment = ek3Var.getFragment();
+                                if ((fragment instanceof l6f) && (-((l6f) fragment).a) == profileActivity.a()) {
+                                    jl3Var.K3.a();
+                                }
+                            }
+                        } else if (eVar instanceof wu1) {
+                            if (((wu1) eVar).a() == profileActivity.a()) {
+                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
+                                i--;
+                            }
+                        } else if (eVar instanceof l6f) {
+                            if ((-((l6f) eVar).a) == profileActivity.a()) {
+                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
+                                i--;
+                            }
+                        } else if ((eVar instanceof ProfileActivity) && eVar != profileActivity) {
+                            ProfileActivity profileActivity2 = (ProfileActivity) eVar;
+                            if (profileActivity2.a() == profileActivity.a() && profileActivity2.t1) {
+                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
+                                i--;
+                            }
+                        }
+                        i++;
+                    }
+                }
+                profileActivity.M1 = (byte) 0;
+                Bundle bundle2 = new Bundle();
+                bundle2.putLong("chat_id", profileActivity.i1);
+                HashSet hashSet = l6f.v1;
+                profileActivity.presentFragment(l6f.N0(profileActivity.getMessagesController(), profileActivity.getMessagesStorage(), bundle2));
+                return;
+            case 10:
+                RectF rectF11 = ProfileActivity.o7;
+                profileActivity.W2();
+                return;
+            case 11:
+                RectF rectF12 = ProfileActivity.o7;
+                profileActivity.a4();
+                return;
             default:
-                i3g.b();
-                return null;
+                RectF rectF13 = ProfileActivity.o7;
+                profileActivity.t3(view);
+                return;
         }
-    }
-
-    public final Map l() {
-        return DesugarCollections.unmodifiableMap(this.preferences_);
-    }
-
-    public final xr6 m() {
-        xr6 xr6Var = this.preferences_;
-        if (!xr6Var.a) {
-            xr6 c = xr6Var.c();
-            this.preferences_ = c;
-            return c;
-        }
-        return xr6Var;
     }
 }

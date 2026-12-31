@@ -1,37 +1,31 @@
 package defpackage;
-public final class n5f {
-    public static n5f d;
-    public long a;
-    public long b;
-    public boolean c;
 
-    public final void a(double d2, double d3, long j) {
-        float f;
-        float f2;
-        double d4;
-        double d5 = (0.01720197f * (((float) (j - 946728000000L)) / 8.64E7f)) + 6.24006f;
-        double sin = (Math.sin(f2 * 3.0f) * 5.236000106378924E-6d) + (Math.sin(2.0f * f2) * 3.4906598739326E-4d) + (Math.sin(d5) * 0.03341960161924362d) + d5 + 1.796593063d + 3.141592653589793d;
-        double sin2 = (Math.sin(2.0d * sin) * (-0.0069d)) + (Math.sin(d5) * 0.0053d) + ((float) Math.round((f - 9.0E-4f) - d4)) + 9.0E-4f + ((-d3) / 360.0d);
-        double asin = Math.asin(Math.sin(sin) * 0.3979486262630266d);
-        double d6 = d2 * 0.01745329238474369d;
-        double sin3 = ((-0.10452846616578243d) - (Math.sin(asin) * Math.sin(d6))) / (Math.cos(asin) * Math.cos(d6));
-        if (sin3 >= 1.0d) {
-            this.c = true;
-            this.a = -1L;
-            this.b = -1L;
-        } else if (sin3 <= -1.0d) {
-            this.c = false;
-            this.a = -1L;
-            this.b = -1L;
-        } else {
-            double acos = (float) (Math.acos(sin3) / 6.283185307179586d);
-            this.a = Math.round((sin2 + acos) * 8.64E7d) + 946728000000L;
-            long round = Math.round((sin2 - acos) * 8.64E7d) + 946728000000L;
-            this.b = round;
-            if (round < j && this.a > j) {
-                this.c = false;
-            } else {
-                this.c = true;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+public final class n5f implements RequestDelegate {
+    public final long a;
+    public final int b;
+    public final r5f c;
+
+    public n5f(r5f r5fVar, long j, int i) {
+        this.c = r5fVar;
+        this.a = j;
+        this.b = i;
+    }
+
+    @Override
+    public final void run(TLObject tLObject, jxb jxbVar) {
+        if (jxbVar == null) {
+            wkd wkdVar = (wkd) tLObject;
+            r5f r5fVar = this.c;
+            gg7 messagesController = r5fVar.getMessagesController();
+            int i = wkdVar.pts;
+            int i2 = wkdVar.pts_count;
+            long j = this.a;
+            messagesController.a4(i, i2, j);
+            int i3 = wkdVar.offset;
+            if (i3 > 0) {
+                r5fVar.d(this.b, i3, j);
             }
         }
     }

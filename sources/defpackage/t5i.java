@@ -1,45 +1,12 @@
 package defpackage;
-
-import android.os.IBinder;
-import android.os.IInterface;
-public final class t5i extends q75 {
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        iBinder.getClass();
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService");
-        if (queryLocalInterface instanceof n4h) {
-            return (n4h) queryLocalInterface;
+public abstract class t5i {
+    public static boolean a(Object obj, Object obj2) {
+        if (obj == obj2) {
+            return true;
         }
-        return new n4h(iBinder);
-    }
-
-    @Override
-    public final tc4[] f() {
-        return ong.c;
-    }
-
-    @Override
-    public final int i() {
-        return 17895000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.recaptchabase.service.START";
-    }
-
-    @Override
-    public final boolean p() {
-        return true;
-    }
-
-    @Override
-    public final boolean x() {
+        if (obj != null && obj.equals(obj2)) {
+            return true;
+        }
         return false;
     }
 }

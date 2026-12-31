@@ -1,23 +1,19 @@
 package defpackage;
+public abstract class cfi {
+    public abstract void a();
 
-import com.google.android.gms.common.api.Status;
-public final class cfi implements do9 {
-    public final Status a;
-    public final ht b;
-    public final String c;
-    public final String d;
-    public final boolean e;
-
-    public cfi(Status status, ht htVar, String str, String str2, boolean z) {
-        this.a = status;
-        this.b = htVar;
-        this.c = str;
-        this.d = str2;
-        this.e = z;
+    public boolean b() {
+        return false;
     }
 
-    @Override
-    public final Status a() {
-        return this.a;
+    public abstract boolean c();
+
+    public abstract void e(boolean z);
+
+    public abstract void f();
+
+    public abstract void g();
+
+    public void d() {
     }
 }

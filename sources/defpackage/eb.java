@@ -1,107 +1,38 @@
 package defpackage;
 
+import android.content.Context;
 import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-public final class eb implements ax7 {
-    public final int b;
-    public final Runnable c;
-    public final String d;
-    public boolean f;
-    public boolean h;
-    public boolean n;
-    public final ArrayList a = new ArrayList();
-    public final int e = ConnectionsManager.generateClassGuid();
+import android.view.View;
+public final class eb extends zef {
+    public static final int b = 0;
 
-    public eb(String str, int i, Runnable runnable) {
-        this.b = i;
-        this.d = str;
-        this.c = runnable;
-    }
-
-    public final void a() {
-        if (!this.h) {
-            this.h = true;
-            int i = this.b;
-            ex7.f(i).b(this, ex7.X);
-            ex7.f(i).b(this, ex7.J1);
-            if (TextUtils.isEmpty(this.d)) {
-                d();
-            }
-        }
-    }
-
-    public final void b(ArrayList arrayList) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList2 = this.a;
-            if (i < arrayList2.size()) {
-                if (arrayList.contains(Integer.valueOf(((dc7) arrayList2.get(i)).j1()))) {
-                    arrayList2.remove(i);
-                    i--;
-                }
-                i++;
-            } else {
-                return;
-            }
-        }
-    }
-
-    public final void c() {
-        if (!this.h) {
-            return;
-        }
-        this.h = false;
-        int i = this.b;
-        ex7.f(i).n(this, ex7.X);
-        ex7.f(i).n(this, ex7.J1);
-        ConnectionsManager.getInstance(i).cancelRequestsForGuid(this.e);
-        this.n = false;
-    }
-
-    public final void d() {
-        ArrayList arrayList;
-        int i;
-        if (!this.n && !this.f) {
-            this.n = true;
-            int i2 = this.b;
-            long e = t9f.h(i2).e();
-            int i3 = 0;
-            int i4 = Integer.MAX_VALUE;
-            while (true) {
-                arrayList = this.a;
-                if (i3 >= arrayList.size()) {
-                    break;
-                }
-                i4 = Math.min(i4, ((dc7) arrayList.get(i3)).j1());
-                i3++;
-            }
-            zz6 e0 = zz6.e0(i2);
-            if (arrayList.isEmpty()) {
-                i = 30;
-            } else {
-                i = 50;
-            }
-            if (i4 == Integer.MAX_VALUE) {
-                i4 = 0;
-            }
-            e0.R0(e, i, i4, 0, 3, 0L, 1, this.e, 0, null, this.d);
-        }
+    static {
+        zef.h(new zef());
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = ex7.X;
-        ArrayList arrayList = this.a;
-        if (i == i3) {
-            if (((Integer) objArr[3]).intValue() == this.e) {
-                this.n = false;
-                this.f = ((Boolean) objArr[5]).booleanValue();
-                arrayList.addAll((ArrayList) objArr[2]);
-                this.c.run();
-            }
-        } else if (i == ex7.J1) {
-            arrayList.add(0, (dc7) objArr[0]);
+    public final void b(android.view.View r27, defpackage.aff r28, boolean r29, defpackage.kgf r30, defpackage.pgf r31) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.eb.b(android.view.View, aff, boolean, kgf, pgf):void");
+    }
+
+    @Override
+    public final boolean c(aff affVar, aff affVar2) {
+        if (affVar.I == affVar2.I && TextUtils.equals(affVar.n, affVar2.n)) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+        return new fb(context, wueVar);
+    }
+
+    @Override
+    public final boolean e(aff affVar, aff affVar2) {
+        if (affVar.I == affVar2.I && TextUtils.isEmpty(affVar.n) == TextUtils.isEmpty(affVar2.n)) {
+            return true;
+        }
+        return false;
     }
 }

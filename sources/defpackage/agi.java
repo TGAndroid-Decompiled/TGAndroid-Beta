@@ -1,33 +1,21 @@
 package defpackage;
-public final class agi extends pki {
-    private static final agi zzb;
-    private int zzd;
-    private w8i zze;
 
-    static {
-        ?? pkiVar = new pki();
-        zzb = pkiVar;
-        pki.e(agi.class, pkiVar);
-    }
-
-    @Override
-    public final Object h(int i, pki pkiVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new oki(zzb);
-                }
-                return new pki();
+import java.util.Iterator;
+import java.util.Map;
+public abstract class agi {
+    public static final void a(StringBuilder sb, Iterator it, yof yofVar) {
+        if (it.hasNext()) {
+            Map.Entry entry = (Map.Entry) it.next();
+            sb.append(yof.a(entry.getKey()));
+            sb.append(" : ");
+            sb.append(yof.a(entry.getValue()));
+            while (it.hasNext()) {
+                sb.append(",\n  ");
+                Map.Entry entry2 = (Map.Entry) it.next();
+                sb.append(yof.a(entry2.getKey()));
+                sb.append(" : ");
+                sb.append(yof.a(entry2.getValue()));
             }
-            return new mmi(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဉ\u0000", new Object[]{"zzd", "zze"});
         }
-        return (byte) 1;
     }
 }

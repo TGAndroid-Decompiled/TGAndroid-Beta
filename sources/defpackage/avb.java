@@ -1,26 +1,23 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public final class avb extends mub {
-    public String new_value;
-    public String prev_value;
-
-    @Override
-    public final String getName() {
-        return "channelAdminLogEventActionChangeTitle";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.prev_value = inputSerializedData.readString(z);
-        this.new_value = inputSerializedData.readString(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-421545947);
-        outputSerializedData.writeString(this.prev_value);
-        outputSerializedData.writeString(this.new_value);
+import org.telegram.tgnet.TLObject;
+public abstract class avb extends TLObject {
+    public static avb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -445792507) {
+            if (i != 795199716) {
+                if (i != 1363483106) {
+                    tLObject = null;
+                } else {
+                    tLObject = new TLObject();
+                }
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (avb) TLObject.TLdeserialize("DialogPeer", tLObject, inputSerializedData, i, z);
     }
 }

@@ -1,31 +1,22 @@
 package defpackage;
-public final class x94 implements af6, b77 {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+public interface x94 extends l73 {
+    void c(int i, int i2, byte[] bArr);
 
-    public x94(int i, gq8 gq8Var, gq8 gq8Var2) {
-        this.a = i;
-        this.b = gq8Var;
-        this.c = gq8Var2;
-    }
+    boolean e(byte[] bArr, int i, int i2, boolean z);
 
-    @Override
-    public final void a(j47 j47Var, int i) {
-        ((f77) this.b).S(j47Var, i, this.a, (c77) this.c);
-    }
+    boolean f(byte[] bArr, int i, int i2, boolean z);
 
-    @Override
-    public final void invoke(Object obj) {
-        fq8 fq8Var = (fq8) obj;
-        byte b = this.a;
-        fq8Var.k(b);
-        fq8Var.B(b, (gq8) this.b, (gq8) this.c);
-    }
+    long getLength();
 
-    public x94(f77 f77Var, int i, c77 c77Var) {
-        this.b = f77Var;
-        this.a = i;
-        this.c = c77Var;
-    }
+    long getPosition();
+
+    long i();
+
+    void l(int i);
+
+    void readFully(byte[] bArr, int i, int i2);
+
+    void t();
+
+    void v(int i);
 }

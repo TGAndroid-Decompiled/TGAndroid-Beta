@@ -1,19 +1,25 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.text.Layout;
-public interface ike {
-    Layout a();
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class ike extends TLMethod {
+    public c2c call;
 
-    Rect c();
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return g8d.a(inputSerializedData, i, z);
+    }
 
-    CharSequence getPrefix();
+    @Override
+    public final String getName() {
+        return "phone.leaveGroupCallPresentation";
+    }
 
-    int getRow();
-
-    CharSequence getText();
-
-    int getX();
-
-    int getY();
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(475058500);
+        this.call.serializeToStream(outputSerializedData);
+    }
 }

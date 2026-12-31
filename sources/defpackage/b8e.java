@@ -2,25 +2,26 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class b8e extends TLMethod {
-    public w9c stargift;
+    public int msg_id;
+    public h4c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+        return g8d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "payments.deleteStarGift";
+        return "messages.deleteFactCheck";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1020983466);
-        this.stargift.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-774204404);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
     }
 }

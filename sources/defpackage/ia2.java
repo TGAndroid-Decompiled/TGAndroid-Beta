@@ -1,44 +1,57 @@
 package defpackage;
 
-import android.view.ViewPropertyAnimator;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-public final class ia2 extends ib {
-    public final p8a x;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.TextView;
+public final class ia2 extends TextView {
+    public fya a;
+    private final Path b;
 
-    public ia2(p8a p8aVar, p8a p8aVar2) {
-        super(p8aVar2);
-        this.x = p8aVar;
+    public ia2(Context context) {
+        super(context);
+        this.b = new Path();
     }
 
     @Override
-    public final boolean b() {
-        ma2 ma2Var = (ma2) this.x.c;
-        lr5 parentLayout = ma2Var.getParentLayout();
-        if (!ma2.h0(ma2Var) && !nm.S1() && !ma2.i0(ma2Var) && !nm.E && parentLayout != null) {
-            return true;
+    public final void onDraw(Canvas canvas) {
+        if (this.a != null) {
+            canvas.save();
+            canvas.clipPath(this.b);
+            this.a.d(canvas);
+            canvas.restore();
+            invalidate();
         }
-        return false;
+        super.onDraw(canvas);
     }
 
     @Override
-    public final void e(float f, float f2, boolean z) {
-        ma2 ma2Var = (ma2) this.x.c;
-        if (ma2Var.getParentLayout() != null) {
-            boolean z2 = ((ActionBarLayout) ma2Var.getParentLayout()).n;
-        }
-    }
-
-    @Override
-    public final void g(boolean z) {
-        float f;
-        ma2 ma2Var = (ma2) this.x.c;
-        ma2Var.w.setVisibility(0);
-        ViewPropertyAnimator animate = ma2Var.w.animate();
-        if (!z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        animate.alpha(f).withEndAction(new s9f(this, z, (byte) 10)).start();
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        fya fyaVar = new fya(10);
+        this.a = fyaVar;
+        fyaVar.N = 100;
+        fyaVar.I = false;
+        fyaVar.L = true;
+        fyaVar.G = false;
+        fyaVar.J = true;
+        fyaVar.H = true;
+        fyaVar.r = (byte) 1;
+        fyaVar.w = 0.98f;
+        fyaVar.v = 0.98f;
+        fyaVar.u = 0.98f;
+        fyaVar.g = false;
+        fyaVar.o = 0.0f;
+        fyaVar.x = (short) 750;
+        fyaVar.y = (short) 750;
+        fyaVar.c();
+        RectF rectF = pm.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        this.a.a.set(rectF);
+        this.a.b.set(rectF);
+        this.a.f();
+        this.b.reset();
+        this.b.addRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, Path.Direction.CW);
     }
 }

@@ -1,64 +1,65 @@
 package defpackage;
 
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-public final class fw6 extends uv6 {
-    public String B;
-    public String C;
-    public String D;
-    public int E;
-    public int F;
-    public int G;
-    public boolean H;
-    public CharSequence I;
-    public TLRPC.Document J;
-    public TLRPC.Photo K;
-    public TLRPC.PhotoSize L;
-    public TLRPC.PhotoSize M;
-    public ntb N;
-    public HashMap O;
+import android.graphics.Bitmap;
+import android.media.MediaDescription;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class fw6 implements Parcelable {
+    public static final Parcelable.Creator<fw6> CREATOR = new m41((byte) 26);
+    public final String a;
+    public final CharSequence b;
+    public final CharSequence c;
+    public final CharSequence d;
+    public final Bitmap e;
+    public byte[] f;
+    public final Uri h;
+    public final Bundle n;
+    public final Uri r;
+    public MediaDescription s;
+
+    public fw6(String str, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, Bitmap bitmap, Uri uri, Bundle bundle, Uri uri2) {
+        this.a = str;
+        this.b = charSequence;
+        this.c = charSequence2;
+        this.d = charSequence3;
+        this.e = bitmap;
+        this.h = uri;
+        this.n = bundle;
+        this.r = uri2;
+    }
+
+    public final MediaDescription a() {
+        MediaDescription mediaDescription = this.s;
+        if (mediaDescription != null) {
+            return mediaDescription;
+        }
+        MediaDescription.Builder builder = new MediaDescription.Builder();
+        builder.setMediaId(this.a);
+        builder.setTitle(this.b);
+        builder.setSubtitle(this.c);
+        builder.setDescription(this.d);
+        builder.setIconBitmap(this.e);
+        builder.setIconUri(this.h);
+        builder.setExtras(this.n);
+        builder.setMediaUri(this.r);
+        MediaDescription build = builder.build();
+        this.s = build;
+        return build;
+    }
 
     @Override
-    public final String a() {
-        if (this.L != null) {
-            pg4.I(t9f.w0);
-            return pg4.M(this.L, null, true, true).getAbsolutePath();
-        } else if (this.J != null) {
-            pg4.I(t9f.w0);
-            return pg4.M(this.J, null, true, true).getAbsolutePath();
-        } else {
-            return zt5.w(this.C).getAbsolutePath();
-        }
+    public final int describeContents() {
+        return 0;
     }
 
-    public final fw6 clone() {
-        ?? obj = new Object();
-        obj.B = this.B;
-        obj.C = this.C;
-        obj.D = this.D;
-        obj.E = this.E;
-        obj.F = this.F;
-        obj.G = this.G;
-        obj.H = this.H;
-        obj.I = this.I;
-        obj.J = this.J;
-        obj.K = this.K;
-        obj.L = this.L;
-        obj.M = this.M;
-        obj.N = this.N;
-        obj.O = this.O;
-        return obj;
+    public final String toString() {
+        return ((Object) this.b) + ", " + ((Object) this.c) + ", " + ((Object) this.d);
     }
 
-    public final String g() {
-        if (this.L != null) {
-            pg4.I(t9f.w0);
-            return pg4.M(this.L, null, true, true).getAbsolutePath();
-        } else if (this.J != null) {
-            pg4.I(t9f.w0);
-            return pg4.M(this.J, null, true, true).getAbsolutePath();
-        } else {
-            return this.C;
-        }
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        a().writeToParcel(parcel, i);
     }
 }

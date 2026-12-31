@@ -1,13 +1,43 @@
 package defpackage;
 
-import java.nio.ShortBuffer;
-public interface k50 {
-    public static final d8i i = new d8i((byte) 19);
-    public static final d8i j = new d8i((byte) 29);
-    public static final ach k = new Object();
-    public static final lo7 l = new Object();
+import org.telegram.tgnet.TLObject;
+public final class k50 implements Runnable {
+    public final byte a;
+    public final long b;
+    public final long c;
+    public final Object d;
+    public final Object e;
 
-    int F1(int i2, int i3, int i4);
+    public k50(Object obj, long j, long j2, Object obj2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = j;
+        this.c = j2;
+        this.e = obj2;
+    }
 
-    void I0(ShortBuffer shortBuffer, int i2, ShortBuffer shortBuffer2, int i3);
+    private final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k50.a():void");
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k50.run():void");
+    }
+
+    public k50(Object obj, long j, TLObject tLObject, long j2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = j;
+        this.e = tLObject;
+        this.c = j2;
+    }
+
+    public k50(Object obj, Object obj2, long j, long j2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.b = j;
+        this.c = j2;
+    }
 }

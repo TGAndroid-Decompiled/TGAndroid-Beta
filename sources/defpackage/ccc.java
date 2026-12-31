@@ -2,22 +2,23 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class ccc extends zbc {
-    public String slug;
-
+import org.telegram.tgnet.Vector;
+public class ccc extends gac {
     @Override
     public final String getName() {
-        return "inputWallPaperSlug";
+        return "messageActionInviteToGroupCall";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.slug = inputSerializedData.readString(z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.call = c2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.users = Vector.deserializeLong(inputSerializedData, z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1913199744);
-        outputSerializedData.writeString(this.slug);
+        outputSerializedData.writeInt32(1345295095);
+        this.call.serializeToStream(outputSerializedData);
+        Vector.serializeLong(outputSerializedData, this.users);
     }
 }

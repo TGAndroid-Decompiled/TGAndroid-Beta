@@ -1,304 +1,166 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.animation.DecelerateInterpolator;
-import org.telegram.ui.PhotoViewer;
+import android.os.Bundle;
+import j$.util.Objects;
 public final class ml8 {
-    public final View i;
-    public boolean p;
-    public final wo2 q;
-    public final pp8 r;
-    public final PhotoViewer s;
-    public final PhotoViewer t;
-    public long a = 0;
-    public float b = 0.0f;
-    public float c = 0.0f;
-    public float d = 0.0f;
-    public long e = 0;
-    public float f = 0.0f;
-    public final RectF g = new RectF();
-    public int h = -1;
-    public final int j = nm.M(64.0f);
-    public int k = -2;
-    public float l = 1.0f;
-    public final float[] m = new float[3];
-    public final float[] n = new float[3];
-    public float o = 1.0f;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public final Object a;
+    public final int b;
+    public final ww6 c;
+    public final Object d;
+    public final int e;
+    public final long f;
+    public final long g;
+    public final int h;
+    public final int i;
 
-    public ml8(PhotoViewer photoViewer, View view) {
-        this.t = photoViewer;
-        this.s = photoViewer;
-        if (PhotoViewer.p9 == null) {
-            PhotoViewer.p9 = new DecelerateInterpolator(1.5f);
-            Paint paint = new Paint(1);
-            PhotoViewer.q9 = paint;
-            paint.setStyle(Paint.Style.STROKE);
-            PhotoViewer.q9.setStrokeCap(Paint.Cap.ROUND);
-            PhotoViewer.q9.setStrokeWidth(nm.M(3.0f));
-            PhotoViewer.q9.setColor(-1);
-        }
-        this.i = view;
-        int i = 0;
-        while (true) {
-            float[] fArr = this.n;
-            if (i < fArr.length) {
-                this.m[i] = 1.0f;
-                fArr[i] = 1.0f;
-                i++;
-            } else {
-                a();
-                pp8 pp8Var = new pp8(28);
-                this.r = pp8Var;
-                pp8Var.h = 200.0f;
-                this.q = new wo2(photoViewer.H.getDrawable(2131231012).mutate(), pp8Var);
-                return;
-            }
-        }
+    static {
+        String str = pjf.a;
+        j = "0";
+        k = "1";
+        l = "2";
+        m = "3";
+        n = "4";
+        o = "5";
+        p = "6";
     }
 
-    public final void a() {
+    public ml8(Object obj, int i, ww6 ww6Var, Object obj2, int i2, long j2, long j3, int i3, int i4) {
         boolean z;
-        int i = 0;
-        while (true) {
-            float[] fArr = this.n;
-            if (i < fArr.length) {
-                if (fArr[i] != 1.0f) {
-                    z = false;
-                    break;
-                }
-                i++;
-            } else {
-                z = true;
-                break;
-            }
+        if (i >= 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        if (z != this.p) {
-            this.p = z;
-            PhotoViewer photoViewer = this.t;
-            if (this == photoViewer.a1[0]) {
-                photoViewer.D2();
-            }
-        }
+        a7i.f(z);
+        a7i.f(i2 >= 0);
+        this.a = obj;
+        this.b = i;
+        this.c = ww6Var;
+        this.d = obj2;
+        this.e = i2;
+        this.f = j2;
+        this.g = j3;
+        this.h = i3;
+        this.i = i4;
     }
 
-    public final int b() {
+    public final boolean a(ml8 ml8Var) {
+        if (this.b == ml8Var.b && this.e == ml8Var.e && this.f == ml8Var.f && this.g == ml8Var.g && this.h == ml8Var.h && this.i == ml8Var.i && Objects.equals(this.c, ml8Var.c)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final ml8 b(boolean z, boolean z2) {
         int i;
-        int i2 = nm.q.y;
-        Drawable[] drawableArr = PhotoViewer.m9;
-        PhotoViewer photoViewer = this.s;
-        if (!photoViewer.s) {
-            i = nm.m;
+        ww6 ww6Var;
+        long j2;
+        long j3;
+        int i2;
+        int i3;
+        if (z && z2) {
+            return this;
+        }
+        int i4 = 0;
+        if (z2) {
+            i = this.b;
         } else {
             i = 0;
         }
-        int i3 = (int) ((((i2 + i) - ((int) (this.j * this.o))) / 2) + 0.0f);
-        if (photoViewer.g2 == 1) {
-            return i3 - nm.M(38.0f);
-        }
-        return i3;
-    }
-
-    public final void c(Canvas canvas) {
-        int i;
-        Drawable drawable;
-        float f = this.j;
-        int i2 = (int) (this.o * f);
-        int width = (this.s.i0.getWidth() - ((int) (f * this.o))) / 2;
-        int b = b();
-        float f2 = 1.0f;
-        int i3 = 0;
-        while (true) {
-            float[] fArr = this.m;
-            if (i3 >= fArr.length) {
-                break;
-            }
-            if (i3 == 2) {
-                f2 = nm.G.getInterpolation(fArr[i3]) * f2;
-            } else {
-                f2 *= fArr[i3];
-            }
-            i3++;
-        }
-        int i4 = this.k;
-        Drawable drawable2 = this.q;
-        if (i4 >= 0) {
-            Drawable[] drawableArr = PhotoViewer.m9;
-            if (i4 < drawableArr.length + 2) {
-                if (i4 < drawableArr.length) {
-                    drawable = drawableArr[i4];
-                } else {
-                    drawable = drawable2;
-                }
-                if (drawable != null) {
-                    drawable.setAlpha((int) (this.l * 255.0f * f2));
-                    drawable.setBounds(width, b, width + i2, b + i2);
-                    drawable.draw(canvas);
-                }
-            }
-        }
-        int i5 = this.h;
-        if (i5 >= 0) {
-            Drawable[] drawableArr2 = PhotoViewer.m9;
-            if (i5 < drawableArr2.length + 2) {
-                if (i5 < drawableArr2.length) {
-                    drawable2 = drawableArr2[i5];
-                }
-                if (drawable2 != null) {
-                    if (this.k != -2) {
-                        drawable2.setAlpha((int) sh4.h(1.0f, this.l, 255.0f, f2));
-                    } else {
-                        drawable2.setAlpha((int) (f2 * 255.0f));
-                    }
-                    drawable2.setBounds(width, b, width + i2, b + i2);
-                    drawable2.draw(canvas);
-                }
-            }
-        }
-        int i6 = this.h;
-        if (i6 != 0 && i6 != 1 && (i = this.k) != 0 && i != 1) {
-            g(false);
-            return;
-        }
-        int M = nm.M(4.0f);
-        if (this.k != -2) {
-            PhotoViewer.q9.setAlpha((int) (this.l * 255.0f * f2));
-        } else {
-            PhotoViewer.q9.setAlpha((int) (f2 * 255.0f));
-        }
-        RectF rectF = this.g;
-        rectF.set(width + M, b + M, (width + i2) - M, (b + i2) - M);
-        canvas.drawArc(rectF, this.b - 90.0f, Math.max(4.0f, this.f * 360.0f), false, PhotoViewer.q9);
-        g(true);
-    }
-
-    public final void d(int i, boolean z, boolean z2) {
-        int i2;
-        boolean z3;
-        int i3 = this.h;
-        if (i3 == i) {
-            return;
-        }
-        View view = this.i;
-        pp8 pp8Var = this.r;
-        if (pp8Var != null) {
-            if (z2 && (i3 == 3 || i3 == 4)) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            if (i == 3) {
-                pp8Var.a(false, z3);
-            } else if (i == 4) {
-                pp8Var.a(true, z3);
-            }
-            pp8Var.f = view;
-            pp8Var.invalidateSelf();
-        }
-        this.a = System.currentTimeMillis();
-        if (z && (i2 = this.h) != i) {
-            this.k = i2;
-            this.l = 1.0f;
-        } else {
-            this.k = -2;
-        }
-        this.h = i;
-        PhotoViewer photoViewer = this.t;
-        if (this == photoViewer.a1[0]) {
-            photoViewer.D2();
-        }
-        view.invalidate();
-    }
-
-    public final void e(int i, float f, boolean z) {
-        float[] fArr = this.n;
-        if (fArr[i] != f) {
-            fArr[i] = f;
-            if (!z) {
-                this.m[i] = f;
-            }
-            a();
-            this.i.invalidate();
-        }
-    }
-
-    public final void f(boolean z, float f) {
-        if (!z) {
-            this.f = f;
-            this.d = f;
-        } else {
-            this.d = this.f;
-        }
-        this.c = f;
-        this.e = 0L;
-        this.i.invalidate();
-    }
-
-    public final void g(boolean z) {
-        boolean z2;
-        long currentTimeMillis = System.currentTimeMillis();
-        long j = currentTimeMillis - this.a;
-        if (j > 18) {
-            j = 18;
-        }
-        this.a = currentTimeMillis;
-        int i = 0;
         if (z) {
-            if (this.f == 1.0f && this.c == 1.0f) {
-                z2 = false;
-            } else {
-                this.b = (((float) (360 * j)) / 3000.0f) + this.b;
-                float f = this.c - this.d;
-                if (Math.abs(f) > 0.0f) {
-                    long j2 = this.e + j;
-                    this.e = j2;
-                    if (j2 >= 300) {
-                        float f2 = this.c;
-                        this.f = f2;
-                        this.d = f2;
-                        this.e = 0L;
-                    } else {
-                        this.f = (PhotoViewer.p9.getInterpolation(((float) j2) / 300.0f) * f) + this.d;
-                    }
-                }
-                z2 = true;
-            }
-            float f3 = this.l;
-            if (f3 > 0.0f && this.k != -2) {
-                float f4 = f3 - (((float) j) / 200.0f);
-                this.l = f4;
-                if (f4 <= 0.0f) {
-                    this.l = 0.0f;
-                    this.k = -2;
-                }
-                z2 = true;
-            }
+            ww6Var = this.c;
         } else {
-            z2 = false;
-        }
-        while (true) {
-            float[] fArr = this.n;
-            if (i >= fArr.length) {
-                break;
-            }
-            float f5 = fArr[i];
-            float[] fArr2 = this.m;
-            float f6 = fArr2[i];
-            if (f5 > f6) {
-                fArr2[i] = zt6.B((float) j, 200.0f, f6, 1.0f);
-            } else if (f5 < f6) {
-                fArr2[i] = oq1.v((float) j, 200.0f, f6, 0.0f);
-            } else {
-                i++;
-            }
-            z2 = true;
-            i++;
+            ww6Var = null;
         }
         if (z2) {
-            this.i.postInvalidateOnAnimation();
+            i4 = this.e;
         }
+        int i5 = i4;
+        if (z) {
+            long j4 = this.f;
+            long j5 = this.g;
+            i2 = this.h;
+            i3 = this.i;
+            j3 = j5;
+            j2 = j4;
+        } else {
+            j2 = 0;
+            j3 = 0;
+            i2 = -1;
+            i3 = -1;
+        }
+        return new ml8(this.a, i, ww6Var, this.d, i5, j2, j3, i2, i3);
+    }
+
+    public final Bundle c(int i) {
+        Bundle bundle = new Bundle();
+        int i2 = this.b;
+        if (i < 3 || i2 != 0) {
+            bundle.putInt(j, i2);
+        }
+        ww6 ww6Var = this.c;
+        if (ww6Var != null) {
+            bundle.putBundle(k, ww6Var.b(i, false));
+        }
+        int i3 = this.e;
+        if (i < 3 || i3 != 0) {
+            bundle.putInt(l, i3);
+        }
+        long j2 = this.f;
+        if (i < 3 || j2 != 0) {
+            bundle.putLong(m, j2);
+        }
+        long j3 = this.g;
+        if (i < 3 || j3 != 0) {
+            bundle.putLong(n, j3);
+        }
+        int i4 = this.h;
+        if (i4 != -1) {
+            bundle.putInt(o, i4);
+        }
+        int i5 = this.i;
+        if (i5 != -1) {
+            bundle.putInt(p, i5);
+        }
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ml8.class == obj.getClass()) {
+            ml8 ml8Var = (ml8) obj;
+            if (a(ml8Var) && Objects.equals(this.a, ml8Var.a) && Objects.equals(this.d, ml8Var.d)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.b), this.c, this.d, Integer.valueOf(this.e), Long.valueOf(this.f), Long.valueOf(this.g), Integer.valueOf(this.h), Integer.valueOf(this.i));
+    }
+
+    public final String toString() {
+        String str = "mediaItem=" + this.b + ", period=" + this.e + ", pos=" + this.f;
+        int i = this.h;
+        if (i == -1) {
+            return str;
+        }
+        StringBuilder l2 = c50.l(str, ", contentPos=");
+        l2.append(this.g);
+        l2.append(", adGroup=");
+        l2.append(i);
+        l2.append(", ad=");
+        l2.append(this.i);
+        return l2.toString();
     }
 }

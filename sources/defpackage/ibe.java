@@ -2,25 +2,30 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class ibe extends TLMethod {
-    public u8c peer;
+    public int folder_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+        ynd yndVar;
+        if (-1488325659 != i) {
+            yndVar = null;
+        } else {
+            yndVar = new ynd();
+        }
+        return (ynd) TLObject.TLdeserialize("messages.peerDialogs", yndVar, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "phone.receivedCall";
+        return "messages.getPinnedDialogs";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(399855457);
-        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-692498958);
+        outputSerializedData.writeInt32(this.folder_id);
     }
 }

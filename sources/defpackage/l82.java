@@ -1,40 +1,73 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-public final class l82 extends ds8 {
-    public final n82 J;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.ui.ActionBar.e;
+public final class l82 extends wf0 {
+    public final k82 K;
+    public final e L;
+    public final boolean M;
+    public final wue N;
+    public final o82 O;
 
-    public l82(n82 n82Var, Context context, int i) {
-        super(context, i, null, null);
-        this.J = n82Var;
+    public l82(o82 o82Var, Context context, e eVar, boolean z, wue wueVar) {
+        super(context);
+        this.O = o82Var;
+        this.L = eVar;
+        this.M = z;
+        this.N = wueVar;
+        this.K = new k82(this);
     }
 
     @Override
-    public final void h(p00 p00Var, ActionMode actionMode) {
-        if (p00Var.isFocused() && p00Var.hasSelection()) {
-            Menu menu = actionMode.getMenu();
-            if (menu.findItem(16908321) != null) {
-                yv1.M6(menu, ((yv1) ((p82) this.J.e).d.n1).h, false, true, true, true);
+    public final void onDraw(Canvas canvas) {
+        long j;
+        o82 o82Var = this.O;
+        if (o82Var.b && this.e == null) {
+            k82 k82Var = this.K;
+            k82Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+            k82Var.a = true;
+            k82Var.v = true;
+            k82Var.J = this.N;
+            Integer num = o82Var.c;
+            if (num != null) {
+                k82Var.z = num.intValue();
             }
+            wu1 wu1Var = o82Var.K;
+            if (wu1Var != null) {
+                j = wu1Var.a();
+            } else {
+                e eVar = this.L;
+                if (eVar instanceof l6f) {
+                    j = -((l6f) eVar).a;
+                } else {
+                    j = 0;
+                }
+            }
+            h9b.h(j, canvas, this.a, k82Var);
+            return;
         }
+        super.onDraw(canvas);
     }
 
     @Override
-    public final void j(boolean z) {
-        i63 i63Var = p82.H1;
-        ((p82) this.J.e).q0(this, z);
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (this.M && getImageReceiver().D()) {
+            accessibilityNodeInfo.setText(rf6.M0(2131754793, null));
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, rf6.M0(2131747349, null)));
+            return;
+        }
+        accessibilityNodeInfo.setVisibleToUser(false);
     }
 
     @Override
-    public final void k(ds8 ds8Var) {
-        i63 i63Var = p82.H1;
-        ((p82) this.J.e).r0(ds8Var);
-    }
-
-    @Override
-    public final void l(p00 p00Var) {
-        ((p82) this.J.e).d.A0(p00Var, true);
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.O.b && this.K.a(this, motionEvent)) {
+            return true;
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

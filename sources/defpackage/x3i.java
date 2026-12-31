@@ -1,20 +1,37 @@
 package defpackage;
-public final class x3i implements s08 {
-    public static final x3i a = new Object();
-    public static final lf4 b = new lf4("isForegroundConfidenceMaskEnabled", h50.o(zkg.h(gog.class, new bmg(1))));
-    public static final lf4 c = new lf4("isForegroundBitmapEnabled", h50.o(zkg.h(gog.class, new bmg(2))));
-    public static final lf4 d = new lf4("isMultipleSubjectsEnabled", h50.o(zkg.h(gog.class, new bmg(3))));
-    public static final lf4 e = new lf4("isSubjectConfidenceMaskEnabled", h50.o(zkg.h(gog.class, new bmg(4))));
-    public static final lf4 f = new lf4("isSubjectBitmapEnabled", h50.o(zkg.h(gog.class, new bmg(5))));
+public final class x3i extends ofh {
+    private static final x3i zzb;
+    private int zzd;
+    private int zze;
+
+    static {
+        ?? ofhVar = new ofh();
+        zzb = ofhVar;
+        ofh.k(x3i.class, ofhVar);
+    }
+
+    public static x3i n() {
+        return zzb;
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        iii iiiVar = (iii) obj;
-        t08 t08Var = (t08) obj2;
-        t08Var.a(b, iiiVar.a);
-        t08Var.a(c, iiiVar.b);
-        t08Var.a(d, iiiVar.c);
-        t08Var.a(e, iiiVar.d);
-        t08Var.a(f, iiiVar.e);
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new qdh(zzb);
+                }
+                return new ofh();
+            }
+            return new eoh(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", k4h.i});
+        }
+        return (byte) 1;
     }
 }

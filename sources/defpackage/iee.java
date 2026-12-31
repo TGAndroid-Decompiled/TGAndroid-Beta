@@ -1,42 +1,101 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class iee extends TLMethod {
-    public NativeByteBuffer bytes;
-    public long file_id;
-    public int file_part;
-    public int file_total_parts;
+    public long effect;
+    public ArrayList<fec> entities;
+    public int flags;
+    public boolean invert_media;
+    public v2c media;
+    public String message;
+    public boolean no_webpage;
+    public h4c peer;
+    public l5c reply_to;
+    public w5c rich_message;
+    public b1d suggested_post;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
-    }
-
-    @Override
-    public final void freeResources() {
-        NativeByteBuffer nativeByteBuffer;
-        if (!this.disableFree && (nativeByteBuffer = this.bytes) != null) {
-            nativeByteBuffer.reuse();
-            this.bytes = null;
-        }
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "upload.saveBigFilePart";
+        return "messages.saveDraft";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-562337987);
-        outputSerializedData.writeInt64(this.file_id);
-        outputSerializedData.writeInt32(this.file_part);
-        outputSerializedData.writeInt32(this.file_total_parts);
-        outputSerializedData.writeByteBuffer(this.bytes);
+        boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        outputSerializedData.writeInt32(-1391484580);
+        int flag = TLObject.setFlag(this.flags, 2, this.no_webpage);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 64, this.invert_media);
+        this.flags = flag2;
+        boolean z5 = false;
+        if (this.reply_to != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag3 = TLObject.setFlag(flag2, 16, z);
+        this.flags = flag3;
+        ArrayList<fec> arrayList = this.entities;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        int flag4 = TLObject.setFlag(flag3, 8, z2);
+        this.flags = flag4;
+        if (this.media != null) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        int flag5 = TLObject.setFlag(flag4, 32, z3);
+        this.flags = flag5;
+        if (this.suggested_post != null) {
+            z4 = true;
+        } else {
+            z4 = false;
+        }
+        int flag6 = TLObject.setFlag(flag5, 256, z4);
+        this.flags = flag6;
+        if (this.rich_message != null) {
+            z5 = true;
+        }
+        int flag7 = TLObject.setFlag(flag6, 512, z5);
+        this.flags = flag7;
+        outputSerializedData.writeInt32(flag7);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.reply_to.serializeToStream(outputSerializedData);
+        }
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.message);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            Vector.serialize(outputSerializedData, this.entities);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.media.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 128)) {
+            outputSerializedData.writeInt64(this.effect);
+        }
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.suggested_post.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 512)) {
+            this.rich_message.serializeToStream(outputSerializedData);
+        }
     }
 }

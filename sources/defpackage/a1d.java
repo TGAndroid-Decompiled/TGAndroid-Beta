@@ -1,34 +1,26 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class a1d extends rvc {
-    public ukc peer;
-    public htc status;
-
-    @Override
-    public final String getName() {
-        return "updateStarsRevenueStatus";
-    }
-
+import org.telegram.tgnet.Vector;
+public final class a1d extends y0d {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        htc htcVar;
-        this.peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        int readInt32 = inputSerializedData.readInt32(z);
-        if (-21080943 != readInt32) {
-            htcVar = null;
-        } else {
-            htcVar = new htc();
+        int readInt32 = inputSerializedData.readInt32(z) & (-97);
+        this.flags = readInt32;
+        this.has_viewers = TLObject.hasFlag(readInt32, 2);
+        this.views_count = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.forwards_count = inputSerializedData.readInt32(z);
         }
-        this.status = (htc) TLObject.TLdeserialize("starsRevenueStatus", htcVar, inputSerializedData, readInt32, z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1518030823);
-        this.peer.serializeToStream(outputSerializedData);
-        this.status.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.reactions = Vector.deserialize(inputSerializedData, new une((byte) 11), z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.reactions_count = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.recent_viewers = Vector.deserializeLong(inputSerializedData, z);
+        }
     }
 }

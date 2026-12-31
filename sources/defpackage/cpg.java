@@ -1,48 +1,77 @@
 package defpackage;
-public final class cpg implements kqg {
-    public final byte a;
 
-    public cpg(int i) {
-        this.a = i;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class cpg extends e4 {
+    public static final Parcelable.Creator<cpg> CREATOR = new cti((byte) 13);
+    public int a;
+    public final boolean b;
+    public final String c;
+    public final String d;
+    public final byte[] e;
+    public final boolean f;
+
+    public cpg() {
+        this.a = 0;
+        this.b = true;
+        this.c = null;
+        this.d = null;
+        this.e = null;
+        this.f = false;
     }
 
-    @Override
-    public final Class annotationType() {
-        return kqg.class;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof kqg) {
-                kqg kqgVar = (kqg) obj;
-                if (this.a == kqgVar.zza() && eqg.a.equals(kqgVar.zzb())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (eqg.a.hashCode() ^ 2041407134);
-    }
-
-    @Override
     public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + eqg.a + ')';
+        StringBuilder sb = new StringBuilder("MetadataImpl { { eventStatus: '");
+        sb.append(this.a);
+        sb.append("' } { uploadable: '");
+        sb.append(this.b);
+        sb.append("' } ");
+        String str = this.c;
+        if (str != null) {
+            qp8.A("{ completionToken: '", str, "' } ", sb);
+        }
+        String str2 = this.d;
+        if (str2 != null) {
+            qp8.A("{ accountName: '", str2, "' } ", sb);
+        }
+        byte[] bArr = this.e;
+        if (bArr != null) {
+            sb.append("{ ssbContext: [ ");
+            for (byte b : bArr) {
+                sb.append("0x");
+                sb.append(Integer.toHexString(b));
+                sb.append(" ");
+            }
+            sb.append("] } ");
+        }
+        sb.append("{ contextOnly: '");
+        sb.append(this.f);
+        sb.append("' } }");
+        return sb.toString();
     }
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        int i2 = this.a;
+        o8i.q(parcel, 1, 4);
+        parcel.writeInt(i2);
+        o8i.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        o8i.l(parcel, 3, this.c);
+        o8i.l(parcel, 4, this.d);
+        o8i.c(parcel, 5, this.e);
+        o8i.q(parcel, 6, 4);
+        parcel.writeInt(this.f ? 1 : 0);
+        o8i.s(parcel, r);
     }
 
-    @Override
-    public final eqg zzb() {
-        return eqg.a;
+    public cpg(int i, boolean z, String str, String str2, byte[] bArr, boolean z2) {
+        this.a = i;
+        this.b = z;
+        this.c = str;
+        this.d = str2;
+        this.e = bArr;
+        this.f = z2;
     }
 }

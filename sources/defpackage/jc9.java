@@ -1,20 +1,31 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-public final class jc9 extends ImageReceiver {
-    public final lc9 Q1;
+import android.util.SparseArray;
+public final class jc9 {
+    public final SparseArray a = new SparseArray();
+    public int b = 0;
 
-    public jc9(lc9 lc9Var) {
-        super(null);
-        this.Q1 = lc9Var;
+    public final void a() {
+        int i = 0;
+        while (true) {
+            SparseArray sparseArray = this.a;
+            if (i < sparseArray.size()) {
+                ((ic9) sparseArray.valueAt(i)).a.clear();
+                i++;
+            } else {
+                return;
+            }
+        }
     }
 
-    @Override
-    public final boolean f0(Drawable drawable, String str, int i, boolean z, int i2) {
-        if (drawable != null) {
-            this.Q1.c();
+    public final ic9 b(int i) {
+        SparseArray sparseArray = this.a;
+        ic9 ic9Var = (ic9) sparseArray.get(i);
+        if (ic9Var == null) {
+            ic9 ic9Var2 = new ic9();
+            sparseArray.put(i, ic9Var2);
+            return ic9Var2;
         }
-        return super.f0(drawable, str, i, z, i2);
+        return ic9Var;
     }
 }

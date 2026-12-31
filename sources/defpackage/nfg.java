@@ -1,83 +1,15 @@
 package defpackage;
+public final class nfg implements hf0 {
+    public final f55 a;
 
-import java.util.ListIterator;
-public final class nfg extends s8f implements ListIterator {
-    public final int b;
-    public int c;
-    public final dgg d;
-
-    public nfg(dgg dggVar, int i) {
-        super((byte) 7);
-        int size = dggVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = dggVar;
-            return;
-        }
-        bs3.d(bci.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
+    public nfg(f55 f55Var) {
+        this.a = f55Var;
     }
 
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        wa5.o();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        wa5.o();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public final void a(boolean z) {
+        Boolean valueOf = Boolean.valueOf(z);
+        od9 od9Var = this.a.y;
+        od9Var.sendMessage(od9Var.obtainMessage(1, valueOf));
     }
 }

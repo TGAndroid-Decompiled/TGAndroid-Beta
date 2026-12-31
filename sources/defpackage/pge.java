@@ -1,43 +1,26 @@
 package defpackage;
-public final class pge {
-    public final byte a;
 
-    public pge(byte b) {
-        this.a = b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class pge extends TLMethod {
+    public h7c purpose;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
-    public final int a(wge wgeVar, int i) {
-        switch (this.a) {
-            case 0:
-            case 3:
-            default:
-                return Integer.MIN_VALUE;
-            case 1:
-                return 0;
-            case 2:
-                return i;
-        }
+    @Override
+    public final String getName() {
+        return "payments.canPurchaseStore";
     }
 
-    public final int b(wge wgeVar, int i) {
-        switch (this.a) {
-            case 0:
-                return Integer.MIN_VALUE;
-            case 1:
-            case 3:
-            default:
-                return 0;
-            case 2:
-                return i;
-        }
-    }
-
-    public final int c(int i, int i2) {
-        switch (this.a) {
-            case 4:
-                return i2;
-            default:
-                return i;
-        }
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1339842215);
+        this.purpose.serializeToStream(outputSerializedData);
     }
 }

@@ -1,56 +1,49 @@
 package defpackage;
-public final class r7f extends i4a {
-    public final ThreadLocal f;
-    private volatile boolean threadLocalIsSet;
 
-    public r7f(defpackage.wy2 r3, defpackage.jz2 r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.r7f.<init>(wy2, jz2):void");
-    }
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class r7f extends Drawable {
+    public final Drawable a;
+    public final Paint b = new Paint(1);
+    public final RectF c = new RectF();
 
-    public final boolean S() {
-        boolean z;
-        if (this.threadLocalIsSet && this.f.get() == null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.f.remove();
-        return !z;
-    }
-
-    public final void T(jz2 jz2Var, Object obj) {
-        this.threadLocalIsSet = true;
-        this.f.set(new e88(jz2Var, obj));
+    public r7f(Context context) {
+        this.a = c50.e(context, 2131231917);
     }
 
     @Override
-    public final void g(Object obj) {
-        if (this.threadLocalIsSet) {
-            e88 e88Var = (e88) this.f.get();
-            if (e88Var != null) {
-                ojg.a((jz2) e88Var.a, e88Var.b);
-            }
-            this.f.remove();
-        }
-        Object a = ggh.a(obj);
-        wy2 wy2Var = this.e;
-        jz2 context = wy2Var.getContext();
-        r7f r7fVar = null;
-        Object c = ojg.c(context, null);
-        if (c != ojg.a) {
-            r7fVar = qhh.c(wy2Var, context, c);
-        }
-        try {
-            this.e.resumeWith(a);
-            if (r7fVar != null && !r7fVar.S()) {
-                return;
-            }
-            ojg.a(context, c);
-        } catch (Throwable th) {
-            if (r7fVar == null || r7fVar.S()) {
-                ojg.a(context, c);
-            }
-            throw th;
-        }
+    public final void draw(Canvas canvas) {
+        Paint paint = this.b;
+        canvas.drawRoundRect(this.c, pm.M(10.0f), pm.M(10.0f), paint);
+        this.a.draw(canvas);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.c.set(rect);
+        int centerX = rect.centerX() - pm.M(12.0f);
+        int centerY = rect.centerY() - pm.M(12.0f);
+        this.a.setBounds(centerX, centerY, pm.M(24.0f) + centerX, pm.M(24.0f) + centerY);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

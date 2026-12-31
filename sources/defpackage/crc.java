@@ -2,23 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public class crc extends lqc {
-    public static final int constructor = -1441998364;
-    public int progress;
-
+public final class crc extends arc {
     @Override
-    public String getName() {
-        return "sendMessageUploadDocumentAction";
+    public final String getName() {
+        return "recentMeUrlChatInvite";
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.progress = inputSerializedData.readInt32(z);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.url = inputSerializedData.readString(z);
+        this.chat_invite = bsb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
-    public void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1441998364);
-        outputSerializedData.writeInt32(this.progress);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-347535331);
+        outputSerializedData.writeString(this.url);
+        this.chat_invite.serializeToStream(outputSerializedData);
     }
 }

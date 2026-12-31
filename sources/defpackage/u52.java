@@ -1,30 +1,28 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class u52 implements ok {
-    public final byte a;
-    public final b62 b;
-    public final TLRPC.TL_messageMediaVenue c;
+import android.content.Context;
+import android.view.View;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class u52 extends m86 {
+    public final o22 r;
 
-    public u52(b62 b62Var, TLRPC.TL_messageMediaVenue tL_messageMediaVenue, byte b) {
-        this.a = b;
-        this.b = b62Var;
-        this.c = tL_messageMediaVenue;
+    public u52(o22 o22Var, Context context) {
+        super(context);
+        this.r = o22Var;
     }
 
     @Override
-    public final void C(int i, int i2, boolean z) {
-        byte b = this.a;
-        b62 b62Var = this.b;
-        switch (b) {
-            case 0:
-                b62Var.I0.c(this.c, b62Var.J0, z, i, 0L);
-                b62Var.d.W(true);
-                return;
-            default:
-                b62Var.I0.c(this.c, b62Var.J0, z, i, 0L);
-                b62Var.d.W(true);
-                return;
-        }
+    public final int k(int i, View view) {
+        int topScrollOffset;
+        int k = super.k(i, view);
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.r.R;
+        int paddingTop = chatAttachAlertPhotoLayout.T.getPaddingTop();
+        topScrollOffset = chatAttachAlertPhotoLayout.getTopScrollOffset();
+        return k - (paddingTop - topScrollOffset);
+    }
+
+    @Override
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

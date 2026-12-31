@@ -1,220 +1,99 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-import java.util.Map;
-public final class ct3 {
-    public static final LinkedHashSet p = new LinkedHashSet(Arrays.asList(km0.class, dm5.class, gf4.class, to5.class, ile.class, be6.class, cw5.class));
-    public static final Map q;
-    public String a;
-    public boolean d;
-    public boolean h;
-    public final ArrayList i;
-    public final mw5 j;
-    public final ArrayList k;
-    public final zs3 l;
-    public final ArrayList n;
-    public final LinkedHashSet o;
-    public int b = 0;
-    public int c = 0;
-    public int e = 0;
-    public int f = 0;
-    public int g = 0;
-    public final LinkedHashMap m = new LinkedHashMap();
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.NinePatchDrawable;
+import org.telegram.messenger.ImageReceiver;
+public abstract class ct3 {
+    public static final Rect a = new Rect();
 
-    static {
-        HashMap hashMap = new HashMap();
-        hashMap.put(km0.class, new lm0((byte) 0));
-        hashMap.put(dm5.class, new lm0((byte) 2));
-        hashMap.put(gf4.class, new lm0((byte) 1));
-        hashMap.put(to5.class, new lm0((byte) 3));
-        hashMap.put(ile.class, new lm0((byte) 8));
-        hashMap.put(be6.class, new lm0((byte) 6));
-        hashMap.put(cw5.class, new lm0((byte) 4));
-        q = DesugarCollections.unmodifiableMap(hashMap);
+    public static void a(Canvas canvas, Drawable drawable, float f, float f2, float f3) {
+        float O = f3 / pm.O(72.0f);
+        d(drawable, pm.O(9.66f) + (f - pm.O(36.0f)), pm.O(4.66f) + (f2 - pm.O(36.0f)), 53);
+        canvas.save();
+        canvas.scale(O, O, f, f2);
+        drawable.draw(canvas);
+        canvas.restore();
     }
 
-    public ct3(ArrayList arrayList, mw5 mw5Var, ArrayList arrayList2) {
-        ArrayList arrayList3 = new ArrayList();
-        this.n = arrayList3;
-        LinkedHashSet linkedHashSet = new LinkedHashSet();
-        this.o = linkedHashSet;
-        this.i = arrayList;
-        this.j = mw5Var;
-        this.k = arrayList2;
-        zs3 zs3Var = new zs3((byte) 0);
-        this.l = zs3Var;
-        arrayList3.add(zs3Var);
-        linkedHashSet.add(zs3Var);
-    }
-
-    public final void a(x1 x1Var) {
-        while (!h().b(x1Var.e())) {
-            e(h());
-        }
-        h().e().b(x1Var.e());
-        this.n.add(x1Var);
-        this.o.add(x1Var);
-    }
-
-    public final void b(o88 o88Var) {
-        id6 id6Var = o88Var.b;
-        id6Var.a();
-        ArrayList arrayList = id6Var.c;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            hd6 hd6Var = (hd6) obj;
-            n88 n88Var = o88Var.a;
-            hd6Var.g();
-            rq6 rq6Var = (rq6) n88Var.e;
-            hd6Var.e = rq6Var;
-            if (rq6Var != null) {
-                rq6Var.f = hd6Var;
+    public static void b(Canvas canvas, Drawable drawable, float f) {
+        if (drawable != null && f != 0.0f) {
+            if (f == 1.0f) {
+                drawable.draw(canvas);
+                return;
             }
-            hd6Var.f = n88Var;
-            n88Var.e = hd6Var;
-            rq6 rq6Var2 = (rq6) n88Var.b;
-            hd6Var.b = rq6Var2;
-            if (((rq6) hd6Var.e) == null) {
-                rq6Var2.c = hd6Var;
-            }
-            String str = hd6Var.g;
-            LinkedHashMap linkedHashMap = this.m;
-            if (!linkedHashMap.containsKey(str)) {
-                linkedHashMap.put(str, hd6Var);
-            }
+            canvas.save();
+            canvas.scale(f, f, drawable.getBounds().exactCenterX(), drawable.getBounds().exactCenterY());
+            drawable.draw(canvas);
+            canvas.restore();
         }
     }
 
-    public final void c() {
-        CharSequence subSequence;
-        if (this.d) {
-            String str = this.a;
-            CharSequence subSequence2 = str.subSequence(this.b + 1, str.length());
-            int i = 4 - (this.c % 4);
-            StringBuilder sb = new StringBuilder(subSequence2.length() + i);
-            for (int i2 = 0; i2 < i; i2++) {
-                sb.append(' ');
-            }
-            sb.append(subSequence2);
-            subSequence = sb.toString();
-        } else {
-            String str2 = this.a;
-            subSequence = str2.subSequence(this.b, str2.length());
-        }
-        h().a(subSequence);
-    }
-
-    public final void d() {
-        char charAt = this.a.charAt(this.b);
-        int i = this.b + 1;
-        if (charAt == '\t') {
-            this.b = i;
-            int i2 = this.c;
-            this.c = (4 - (i2 % 4)) + i2;
-            return;
-        }
-        this.b = i;
-        this.c++;
-    }
-
-    public final void e(x1 x1Var) {
-        if (h() == x1Var) {
-            sh4.v(1, this.n);
-        }
-        if (x1Var instanceof o88) {
-            b((o88) x1Var);
-        }
-        x1Var.d();
-    }
-
-    public final void f(ArrayList arrayList) {
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            e((x1) arrayList.get(size));
-        }
-    }
-
-    public final void g() {
-        int i = this.b;
-        int i2 = this.c;
-        this.h = true;
-        int length = this.a.length();
-        while (true) {
-            if (i >= length) {
-                break;
-            }
-            char charAt = this.a.charAt(i);
-            if (charAt != '\t') {
-                if (charAt != ' ') {
-                    this.h = false;
-                    break;
-                } else {
-                    i++;
-                    i2++;
-                }
+    public static void c(Rect rect, float f, float f2, int i, int i2, int i3) {
+        int round;
+        int round2;
+        int i4 = i3 & 7;
+        if (i4 != 3) {
+            if (i4 != 5) {
+                round = Math.round(f - (i / 2.0f));
             } else {
-                i++;
-                i2 += 4 - (i2 % 4);
+                round = Math.round(f - i);
             }
+        } else {
+            round = Math.round(f);
         }
-        this.e = i;
-        this.f = i2;
-        this.g = i2 - this.c;
-    }
-
-    public final x1 h() {
-        return (x1) h50.g(1, this.n);
-    }
-
-    public final void i(java.lang.String r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ct3.i(java.lang.String):void");
-    }
-
-    public final void j(int i) {
-        int i2;
-        int i3 = this.f;
-        if (i >= i3) {
-            this.b = this.e;
-            this.c = i3;
-        }
-        int length = this.a.length();
-        while (true) {
-            i2 = this.c;
-            if (i2 >= i || this.b == length) {
-                break;
+        int i5 = i3 & 112;
+        if (i5 != 48) {
+            if (i5 != 80) {
+                round2 = Math.round(f2 - (i2 / 2.0f));
+            } else {
+                round2 = Math.round(f2 - i2);
             }
-            d();
+        } else {
+            round2 = Math.round(f2);
         }
-        if (i2 > i) {
-            this.b--;
-            this.c = i;
-            this.d = true;
+        rect.set(round, round2, i + round, i2 + round2);
+    }
+
+    public static void d(Drawable drawable, float f, float f2, int i) {
+        if (drawable == null) {
             return;
         }
-        this.d = false;
+        e(drawable, f, f2, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight(), i);
     }
 
-    public final void k(int i) {
-        int i2 = this.e;
-        if (i >= i2) {
-            this.b = i2;
-            this.c = this.f;
+    public static void e(Drawable drawable, float f, float f2, int i, int i2, int i3) {
+        if (drawable != null) {
+            Rect rect = a;
+            c(rect, f, f2, i, i2, i3);
+            drawable.setBounds(rect);
         }
-        int length = this.a.length();
-        while (true) {
-            int i3 = this.b;
-            if (i3 >= i || i3 == length) {
-                break;
-            }
-            d();
+    }
+
+    public static void f(ImageReceiver imageReceiver, float f, float f2, int i, int i2) {
+        if (imageReceiver != null) {
+            Rect rect = a;
+            c(rect, f, f2, i, i2, 17);
+            imageReceiver.h0(rect);
         }
-        this.d = false;
+    }
+
+    public static void g(Drawable drawable, int i, int i2, int i3, int i4) {
+        Rect rect = a;
+        if (drawable.getPadding(rect)) {
+            drawable.setBounds(i - rect.left, i2 - rect.top, i3 + rect.right, i4 + rect.bottom);
+        } else {
+            drawable.setBounds(i, i2, i3, i4);
+        }
+    }
+
+    public static void h(NinePatchDrawable ninePatchDrawable, Rect rect) {
+        Rect rect2 = a;
+        if (ninePatchDrawable.getPadding(rect2)) {
+            ninePatchDrawable.setBounds(rect.left - rect2.left, rect.top - rect2.top, rect.right + rect2.right, rect.bottom + rect2.bottom);
+        } else {
+            ninePatchDrawable.setBounds(rect);
+        }
     }
 }

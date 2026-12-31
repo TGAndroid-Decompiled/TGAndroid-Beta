@@ -1,61 +1,41 @@
 package defpackage;
-
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.concurrent.CountDownLatch;
 public final class t9a implements Runnable {
     public final byte a;
-    public final qba b;
+    public final int b;
+    public final int c;
+    public final boolean d;
+    public final boolean e;
+    public final ss7 f;
+    public final Object h;
+    public final Object n;
+    public final Object r;
 
-    public t9a(qba qbaVar, byte b) {
-        this.a = b;
-        this.b = qbaVar;
+    public t9a(hba hbaVar, int i, fac facVar, int i2, int i3, fac facVar2, z77 z77Var, int i4) {
+        this.a = (byte) 0;
+        this.f = hbaVar;
+        this.b = i;
+        this.h = facVar;
+        this.d = i2;
+        this.e = i3;
+        this.n = facVar2;
+        this.r = z77Var;
+        this.c = i4;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        qba qbaVar = this.b;
-        switch (b) {
-            case 0:
-                qbaVar.getClass();
-                HashSet hashSet = gp5.a;
-                py2 py2Var = zt5.z().p;
-                if (((CountDownLatch) py2Var.c) == null) {
-                    py2Var.c = new CountDownLatch(1);
-                }
-                gp5.b = true;
-                gp5.e = false;
-                gp5.g = false;
-                nm.i3(new t9a(qbaVar, (byte) 2), 0L);
-                return;
-            case 1:
-                ArrayList arrayList = qbaVar.F1;
-                if (arrayList != null) {
-                    arrayList.clear();
-                }
-                ArrayList arrayList2 = qbaVar.G1;
-                if (arrayList2 != null) {
-                    arrayList2.clear();
-                }
-                ArrayList arrayList3 = qbaVar.I1;
-                if (arrayList3 != null) {
-                    arrayList3.clear();
-                }
-                qbaVar.u0.E(true);
-                return;
-            case 2:
-                qbaVar.Z1.start();
-                return;
-            case 3:
-                qbaVar.A(true, true, true);
-                return;
-            default:
-                ex7 e = ex7.e();
-                t9a t9aVar = qbaVar.W1;
-                e.e.remove(t9aVar);
-                ex7.e().d(t9aVar);
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t9a.run():void");
+    }
+
+    public t9a(neb nebVar, sdb sdbVar, int i, int i2, bbb bbbVar, boolean z, boolean z2, Runnable runnable, byte b) {
+        this.a = b;
+        this.f = nebVar;
+        this.h = sdbVar;
+        this.b = i;
+        this.c = i2;
+        this.n = bbbVar;
+        this.d = z;
+        this.e = z2;
+        this.r = runnable;
     }
 }

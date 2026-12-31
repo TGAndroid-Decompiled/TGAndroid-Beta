@@ -1,341 +1,181 @@
 package defpackage;
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.InputFilter;
-import android.view.ViewPropertyAnimator;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class o35 extends dz0 {
-    public static final int[] F1 = {21600, 43200, 86400, 129600, 172800, 259200};
-    public int A1;
-    public int B1;
-    public final f1b C1;
-    public final to2[] D1;
-    public final to2[] E1;
-    public final hg0 k1;
-    public final TL_stars.TL_starGiftUnique l1;
-    public final String m1;
-    public final long n1;
-    public final oo5 o1;
-    public final TextView p1;
-    public final EditTextBoldCursor q1;
-    public final TextView r1;
-    public final TextView s1;
-    public final TextView t1;
-    public final w61 u1;
-    public final vo v1;
-    public final ImageView w1;
-    public final ImageView x1;
-    public final sw9 y1;
-    public uk z1;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.RecordingCanvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.RuntimeShader;
+import java.util.Arrays;
+public final class o35 extends qyh {
+    public final RenderNode a = yu1.s();
+    public final RuntimeShader b = gd.d();
+    public int c = -1;
+    public int d = -1;
+    public int e;
+    public RenderEffect[] f;
+    public float[] g;
+    public float[] h;
+    public final p35 i;
 
-    public o35(final int r29, final long r30, defpackage.f1b r32, final defpackage.ule r33, final android.content.Context r34, org.telegram.tgnet.tl.TL_stars.TL_starGiftUnique r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.o35.<init>(int, long, f1b, ule, android.content.Context, org.telegram.tgnet.tl.TL_stars$TL_starGiftUnique):void");
-    }
-
-    public final void A0(uk ukVar, boolean z, boolean z2, boolean z3) {
-        boolean z4;
-        boolean z5;
-        boolean z6;
-        ?? r16;
-        int i;
-        int i2;
-        int i3;
-        boolean z7;
-        int i4;
-        int i5;
-        int i6;
-        boolean z8;
-        String E;
-        to2[] to2VarArr;
-        double d;
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        float f6;
-        int i7;
-        uk ukVar2 = ukVar;
-        vk vkVar = vk.a;
-        vk vkVar2 = vk.b;
-        uk ukVar3 = this.z1;
-        int i8 = this.B1;
-        this.B1 = 0;
-        if (ukVar2 != null) {
-            this.z1 = ukVar2;
-        } else {
-            ukVar2 = uk.j(0L, ukVar3.a);
-            this.z1 = ukVar2;
-            this.B1 |= 1;
-        }
-        long j = ((uk) ((c57[]) this.y1.b)[ukVar2.a.ordinal()].c).b;
-        uk ukVar4 = this.z1;
-        if (j < ukVar4.b) {
-            this.B1 |= 4;
-        }
-        if (!ukVar4.l() && ((uk) ((c57[]) this.y1.b)[this.z1.a.ordinal()].b).b > this.z1.b) {
-            this.B1 |= 2;
-        }
-        if (!z2 && ukVar3.a == this.z1.a) {
-            z4 = false;
-        } else {
-            z4 = true;
-        }
-        if (!z2 && ukVar3.b == this.z1.b) {
-            z5 = false;
-        } else {
-            z5 = true;
-        }
-        if (!z2 && i8 == this.B1) {
-            z6 = false;
-        } else {
-            z6 = true;
-        }
-        if (z4) {
-            ImageView imageView = this.x1;
-            sw9 sw9Var = this.y1;
-            TextView textView = this.t1;
-            EditTextBoldCursor editTextBoldCursor = this.q1;
-            oo5 oo5Var = this.o1;
-            boolean z9 = false;
-            if (oo5Var != null) {
-                if (this.z1.a == vkVar) {
-                    i7 = 0;
-                } else {
-                    i7 = 1;
-                }
-                oo5Var.a(i7, z3);
-            }
-            String s = gj3.s(this.n1);
-            vk vkVar3 = this.z1.a;
-            if (vkVar3 == vkVar) {
-                y69.q(null, null, 2131749577, new Object[]{s}, textView);
-                editTextBoldCursor.setInputType(2);
-                editTextBoldCursor.setFilters(new InputFilter[]{new InputFilter.LengthFilter(Long.toString(((uk) ((c57[]) sw9Var.b)[this.z1.a.ordinal()].c).a()).length())});
-            } else if (vkVar3 == vkVar2) {
-                y69.q(null, null, 2131749576, new Object[]{s}, textView);
-                editTextBoldCursor.setInputType(8194);
-                editTextBoldCursor.setFilters(new InputFilter[]{new InputFilter.LengthFilter(Long.toString(((uk) ((c57[]) sw9Var.b)[this.z1.a.ordinal()].c).a()).length() + 3)});
-            }
-            ImageView imageView2 = this.w1;
-            float f7 = 0.0f;
-            if (z3) {
-                ViewPropertyAnimator animate = imageView2.animate();
-                if (this.z1.a == vkVar) {
-                    f2 = 1.0f;
-                } else {
-                    f2 = 0.0f;
-                }
-                ViewPropertyAnimator alpha = animate.alpha(f2);
-                if (this.z1.a == vkVar) {
-                    f3 = 1.0f;
-                } else {
-                    f3 = 0.0f;
-                }
-                ViewPropertyAnimator scaleX = alpha.scaleX(f3);
-                if (this.z1.a == vkVar) {
-                    f4 = 1.0f;
-                } else {
-                    f4 = 0.0f;
-                }
-                scaleX.scaleY(f4).setDuration(180L).start();
-                ViewPropertyAnimator animate2 = imageView.animate();
-                if (this.z1.a == vkVar2) {
-                    f5 = 1.0f;
-                } else {
-                    f5 = 0.0f;
-                }
-                ViewPropertyAnimator alpha2 = animate2.alpha(f5);
-                if (this.z1.a == vkVar2) {
-                    f6 = 1.0f;
-                } else {
-                    f6 = 0.0f;
-                }
-                ViewPropertyAnimator scaleX2 = alpha2.scaleX(f6);
-                if (this.z1.a == vkVar2) {
-                    f7 = 1.0f;
-                }
-                scaleX2.scaleY(f7).setDuration(180L).start();
-            } else {
-                if (this.z1.a == vkVar) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
-                }
-                imageView2.setAlpha(f);
-                if (this.z1.a == vkVar2) {
-                    f7 = 1.0f;
-                }
-                imageView.setAlpha(f7);
-            }
-            hg0 hg0Var = this.k1;
-            r16 = z9;
-            if (hg0Var != null) {
-                vk vkVar4 = this.z1.a;
-                r16 = z9;
-                if (hg0Var.e != vkVar4) {
-                    hg0Var.e = vkVar4;
-                    hg0Var.b();
-                    r16 = z9;
-                }
-            }
-        } else {
-            r16 = 0;
-        }
-        if (z4 || z6) {
-            if (this.z1.a == vkVar) {
-                i = 2131749547;
-            } else {
-                i = 2131749539;
-            }
-            this.p1.setText(fj6.M0(i, null));
-            sw9 sw9Var2 = this.y1;
-            String str = this.m1;
-            TextView textView2 = this.r1;
-            vk vkVar5 = this.z1.a;
-            int i9 = this.B1;
-            if ((i9 & 4) != 0) {
-                if (vkVar5 == vkVar) {
-                    i6 = 2131749545;
-                } else {
-                    i6 = 2131749537;
-                }
-                Object[] objArr = new Object[2];
-                objArr[r16] = ((uk) ((c57[]) sw9Var2.b)[vkVar5.ordinal()].c).o(2).d();
-                objArr[1] = str;
-                y69.q(null, null, i6, objArr, textView2);
-            } else if ((i9 & 2) != 0) {
-                if (vkVar5 == vkVar) {
-                    i3 = 2131749544;
-                } else {
-                    i3 = 2131749536;
-                }
-                Object[] objArr2 = new Object[2];
-                objArr2[r16] = ((uk) ((c57[]) sw9Var2.b)[vkVar5.ordinal()].b).p().d();
-                objArr2[1] = str;
-                y69.q(null, null, i3, objArr2, textView2);
-            } else {
-                if (vkVar5 == vkVar) {
-                    i2 = 2131749546;
-                } else {
-                    i2 = 2131749538;
-                }
-                Object[] objArr3 = new Object[1];
-                objArr3[r16] = str;
-                y69.q(null, null, i2, objArr3, textView2);
-            }
-            if ((this.B1 & (-9)) != 0) {
-                z7 = true;
-            } else {
-                z7 = r16;
-            }
-            if (z7) {
-                i4 = yle.k7;
-            } else {
-                i4 = yle.s6;
-            }
-            ane.X(textView2, i4, this.K0);
-            EditTextBoldCursor editTextBoldCursor2 = this.q1;
-            if (z7) {
-                i5 = yle.k7;
-            } else {
-                i5 = yle.A6;
-            }
-            ane.X(editTextBoldCursor2, i5, this.K0);
-        }
-        if (z4 || z5 || z6) {
-            uk ukVar5 = this.z1;
-            if (ukVar5.a == vkVar2) {
-                z8 = true;
-            } else {
-                z8 = r16;
-            }
-            w61 w61Var = this.u1;
-            if (z8) {
-                E = ukVar5.b();
-            } else {
-                E = fj6.E(ukVar5.a(), ',');
-            }
-            Object[] objArr4 = new Object[1];
-            objArr4[r16] = E;
-            String a0 = fj6.a0(null, null, 2131749581, objArr4);
-            if (z8) {
-                to2VarArr = this.E1;
-            } else {
-                to2VarArr = this.D1;
-            }
-            w61Var.i(l9b.B1(l9b.h1(z8, a0, to2VarArr), z8), z3, true);
-            z0(z3);
-        }
-        if (z4 || z5) {
-            StringBuilder sb = new StringBuilder(10);
-            sb.append('~');
-            vk vkVar6 = this.z1.a;
-            int i10 = this.a;
-            if (vkVar6 == vkVar2) {
-                d = mk7.w1(i10).r4.k.i;
-            } else {
-                d = mk7.w1(i10).r4.K3.i * 1.0E-5d;
-            }
-            ck0.h();
-            sb.append(ck0.f("USD", 2, (long) (this.z1.c() * d * 100.0d), r16));
-            this.v1.c(sb, z3, true);
-        }
-        if (z && z5) {
-            String b = this.z1.b();
-            this.q1.setText(b);
-            this.q1.setSelection(b.length());
-        }
-    }
-
-    public final void B0(int i, boolean z) {
-        if (this.A1 != i) {
-            this.A1 = i;
-            String G = fj6.G(i / 3600, "GiftOfferHours", new Object[0]);
-            TextView textView = this.s1;
-            textView.setText(G);
-            Drawable mutate = getContext().getResources().getDrawable(2131230877).mutate();
-            mutate.setColorFilter(new PorterDuffColorFilter(yle.u0(yle.i6, this.K0), PorterDuff.Mode.SRC_IN));
-            textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, (Drawable) null, mutate, (Drawable) null);
-        }
-        z0(z);
+    public o35(p35 p35Var) {
+        this.i = p35Var;
     }
 
     @Override
-    public final void show() {
-        super.show();
-        nm.i3(new al4(this, (byte) 27), 50L);
+    public final void a(Rect rect, RectF rectF) {
+        int i;
+        float f;
+        float f2;
+        int i2;
+        int height;
+        k35 k35Var;
+        int i3;
+        float f3;
+        float f4;
+        int i4;
+        int i5;
+        int i6;
+        int a;
+        int a2;
+        int h;
+        int h2;
+        p35 p35Var = this.i;
+        k35 k35Var2 = p35Var.h;
+        if (k35Var2 != null && k35Var2.i() && k35Var2.g() > 0) {
+            i = 1;
+        } else {
+            i = 0;
+        }
+        if (i != 0) {
+            int g = k35Var2.g();
+            float f5 = i * g;
+            f = p35.k(rectF.left, k35Var2.h(), g) - f5;
+            f2 = p35.k(rectF.top, k35Var2.a(), g) - f5;
+            i2 = g;
+        } else {
+            f = rectF.left;
+            f2 = rectF.top;
+            i2 = 1;
+        }
+        int i7 = i;
+        float f6 = f2;
+        float f7 = f - rectF.left;
+        float f8 = f6 - rectF.top;
+        float f9 = i2;
+        int ceil = ((int) Math.ceil((rectF.right - f) / f9)) + i7;
+        int ceil2 = ((int) Math.ceil((rectF.bottom - f6) / f9)) + i7;
+        if (!p35Var.w && this.c == rect.width() && this.d == rect.height() && this.e == i2) {
+            k35Var = k35Var2;
+            f4 = f6;
+            i3 = ceil;
+            f3 = f9;
+            i4 = ceil2;
+        } else {
+            int i8 = p35Var.y;
+            if (i8 != 1 && i8 != 4) {
+                height = rect.width();
+            } else {
+                height = rect.height();
+            }
+            float f10 = height;
+            RuntimeShader runtimeShader = this.b;
+            q35 q35Var = p35Var.H;
+            q35Var.getClass();
+            k35Var = k35Var2;
+            i3 = ceil;
+            f3 = f9;
+            f4 = f6;
+            i4 = ceil2;
+            runtimeShader.setInputShader("alphaMask", p35Var.l(q35Var, f10, 0.0f, -1, i2));
+            RuntimeShader runtimeShader2 = this.b;
+            q35 q35Var2 = p35Var.I;
+            q35Var2.getClass();
+            runtimeShader2.setInputShader("overlay", p35Var.l(q35Var2, f10, 0.0f, p35Var.L, i2));
+            this.b.setFloatUniform("background_color_premultiplied", Color.red(p35Var.L) / 255.0f, Color.green(p35Var.L) / 255.0f, Color.blue(p35Var.L) / 255.0f, 1.0f);
+            this.c = rect.width();
+            this.d = rect.height();
+            this.e = i2;
+            int i9 = i2 * i2;
+            RenderEffect[] renderEffectArr = this.f;
+            if (renderEffectArr != null && renderEffectArr.length == i9) {
+                Arrays.fill(renderEffectArr, (Object) null);
+            } else {
+                this.f = new RenderEffect[i9];
+                this.g = new float[i9];
+                this.h = new float[i9];
+            }
+        }
+        if (i7 != 0 && (h2 = (h = k35Var.h()) % i2) != 0) {
+            if ((((h ^ i2) >> 31) | 1) > 0) {
+                i5 = h2;
+            } else {
+                i5 = h2 + i2;
+            }
+        } else {
+            i5 = 0;
+        }
+        if (i7 != 0 && (a2 = (a = k35Var.a()) % i2) != 0) {
+            if ((((a ^ i2) >> 31) | 1) > 0) {
+                i6 = a2;
+            } else {
+                i6 = a2 + i2;
+            }
+        } else {
+            i6 = 0;
+        }
+        int i10 = (i6 * i2) + i5;
+        float f11 = f7 / f3;
+        float f12 = f8 / f3;
+        RenderEffect renderEffect = this.f[i10];
+        if (renderEffect == null || this.g[i10] != f11 || this.h[i10] != f12) {
+            this.b.setFloatUniform("shader_offset", f11, f12);
+            renderEffect = RenderEffect.createRuntimeShaderEffect(this.b, "content");
+            this.f[i10] = renderEffect;
+            this.g[i10] = f11;
+            this.h[i10] = f12;
+        }
+        this.a.setPosition(0, 0, i3, i4);
+        this.a.setPivotX(0.0f);
+        this.a.setPivotY(0.0f);
+        this.a.setScaleX(f3);
+        this.a.setScaleY(f3);
+        this.a.setTranslationX(f7);
+        this.a.setTranslationY(f8);
+        RecordingCanvas beginRecording = this.a.beginRecording();
+        if (i7 != 0) {
+            p35Var.h.e(f, f4, i2, beginRecording, rectF);
+        } else {
+            beginRecording.save();
+            beginRecording.translate(-rectF.left, -rectF.top);
+            p35Var.f.f(rectF.left, rectF.top, rectF.right, rectF.bottom, beginRecording);
+            beginRecording.restore();
+        }
+        this.a.endRecording();
+        this.a.setRenderEffect(renderEffect);
+        p35Var.w = false;
     }
 
-    public final void z0(boolean z) {
-        boolean z2;
-        if (this.B1 == 0 && this.z1.b > 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        w61 w61Var = this.u1;
-        if (w61Var.h0 != z2) {
-            w61Var.setEnabled(z2);
-            w61Var.setClickable(z2);
-            float f = 0.6f;
-            if (z) {
-                ViewPropertyAnimator animate = w61Var.animate();
-                if (z2) {
-                    f = 1.0f;
-                }
-                nu8.t(animate, f, 180L);
-                return;
-            }
-            if (z2) {
-                f = 1.0f;
-            }
-            w61Var.setAlpha(f);
-        }
+    @Override
+    public final void b() {
+        this.a.discardDisplayList();
+        this.c = -1;
+    }
+
+    @Override
+    public final void c(Canvas canvas) {
+        canvas.drawRenderNode(this.a);
+    }
+
+    @Override
+    public final boolean d() {
+        return this.a.hasDisplayList();
+    }
+
+    @Override
+    public final void e(float f) {
+        this.a.setAlpha(f);
     }
 }

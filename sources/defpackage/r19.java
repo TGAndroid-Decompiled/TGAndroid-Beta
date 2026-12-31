@@ -1,52 +1,106 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ProfileActivity;
-public final class r19 extends ClickableSpan {
-    public final a4d a;
-    public final String b;
-    public final z19 c;
+import java.util.AbstractList;
+import java.util.Arrays;
+import java.util.RandomAccess;
+public final class r19 extends u3 implements RandomAccess {
+    public static final r19 d = new r19(new Object[0], 0, false);
+    public Object[] b;
+    public int c;
 
-    public r19(z19 z19Var, a4d a4dVar, String str) {
-        this.c = z19Var;
-        this.a = a4dVar;
-        this.b = str;
+    public r19(Object[] objArr, int i, boolean z) {
+        this.a = z;
+        this.b = objArr;
+        this.c = i;
     }
 
     @Override
-    public final void onClick(View view) {
-        a4d a4dVar = this.a;
-        boolean z = a4dVar.editable;
-        ProfileActivity profileActivity = this.c.e;
-        if (!z) {
-            if (profileActivity.x5 != this) {
-                profileActivity.T3(this);
-                ?? tLMethod = new TLMethod();
-                ?? tLObject = new TLObject();
-                tLObject.username = a4dVar.username;
-                tLMethod.collectible = tLObject;
-                profileActivity.getConnectionsManager().bindRequestToGuid(profileActivity.getConnectionsManager().sendRequest(tLMethod, new se7(this, a4dVar, (byte) 18)), profileActivity.getClassGuid());
-                return;
+    public final void add(int i, Object obj) {
+        int i2;
+        c();
+        if (i >= 0 && i <= (i2 = this.c)) {
+            Object[] objArr = this.b;
+            if (i2 < objArr.length) {
+                System.arraycopy(objArr, i, objArr, i + 1, i2 - i);
+            } else {
+                Object[] objArr2 = new Object[dd8.f(i2, 3, 2, 1)];
+                System.arraycopy(objArr, 0, objArr2, 0, i);
+                System.arraycopy(this.b, i, objArr2, i + 1, this.c - i);
+                this.b = objArr2;
             }
+            this.b[i] = obj;
+            this.c++;
+            ((AbstractList) this).modCount++;
             return;
         }
-        profileActivity.T3(null);
-        String str = profileActivity.getMessagesController().S2 + "/" + this.b;
-        bxb bxbVar = profileActivity.I2;
-        if (bxbVar != null && bxbVar.noforwards) {
+        qf6.h(this.c, loa.n(i, "Index:", ", Size:"));
+    }
+
+    public final void g(int i) {
+        if (i >= 0 && i < this.c) {
             return;
         }
-        nm.g(str);
-        profileActivity.P.j(56, 0L, null);
+        qf6.h(this.c, loa.n(i, "Index:", ", Size:"));
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
-        textPaint.setColor(textPaint.linkColor);
+    public final Object get(int i) {
+        g(i);
+        return this.b[i];
+    }
+
+    public final r19 h(int i) {
+        if (i >= this.c) {
+            return new r19(Arrays.copyOf(this.b, i), this.c, true);
+        }
+        h58.d();
+        return null;
+    }
+
+    @Override
+    public final Object remove(int i) {
+        int i2;
+        c();
+        g(i);
+        Object[] objArr = this.b;
+        Object obj = objArr[i];
+        if (i < this.c - 1) {
+            System.arraycopy(objArr, i + 1, objArr, i, (i2 - i) - 1);
+        }
+        this.c--;
+        ((AbstractList) this).modCount++;
+        return obj;
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        c();
+        g(i);
+        Object[] objArr = this.b;
+        Object obj2 = objArr[i];
+        objArr[i] = obj;
+        ((AbstractList) this).modCount++;
+        return obj2;
+    }
+
+    @Override
+    public final int size() {
+        return this.c;
+    }
+
+    @Override
+    public final boolean add(Object obj) {
+        c();
+        int i = this.c;
+        Object[] objArr = this.b;
+        if (i == objArr.length) {
+            objArr = Arrays.copyOf(objArr, ((i * 3) / 2) + 1);
+            this.b = objArr;
+        }
+        int i2 = this.c;
+        this.c = i2 + 1;
+        objArr[i2] = obj;
+        ((AbstractList) this).modCount++;
+        return true;
     }
 }

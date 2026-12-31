@@ -1,3 +1,3 @@
 package defpackage;
-public final class t0 extends srb {
+public final class t0 extends ikb {
 }

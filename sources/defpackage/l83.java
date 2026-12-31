@@ -1,11 +1,15 @@
 package defpackage;
-public final class l83 extends gab {
+public final class l83 implements uo4 {
+    public final byte a;
     public final Object b;
-    public final int c;
 
-    public l83(int i, int i2, Object obj) {
-        super(i2);
+    public l83(Object obj, byte b) {
+        this.a = b;
         this.b = obj;
-        this.c = i;
+    }
+
+    @Override
+    public final java.lang.Object c(java.lang.Object r9, defpackage.hx2 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.l83.c(java.lang.Object, hx2):java.lang.Object");
     }
 }

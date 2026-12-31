@@ -1,63 +1,152 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class v12 extends FrameLayout {
-    private final Path a;
-    public final cl2 b;
-    public int c;
-    public final w22 d;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class v12 implements rjf {
+    public final byte a;
+    public final c22 b;
+    public final gg7 c;
+    public final int d;
 
-    public v12(w22 w22Var, Context context) {
-        super(context);
-        this.d = w22Var;
-        this.a = new Path();
-        this.b = new cl2((byte) 17);
+    public v12(c22 c22Var, gg7 gg7Var, int i, byte b) {
+        this.a = b;
+        this.b = c22Var;
+        this.c = gg7Var;
+        this.d = i;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        w22 w22Var = this.d;
-        in0 in0Var = w22Var.N1;
-        if (in0Var != null) {
-            in0Var.setBounds(0, (int) w22Var.c3, getMeasuredWidth(), getMeasuredHeight());
-            in0Var.draw(canvas);
-        }
-        float M = nm.M(20.0f);
-        int M2 = nm.M(7.0f);
-        int M3 = nm.M(7.0f);
-        RectF rectF = nm.P;
-        float f = M2;
-        rectF.set(getPaddingLeft(), f, getWidth() - getPaddingRight(), getHeight() - M3);
-        this.a.rewind();
-        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.a);
-        canvas.saveLayerAlpha(rectF, 255, 31);
-        super.dispatchDraw(canvas);
-        rectF.set(getPaddingLeft(), f, getWidth() - getPaddingRight(), nm.M(6.0f) + M2);
-        cl2 cl2Var = this.b;
-        cl2Var.l(canvas, rectF, 1, 1.0f);
-        rectF.set(getPaddingLeft(), (getHeight() - M3) - nm.M(6.0f), getWidth() - getPaddingRight(), getHeight() - M3);
-        cl2Var.l(canvas, rectF, 3, 1.0f);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5 = this.c;
-        ImageView imageView = this.d.F0;
-        int top = i5 - imageView.getTop();
-        super.onLayout(z, i, i2, i3, i4);
-        this.c = getHeight();
-        if (imageView.getVisibility() == 0 && getHeight() - imageView.getTop() != top) {
-            imageView.setTranslationY(imageView.getTranslationY() + ((getHeight() - imageView.getTop()) - top));
-            imageView.animate().translationY(0.0f).setDuration(320L).setInterpolator(i63.h).start();
+    public final void a(Object obj, Object obj2) {
+        String str;
+        TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio;
+        TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio2;
+        byte b = this.a;
+        boolean z = false;
+        int i = this.d;
+        gg7 gg7Var = this.c;
+        c22 c22Var = this.b;
+        switch (b) {
+            case 0:
+                kld kldVar = (kld) obj;
+                jxb jxbVar = (jxb) obj2;
+                c22Var.s0 = -1;
+                c22Var.B0 = false;
+                if (kldVar != null) {
+                    gg7Var.o4(kldVar.users, false);
+                    ArrayList<pmb> arrayList = kldVar.results;
+                    int size = arrayList.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        pmb pmbVar = arrayList.get(i2);
+                        i2++;
+                        pmb pmbVar2 = pmbVar;
+                        if (pmbVar2 instanceof qmb) {
+                            qmb qmbVar = (qmb) pmbVar2;
+                            if (qmbVar.document != null) {
+                                fac facVar = new fac();
+                                facVar.out = true;
+                                int i3 = c22Var.A0;
+                                c22Var.A0 = i3 - 1;
+                                facVar.id = i3;
+                                facVar.peer_id = new TLObject();
+                                ?? tLObject = new TLObject();
+                                facVar.from_id = tLObject;
+                                bnc bncVar = facVar.peer_id;
+                                long e = zhf.h(i).e();
+                                tLObject.user_id = e;
+                                bncVar.user_id = e;
+                                facVar.date = (int) (System.currentTimeMillis() / 1000);
+                                facVar.message = "";
+                                mfc mfcVar = new mfc();
+                                facVar.media = mfcVar;
+                                mfcVar.flags |= 3;
+                                mfcVar.document = qmbVar.document;
+                                facVar.flags |= 768;
+                                ?? obj3 = new Object();
+                                z77 z77Var = new z77(i, facVar, false, true);
+                                obj3.e = z77Var;
+                                TLRPC.Document I0 = z77Var.I0();
+                                if (I0 != null) {
+                                    int i4 = 0;
+                                    while (true) {
+                                        if (i4 < I0.attributes.size()) {
+                                            if (I0.attributes.get(i4) instanceof TLRPC.TL_documentAttributeAudio) {
+                                                tL_documentAttributeAudio = (TLRPC.TL_documentAttributeAudio) I0.attributes.get(i4);
+                                            } else {
+                                                i4++;
+                                            }
+                                        } else {
+                                            tL_documentAttributeAudio = null;
+                                        }
+                                    }
+                                    if (tL_documentAttributeAudio != null) {
+                                        obj3.a = tL_documentAttributeAudio.performer;
+                                        obj3.b = tL_documentAttributeAudio.title;
+                                        obj3.c = (int) tL_documentAttributeAudio.duration;
+                                        c22Var.e0.add(obj3);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    c22Var.z0 = kldVar.next_offset;
+                    c22Var.v0 = !TextUtils.isEmpty(str);
+                    c22Var.g0();
+                    return;
+                }
+                return;
+            default:
+                pnd pndVar = (pnd) obj;
+                jxb jxbVar2 = (jxb) obj2;
+                ArrayList arrayList2 = c22Var.d0;
+                c22Var.m0 = -1;
+                c22Var.o0 = false;
+                if (pndVar != null) {
+                    gg7Var.o4(pndVar.users, false);
+                    gg7Var.h4(pndVar.chats, false);
+                    ArrayList<fac> arrayList3 = pndVar.messages;
+                    int size2 = arrayList3.size();
+                    int i5 = 0;
+                    while (i5 < size2) {
+                        fac facVar2 = arrayList3.get(i5);
+                        i5++;
+                        ?? obj4 = new Object();
+                        z77 z77Var2 = new z77(i, facVar2, false, true);
+                        obj4.e = z77Var2;
+                        TLRPC.Document I02 = z77Var2.I0();
+                        if (I02 != null) {
+                            int i6 = 0;
+                            while (true) {
+                                if (i6 < I02.attributes.size()) {
+                                    if (I02.attributes.get(i6) instanceof TLRPC.TL_documentAttributeAudio) {
+                                        tL_documentAttributeAudio2 = (TLRPC.TL_documentAttributeAudio) I02.attributes.get(i6);
+                                    } else {
+                                        i6++;
+                                    }
+                                } else {
+                                    tL_documentAttributeAudio2 = null;
+                                }
+                            }
+                            if (tL_documentAttributeAudio2 != null) {
+                                obj4.a = tL_documentAttributeAudio2.performer;
+                                obj4.b = tL_documentAttributeAudio2.title;
+                                obj4.c = (int) tL_documentAttributeAudio2.duration;
+                                arrayList2.add(obj4);
+                            }
+                        }
+                    }
+                    int i7 = pndVar.next_rate;
+                    c22Var.q0 = i7;
+                    if (i7 != 0 || (pndVar.count > 0 && arrayList2.size() < pndVar.count)) {
+                        z = true;
+                    }
+                    c22Var.r0 = z;
+                    c22Var.g0();
+                    return;
+                }
+                return;
         }
     }
 }

@@ -1,7 +1,17 @@
 package defpackage;
-public final class ktg extends io7 implements qob {
+public final class ktg implements lw7 {
+    public static final ktg a = new Object();
+
+    static {
+        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)), 3)), 4)), 5)));
+    }
+
     @Override
-    public final tc4[] a() {
-        return new tc4[]{l48.c};
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

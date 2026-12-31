@@ -1,159 +1,88 @@
 package defpackage;
 
-import android.content.ActivityNotFoundException;
-import android.content.Context;
-import android.content.Intent;
-import android.net.Uri;
-import android.webkit.RenderProcessGoneDetail;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.m;
-public final class xc8 extends WebViewClient {
+import android.text.Editable;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class xc8 implements ne8 {
     public final byte a;
-    public final Context b;
-    public final m c;
+    public final HashMap b;
+    public final ArrayList c;
+    public final ad8 d;
 
-    public xc8(m mVar, Context context, byte b) {
+    public xc8(ad8 ad8Var, HashMap hashMap, ArrayList arrayList, byte b) {
         this.a = b;
-        this.c = mVar;
-        this.b = context;
+        this.d = ad8Var;
+        this.b = hashMap;
+        this.c = arrayList;
     }
 
     @Override
-    public final void onPageFinished(WebView webView, String str) {
+    public final void S() {
         byte b = this.a;
-        m mVar = this.c;
+    }
+
+    @Override
+    public final void d0(int i, boolean z, boolean z2) {
+        byte b = this.a;
+        ArrayList arrayList = this.c;
+        HashMap hashMap = this.b;
+        ad8 ad8Var = this.d;
         switch (b) {
             case 0:
-                super.onPageFinished(webView, str);
-                mVar.D0 = false;
-                mVar.V0(true, false);
-                mVar.Y0();
+                ad8Var.removeSelfFromStack();
+                if (!z) {
+                    ad8Var.f0(hashMap, arrayList, z2, i);
+                    return;
+                }
                 return;
             default:
-                super.onPageFinished(webView, str);
-                mVar.D0 = false;
-                mVar.V0(true, false);
-                mVar.Y0();
+                ad8Var.removeSelfFromStack();
+                if (!z) {
+                    ad8Var.f0(hashMap, arrayList, z2, i);
+                    return;
+                }
                 return;
         }
     }
 
     @Override
-    public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
+    public final boolean e() {
         byte b = this.a;
-        m mVar = this.c;
-        switch (b) {
-            case 0:
-                try {
-                    if (!nm.O1(mVar.getParentActivity())) {
-                        return true;
-                    }
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, mVar.c1, mVar.getParentActivity());
-                    ze zeVar = alertDialog$Builder.a;
-                    zeVar.V = fj6.M0(2131752027, null);
-                    zeVar.X = nm.S2(fj6.M0(2131752028, null), -1, 0, new kv7(this, (byte) 22), null);
-                    alertDialog$Builder.j(fj6.M0(2131747363, null), null);
-                    alertDialog$Builder.o();
-                    return true;
-                } catch (Exception e) {
-                    ug4.g(e, true);
-                    return false;
-                }
-            default:
-                try {
-                    if (!nm.O1(mVar.getParentActivity())) {
-                        return true;
-                    }
-                    AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, mVar.c1, mVar.getParentActivity());
-                    ze zeVar2 = alertDialog$Builder2.a;
-                    zeVar2.V = fj6.M0(2131752027, null);
-                    zeVar2.X = nm.S2(fj6.M0(2131752028, null), -1, 0, new kv7(this, (byte) 24), null);
-                    alertDialog$Builder2.j(fj6.M0(2131747363, null), null);
-                    alertDialog$Builder2.o();
-                    return true;
-                } catch (Exception e2) {
-                    ug4.g(e2, true);
-                    return false;
-                }
-        }
+        return true;
     }
 
     @Override
-    public final boolean shouldOverrideUrlLoading(WebView webView, String str) {
-        boolean z;
-        Uri parse;
+    public final void w() {
         byte b = this.a;
-        Context context = this.b;
-        boolean z2 = false;
-        m mVar = this.c;
+    }
+
+    @Override
+    public final void y(Editable editable) {
+        byte b = this.a;
+        ad8 ad8Var = this.d;
         switch (b) {
             case 0:
-                try {
-                    Uri parse2 = Uri.parse(str);
-                    if ("t.me".equals(parse2.getHost())) {
-                        mVar.q0();
-                    } else if (!m.l1.contains(parse2.getScheme())) {
-                        if (m.k1.contains(parse2.getScheme())) {
-                            return false;
-                        }
-                        try {
-                            if (mVar.getParentActivity() != null) {
-                                z = true;
-                            } else {
-                                z = false;
-                            }
-                            if (z) {
-                                mVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", parse2), 210);
-                            }
-                        } catch (ActivityNotFoundException unused) {
-                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
-                            ze zeVar = alertDialog$Builder.a;
-                            zeVar.V = mVar.t0;
-                            zeVar.X = fj6.M0(2131746961, null);
-                            alertDialog$Builder.j(fj6.M0(2131747363, null), null);
-                            alertDialog$Builder.o();
-                        }
-                    }
-                    return true;
-                } catch (Exception unused2) {
-                    return false;
-                }
+                jw3 jw3Var = ad8Var.S;
+                ad8Var.a = editable;
+                jw3Var.setText(editable);
+                return;
             default:
-                mVar.H = !str.equals(mVar.y);
-                try {
-                    parse = Uri.parse(str);
-                } catch (Exception unused3) {
-                }
-                if ("t.me".equals(parse.getHost())) {
-                    mVar.q0();
-                    return true;
-                } else if (m.l1.contains(parse.getScheme())) {
-                    return true;
-                } else {
-                    if (!m.k1.contains(parse.getScheme())) {
-                        try {
-                            if (mVar.getParentActivity() != null) {
-                                z2 = true;
-                            }
-                            if (!z2) {
-                                return true;
-                            }
-                            mVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", parse), 210);
-                            return true;
-                        } catch (ActivityNotFoundException unused4) {
-                            AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(context);
-                            ze zeVar2 = alertDialog$Builder2.a;
-                            zeVar2.V = mVar.t0;
-                            zeVar2.X = fj6.M0(2131746961, null);
-                            alertDialog$Builder2.j(fj6.M0(2131747363, null), null);
-                            alertDialog$Builder2.o();
-                            return true;
-                        }
-                    }
-                    return super.shouldOverrideUrlLoading(webView, str);
-                }
+                jw3 jw3Var2 = ad8Var.S;
+                ad8Var.a = editable;
+                jw3Var2.setText(editable);
+                return;
         }
+    }
+
+    private final void a() {
+    }
+
+    private final void b() {
+    }
+
+    private final void c() {
+    }
+
+    private final void d() {
     }
 }

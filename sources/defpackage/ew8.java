@@ -1,36 +1,28 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.HashSet;
-public final class ew8 extends View implements rle {
-    public TextPaint a;
-    public int b;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
+public final class ew8 implements zd2 {
+    public final jl3 a;
+    public final fw8 b;
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = getMeasuredWidth() / 2.0f;
-        float measuredHeight = getMeasuredHeight() / 2.0f;
-        TextPaint textPaint = this.a;
-        canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, textPaint);
-        hv8.d().f(-nm.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - nm.M(1.5f), hv8.d().e());
-        float descent = textPaint.descent();
-        canvas.drawText("+" + this.b, measuredWidth, (int) (measuredHeight - ((textPaint.ascent() + descent) / 2.0f)), textPaint);
+    public ew8(fw8 fw8Var, jl3 jl3Var) {
+        this.b = fw8Var;
+        this.a = jl3Var;
     }
 
     @Override
-    public final void updateColors() {
-        try {
-            this.a.setColor(yle.v0(null, yle.U6, false));
-            invalidate();
-        } catch (Exception e) {
-            ug4.g(e, true);
-        }
+    public final void b(int i, jqb jqbVar, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        ProfileActivity profileActivity = this.b.b;
+        profileActivity.Q1 = true;
+        this.a.removeSelfFromStack();
+        ws7 notificationCenter = profileActivity.getNotificationCenter();
+        int i2 = ws7.s;
+        notificationCenter.n(profileActivity, i2);
+        profileActivity.getNotificationCenter().k(i2, new Object[0]);
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void a(s8d s8dVar) {
     }
 }

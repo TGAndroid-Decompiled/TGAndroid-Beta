@@ -2,22 +2,20 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class ykc extends wkc {
-    public int expires;
-
+public final class ykc extends wjc {
     @Override
     public final String getName() {
-        return "peerSelfLocated";
+        return "pageBlockHeading3";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.expires = inputSerializedData.readInt32(z);
+        this.text = urc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-118740917);
-        outputSerializedData.writeInt32(this.expires);
+        outputSerializedData.writeInt32(1743204781);
+        this.text.serializeToStream(outputSerializedData);
     }
 }

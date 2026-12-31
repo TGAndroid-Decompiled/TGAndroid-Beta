@@ -1,8 +1,4 @@
 package defpackage;
-public final class fo3 {
-    public ci9 a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
+public interface fo3 extends AutoCloseable {
+    int c(int i, int i2, float[] fArr);
 }

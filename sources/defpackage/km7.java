@@ -1,19 +1,21 @@
 package defpackage;
-public final class km7 implements Runnable {
-    public final byte a;
-    public final cn7 b;
+public final class km7 extends ix2 {
+    public Object a;
+    public Object b;
+    public Object c;
+    public Object d;
+    public final mm7 e;
+    public int f;
 
-    public km7(cn7 cn7Var, byte b) {
-        this.a = b;
-        this.b = cn7Var;
-    }
-
-    private final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.km7.a():void");
+    public km7(mm7 mm7Var, hx2 hx2Var) {
+        super(hx2Var);
+        this.e = mm7Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.km7.run():void");
+    public final Object invokeSuspend(Object obj) {
+        this.d = obj;
+        this.f |= Integer.MIN_VALUE;
+        return this.e.c(null, this);
     }
 }

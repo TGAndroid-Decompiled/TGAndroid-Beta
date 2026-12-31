@@ -1,38 +1,57 @@
 package defpackage;
 public final class zh7 implements Runnable {
-    public final byte a;
-    public final mk7 b;
-    public final long c;
-    public final Runnable d;
+    public final int H;
+    public final boolean I;
+    public final int J;
+    public final long K;
+    public final int L;
+    public final boolean M;
+    public final int N;
+    public final boolean O;
+    public final boolean P;
+    public final uze Q;
+    public final wi7 a;
+    public final rnd b;
+    public final int c;
+    public final long d;
+    public final long e;
+    public final int f;
+    public final int h;
+    public final int n;
+    public final int r;
+    public final int s;
+    public final int w;
+    public final int x;
+    public final int y;
 
-    public zh7(mk7 mk7Var, long j, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = mk7Var;
-        this.c = j;
-        this.d = runnable;
+    public zh7(wi7 wi7Var, rnd rndVar, int i, long j, long j2, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, boolean z, int i11, long j3, int i12, boolean z2, int i13, boolean z3, boolean z4, uze uzeVar) {
+        this.a = wi7Var;
+        this.b = rndVar;
+        this.c = i;
+        this.d = j;
+        this.e = j2;
+        this.f = i2;
+        this.h = i3;
+        this.n = i4;
+        this.r = i5;
+        this.s = i6;
+        this.w = i7;
+        this.x = i8;
+        this.y = i9;
+        this.H = i10;
+        this.I = z;
+        this.J = i11;
+        this.K = j3;
+        this.L = i12;
+        this.M = z2;
+        this.N = i13;
+        this.O = z3;
+        this.P = z4;
+        this.Q = uzeVar;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.d;
-        long j = this.c;
-        mk7 mk7Var = this.b;
-        switch (b) {
-            case 0:
-                mk7Var.h3(0, j, true);
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-            default:
-                mk7Var.h3(0, j, true);
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-        }
+        this.a.getMessagesController().Z3(this.b, this.c, this.d, this.e, this.f, this.h, this.n, true, this.r, this.s, this.w, this.x, this.y, this.H, this.I, this.J, this.K, this.L, this.M, this.N, this.O, this.P, this.Q);
     }
 }

@@ -1,51 +1,44 @@
 package defpackage;
-public abstract class eoh {
-    public static void a(String str, boolean z) {
-        if (z) {
+public final class eoh {
+    public final e5h a;
+    public final String b;
+    public final Object[] c;
+    public final int d;
+
+    public eoh(e5h e5hVar, String str, Object[] objArr) {
+        this.a = e5hVar;
+        this.b = str;
+        this.c = objArr;
+        char charAt = str.charAt(0);
+        if (charAt < 55296) {
+            this.d = charAt;
             return;
         }
-        throw u88.a(str, null);
+        int i = charAt & 8191;
+        int i2 = 1;
+        int i3 = 13;
+        while (true) {
+            int i4 = i2 + 1;
+            char charAt2 = str.charAt(i2);
+            if (charAt2 >= 55296) {
+                i |= (charAt2 & 8191) << i3;
+                i3 += 13;
+                i2 = i4;
+            } else {
+                this.d = i | (charAt2 << i3);
+                return;
+            }
+        }
     }
 
-    public static int b(int i) {
-        if (i != 20) {
-            if (i != 30) {
-                switch (i) {
-                    case 5:
-                        return 80000;
-                    case 6:
-                        return 768000;
-                    case 7:
-                        return 192000;
-                    case 8:
-                        return 2250000;
-                    case 9:
-                        return 40000;
-                    case 10:
-                        return 100000;
-                    case 11:
-                        return 16000;
-                    case 12:
-                        return 7000;
-                    default:
-                        switch (i) {
-                            case 14:
-                                return 3062500;
-                            case 15:
-                                return 8000;
-                            case 16:
-                                return 256000;
-                            case 17:
-                                return 336000;
-                            case 18:
-                                return 768000;
-                            default:
-                                return -2147483647;
-                        }
-                }
-            }
-            return 2250000;
+    public final int a() {
+        int i = this.d;
+        if ((i & 1) != 0) {
+            return 1;
         }
-        return 63750;
+        if ((i & 4) == 4) {
+            return 3;
+        }
+        return 2;
     }
 }

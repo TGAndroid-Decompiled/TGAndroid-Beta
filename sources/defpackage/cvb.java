@@ -1,28 +1,23 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class cvb extends mub {
-    public ArrayList<String> new_value;
-    public ArrayList<String> prev_value;
+public final class cvb extends avb {
+    public long community_id;
 
     @Override
     public final String getName() {
-        return "channelAdminLogEventActionChangeUsernames";
+        return "dialogPeerCommunity";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.prev_value = Vector.deserializeString(inputSerializedData, z);
-        this.new_value = Vector.deserializeString(inputSerializedData, z);
+        this.community_id = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-263212119);
-        Vector.serializeString(outputSerializedData, this.prev_value);
-        Vector.serializeString(outputSerializedData, this.new_value);
+        outputSerializedData.writeInt32(795199716);
+        outputSerializedData.writeInt64(this.community_id);
     }
 }

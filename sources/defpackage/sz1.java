@@ -1,26 +1,16 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class sz1 extends o4f {
-    public final tz1 o1;
-
-    public sz1(tz1 tz1Var, Context context, e eVar, y4f y4fVar, ule uleVar) {
-        super(context, eVar, y4fVar, uleVar);
-        this.o1 = tz1Var;
-    }
-
-    @Override
-    public final void dismiss() {
-        super.dismiss();
-        ChatActivityEnterView chatActivityEnterView = this.o1.a;
-        if (chatActivityEnterView.S3 == this) {
-            chatActivityEnterView.S3 = null;
-        }
-        zz1 zz1Var = chatActivityEnterView.R3;
-        if (zz1Var != null) {
-            zz1Var.k(false);
-        }
-    }
+import android.graphics.RectF;
+import java.util.HashMap;
+public final class sz1 {
+    public long c;
+    public long d;
+    public int e;
+    public float[] i;
+    public final RectF a = new RectF();
+    public final RectF b = new RectF();
+    public int f = Integer.MAX_VALUE;
+    public int g = Integer.MAX_VALUE;
+    public int h = -1;
+    public final HashMap j = new HashMap();
 }

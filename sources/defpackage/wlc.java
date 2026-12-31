@@ -3,60 +3,40 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public class wlc extends olc {
+public class wlc extends wjc {
+    public boolean autoplay;
     int flags;
-    public int start_date;
+    public boolean loop;
+    public boolean spoiler;
+    public long video_id;
 
     @Override
     public final String getName() {
-        return "phoneCall";
+        return "pageBlockVideo";
     }
 
     @Override
     public void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.p2p_allowed = TLObject.hasFlag(readInt32, 32);
-        this.video = TLObject.hasFlag(this.flags, 64);
-        this.conference_supported = TLObject.hasFlag(this.flags, 256);
-        this.id = inputSerializedData.readInt64(z);
-        this.access_hash = inputSerializedData.readInt64(z);
-        this.date = inputSerializedData.readInt32(z);
-        this.admin_id = inputSerializedData.readInt64(z);
-        this.participant_id = inputSerializedData.readInt64(z);
-        this.g_a_or_b = inputSerializedData.readByteArray(z);
-        this.key_fingerprint = inputSerializedData.readInt64(z);
-        this.protocol = ulc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.connections = Vector.deserialize(inputSerializedData, new xrb((byte) 21), z);
-        this.start_date = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 128)) {
-            this.custom_parameters = d0c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+        this.autoplay = TLObject.hasFlag(readInt32, 1);
+        this.loop = TLObject.hasFlag(this.flags, 2);
+        this.spoiler = TLObject.hasFlag(this.flags, 4);
+        this.video_id = inputSerializedData.readInt64(z);
+        this.caption = ylc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(810769141);
-        int flag = TLObject.setFlag(this.flags, 32, this.p2p_allowed);
+        outputSerializedData.writeInt32(2089805750);
+        int flag = TLObject.setFlag(this.flags, 1, this.autoplay);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 64, this.video);
+        int flag2 = TLObject.setFlag(flag, 2, this.loop);
         this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 256, this.conference_supported);
+        int flag3 = TLObject.setFlag(flag2, 4, this.spoiler);
         this.flags = flag3;
         outputSerializedData.writeInt32(flag3);
-        outputSerializedData.writeInt64(this.id);
-        outputSerializedData.writeInt64(this.access_hash);
-        outputSerializedData.writeInt32(this.date);
-        outputSerializedData.writeInt64(this.admin_id);
-        outputSerializedData.writeInt64(this.participant_id);
-        outputSerializedData.writeByteArray(this.g_a_or_b);
-        outputSerializedData.writeInt64(this.key_fingerprint);
-        this.protocol.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.connections);
-        outputSerializedData.writeInt32(this.start_date);
-        if (TLObject.hasFlag(this.flags, 128)) {
-            this.custom_parameters.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt64(this.video_id);
+        this.caption.serializeToStream(outputSerializedData);
     }
 }

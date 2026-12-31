@@ -1,25 +1,31 @@
 package defpackage;
-public final class r21 {
-    public static final r21 a;
-    public static final r21 b;
-    public static final r21 c;
-    public static final r21[] d;
+public final class r21 implements Runnable {
+    public final byte a;
+    public final h31 b;
 
-    static {
-        ?? r0 = new Enum("SUSPEND", 0);
-        a = r0;
-        ?? r1 = new Enum("DROP_OLDEST", 1);
-        b = r1;
-        ?? r3 = new Enum("DROP_LATEST", 2);
-        c = r3;
-        d = new r21[]{r0, r1, r3};
+    public r21(h31 h31Var, byte b) {
+        this.a = b;
+        this.b = h31Var;
     }
 
-    public static r21 valueOf(String str) {
-        return (r21) Enum.valueOf(r21.class, str);
-    }
-
-    public static r21[] values() {
-        return (r21[]) d.clone();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        h31 h31Var = this.b;
+        switch (b) {
+            case 0:
+                h31Var.onExitTransitionStart();
+                return;
+            case 1:
+                h31Var.onEnterTransitionStart();
+                return;
+            default:
+                try {
+                    h31Var.performHapticFeedback(3, 2);
+                    return;
+                } catch (Exception unused) {
+                    return;
+                }
+        }
     }
 }

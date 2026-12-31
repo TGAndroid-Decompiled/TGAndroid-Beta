@@ -5,25 +5,27 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class p3e extends TLMethod {
-    public long hash;
-    public int msg_id;
-    public g8c peer;
+    public c0c channel;
+    public boolean enabled;
+    public boolean sidebar;
+    public boolean tabs;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ghd.a(inputSerializedData, i, z);
+        return g8d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getWidgetPublicData";
+        return "channels.toggleForum";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1875194241);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(-1567282348);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.enabled);
+        outputSerializedData.writeBool(this.tabs);
+        outputSerializedData.writeBool(this.sidebar);
     }
 }

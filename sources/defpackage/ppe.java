@@ -1,6 +1,5 @@
 package defpackage;
-public final class ppe {
-    public final e46 serializer() {
-        return ope.a;
-    }
+public final class ppe extends o53 {
+    public boolean g;
+    public npe h;
 }

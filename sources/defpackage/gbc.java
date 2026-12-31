@@ -4,47 +4,50 @@ import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
-public final class gbc extends dbc {
-    public long amount;
-    public g8c boost_peer;
-    public String currency;
-    public int flags;
-    public TLRPC.TL_textWithEntities message;
-    public ArrayList<sbc> users = new ArrayList<>();
+public final class gbc extends gac {
+    public boolean active;
+    public long call_id;
+    public boolean missed;
+    public ArrayList<bnc> other_participants;
 
     @Override
     public final String getName() {
-        return "inputStorePaymentPremiumGiftCode";
+        return "messageActionConferenceCall";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.users = Vector.deserialize(inputSerializedData, new xrb((byte) 8), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.boost_peer = g8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.missed = TLObject.hasFlag(readInt32, 1);
+        this.active = TLObject.hasFlag(this.flags, 2);
+        this.video = TLObject.hasFlag(this.flags, 16);
+        this.call_id = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.duration = inputSerializedData.readInt32(z);
         }
-        this.currency = inputSerializedData.readString(z);
-        this.amount = inputSerializedData.readInt64(z);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.message = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.other_participants = Vector.deserialize(inputSerializedData, new u27((byte) 26), z);
         }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-75955309);
-        outputSerializedData.writeInt32(this.flags);
-        Vector.serialize(outputSerializedData, this.users);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.boost_peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(805187450);
+        int flag = TLObject.setFlag(this.flags, 1, this.missed);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.active);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 16, this.video);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        outputSerializedData.writeInt64(this.call_id);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeInt32(this.duration);
         }
-        outputSerializedData.writeString(this.currency);
-        outputSerializedData.writeInt64(this.amount);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.message.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            Vector.serialize(outputSerializedData, this.other_participants);
         }
     }
 }

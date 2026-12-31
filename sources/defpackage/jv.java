@@ -1,32 +1,7 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.l;
-public final class jv extends AnimatorListenerAdapter {
-    public final byte a;
-    public final l b;
-
-    public jv(l lVar, byte b) {
-        this.a = b;
-        this.b = lVar;
-    }
-
+public final class jv extends wqa {
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        switch (this.a) {
-            case 0:
-                nm.h3(new b1(this, (byte) 23));
-                return;
-            default:
-                l lVar = this.b;
-                Runnable runnable = lVar.e0;
-                if (runnable != null) {
-                    runnable.run();
-                    lVar.e0 = null;
-                    return;
-                }
-                return;
-        }
+    public final int p() {
+        return -1;
     }
 }

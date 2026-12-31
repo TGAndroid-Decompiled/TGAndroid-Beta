@@ -1,59 +1,27 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class vle extends Drawable {
-    public final float[] b;
-    private Path a = new Path();
-    public boolean c = true;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class vle extends TLMethod {
+    public r6c new_sticker;
+    public c1c sticker;
 
-    public vle(float f, float f2, float f3, float f4) {
-        this.b = r0;
-        float M = nm.M(f);
-        float M2 = nm.M(f2);
-        float M3 = nm.M(f3);
-        float M4 = nm.M(f4);
-        float[] fArr = {M, M, M2, M2, M3, M3, M4, M4};
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return dpd.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        if (this.c) {
-            this.c = false;
-            this.a.reset();
-            RectF rectF = nm.P;
-            rectF.set(getBounds());
-            this.a.addRoundRect(rectF, this.b, Path.Direction.CW);
-        }
-        canvas.drawPath(this.a, yle.z);
+    public final String getName() {
+        return "stickers.replaceSticker";
     }
 
     @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        this.c = true;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    public vle(float f, float f2) {
-        this.b = r0;
-        float M = nm.M(f);
-        float M2 = nm.M(f2);
-        float[] fArr = {M, M, M, M, M2, M2, M2, M2};
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1184253338);
+        this.sticker.serializeToStream(outputSerializedData);
+        this.new_sticker.serializeToStream(outputSerializedData);
     }
 }

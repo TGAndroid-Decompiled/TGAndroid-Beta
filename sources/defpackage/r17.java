@@ -1,151 +1,114 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.regex.Pattern;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class r17 extends c4 {
-    public static final Parcelable.Creator<r17> CREATOR = new img((byte) 14);
-    public String a;
-    public String b;
-    public int c;
-    public String d;
-    public q17 e;
-    public int f;
-    public ArrayList h;
-    public int n;
-    public long r;
-    public boolean s;
+import android.os.Bundle;
+public final class r17 implements f27 {
+    public final byte a;
+    public final g27 b;
 
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            if (!TextUtils.isEmpty(this.a)) {
-                jSONObject.put("id", this.a);
-            }
-            if (!TextUtils.isEmpty(this.b)) {
-                jSONObject.put("entity", this.b);
-            }
-            switch (this.c) {
-                case 1:
-                    jSONObject.put("queueType", "ALBUM");
-                    break;
-                case 2:
-                    jSONObject.put("queueType", "PLAYLIST");
-                    break;
-                case 3:
-                    jSONObject.put("queueType", "AUDIOBOOK");
-                    break;
-                case 4:
-                    jSONObject.put("queueType", "RADIO_STATION");
-                    break;
-                case 5:
-                    jSONObject.put("queueType", "PODCAST_SERIES");
-                    break;
-                case 6:
-                    jSONObject.put("queueType", "TV_SERIES");
-                    break;
-                case 7:
-                    jSONObject.put("queueType", "VIDEO_PLAYLIST");
-                    break;
-                case 8:
-                    jSONObject.put("queueType", "LIVE_TV");
-                    break;
-                case 9:
-                    jSONObject.put("queueType", "MOVIE");
-                    break;
-            }
-            if (!TextUtils.isEmpty(this.d)) {
-                jSONObject.put("name", this.d);
-            }
-            q17 q17Var = this.e;
-            if (q17Var != null) {
-                jSONObject.put("containerMetadata", q17Var.b());
-            }
-            String b = rvh.b(Integer.valueOf(this.f));
-            if (b != null) {
-                jSONObject.put("repeatMode", b);
-            }
-            ArrayList arrayList = this.h;
-            if (arrayList != null && !arrayList.isEmpty()) {
-                JSONArray jSONArray = new JSONArray();
-                ArrayList arrayList2 = this.h;
-                int size = arrayList2.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList2.get(i);
-                    i++;
-                    jSONArray.put(((s17) obj).d());
-                }
-                jSONObject.put("items", jSONArray);
-            }
-            jSONObject.put("startIndex", this.n);
-            long j = this.r;
-            if (j != -1) {
-                Pattern pattern = hf1.a;
-                jSONObject.put("startTime", j / 1000.0d);
-            }
-            jSONObject.put("shuffle", this.s);
-        } catch (JSONException unused) {
-        }
-        return jSONObject;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof r17) {
-                r17 r17Var = (r17) obj;
-                if (TextUtils.equals(this.a, r17Var.a) && TextUtils.equals(this.b, r17Var.b) && this.c == r17Var.c && TextUtils.equals(this.d, r17Var.d) && kxh.a(this.e, r17Var.e) && this.f == r17Var.f && kxh.a(this.h, r17Var.h) && this.n == r17Var.n && this.r == r17Var.r && this.s == r17Var.s) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, Integer.valueOf(this.c), this.d, this.e, Integer.valueOf(this.f), this.h, Integer.valueOf(this.n), Long.valueOf(this.r), Boolean.valueOf(this.s)});
+    public r17(g27 g27Var, s79 s79Var) {
+        this.a = (byte) 1;
+        this.b = g27Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        List unmodifiableList;
-        int r = n0i.r(parcel, 20293);
-        n0i.l(parcel, 2, this.a);
-        n0i.l(parcel, 3, this.b);
-        int i2 = this.c;
-        n0i.q(parcel, 4, 4);
-        parcel.writeInt(i2);
-        n0i.l(parcel, 5, this.d);
-        n0i.k(parcel, 6, this.e, i);
-        int i3 = this.f;
-        n0i.q(parcel, 7, 4);
-        parcel.writeInt(i3);
-        ArrayList arrayList = this.h;
-        if (arrayList == null) {
-            unmodifiableList = null;
-        } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(arrayList);
+    public final void a(l07 l07Var) {
+        byte b = this.a;
+        g27 g27Var = this.b;
+        switch (b) {
+            case 0:
+                g27Var.j.m(l07Var);
+                return;
+            case 1:
+                n17 n17Var = g27Var.j;
+                n17Var.t();
+                if (n17Var.t.S0() != null) {
+                    fk7 fk7Var = n17Var.e;
+                    n17Var.q(l07Var);
+                    fk7Var.getClass();
+                    hyh.c(new yda(-6));
+                    return;
+                }
+                return;
+            case 2:
+                n17 n17Var2 = g27Var.j;
+                n17Var2.t();
+                n17Var2.t.S();
+                return;
+            case 3:
+                n17 n17Var3 = g27Var.j;
+                n17Var3.t();
+                n17Var3.t.C();
+                return;
+            case 4:
+                n17 n17Var4 = g27Var.j;
+                n17Var4.t();
+                n17Var4.t.L0();
+                return;
+            case 5:
+                n17 n17Var5 = g27Var.j;
+                n17Var5.t();
+                n17Var5.t.K0();
+                return;
+            case 6:
+                n17 n17Var6 = g27Var.j;
+                n17Var6.getClass();
+                lr5 c = hyh.c(Boolean.TRUE);
+                j17 j17Var = new j17(n17Var6, l07Var, true);
+                c.b(new kv4(c, j17Var, (byte) 0), new xe2(n17Var6, (byte) 2));
+                return;
+            case 7:
+                n17 n17Var7 = g27Var.j;
+                n17Var7.t();
+                n17Var7.t.a();
+                return;
+            case 8:
+                n17 n17Var8 = g27Var.j;
+                n17Var8.t();
+                n17Var8.t.stop();
+                return;
+            case 9:
+                n17 n17Var9 = g27Var.j;
+                n17Var9.t();
+                yl8 yl8Var = n17Var9.t;
+                if (pjf.i0(yl8Var, n17Var9.p)) {
+                    pjf.N(yl8Var);
+                    return;
+                } else if (yl8Var != null && yl8Var.m0(1)) {
+                    yl8Var.e();
+                    return;
+                } else {
+                    return;
+                }
+            case 10:
+                n17 n17Var10 = g27Var.j;
+                n17Var10.t();
+                n17Var10.t.J0();
+                return;
+            case 11:
+                n17 n17Var11 = g27Var.j;
+                n17Var11.t();
+                n17Var11.t.d0();
+                return;
+            default:
+                n17 n17Var12 = g27Var.j;
+                n17Var12.t();
+                yl8 yl8Var2 = n17Var12.t;
+                String str = pjf.a;
+                if (yl8Var2 != null && yl8Var2.m0(1)) {
+                    yl8Var2.e();
+                    return;
+                }
+                return;
         }
-        n0i.p(parcel, 8, unmodifiableList);
-        int i4 = this.n;
-        n0i.q(parcel, 9, 4);
-        parcel.writeInt(i4);
-        long j = this.r;
-        n0i.q(parcel, 10, 8);
-        parcel.writeLong(j);
-        boolean z = this.s;
-        n0i.q(parcel, 11, 4);
-        parcel.writeInt(z ? 1 : 0);
-        n0i.s(parcel, r);
+    }
+
+    public r17(g27 g27Var, byte b) {
+        this.a = b;
+        this.b = g27Var;
+    }
+
+    public r17(g27 g27Var, zca zcaVar, Bundle bundle) {
+        this.a = (byte) 0;
+        this.b = g27Var;
     }
 }

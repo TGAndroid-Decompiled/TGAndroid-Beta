@@ -1,69 +1,57 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-public final class bb extends Drawable {
-    public final byte a;
-    public final mie b;
-    public final db c;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class bb extends FrameLayout {
+    public final ImageView a;
+    public final TextView b;
+    public final ImageView c;
+    public final Paint d;
+    public boolean e;
 
-    public bb(db dbVar, String str, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.c = dbVar;
-                this.b = new mie(str, 14.0f, nm.o());
-                return;
-            default:
-                this.c = dbVar;
-                this.b = new mie(str, 14.0f, nm.o());
-                return;
+    public bb(Context context) {
+        super(context);
+        this.d = new Paint(1);
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        imageView.setImageResource(2131231790);
+        addView(imageView, g2i.d(32, 32.0f, 19, 10.0f, 8.0f, 8.0f, 8.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextSize(1, 16.0f);
+        addView(textView, g2i.d(-1, -2.0f, 19, 64.0f, 8.0f, 64.0f, 8.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.c = imageView2;
+        imageView2.setScaleType(scaleType);
+        imageView2.setImageResource(2131231781);
+        addView(imageView2, g2i.d(32, 32.0f, 21, 8.0f, 8.0f, 10.0f, 8.0f));
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.e) {
+            canvas.drawRect(pm.M(64.0f), getHeight() - Math.max(pm.M(0.66f), 1), getWidth(), getHeight(), this.d);
         }
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        db dbVar = this.c;
-        mie mieVar = this.b;
-        switch (b) {
-            case 0:
-                int i = dbVar.s;
-                this.b.c(getBounds().centerX() - (mieVar.c / 2.0f), getBounds().centerY(), 1.0f, i, canvas);
-                return;
-            default:
-                int i2 = dbVar.s;
-                this.b.c(getBounds().centerX() - (mieVar.c / 2.0f), getBounds().centerY(), 1.0f, i2, canvas);
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
     }
 
-    @Override
-    public final int getOpacity() {
-        byte b = this.a;
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(int i) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
-    }
-
-    private final void d(ColorFilter colorFilter) {
+    public void setAsShowMore(ib ibVar) {
+        ImageView imageView = this.a;
+        imageView.setImageResource(2131230875);
+        imageView.setColorFilter(new PorterDuffColorFilter(ibVar.L, PorterDuff.Mode.SRC_IN));
     }
 }

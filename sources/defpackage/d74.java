@@ -1,22 +1,30 @@
 package defpackage;
 
-import android.text.InputFilter;
-import android.text.Spanned;
-public final class d74 extends InputFilter.LengthFilter {
-    public final f74 a;
-
-    public d74(f74 f74Var) {
-        super(128);
-        this.a = f74Var;
+import java.io.InputStream;
+public final class d74 extends z64 {
+    public d74(InputStream inputStream) {
+        super(inputStream);
+        if (inputStream.markSupported()) {
+            this.a.mark(Integer.MAX_VALUE);
+        } else {
+            qf6.j("Cannot create SeekableByteOrderedDataInputStream with stream that does not support mark/reset");
+            throw null;
+        }
     }
 
-    @Override
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        CharSequence filter = super.filter(charSequence, i, i2, spanned, i3, i4);
-        if (filter != null && filter.length() == 0) {
-            nm.E3(this.a.a);
-            oy0.APP_ERROR.a();
+    public final void b(long j) {
+        int i = this.c;
+        if (i > j) {
+            this.c = 0;
+            this.a.reset();
+        } else {
+            j -= i;
         }
-        return filter;
+        a((int) j);
+    }
+
+    public d74(byte[] bArr) {
+        super(bArr);
+        this.a.mark(Integer.MAX_VALUE);
     }
 }

@@ -1,116 +1,13 @@
 package defpackage;
-
-import java.util.Collection;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-public final class ge3 extends nph implements Map {
-    public final Map b;
-
-    public ge3(Map map) {
-        this.b = map;
-    }
+public final class ge3 implements ne3 {
+    public final le3 a;
 
     @Override
-    public final void clear() {
-        this.b.clear();
-    }
-
-    @Override
-    public final boolean containsKey(Object obj) {
-        if (obj != null && this.b.containsKey(obj)) {
-            return true;
+    public final wd9 b(int i, i8f i8fVar, int[] iArr) {
+        tr5 p = vr5.p();
+        for (int i2 = 0; i2 < i8fVar.a; i2++) {
+            p.c(new ie3(i, i8fVar, i2, this.a, iArr[i2]));
         }
-        return false;
-    }
-
-    @Override
-    public final boolean containsValue(Object obj) {
-        e1f e1fVar = new e1f(entrySet().iterator());
-        if (obj == null) {
-            while (e1fVar.hasNext()) {
-                if (e1fVar.next() == null) {
-                    return true;
-                }
-            }
-            return false;
-        }
-        while (e1fVar.hasNext()) {
-            if (obj.equals(e1fVar.next())) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final Object d() {
-        return this.b;
-    }
-
-    @Override
-    public final Set entrySet() {
-        return b1i.b(this.b.entrySet(), new c20((byte) 1));
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj != null && zuh.b(this, obj)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object get(Object obj) {
-        if (obj == null) {
-            return null;
-        }
-        return (List) this.b.get(obj);
-    }
-
-    @Override
-    public final int hashCode() {
-        return b1i.c(entrySet());
-    }
-
-    @Override
-    public final boolean isEmpty() {
-        Map map = this.b;
-        if (map.isEmpty() || (map.size() == 1 && map.containsKey(null))) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Set keySet() {
-        return b1i.b(this.b.keySet(), new c20((byte) 2));
-    }
-
-    @Override
-    public final Object put(Object obj, Object obj2) {
-        return this.b.put(obj, obj2);
-    }
-
-    @Override
-    public final void putAll(Map map) {
-        this.b.putAll(map);
-    }
-
-    @Override
-    public final Object remove(Object obj) {
-        return this.b.remove(obj);
-    }
-
-    @Override
-    public final int size() {
-        Map map = this.b;
-        return map.size() - (map.containsKey(null) ? 1 : 0);
-    }
-
-    @Override
-    public final Collection values() {
-        return this.b.values();
+        return p.g();
     }
 }

@@ -5,21 +5,27 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class g0e extends TLMethod {
-    public long hash;
+    public byte[] token;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return csb.a(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (-1392388579 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (ykb) TLObject.TLdeserialize("authorization", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getAttachMenuBots";
+        return "auth.acceptLoginToken";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(385663691);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(-392909491);
+        outputSerializedData.writeByteArray(this.token);
     }
 }

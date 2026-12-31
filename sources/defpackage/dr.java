@@ -1,44 +1,27 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
+import android.graphics.Bitmap;
 import android.util.AttributeSet;
-import android.widget.SeekBar;
-public class dr extends SeekBar {
-    public final er a;
+import android.view.View;
+import android.widget.RatingBar;
+public final class dr extends RatingBar {
+    public final uh2 a;
 
     public dr(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet, 2130968924);
-        bpe.a(getContext(), this);
-        er erVar = new er(this);
-        this.a = erVar;
-        erVar.S(attributeSet, 2130968924);
+        super(context, attributeSet, 2130968908);
+        xxe.a(getContext(), this);
+        uh2 uh2Var = new uh2(this, (byte) 1);
+        this.a = uh2Var;
+        uh2Var.e0(attributeSet, 2130968908);
     }
 
     @Override
-    public void drawableStateChanged() {
-        super.drawableStateChanged();
-        er erVar = this.a;
-        dr drVar = erVar.r;
-        Drawable drawable = erVar.s;
-        if (drawable != null && drawable.isStateful() && drawable.setState(drVar.getDrawableState())) {
-            drVar.invalidateDrawable(drawable);
+    public final synchronized void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        Bitmap bitmap = (Bitmap) this.a.c;
+        if (bitmap != null) {
+            setMeasuredDimension(View.resolveSizeAndState(bitmap.getWidth() * getNumStars(), i, 0), getMeasuredHeight());
         }
-    }
-
-    @Override
-    public final void jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState();
-        Drawable drawable = this.a.s;
-        if (drawable != null) {
-            drawable.jumpToCurrentState();
-        }
-    }
-
-    @Override
-    public final synchronized void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        this.a.v0(canvas);
     }
 }

@@ -1,100 +1,72 @@
 package defpackage;
 
-import android.media.session.PlaybackState;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.List;
-public final class vp8 implements Parcelable {
-    public static final Parcelable.Creator<vp8> CREATOR = new y47((byte) 9);
-    public final int a;
-    public final long b;
-    public final long c;
-    public final float d;
-    public final long e;
-    public final int f;
-    public final CharSequence h;
-    public final long n;
-    public final List r;
-    public final long s;
-    public final Bundle w;
-    public PlaybackState x;
+import android.content.Context;
+import android.graphics.Canvas;
+public final class vp8 extends xo {
+    public final byte s;
+    public final xp8 w;
 
-    public vp8(Parcel parcel) {
-        this.a = parcel.readInt();
-        this.b = parcel.readLong();
-        this.d = parcel.readFloat();
-        this.n = parcel.readLong();
-        this.c = parcel.readLong();
-        this.e = parcel.readLong();
-        this.h = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(parcel);
-        List createTypedArrayList = parcel.createTypedArrayList(up8.CREATOR);
-        if (createTypedArrayList == null) {
-            yr4 yr4Var = fv5.b;
-            createTypedArrayList = gj9.e;
+    public vp8(xp8 xp8Var, Context context, byte b) {
+        super(context, true, true, true);
+        this.s = b;
+        this.w = xp8Var;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        byte b = this.s;
+        xp8 xp8Var = this.w;
+        switch (b) {
+            case 0:
+                if (xp8Var.U > 0.0f) {
+                    if (xp8Var.T == null) {
+                        xp8Var.T = new mi2(xp8Var.n.getTextColor());
+                    }
+                    int M = (int) ((1.0f - xp8Var.U) * pm.M(24.0f));
+                    xp8Var.T.setBounds(0, M, getWidth(), getHeight() + M);
+                    xp8Var.T.setAlpha((int) (xp8Var.U * 255.0f));
+                    xp8Var.T.draw(canvas);
+                    invalidate();
+                }
+                float f = xp8Var.U;
+                if (f < 1.0f) {
+                    if (f != 0.0f) {
+                        canvas.save();
+                        canvas.translate(0.0f, (int) (xp8Var.U * pm.M(-24.0f)));
+                        canvas.scale(1.0f, 1.0f - (xp8Var.U * 0.4f));
+                        super.onDraw(canvas);
+                        canvas.restore();
+                        return;
+                    }
+                    super.onDraw(canvas);
+                    return;
+                }
+                return;
+            default:
+                if (xp8Var.U > 0.0f) {
+                    if (xp8Var.T == null) {
+                        xp8Var.T = new mi2(xp8Var.n.getTextColor());
+                    }
+                    int M2 = (int) ((1.0f - xp8Var.U) * pm.M(24.0f));
+                    xp8Var.T.setBounds(0, M2, getWidth(), getHeight() + M2);
+                    xp8Var.T.setAlpha((int) (xp8Var.U * 255.0f));
+                    xp8Var.T.draw(canvas);
+                    invalidate();
+                }
+                float f2 = xp8Var.U;
+                if (f2 < 1.0f) {
+                    if (f2 != 0.0f) {
+                        canvas.save();
+                        canvas.translate(0.0f, (int) (xp8Var.U * pm.M(-24.0f)));
+                        canvas.scale(1.0f, 1.0f - (xp8Var.U * 0.4f));
+                        super.onDraw(canvas);
+                        canvas.restore();
+                        return;
+                    }
+                    super.onDraw(canvas);
+                    return;
+                }
+                return;
         }
-        this.r = createTypedArrayList;
-        this.s = parcel.readLong();
-        this.w = parcel.readBundle(c57.class.getClassLoader());
-        this.f = parcel.readInt();
-    }
-
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("PlaybackState {state=");
-        sb.append(this.a);
-        sb.append(", position=");
-        sb.append(this.b);
-        sb.append(", buffered position=");
-        sb.append(this.c);
-        sb.append(", speed=");
-        sb.append(this.d);
-        sb.append(", updated=");
-        sb.append(this.n);
-        sb.append(", actions=");
-        sb.append(this.e);
-        sb.append(", error code=");
-        sb.append(this.f);
-        sb.append(", error message=");
-        sb.append(this.h);
-        sb.append(", custom actions=");
-        sb.append(this.r);
-        sb.append(", active item id=");
-        return zt6.r(sb, this.s, "}");
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a);
-        parcel.writeLong(this.b);
-        parcel.writeFloat(this.d);
-        parcel.writeLong(this.n);
-        parcel.writeLong(this.c);
-        parcel.writeLong(this.e);
-        TextUtils.writeToParcel(this.h, parcel, i);
-        parcel.writeTypedList(this.r);
-        parcel.writeLong(this.s);
-        parcel.writeBundle(this.w);
-        parcel.writeInt(this.f);
-    }
-
-    public vp8(int i, long j, long j2, float f, long j3, int i2, CharSequence charSequence, long j4, ArrayList arrayList, long j5, Bundle bundle) {
-        this.a = i;
-        this.b = j;
-        this.c = j2;
-        this.d = f;
-        this.e = j3;
-        this.f = i2;
-        this.h = charSequence;
-        this.n = j4;
-        this.r = new ArrayList(arrayList);
-        this.s = j5;
-        this.w = bundle;
     }
 }

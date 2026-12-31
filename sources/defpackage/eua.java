@@ -1,8 +1,12 @@
 package defpackage;
+public final class eua {
+    public final twc a;
+    public final zwc b;
+    public final vwc c;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import androidx.recyclerview.widget.RecyclerView;
-public interface eua {
-    void a(Canvas canvas, RectF rectF, RecyclerView recyclerView);
+    public eua(twc twcVar, zwc zwcVar, vwc vwcVar) {
+        this.a = twcVar;
+        this.b = zwcVar;
+        this.c = vwcVar;
+    }
 }

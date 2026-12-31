@@ -1,20 +1,92 @@
 package defpackage;
 
-import java.util.Arrays;
-public abstract class up6 {
-    public static final byte[] a;
+import java.nio.ByteBuffer;
+public final class up6 {
+    public static final up6 j = new up6(1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
+    public static final up6 k = new up6(0.0d, 1.0d, -1.0d, 0.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
+    public static final up6 l = new up6(-1.0d, 0.0d, 0.0d, -1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
+    public static final up6 m = new up6(0.0d, -1.0d, 1.0d, 0.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
+    public final double a;
+    public final double b;
+    public final double c;
+    public final double d;
+    public final double e;
+    public final double f;
+    public final double g;
+    public final double h;
+    public final double i;
 
-    static {
-        byte[] bArr = new byte[128];
-        Arrays.fill(bArr, (byte) -1);
-        for (int i = 0; i < 10; i++) {
-            bArr[i + 48] = (byte) i;
+    public up6(double d, double d2, double d3, double d4, double d5, double d6, double d7, double d8, double d9) {
+        this.a = d5;
+        this.b = d6;
+        this.c = d7;
+        this.d = d;
+        this.e = d2;
+        this.f = d3;
+        this.g = d4;
+        this.h = d8;
+        this.i = d9;
+    }
+
+    public static up6 a(ByteBuffer byteBuffer) {
+        double d = i1i.d(byteBuffer);
+        double d2 = i1i.d(byteBuffer);
+        double c = i1i.c(byteBuffer);
+        return new up6(d, d2, i1i.d(byteBuffer), i1i.d(byteBuffer), c, i1i.c(byteBuffer), i1i.c(byteBuffer), i1i.d(byteBuffer), i1i.d(byteBuffer));
+    }
+
+    public final void b(ByteBuffer byteBuffer) {
+        l1i.b(byteBuffer, this.d);
+        l1i.b(byteBuffer, this.e);
+        l1i.a(byteBuffer, this.a);
+        l1i.b(byteBuffer, this.f);
+        l1i.b(byteBuffer, this.g);
+        l1i.a(byteBuffer, this.b);
+        l1i.b(byteBuffer, this.h);
+        l1i.b(byteBuffer, this.i);
+        l1i.a(byteBuffer, this.c);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        for (int i2 = 0; i2 < 26; i2++) {
-            byte b = (byte) (i2 + 10);
-            bArr[i2 + 65] = b;
-            bArr[i2 + 97] = b;
+        if (obj == null || up6.class != obj.getClass()) {
+            return false;
         }
-        a = bArr;
+        up6 up6Var = (up6) obj;
+        if (Double.compare(up6Var.d, this.d) == 0 && Double.compare(up6Var.e, this.e) == 0 && Double.compare(up6Var.f, this.f) == 0 && Double.compare(up6Var.g, this.g) == 0 && Double.compare(up6Var.h, this.h) == 0 && Double.compare(up6Var.i, this.i) == 0 && Double.compare(up6Var.a, this.a) == 0 && Double.compare(up6Var.b, this.b) == 0 && Double.compare(up6Var.c, this.c) == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        long doubleToLongBits = Double.doubleToLongBits(this.a);
+        long doubleToLongBits2 = Double.doubleToLongBits(this.b);
+        long doubleToLongBits3 = Double.doubleToLongBits(this.c);
+        long doubleToLongBits4 = Double.doubleToLongBits(this.d);
+        long doubleToLongBits5 = Double.doubleToLongBits(this.e);
+        long doubleToLongBits6 = Double.doubleToLongBits(this.f);
+        long doubleToLongBits7 = Double.doubleToLongBits(this.g);
+        long doubleToLongBits8 = Double.doubleToLongBits(this.h);
+        long doubleToLongBits9 = Double.doubleToLongBits(this.i);
+        return (((((((((((((((((int) (doubleToLongBits ^ (doubleToLongBits >>> 32))) * 31) + ((int) (doubleToLongBits2 ^ (doubleToLongBits2 >>> 32)))) * 31) + ((int) (doubleToLongBits3 ^ (doubleToLongBits3 >>> 32)))) * 31) + ((int) (doubleToLongBits4 ^ (doubleToLongBits4 >>> 32)))) * 31) + ((int) (doubleToLongBits5 ^ (doubleToLongBits5 >>> 32)))) * 31) + ((int) (doubleToLongBits6 ^ (doubleToLongBits6 >>> 32)))) * 31) + ((int) (doubleToLongBits7 ^ (doubleToLongBits7 >>> 32)))) * 31) + ((int) (doubleToLongBits8 ^ (doubleToLongBits8 >>> 32)))) * 31) + ((int) (doubleToLongBits9 ^ (doubleToLongBits9 >>> 32)));
+    }
+
+    public final String toString() {
+        if (equals(j)) {
+            return "Rotate 0°";
+        }
+        if (equals(k)) {
+            return "Rotate 90°";
+        }
+        if (equals(l)) {
+            return "Rotate 180°";
+        }
+        if (equals(m)) {
+            return "Rotate 270°";
+        }
+        return "Matrix{u=" + this.a + ", v=" + this.b + ", w=" + this.c + ", a=" + this.d + ", b=" + this.e + ", c=" + this.f + ", d=" + this.g + ", tx=" + this.h + ", ty=" + this.i + '}';
     }
 }

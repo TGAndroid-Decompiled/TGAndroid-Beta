@@ -1,87 +1,69 @@
 package defpackage;
 
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.Components.l;
-public final class cp1 implements Runnable {
-    public final byte a = 0;
-    public final yv1 b;
-    public final boolean c;
-    public final long d;
+import android.view.View;
+import java.io.Serializable;
+import java.util.ArrayList;
+public final class cp1 implements View.OnClickListener {
+    public final byte a;
+    public final wu1 b;
+    public final int c;
+    public final ArrayList d;
+    public final String e;
+    public final String f;
+    public final Serializable h;
+    public final h4c n;
+    public final int[] r;
+    public final boolean s;
+    public final bp1 w;
+    public final Object x;
 
-    public cp1(yv1 yv1Var, long j, boolean z) {
-        this.b = yv1Var;
-        this.d = j;
-        this.c = z;
+    public cp1(wu1 wu1Var, int i, ArrayList arrayList, String[] strArr, String str, String str2, h4c h4cVar, int[] iArr, CharSequence charSequence, boolean z, bp1 bp1Var) {
+        this.a = (byte) 2;
+        this.b = wu1Var;
+        this.c = i;
+        this.d = arrayList;
+        this.h = strArr;
+        this.e = str;
+        this.f = str2;
+        this.n = h4cVar;
+        this.r = iArr;
+        this.x = charSequence;
+        this.s = z;
+        this.w = bp1Var;
     }
 
     @Override
-    public final void run() {
-        long j;
-        long j2;
+    public final void onClick(View view) {
         byte b = this.a;
-        long j3 = this.d;
-        boolean z = this.c;
-        yv1 yv1Var = this.b;
+        Object obj = this.x;
+        Serializable serializable = this.h;
         switch (b) {
             case 0:
-                yv1Var.A9(j3, z);
+                this.b.F8(this.c, this.d, this.e, this.f, (String) serializable, this.n, this.r, (trc) obj, this.s, this.w);
+                return;
+            case 1:
+                this.b.G8(this.c, this.d, this.e, this.f, (String) serializable, this.n, this.r, (CharSequence) obj, this.s, this.w);
                 return;
             default:
-                ts1 ts1Var = yv1Var.e0;
-                if (ts1Var != null) {
-                    MediaController x = MediaController.x();
-                    if (!ts1Var.Q2 && !ts1Var.x3 && x.I() && !x.J() && x.i1 == ts1Var.y3) {
-                        ts1Var.g1 = false;
-                        by1 by1Var = ts1Var.f1;
-                        if (by1Var != null) {
-                            by1Var.j(l02.a, false);
-                        }
-                        ts1Var.A4 = true;
-                        ts1Var.x3 = true;
-                        zz1 zz1Var = ts1Var.R3;
-                        if (zz1Var != null) {
-                            zz1Var.f0(1);
-                        }
-                        ts1Var.K2(0, true);
-                        if (z) {
-                            ts1Var.S = true;
-                            l lVar = ts1Var.G2;
-                            if (lVar != null) {
-                                lVar.H.f(1, true, false);
-                            }
-                            zz6 e0 = zz6.e0(ts1Var.U);
-                            long j4 = ts1Var.I3;
-                            yv1 yv1Var2 = ts1Var.H3;
-                            if (yv1Var2 != null && yv1Var2.B4) {
-                                j2 = yv1Var2.b();
-                            } else {
-                                j2 = 0;
-                            }
-                            e0.i2(j4, j2, true);
-                        }
-                        if (j3 > 0) {
-                            j = System.currentTimeMillis() - j3;
-                        } else {
-                            j = x.l1;
-                        }
-                        ts1Var.a2 = j;
-                        i02 i02Var = ts1Var.c1;
-                        if (i02Var != null) {
-                            i02Var.b(j);
-                        }
-                        ts1Var.m5 = true;
-                        ts1Var.t2();
-                        return;
-                    }
-                    return;
-                }
+                boolean z = this.s;
+                bp1 bp1Var = this.w;
+                this.b.H8(this.c, this.d, (String[]) serializable, this.e, this.f, this.n, this.r, (CharSequence) obj, z, bp1Var);
                 return;
         }
     }
 
-    public cp1(yv1 yv1Var, boolean z, long j) {
-        this.b = yv1Var;
-        this.c = z;
-        this.d = j;
+    public cp1(wu1 wu1Var, int i, ArrayList arrayList, String str, String str2, String str3, h4c h4cVar, int[] iArr, Object obj, boolean z, bp1 bp1Var, byte b) {
+        this.a = b;
+        this.b = wu1Var;
+        this.c = i;
+        this.d = arrayList;
+        this.e = str;
+        this.f = str2;
+        this.h = str3;
+        this.n = h4cVar;
+        this.r = iArr;
+        this.x = obj;
+        this.s = z;
+        this.w = bp1Var;
     }
 }

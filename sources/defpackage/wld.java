@@ -2,27 +2,21 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class wld extends TLObject {
-    public static final int a = 0;
-    public int dc;
-    public byte[] public_key;
-
+import org.telegram.tgnet.Vector;
+public final class wld extends vld {
     @Override
     public final String getName() {
-        return "wallet.holderDc";
+        return "messages.chats";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.dc = inputSerializedData.readInt32(z);
-        this.public_key = inputSerializedData.readByteArray(z);
+        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-103410961);
-        outputSerializedData.writeInt32(this.dc);
-        outputSerializedData.writeByteArray(this.public_key);
+        outputSerializedData.writeInt32(1694474197);
+        Vector.serialize(outputSerializedData, this.chats);
     }
 }

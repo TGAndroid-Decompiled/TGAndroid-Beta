@@ -1,53 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Build;
-import android.os.UserManager;
-public abstract class lbg {
-    public static volatile UserManager a;
-    public static volatile boolean b;
+import android.view.View;
+import android.view.WindowInsets;
+public class lbg extends kbg {
+    public static final qbg r;
 
     static {
-        boolean z;
-        if (Build.VERSION.SDK_INT >= 24) {
-            z = true;
-        } else {
-            z = false;
-        }
-        b = !z;
+        WindowInsets windowInsets;
+        windowInsets = WindowInsets.CONSUMED;
+        r = qbg.h(null, windowInsets);
     }
 
-    public static boolean a(Context context) {
-        if (Build.VERSION.SDK_INT >= 24) {
-            boolean z = b;
-            if (!z) {
-                UserManager userManager = a;
-                if (userManager == null) {
-                    synchronized (lbg.class) {
-                        userManager = a;
-                        if (userManager == null) {
-                            UserManager userManager2 = (UserManager) context.getSystemService(UserManager.class);
-                            a = userManager2;
-                            if (userManager2 == null) {
-                                b = true;
-                                z = true;
-                            } else {
-                                userManager = userManager2;
-                            }
-                        }
-                    }
-                }
-                z = userManager.isUserUnlocked();
-                b = z;
-                if (z) {
-                    a = null;
-                }
-            }
-            if (!z) {
-                return true;
-            }
-            return false;
-        }
-        return false;
+    public lbg(qbg qbgVar, WindowInsets windowInsets) {
+        super(qbgVar, windowInsets);
+    }
+
+    @Override
+    public ut5 f(int i) {
+        return ut5.c(this.c.getInsets(obg.a(i)));
+    }
+
+    @Override
+    public ut5 g(int i) {
+        return ut5.c(this.c.getInsetsIgnoringVisibility(obg.a(i)));
+    }
+
+    @Override
+    public boolean p(int i) {
+        return this.c.isVisible(obg.a(i));
+    }
+
+    @Override
+    public final void d(View view) {
     }
 }

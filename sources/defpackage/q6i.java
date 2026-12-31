@@ -1,57 +1,45 @@
 package defpackage;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public abstract class q6i {
-    public static String a(String str, Object... objArr) {
-        int length;
-        int length2;
-        int indexOf;
-        String j;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i2 >= length) {
-                break;
-            }
-            Object obj = objArr[i2];
-            if (obj == null) {
-                j = "null";
-            } else {
-                try {
-                    j = obj.toString();
-                } catch (Exception e) {
-                    String o = zt6.o(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
-                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(o), (Throwable) e);
-                    j = h50.j("<", o, " threw ", e.getClass().getName(), ">");
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+public final class q6i {
+    public static i6i a(Object obj, Object obj2) {
+        i6i i6iVar = (i6i) obj;
+        i6i i6iVar2 = (i6i) obj2;
+        if (!i6iVar2.isEmpty()) {
+            if (!i6iVar.a) {
+                if (i6iVar.isEmpty()) {
+                    i6iVar = new i6i();
+                } else {
+                    ?? linkedHashMap = new LinkedHashMap(i6iVar);
+                    linkedHashMap.a = true;
+                    i6iVar = linkedHashMap;
                 }
             }
-            objArr[i2] = j;
-            i2++;
-        }
-        StringBuilder sb = new StringBuilder(str.length() + (length << 4));
-        int i3 = 0;
-        while (true) {
-            length2 = objArr.length;
-            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
-                break;
+            i6iVar.c();
+            if (!i6iVar2.isEmpty()) {
+                i6iVar.putAll(i6iVar2);
             }
-            sb.append((CharSequence) str, i3, indexOf);
-            sb.append(objArr[i]);
-            i++;
-            i3 = indexOf + 2;
         }
-        sb.append((CharSequence) str, i3, str.length());
-        if (i < length2) {
-            sb.append(" [");
-            sb.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb.append(", ");
-                sb.append(objArr[i4]);
+        return i6iVar;
+    }
+
+    public static void b(Object obj, Object obj2) {
+        i6i i6iVar = (i6i) obj;
+        if (obj2 == null) {
+            if (!i6iVar.isEmpty()) {
+                Iterator it = i6iVar.entrySet().iterator();
+                if (!it.hasNext()) {
+                    return;
+                }
+                Map.Entry entry = (Map.Entry) it.next();
+                entry.getKey();
+                entry.getValue();
+                throw new NoSuchMethodError();
             }
-            sb.append(']');
+            return;
         }
-        return sb.toString();
+        v8f.e();
     }
 }

@@ -1,52 +1,98 @@
 package defpackage;
-public final class s7h extends ith {
-    private static final s7h zzf;
-    private static volatile x1i zzg;
-    private int zzc;
-    private int zzd;
-    private int zze;
 
-    static {
-        ?? ithVar = new ith();
-        zzf = ithVar;
-        ith.g(s7h.class, ithVar);
+import java.lang.reflect.Field;
+import java.util.Arrays;
+public final class s7h {
+    public Object A;
+    public final am5 a;
+    public final Object[] b;
+    public final Class c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final int j;
+    public final int k;
+    public final int l;
+    public final int[] m;
+    public int n;
+    public int o;
+    public int p = Integer.MAX_VALUE;
+    public int q = Integer.MIN_VALUE;
+    public int r = 0;
+    public int s;
+    public int t;
+    public int u;
+    public int v;
+    public int w;
+    public Field x;
+    public Object y;
+    public Object z;
+
+    public s7h(Class cls, String str, Object[] objArr) {
+        this.c = cls;
+        am5 am5Var = new am5(str, (byte) 4);
+        this.a = am5Var;
+        this.b = objArr;
+        this.d = am5Var.b();
+        int b = am5Var.b();
+        this.e = b;
+        if (b == 0) {
+            this.f = 0;
+            this.g = 0;
+            this.h = 0;
+            this.i = 0;
+            this.k = 0;
+            this.j = 0;
+            this.l = 0;
+            this.m = null;
+            return;
+        }
+        int b2 = am5Var.b();
+        this.f = b2;
+        int b3 = am5Var.b();
+        this.g = am5Var.b();
+        this.h = am5Var.b();
+        this.k = am5Var.b();
+        this.j = am5Var.b();
+        this.i = am5Var.b();
+        this.l = am5Var.b();
+        int b4 = am5Var.b();
+        this.m = b4 != 0 ? new int[b4] : null;
+        this.n = (b2 << 1) + b3;
     }
 
-    @Override
-    public final Object d(int i) {
-        x1i x1iVar;
-        switch (j8h.a[i - 1]) {
-            case 1:
-                return new ith();
-            case 2:
-                return new eth(zzf);
-            case 3:
-                return new n2i(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001", new Object[]{"zzc", "zzd", "zze"});
-            case 4:
-                return zzf;
-            case 5:
-                x1i x1iVar2 = zzg;
-                if (x1iVar2 == null) {
-                    synchronized (s7h.class) {
-                        x1i x1iVar3 = zzg;
-                        x1iVar = x1iVar3;
-                        if (x1iVar3 == null) {
-                            ?? obj = new Object();
-                            zzg = obj;
-                            x1iVar = obj;
-                        }
-                    }
-                    return x1iVar;
+    public static Field b(Class cls, String str) {
+        try {
+            return cls.getDeclaredField(str);
+        } catch (NoSuchFieldException unused) {
+            Field[] declaredFields = cls.getDeclaredFields();
+            for (Field field : declaredFields) {
+                if (str.equals(field.getName())) {
+                    return field;
                 }
-                return x1iVar2;
-            case 6:
-                return (byte) 1;
-            case 7:
-                break;
-            default:
-                i3g.b();
-                break;
+            }
+            String name = cls.getName();
+            String arrays = Arrays.toString(declaredFields);
+            StringBuilder sb = new StringBuilder(String.valueOf(arrays).length() + name.length() + String.valueOf(str).length() + 40);
+            sb.append("Field ");
+            sb.append(str);
+            sb.append(" for ");
+            sb.append(name);
+            tk4.h(c50.k(sb, " not found. Known fields are ", arrays));
+            return null;
         }
-        return null;
+    }
+
+    public final boolean a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s7h.a():boolean");
+    }
+
+    public final Object c() {
+        int i = this.n;
+        this.n = i + 1;
+        return this.b[i];
     }
 }

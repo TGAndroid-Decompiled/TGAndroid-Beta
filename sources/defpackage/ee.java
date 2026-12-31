@@ -1,61 +1,73 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Matrix;
-import android.graphics.Point;
 import j$.util.concurrent.ConcurrentHashMap;
 import org.telegram.messenger.MediaController;
-public final class ee implements ubf {
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class ee implements Runnable {
     public final byte a;
-    public final ze b;
+    public final bf b;
 
-    public ee(ze zeVar, byte b) {
+    public ee(bf bfVar, byte b) {
         this.a = b;
-        this.b = zeVar;
+        this.b = bfVar;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        ze zeVar = this.b;
+        bf bfVar = this.b;
         switch (b) {
             case 0:
-                Bitmap bitmap = (Bitmap) obj;
-                if (bitmap != null) {
-                    z65 z65Var = new z65();
-                    zeVar.F0 = z65Var;
-                    z65Var.b(bitmap);
-                    Matrix matrix = new Matrix();
-                    Point point = nm.q;
-                    matrix.setScale(point.x / bitmap.getWidth(), ((point.y + nm.m) + nm.n) / bitmap.getHeight());
-                    zeVar.F0.c(matrix);
-                    zeVar.G0.set(matrix);
-                    z65 z65Var2 = zeVar.F0;
-                    kn0 kn0Var = new kn0(z65Var2, z65Var2, z65Var2);
-                    me meVar = zeVar.b1;
-                    nn0 nn0Var = new nn0(zeVar.S0);
-                    nn0Var.e = new fe(zeVar);
-                    nn0Var.d(0, 0);
-                    nn0Var.f(0, 0);
-                    nn0Var.e(0, 0);
-                    zeVar.H0 = kn0Var.c(meVar, nn0Var, false);
-                    zeVar.b1.invalidate();
-                    return;
-                }
+                bfVar.dismiss();
                 return;
             case 1:
-                ConcurrentHashMap concurrentHashMap = MediaController.N1;
-                nm.h3(new dn6(zeVar, (Float) obj, (byte) 18));
+                if (!bfVar.isShowing()) {
+                    try {
+                        bfVar.show();
+                        return;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
                 return;
-            default:
-                String str = (String) obj;
-                if (str != null) {
-                    yaf.j(yaf.k(), str);
+            case 2:
+                int i = bf.n1;
+                bfVar.c();
+                return;
+            case 3:
+                try {
+                    bfVar.dismiss();
                     return;
-                } else {
-                    zeVar.r(300L);
+                } catch (Exception e) {
+                    qe4.g(e, true);
                     return;
                 }
+            case 4:
+                bfVar.dismiss();
+                return;
+            case 5:
+                bfVar.dismiss();
+                return;
+            case 6:
+                ConcurrentHashMap concurrentHashMap = MediaController.N1;
+                try {
+                    bfVar.dismiss();
+                    return;
+                } catch (Exception e2) {
+                    qe4.g(e2, true);
+                    return;
+                }
+            default:
+                bfVar.dismiss();
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    c41 Q = j41.b0(T).Q(2131624012, 36, rf6.M0(2131748158, null));
+                    Q.u = true;
+                    Q.j();
+                    return;
+                }
+                return;
         }
     }
 }

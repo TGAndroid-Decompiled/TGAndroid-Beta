@@ -1,23 +1,19 @@
 package defpackage;
-public final class n80 implements s08 {
+public final class n80 implements lw7 {
     public static final n80 a = new Object();
-    public static final lf4 b = lf4.c("timestamp");
-    public static final lf4 c = lf4.c("type");
-    public static final lf4 d = lf4.c("app");
-    public static final lf4 e = lf4.c("device");
-    public static final lf4 f = lf4.c("log");
-    public static final lf4 g = lf4.c("rollouts");
+    public static final hd4 b = hd4.c("platform");
+    public static final hd4 c = hd4.c("version");
+    public static final hd4 d = hd4.c("buildVersion");
+    public static final hd4 e = hd4.c("jailbroken");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        u13 u13Var = (u13) obj;
-        t08 t08Var = (t08) obj2;
-        t08Var.g(b, ((va0) u13Var).a);
-        va0 va0Var = (va0) u13Var;
-        t08Var.a(c, va0Var.b);
-        t08Var.a(d, va0Var.c);
-        t08Var.a(e, va0Var.d);
-        t08Var.a(f, va0Var.e);
-        t08Var.a(g, va0Var.f);
+        g03 g03Var = (g03) obj;
+        mw7 mw7Var = (mw7) obj2;
+        mw7Var.e(b, ((jb0) g03Var).a);
+        jb0 jb0Var = (jb0) g03Var;
+        mw7Var.a(c, jb0Var.b);
+        mw7Var.a(d, jb0Var.c);
+        mw7Var.d(e, jb0Var.d);
     }
 }

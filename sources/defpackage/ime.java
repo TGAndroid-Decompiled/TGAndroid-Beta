@@ -1,15 +1,35 @@
 package defpackage;
 
-import org.telegram.ui.ThemeActivity;
-public final class ime extends c6 {
-    public final ThemeActivity a;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class ime extends TLMethod {
+    public h4c peer;
 
-    public ime(ThemeActivity themeActivity) {
-        this.a = themeActivity;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-890861720 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.chats = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (htd) TLObject.TLdeserialize("stories.peerStories", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void b(int r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ime.b(int):void");
+    public final String getName() {
+        return "stories.getPeerStories";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(743103056);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

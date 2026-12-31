@@ -3,45 +3,39 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class osb extends TLObject {
-    public int day;
-    public int flags;
-    public int month;
-    public int year;
-
-    public static osb a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (1821253126 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (osb) TLObject.TLdeserialize("birthday", tLObject, inputSerializedData, i, z);
-    }
+public class osb extends ksb {
+    int flags;
 
     @Override
     public final String getName() {
-        return "birthday";
+        return "chatParticipantCreator";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
         this.flags = inputSerializedData.readInt32(z);
-        this.day = inputSerializedData.readInt32(z);
-        this.month = inputSerializedData.readInt32(z);
+        this.user_id = inputSerializedData.readInt64(z);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.year = inputSerializedData.readInt32(z);
+            this.rank = inputSerializedData.readString(z);
         }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1821253126);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeInt32(this.day);
-        outputSerializedData.writeInt32(this.month);
+        boolean z;
+        outputSerializedData.writeInt32(-503814216);
+        int i = this.flags;
+        if (this.rank != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.user_id);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.year);
+            outputSerializedData.writeString(this.rank);
         }
     }
 }

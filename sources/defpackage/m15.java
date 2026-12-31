@@ -1,26 +1,43 @@
 package defpackage;
-public final class m15 implements Runnable {
-    public final byte a;
-    public final o15 b;
 
-    public m15(o15 o15Var, byte b) {
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class m15 implements yjf {
+    public final byte a;
+    public final e b;
+
+    public m15(e eVar, byte b) {
         this.a = b;
-        this.b = o15Var;
+        this.b = eVar;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        o15 o15Var = this.b;
+        e eVar = this.b;
         switch (b) {
             case 0:
-                o15Var.E();
+                ?? obj2 = new Object();
+                obj2.a = true;
+                eVar.showAsSheet((e) obj, obj2);
+                return;
+            case 1:
+                Long l = (Long) obj;
+                if (!eVar.isFinished) {
+                    if (l != null && l.longValue() != Long.MAX_VALUE) {
+                        eVar.presentFragment(ProfileActivity.m3(l.longValue()), true);
+                        return;
+                    } else {
+                        pm.h3(new uj6((byte) 19));
+                        return;
+                    }
+                }
                 return;
             default:
-                an3 an3Var = new an3(sh4.k(3, "onlySelect", "dialogsType", true));
-                an3Var.H2 = new jx3(o15Var, "https://t.me/giftcode/" + o15Var.h, (byte) 7);
-                o15Var.e.presentFragment(an3Var);
-                ((p15) o15Var).r.dismiss();
+                if (((Integer) obj).intValue() == 1) {
+                    aoa.l0(eVar, new ud((byte) 10));
+                    return;
+                }
                 return;
         }
     }

@@ -2,31 +2,38 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class yyd extends TLMethod {
-    public long chat_id;
     private int flags;
-    public boolean revoke_history;
-    public sbc user_id;
+    public a0c intro;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "messages.deleteChatUser";
+        return "account.updateBusinessIntro";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1575461717);
-        int flag = TLObject.setFlag(this.flags, 1, this.revoke_history);
+        boolean z;
+        outputSerializedData.writeInt32(-1508585420);
+        int i = this.flags;
+        if (this.intro != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.chat_id);
-        this.user_id.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.intro.serializeToStream(outputSerializedData);
+        }
     }
 }

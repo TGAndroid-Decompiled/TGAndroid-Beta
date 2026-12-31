@@ -1,23 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class d7c extends c7c {
-    public String hash;
-
+public final class d7c extends q6c {
     @Override
     public final String getName() {
-        return "inputInvoiceChatInviteSubscription";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.hash = inputSerializedData.readString(z);
+        return "inputStickerSetTonGifts";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(887591921);
-        outputSerializedData.writeString(this.hash);
+        outputSerializedData.writeInt32(485912992);
     }
 }

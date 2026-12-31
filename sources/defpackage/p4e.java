@@ -5,29 +5,36 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class p4e extends TLMethod {
-    public ArrayList<Integer> id = new ArrayList<>();
-    public String message;
-    public byte[] option;
-    public g8c peer;
+    public c0c community;
+    public int limit;
+    public String offset;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return goc.a(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (574926765 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.requests = new ArrayList<>();
+            tLObject2.chats = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (xhd) TLObject.TLdeserialize("communities.peerLinkRequests", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.report";
+        return "communities.getPeerLinkRequests";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-59199589);
-        this.peer.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.id);
-        outputSerializedData.writeByteArray(this.option);
-        outputSerializedData.writeString(this.message);
+        outputSerializedData.writeInt32(-1820904636);
+        this.community.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

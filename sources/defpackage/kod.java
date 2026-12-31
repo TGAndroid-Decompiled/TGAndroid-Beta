@@ -1,32 +1,34 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class kod extends TLMethod {
-    public String message;
-    public g8c peer;
-    public v8c photo_id;
-    public foc reason;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
-    }
-
-    @Override
-    public final String getName() {
-        return "account.reportProfilePhoto";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-91437323);
-        this.peer.serializeToStream(outputSerializedData);
-        this.photo_id.serializeToStream(outputSerializedData);
-        this.reason.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.message);
+public abstract class kod extends TLObject {
+    public static kod a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -1071681560) {
+            if (i != -130358751) {
+                if (i != 1153080793) {
+                    tLObject = null;
+                } else {
+                    ?? tLObject2 = new TLObject();
+                    tLObject2.dialogs = new ArrayList<>();
+                    tLObject2.messages = new ArrayList<>();
+                    tLObject2.chats = new ArrayList<>();
+                    tLObject2.users = new ArrayList<>();
+                    tLObject = tLObject2;
+                }
+            } else {
+                ?? tLObject3 = new TLObject();
+                tLObject3.dialogs = new ArrayList<>();
+                tLObject3.messages = new ArrayList<>();
+                tLObject3.chats = new ArrayList<>();
+                tLObject3.users = new ArrayList<>();
+                tLObject = tLObject3;
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (kod) TLObject.TLdeserialize("messages.SavedDialogs", tLObject, inputSerializedData, i, z);
     }
 }

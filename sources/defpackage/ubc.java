@@ -1,14 +1,8 @@
 package defpackage;
 
-import org.telegram.tgnet.OutputSerializedData;
-public final class ubc extends sbc {
+import org.telegram.tgnet.InputSerializedData;
+public final class ubc extends tbc {
     @Override
-    public final String getName() {
-        return "inputUserEmpty";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1182234929);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
     }
 }

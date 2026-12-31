@@ -1,14 +1,9 @@
 package defpackage;
 
-import org.telegram.tgnet.OutputSerializedData;
-public final class o0d extends rvc {
-    @Override
-    public final String getName() {
-        return "updateSavedGifs";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1821035490);
-    }
+import org.telegram.tgnet.TLObject;
+public abstract class o0d extends TLObject {
+    public static final int a = 0;
+    public fac message;
+    public bnc peer_id;
+    public e0d story;
 }

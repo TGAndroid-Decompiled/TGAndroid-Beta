@@ -1,3 +1,3 @@
 package defpackage;
-public final class jw7 extends f0g {
+public abstract class jw7 extends lh0 {
 }

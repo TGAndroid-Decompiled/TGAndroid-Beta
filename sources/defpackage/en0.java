@@ -1,74 +1,99 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Rect;
-public final class en0 extends zvg {
-    public final Paint a = new Paint(1);
-    public final Paint b;
-    public final in0 c;
+import android.view.View;
+import android.view.ViewGroup;
+import java.lang.ref.WeakReference;
+import java.util.Iterator;
+public class en0 {
+    public final b45 a;
+    public final b45 b;
+    public final b45 c;
+    public int d;
+    public int e;
+    public ed9 f;
+    public ed9 g;
+    public xrf h;
+    public ViewGroup i;
+    public j35 j;
+    public boolean k;
 
-    public en0(in0 in0Var) {
-        this.c = in0Var;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setColor(0);
+    public en0(b45 b45Var, b45 b45Var2, b45 b45Var3) {
+        this.a = b45Var;
+        this.b = b45Var2;
+        this.c = b45Var3;
     }
 
-    @Override
-    public final void b(Canvas canvas, v65 v65Var) {
-        boolean z;
-        in0 in0Var = this.c;
-        hn0 hn0Var = in0Var.V;
-        int i = in0Var.c;
-        if (i != 0) {
-            int q1 = yle.q1(i / 255.0f, in0Var.y);
-            if (Color.alpha(in0Var.x) > 0 && i == 255) {
-                float f = in0Var.a0;
-                if (f > 0.0f) {
-                    float f2 = in0Var.Y;
-                    float f3 = in0Var.Z;
-                    int q12 = yle.q1(f, in0Var.x);
-                    Paint paint = this.b;
-                    paint.setShadowLayer(f2, 0.0f, f3, q12);
-                    hn0Var.d(canvas, paint, in0Var.X);
-                }
-            }
-            Rect rect = hn0Var.m;
-            float f4 = rect.left;
-            float f5 = in0Var.d;
-            float f6 = f4 + f5;
-            float f7 = rect.top;
-            float f8 = in0Var.e;
-            float f9 = f7 + f8;
-            float f10 = rect.right;
-            float f11 = f10 + f5;
-            float f12 = rect.bottom;
-            float f13 = f12 + f8;
-            if (i != 255) {
-                z = true;
+    public final cn0 a(View view) {
+        return c(view, null, false);
+    }
+
+    public final cn0 b(View view, um0 um0Var) {
+        return c(view, um0Var, false);
+    }
+
+    public cn0 c(View view, um0 um0Var, boolean z) {
+        cn0 cn0Var;
+        b45 b45Var = this.c;
+        b45 b45Var2 = this.a;
+        b45 b45Var3 = this.b;
+        if (b45Var2 == b45Var3 && b45Var3 == b45Var) {
+            if (b45Var2 instanceof dn0) {
+                cn0Var = ((dn0) b45Var2).b();
             } else {
-                z = false;
+                cn0Var = new cn0(b45Var2, b45Var2, b45Var2);
             }
-            boolean z2 = z;
-            if (z2) {
-                canvas.saveLayerAlpha(f4, f7, f10, f12, i);
+        } else {
+            cn0 cn0Var2 = new cn0(b45Var2, b45Var3, b45Var);
+            if (b45Var2 instanceof dn0) {
+                ((dn0) b45Var2).c(cn0Var2);
             }
-            canvas.save();
-            canvas.clipPath(hn0Var.k);
-            canvas.translate(rect.left, rect.top);
-            canvas.translate(-f6, -f9);
-            v65Var.n(f6, f9, f11, f13, canvas);
-            canvas.restore();
-            if (Color.alpha(q1) > 0) {
-                Paint paint2 = this.a;
-                paint2.setColor(q1);
-                hn0Var.c(canvas, paint2);
+            if (b45Var3 != b45Var2 && (b45Var3 instanceof dn0)) {
+                ((dn0) b45Var3).c(cn0Var2);
             }
-            if (z2) {
-                canvas.restore();
+            if (b45Var != b45Var2 && b45Var != b45Var3 && (b45Var instanceof dn0)) {
+                ((dn0) b45Var).c(cn0Var2);
+            }
+            cn0Var = cn0Var2;
+        }
+        if (this.k && !cn0Var.b0) {
+            cn0Var.b0 = true;
+            cn0Var.e0 = true;
+        }
+        cn0Var.q(um0Var);
+        int i = this.d;
+        int i2 = this.e;
+        cn0Var.O = i;
+        cn0Var.P = i2;
+        ed9 ed9Var = this.g;
+        if (ed9Var != null && view != null) {
+            ed9Var.add(view);
+        }
+        j35 j35Var = this.j;
+        if (j35Var != null && view != null) {
+            j35Var.c.add(new i35(view, cn0Var));
+        }
+        if (this.h != null && this.i != null && view != null) {
+            this.h.d(view, this.i, new n(cn0Var, new WeakReference(view), (byte) 17), z);
+        }
+        ed9 ed9Var2 = this.f;
+        if (ed9Var2 != null) {
+            ed9Var2.add(cn0Var);
+        }
+        return cn0Var;
+    }
+
+    public final void d() {
+        ed9 ed9Var = this.g;
+        if (ed9Var != null) {
+            Iterator it = ed9Var.iterator();
+            while (it.hasNext()) {
+                ((View) it.next()).invalidate();
             }
         }
+    }
+
+    public final void e(xrf xrfVar, ViewGroup viewGroup) {
+        this.h = xrfVar;
+        this.i = viewGroup;
     }
 }

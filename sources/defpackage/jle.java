@@ -1,50 +1,38 @@
 package defpackage;
-public final class jle implements ubf {
-    public final byte a;
-    public final boolean b;
-    public final String c;
 
-    public jle(boolean z, String str, byte b) {
-        this.a = b;
-        this.b = z;
-        this.c = str;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class jle extends TLMethod {
+    public c0c channel;
+    public boolean dark;
+    private int flags;
+    public int msg_id;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (2145983508 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (ssd) TLObject.TLdeserialize("stats.messageStats", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        wle wleVar = null;
-        tle tleVar = null;
-        String str = this.c;
-        boolean z = this.b;
-        kwf kwfVar = (kwf) obj;
-        switch (b) {
-            case 0:
-                if (kwfVar != null && z && yle.vm.add(str)) {
-                    xle xleVar = yle.I;
-                    if (xleVar != null) {
-                        wleVar = xleVar.i(false);
-                    }
-                    if (wleVar != null && str.equals(wleVar.o)) {
-                        yle.t1(true);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (kwfVar != null && z && yle.vm.add(str)) {
-                    xle xleVar2 = yle.I;
-                    if (xleVar2 != null) {
-                        tleVar = xleVar2.m0;
-                    }
-                    if (tleVar != null && str.equals(tleVar.c)) {
-                        yle.t1(true);
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
+    public final String getName() {
+        return "stats.getMessageStats";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1226791947);
+        int flag = TLObject.setFlag(this.flags, 1, this.dark);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
     }
 }

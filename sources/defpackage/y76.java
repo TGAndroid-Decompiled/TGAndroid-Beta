@@ -1,103 +1,45 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class y76 implements Runnable {
-    public final LaunchActivity a;
-    public final e b;
-    public final int c;
-    public final k2d d;
-    public final cdd e;
-    public final AtomicBoolean f;
-    public final String h;
-    public final boolean n;
-    public final boolean r;
-    public final boolean s;
-    public final boolean w;
+import android.opengl.GLES20;
+import java.io.Serializable;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.FloatBuffer;
+public final class y76 {
+    public int a;
+    public int b;
+    public int c;
+    public Serializable d;
+    public Comparable e = ByteBuffer.allocateDirect(2048).order(ByteOrder.nativeOrder());
+    public Comparable f;
 
-    public y76(LaunchActivity launchActivity, e eVar, int i, k2d k2dVar, cdd cddVar, AtomicBoolean atomicBoolean, String str, boolean z, boolean z2, boolean z3, boolean z4) {
-        this.a = launchActivity;
-        this.b = eVar;
-        this.c = i;
-        this.d = k2dVar;
-        this.e = cddVar;
-        this.f = atomicBoolean;
-        this.h = str;
-        this.n = z;
-        this.r = z2;
-        this.s = z3;
-        this.w = z4;
+    public y76() {
+        ?? r1 = new int[1];
+        this.d = r1;
+        int m = is9.m(is9.n(35633, "attribute vec4 aPosition;\nvarying vec2 vLocal;\nvoid main() {\n    gl_Position = aPosition;\n    vLocal = vec2(aPosition.x, -aPosition.y);\n}\n"), is9.n(35632, "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 vLocal;\nuniform sampler2D uRadii;\nuniform float uEdge;\nfloat shapeSample(sampler2D t, float k) {\n    vec2 rg = texture2D(t, vec2((k + 0.5) / 512.0, 0.5)).rg;\n    return (rg.r * 65280.0 + rg.g * 255.0) / 65535.0;\n}\nfloat shapeRadius(sampler2D t, vec2 p) {\n    float u = fract(atan(p.y, p.x) / 6.28318531 + 1.0);\n    float x = u * 512.0 - 0.5;\n    float i = floor(x);\n    float f = x - i;\n    float r0 = shapeSample(t, i - 1.0), r1 = shapeSample(t, i), r2 = shapeSample(t, i + 1.0), r3 = shapeSample(t, i + 2.0);\n    return 0.5 * (2.0 * r1 + (r2 - r0) * f + (2.0 * r0 - 5.0 * r1 + 4.0 * r2 - r3) * f * f + (3.0 * r1 - r0 - 3.0 * r2 + r3) * f * f * f);\n}\nvoid main() {\n    float r = shapeRadius(uRadii, vLocal);\n    float outside = smoothstep(r - uEdge, r + uEdge, length(vLocal));\n    if (outside <= 0.0) discard;\n    gl_FragColor = vec4(0.0, 0.0, 0.0, outside);\n}\n"));
+        this.a = m;
+        this.b = GLES20.glGetUniformLocation(m, "uRadii");
+        this.c = GLES20.glGetUniformLocation(m, "uEdge");
+        FloatBuffer m2 = c50.m(ByteBuffer.allocateDirect(32));
+        this.f = m2;
+        m2.put(new float[]{-1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, 1.0f}).position(0);
+        GLES20.glGenTextures(1, r1, 0);
+        GLES20.glBindTexture(3553, r1[0]);
+        GLES20.glTexParameteri(3553, 10241, 9729);
+        GLES20.glTexParameteri(3553, 10240, 9729);
+        GLES20.glTexParameteri(3553, 10242, 10497);
+        GLES20.glTexParameteri(3553, 10243, 33071);
     }
 
-    @Override
-    public final void run() {
-        wrb wrbVar;
-        String a0;
-        String str = LaunchActivity.I1;
-        e eVar = this.b;
-        if (eVar != null && LaunchActivity.K1) {
-            LaunchActivity launchActivity = this.a;
-            if (!launchActivity.isFinishing() && !launchActivity.isDestroyed()) {
-                k2d k2dVar = this.d;
-                long j = k2dVar.id;
-                cdd cddVar = this.e;
-                qsb qsbVar = cddVar.app;
-                boolean z = this.f.get();
-                int i = this.c;
-                String str2 = this.h;
-                boolean z2 = this.n;
-                boolean z3 = this.r;
-                t0g b = t0g.b(i, j, j, null, null, 3, 0, 0L, qsbVar, z, str2, k2dVar, 0, z2, z3);
-                if (launchActivity.P() == null || launchActivity.P().m(b) == null) {
-                    f1i.c(launchActivity.S, k2dVar.id);
-                    ny0 ny0Var = new ny0(launchActivity, eVar.getResourceProvider());
-                    fy0 fy0Var = ny0Var.H;
-                    if (fy0Var != null) {
-                        fy0Var.setWasOpenedByLinkIntent(this.s);
-                    }
-                    ny0Var.B(!z2);
-                    if (z3) {
-                        ny0Var.C(true, false, ny0Var.j0);
-                    }
-                    ny0Var.F0 = false;
-                    ny0Var.p0 = launchActivity;
-                    ny0Var.x(eVar, b);
-                    ny0Var.show();
-                    if (cddVar.inactive || this.w) {
-                        k2d b2 = mk7.w1(ny0Var.L).b2(Long.valueOf(ny0Var.M));
-                        ArrayList<wrb> arrayList = zz6.e0(ny0Var.L).b.bots;
-                        int size = arrayList.size();
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 < size) {
-                                wrb wrbVar2 = arrayList.get(i2);
-                                i2++;
-                                wrbVar = wrbVar2;
-                                if (wrbVar.bot_id == ny0Var.M) {
-                                    break;
-                                }
-                            } else {
-                                wrbVar = null;
-                                break;
-                            }
-                        }
-                        if (wrbVar != null) {
-                            if (wrbVar.show_in_side_menu) {
-                                if (wrbVar.show_in_attach_menu) {
-                                    a0 = fj6.a0(null, null, 2131753093, b2.first_name);
-                                } else {
-                                    a0 = fj6.a0(null, null, 2131753092, b2.first_name);
-                                }
-                            } else {
-                                a0 = fj6.a0(null, null, 2131753094, b2.first_name);
-                            }
-                            nm.i3(new j20(ny0Var, a0, (byte) 25), 200L);
-                        }
-                    }
-                }
-            }
+    public final void a(float[] fArr) {
+        ByteBuffer byteBuffer = (ByteBuffer) this.e;
+        byteBuffer.position(0);
+        for (int i = 0; i < 512; i++) {
+            int max = Math.max(0, Math.min(65535, Math.round(fArr[i] * 65535.0f)));
+            byteBuffer.put((byte) (max >> 8)).put((byte) (max & 255)).put((byte) 0).put((byte) -1);
         }
+        byteBuffer.position(0);
+        GLES20.glBindTexture(3553, ((int[]) this.d)[0]);
+        GLES20.glTexImage2D(3553, 0, 6408, 512, 1, 0, 6408, 5121, (ByteBuffer) this.e);
     }
 }

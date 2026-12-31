@@ -18,7 +18,7 @@ public class TLClassStore {
             public final TLObject create() {
                 switch (r1) {
                     case 0:
-                        return new TLRPC.TL_error();
+                        return new TLObject();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -49,7 +49,7 @@ public class TLClassStore {
             public final TLObject create() {
                 switch (r1) {
                     case 0:
-                        return new TLRPC.TL_error();
+                        return new TLObject();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -80,7 +80,7 @@ public class TLClassStore {
             public final TLObject create() {
                 switch (r1) {
                     case 0:
-                        return new TLRPC.TL_error();
+                        return new TLObject();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -111,7 +111,7 @@ public class TLClassStore {
             public final TLObject create() {
                 switch (r1) {
                     case 0:
-                        return new TLRPC.TL_error();
+                        return new TLObject();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -142,7 +142,7 @@ public class TLClassStore {
             public final TLObject create() {
                 switch (r1) {
                     case 0:
-                        return new TLRPC.TL_error();
+                        return new TLObject();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -173,7 +173,7 @@ public class TLClassStore {
             public final TLObject create() {
                 switch (r1) {
                     case 0:
-                        return new TLRPC.TL_error();
+                        return new TLObject();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -204,7 +204,7 @@ public class TLClassStore {
             public final TLObject create() {
                 switch (r1) {
                     case 0:
-                        return new TLRPC.TL_error();
+                        return new TLObject();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -235,7 +235,7 @@ public class TLClassStore {
             public final TLObject create() {
                 switch (r1) {
                     case 0:
-                        return new TLRPC.TL_error();
+                        return new TLObject();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -266,7 +266,7 @@ public class TLClassStore {
             public final TLObject create() {
                 switch (r1) {
                     case 0:
-                        return new TLRPC.TL_error();
+                        return new TLObject();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -297,7 +297,7 @@ public class TLClassStore {
             public final TLObject create() {
                 switch (r1) {
                     case 0:
-                        return new TLRPC.TL_error();
+                        return new TLObject();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -328,7 +328,7 @@ public class TLClassStore {
             public final TLObject create() {
                 switch (r1) {
                     case 0:
-                        return new TLRPC.TL_error();
+                        return new TLObject();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -359,7 +359,7 @@ public class TLClassStore {
             public final TLObject create() {
                 switch (r1) {
                     case 0:
-                        return new TLRPC.TL_error();
+                        return new TLObject();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:
@@ -390,7 +390,7 @@ public class TLClassStore {
             public final TLObject create() {
                 switch (r1) {
                     case 0:
-                        return new TLRPC.TL_error();
+                        return new TLObject();
                     case 1:
                         return new TLRPC.TL_message_secret();
                     case 2:

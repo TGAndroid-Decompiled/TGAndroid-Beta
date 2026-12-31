@@ -1,5 +1,4 @@
 package defpackage;
-
-import java.util.RandomAccess;
-public abstract class hqh extends jkh implements s1i, RandomAccess {
+public abstract class hqh extends xhh implements Cloneable {
+    public static volatile hqh[] a;
 }

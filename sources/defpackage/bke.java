@@ -1,15 +1,38 @@
 package defpackage;
 
-import android.graphics.Path;
-public class bke extends Path {
-    private Path a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class bke extends TLMethod {
+    private int flags;
+    public boolean live_story;
+    public h4c peer;
+    public boolean revoke;
 
-    public bke(Path path) {
-        this.a = path;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (767505458 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (fsd) TLObject.TLdeserialize("phone.groupCallStreamRtmpUrl", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        this.a.addRect(f, f2, f3, f4, direction);
+    public final String getName() {
+        return "phone.getGroupCallStreamRtmpUrl";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1525991226);
+        int flag = TLObject.setFlag(this.flags, 1, this.live_story);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.revoke);
     }
 }

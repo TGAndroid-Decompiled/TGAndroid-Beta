@@ -1,199 +1,97 @@
 package defpackage;
 
 import android.animation.ValueAnimator;
-import android.view.View;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Bitmap;
+import android.util.Pair;
+import java.util.Random;
+import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public final class su1 implements cn8 {
-    public final qoc a;
-    public final ArrayList b;
-    public final dc7 c;
+public final class su1 implements ResultCallback, te {
+    public final int a;
+    public final boolean b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public su1(qoc qocVar, ArrayList arrayList, dc7 dc7Var) {
-        this.a = qocVar;
-        this.b = arrayList;
-        this.c = dc7Var;
+    public su1(uu1 uu1Var, e14 e14Var, boolean z, vk7 vk7Var, int i) {
+        this.c = uu1Var;
+        this.d = e14Var;
+        this.b = z;
+        this.e = vk7Var;
+        this.a = i;
     }
 
     @Override
-    public final boolean a(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                TL_iv.PageBlock pageBlock = (TL_iv.PageBlock) arrayList.get(i);
-                if (pageBlock instanceof TL_iv.pageBlockVideo) {
-                    TLRPC.Document a = ly.a(this.a, ((TL_iv.pageBlockVideo) pageBlock).video_id);
-                    if (a != null) {
-                        return dc7.Y4(a);
-                    }
-                    return false;
+    public final void onComplete(Object obj) {
+        uu1 uu1Var = (uu1) this.c;
+        e14 e14Var = (e14) this.d;
+        vk7 vk7Var = (vk7) this.e;
+        Pair pair = (Pair) obj;
+        if (pair != null) {
+            long longValue = ((Long) pair.first).longValue();
+            Bitmap bitmap = ((e4g) pair.second).a;
+            e14 e14Var2 = uu1Var.f;
+            if (e14Var2 != null && longValue == e14Var2.i(uu1Var.j ? 1 : 0) && bitmap != null) {
+                ValueAnimator valueAnimator = uu1Var.i;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
                 }
-                return false;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final File b(int i) {
-        TLRPC.Document a;
-        TLRPC.PhotoSize y;
-        if (i >= 0) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                TL_iv.PageBlock pageBlock = (TL_iv.PageBlock) arrayList.get(i);
-                boolean z = pageBlock instanceof TL_iv.pageBlockPhoto;
-                qoc qocVar = this.a;
-                if (z) {
-                    TLRPC.Photo e = ly.e(qocVar, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
-                    if (e != null && (y = pg4.y(e.sizes, nm.b1(false), false, null, false)) != null) {
-                        return ly.c(y);
-                    }
-                } else if ((pageBlock instanceof TL_iv.pageBlockVideo) && (a = ly.a(qocVar, ((TL_iv.pageBlockVideo) pageBlock).video_id)) != null) {
-                    return ly.c(a);
+                int i = e14Var.k(this.b ? 1 : 0).settings.intensity;
+                vk7Var.J = ((e4g) pair.second).b;
+                vk7Var.i();
+                long j = uu1Var.B.Ab;
+                if (vk7Var.J != null) {
+                    vk7Var.K = new Random(j).nextInt(vk7Var.J.size());
+                    vk7Var.i();
                 }
-            }
-        }
-        return null;
-    }
-
-    @Override
-    public final String c(int i) {
-        TLObject d = d(i);
-        if (d instanceof TLRPC.Photo) {
-            d = pg4.y(((TLRPC.Photo) d).sizes, nm.b1(false), false, null, false);
-        }
-        return pg4.t(null, d);
-    }
-
-    @Override
-    public final TLObject d(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                TL_iv.PageBlock pageBlock = (TL_iv.PageBlock) arrayList.get(i);
-                boolean z = pageBlock instanceof TL_iv.pageBlockPhoto;
-                qoc qocVar = this.a;
-                if (z) {
-                    return ly.e(qocVar, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
-                }
-                if (pageBlock instanceof TL_iv.pageBlockVideo) {
-                    return ly.a(qocVar, ((TL_iv.pageBlockVideo) pageBlock).video_id);
-                }
-                return null;
-            }
-            return null;
-        }
-        return null;
-    }
-
-    @Override
-    public final boolean e(int i) {
-        return false;
-    }
-
-    @Override
-    public final TLRPC.PhotoSize f(TLObject tLObject, int[] iArr) {
-        if (tLObject instanceof TLRPC.Photo) {
-            TLRPC.PhotoSize y = pg4.y(((TLRPC.Photo) tLObject).sizes, nm.b1(false), false, null, false);
-            if (y != null) {
-                int i = y.size;
-                iArr[0] = i;
-                if (i == 0) {
-                    iArr[0] = -1;
-                }
-                return y;
-            }
-            iArr[0] = -1;
-            return null;
-        }
-        if (tLObject instanceof TLRPC.Document) {
-            TLRPC.Document document = (TLRPC.Document) tLObject;
-            TLRPC.PhotoSize y2 = pg4.y(document.thumbs, 320, false, null, true);
-            if (y2 == null) {
-                y2 = pg4.y(document.thumbs, 90, false, null, false);
-            }
-            if (y2 != null) {
-                int i2 = y2.size;
-                iArr[0] = i2;
-                if (i2 == 0) {
-                    iArr[0] = -1;
-                }
-                return y2;
-            }
-            iArr[0] = -1;
-        }
-        return null;
-    }
-
-    @Override
-    public final Object g() {
-        return this.c;
-    }
-
-    @Override
-    public final TL_iv.PageBlock get(int i) {
-        return (TL_iv.PageBlock) this.b.get(i);
-    }
-
-    @Override
-    public final List getAll() {
-        return this.b;
-    }
-
-    @Override
-    public final void h(TL_iv.PageBlock pageBlock) {
-        xu9 xu9Var = this.c.z2;
-        if (xu9Var != null) {
-            ArrayList arrayList = xu9Var.g;
-            if (pageBlock != null) {
-                for (int i = 0; i < arrayList.size(); i++) {
-                    tt9 tt9Var = (tt9) arrayList.get(i);
-                    if (tt9Var instanceof ku9) {
-                        ku9 ku9Var = (ku9) tt9Var;
-                        ArrayList arrayList2 = ku9Var.d0;
-                        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                            if (((nt9) arrayList2.get(i2)).b == pageBlock) {
-                                int max = Math.max(0, Math.min(i2, arrayList2.size() - 1));
-                                ValueAnimator valueAnimator = ku9Var.q0;
-                                if (valueAnimator != null) {
-                                    valueAnimator.cancel();
-                                    ku9Var.q0 = null;
-                                }
-                                if (ku9Var.g0 != max || ku9Var.h0 != 0.0f) {
-                                    ku9Var.g0 = max;
-                                    ku9Var.h0 = 0.0f;
-                                    ku9Var.i0 = false;
-                                    ku9Var.j0 = false;
-                                    View view = ku9Var.b0;
-                                    if (view != null) {
-                                        view.invalidate();
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                            }
-                        }
-                        continue;
-                    }
-                }
+                vk7Var.v(i, bitmap);
+                vk7Var.w(this.a);
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                uu1Var.i = ofFloat;
+                ofFloat.addUpdateListener(new qu1(vk7Var, (byte) 2));
+                uu1Var.i.setDuration(250L);
+                uu1Var.i.start();
             }
         }
     }
 
     @Override
-    public final CharSequence i(int i) {
-        return null;
+    public final void q(bf bfVar, int i) {
+        String charSequence;
+        ia4 ia4Var = (ia4) this.c;
+        ea4 ea4Var = (ea4) this.d;
+        z77 z77Var = (z77) this.e;
+        if (ea4Var.getText().toString().length() > this.a) {
+            pm.E3(ea4Var);
+            return;
+        }
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        CharSequence[] charSequenceArr = {ea4Var.getText()};
+        tL_textWithEntities.entities = cw6.e0(ia4Var.a).Z(charSequenceArr, true, true);
+        CharSequence charSequence2 = charSequenceArr[0];
+        if (charSequence2 == null) {
+            charSequence = "";
+        } else {
+            charSequence = charSequence2.toString();
+        }
+        tL_textWithEntities.text = charSequence;
+        ia4Var.a(z77Var, tL_textWithEntities, this.b);
+        bfVar.dismiss();
     }
 
     @Override
-    public final int j() {
-        return this.b.size();
+    public final void onError(Throwable th) {
+    }
+
+    public su1(ia4 ia4Var, ea4 ea4Var, int i, z77 z77Var, boolean z) {
+        this.c = ia4Var;
+        this.d = ea4Var;
+        this.a = i;
+        this.e = z77Var;
+        this.b = z;
+    }
+
+    @Override
+    public final void onError(jxb jxbVar) {
     }
 }

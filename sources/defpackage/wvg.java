@@ -1,25 +1,40 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-public final class wvg {
-    public static jvg a(Object obj, Object obj2) {
-        jvg jvgVar = (jvg) obj;
-        jvg jvgVar2 = (jvg) obj2;
-        if (!jvgVar2.isEmpty()) {
-            if (!jvgVar.a) {
-                if (jvgVar.isEmpty()) {
-                    jvgVar = new jvg();
-                } else {
-                    ?? linkedHashMap = new LinkedHashMap(jvgVar);
-                    linkedHashMap.a = true;
-                    jvgVar = linkedHashMap;
-                }
-            }
-            jvgVar.b();
-            if (!jvgVar2.isEmpty()) {
-                jvgVar.putAll(jvgVar2);
-            }
+import java.util.Iterator;
+public final class wvg extends mtg {
+    public final transient fwg c;
+    public final transient zvg d;
+
+    public wvg(fwg fwgVar, zvg zvgVar) {
+        this.c = fwgVar;
+        this.d = zvgVar;
+    }
+
+    @Override
+    public final int c(Object[] objArr) {
+        return this.d.c(objArr);
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (this.c.get(obj) != null) {
+            return true;
         }
-        return jvgVar;
+        return false;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.d.listIterator(0);
+    }
+
+    @Override
+    public final tsg k() {
+        return this.d;
+    }
+
+    @Override
+    public final int size() {
+        return this.c.h;
     }
 }

@@ -1,54 +1,35 @@
 package defpackage;
+public final class ae7 implements yjf {
+    public final byte a;
+    public final gg7 b;
 
-import android.content.Context;
-public final class ae7 extends pd2 {
-    public int Ye;
-    public int Ze;
-    public int af;
-    public final be7 bf;
-
-    public ae7(be7 be7Var, Context context, int i, ule uleVar) {
-        super(context, i, true, null, uleVar);
-        this.bf = be7Var;
-        this.Ye = Integer.MAX_VALUE;
-        this.Ze = Integer.MAX_VALUE;
-        this.af = -1;
+    public ae7(gg7 gg7Var, byte b) {
+        this.a = b;
+        this.b = gg7Var;
     }
 
     @Override
-    public final boolean isPressed() {
-        return false;
-    }
-
-    @Override
-    public final jza m3() {
-        return jza.d(1, this, this.bf.I);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int j1;
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.Vb.x0 && i2 != 0 && this.Ye != Integer.MAX_VALUE && i4 != 0 && this.Ze != Integer.MAX_VALUE) {
-            int i5 = this.af;
-            int i6 = 0;
-            if (getMessageObject() == null) {
-                j1 = 0;
-            } else {
-                j1 = getMessageObject().j1();
-            }
-            if (i5 == j1) {
-                if (!this.bf.D0) {
-                    setTranslationY(-(i2 - this.Ye));
-                    animate().translationY(0.0f).setDuration(320L).setInterpolator(i63.h).start();
+    public final void a(Object obj) {
+        byte b = this.a;
+        gg7 gg7Var = this.b;
+        switch (b) {
+            case 0:
+                cld cldVar = (cld) obj;
+                if (gg7Var.f5 != cldVar) {
+                    gg7Var.f5 = cldVar;
+                    if (cldVar != null) {
+                        en.g(gg7Var.currentAccount).f(gg7Var.f5.documents);
+                    }
+                    gg7Var.getNotificationCenter().k(224, new Object[0]);
                 }
-                this.Ye = getTop();
-                this.Ze = getBottom();
-                if (getMessageObject() != null) {
-                    i6 = getMessageObject().j1();
-                }
-                this.af = i6;
-            }
+                gg7Var.e5 = false;
+                return;
+            case 1:
+                pm.h3(new a27(gg7Var, (ijd) obj, (byte) 15));
+                return;
+            default:
+                pm.h3(new tb7(gg7Var, (rfd) obj, (byte) 1));
+                return;
         }
     }
 }

@@ -1,19 +1,14 @@
 package defpackage;
-public final class l80 implements s08 {
+public final class l80 implements lw7 {
     public static final l80 a = new Object();
-    public static final lf4 b = lf4.c("processName");
-    public static final lf4 c = lf4.c("pid");
-    public static final lf4 d = lf4.c("importance");
-    public static final lf4 e = lf4.c("defaultProcess");
+    public static final hd4 b = hd4.c("rolloutId");
+    public static final hd4 c = hd4.c("variantId");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        n13 n13Var = (n13) obj;
-        t08 t08Var = (t08) obj2;
-        t08Var.a(b, ((fb0) n13Var).a);
-        fb0 fb0Var = (fb0) n13Var;
-        t08Var.e(c, fb0Var.b);
-        t08Var.e(d, fb0Var.c);
-        t08Var.d(e, fb0Var.d);
+        c03 c03Var = (c03) obj;
+        mw7 mw7Var = (mw7) obj2;
+        mw7Var.a(b, ((gb0) c03Var).a);
+        mw7Var.a(c, ((gb0) c03Var).b);
     }
 }

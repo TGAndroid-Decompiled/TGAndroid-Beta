@@ -1,25 +1,22 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class hrd extends TLMethod {
-    public n5c password;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return c8d.a(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "auth.checkPassword";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-779399914);
-        this.password.serializeToStream(outputSerializedData);
+public abstract class hrd extends TLObject {
+    public static hrd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -2097560905) {
+            if (i != 1024677616) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.messages = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (hrd) TLObject.TLdeserialize("payments.StarGiftOnchainSalePayload", tLObject, inputSerializedData, i, z);
     }
 }

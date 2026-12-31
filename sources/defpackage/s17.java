@@ -1,220 +1,132 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.cast.MediaInfo;
-import java.util.Arrays;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class s17 extends c4 {
-    public static final Parcelable.Creator<s17> CREATOR = new img((byte) 15);
-    public MediaInfo a;
-    public int b;
-    public boolean c;
-    public double d;
-    public double e;
-    public double f;
-    public long[] h;
-    public String n;
-    public JSONObject r;
+import android.graphics.Bitmap;
+import android.os.Bundle;
+import android.text.TextUtils;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+public final class s17 implements f27 {
+    public final g27 a;
+    public final fw6 b;
+    public final int c;
 
-    public s17(MediaInfo mediaInfo, int i, boolean z, double d, double d2, double d3, long[] jArr, String str) {
-        this.a = mediaInfo;
-        this.b = i;
-        this.c = z;
-        this.d = d;
-        this.e = d2;
-        this.f = d3;
-        this.h = jArr;
-        this.n = str;
-        if (str != null) {
-            try {
-                this.r = new JSONObject(this.n);
-                return;
-            } catch (JSONException unused) {
-                this.r = null;
-                this.n = null;
-                return;
-            }
-        }
-        this.r = null;
-    }
-
-    public final boolean b(JSONObject jSONObject) {
-        boolean z;
-        long[] jArr;
-        boolean z2;
-        int i;
-        boolean z3 = false;
-        if (jSONObject.has("media")) {
-            this.a = new MediaInfo(jSONObject.getJSONObject("media"));
-            z = true;
-        } else {
-            z = false;
-        }
-        if (jSONObject.has("itemId") && this.b != (i = jSONObject.getInt("itemId"))) {
-            this.b = i;
-            z = true;
-        }
-        if (jSONObject.has("autoplay") && this.c != (z2 = jSONObject.getBoolean("autoplay"))) {
-            this.c = z2;
-            z = true;
-        }
-        double optDouble = jSONObject.optDouble("startTime");
-        if (Double.isNaN(optDouble) != Double.isNaN(this.d) || (!Double.isNaN(optDouble) && Math.abs(optDouble - this.d) > 1.0E-7d)) {
-            this.d = optDouble;
-            z = true;
-        }
-        if (jSONObject.has("playbackDuration")) {
-            double d = jSONObject.getDouble("playbackDuration");
-            if (Math.abs(d - this.e) > 1.0E-7d) {
-                this.e = d;
-                z = true;
-            }
-        }
-        if (jSONObject.has("preloadTime")) {
-            double d2 = jSONObject.getDouble("preloadTime");
-            if (Math.abs(d2 - this.f) > 1.0E-7d) {
-                this.f = d2;
-                z = true;
-            }
-        }
-        if (jSONObject.has("activeTrackIds")) {
-            JSONArray jSONArray = jSONObject.getJSONArray("activeTrackIds");
-            int length = jSONArray.length();
-            jArr = new long[length];
-            for (int i2 = 0; i2 < length; i2++) {
-                jArr[i2] = jSONArray.getLong(i2);
-            }
-            long[] jArr2 = this.h;
-            if (jArr2 != null && jArr2.length == length) {
-                for (int i3 = 0; i3 < length; i3++) {
-                    if (this.h[i3] == jArr[i3]) {
-                    }
-                }
-            }
-            z3 = true;
-            break;
-        } else {
-            jArr = null;
-        }
-        if (z3) {
-            this.h = jArr;
-            z = true;
-        }
-        if (jSONObject.has("customData")) {
-            this.r = jSONObject.getJSONObject("customData");
-            return true;
-        }
-        return z;
-    }
-
-    public final JSONObject d() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            MediaInfo mediaInfo = this.a;
-            if (mediaInfo != null) {
-                jSONObject.put("media", mediaInfo.b());
-            }
-            int i = this.b;
-            if (i != 0) {
-                jSONObject.put("itemId", i);
-            }
-            jSONObject.put("autoplay", this.c);
-            if (!Double.isNaN(this.d)) {
-                jSONObject.put("startTime", this.d);
-            }
-            double d = this.e;
-            if (d != Double.POSITIVE_INFINITY) {
-                jSONObject.put("playbackDuration", d);
-            }
-            jSONObject.put("preloadTime", this.f);
-            if (this.h != null) {
-                JSONArray jSONArray = new JSONArray();
-                for (long j : this.h) {
-                    jSONArray.put(j);
-                }
-                jSONObject.put("activeTrackIds", jSONArray);
-            }
-            JSONObject jSONObject2 = this.r;
-            if (jSONObject2 != null) {
-                jSONObject.put("customData", jSONObject2);
-            }
-        } catch (JSONException unused) {
-        }
-        return jSONObject;
-    }
-
-    public final boolean equals(Object obj) {
-        boolean z;
-        boolean z2;
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof s17)) {
-            return false;
-        }
-        s17 s17Var = (s17) obj;
-        JSONObject jSONObject = this.r;
-        if (jSONObject != null) {
-            z = false;
-        } else {
-            z = true;
-        }
-        JSONObject jSONObject2 = s17Var.r;
-        if (jSONObject2 != null) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        if (z != z2) {
-            return false;
-        }
-        if ((jSONObject == null || jSONObject2 == null || x36.a(jSONObject, jSONObject2)) && hf1.d(this.a, s17Var.a) && this.b == s17Var.b && this.c == s17Var.c && (((Double.isNaN(this.d) && Double.isNaN(s17Var.d)) || this.d == s17Var.d) && this.e == s17Var.e && this.f == s17Var.f && Arrays.equals(this.h, s17Var.h))) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), Boolean.valueOf(this.c), Double.valueOf(this.d), Double.valueOf(this.e), Double.valueOf(this.f), Integer.valueOf(Arrays.hashCode(this.h)), String.valueOf(this.r)});
+    public s17(g27 g27Var, fw6 fw6Var, int i) {
+        this.a = g27Var;
+        this.b = fw6Var;
+        this.c = i;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        String jSONObject;
-        JSONObject jSONObject2 = this.r;
-        if (jSONObject2 == null) {
-            jSONObject = null;
-        } else {
-            jSONObject = jSONObject2.toString();
+    public final void a(l07 l07Var) {
+        byte[] bArr;
+        int i;
+        fw6 fw6Var = this.b;
+        if (TextUtils.isEmpty(fw6Var.a)) {
+            log.g("MediaSessionLegacyStub", "onAddQueueItem(): Media ID shouldn't be empty");
+            return;
         }
-        this.n = jSONObject;
-        int r = n0i.r(parcel, 20293);
-        n0i.k(parcel, 2, this.a, i);
-        int i2 = this.b;
-        n0i.q(parcel, 3, 4);
-        parcel.writeInt(i2);
-        boolean z = this.c;
-        n0i.q(parcel, 4, 4);
-        parcel.writeInt(z ? 1 : 0);
-        double d = this.d;
-        n0i.q(parcel, 5, 8);
-        parcel.writeDouble(d);
-        double d2 = this.e;
-        n0i.q(parcel, 6, 8);
-        parcel.writeDouble(d2);
-        double d3 = this.f;
-        n0i.q(parcel, 7, 8);
-        parcel.writeDouble(d3);
-        n0i.j(parcel, 8, this.h);
-        n0i.l(parcel, 9, this.n);
-        n0i.s(parcel, r);
-    }
-
-    public s17(JSONObject jSONObject) {
-        this(null, 0, true, Double.NaN, Double.POSITIVE_INFINITY, 0.0d, null, null);
-        b(jSONObject);
+        int i2 = b66.a;
+        String str = fw6Var.a;
+        lw6 lw6Var = new lw6();
+        ow6 ow6Var = new ow6();
+        List list = Collections.EMPTY_LIST;
+        mp4 mp4Var = vr5.b;
+        wd9 wd9Var = wd9.e;
+        qw6 qw6Var = new qw6();
+        tw6 tw6Var = tw6.d;
+        if (str == null) {
+            str = "";
+        }
+        String str2 = str;
+        oh2 oh2Var = new oh2((byte) 29, false);
+        oh2Var.b = fw6Var.r;
+        tw6 tw6Var2 = new tw6(oh2Var);
+        CharSequence charSequence = fw6Var.b;
+        cx6 cx6Var = new cx6();
+        cx6Var.f = fw6Var.c;
+        cx6Var.g = fw6Var.d;
+        cx6Var.n = fw6Var.h;
+        Bundle bundle = null;
+        cx6Var.i = b66.c(null);
+        Bitmap bitmap = fw6Var.e;
+        if (bitmap == null) {
+            bArr = null;
+        } else {
+            if (fw6Var.f == null) {
+                try {
+                    ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+                    bitmap.compress(Bitmap.CompressFormat.PNG, 0, byteArrayOutputStream);
+                    fw6Var.f = byteArrayOutputStream.toByteArray();
+                    byteArrayOutputStream.close();
+                } catch (IOException e) {
+                    log.h("MediaDescriptionCompat", "Failed to compress MediaDescriptionCompat artwork", e);
+                }
+            }
+            bArr = fw6Var.f;
+        }
+        if (bArr != null) {
+            cx6Var.b(bArr, 3);
+        }
+        Bundle bundle2 = fw6Var.n;
+        if (bundle2 != null) {
+            bundle = new Bundle(bundle2);
+        }
+        boolean z = true;
+        if (bundle != null && bundle.containsKey("android.media.extra.BT_FOLDER_TYPE")) {
+            long j = bundle.getLong("android.media.extra.BT_FOLDER_TYPE");
+            if (j != 0) {
+                if (j == 1) {
+                    i = 1;
+                } else if (j == 2) {
+                    i = 2;
+                } else if (j == 3) {
+                    i = 3;
+                } else if (j == 4) {
+                    i = 4;
+                } else if (j == 5) {
+                    i = 5;
+                } else if (j == 6) {
+                    i = 6;
+                }
+                cx6Var.q = Integer.valueOf(i);
+                bundle.remove("android.media.extra.BT_FOLDER_TYPE");
+            }
+            i = 0;
+            cx6Var.q = Integer.valueOf(i);
+            bundle.remove("android.media.extra.BT_FOLDER_TYPE");
+        }
+        cx6Var.r = Boolean.FALSE;
+        if (bundle != null && bundle.containsKey("androidx.media3.session.EXTRAS_KEY_MEDIA_TYPE_COMPAT")) {
+            cx6Var.I = Integer.valueOf((int) bundle.getLong("androidx.media3.session.EXTRAS_KEY_MEDIA_TYPE_COMPAT"));
+            bundle.remove("androidx.media3.session.EXTRAS_KEY_MEDIA_TYPE_COMPAT");
+        }
+        if (bundle != null && bundle.containsKey("androidx.media.utils.extras.CUSTOM_BROWSER_ACTION_ID_LIST")) {
+            ArrayList<String> stringArrayList = bundle.getStringArrayList("androidx.media.utils.extras.CUSTOM_BROWSER_ACTION_ID_LIST");
+            stringArrayList.getClass();
+            cx6Var.K = vr5.q(vr5.q(stringArrayList));
+        }
+        if (bundle != null && bundle.containsKey("androidx.media3.mediadescriptioncompat.title")) {
+            cx6Var.a = bundle.getCharSequence("androidx.media3.mediadescriptioncompat.title");
+            cx6Var.e = charSequence;
+            bundle.remove("androidx.media3.mediadescriptioncompat.title");
+        } else {
+            cx6Var.a = charSequence;
+        }
+        if (bundle != null && !bundle.isEmpty()) {
+            cx6Var.J = bundle;
+        }
+        cx6Var.s = Boolean.TRUE;
+        ex6 ex6Var = new ex6(cx6Var);
+        if (ow6Var.b != null && ow6Var.a == null) {
+            z = false;
+        }
+        a7i.q(z);
+        ww6 ww6Var = new ww6(str2, new mw6(lw6Var), null, new rw6(qw6Var), ex6Var, tw6Var2);
+        g27 g27Var = this.a;
+        ib6 k = g27Var.j.k(l07Var, vr5.u(ww6Var));
+        k.b(new kv4(k, new yq(g27Var, l07Var, this.c), (byte) 0), new xe2(g27Var, (byte) 3));
     }
 }

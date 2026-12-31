@@ -1,23 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class xmd extends TLMethod {
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
-    }
-
+public final class xmd extends vmd {
     @Override
     public final String getName() {
-        return "account.declinePasswordReset";
+        return "messages.favedStickersNotModified";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1284770294);
+        outputSerializedData.writeInt32(-1634752813);
     }
 }

@@ -1,21 +1,22 @@
 package defpackage;
-
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
 public abstract class o3i {
-    public static void a(Status status, Object obj, TaskCompletionSource taskCompletionSource) {
-        if (status.b()) {
-            taskCompletionSource.setResult(obj);
-        } else {
-            taskCompletionSource.setException(rsg.a(status));
+    public static float a(float f, float f2, float f3) {
+        if (f < f2) {
+            return f2;
         }
+        if (f > f3) {
+            return f3;
+        }
+        return f;
     }
 
-    public static void b(Status status, Object obj, TaskCompletionSource taskCompletionSource) {
-        if (status.b()) {
-            taskCompletionSource.trySetResult(obj);
-        } else {
-            taskCompletionSource.trySetException(rsg.a(status));
+    public static int b(int i, int i2, int i3) {
+        if (i < i2) {
+            return i2;
         }
+        if (i > i3) {
+            return i3;
+        }
+        return i;
     }
 }

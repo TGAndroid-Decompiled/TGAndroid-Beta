@@ -1,32 +1,23 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class vld extends TLObject {
-    private int flags;
-    public boolean has_balance;
-    public String url;
+public abstract class vld extends TLObject {
+    public ArrayList<iqb> chats = new ArrayList<>();
+    public int count;
 
-    @Override
-    public final String getName() {
-        return "wallet.existingBalance";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.has_balance = TLObject.hasFlag(readInt32, 1);
-        this.url = inputSerializedData.readString(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1108800883);
-        int flag = TLObject.setFlag(this.flags, 1, this.has_balance);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeString(this.url);
+    public static vld a(InputSerializedData inputSerializedData, int i, boolean z) {
+        vld vldVar;
+        if (i != -1663561404) {
+            if (i != 1694474197) {
+                vldVar = null;
+            } else {
+                vldVar = new vld();
+            }
+        } else {
+            vldVar = new vld();
+        }
+        return (vld) TLObject.TLdeserialize("messages.Chats", vldVar, inputSerializedData, i, z);
     }
 }

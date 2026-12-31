@@ -1,102 +1,102 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.View;
-import java.util.WeakHashMap;
-public class o46 {
-    public final View a;
-    public View b;
-    public final ubf c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public final Rect h = new Rect();
-    public final fm1 i;
-    public final fc5 j;
-    public int k;
-    public int l;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class o46 implements Runnable {
+    public final LaunchActivity a;
+    public final e b;
+    public final int c;
+    public final s8d d;
+    public final ild e;
+    public final AtomicBoolean f;
+    public final String h;
+    public final boolean n;
+    public final boolean r;
+    public final boolean s;
+    public final boolean w;
 
-    public o46(View view, boolean z, ubf ubfVar) {
-        fm1 fm1Var = new fm1(this, (byte) 7);
-        this.i = fm1Var;
-        fc5 fc5Var = new fc5(this, (byte) 1);
-        this.j = fc5Var;
-        this.a = view;
-        this.c = ubfVar;
-        this.b = view;
-        if (view.isAttachedToWindow()) {
-            view.getViewTreeObserver().addOnGlobalLayoutListener(fc5Var);
-            view.addOnLayoutChangeListener(fm1Var);
-        }
-        view.addOnAttachStateChangeListener(new n46(this, z, view));
+    public o46(LaunchActivity launchActivity, e eVar, int i, s8d s8dVar, ild ildVar, AtomicBoolean atomicBoolean, String str, boolean z, boolean z2, boolean z3, boolean z4) {
+        this.a = launchActivity;
+        this.b = eVar;
+        this.c = i;
+        this.d = s8dVar;
+        this.e = ildVar;
+        this.f = atomicBoolean;
+        this.h = str;
+        this.n = z;
+        this.r = z2;
+        this.s = z3;
+        this.w = z4;
     }
 
-    public final void a() {
-        if (this.e) {
-            if (this.l >= nm.M(20.0f) + nm.n) {
-                this.e = false;
-            } else {
-                return;
-            }
-        }
-        ubf ubfVar = this.c;
-        if (ubfVar != null) {
-            ubfVar.a(Integer.valueOf(this.l));
-        }
-    }
-
-    public void b(boolean z) {
-        this.d = z;
-        d();
-    }
-
-    public final boolean c() {
-        if (this.l <= nm.M(20.0f) + nm.n && !this.e) {
-            return false;
-        }
-        return true;
-    }
-
-    public final void d() {
-        int height;
-        if (!this.d) {
-            boolean z = this.f;
-            boolean z2 = false;
-            View view = this.a;
-            if (z) {
-                View view2 = this.b;
-                if (view2 != null) {
-                    view = view2;
+    @Override
+    public final void run() {
+        mkb mkbVar;
+        String a0;
+        String str = LaunchActivity.I1;
+        e eVar = this.b;
+        if (eVar != null && LaunchActivity.K1) {
+            LaunchActivity launchActivity = this.a;
+            if (!launchActivity.isFinishing() && !launchActivity.isDestroyed()) {
+                s8d s8dVar = this.d;
+                long j = s8dVar.id;
+                ild ildVar = this.e;
+                jlb jlbVar = ildVar.app;
+                boolean z = this.f.get();
+                int i = this.c;
+                String str2 = this.h;
+                boolean z2 = this.n;
+                boolean z3 = this.r;
+                m8g b = m8g.b(i, j, j, null, null, 3, 0, 0L, jlbVar, z, str2, s8dVar, 0, z2, z3);
+                if (launchActivity.P() == null || launchActivity.P().m(b) == null) {
+                    i9i.c(launchActivity.S, s8dVar.id);
+                    cy0 cy0Var = new cy0(launchActivity, eVar.getResourceProvider());
+                    ux0 ux0Var = cy0Var.H;
+                    if (ux0Var != null) {
+                        ux0Var.setWasOpenedByLinkIntent(this.s);
+                    }
+                    cy0Var.B(!z2);
+                    if (z3) {
+                        cy0Var.C(true, false, cy0Var.j0);
+                    }
+                    cy0Var.F0 = false;
+                    cy0Var.p0 = launchActivity;
+                    cy0Var.x(eVar, b);
+                    cy0Var.show();
+                    if (ildVar.inactive || this.w) {
+                        s8d b2 = gg7.w1(cy0Var.L).b2(Long.valueOf(cy0Var.M));
+                        ArrayList<mkb> arrayList = cw6.e0(cy0Var.L).b.bots;
+                        int size = arrayList.size();
+                        int i2 = 0;
+                        while (true) {
+                            if (i2 < size) {
+                                mkb mkbVar2 = arrayList.get(i2);
+                                i2++;
+                                mkbVar = mkbVar2;
+                                if (mkbVar.bot_id == cy0Var.M) {
+                                    break;
+                                }
+                            } else {
+                                mkbVar = null;
+                                break;
+                            }
+                        }
+                        if (mkbVar != null) {
+                            if (mkbVar.show_in_side_menu) {
+                                if (mkbVar.show_in_attach_menu) {
+                                    a0 = rf6.a0(null, null, 2131753093, b2.first_name);
+                                } else {
+                                    a0 = rf6.a0(null, null, 2131753092, b2.first_name);
+                                }
+                            } else {
+                                a0 = rf6.a0(null, null, 2131753094, b2.first_name);
+                            }
+                            pm.i3(new e20(cy0Var, a0, (byte) 25), 200L);
+                        }
+                    }
                 }
-                WeakHashMap weakHashMap = cif.a;
-                b4g a = vhf.a(view);
-                if (a != null) {
-                    height = a.a.f(8).d;
-                } else {
-                    height = 0;
-                }
-                this.l = height;
-            } else {
-                Rect rect = this.h;
-                view.getWindowVisibleDisplayFrame(rect);
-                View view3 = this.b;
-                if (view3 != null) {
-                    view = view3;
-                }
-                height = view.getHeight() - rect.bottom;
-                this.l = height;
-            }
-            if (this.g) {
-                height = Math.max(0, height - nm.n);
-                this.l = height;
-            }
-            if (this.k != height) {
-                z2 = true;
-            }
-            this.k = height;
-            if (z2) {
-                a();
             }
         }
     }

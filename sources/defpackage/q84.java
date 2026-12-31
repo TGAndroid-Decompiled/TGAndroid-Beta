@@ -1,16 +1,13 @@
 package defpackage;
-public enum q84 implements e08 {
-    EVENT_TYPE_UNKNOWN(0),
-    SESSION_START(1);
-    
-    public final boolean a;
+public final class q84 {
+    public final i8f a;
+    public final int[] b;
 
-    q84(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final int a() {
-        return this.a ? 1 : 0;
+    public q84(i8f i8fVar, int... iArr) {
+        if (iArr.length == 0) {
+            log.e("ETSDefinition", "Empty tracks are not allowed", new IllegalArgumentException());
+        }
+        this.a = i8fVar;
+        this.b = iArr;
     }
 }

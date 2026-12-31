@@ -1,15 +1,17 @@
 package defpackage;
-public abstract class cwg {
-    public static final wvg a;
-    public static final wvg b;
+public final class cwg implements lw7 {
+    public static final cwg a = new Object();
 
     static {
-        wvg wvgVar = null;
-        try {
-            wvgVar = (wvg) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        emg.o(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, new tkg(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
         }
-        a = wvgVar;
-        b = new Object();
+        throw new ClassCastException();
     }
 }

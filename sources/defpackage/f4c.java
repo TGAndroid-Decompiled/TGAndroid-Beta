@@ -2,26 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class f4c extends TLObject {
-    public String text;
-    public String url;
+public final class f4c extends d4c {
+    public nub payment_token;
 
     @Override
     public final String getName() {
-        return "inlineBotWebView";
+        return "inputPaymentCredentialsGooglePay";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.text = inputSerializedData.readString(z);
-        this.url = inputSerializedData.readString(z);
+        this.payment_token = nub.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1250781739);
-        outputSerializedData.writeString(this.text);
-        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeInt32(-1966921727);
+        this.payment_token.serializeToStream(outputSerializedData);
     }
 }

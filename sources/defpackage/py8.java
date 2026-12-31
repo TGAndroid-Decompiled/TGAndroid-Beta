@@ -1,43 +1,31 @@
 package defpackage;
-public final class py8 {
-    public final String a;
-    public final int b;
+public final class py8 implements Runnable {
+    public final byte a;
+    public final cz8 b;
     public final int c;
-    public final boolean d;
 
-    public py8(int i, int i2, String str, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
+    public py8(cz8 cz8Var, int i, byte b) {
+        this.a = b;
+        this.b = cz8Var;
+        this.c = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof py8) {
-                py8 py8Var = (py8) obj;
-                if (!this.a.equals(py8Var.a) || this.b != py8Var.b || this.c != py8Var.c || this.d != py8Var.d) {
-                    return false;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        cz8 cz8Var = this.b;
+        switch (b) {
+            case 0:
+                cz8Var.f.scrollBy(0, i);
+                return;
+            default:
+                za zaVar = cz8Var.f;
+                if (zaVar != null) {
+                    zaVar.setSpanCount(i);
+                    return;
                 }
-                return true;
-            }
-            return false;
+                return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i;
-        int hashCode = ((((this.a.hashCode() * 31) + this.b) * 31) + this.c) * 31;
-        if (this.d) {
-            i = 1231;
-        } else {
-            i = 1237;
-        }
-        return hashCode + i;
-    }
-
-    public final String toString() {
-        return "ProcessDetails(processName=" + this.a + ", pid=" + this.b + ", importance=" + this.c + ", isDefaultProcess=" + this.d + ')';
     }
 }

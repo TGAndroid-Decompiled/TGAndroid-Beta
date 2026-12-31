@@ -1,45 +1,27 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class gfd extends TLObject {
-    public ArrayList<bxb> chats;
-    public int count;
-    private int flags;
-    public String next_offset;
-    public ArrayList<cic> reactions;
-    public ArrayList<k2d> users;
+    public int expires;
+    public String nonce;
 
     @Override
     public final String getName() {
-        return "messages.messageReactionsList";
+        return "account.simBindNonce";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.count = inputSerializedData.readInt32(z);
-        this.reactions = Vector.deserialize(inputSerializedData, new nfe((byte) 20), z);
-        this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
-        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.next_offset = inputSerializedData.readString(z);
-        }
+        this.nonce = inputSerializedData.readString(z);
+        this.expires = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(834488621);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeInt32(this.count);
-        Vector.serialize(outputSerializedData, this.reactions);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.next_offset);
-        }
+        outputSerializedData.writeInt32(-531519848);
+        outputSerializedData.writeString(this.nonce);
+        outputSerializedData.writeInt32(this.expires);
     }
 }

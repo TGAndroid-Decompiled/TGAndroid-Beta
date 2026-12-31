@@ -1,20 +1,70 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class x56 extends c4 {
-    public static final Parcelable.Creator<x56> CREATOR = new o4h((byte) 3);
-    public String a;
-    public String b;
-    public ArrayList c;
+import java.util.logging.Logger;
+public final class x56 {
+    public final Object a;
+    public final Object b;
+    public volatile Object c;
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.l(parcel, 2, this.a);
-        n0i.l(parcel, 3, this.b);
-        n0i.p(parcel, 4, this.c);
-        n0i.s(parcel, r);
+    public x56(Class cls, byte b) {
+        switch (b) {
+            case 3:
+                this.b = new Object();
+                this.a = cls.getName();
+                return;
+            default:
+                this.b = new Object();
+                this.a = cls.getName();
+                return;
+        }
+    }
+
+    public final Logger a() {
+        Logger logger = (Logger) this.c;
+        if (logger != null) {
+            return logger;
+        }
+        synchronized (this.b) {
+            Logger logger2 = (Logger) this.c;
+            if (logger2 != null) {
+                return logger2;
+            }
+            Logger logger3 = Logger.getLogger((String) this.a);
+            this.c = logger3;
+            return logger3;
+        }
+    }
+
+    public final synchronized int[] b() {
+        if (((int[]) this.c) == null) {
+            this.c = ((gs8) this.a).b(this);
+        }
+        return (int[]) this.c;
+    }
+
+    public final Logger c() {
+        Logger logger = (Logger) this.c;
+        if (logger != null) {
+            return logger;
+        }
+        synchronized (((ta1) this.b)) {
+            Logger logger2 = (Logger) this.c;
+            if (logger2 != null) {
+                return logger2;
+            }
+            Logger logger3 = Logger.getLogger((String) this.a);
+            this.c = logger3;
+            return logger3;
+        }
+    }
+
+    public x56(String str, fx6 fx6Var, hu4 hu4Var, cy2 cy2Var) {
+        this.a = str;
+        this.b = new Object();
+    }
+
+    public x56(int[] iArr, gs8 gs8Var) {
+        this.b = iArr;
+        this.a = gs8Var;
     }
 }

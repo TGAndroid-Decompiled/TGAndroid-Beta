@@ -1,66 +1,44 @@
 package defpackage;
 
-import android.opengl.GLES20;
-public class qe0 {
-    public int a;
-    public int b;
-    public int c;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+public final class qe0 extends bz5 {
+    public static final long n = jy.a.objectFieldOffset(qe0.class.getDeclaredField("_disposer$volatile"));
+    private volatile Object _disposer$volatile;
+    public final xb1 e;
+    public er3 f;
+    public final se0 h;
 
-    public qe0(String str, String str2) {
-        int n = hy9.n(35633, str);
-        this.b = n;
-        int n2 = hy9.n(35632, str2);
-        this.c = n2;
-        int m = hy9.m(n, n2);
-        this.a = m;
-        int glGetUniformLocation = GLES20.glGetUniformLocation(m, "sTexture");
-        GLES20.glUseProgram(m);
-        GLES20.glUniform1i(glGetUniformLocation, 0);
+    public qe0(se0 se0Var, xb1 xb1Var) {
+        this.h = se0Var;
+        this.e = xb1Var;
     }
 
-    public static qe0 a(int i, byte[] bArr) {
-        ?? obj = new Object();
-        obj.a = bArr;
-        obj.b = Math.min(i, bArr.length);
-        if (obj.b() == -1590787827) {
-            obj.c();
-            obj.b();
-            int b = obj.b();
-            if (!obj.d && b > 0) {
-                int b2 = obj.b();
-                obj.c();
-                int b3 = obj.b();
-                obj.b();
-                if (!obj.d && b2 >= 0) {
-                    long j = obj.c + b2;
-                    if (j <= i) {
-                        int i2 = (int) j;
-                        return new qe0(b3, i2, i - i2);
-                    }
-                    return null;
+    @Override
+    public final void l(Throwable th) {
+        xb1 xb1Var = this.e;
+        if (th != null) {
+            xt2 E = xb1Var.E(new fq2(th, false), null);
+            if (E != null) {
+                xb1Var.e(E);
+                re0 re0Var = (re0) jy.a.getObjectVolatile(this, n);
+                if (re0Var != null) {
+                    re0Var.b();
+                    return;
                 }
-                return null;
+                return;
             }
-            return null;
+            return;
         }
-        return null;
-    }
-
-    public final void b() {
-        GLES20.glDeleteProgram(this.a);
-        GLES20.glDeleteShader(this.b);
-        GLES20.glDeleteShader(this.c);
-    }
-
-    public qe0(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-    }
-
-    public qe0() {
-        this.a = 0;
-        this.b = 0;
-        this.c = 0;
+        AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = se0.b;
+        se0 se0Var = this.h;
+        if (atomicIntegerFieldUpdater.decrementAndGet(se0Var) == 0) {
+            mf3[] mf3VarArr = se0Var.a;
+            ArrayList arrayList = new ArrayList(mf3VarArr.length);
+            for (mf3 mf3Var : mf3VarArr) {
+                arrayList.add(mf3Var.getCompleted());
+            }
+            xb1Var.resumeWith(arrayList);
+        }
     }
 }

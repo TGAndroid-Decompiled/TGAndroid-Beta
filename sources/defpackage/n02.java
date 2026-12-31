@@ -2,74 +2,85 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-public class n02 extends lc9 {
-    public final sn H;
-    public final k02 I;
-    public l02 r;
-    public m02 s;
-    public final byte w;
-    public boolean x;
-    public Drawable y;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.view.View;
+public final class n02 extends View {
+    public final byte a;
+    public final s12 b;
 
-    public n02(Context context, int i) {
+    public n02(s12 s12Var, Context context, byte b) {
         super(context);
-        this.H = new sn(this, 0L, 320L, i63.h);
-        this.I = new k02(this, (byte) 0);
-        this.w = i;
-    }
-
-    public l02 getCurrentState() {
-        return this.r;
-    }
-
-    public final void j(defpackage.l02 r12, boolean r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.n02.j(l02, boolean):void");
+        this.a = b;
+        this.b = s12Var;
     }
 
     @Override
-    public void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float e = this.H.e(this.x);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        if (e < 1.0f) {
-            if (e > 0.0f) {
-                canvas2 = canvas;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - e) * 255.0f), 31);
-            } else {
-                canvas2 = canvas;
-                canvas2.save();
-            }
-            float z = sh4.z(1.0f, e, 0.6f, 0.4f);
-            canvas2.scale(z, z, width, height);
-            super.onDraw(canvas);
-            canvas2.restore();
-        } else {
-            canvas2 = canvas;
-        }
-        if (e > 0.0f) {
-            Drawable drawable = this.y;
-            if (drawable == null) {
-                drawable = getContext().getResources().getDrawable(2131232131).mutate();
-                this.y = drawable;
-            }
-            int intrinsicWidth = drawable.getIntrinsicWidth() / 2;
-            int intrinsicHeight = this.y.getIntrinsicHeight() / 2;
-            int i = (int) width;
-            int i2 = (int) height;
-            this.y.setBounds(i - intrinsicWidth, i2 - intrinsicHeight, i + intrinsicWidth, i2 + intrinsicHeight);
-            this.y.setColorFilter(getColorFilter());
-            this.y.setAlpha((int) (255.0f * e));
-            canvas2.save();
-            float f = (e * 0.6f) + 0.4f;
-            canvas2.scale(f, f, width, height);
-            this.y.draw(canvas2);
-            canvas2.restore();
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                super.draw(canvas);
+                s12 s12Var = this.b;
+                p35 p35Var = s12Var.f1;
+                if (p35Var != null) {
+                    canvas.save();
+                    canvas.translate(-getLeft(), -getTop());
+                    s12Var.e4.a(canvas, s12Var.i3);
+                    canvas.translate(getLeft(), getTop());
+                    p35Var.draw(canvas);
+                    s12Var.g1.draw(canvas);
+                    canvas.restore();
+                    return;
+                }
+                return;
+            default:
+                super.draw(canvas);
+                return;
         }
     }
 
-    public n02(Context context) {
-        this(context, 32);
+    @Override
+    public final boolean hasOverlappingRendering() {
+        switch (this.a) {
+            case 0:
+                return false;
+            default:
+                return super.hasOverlappingRendering();
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                s12 s12Var = this.b;
+                String format = String.format("%d", Integer.valueOf(Math.max(1, s12Var.K1.getSelectedItemsCount())));
+                TextPaint textPaint = s12Var.V1;
+                int ceil = (int) Math.ceil(textPaint.measureText(format));
+                int max = Math.max(pm.M(16.0f) + ceil, pm.M(24.0f));
+                int measuredWidth = getMeasuredWidth() / 2;
+                int i = ave.w5;
+                wue wueVar = s12Var.a;
+                int u0 = ave.u0(i, wueVar);
+                textPaint.setColor(en2.p(u0, (int) (((s12Var.h2 * 0.42d) + 0.58d) * Color.alpha(u0))));
+                Paint paint = s12Var.X1;
+                paint.setColor(ave.u0(ave.b5, wueVar));
+                RectF rectF = s12Var.W1;
+                int i2 = max / 2;
+                int i3 = measuredWidth - i2;
+                int i4 = i2 + measuredWidth;
+                rectF.set(i3, 0.0f, i4, getMeasuredHeight());
+                canvas.drawRoundRect(rectF, pm.M(12.0f), pm.M(12.0f), paint);
+                paint.setColor(ave.u0(ave.Q9, wueVar));
+                rectF.set(pm.M(2.0f) + i3, pm.M(2.0f), i4 - pm.M(2.0f), getMeasuredHeight() - pm.M(2.0f));
+                canvas.drawRoundRect(rectF, pm.M(10.0f), pm.M(10.0f), paint);
+                canvas.drawText(format, measuredWidth - (ceil / 2), pm.M(16.2f), textPaint);
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
     }
 }

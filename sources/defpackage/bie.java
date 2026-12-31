@@ -1,18 +1,35 @@
 package defpackage;
 
-import java.io.File;
-public final class bie {
-    public final File a;
-    public long b;
-    public long c;
-    public boolean d;
-    public boolean e;
-    public g6c f;
-    public b6c g;
-    public byte[] h;
-    public byte[] i;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class bie extends TLMethod {
+    private int flags;
+    public y5c stargift;
+    public byte[] tmp_password;
 
-    public bie(File file) {
-        this.a = file;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-2069218660 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (mrd) TLObject.TLdeserialize("payments.starGiftWithdrawalUrl", tLObject, inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "payments.getStarGiftWithdrawalUrl";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-926252677);
+        outputSerializedData.writeInt32(this.flags);
+        this.stargift.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByteArray(this.tmp_password);
     }
 }

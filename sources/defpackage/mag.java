@@ -1,45 +1,16 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class mag extends kag {
-    public static final mag w = new mag(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient boolean s;
+import android.text.TextPaint;
+import java.util.ArrayList;
+public final class mag {
+    public static final TextPaint b = new TextPaint();
+    public final ArrayList a;
 
-    public mag(int i, Object[] objArr) {
-        super((byte) 1);
-        this.r = objArr;
-        this.s = i;
+    public mag(ArrayList arrayList) {
+        this.a = arrayList;
     }
 
-    @Override
-    public final Object get(int i) {
-        v6i.a(i, this.s ? 1 : 0);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final int l(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        boolean z = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, z ? 1 : 0);
-        return z ? 1 : 0;
-    }
-
-    @Override
-    public final int m() {
-        return this.s ? 1 : 0;
-    }
-
-    @Override
-    public final Object[] o() {
-        return this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s ? 1 : 0;
+    public static defpackage.mag a(java.lang.String r38, defpackage.gpf r39, float r40) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mag.a(java.lang.String, gpf, float):mag");
     }
 }

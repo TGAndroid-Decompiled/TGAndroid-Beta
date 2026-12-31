@@ -1,39 +1,72 @@
 package defpackage;
-public final class mci extends pki {
-    private static final mci zzb;
-    private int zzd;
-    private boolean zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
-    private eei zzi;
-    private int zzj;
-    private boolean zzk;
+public abstract class mci {
+    public static gci a;
 
-    static {
-        ?? pkiVar = new pki();
-        zzb = pkiVar;
-        pki.e(mci.class, pkiVar);
+    public static String a(v61 v61Var) {
+        StringBuilder sb = new StringBuilder(v61Var.size());
+        for (int i = 0; i < v61Var.size(); i++) {
+            byte c = v61Var.c(i);
+            if (c != 34) {
+                if (c != 39) {
+                    if (c != 92) {
+                        switch (c) {
+                            case 7:
+                                sb.append("\\a");
+                                continue;
+                            case 8:
+                                sb.append("\\b");
+                                continue;
+                            case 9:
+                                sb.append("\\t");
+                                continue;
+                            case 10:
+                                sb.append("\\n");
+                                continue;
+                            case 11:
+                                sb.append("\\v");
+                                continue;
+                            case 12:
+                                sb.append("\\f");
+                                continue;
+                            case 13:
+                                sb.append("\\r");
+                                continue;
+                            default:
+                                if (c >= 32 && c <= 126) {
+                                    sb.append((char) c);
+                                    continue;
+                                } else {
+                                    sb.append('\\');
+                                    sb.append((char) (((c >>> 6) & 3) + 48));
+                                    sb.append((char) (((c >>> 3) & 7) + 48));
+                                    sb.append((char) ((c & 7) + 48));
+                                    break;
+                                }
+                                break;
+                        }
+                    } else {
+                        sb.append("\\\\");
+                    }
+                } else {
+                    sb.append("\\'");
+                }
+            } else {
+                sb.append("\\\"");
+            }
+        }
+        return sb.toString();
     }
 
-    @Override
-    public final Object h(int i, pki pkiVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new oki(zzb);
-                }
-                return new pki();
+    public static synchronized bbi b(q9i q9iVar) {
+        bbi bbiVar;
+        synchronized (mci.class) {
+            gci gciVar = a;
+            if (gciVar == null) {
+                gciVar = new gci((byte) 0);
+                a = gciVar;
             }
-            return new mmi(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001ဇ\u0000\u0002᠌\u0001\u0003᠌\u0002\u0004᠌\u0003\u0005ဉ\u0004\u0006᠌\u0005\u0007ဇ\u0006", new Object[]{"zzd", "zze", "zzf", lo7.n, "zzg", d8i.s, "zzh", wki.n, "zzi", "zzj", d5i.s, "zzk"});
+            bbiVar = (bbi) gciVar.c(q9iVar);
         }
-        return (byte) 1;
+        return bbiVar;
     }
 }

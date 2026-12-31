@@ -1,27 +1,8 @@
 package defpackage;
+public abstract class arg {
+    public static final int[] a = {1769172845, 1769172786, 1769172787, 1769172788, 1769172789, 1769172790, 1769172793, 1635148593, 1752589105, 1751479857, 1635135537, 1836069937, 1836069938, 862401121, 862401122, 862417462, 862417718, 862414134, 862414646, 1295275552, 1295270176, 1714714144, 1801741417, 1295275600, 1903435808, 1297305174, 1684175153, 1769172332, 1885955686};
 
-import java.util.concurrent.Executor;
-public final class arg implements Executor {
-    public static final arg a;
-    public static final arg[] b;
-
-    static {
-        ?? r0 = new Enum("INSTANCE", 0);
-        a = r0;
-        b = new arg[]{r0};
-    }
-
-    public static arg[] values() {
-        return (arg[]) b.clone();
-    }
-
-    @Override
-    public final void execute(Runnable runnable) {
-        runnable.run();
-    }
-
-    @Override
-    public final String toString() {
-        return "MoreExecutors.directExecutor()";
+    public static defpackage.zqa a(defpackage.x94 r23, boolean r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.arg.a(x94, boolean):zqa");
     }
 }

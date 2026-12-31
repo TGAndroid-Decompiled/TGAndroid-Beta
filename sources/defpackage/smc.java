@@ -2,31 +2,20 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class smc extends rmc {
-    public int forwards;
-    public int msg_id;
-    public int reactions;
-    public int views;
-
+public final class smc extends pmc {
     @Override
     public final String getName() {
-        return "postInteractionCountersMessage";
+        return "paidReactionPrivacyPeer";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.msg_id = inputSerializedData.readInt32(z);
-        this.views = inputSerializedData.readInt32(z);
-        this.forwards = inputSerializedData.readInt32(z);
-        this.reactions = inputSerializedData.readInt32(z);
+        this.peer = h4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-419066241);
-        outputSerializedData.writeInt32(this.msg_id);
-        outputSerializedData.writeInt32(this.views);
-        outputSerializedData.writeInt32(this.forwards);
-        outputSerializedData.writeInt32(this.reactions);
+        outputSerializedData.writeInt32(-596837136);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

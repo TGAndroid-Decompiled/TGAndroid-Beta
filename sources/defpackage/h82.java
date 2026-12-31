@@ -1,185 +1,49 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Point;
-import android.view.View;
-import org.telegram.ui.ActionBar.a;
-public final class h82 extends View {
+import java.util.concurrent.atomic.AtomicReference;
+public final class h82 implements Runnable {
     public final byte a;
+    public final o82 b;
 
-    public h82(Context context, byte b) {
-        super(context);
+    public h82(o82 o82Var, byte b) {
         this.a = b;
+        this.b = o82Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int i = 0;
-        float f = 0.0f;
-        switch (this.a) {
-            case 15:
-                if (!fj6.a0) {
-                    f = nm.M(20.0f);
+    public final void run() {
+        byte b = this.a;
+        o82 o82Var = this.b;
+        switch (b) {
+            case 0:
+                AtomicReference atomicReference = o82Var.n;
+                kpa kpaVar = (kpa) atomicReference.get();
+                if (kpaVar != null) {
+                    o82Var.removeView(kpaVar);
+                    atomicReference.set(null);
+                    return;
                 }
-                float f2 = f;
-                float measuredHeight = getMeasuredHeight() - 1;
-                int measuredWidth = getMeasuredWidth();
-                if (fj6.a0) {
-                    i = nm.M(20.0f);
-                }
-                canvas.drawLine(f2, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, yle.h0);
                 return;
-            case 16:
-                if (!fj6.a0) {
-                    f = nm.M(20.0f);
-                }
-                float f3 = f;
-                float measuredHeight2 = getMeasuredHeight() - 1;
-                int measuredWidth2 = getMeasuredWidth();
-                if (fj6.a0) {
-                    i = nm.M(20.0f);
-                }
-                canvas.drawLine(f3, measuredHeight2, measuredWidth2 - i, getMeasuredHeight() - 1, yle.h0);
-                return;
-            case 17:
-                if (!fj6.a0) {
-                    f = nm.M(20.0f);
-                }
-                float f4 = f;
-                float measuredHeight3 = getMeasuredHeight() - 1;
-                int measuredWidth3 = getMeasuredWidth();
-                if (fj6.a0) {
-                    i = nm.M(20.0f);
-                }
-                canvas.drawLine(f4, measuredHeight3, measuredWidth3 - i, getMeasuredHeight() - 1, yle.h0);
-                return;
-            case 18:
-                if (!fj6.a0) {
-                    f = nm.M(20.0f);
-                }
-                float f5 = f;
-                float measuredHeight4 = getMeasuredHeight() - 1;
-                int measuredWidth4 = getMeasuredWidth();
-                if (fj6.a0) {
-                    i = nm.M(20.0f);
-                }
-                canvas.drawLine(f5, measuredHeight4, measuredWidth4 - i, getMeasuredHeight() - 1, yle.h0);
-                return;
-            case 28:
-                super.onDraw(canvas);
-                canvas.drawLine(0.0f, nm.M(14.0f), 2.0f, getMeasuredHeight() - nm.M(14.0f), yle.h0);
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        boolean z;
-        float f;
-        float f2 = 8.0f;
-        switch (this.a) {
             case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(6.0f), 1073741824));
-                return;
-            case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (nm.q.y * 0.4f), 1073741824));
-                return;
-            case 3:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(300.0f), 1073741824));
-                return;
-            case 4:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(60.0f), 1073741824));
-                return;
-            case 5:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(52.0f), 1073741824));
-                return;
-            case 6:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(4.0f), 1073741824));
-                return;
-            case 7:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(81.0f), 1073741824));
-                return;
-            case 8:
-                Point point = nm.q;
-                int i3 = point.x;
-                int i4 = point.y;
-                if (i3 < i4) {
-                    z = true;
-                } else {
-                    z = false;
+                AtomicReference atomicReference2 = o82Var.w;
+                kpa kpaVar2 = (kpa) atomicReference2.get();
+                if (kpaVar2 != null) {
+                    o82Var.removeView(kpaVar2);
+                    atomicReference2.set(null);
+                    if (!o82Var.b) {
+                        o82Var.setClipChildren(true);
+                        return;
+                    }
+                    return;
                 }
-                float f3 = i4;
-                if (z) {
-                    f = 0.56f;
-                } else {
-                    f = 0.3f;
-                }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (f3 * f), 1073741824));
                 return;
-            case 9:
-                setMeasuredDimension(View.MeasureSpec.getSize(i), a.getCurrentActionBarHeight());
-                return;
-            case 10:
-                if (og5.t5) {
-                    f2 = 0.0f;
-                }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(f2), 1073741824));
-                return;
-            case 11:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(5.0f), 1073741824));
-                return;
-            case 12:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(16.0f), 1073741824));
-                return;
-            case 13:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(52.0f), 1073741824));
-                return;
-            case 14:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(8.0f), 1073741824));
-                return;
-            case 15:
-            case 16:
-            case 17:
-            case 18:
-            case 28:
             default:
-                super.onMeasure(i, i2);
-                return;
-            case 19:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(12.0f), 1073741824));
-                return;
-            case 20:
-                setMeasuredDimension(View.MeasureSpec.getSize(i), nm.M(36.0f));
-                return;
-            case 21:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(68.0f), 1073741824));
-                return;
-            case 22:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(7.33f), 1073741824));
-                return;
-            case 23:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(16.0f), 1073741824));
-                return;
-            case 24:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(52.0f), 1073741824));
-                return;
-            case 25:
-                super.onMeasure(i, i2);
-                setPivotX(getMeasuredWidth() / 2);
-                setPivotY(getMeasuredHeight());
-                return;
-            case 26:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(52.0f), 1073741824));
-                return;
-            case 27:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(32.0f), 1073741824));
-                return;
-            case 29:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(4.0f), 1073741824));
+                o82Var.n0 = false;
+                o82Var.l0.c(false);
+                if (o82Var.a()) {
+                    o82Var.f();
+                    return;
+                }
                 return;
         }
     }

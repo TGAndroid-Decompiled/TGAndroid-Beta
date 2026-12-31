@@ -1,47 +1,53 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-public final class lm4 {
-    public final int a;
-    public final int b;
-    public final String c;
-    public final byte d;
-    public final sic e;
-    public TLObject f;
-    public jm4 g;
-    public boolean h;
+import java.util.Arrays;
+public final class lm4 extends lfb {
+    public mm4 n;
+    public yz0 o;
 
-    public lm4(int i, int i2, String str) {
-        this.h = true;
-        this.a = i;
-        this.c = str;
-        this.e = null;
-        this.d = i2;
-    }
-
-    public final boolean a() {
-        byte b = this.d;
-        if (b == 0 || b == 1 || b == 2 || b == 3 || b == 5) {
+    @Override
+    public final boolean c(h48 h48Var, long j, xc9 xc9Var) {
+        byte[] bArr = h48Var.a;
+        mm4 mm4Var = this.n;
+        if (mm4Var == null) {
+            mm4 mm4Var2 = new mm4(17, bArr);
+            this.n = mm4Var2;
+            pq4 a = mm4Var2.c(Arrays.copyOfRange(bArr, 9, h48Var.c), null).a();
+            a.r = rj7.n("audio/ogg");
+            xc9Var.b = new qq4(a);
             return true;
         }
-        return false;
-    }
-
-    public final boolean b(lm4 lm4Var) {
-        if (this.d != lm4Var.d) {
-            if (a() && lm4Var.a()) {
-                return true;
+        byte b = bArr[0];
+        if ((b & Byte.MAX_VALUE) == 3) {
+            nw3 b2 = fxh.b(h48Var);
+            mm4 mm4Var3 = new mm4(mm4Var.a, mm4Var.b, mm4Var.c, mm4Var.d, mm4Var.e, mm4Var.g, mm4Var.h, mm4Var.j, b2, mm4Var.l);
+            this.n = mm4Var3;
+            ?? obj = new Object();
+            obj.c = mm4Var3;
+            obj.d = b2;
+            obj.a = -1L;
+            obj.b = -1L;
+            this.o = obj;
+            return true;
+        } else if (b != -1) {
+            return true;
+        } else {
+            yz0 yz0Var = this.o;
+            if (yz0Var != null) {
+                yz0Var.a = j;
+                xc9Var.c = yz0Var;
             }
+            ((qq4) xc9Var.b).getClass();
             return false;
         }
-        return true;
     }
 
-    public lm4(int i, int i2, sic sicVar, int i3) {
-        this.h = true;
-        this.a = i;
-        this.b = i2;
-        this.e = sicVar;
-        this.d = i3;
+    @Override
+    public final void d(boolean z) {
+        super.d(z);
+        if (z) {
+            this.n = null;
+            this.o = null;
+        }
     }
 }

@@ -1,41 +1,26 @@
 package defpackage;
+public final class up8 implements Runnable {
+    public final byte a;
+    public final xp8 b;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
-public final class up8 implements Parcelable {
-    public static final Parcelable.Creator<up8> CREATOR = new y47((byte) 11);
-    public final String a;
-    public final CharSequence b;
-    public final int c;
-    public final Bundle d;
-
-    public up8(Parcel parcel) {
-        String readString = parcel.readString();
-        readString.getClass();
-        this.a = readString;
-        CharSequence charSequence = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(parcel);
-        charSequence.getClass();
-        this.b = charSequence;
-        this.c = parcel.readInt();
-        this.d = parcel.readBundle(c57.class.getClassLoader());
+    public up8(xp8 xp8Var, byte b) {
+        this.a = b;
+        this.b = xp8Var;
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final String toString() {
-        return "Action:mName='" + ((Object) this.b) + ", mIcon=" + this.c + ", mExtras=" + this.d;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
-        TextUtils.writeToParcel(this.b, parcel, i);
-        parcel.writeInt(this.c);
-        parcel.writeBundle(this.d);
+    public final void run() {
+        byte b = this.a;
+        xp8 xp8Var = this.b;
+        switch (b) {
+            case 0:
+                xp8Var.invalidate();
+                return;
+            default:
+                d79 d79Var = xp8Var.L;
+                d79Var.getAnimatedDrawable().J(0, true, false);
+                d79Var.d();
+                return;
+        }
     }
 }

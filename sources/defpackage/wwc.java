@@ -1,14 +1,16 @@
 package defpackage;
 
-import org.telegram.tgnet.OutputSerializedData;
-public final class wwc extends rvc {
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class wwc extends vwc {
     @Override
-    public final String getName() {
-        return "updateContactsReset";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1887741886);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.name = inputSerializedData.readString(z);
+        this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        ?? tLObject = new TLObject();
+        tLObject.permille = readInt32;
+        this.rarity = tLObject;
     }
 }

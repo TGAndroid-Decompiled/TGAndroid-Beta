@@ -4,24 +4,27 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 public final class mzd extends TLMethod {
-    public g8c peer;
-    public int top_msg_id;
+    public k1c file;
+    public String file_name;
+    public String mime_type;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return qcd.a(inputSerializedData, i, z);
+        return TLRPC.Document.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.deleteTopicHistory";
+        return "account.uploadRingtone";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-763269360);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.top_msg_id);
+        outputSerializedData.writeInt32(-2095414366);
+        this.file.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.file_name);
+        outputSerializedData.writeString(this.mime_type);
     }
 }

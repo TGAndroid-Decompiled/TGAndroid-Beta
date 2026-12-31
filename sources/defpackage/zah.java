@@ -1,8 +1,11 @@
 package defpackage;
+
+import java.util.Collections;
+import java.util.Map;
 public abstract class zah {
     public static final int a = 0;
 
     static {
-        System.currentTimeMillis();
+        Map map = Collections.EMPTY_MAP;
     }
 }

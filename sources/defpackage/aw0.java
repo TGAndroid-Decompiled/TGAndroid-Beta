@@ -1,41 +1,60 @@
 package defpackage;
-public final class aw0 implements Runnable {
-    public final byte a;
-    public final hx0 b;
-    public final String c;
 
-    public aw0(hx0 hx0Var, String str, byte b) {
-        this.a = b;
-        this.b = hx0Var;
-        this.c = str;
-    }
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public interface aw0 {
+    void D(boolean z);
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        hx0 hx0Var = this.b;
-        switch (b) {
-            case 0:
-                dx0 dx0Var = hx0Var.a;
-                if (dx0Var != null) {
-                    dx0Var.c(str);
-                    return;
-                }
-                return;
-            default:
-                hx0Var.R = false;
-                hx0Var.T = 0L;
-                hx0Var.a0 = false;
-                hx0Var.b = str;
-                hx0Var.a();
-                dx0 dx0Var2 = hx0Var.a;
-                if (dx0Var2 != null) {
-                    dx0Var2.onResume();
-                    hx0Var.a.loadUrl(str);
-                    return;
-                }
-                return;
-        }
-    }
+    void E(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4, String str2);
+
+    void F(int i);
+
+    void J(int i, boolean z);
+
+    void K(boolean z);
+
+    void M(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4);
+
+    void N(int i);
+
+    void O();
+
+    void P(boolean z);
+
+    void Q(int i, int i2, boolean z);
+
+    void T(boolean z);
+
+    void U(int i);
+
+    void W(boolean z);
+
+    void Y();
+
+    ft0 b0();
+
+    void c();
+
+    void e();
+
+    void i(g2c g2cVar, String str, TLObject tLObject);
+
+    void k();
+
+    void l(TLRPC.Document document);
+
+    void p(String str);
+
+    void q(ArrayList arrayList);
+
+    void r(s8d s8dVar, String str, ArrayList arrayList);
+
+    String s(boolean z, boolean z2);
+
+    boolean u();
+
+    void v(boolean z);
+
+    void z();
 }

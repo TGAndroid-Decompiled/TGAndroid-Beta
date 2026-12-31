@@ -1,37 +1,48 @@
 package defpackage;
 
-import android.view.View;
-import java.io.Serializable;
-public final class pa1 implements sbf, tbf, t18 {
-    public final ab1 a;
+import android.os.SystemClock;
+import android.view.ViewGroup;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+public final class pa1 implements VideoSink {
+    public final byte a;
+    public final ViewGroup b;
 
-    public pa1(ab1 ab1Var) {
-        this.a = ab1Var;
+    public pa1(ViewGroup viewGroup, byte b) {
+        this.a = b;
+        this.b = viewGroup;
     }
 
     @Override
-    public final Boolean f(v6f v6fVar, View view, Integer num, Float f, Float f2) {
+    public final void onFrame(VideoFrame videoFrame) {
         boolean z;
-        Object obj = v6fVar.H;
-        if (obj instanceof xa1) {
-            this.a.i0(((xa1) obj).c, (wa1) view);
-            z = true;
-        } else {
-            z = false;
+        switch (this.a) {
+            case 0:
+                if (SystemClock.elapsedRealtime() - ((qa1) this.b).r > 1000) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                ((qa1) this.b).r = SystemClock.elapsedRealtime();
+                ((qa1) this.b).s = videoFrame.getRotatedWidth();
+                ((qa1) this.b).w = videoFrame.getRotatedHeight();
+                ((qa1) this.b).b.d.onFrame(videoFrame);
+                if (z && !((qa1) this.b).x) {
+                    ((qa1) this.b).x = true;
+                    pm.h3(((qa1) this.b).y);
+                    return;
+                }
+                return;
+            default:
+                ((ef5) this.b).s = SystemClock.elapsedRealtime();
+                ((ef5) this.b).w = videoFrame.getRotatedWidth();
+                ((ef5) this.b).x = videoFrame.getRotatedHeight();
+                hvf hvfVar = ((ef5) this.b).c;
+                if (hvfVar != null) {
+                    hvfVar.d.onFrame(videoFrame);
+                    return;
+                }
+                return;
         }
-        return Boolean.valueOf(z);
-    }
-
-    @Override
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.r0((v6f) obj, (View) obj2);
-    }
-
-    @Override
-    public final b4g w1(View view, b4g b4gVar) {
-        return this.a.onInsetsInternal(view, b4gVar);
     }
 }

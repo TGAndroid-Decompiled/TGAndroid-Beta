@@ -1,18 +1,17 @@
 package defpackage;
-public enum qai implements tng {
-    TYPE_UNKNOWN(0),
-    TYPE_THIN(1),
-    TYPE_THICK(2),
-    TYPE_GMV(3);
-    
-    public final byte a;
+public final class qai implements lw7 {
+    public static final qai a = new Object();
 
-    qai(int i) {
-        this.a = i;
+    static {
+        emg.o(emg.i(vvg.class, new qtg(1)));
     }
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

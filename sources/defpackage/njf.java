@@ -1,63 +1,58 @@
 package defpackage;
+public abstract class njf {
+    public static final ljf a;
 
-import android.content.Context;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-public final class njf extends View {
-    public mjf a;
-    public int b;
-    public final RectF c;
-    public CharSequence d;
-    public mie e;
-    public boolean f;
-    public uma h;
-    public final sn n;
-    public final pjf r;
-
-    public njf(pjf pjfVar, Context context) {
-        super(context);
-        this.r = pjfVar;
-        this.c = new RectF();
-        this.n = new sn(360L, this, i63.h);
-    }
-
-    @Override
-    public int getId() {
-        return this.a.a;
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.njf.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        boolean z;
-        int i;
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        mjf mjfVar = this.a;
-        if (mjfVar != null && (i = this.r.K) != -1 && mjfVar.a == i) {
-            z = true;
+    static {
+        ljf ljfVar;
+        if (ehf.e && ehf.d && !fl.a()) {
+            ljfVar = new ljf((byte) 1);
         } else {
-            z = false;
+            ljfVar = new ljf((byte) 0);
         }
-        accessibilityNodeInfo.setSelected(z);
+        a = ljfVar;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        mjf mjfVar = this.a;
-        pjf pjfVar = this.r;
-        setMeasuredDimension(nm.M(pjfVar.r << 1) + mjfVar.a(pjfVar.c) + pjfVar.M, View.MeasureSpec.getSize(i2));
-    }
-
-    public void setReordering(boolean z) {
-        if (this.f == z) {
-            return;
+    public static int a(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length && str.charAt(i) < 128) {
+            i++;
         }
-        this.f = z;
-        invalidate();
+        int i2 = length;
+        while (true) {
+            if (i >= length) {
+                break;
+            }
+            char charAt = str.charAt(i);
+            if (charAt < 2048) {
+                i2 += (127 - charAt) >>> 31;
+                i++;
+            } else {
+                int length2 = str.length();
+                int i3 = 0;
+                while (i < length2) {
+                    char charAt2 = str.charAt(i);
+                    if (charAt2 < 2048) {
+                        i3 += (127 - charAt2) >>> 31;
+                    } else {
+                        i3 += 2;
+                        if (55296 <= charAt2 && charAt2 <= 57343) {
+                            if (Character.codePointAt(str, i) >= 65536) {
+                                i++;
+                            } else {
+                                throw new mjf(i, length2);
+                            }
+                        }
+                    }
+                    i++;
+                }
+                i2 += i3;
+            }
+        }
+        if (i2 >= length) {
+            return i2;
+        }
+        scg.h(i2 + 4294967296L);
+        return 0;
     }
 }

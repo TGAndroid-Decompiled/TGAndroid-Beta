@@ -1,45 +1,20 @@
 package defpackage;
 
-import java.io.IOException;
-public class u88 extends IOException {
-    public final boolean a;
-    public final byte b;
-
-    public u88(String str, Exception exc, boolean z, int i) {
-        super(str, exc);
-        this.a = z;
-        this.b = i;
-    }
-
-    public static u88 a(String str, Exception exc) {
-        return new u88(str, exc, true, 1);
-    }
-
-    public static u88 b(String str, Exception exc) {
-        return new u88(str, exc, true, 4);
-    }
-
-    public static u88 c(String str) {
-        return new u88(str, null, true, 8);
-    }
-
-    public static u88 d(String str) {
-        return new u88(str, null, false, 1);
-    }
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class u88 extends e4 {
+    public static final Parcelable.Creator<u88> CREATOR = new pig((byte) 15);
+    public int a;
+    public Bundle b;
 
     @Override
-    public String getMessage() {
-        String str;
-        String message = super.getMessage();
-        if (message != null) {
-            str = message.concat(" ");
-        } else {
-            str = "";
-        }
-        StringBuilder sb = new StringBuilder(str);
-        sb.append("{contentIsMalformed=");
-        sb.append(this.a);
-        sb.append(", dataType=");
-        return mob.k(sb, this.b, "}");
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        int i2 = this.a;
+        o8i.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        o8i.b(parcel, 3, this.b);
+        o8i.s(parcel, r);
     }
 }

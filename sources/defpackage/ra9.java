@@ -1,3 +1,5 @@
 package defpackage;
-public @interface ra9 {
+
+import android.graphics.drawable.Drawable;
+public abstract class ra9 extends Drawable {
 }

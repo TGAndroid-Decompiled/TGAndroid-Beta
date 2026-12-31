@@ -1,23 +1,19 @@
 package defpackage;
+
+import android.os.Parcel;
+import android.os.RemoteException;
 public abstract class a9i {
-    public static String a(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length) {
-            char charAt = str.charAt(i);
-            if (charAt >= 'a' && charAt <= 'z') {
-                char[] charArray = str.toCharArray();
-                while (i < length) {
-                    char c = charArray[i];
-                    if (c >= 'a' && c <= 'z') {
-                        charArray[i] = (char) (c ^ ' ');
-                    }
-                    i++;
-                }
-                return String.valueOf(charArray);
+    public static void a(pn5 pn5Var) {
+        if (pn5Var != null) {
+            try {
+                on5 on5Var = (on5) pn5Var;
+                Parcel obtain = Parcel.obtain();
+                obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+                obtain.writeInt(0);
+                on5Var.a.transact(3006, obtain, null, 1);
+                obtain.recycle();
+            } catch (RemoteException unused) {
             }
-            i++;
         }
-        return str;
     }
 }

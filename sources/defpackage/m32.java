@@ -1,53 +1,72 @@
 package defpackage;
-public final class m32 implements fw3 {
-    public final byte a;
-    public final float b;
-    public final Object c;
 
-    public m32(Object obj, float f, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = f;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.MotionEvent;
+public final class m32 extends rb9 {
+    public final byte i3;
+    public final Paint j3;
+    public final y32 k3;
+
+    public m32(y32 y32Var, Context context, wue wueVar, byte b) {
+        super(context, wueVar);
+        this.i3 = b;
+        switch (b) {
+            case 1:
+                this.k3 = y32Var;
+                super(context, wueVar);
+                this.j3 = new Paint();
+                return;
+            default:
+                this.k3 = y32Var;
+                this.j3 = new Paint();
+                return;
+        }
     }
 
     @Override
-    public final void a(sza szaVar, boolean z, float f, float f2) {
-        byte b = this.a;
-        float f3 = this.b;
-        Object obj = this.c;
+    public final void dispatchDraw(Canvas canvas) {
+        byte b = this.i3;
+        Paint paint = this.j3;
+        float f = 2.1474836E9f;
+        y32 y32Var = this.k3;
         switch (b) {
             case 0:
-                p32 p32Var = (p32) obj;
-                p32Var.w = null;
-                if (!z) {
-                    p32Var.f = f3;
-                    p32Var.c();
-                    return;
-                }
-                p32Var.h = f3;
-                return;
-            case 1:
-                c1a c1aVar = (c1a) obj;
-                d1a d1aVar = c1aVar.S;
-                if (d1aVar.o0 == szaVar) {
-                    d1aVar.o0 = null;
-                    if (!z) {
-                        c1aVar.k(f3);
-                        return;
+                if (y32Var.M == 2 && getChildCount() > 0) {
+                    for (int i = 0; i < getChildCount(); i++) {
+                        if (getChildAt(i).getY() < f) {
+                            f = getChildAt(i).getY();
+                        }
                     }
-                    return;
+                    paint.setColor(ave.v0(null, ave.b5, false));
                 }
+                super.dispatchDraw(canvas);
                 return;
             default:
-                rlb rlbVar = (rlb) obj;
-                if (!z) {
-                    rlbVar.Q0.setTranslationY(f3);
-                    rlbVar.Q0.O = false;
-                    rlbVar.s2 = null;
-                    rlbVar.t2 = null;
-                    return;
+                if (y32Var.M == 1 && getChildCount() > 0) {
+                    for (int i2 = 0; i2 < getChildCount(); i2++) {
+                        if (getChildAt(i2).getY() < f) {
+                            f = getChildAt(i2).getY();
+                        }
+                    }
+                    paint.setColor(ave.v0(null, ave.b5, false));
                 }
+                super.dispatchDraw(canvas);
                 return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.i3) {
+            case 0:
+                if (this.k3.M != 0) {
+                    return false;
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
         }
     }
 }

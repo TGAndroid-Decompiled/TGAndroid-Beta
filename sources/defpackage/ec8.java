@@ -1,16 +1,18 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ec8 extends c4 {
-    public static final Parcelable.Creator<ec8> CREATOR = new rli((byte) 16);
-    public PendingIntent a;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
+public final class ec8 {
+    public final String a;
+    public final long b;
+    public final List c;
+    public final List d;
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.k(parcel, 1, this.a, i);
-        n0i.s(parcel, r);
+    public ec8(String str, long j, ArrayList arrayList, List list) {
+        this.a = str;
+        this.b = j;
+        this.c = DesugarCollections.unmodifiableList(arrayList);
+        this.d = DesugarCollections.unmodifiableList(list);
     }
 }

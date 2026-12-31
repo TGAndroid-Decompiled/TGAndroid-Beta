@@ -1,24 +1,37 @@
 package defpackage;
-public final class ase extends bse {
-    @Override
-    public final bse B() {
-        super.s();
-        this.m = new f00();
-        return this;
+
+import android.content.Context;
+public final class ase extends aa6 {
+    public final byte P;
+    public final bse Q;
+
+    public ase(bse bseVar, Context context, wue wueVar, byte b) {
+        super(context, wueVar);
+        this.P = b;
+        this.Q = bseVar;
     }
 
     @Override
-    public final k16 s() {
-        B();
-        return this;
-    }
-
-    @Override
-    public final String toString() {
-        f00 f00Var = this.m;
-        if (f00Var != null && f00Var.a > 0) {
-            return "<" + z() + " " + this.m.toString() + ">";
+    public final int c() {
+        byte b = this.P;
+        bse bseVar = this.Q;
+        switch (b) {
+            case 0:
+                return bseVar.a(super.c());
+            default:
+                return bseVar.a(super.c());
         }
-        return "<" + z() + ">";
+    }
+
+    @Override
+    public final int d(int i) {
+        byte b = this.P;
+        bse bseVar = this.Q;
+        switch (b) {
+            case 0:
+                return bseVar.a(i);
+            default:
+                return bseVar.a(i);
+        }
     }
 }

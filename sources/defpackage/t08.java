@@ -1,12 +1,32 @@
 package defpackage;
-public interface t08 {
-    t08 a(lf4 lf4Var, Object obj);
+public final class t08 implements ri2 {
+    public final Class a;
 
-    t08 d(lf4 lf4Var, boolean z);
+    public t08(Class cls) {
+        cls.getClass();
+        this.a = cls;
+    }
 
-    t08 e(lf4 lf4Var, int i);
+    @Override
+    public final Class a() {
+        return this.a;
+    }
 
-    t08 f(lf4 lf4Var, double d);
+    public final boolean equals(Object obj) {
+        if (obj instanceof t08) {
+            if (lv5.a(this.a, ((t08) obj).a)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
 
-    t08 g(lf4 lf4Var, long j);
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a + " (Kotlin reflection is not available)";
+    }
 }

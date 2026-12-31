@@ -1,29 +1,31 @@
 package defpackage;
 
 import android.animation.ValueAnimator;
+import android.view.View;
 public final class qk3 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final an3 b;
+    public int a;
+    public final float b;
     public final float c;
+    public final jl3 d;
 
-    public qk3(an3 an3Var, float f, byte b) {
-        this.a = b;
-        this.b = an3Var;
-        this.c = f;
+    public qk3(jl3 jl3Var, float f, boolean z, float f2) {
+        this.d = jl3Var;
+        this.b = f;
+        this.c = f2;
+        this.a = (int) f;
     }
 
     @Override
     public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        float f = this.c;
-        an3 an3Var = this.b;
-        switch (b) {
-            case 0:
-                an3Var.n4(f, valueAnimator);
-                return;
-            default:
-                an3Var.b4(f, valueAnimator);
-                return;
+        ((Float) valueAnimator.getAnimatedValue()).getClass();
+        int V1 = (int) pm.V1(this.b, this.c, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+        int i = V1 - this.a;
+        this.a = V1;
+        jl3 jl3Var = this.d;
+        jl3Var.i0[0].a.scrollBy(0, i);
+        View view = jl3Var.fragmentView;
+        if (view != null) {
+            view.invalidate();
         }
     }
 }

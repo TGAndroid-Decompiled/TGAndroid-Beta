@@ -1,55 +1,78 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
-public final class cv3 {
-    public final int a;
-    public final h77 b;
-    public final CopyOnWriteArrayList c;
+import android.hardware.Sensor;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.media.AudioManager;
+import android.os.PowerManager;
+import org.telegram.messenger.a;
+public final class cv3 implements SensorEventListener {
+    public byte H;
+    public int I;
+    public int J;
+    public long K;
+    public boolean M;
+    public boolean N;
+    public float P;
+    public final SensorManager a;
+    public final AudioManager b;
+    public final Sensor c;
+    public final Sensor d;
+    public final Sensor e;
+    public final Sensor f;
+    public final PowerManager.WakeLock h;
+    public boolean n;
+    public boolean r;
+    public bof s;
+    public boolean w;
+    public long x;
+    public int y;
+    public long L = 0;
+    public float O = -100.0f;
+    public final float[] Q = new float[3];
+    public final float[] R = new float[3];
+    public final float[] S = new float[3];
 
-    public cv3(CopyOnWriteArrayList copyOnWriteArrayList, int i, h77 h77Var) {
-        this.c = copyOnWriteArrayList;
-        this.a = i;
-        this.b = h77Var;
+    public cv3() {
+        SensorManager sensorManager = (SensorManager) a.b.getSystemService("sensor");
+        this.a = sensorManager;
+        this.c = sensorManager.getDefaultSensor(8);
+        Sensor defaultSensor = sensorManager.getDefaultSensor(10);
+        this.e = defaultSensor;
+        Sensor defaultSensor2 = sensorManager.getDefaultSensor(9);
+        this.f = defaultSensor2;
+        if (defaultSensor == null || defaultSensor2 == null) {
+            if (n21.a) {
+                qe4.b("gravity or linear sensor not found");
+            }
+            this.d = sensorManager.getDefaultSensor(1);
+            this.e = null;
+            this.f = null;
+        }
+        this.h = ((PowerManager) a.b.getSystemService("power")).newWakeLock(32, "telegram:proximity_lock2");
+        this.b = (AudioManager) a.b.getSystemService("audio");
     }
 
-    public final void a(lo7 lo7Var) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            bv3 bv3Var = (bv3) it.next();
-            lbf.c0(bv3Var.a, new ex2(this, bv3Var.b, lo7Var, (byte) 15));
+    public final void a() {
+        int i;
+        bof bofVar = this.s;
+        if (bofVar == null) {
+            return;
         }
+        if (this.r) {
+            i = 0;
+        } else {
+            i = 3;
+        }
+        bofVar.w0(i);
     }
 
-    public final void b() {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            bv3 bv3Var = (bv3) it.next();
-            lbf.c0(bv3Var.a, new av3(this, bv3Var.b, (byte) 1));
-        }
+    @Override
+    public final void onSensorChanged(android.hardware.SensorEvent r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cv3.onSensorChanged(android.hardware.SensorEvent):void");
     }
 
-    public final void c(int i) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            bv3 bv3Var = (bv3) it.next();
-            lbf.c0(bv3Var.a, new lg4(this, bv3Var.b, i, (byte) 2));
-        }
-    }
-
-    public final void d(Exception exc) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            bv3 bv3Var = (bv3) it.next();
-            lbf.c0(bv3Var.a, new ex2(this, bv3Var.b, exc, (byte) 14));
-        }
-    }
-
-    public final void e() {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            bv3 bv3Var = (bv3) it.next();
-            lbf.c0(bv3Var.a, new av3(this, bv3Var.b, (byte) 0));
-        }
+    @Override
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

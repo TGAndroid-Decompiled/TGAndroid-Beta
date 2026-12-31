@@ -1,27 +1,26 @@
 package defpackage;
-public final class dob extends IllegalStateException {
-    public final byte a;
-    public final int b;
 
-    public dob(int r3, int r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dob.<init>(int, int):void");
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class dob extends tnb {
+    public dnc new_value;
+    public dnc prev_value;
+
+    @Override
+    public final String getName() {
+        return "channelAdminLogEventActionChangePeerColor";
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && dob.class == obj.getClass()) {
-                dob dobVar = (dob) obj;
-                if (this.a == dobVar.a && this.b == dobVar.b) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.prev_value = dnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.new_value = dnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
-    public final int hashCode() {
-        return ((527 + this.a) * 31) + this.b;
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1469507456);
+        this.prev_value.serializeToStream(outputSerializedData);
+        this.new_value.serializeToStream(outputSerializedData);
     }
 }

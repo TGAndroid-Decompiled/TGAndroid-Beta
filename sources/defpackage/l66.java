@@ -1,50 +1,37 @@
 package defpackage;
+public abstract class l66 {
+    public static final int[] a;
 
-import android.telephony.PhoneNumberUtils;
-import j$.util.function.Predicate$CC;
-import java.util.function.Predicate;
-public final class l66 implements Predicate {
-    public final byte a;
-    public final String b;
-
-    public l66(String str, byte b) {
-        this.a = b;
-        this.b = str;
-    }
-
-    public final Predicate and(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$CC.$default$and(this, predicate);
-    }
-
-    public final Predicate negate() {
-        byte b = this.a;
-        return Predicate$CC.$default$negate(this);
-    }
-
-    public final Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$CC.$default$or(this, predicate);
-    }
-
-    @Override
-    public final boolean test(Object obj) {
-        byte b = this.a;
-        String str = this.b;
-        String str2 = (String) obj;
-        switch (b) {
-            case 0:
-                if (str2 == null || !str2.equals(str)) {
-                    return false;
-                }
-                return true;
-            case 1:
-                return PhoneNumberUtils.compare(str, str2);
-            default:
-                if (str2 == null || !str2.equals(str)) {
-                    return false;
-                }
-                return true;
+    static {
+        int[] iArr = new int[m66.values().length];
+        try {
+            iArr[m66.ON_CREATE.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
+        try {
+            iArr[m66.ON_STOP.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[m66.ON_START.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[m66.ON_PAUSE.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[m66.ON_RESUME.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[m66.ON_DESTROY.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            iArr[m66.ON_ANY.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        a = iArr;
     }
 }

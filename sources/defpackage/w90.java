@@ -1,17 +1,34 @@
 package defpackage;
-public final class w90 implements s08 {
-    public static final w90 a = new Object();
-    public static final lf4 b = lf4.c("eventType");
-    public static final lf4 c = lf4.c("sessionData");
-    public static final lf4 d = lf4.c("applicationInfo");
+public final class w90 extends oj2 {
+    public final t90 a;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        uja ujaVar = (uja) obj;
-        t08 t08Var = (t08) obj2;
-        ujaVar.getClass();
-        t08Var.a(b, q84.SESSION_START);
-        t08Var.a(c, ujaVar.a);
-        t08Var.a(d, ujaVar.b);
+    public w90(t90 t90Var) {
+        this.a = t90Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof oj2) {
+                oj2 oj2Var = (oj2) obj;
+                Object obj2 = nj2.a;
+                if (obj2.equals(obj2)) {
+                    if (this.a.equals(((w90) oj2Var).a)) {
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return ((nj2.a.hashCode() ^ 1000003) * 1000003) ^ this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "ClientInfo{clientType=" + nj2.a + ", androidClientInfo=" + this.a + "}";
     }
 }

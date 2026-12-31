@@ -1,17 +1,46 @@
 package defpackage;
-public final class fvg implements s08 {
-    public static final fvg a = new Object();
+public final class fvg extends mvg {
+    public final transient int r;
+    public final transient int s;
+    public final mvg w;
 
-    static {
-        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)));
+    public fvg(mvg mvgVar, int i, int i2) {
+        super((byte) 4);
+        this.w = mvgVar;
+        this.r = i;
+        this.s = i2;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        rgi.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override
+    public final int q() {
+        return this.w.s() + this.r + this.s;
+    }
+
+    @Override
+    public final int s() {
+        return this.w.s() + this.r;
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final Object[] v() {
+        return this.w.v();
+    }
+
+    @Override
+    public final mvg subList(int i, int i2) {
+        rgi.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

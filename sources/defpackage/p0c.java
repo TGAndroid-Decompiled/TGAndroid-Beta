@@ -3,21 +3,21 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 public final class p0c extends m0c {
-    public int folder_id;
+    public String slug;
 
     @Override
     public final String getName() {
-        return "dialogPeerFolder";
+        return "inputChatThemeUniqueGift";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.folder_id = inputSerializedData.readInt32(z);
+        this.slug = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1363483106);
-        outputSerializedData.writeInt32(this.folder_id);
+        outputSerializedData.writeInt32(-2014978076);
+        outputSerializedData.writeString(this.slug);
     }
 }

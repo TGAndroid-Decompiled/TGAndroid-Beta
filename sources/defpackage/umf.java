@@ -1,32 +1,149 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class umf implements RequestDelegate {
-    public final byte a;
-    public final VoIPService b;
-    public final cn7 c;
+import android.content.Context;
+import android.hardware.display.DisplayManager;
+import android.os.Build;
+import android.os.SystemClock;
+import android.view.Choreographer;
+import android.view.Surface;
+public final class umf {
+    public final gr6 a;
+    public final zmf b;
+    public final short c;
+    public boolean d;
+    public long g;
+    public boolean i;
+    public boolean l;
+    public boolean m;
+    public int e = 0;
+    public long f = -9223372036854775807L;
+    public long h = -9223372036854775807L;
+    public float j = 1.0f;
+    public xjb k = xjb.a;
 
-    public umf(VoIPService voIPService, cn7 cn7Var, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = cn7Var;
+    public umf(Context context, gr6 gr6Var, long j) {
+        this.a = gr6Var;
+        this.c = (int) j;
+        this.b = new zmf(context);
     }
 
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        cn7 cn7Var = this.c;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$startOutgoingCall$11(cn7Var, tLObject, tL_error);
-                return;
-            default:
-                voIPService.lambda$acceptIncomingCall$100(cn7Var, tLObject, tL_error);
-                return;
+    public final int a(long r29, long r31, long r33, long r35, boolean r37, boolean r38, long r39, long r41, defpackage.wz0 r43) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.umf.a(long, long, long, long, boolean, boolean, long, long, wz0):int");
+    }
+
+    public final boolean b(boolean z) {
+        if (z && (this.e == 3 || (this.m && !this.l))) {
+            this.h = -9223372036854775807L;
+            return true;
+        } else if (this.h == -9223372036854775807L) {
+            return false;
+        } else {
+            this.k.getClass();
+            if (SystemClock.elapsedRealtime() < this.h) {
+                return true;
+            }
+            this.h = -9223372036854775807L;
+            return false;
         }
+    }
+
+    public final void c(boolean z) {
+        long j;
+        this.i = z;
+        long j2 = this.c;
+        if (j2 > 0) {
+            this.k.getClass();
+            j = SystemClock.elapsedRealtime() + j2;
+        } else {
+            j = -9223372036854775807L;
+        }
+        this.h = j;
+    }
+
+    public final void d() {
+        wmf wmfVar;
+        this.d = true;
+        this.k.getClass();
+        this.g = pjf.X(SystemClock.elapsedRealtime());
+        zmf zmfVar = this.b;
+        zmfVar.d = true;
+        zmfVar.b();
+        if (!zmfVar.b) {
+            DisplayManager displayManager = (DisplayManager) zmfVar.a.getSystemService("display");
+            wmf wmfVar2 = null;
+            if (displayManager != null) {
+                try {
+                    Choreographer choreographer = Choreographer.getInstance();
+                    if (Build.VERSION.SDK_INT >= 33) {
+                        wmfVar = new ymf(choreographer, displayManager);
+                    } else {
+                        wmfVar = new wmf(choreographer, displayManager);
+                    }
+                    wmfVar2 = wmfVar;
+                } catch (RuntimeException e) {
+                    log.h("VideoFrameReleaseHelper", "Vsync sampling disabled due to platform error", e);
+                }
+            }
+            zmfVar.c = wmfVar2;
+            zmfVar.b = true;
+        }
+        wmf wmfVar3 = zmfVar.c;
+        if (wmfVar3 != null) {
+            wmfVar3.a();
+        }
+        zmfVar.c(false);
+    }
+
+    public final void e(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i == 2) {
+                    this.e = Math.min(this.e, 2);
+                } else {
+                    une.a();
+                    return;
+                }
+            } else {
+                this.e = 0;
+            }
+        } else {
+            this.e = 1;
+        }
+        this.b.b();
+    }
+
+    public final void f(Surface surface) {
+        boolean z;
+        if (surface != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.l = z;
+        this.m = false;
+        zmf zmfVar = this.b;
+        if (zmfVar.e != surface) {
+            zmfVar.a();
+            zmfVar.e = surface;
+            zmfVar.c(true);
+        }
+        this.e = Math.min(this.e, 1);
+    }
+
+    public final void g(float f) {
+        boolean z;
+        if (f > 0.0f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        a7i.f(z);
+        if (f == this.j) {
+            return;
+        }
+        this.j = f;
+        zmf zmfVar = this.b;
+        zmfVar.h = f;
+        zmfVar.c(false);
     }
 }

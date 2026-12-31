@@ -1,144 +1,76 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.Drawable;
-import org.telegram.ui.ActionBar.e;
-public final class zr1 extends v92 {
-    public final byte E0 = 1;
-    public final e F0;
+import android.widget.TextView;
+public final class zr1 extends hv1 {
+    public rq9 e;
+    public int f;
+    public final boolean h;
+    public final wu1 n;
 
-    public zr1(je7 je7Var, Context context) {
-        super(context, null, false, null);
-        this.F0 = je7Var;
+    public zr1(wu1 wu1Var, Context context, boolean z) {
+        super(context);
+        this.n = wu1Var;
+        this.h = z;
     }
 
     @Override
-    public final boolean a() {
-        boolean z;
-        switch (this.E0) {
-            case 0:
-                yv1 yv1Var = (yv1) this.F0;
-                if (!yv1Var.yb && !yv1Var.isInPreviewMode()) {
-                    z = ((e) yv1Var).inBubbleMode;
-                    if (!z && yv1Var.o0 != null && !yv1Var.L3 && ((!yv1Var.u8() || yv1Var.B4) && !faf.B(yv1Var.f))) {
-                        return true;
+    public final void d() {
+        int i;
+        try {
+            int themedColor = this.n.getThemedColor(ave.gf);
+            if (this.e != null) {
+                Drawable background = getBackground();
+                Drawable drawable = this.e;
+                if (background == drawable) {
+                    if (themedColor != this.f) {
+                        ave.G1(drawable, 436207615 & themedColor, true);
+                    }
+                    if (getImageView() != null && (themedColor != this.f || getImageView().getColorFilter() == null)) {
+                        getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
+                    }
+                    this.f = themedColor;
+                    if (getTextView() == null && getTextView().getCurrentTextColor() != themedColor) {
+                        getTextView().setTextColor(themedColor);
+                        return;
                     }
                 }
-                return false;
-            default:
-                return super.a();
+            }
+            if (this.h) {
+                i = pm.M(4.0f);
+            } else {
+                i = 0;
+            }
+            int i2 = i;
+            rq9 U = ave.U(pm.M(19.0f), themedColor & 436207615, i2, pm.M(3.0f), 0, pm.M(3.0f));
+            this.e = U;
+            setBackground(U);
+            if (getImageView() != null) {
+                getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
+            }
+            this.f = themedColor;
+            if (getTextView() == null) {
+            }
+        } catch (Exception e) {
+            qe4.g(e, true);
         }
     }
 
     @Override
-    public final boolean d() {
-        switch (this.E0) {
-            case 0:
-                yv1 yv1Var = (yv1) this.F0;
-                k2d k2dVar = yv1Var.f;
-                if (k2dVar != null && k2dVar.linked_community_id != 0) {
-                    yv1Var.showDialog(new uq2(yv1Var, yv1Var.f.linked_community_id, null, null));
-                    return true;
-                }
-                bxb bxbVar = yv1Var.e;
-                if (bxbVar != null && bxbVar.linked_community_id != 0) {
-                    yv1Var.showDialog(new uq2(yv1Var, yv1Var.e.linked_community_id, null, null));
-                    return true;
-                }
-                return false;
-            default:
-                return super.d();
+    public final void setEditButton(boolean z) {
+        int i;
+        super.setEditButton(z);
+        if (this.h) {
+            TextView textView = getTextView();
+            if (z) {
+                i = pm.M(116.0f);
+            } else {
+                i = Integer.MAX_VALUE;
+            }
+            textView.setMaxWidth(i);
         }
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.E0) {
-            case 1:
-                super.dispatchDraw(canvas);
-                je7 je7Var = (je7) this.F0;
-                je7Var.a0.g0(je7Var.f0.getAvatarImageView().getX(), je7Var.f0.getAvatarImageView().getY(), je7Var.f0.getAvatarImageView().getWidth(), je7Var.f0.getAvatarImageView().getHeight());
-                if (je7Var.c0) {
-                    canvas.save();
-                    canvas.scale(0.9f, 0.9f, je7Var.a0.q(), je7Var.a0.r());
-                    je7Var.a0.g(canvas);
-                    canvas.restore();
-                }
-                if (je7Var.b0) {
-                    int q = (int) (je7Var.a0.q() - (yle.R0.getIntrinsicWidth() / 2));
-                    int r = (int) (je7Var.a0.r() - (yle.R0.getIntrinsicHeight() / 2));
-                    Drawable drawable = yle.R0;
-                    drawable.setBounds(q, r, drawable.getIntrinsicWidth() + q, yle.R0.getIntrinsicHeight() + r);
-                    yle.R0.draw(canvas);
-                    return;
-                }
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final void f() {
-        String str;
-        switch (this.E0) {
-            case 0:
-                yv1 yv1Var = (yv1) this.F0;
-                if (yv1Var.t8()) {
-                    str = "";
-                } else {
-                    str = null;
-                }
-                yv1Var.Ma(str);
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final boolean o() {
-        switch (this.E0) {
-            case 0:
-                if (((yv1) this.F0).k4 == 3) {
-                    return true;
-                }
-                return false;
-            default:
-                return super.o();
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        switch (this.E0) {
-            case 1:
-                super.onAttachedToWindow();
-                ((je7) this.F0).a0.H();
-                return;
-            default:
-                super.onAttachedToWindow();
-                return;
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        switch (this.E0) {
-            case 1:
-                super.onDetachedFromWindow();
-                ((je7) this.F0).a0.J();
-                return;
-            default:
-                super.onDetachedFromWindow();
-                return;
-        }
-    }
-
-    public zr1(yv1 yv1Var, Context context, yv1 yv1Var2, boolean z, ule uleVar) {
-        super(context, yv1Var2, z, uleVar);
-        this.F0 = yv1Var;
     }
 }

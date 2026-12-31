@@ -1,6 +1,6 @@
 package defpackage;
-public interface vj0 {
-    void a(fk0 fk0Var);
 
-    void b();
+import java.util.List;
+public interface vj0 {
+    void d(zj0 zj0Var, List list);
 }

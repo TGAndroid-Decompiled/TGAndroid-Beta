@@ -1,18 +1,11 @@
 package defpackage;
+public final class ek4 extends si9 {
+    public final float c;
+    public final int d;
 
-import android.content.Context;
-import org.telegram.tgnet.tl.TL_chatlists;
-import org.telegram.ui.ActionBar.e;
-public final class ek4 extends ck4 {
-    public final fk4 I;
-
-    public ek4(fk4 fk4Var, Context context, e eVar, int i, int i2) {
-        super(context, eVar, i, i2);
-        this.I = fk4Var;
-    }
-
-    @Override
-    public final void b(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
-        this.I.e.z0(tL_exportedChatlistInvite);
+    public ek4(float f, float f2, float f3, int i) {
+        super(f, f2);
+        this.c = f3;
+        this.d = i;
     }
 }

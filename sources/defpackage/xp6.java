@@ -1,10 +1,12 @@
 package defpackage;
 
-import android.media.LoudnessCodecController$OnLoudnessCodecUpdateListener;
-import android.media.MediaCodec;
-import android.os.Bundle;
-public final class xp6 implements LoudnessCodecController$OnLoudnessCodecUpdateListener {
-    public final Bundle onLoudnessCodecUpdate(MediaCodec mediaCodec, Bundle bundle) {
-        return bundle;
-    }
+import android.graphics.Matrix;
+public interface xp6 extends l25 {
+    Matrix a();
+
+    float[] b(long j);
+
+    int c();
+
+    ypa e(int i, int i2);
 }

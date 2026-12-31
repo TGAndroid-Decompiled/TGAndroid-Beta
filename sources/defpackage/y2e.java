@@ -7,23 +7,23 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 public final class y2e extends TLMethod {
-    public ArrayList<Integer> id = new ArrayList<>();
-    public g8c peer;
+    public c0c channel;
+    public ArrayList<w7c> users = new ArrayList<>();
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ifd.TLdeserialize(inputSerializedData, i, z);
+        return lnd.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getScheduledMessages";
+        return "channels.inviteToChannel";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1111817116);
-        this.peer.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.id);
+        outputSerializedData.writeInt32(-907854508);
+        this.channel.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

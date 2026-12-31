@@ -1,40 +1,46 @@
 package defpackage;
-public final class m48 implements f79 {
-    public static final dn7 c = new dn7((byte) 13);
-    public static final ss2 d = new ss2((byte) 6);
-    public ch3 a;
-    public volatile f79 b;
 
-    public m48(dn7 dn7Var, f79 f79Var) {
-        this.a = dn7Var;
-        this.b = f79Var;
+import android.net.Uri;
+public final class m48 implements zd6 {
+    public final long a;
+    public final z73 b;
+    public final byte c;
+    public final w4b d;
+    public final l48 e;
+    public volatile Object f;
+
+    public m48(sca scaVar) {
+        this.d = new w4b((t73) scaVar.c);
+        this.b = (z73) scaVar.d;
+        this.c = (byte) 4;
+        this.e = (l48) scaVar.e;
+        this.a = ud6.h.getAndIncrement();
     }
 
-    public final void a(ch3 ch3Var) {
-        f79 f79Var;
-        f79 f79Var2;
-        f79 f79Var3 = this.b;
-        ss2 ss2Var = d;
-        if (f79Var3 != ss2Var) {
-            ch3Var.g(f79Var3);
-            return;
-        }
-        synchronized (this) {
-            f79Var = this.b;
-            if (f79Var != ss2Var) {
-                f79Var2 = f79Var;
-            } else {
-                this.a = new ao6(this.a, ch3Var, (byte) 17);
-                f79Var2 = null;
-            }
-        }
-        if (f79Var2 != null) {
-            ch3Var.g(f79Var);
+    @Override
+    public final void a() {
+        this.d.b = 0L;
+        x73 x73Var = new x73(this.d, this.b);
+        try {
+            x73Var.a.open(x73Var.b);
+            x73Var.d = true;
+            Uri uri = this.d.a.getUri();
+            uri.getClass();
+            this.f = this.e.k(uri, x73Var);
+        } finally {
+            pjf.h(x73Var);
         }
     }
 
     @Override
-    public final Object get() {
-        return this.b.get();
+    public final void b() {
+    }
+
+    public m48(t73 t73Var, z73 z73Var, int i, l48 l48Var) {
+        this.d = new w4b(t73Var);
+        this.b = z73Var;
+        this.c = i;
+        this.e = l48Var;
+        this.a = ud6.h.getAndIncrement();
     }
 }

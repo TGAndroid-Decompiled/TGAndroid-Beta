@@ -1,78 +1,29 @@
 package defpackage;
 
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
-import j$.util.Objects;
-public final class gh8 {
-    public CharSequence a;
-    public IconCompat b;
-    public String c;
-    public String d;
-    public boolean e;
-    public boolean f;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
+public final class gh8 extends xof {
+    public final PhotoViewer l0;
 
-    public static gh8 a(Bundle bundle) {
-        IconCompat iconCompat;
-        Bundle bundle2 = bundle.getBundle("icon");
-        CharSequence charSequence = bundle.getCharSequence("name");
-        if (bundle2 != null) {
-            iconCompat = IconCompat.a(bundle2);
-        } else {
-            iconCompat = null;
-        }
-        String string = bundle.getString("uri");
-        String string2 = bundle.getString("key");
-        boolean z = bundle.getBoolean("isBot");
-        boolean z2 = bundle.getBoolean("isImportant");
-        ?? obj = new Object();
-        obj.a = charSequence;
-        obj.b = iconCompat;
-        obj.c = string;
-        obj.d = string2;
-        obj.e = z;
-        obj.f = z2;
-        return obj;
+    public gh8(PhotoViewer photoViewer, Context context, lf8 lf8Var) {
+        super(context, lf8Var);
+        this.l0 = photoViewer;
     }
 
-    public final Bundle b() {
-        Bundle bundle;
-        Bundle bundle2 = new Bundle();
-        bundle2.putCharSequence("name", this.a);
-        IconCompat iconCompat = this.b;
-        if (iconCompat != null) {
-            bundle = iconCompat.l();
-        } else {
-            bundle = null;
-        }
-        bundle2.putBundle("icon", bundle);
-        bundle2.putString("uri", this.c);
-        bundle2.putString("key", this.d);
-        bundle2.putBoolean("isBot", this.e);
-        bundle2.putBoolean("isImportant", this.f);
-        return bundle2;
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        Drawable[] drawableArr = PhotoViewer.m9;
+        this.l0.T2();
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == null || !(obj instanceof gh8)) {
-            return false;
+    @Override
+    public final void setVisibility(int i) {
+        super.setVisibility(i);
+        if (i == 0) {
+            Drawable[] drawableArr = PhotoViewer.m9;
+            this.l0.T2();
         }
-        gh8 gh8Var = (gh8) obj;
-        String str = this.d;
-        String str2 = gh8Var.d;
-        if (str == null && str2 == null) {
-            if (!Objects.equals(Objects.toString(this.a), Objects.toString(gh8Var.a)) || !Objects.equals(this.c, gh8Var.c) || !Boolean.valueOf(this.e).equals(Boolean.valueOf(gh8Var.e)) || !Boolean.valueOf(this.f).equals(Boolean.valueOf(gh8Var.f))) {
-                return false;
-            }
-            return true;
-        }
-        return Objects.equals(str, str2);
-    }
-
-    public final int hashCode() {
-        String str = this.d;
-        if (str != null) {
-            return str.hashCode();
-        }
-        return Objects.hash(this.a, this.c, Boolean.valueOf(this.e), Boolean.valueOf(this.f));
     }
 }

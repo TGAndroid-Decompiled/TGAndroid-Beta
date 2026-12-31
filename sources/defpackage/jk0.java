@@ -1,29 +1,38 @@
 package defpackage;
-public final class jk0 {
-    public final long a;
-    public final long b;
-    public final long c;
-    public long d = 0;
-    public long e;
-    public long f;
-    public long g;
-    public long h;
+public final class jk0 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final CharSequence c;
+    public final tk0 d;
 
-    public jk0(long j, long j2, long j3, long j4, long j5, long j6) {
-        this.a = j;
-        this.b = j2;
-        this.e = j3;
-        this.f = j4;
-        this.g = j5;
-        this.c = j6;
-        this.h = a(j2, 0L, j3, j4, j5, j6);
+    public jk0(tk0 tk0Var, int i, CharSequence charSequence, byte b) {
+        this.a = b;
+        this.d = tk0Var;
+        this.b = i;
+        this.c = charSequence;
     }
 
-    public static long a(long j, long j2, long j3, long j4, long j5, long j6) {
-        if (j4 + 1 < j5 && j2 + 1 < j3) {
-            long j7 = ((float) (j - j2)) * (((float) (j5 - j4)) / ((float) (j3 - j2)));
-            return lbf.k(((j7 + j4) - j6) - (j7 / 20), j4, j5 - 1);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        CharSequence charSequence = this.c;
+        int i = this.b;
+        tk0 tk0Var = this.d;
+        switch (b) {
+            case 0:
+                el0 el0Var = tk0Var.p0;
+                i3h i3hVar = el0Var.c;
+                i3h i3hVar2 = i3hVar;
+                if (i3hVar == null) {
+                    ?? obj = new Object();
+                    el0Var.c = obj;
+                    i3hVar2 = obj;
+                }
+                i3hVar2.a(i, charSequence);
+                return;
+            default:
+                tk0Var.U(i, charSequence);
+                return;
         }
-        return j4;
     }
 }

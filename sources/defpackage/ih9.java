@@ -1,18 +1,16 @@
 package defpackage;
-public abstract class ih9 {
-    public abstract void a();
 
-    public void c(int i, int i2, Object obj) {
-        b(i, i2);
-    }
+import java.util.ArrayList;
+public final class ih9 {
+    public final long a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final ArrayList d;
 
-    public abstract void d(int i, int i2);
-
-    public abstract void f(int i, int i2);
-
-    public void b(int i, int i2) {
-    }
-
-    public void e(int i, int i2) {
+    public ih9(ArrayList arrayList, long j) {
+        this.a = j;
+        this.b = l0b.j(arrayList, vwc.class);
+        this.c = l0b.j(arrayList, twc.class);
+        this.d = l0b.j(arrayList, zwc.class);
     }
 }

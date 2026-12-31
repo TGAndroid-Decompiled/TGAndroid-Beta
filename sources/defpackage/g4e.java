@@ -1,31 +1,36 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class g4e extends TLMethod {
-    public int flags;
-    public g8c peer;
-    public int top_msg_id;
+    public q0c chatlist;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return qcd.a(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (-1816295539 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.missing_peers = new ArrayList<>();
+            tLObject2.chats = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (thd) TLObject.TLdeserialize("chatlists.chatlistUpdates", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.readPollVotes";
+        return "chatlists.getChatlistUpdates";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(388019416);
-        outputSerializedData.writeInt32(this.flags);
-        this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.top_msg_id);
-        }
+        outputSerializedData.writeInt32(-1992190687);
+        this.chatlist.serializeToStream(outputSerializedData);
     }
 }

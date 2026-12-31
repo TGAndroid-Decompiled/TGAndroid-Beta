@@ -1,14 +1,28 @@
 package defpackage;
 
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class i3d extends h3d {
+import org.telegram.tgnet.Vector;
+public final class i3d extends a2d {
+    public ArrayList<Integer> ids;
+    public bnc peer;
+
     @Override
     public final String getName() {
-        return "userStatusEmpty";
+        return "updateDeleteEphemeralMessages";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.ids = Vector.deserializeInt(inputSerializedData, z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(164646985);
+        outputSerializedData.writeInt32(1457257720);
+        this.peer.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.ids);
     }
 }

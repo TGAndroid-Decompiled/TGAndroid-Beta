@@ -1,49 +1,29 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class xpd extends TLMethod {
-    public String address;
-    private int flags;
-    public w6c geo_point;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
-    }
+import org.telegram.tgnet.Vector;
+public final class xpd extends TLObject {
+    public ArrayList<clb> open_urls;
+    public String title;
 
     @Override
     public final String getName() {
-        return "account.updateBusinessLocation";
+        return "payments.bankCardData";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.title = inputSerializedData.readString(z);
+        this.open_urls = Vector.deserialize(inputSerializedData, new ppd((byte) 2), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-1637149926);
-        int i = this.flags;
-        boolean z2 = false;
-        if (this.geo_point != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 2, z);
-        this.flags = flag;
-        if (this.address != null) {
-            z2 = true;
-        }
-        int flag2 = TLObject.setFlag(flag, 1, z2);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.geo_point.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.address);
-        }
+        outputSerializedData.writeInt32(1042605427);
+        outputSerializedData.writeString(this.title);
+        Vector.serialize(outputSerializedData, this.open_urls);
     }
 }

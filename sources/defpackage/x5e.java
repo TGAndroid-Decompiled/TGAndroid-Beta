@@ -1,33 +1,31 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class x5e extends TLMethod {
-    public g8c peer;
-    public int shortcut_id;
-    public ArrayList<Integer> id = new ArrayList<>();
-    public ArrayList<Long> random_id = new ArrayList<>();
+    public int id;
+    public String message;
+    public byte[] option;
+    public h4c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        return jrc.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.sendQuickReplyMessages";
+        return "ephemeral.reportMessage";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1819610593);
+        outputSerializedData.writeInt32(-2029718849);
         this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.shortcut_id);
-        Vector.serializeInt(outputSerializedData, this.id);
-        Vector.serializeLong(outputSerializedData, this.random_id);
+        outputSerializedData.writeInt32(this.id);
+        outputSerializedData.writeByteArray(this.option);
+        outputSerializedData.writeString(this.message);
     }
 }

@@ -1,73 +1,20 @@
 package defpackage;
 
-import java.math.RoundingMode;
+import android.net.Uri;
+import java.util.Collections;
+import java.util.Map;
 public abstract class esh {
-    public static int a(int i, int i2) {
-        boolean z;
-        long j = i + i2;
-        int i3 = (int) j;
-        if (j == i3) {
-            z = true;
-        } else {
-            z = false;
+    public static z73 a(ig9 ig9Var, String str, n79 n79Var, int i) {
+        Map map = Collections.EMPTY_MAP;
+        Uri d = eei.d(str, n79Var.c);
+        long j = n79Var.a;
+        long j2 = n79Var.b;
+        String b = ig9Var.b();
+        if (b == null) {
+            b = eei.d(((qi0) ig9Var.b.get(0)).a, n79Var.c).toString();
         }
-        if (z) {
-            return i3;
-        }
-        throw new ArithmeticException("overflow: checkedAdd(" + i + ", " + i2 + ")");
-    }
-
-    public static int b(int i, int i2) {
-        RoundingMode roundingMode = RoundingMode.CEILING;
-        roundingMode.getClass();
-        if (i2 != 0) {
-            int i3 = i / i2;
-            int i4 = i - (i2 * i3);
-            if (i4 != 0) {
-                boolean z = true;
-                int i5 = ((i ^ i2) >> 31) | 1;
-                switch (hy5.a[roundingMode.ordinal()]) {
-                    case 1:
-                        if (i4 != 0) {
-                            z = false;
-                        }
-                        hvh.b(z);
-                        return i3;
-                    case 2:
-                        return i3;
-                    case 3:
-                        if (i5 >= 0) {
-                            return i3;
-                        }
-                        break;
-                    case 4:
-                        break;
-                    case 5:
-                        if (i5 <= 0) {
-                            return i3;
-                        }
-                        break;
-                    case 6:
-                    case 7:
-                    case 8:
-                        int abs = Math.abs(i4);
-                        int abs2 = abs - (Math.abs(i2) - abs);
-                        if (abs2 == 0) {
-                            RoundingMode roundingMode2 = RoundingMode.HALF_UP;
-                            RoundingMode roundingMode3 = RoundingMode.HALF_EVEN;
-                            return i3;
-                        } else if (abs2 <= 0) {
-                            return i3;
-                        }
-                        break;
-                    default:
-                        wa5.i();
-                        return 0;
-                }
-                return i3 + i5;
-            }
-            return i3;
-        }
-        throw new ArithmeticException("/ by zero");
+        String str2 = b;
+        a7i.l(d, "The uri must be set.");
+        return new z73(d, 1, null, be9.h, j, j2, str2, i);
     }
 }

@@ -1,33 +1,32 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class znd extends TLMethod {
-    public n5c password;
-    public int period;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-614138572 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (j7d) TLObject.TLdeserialize("account.tmpPassword", tLObject, inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class znd extends TLObject {
+    public ArrayList<iqb> chats;
+    public nnc settings;
+    public ArrayList<s8d> users;
 
     @Override
     public final String getName() {
-        return "account.getTmpPassword";
+        return "messages.peerSettings";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.settings = nnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1151208273);
-        this.password.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.period);
+        outputSerializedData.writeInt32(1753266509);
+        this.settings.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

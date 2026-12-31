@@ -4,22 +4,23 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class l1e extends TLMethod {
-    public long hash;
+    public w7c bot;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return red.a(inputSerializedData, i, z);
+        return Vector.TLDeserialize(inputSerializedData, i, z, new ddd((byte) 17));
     }
 
     @Override
     public final String getName() {
-        return "messages.getFeaturedStickers";
+        return "bots.getPreviewMedias";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1685588756);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(-1566222003);
+        this.bot.serializeToStream(outputSerializedData);
     }
 }

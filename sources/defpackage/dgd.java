@@ -1,23 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class dgd extends agd {
-    public int count;
-
+public final class dgd extends bgd {
     @Override
     public final String getName() {
-        return "messages.savedDialogsNotModified";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.count = inputSerializedData.readInt32(z);
+        return "aicompose.tonesNotModified";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1071681560);
-        outputSerializedData.writeInt32(this.count);
+        outputSerializedData.writeInt32(-1040948989);
     }
 }

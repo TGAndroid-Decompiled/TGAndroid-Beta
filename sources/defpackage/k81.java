@@ -1,14 +1,17 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ViewGroup;
-public final class k81 extends h81 {
-    public final t81 d;
+import java.io.File;
+public final class k81 {
+    public final File a;
+    public long b;
+    public long c;
+    public byte d;
+    public rs5 e;
+    public z77 f;
+    public int g;
+    public int h;
 
-    public k81(t81 t81Var, Context context) {
-        super(context);
-        this.d = t81Var;
-        ((ViewGroup.MarginLayoutParams) this.a.getLayoutParams()).topMargin = nm.M(5.0f);
-        this.a.setOnClickListener(new j1(this, (byte) 29));
+    public k81(File file) {
+        this.a = file;
     }
 }

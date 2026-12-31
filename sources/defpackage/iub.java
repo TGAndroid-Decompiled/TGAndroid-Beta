@@ -1,54 +1,55 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class iub extends TLObject {
-    public boolean contacts;
-    public boolean exclude_selected;
-    public boolean existing_chats;
-    public int flags;
-    public boolean new_chats;
-    public boolean non_contacts;
-    public ArrayList<Long> users = new ArrayList<>();
+    public static final int a = 0;
+    public long bot_id;
+    public int commission_permille;
+    public int date;
+    public int duration_months;
+    private int flags;
+    public long participants;
+    public long revenue;
+    public boolean revoked;
+    public String url;
 
     @Override
     public final String getName() {
-        return "businessRecipients";
+        return "connectedBotStarRef";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.existing_chats = TLObject.hasFlag(readInt32, 1);
-        this.new_chats = TLObject.hasFlag(this.flags, 2);
-        this.contacts = TLObject.hasFlag(this.flags, 4);
-        this.non_contacts = TLObject.hasFlag(this.flags, 8);
-        this.exclude_selected = TLObject.hasFlag(this.flags, 32);
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.users = Vector.deserializeLong(inputSerializedData, z);
+        this.revoked = TLObject.hasFlag(readInt32, 2);
+        this.url = inputSerializedData.readString(z);
+        this.date = inputSerializedData.readInt32(z);
+        this.bot_id = inputSerializedData.readInt64(z);
+        this.commission_permille = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.duration_months = inputSerializedData.readInt32(z);
         }
+        this.participants = inputSerializedData.readInt64(z);
+        this.revenue = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(554733559);
-        int flag = TLObject.setFlag(this.flags, 1, this.existing_chats);
+        outputSerializedData.writeInt32(429997937);
+        int flag = TLObject.setFlag(this.flags, 2, this.revoked);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.new_chats);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.contacts);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 8, this.non_contacts);
-        this.flags = flag4;
-        int flag5 = TLObject.setFlag(flag4, 32, this.exclude_selected);
-        this.flags = flag5;
-        outputSerializedData.writeInt32(flag5);
-        if (TLObject.hasFlag(this.flags, 16)) {
-            Vector.serializeLong(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeInt32(this.date);
+        outputSerializedData.writeInt64(this.bot_id);
+        outputSerializedData.writeInt32(this.commission_permille);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.duration_months);
         }
+        outputSerializedData.writeInt64(this.participants);
+        outputSerializedData.writeInt64(this.revenue);
     }
 }

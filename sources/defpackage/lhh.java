@@ -1,37 +1,23 @@
 package defpackage;
-public abstract class lhh {
-    public static final int[] a;
+public enum lhh {
+    VOID(Void.class),
+    INT(Integer.class),
+    LONG(Long.class),
+    FLOAT(Float.class),
+    DOUBLE(Double.class),
+    BOOLEAN(Boolean.class),
+    STRING(String.class),
+    BYTE_STRING(l8h.class),
+    ENUM(Integer.class),
+    MESSAGE(Object.class);
+    
+    public final Class a;
 
     static {
-        int[] iArr = new int[7];
-        a = iArr;
-        try {
-            iArr[3] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            a[4] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            a[2] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            a[5] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[6] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[0] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[1] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
+        l8h l8hVar = l8h.c;
+    }
+
+    lhh(Class cls) {
+        this.a = cls;
     }
 }

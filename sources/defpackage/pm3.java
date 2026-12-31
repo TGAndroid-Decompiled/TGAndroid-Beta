@@ -1,45 +1,31 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.FiltersSetupActivity;
-public final class pm3 implements Runnable {
-    public final byte a = 1;
-    public final rm3 b;
-    public final sj7 c;
-    public final boolean d;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.LinearLayout;
+public final class pm3 extends LinearLayout {
+    Path a;
+    public Paint b;
 
-    public pm3(rm3 rm3Var, sj7 sj7Var, boolean z) {
-        this.b = rm3Var;
-        this.c = sj7Var;
-        this.d = z;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int v0 = ave.v0(null, ave.X5, false);
+        Paint paint = this.b;
+        if (paint.getColor() != v0) {
+            paint.setColor(v0);
+        }
+        canvas.drawPath(this.a, paint);
+        super.onDraw(canvas);
     }
 
     @Override
-    public final void run() {
-        e ik4Var;
-        byte b = this.a;
-        boolean z = this.d;
-        sj7 sj7Var = this.c;
-        rm3 rm3Var = this.b;
-        switch (b) {
-            case 0:
-                an3 an3Var = rm3Var.b;
-                if (z) {
-                    ik4Var = new FiltersSetupActivity();
-                } else {
-                    ik4Var = new ik4(sj7Var, null);
-                }
-                an3Var.presentFragment(ik4Var);
-                return;
-            default:
-                rm3Var.b.getMessagesController().b5(sj7Var, !z);
-                return;
-        }
-    }
-
-    public pm3(rm3 rm3Var, boolean z, sj7 sj7Var) {
-        this.b = rm3Var;
-        this.d = z;
-        this.c = sj7Var;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.rewind();
+        RectF rectF = pm.P;
+        rectF.set(pm.M(12.0f), pm.M(6.0f), getMeasuredWidth() - pm.M(12.0f), getMeasuredHeight() - pm.M(12.0f));
+        this.a.addRoundRect(rectF, pm.M(10.0f), pm.M(10.0f), Path.Direction.CW);
     }
 }

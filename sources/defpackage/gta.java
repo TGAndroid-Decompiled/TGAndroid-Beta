@@ -1,87 +1,94 @@
 package defpackage;
 
-import android.location.Address;
-import android.location.Geocoder;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.messenger.a;
-public final class gta implements Runnable {
-    public final byte a;
-    public final FrameLayout b;
-    public final double c;
-    public final double d;
+import android.graphics.Color;
+public final class gta {
+    public final String a;
+    public final int b;
+    public final Integer c;
+    public final Integer d;
+    public final float e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
+    public final boolean i;
+    public final int j;
 
-    public gta(FrameLayout frameLayout, double d, double d2, byte b) {
-        this.a = b;
-        this.b = frameLayout;
-        this.c = d;
-        this.d = d2;
+    public gta(String str, int i, Integer num, Integer num2, float f, boolean z, boolean z2, boolean z3, boolean z4, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = num;
+        this.d = num2;
+        this.e = f;
+        this.f = z;
+        this.g = z2;
+        this.h = z3;
+        this.i = z4;
+        this.j = i2;
     }
 
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                hta htaVar = (hta) this.b;
-                double d = this.c;
-                double d2 = this.d;
-                try {
-                    List<Address> fromLocation = new Geocoder(a.b, fj6.D0().y).getFromLocation(d, d2, 1);
-                    if (fromLocation.isEmpty()) {
-                        String c = zk6.c(d2, d);
-                        htaVar.O = c;
-                        if (c == null) {
-                            htaVar.O = "";
-                        } else {
-                            htaVar.O = "🌊 " + ((Object) htaVar.O);
-                        }
-                    } else {
-                        Address address = fromLocation.get(0);
-                        StringBuilder sb = new StringBuilder();
-                        HashSet hashSet = new HashSet();
-                        hashSet.add(address.getSubAdminArea());
-                        hashSet.add(address.getAdminArea());
-                        hashSet.add(address.getLocality());
-                        hashSet.add(address.getCountryName());
-                        Iterator it = hashSet.iterator();
-                        while (it.hasNext()) {
-                            String str = (String) it.next();
-                            if (!TextUtils.isEmpty(str)) {
-                                if (sb.length() > 0) {
-                                    sb.append(", ");
-                                }
-                                sb.append(str);
-                            }
-                        }
-                        htaVar.O = sb.toString();
-                        String b = zk6.b(address.getCountryCode());
-                        if (b != null && oz3.g(b) != null) {
-                            htaVar.O = b + " " + ((Object) htaVar.O);
-                        }
-                    }
-                } catch (Exception unused) {
-                }
-                nm.h3(new gta(htaVar, d, d2, (byte) 1));
-                return;
-            case 1:
-                hta htaVar2 = (hta) this.b;
-                double d3 = this.c;
-                double d4 = this.d;
-                htaVar2.L = d3;
-                htaVar2.M = d4;
-                htaVar2.K = false;
-                CharSequence charSequence = htaVar2.O;
-                bwa bwaVar = htaVar2.d;
-                CharSequence m = oz3.m(charSequence, bwaVar.getPaint().getFontMetricsInt(), false, null, 0);
-                htaVar2.O = m;
-                bwaVar.l(m, false);
-                return;
-            default:
-                ((b62) this.b).w0(this.c, this.d);
-                return;
+    public static int a(String str) {
+        boolean z;
+        try {
+            int parseInt = Integer.parseInt(str.trim());
+            switch (parseInt) {
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 5:
+                case 6:
+                case 7:
+                case 8:
+                case 9:
+                    z = true;
+                    break;
+                default:
+                    z = false;
+                    break;
+            }
+            if (z) {
+                return parseInt;
+            }
+        } catch (NumberFormatException unused) {
+        }
+        vp1.s("Ignoring unknown alignment: ", str, "SsaStyle");
+        return -1;
+    }
+
+    public static boolean b(String str) {
+        try {
+            int parseInt = Integer.parseInt(str);
+            if (parseInt != 1 && parseInt != -1) {
+                return false;
+            }
+            return true;
+        } catch (NumberFormatException e) {
+            log.h("SsaStyle", "Failed to parse boolean value: '" + str + "'", e);
+            return false;
+        }
+    }
+
+    public static Integer c(String str) {
+        long parseLong;
+        boolean z;
+        try {
+            if (str.startsWith("&H")) {
+                parseLong = Long.parseLong(str.substring(2), 16);
+            } else {
+                parseLong = Long.parseLong(str);
+            }
+            if (parseLong <= 4294967295L) {
+                z = true;
+            } else {
+                z = false;
+            }
+            a7i.f(z);
+            int b = h1i.b(((parseLong >> 24) & 255) ^ 255);
+            int b2 = h1i.b((parseLong >> 16) & 255);
+            return Integer.valueOf(Color.argb(b, h1i.b(parseLong & 255), h1i.b((parseLong >> 8) & 255), b2));
+        } catch (IllegalArgumentException e) {
+            log.h("SsaStyle", "Failed to parse color expression: '" + str + "'", e);
+            return null;
         }
     }
 }

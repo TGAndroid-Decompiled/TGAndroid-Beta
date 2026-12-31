@@ -1,19 +1,43 @@
 package defpackage;
 
-import java.util.logging.Logger;
+import java.math.RoundingMode;
 public abstract class yl6 {
-    public static yl6 a(Class cls) {
-        if (System.getProperty("java.vm.name").equalsIgnoreCase("Dalvik")) {
-            String simpleName = cls.getSimpleName();
-            ll llVar = new ll((byte) 0);
-            llVar.b = simpleName;
-            return llVar;
-        }
-        String simpleName2 = cls.getSimpleName();
-        ll llVar2 = new ll((byte) 1);
-        llVar2.b = Logger.getLogger(simpleName2);
-        return llVar2;
-    }
+    public static final int[] a;
 
-    public abstract void b(String str);
+    static {
+        int[] iArr = new int[RoundingMode.values().length];
+        a = iArr;
+        try {
+            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            a[RoundingMode.DOWN.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[RoundingMode.FLOOR.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            a[RoundingMode.UP.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[RoundingMode.CEILING.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[RoundingMode.HALF_DOWN.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[RoundingMode.HALF_UP.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        try {
+            a[RoundingMode.HALF_EVEN.ordinal()] = 8;
+        } catch (NoSuchFieldError unused8) {
+        }
+    }
 }

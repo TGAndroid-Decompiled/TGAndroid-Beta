@@ -1,56 +1,68 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public abstract class o2c extends TLObject {
-    public long admin_id;
-    public int date;
-    public int expire_date;
-    public boolean expired;
-    public int flags;
-    public ArrayList<k2d> importers;
-    public String link;
-    public boolean permanent;
-    public boolean request_needed;
-    public int requested;
-    public boolean revoked;
-    public int start_date;
-    public int subscription_expired;
-    public jtc subscription_pricing;
-    public String title;
-    public int usage;
-    public int usage_limit;
+public final class o2c extends g2c {
+    public long bid_amount;
+    private int flags;
+    public long gift_id;
+    public boolean hide_name;
+    public TLRPC.TL_textWithEntities message;
+    public h4c peer;
+    public boolean update_bid;
 
-    public static o2c TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        switch (i) {
-            case -1574126186:
-                tLObject = new TLObject();
-                break;
-            case -1316944408:
-                tLObject = new q2c((byte) 1);
-                break;
-            case -317687113:
-                tLObject = new TLObject();
-                break;
-            case -64092740:
-                tLObject = new TLRPC.TL_chatInviteExported_layer122();
-                break;
-            case 179611673:
-                tLObject = new q2c((byte) 2);
-                break;
-            case 1776236393:
-                tLObject = new TLRPC.TL_chatInviteEmpty_layer122();
-                break;
-            case 1847917725:
-                tLObject = new q2c((byte) 0);
-                break;
-            default:
-                tLObject = null;
-                break;
+    @Override
+    public final String getName() {
+        return "inputInvoiceStarGiftAuctionBid";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.hide_name = TLObject.hasFlag(readInt32, 1);
+        this.update_bid = TLObject.hasFlag(this.flags, 4);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.peer = h4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        return (o2c) TLObject.TLdeserialize("ExportedChatInvite", tLObject, inputSerializedData, i, z);
+        this.gift_id = inputSerializedData.readInt64(z);
+        this.bid_amount = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.message = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(516618768);
+        boolean z2 = true;
+        int flag = TLObject.setFlag(this.flags, 1, this.hide_name);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 4, this.update_bid);
+        this.flags = flag2;
+        if (this.peer != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag3 = TLObject.setFlag(flag2, 8, z);
+        this.flags = flag3;
+        if (this.message == null) {
+            z2 = false;
+        }
+        int flag4 = TLObject.setFlag(flag3, 2, z2);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.peer.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeInt64(this.gift_id);
+        outputSerializedData.writeInt64(this.bid_amount);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.message.serializeToStream(outputSerializedData);
+        }
     }
 }

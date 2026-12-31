@@ -1,85 +1,51 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ta2 implements re, wm7, tm7, hk6 {
-    public final byte a;
-    public final bb2 b;
+import android.widget.LinearLayout;
+public final class ta2 extends LinearLayout implements ss7 {
+    public wf0 a;
+    public ke6 b;
+    public int c;
 
-    public ta2(bb2 bb2Var, byte b) {
-        this.a = b;
-        this.b = bb2Var;
-    }
-
-    @Override
-    public final void c(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        ?? tLObject = new TLObject();
-        tLObject.address = messageMedia.address;
-        tLObject.geo_point = messageMedia.geo;
-        bb2 bb2Var = this.b;
-        dxb dxbVar = bb2Var.C0;
-        dxbVar.location = tLObject;
-        dxbVar.flags |= 32768;
-        bb2Var.C0(false, true);
-        bb2Var.getMessagesController().h3(0, bb2Var.A0, true);
-    }
-
-    @Override
-    public final void n(boolean z) {
-        boolean S1 = nm.S1();
-        int i = ex7.s;
-        bb2 bb2Var = this.b;
-        if (S1) {
-            bb2Var.getNotificationCenter().k(i, Long.valueOf(-bb2Var.A0));
+    public final void a() {
+        boolean z;
+        wf0 wf0Var = this.a;
+        int i = this.c;
+        dpd r0 = cw6.e0(i).r0("tg_placeholders_android");
+        if (r0 == null) {
+            r0 = cw6.e0(i).p0("tg_placeholders_android");
+        }
+        dpd dpdVar = r0;
+        if (dpdVar != null && dpdVar.documents.size() >= 3) {
+            wf0Var.o(tq5.c(dpdVar.documents.get(2)), "104_104", "tgs", this.b, dpdVar);
+            return;
+        }
+        cw6 e0 = cw6.e0(i);
+        if (dpdVar == null) {
+            z = true;
         } else {
-            bb2Var.getNotificationCenter().k(i, new Object[0]);
+            z = false;
         }
-        bb2Var.finishFragment();
-        bb2Var.getNotificationCenter().k(ex7.L2, Long.valueOf(-bb2Var.B0.id), null, bb2Var.B0, Boolean.valueOf(z));
+        e0.f1("tg_placeholders_android", false, z);
+        wf0Var.setImageDrawable(this.b);
     }
 
     @Override
-    public final void run(long j) {
-        byte b = this.a;
-        bb2 bb2Var = this.b;
-        switch (b) {
-            case 4:
-                bb2Var.G0(Long.valueOf(j));
-                return;
-            default:
-                if (j == 0) {
-                    bb2Var.S0 = false;
-                    return;
-                }
-                bb2Var.A0 = j;
-                bb2Var.B0 = bb2Var.getMessagesController().O0(Long.valueOf(j));
-                bb2Var.S0 = false;
-                dxb dxbVar = bb2Var.C0;
-                if (dxbVar != null) {
-                    dxbVar.hidden_prehistory = true;
-                }
-                bb2Var.w0();
-                return;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == ws7.A0 && "tg_placeholders_android".equals((String) objArr[0])) {
+            a();
         }
     }
 
     @Override
-    public final void u(ze zeVar, int i) {
-        byte b = this.a;
-        bb2 bb2Var = this.b;
-        switch (b) {
-            case 0:
-                bb2Var.w0();
-                return;
-            case 1:
-                bb2Var.finishFragment();
-                return;
-            case 2:
-                bb2Var.w0();
-                return;
-            default:
-                bb2Var.finishFragment();
-                return;
-        }
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
+        ws7.f(this.c).b(this, ws7.A0);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ws7.f(this.c).n(this, ws7.A0);
     }
 }

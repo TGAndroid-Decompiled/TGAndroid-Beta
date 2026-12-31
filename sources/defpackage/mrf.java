@@ -1,13 +1,31 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
-public final class mrf extends CharacterStyle implements UpdateAppearance {
-    public int a;
+import android.view.View;
+import java.util.ArrayList;
+public abstract class mrf {
+    public boolean c(int i) {
+        return false;
+    }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(this.a);
+    public abstract View d(int i);
+
+    public abstract int e();
+
+    public CharSequence g(int i) {
+        return "";
+    }
+
+    public int h(int i) {
+        return 0;
+    }
+
+    public void a(ArrayList arrayList) {
+    }
+
+    public int f(int i) {
+        return i;
+    }
+
+    public void b(View view, int i, int i2) {
     }
 }

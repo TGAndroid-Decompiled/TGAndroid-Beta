@@ -1,33 +1,51 @@
 package defpackage;
-
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.ResultReceiver;
-import java.lang.ref.WeakReference;
-public final class sz extends ResultReceiver {
-    public final WeakReference a;
+public final class sz {
+    public static final sz j = new sz(0, 0, 0, 0, 0, 0, 0, 0, false);
+    public final boolean a;
     public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
 
-    public sz(xz xzVar, int i) {
-        super(new Handler(Looper.getMainLooper()));
-        this.a = new WeakReference(xzVar);
+    public sz(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, boolean z) {
+        this.a = z;
         this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = i5;
+        this.g = i6;
+        this.h = i7;
+        this.i = i8;
     }
 
-    @Override
-    public final void onReceiveResult(int i, Bundle bundle) {
-        xz xzVar = (xz) this.a.get();
-        if (xzVar != null && !xzVar.Q) {
-            if (this.b == xzVar.f0 && xzVar.e0 >= 0) {
-                if (i == 0) {
-                    xzVar.t();
-                } else if ((i == 3 || i == 1) && !xzVar.g0) {
-                    nz nzVar = xzVar.h0;
-                    nm.r(nzVar);
-                    nm.i3(nzVar, 2500L);
-                }
-            }
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder("SheetInsets{");
+        sb.append(this.b);
+        sb.append(",");
+        sb.append(this.c);
+        sb.append(",");
+        sb.append(this.d);
+        sb.append(",");
+        sb.append(this.e);
+        sb.append(" nav=");
+        sb.append(this.f);
+        sb.append(" ime=");
+        sb.append(this.g);
+        sb.append(" corners=");
+        sb.append(this.h);
+        sb.append(",");
+        sb.append(this.i);
+        if (this.a) {
+            str = "";
+        } else {
+            str = " none";
         }
+        return c50.k(sb, str, "}");
     }
 }

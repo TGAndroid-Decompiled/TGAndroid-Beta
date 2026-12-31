@@ -1,28 +1,31 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class zod extends TLMethod {
-    public nbc theme;
-    public boolean unsave;
+public abstract class zod extends TLObject {
+    public int first_after_posts;
+    public int flags;
+    public int posts_between;
+    public ArrayList<cwc> messages = new ArrayList<>();
+    public ArrayList<iqb> chats = new ArrayList<>();
+    public ArrayList<s8d> users = new ArrayList<>();
 
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
-    }
-
-    @Override
-    public final String getName() {
-        return "account.saveTheme";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-229175188);
-        this.theme.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.unsave);
+    public static zod a(InputSerializedData inputSerializedData, int i, boolean z) {
+        zod zodVar;
+        if (i != -1700475233) {
+            if (i != -2464403) {
+                if (i != 406407439) {
+                    zodVar = null;
+                } else {
+                    zodVar = new zod();
+                }
+            } else {
+                zodVar = new zod();
+            }
+        } else {
+            zodVar = new zod();
+        }
+        return (zod) TLObject.TLdeserialize("messages.SponsoredMessages", zodVar, inputSerializedData, i, z);
     }
 }

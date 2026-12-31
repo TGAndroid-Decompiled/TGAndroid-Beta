@@ -1,56 +1,84 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.ui.ActionBar.e;
-public final class mqa implements oj5, ora {
-    public final nsa a;
+import java.util.ArrayList;
+import java.util.Collections;
+public final class mqa {
+    public static final mx9 g = new mx9((byte) 12);
+    public static final mx9 h = new mx9((byte) 13);
+    public int d;
+    public int e;
+    public int f;
+    public final lqa[] b = new lqa[5];
+    public final ArrayList a = new ArrayList();
+    public int c = -1;
 
-    public mqa(nsa nsaVar) {
-        this.a = nsaVar;
-    }
-
-    @Override
-    public final a8 X0(int i, Runnable runnable, String str, boolean z, boolean z2) {
-        nsa nsaVar = this.a;
-        a8 e = nsaVar.h.e(0, i, str);
-        if (z) {
-            int i2 = yle.j7;
-            e.d(nsaVar.e0(i2), nsaVar.e0(i2));
+    public final void a(float f, int i) {
+        lqa lqaVar;
+        int i2 = this.c;
+        ArrayList arrayList = this.a;
+        if (i2 != 1) {
+            Collections.sort(arrayList, g);
+            this.c = 1;
         }
-        e.setOnClickListener(new fy2(this, z2, runnable));
-        return e;
-    }
-
-    @Override
-    public final void d(pj5 pj5Var, long j) {
-        Bundle bundle = new Bundle();
-        bundle.putLong("chat_id", j);
-        bundle.putBoolean("just_created_chat", true);
-        pj5Var.presentFragment(new yv1(bundle), true);
-        era eraVar = this.a.I;
-        e eVar = eraVar.r.k1;
-        if (eraVar.n != 0) {
-            eVar.getConnectionsManager().cancelRequest(eraVar.n, true);
-            eraVar.n = 0;
+        int i3 = this.f;
+        lqa[] lqaVarArr = this.b;
+        if (i3 > 0) {
+            int i4 = i3 - 1;
+            this.f = i4;
+            lqaVar = lqaVarArr[i4];
+        } else {
+            lqaVar = new Object();
         }
-        eraVar.d.clear();
-        eraVar.e = false;
-        eraVar.h = false;
-        eraVar.E(0L);
-        k2d b2 = eVar.getMessagesController().b2(Long.valueOf(eraVar.F()));
-        if (b2 != null) {
-            eVar.getMessagesController().i3(b2, eVar.getClassGuid(), true, null);
+        int i5 = this.d;
+        this.d = i5 + 1;
+        lqaVar.a = i5;
+        lqaVar.b = i;
+        lqaVar.c = f;
+        arrayList.add(lqaVar);
+        this.e += i;
+        while (true) {
+            int i6 = this.e;
+            if (i6 > 2000) {
+                int i7 = i6 - 2000;
+                lqa lqaVar2 = (lqa) arrayList.get(0);
+                int i8 = lqaVar2.b;
+                if (i8 <= i7) {
+                    this.e -= i8;
+                    arrayList.remove(0);
+                    int i9 = this.f;
+                    if (i9 < 5) {
+                        this.f = i9 + 1;
+                        lqaVarArr[i9] = lqaVar2;
+                    }
+                } else {
+                    lqaVar2.b = i8 - i7;
+                    this.e -= i7;
+                }
+            } else {
+                return;
+            }
         }
     }
 
-    @Override
-    public final void o0() {
-        this.a.h.a(-1);
-    }
-
-    @Override
-    public final a8 q0(String str) {
-        nva nvaVar = this.a.h;
-        return nvaVar.d(0, 0, null, str, true, true, nvaVar.q0);
+    public final float b() {
+        int i = this.c;
+        ArrayList arrayList = this.a;
+        if (i != 0) {
+            Collections.sort(arrayList, h);
+            this.c = 0;
+        }
+        float f = 0.5f * this.e;
+        int i2 = 0;
+        for (int i3 = 0; i3 < arrayList.size(); i3++) {
+            lqa lqaVar = (lqa) arrayList.get(i3);
+            i2 += lqaVar.b;
+            if (i2 >= f) {
+                return lqaVar.c;
+            }
+        }
+        if (arrayList.isEmpty()) {
+            return Float.NaN;
+        }
+        return ((lqa) c50.g(1, arrayList)).c;
     }
 }

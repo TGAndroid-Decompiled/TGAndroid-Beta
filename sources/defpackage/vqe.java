@@ -1,7 +1,10 @@
 package defpackage;
-public final class vqe extends wqe {
-    @Override
-    public final String toString() {
-        return this.c;
+public abstract class vqe implements Runnable {
+    public long a;
+    public boolean b;
+
+    public vqe(long j, boolean z) {
+        this.a = j;
+        this.b = z;
     }
 }

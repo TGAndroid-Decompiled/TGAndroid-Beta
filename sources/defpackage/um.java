@@ -1,19 +1,28 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class um implements Runnable {
+import org.telegram.tgnet.TLRPC;
+public final class um implements bn {
     public final byte a;
-    public final ym b;
-    public final ArrayList c;
+    public final en b;
 
-    public um(ym ymVar, ArrayList arrayList, byte b) {
+    public um(en enVar, byte b) {
         this.a = b;
-        this.b = ymVar;
-        this.c = arrayList;
+        this.b = enVar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.um.run():void");
+    public final void a(TLRPC.Document document) {
+        byte b = this.a;
+        en enVar = this.b;
+        switch (b) {
+            case 0:
+                enVar.e = document;
+                enVar.i(false);
+                return;
+            default:
+                enVar.e = document;
+                enVar.i(false);
+                return;
+        }
     }
 }

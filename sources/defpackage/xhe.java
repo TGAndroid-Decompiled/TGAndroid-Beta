@@ -1,34 +1,37 @@
 package defpackage;
 
-import java.util.concurrent.TimeUnit;
-public abstract class xhe {
-    public static final String a;
-    public static final long b;
-    public static final int c;
-    public static final int d;
-    public static final long e;
-    public static final jbi f;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class xhe extends TLMethod {
+    public n6c auction;
+    public int version;
 
-    static {
-        String str;
-        int i = prb.a;
-        try {
-            str = System.getProperty("kotlinx.coroutines.scheduler.default.name");
-        } catch (SecurityException unused) {
-            str = null;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (1798960364 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.users = new ArrayList<>();
+            tLObject2.chats = new ArrayList<>();
+            tLObject = tLObject2;
         }
-        if (str == null) {
-            str = "DefaultDispatcher";
-        }
-        a = str;
-        b = y2i.a("kotlinx.coroutines.scheduler.resolution.ns", 100000L, 1L, Long.MAX_VALUE);
-        int i2 = prb.a;
-        if (i2 < 2) {
-            i2 = 2;
-        }
-        c = y2i.b(i2, 8, "kotlinx.coroutines.scheduler.core.pool.size");
-        d = y2i.b(2097150, 4, "kotlinx.coroutines.scheduler.max.pool.size");
-        e = TimeUnit.SECONDS.toNanos(y2i.a("kotlinx.coroutines.scheduler.keep.alive.sec", 60L, 1L, Long.MAX_VALUE));
-        f = jbi.d;
+        return (zqd) TLObject.TLdeserialize("payments.starGiftAuctionState", tLObject, inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "payments.getStarGiftAuctionState";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1553986774);
+        this.auction.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.version);
     }
 }

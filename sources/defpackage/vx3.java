@@ -1,46 +1,107 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import org.telegram.ui.ActionBar.e;
-public final class vx3 extends u54 {
-    public int X2;
-    public boolean Y2;
-    public boolean Z2;
-    public final ay3 a3;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+public final class vx3 extends sx3 {
+    public static final Paint e = new Paint(2);
+    public static final Rect f = new Rect();
+    public rx3 c;
+    public boolean d;
 
-    public vx3(ay3 ay3Var, e eVar, boolean z, Context context, boolean z2, boolean z3, ule uleVar, boolean z4) {
-        super(eVar, z, false, false, context, z2, null, null, z3, uleVar, false, z4);
-        this.a3 = ay3Var;
+    @Override
+    public final boolean a() {
+        Bitmap[][] bitmapArr = wx3.f;
+        rx3 rx3Var = this.c;
+        if (bitmapArr[rx3Var.a][rx3Var.b] != null) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        ay3 ay3Var = this.a3;
-        int i = ay3Var.O;
-        if (i == 2 || i == 3) {
-            ay3Var.h(canvas, this);
+    public final void b() {
+        if (!a()) {
+            rx3 rx3Var = this.c;
+            wx3.i(rx3Var.a, rx3Var.b);
         }
-        super.dispatchDraw(canvas);
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        super.onLayout(z, i, i2, i3, i4);
-        ay3 ay3Var = this.a3;
-        if (ay3Var.b()) {
-            int i6 = i4 - i2;
-            if (!this.Y2 && ay3Var.y) {
-                this.Z2 = true;
-            }
-            if (this.Z2 && (i5 = this.X2) > 0 && i6 > 0 && i6 != i5) {
-                setTranslationY(i6 - i5);
-                nu8.u(animate().translationY(0.0f), ib.w, 250L);
-                this.Z2 = false;
-            }
-            this.Y2 = ay3Var.y;
-            this.X2 = i6;
+    public final void draw(Canvas canvas) {
+        Rect bounds;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        boolean z = this.d;
+        rx3 rx3Var = this.c;
+        if (!a()) {
+            wx3.i(rx3Var.a, rx3Var.b);
+            Paint paint = wx3.d;
+            paint.setColor(this.b);
+            Rect bounds2 = getBounds();
+            canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
+            return;
         }
+        if (this.a) {
+            Rect bounds3 = getBounds();
+            int centerX = bounds3.centerX();
+            int centerY = bounds3.centerY();
+            boolean z2 = this.a;
+            if (z2) {
+                i = wx3.c;
+            } else {
+                i = wx3.b;
+            }
+            bounds = f;
+            bounds.left = centerX - (i / 2);
+            if (z2) {
+                i2 = wx3.c;
+            } else {
+                i2 = wx3.b;
+            }
+            bounds.right = (i2 / 2) + centerX;
+            if (z2) {
+                i3 = wx3.c;
+            } else {
+                i3 = wx3.b;
+            }
+            bounds.top = centerY - (i3 / 2);
+            if (z2) {
+                i4 = wx3.c;
+            } else {
+                i4 = wx3.b;
+            }
+            bounds.bottom = (i4 / 2) + centerY;
+        } else {
+            bounds = getBounds();
+        }
+        if (!canvas.quickReject(bounds.left, bounds.top, bounds.right, bounds.bottom, Canvas.EdgeType.AA)) {
+            if (z) {
+                canvas.save();
+                canvas.scale(-1.0f, 1.0f, bounds.centerX(), bounds.centerY());
+            }
+            canvas.drawBitmap(wx3.f[rx3Var.a][rx3Var.b], (Rect) null, bounds, e);
+            if (z) {
+                canvas.restore();
+            }
+        }
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        e.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,106 +1,91 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.text.Layout;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.tgnet.tl.TL_iv;
-public final class gv9 extends to9 implements rle, xje {
-    public final ule n;
-    public final wp9 r;
-    public ev9 s;
-    public final ArrayList w;
-    public boolean x;
+import java.nio.ByteBuffer;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.voip.VoIPService;
+import org.webrtc.JavaI420Buffer;
+import org.webrtc.VideoFrame;
+public final class gv9 {
+    public final ImageReceiver a;
+    public VideoFrame b;
 
-    public gv9(Context context, ule uleVar) {
-        super(context);
-        this.w = new ArrayList();
-        this.n = uleVar;
-        f(nm.M(16.0f), nm.M(1.0f), nm.M(16.0f), nm.M(8.0f));
-        wp9 wp9Var = new wp9(context, uleVar);
-        this.r = wp9Var;
-        wp9Var.setPadding(nm.M(2.0f), nm.M(1.0f), nm.M(2.0f), nm.M(1.0f));
-        wp9Var.setAllowNewlines(false);
-        wp9Var.setInputType(147457);
-        wp9Var.setGravity(8388659);
-        wp9Var.setTextSize(1, Math.max(8, apa.S0 - 2));
-        wp9Var.setTypeface(nm.r1("fonts/rmedium.ttf"));
-        wp9Var.setTextColorKey(yle.xi);
-        wp9Var.setAccentHint(true);
-        wp9Var.setHint(fj6.M0(2131753973, null));
-        wp9Var.setListener(new xa8(this, (byte) 17));
-        wp9Var.setDelegate(new o79(this, (byte) 15));
-        addView(wp9Var, euh.e(-1, -2, 51));
-        updateColors();
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(yle.xi));
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        yje yjeVar;
-        ev9 ev9Var = this.s;
-        if (ev9Var != null) {
-            yjeVar = ((mr9) ev9Var).a.getTextSelectionHelper();
+    public gv9() {
+        iqb iqbVar;
+        ImageReceiver imageReceiver = new ImageReceiver(null);
+        this.a = imageReceiver;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null) {
+            iqbVar = sharedInstance.getChat();
         } else {
-            yjeVar = null;
+            iqbVar = null;
         }
-        if (yjeVar != null) {
-            ArrayList arrayList = this.w;
-            arrayList.clear();
-            h(arrayList);
-            for (int i = 0; i < arrayList.size(); i++) {
-                ike ikeVar = (ike) arrayList.get(i);
-                canvas.save();
-                canvas.translate(ikeVar.getX(), ikeVar.getY());
-                yjeVar.Y(canvas, this, i);
-                canvas.restore();
+        nd0 nd0Var = new nd0((wue) null);
+        if (iqbVar != null) {
+            sharedInstance.getAccount();
+            nd0Var.o(iqbVar);
+            imageReceiver.d = sharedInstance.getAccount();
+        }
+        imageReceiver.o0(60);
+        imageReceiver.k1 = new s09(this, (byte) 23);
+        imageReceiver.H();
+        imageReceiver.b0(iqbVar != null ? tq5.a(1, iqbVar) : null, "100_100", nd0Var, null, iqbVar, 0);
+        a();
+    }
+
+    public final void a() {
+        ByteBuffer byteBuffer;
+        Bitmap createBitmap = Bitmap.createBitmap(640, 360, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        canvas.drawColor(-14999773);
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.g0(260.0f, 120.0f, 120.0f, 120.0f);
+        imageReceiver.g(canvas);
+        int width = createBitmap.getWidth();
+        int height = createBitmap.getHeight();
+        int[] iArr = new int[width * height];
+        createBitmap.getPixels(iArr, 0, width, 0, 0, width, height);
+        JavaI420Buffer allocate = JavaI420Buffer.allocate(width, height);
+        ByteBuffer dataY = allocate.getDataY();
+        ByteBuffer dataU = allocate.getDataU();
+        ByteBuffer dataV = allocate.getDataV();
+        int strideY = allocate.getStrideY();
+        int strideU = allocate.getStrideU();
+        int strideV = allocate.getStrideV();
+        for (int i = 0; i < height; i++) {
+            int i2 = 0;
+            while (i2 < width) {
+                int i3 = iArr[(i * width) + i2];
+                Bitmap bitmap = createBitmap;
+                int i4 = (i3 >> 16) & 255;
+                int i5 = (i3 >> 8) & 255;
+                int i6 = i3 & 255;
+                int[] iArr2 = iArr;
+                int i7 = width;
+                dataY.put((i * strideY) + i2, (byte) (((((i6 * 25) + ((i5 * 129) + (i4 * 66))) + 128) >> 8) + 16));
+                if ((i & 1) == 0 && (i2 & 1) == 0) {
+                    int i8 = i >> 1;
+                    int i9 = i2 >> 1;
+                    byteBuffer = dataY;
+                    dataU.put((i8 * strideU) + i9, (byte) (((((i6 * 112) + ((i4 * (-38)) - (i5 * 74))) + 128) >> 8) + 128));
+                    dataV.put((i8 * strideV) + i9, (byte) ((((((i4 * 112) - (i5 * 94)) - (i6 * 18)) + 128) >> 8) + 128));
+                } else {
+                    byteBuffer = dataY;
+                }
+                i2++;
+                createBitmap = bitmap;
+                iArr = iArr2;
+                width = i7;
+                dataY = byteBuffer;
             }
         }
-        super.dispatchDraw(canvas);
-    }
-
-    public final void g() {
-        nm0 nm0Var;
-        ev9 ev9Var = this.s;
-        if (ev9Var != null && (nm0Var = this.a) != null) {
-            long j = nm0Var.t;
-            TL_iv.RichText f = dw9.f(this.r.getText());
-            HashMap hashMap = ((mr9) ev9Var).a.x3;
-            if (f != null && !(f instanceof TL_iv.textEmpty)) {
-                hashMap.put(Long.valueOf(j), f);
-            } else {
-                hashMap.remove(Long.valueOf(j));
-            }
+        VideoFrame videoFrame = new VideoFrame(allocate, 0, 0L);
+        createBitmap.recycle();
+        VideoFrame videoFrame2 = this.b;
+        if (videoFrame2 != null) {
+            videoFrame2.release();
         }
-    }
-
-    public nm0 getRow() {
-        return this.a;
-    }
-
-    @Override
-    public final void h(ArrayList arrayList) {
-        wp9 wp9Var = this.r;
-        Layout layout = wp9Var.getLayout();
-        if (layout == null) {
-            return;
-        }
-        arrayList.add(new dv9(layout, wp9Var.getPaddingLeft() + wp9Var.getLeft(), wp9Var.getPaddingTop() + wp9Var.getTop(), (byte) 0));
-    }
-
-    @Override
-    public final void updateColors() {
-        wp9 wp9Var = this.r;
-        wp9Var.updateColors();
-        int i = yle.xi;
-        ule uleVar = this.n;
-        wp9Var.setTextColor(yle.u0(i, uleVar));
-        wp9Var.setHintTextColor(yle.q1(0.5f, yle.u0(i, uleVar)));
+        this.b = videoFrame;
     }
 }

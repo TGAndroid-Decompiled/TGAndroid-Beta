@@ -1,15 +1,30 @@
 package defpackage;
-public final class n54 implements ubf {
-    public final byte a;
-    public final o54 b;
+public interface n54 {
+    void A(p54 p54Var);
 
-    public n54(o54 o54Var, byte b) {
-        this.a = b;
-        this.b = o54Var;
-    }
+    void B(boolean z);
 
-    @Override
-    public final void a(java.lang.Object r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.n54.a(java.lang.Object):void");
-    }
+    void C();
+
+    void d(boolean z);
+
+    void e(boolean z);
+
+    void f();
+
+    void g();
+
+    boolean i(p54 p54Var);
+
+    void j(boolean z);
+
+    boolean o();
+
+    boolean p();
+
+    void u(float f, float f2, float[] fArr);
+
+    int[] v(p54 p54Var);
+
+    void x();
 }

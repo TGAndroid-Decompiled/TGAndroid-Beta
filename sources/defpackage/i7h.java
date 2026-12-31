@@ -1,18 +1,17 @@
 package defpackage;
-public enum i7h implements wth {
-    MODE_UNKNOWN(0),
-    MODE_ACCURATE(1),
-    MODE_FAST(2),
-    MODE_SELFIE(3);
-    
-    public final byte a;
+public final class i7h implements lw7 {
+    public static final i7h a = new Object();
 
-    i7h(int i) {
-        this.a = i;
+    static {
+        emg.o(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, new rwg(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final String toString() {
-        return "<" + i7h.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

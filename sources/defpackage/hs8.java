@@ -1,61 +1,36 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class hs8 implements Runnable {
-    public final byte a = 1;
-    public final ns8 b;
-    public final boolean c;
-    public final TLRPC.PollAnswer d;
-    public final e e;
-    public final ArrayList f;
+import java.util.Arrays;
+public final class hs8 extends fp5 {
+    public final String b;
+    public final byte[] c;
 
-    public hs8(ns8 ns8Var, boolean z, TLRPC.PollAnswer pollAnswer, e eVar, ArrayList arrayList) {
-        this.b = ns8Var;
-        this.c = z;
-        this.d = pollAnswer;
-        this.e = eVar;
-        this.f = arrayList;
+    public hs8(String str, byte[] bArr) {
+        super("PRIV");
+        this.b = str;
+        this.c = bArr;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && hs8.class == obj.getClass()) {
+                hs8 hs8Var = (hs8) obj;
+                if (this.b.equals(hs8Var.b) && Arrays.equals(this.c, hs8Var.c)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.c) + os2.k(527, 31, this.b);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.f;
-        e eVar = this.e;
-        TLRPC.PollAnswer pollAnswer = this.d;
-        boolean z = this.c;
-        ns8 ns8Var = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    eVar.getSendMessagesHelper().v0(ns8Var.L, null, null);
-                } else {
-                    arrayList.remove(pollAnswer);
-                    eVar.getSendMessagesHelper().v0(ns8Var.L, arrayList, null);
-                }
-                ns8Var.b(true);
-                return;
-            default:
-                if (!z) {
-                    ArrayList arrayList2 = new ArrayList(1);
-                    arrayList2.add(pollAnswer);
-                    eVar.getSendMessagesHelper().v0(ns8Var.L, arrayList2, null);
-                } else {
-                    arrayList.add(pollAnswer);
-                    eVar.getSendMessagesHelper().v0(ns8Var.L, arrayList, null);
-                }
-                ns8Var.b(true);
-                return;
-        }
-    }
-
-    public hs8(ns8 ns8Var, boolean z, e eVar, ArrayList arrayList, TLRPC.PollAnswer pollAnswer) {
-        this.b = ns8Var;
-        this.c = z;
-        this.e = eVar;
-        this.f = arrayList;
-        this.d = pollAnswer;
+    public final String toString() {
+        return this.a + ": owner=" + this.b;
     }
 }

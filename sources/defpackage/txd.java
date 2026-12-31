@@ -2,34 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class txd extends TLMethod {
-    public int hash;
-
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1600596305) {
-            if (i != -1078332329) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            tLObject = new TLObject();
-        }
-        return (tbd) TLObject.TLdeserialize("help.PassportConfig", tLObject, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "help.getPassportConfig";
+        return "account.resetWallPapers";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-966677240);
-        outputSerializedData.writeInt32(this.hash);
+        outputSerializedData.writeInt32(-1153722364);
     }
 }

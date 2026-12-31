@@ -1,17 +1,16 @@
 package defpackage;
-public final class ldh implements s08 {
-    public static final ldh a = new Object();
-
-    static {
-        zkg.l(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, new cpg(1)), 2)), 3)));
-    }
+public final class ldh extends bki {
+    public final byte a;
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
+    public final void a(Exception exc) {
+        switch (this.a) {
+            case 0:
+                exc.printStackTrace();
+                return;
+            default:
+                exc.printStackTrace();
+                return;
         }
-        throw new ClassCastException();
     }
 }

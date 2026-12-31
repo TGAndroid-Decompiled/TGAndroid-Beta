@@ -4,25 +4,23 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 public final class nce extends TLMethod {
-    public TLRPC.TL_inputStickerSetItem sticker;
-    public oac stickerset;
+    public int version;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.messages_StickerSet.TLdeserialize(inputSerializedData, i, z);
+        return Vector.TLDeserialize(inputSerializedData, i, z, new ctd((byte) 22));
     }
 
     @Override
     public final String getName() {
-        return "stickers.addStickerToSet";
+        return "messages.getVoipModels";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2041315650);
-        this.stickerset.serializeToStream(outputSerializedData);
-        this.sticker.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(546169867);
+        outputSerializedData.writeInt32(this.version);
     }
 }

@@ -3,181 +3,120 @@ package defpackage;
 import android.content.Context;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
 import java.util.ArrayList;
-public final class k9b extends LinearLayout implements ax7 {
-    public final int a;
-    public final qjf b;
-    public final j9b c;
-    public final FrameLayout d;
-    public final fua e;
-    public final long f;
+import org.telegram.ui.Components.s;
+public final class k9b extends y08 {
+    public final Context c;
+    public final efb d;
+    public final j63 e;
+    public final veb f;
 
-    public k9b(Context context, int i, boolean z, long j, int i2, ule uleVar, fua fuaVar) {
-        super(context);
-        qjf eh9Var;
-        eh9 eh9Var2;
-        int i3;
-        this.e = fuaVar;
-        this.a = i;
-        this.f = j;
-        setOrientation(1);
-        if (fuaVar == null) {
-            eh9Var = new qjf(context, null);
-        } else {
-            eh9Var = new eh9(context, uleVar, fuaVar);
-        }
-        qjf qjfVar = eh9Var;
-        this.b = qjfVar;
-        j9b j9bVar = new j9b(context, i, z, j, i2, uleVar);
-        this.c = j9bVar;
-        if (fuaVar == null) {
-            eh9Var2 = null;
-        } else {
-            eh9Var2 = (eh9) qjfVar;
-        }
-        j9bVar.g = eh9Var2;
-        qjfVar.setAdapter(j9bVar);
-        if (fuaVar == null) {
-            i3 = 3;
-        } else {
-            i3 = -2;
-        }
-        View l = qjfVar.l(i3, true);
-        View view = new View(context);
-        ane.h(yle.X6, uleVar, view);
-        if (fuaVar == null) {
-            this.d = null;
-            addView(l, euh.o(-1, 48));
-            addView(view, new LinearLayout.LayoutParams(euh.z(-1.0f), euh.z(1.0f / nm.p)));
-            setBackgroundColor(yle.u0(yle.b5, uleVar));
-        } else {
-            setClipChildren(false);
-            setClipToPadding(false);
-            FrameLayout frameLayout = new FrameLayout(context);
-            this.d = frameLayout;
-            frameLayout.setPadding(nm.M(4.0f), nm.M(4.0f), nm.M(4.0f), nm.M(4.0f));
-            frameLayout.addView(l, euh.e(-1, 48, 48));
-        }
-        addView(qjfVar, euh.o(-1, -1));
+    public k9b(veb vebVar, Context context, efb efbVar, j63 j63Var) {
+        this.f = vebVar;
+        this.c = context;
+        this.d = efbVar;
+        this.e = j63Var;
     }
 
-    public final void a(boolean z) {
-        int i;
-        qjf qjfVar = this.b;
-        fua fuaVar = this.e;
-        j9b j9bVar = this.c;
-        if (fuaVar == null) {
-            j9bVar.i();
-            qjfVar.n(z);
-            return;
+    @Override
+    public final void a(erf erfVar, Object obj) {
+        FrameLayout frameLayout = (FrameLayout) obj;
+        erfVar.removeView(frameLayout);
+        xb8 xb8Var = (xb8) frameLayout.getChildAt(0);
+        pm.F2(xb8Var);
+        this.f.T0.add(xb8Var);
+    }
+
+    @Override
+    public final int b() {
+        veb vebVar = this.f;
+        ArrayList arrayList = vebVar.B0;
+        if (arrayList != null) {
+            return arrayList.size();
         }
-        ArrayList arrayList = j9bVar.i;
-        ArrayList arrayList2 = j9bVar.i;
-        int i2 = 0;
-        for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            i2 |= 1 << ((v6f) arrayList.get(i3)).A;
-        }
-        View currentView = qjfVar.getCurrentView();
-        if (currentView instanceof i9b) {
-            i = ((i9b) currentView).d;
+        return vebVar.E0.size();
+    }
+
+    @Override
+    public final Object e(erf erfVar, int i) {
+        xb8 j9bVar;
+        long E0;
+        Context context = this.c;
+        veb vebVar = this.f;
+        l9b l9bVar = new l9b(vebVar, context);
+        ArrayList arrayList = vebVar.T0;
+        boolean isEmpty = arrayList.isEmpty();
+        efb efbVar = this.d;
+        if (!isEmpty) {
+            j9bVar = (xb8) arrayList.remove(0);
+            j9bVar.S0.a.getImageReceiver().t0(true, true);
+            if (j9bVar.I1 != null) {
+                j9bVar.F1.G1();
+                j9bVar.F1.setAlpha(1.0f - j9bVar.H3);
+            }
+            c99 c99Var = j9bVar.J1;
+            if (c99Var != null) {
+                c99Var.k();
+            }
+            c99 c99Var2 = j9bVar.V2;
+            if (c99Var2 != null) {
+                c99Var2.k();
+            }
+            s sVar = j9bVar.n2;
+            if (sVar != null) {
+                pm.F2(sVar);
+                j9bVar.n2.v();
+                j9bVar.n2 = null;
+            }
+            j9bVar.setActive(false);
+            j9bVar.setIsVisible(false);
+            j9bVar.p2 = false;
+            j9bVar.s2.f(false, 0.0f);
+            j9bVar.P0 = null;
+            j9bVar.M2 = false;
+            j9bVar.Z();
         } else {
-            i = 0;
+            j9bVar = new j9b(this, this.c, efbVar, vebVar.L0, this.e);
         }
-        j9bVar.i();
-        int i4 = 0;
-        for (int i5 = 0; i5 < arrayList2.size(); i5++) {
-            i4 |= 1 << ((v6f) arrayList2.get(i5)).A;
-        }
-        if (i2 != i4) {
-            qjfVar.onTouchEvent(null);
-            int i6 = 0;
-            while (true) {
-                if (i6 < arrayList2.size()) {
-                    if (((v6f) arrayList2.get(i6)).A == i) {
-                        break;
-                    }
-                    i6++;
+        l9bVar.a = j9bVar;
+        j9bVar.setAccount(vebVar.C0);
+        j9bVar.setDelegate(vebVar.F0);
+        j9bVar.setLongpressed(efbVar.d1);
+        l9bVar.setTag(Integer.valueOf(i));
+        ArrayList arrayList2 = vebVar.B0;
+        if (arrayList2 != null) {
+            if (efbVar.U0) {
+                i = (arrayList2.size() - 1) - i;
+            }
+            ArrayList arrayList3 = (ArrayList) arrayList2.get(i);
+            l9bVar.c = arrayList3;
+            l8b l8bVar = efbVar.R0;
+            if (!(l8bVar instanceof g8b) && !(l8bVar instanceof n8b)) {
+                l9bVar.b = vebVar.A0;
+            } else {
+                z77 f = l8bVar.f(((Integer) arrayList3.get(0)).intValue());
+                if (f == null) {
+                    E0 = vebVar.A0;
                 } else {
-                    i6 = 0;
-                    break;
+                    E0 = z77.E0(f.k);
                 }
+                l9bVar.b = E0;
             }
-            qjfVar.setPosition(i6);
-            qjfVar.J();
-            qjfVar.n(false);
-            fuaVar.s();
-        } else if (!z) {
-            qjfVar.n(false);
-        }
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = ex7.F3;
-        long j = this.f;
-        if ((i == i3 && j == 0) || (i == ex7.J3 && j != 0 && ((Long) objArr[0]).longValue() == j)) {
-            a(true);
-        }
-    }
-
-    public ch9 getCurrentListView() {
-        View currentView = this.b.getCurrentView();
-        if (!(currentView instanceof i9b)) {
-            return null;
-        }
-        return ((i9b) currentView).a;
-    }
-
-    public FrameLayout getTabsContainer() {
-        return this.d;
-    }
-
-    public qjf getViewPager() {
-        return this.b;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        int i;
-        a(false);
-        ex7 f = ex7.f(this.a);
-        if (this.f == 0) {
-            i = ex7.F3;
         } else {
-            i = ex7.J3;
+            l9bVar.c = null;
+            l9bVar.b = ((Long) vebVar.E0.get(i)).longValue();
         }
-        f.b(this, i);
-        super.onAttachedToWindow();
+        l9bVar.addView(j9bVar);
+        j9bVar.requestLayout();
+        erfVar.addView(l9bVar);
+        return l9bVar;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        int i;
-        ex7 f = ex7.f(this.a);
-        if (this.f == 0) {
-            i = ex7.F3;
-        } else {
-            i = ex7.J3;
+    public final boolean f(View view, Object obj) {
+        if (view == obj) {
+            return true;
         }
-        f.n(this, i);
-        super.onDetachedFromWindow();
-    }
-
-    public void setGlassEngine(d65 d65Var) {
-        View[] viewPages;
-        if (d65Var != null) {
-            j9b j9bVar = this.c;
-            if (j9bVar.h != d65Var) {
-                j9bVar.h = d65Var;
-                qjf qjfVar = this.b;
-                d65Var.c(qjfVar);
-                for (View view : qjfVar.getViewPages()) {
-                    if (view instanceof i9b) {
-                        d65Var.b(((i9b) view).a);
-                    }
-                }
-            }
-        }
+        return false;
     }
 }

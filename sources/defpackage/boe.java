@@ -1,18 +1,40 @@
 package defpackage;
-public final class boe extends ooe {
-    public final yv1 p2;
-    public final boolean q2;
 
-    public boe(Object obj, yv1 yv1Var, boolean z) {
-        super(obj, null, true);
-        this.p2 = yv1Var;
-        this.q2 = z;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class boe extends TLMethod {
+    private int flags;
+    public r0c password;
+    public i8c wallet;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return acd.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void onFragmentClosed() {
-        super.onFragmentClosed();
-        wv1 wv1Var = this.p2.Na;
-        wv1Var.s(wv1Var.f, wv1Var.g, false, Boolean.valueOf(this.q2), false);
+    public final String getName() {
+        return "wallet.replaceWallet";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-658034964);
+        int i = this.flags;
+        if (this.password != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.wallet.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.password.serializeToStream(outputSerializedData);
+        }
     }
 }

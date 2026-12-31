@@ -1,46 +1,36 @@
 package defpackage;
-public final class pxa implements mn7 {
-    public final float a;
-    public final short b;
 
-    public pxa(float f, int i) {
-        this.a = f;
-        this.b = i;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+public final class pxa extends g61 {
+    public final wue T;
+    public String U;
+    public int V;
+
+    public pxa(Context context, wue wueVar) {
+        super(context);
+        this.T = wueVar;
+        bwe.X(this, ave.A6, wueVar);
+        setTextSize(1, 14.0f);
+        setPadding(0, pm.M(4.0f), 0, pm.M(4.0f));
     }
 
-    @Override
-    public final et4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && pxa.class == obj.getClass()) {
-                pxa pxaVar = (pxa) obj;
-                if (this.a == pxaVar.a && this.b == pxaVar.b) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final void f(String str, int i, ava avaVar) {
+        lw8 lw8Var;
+        if (str == this.U && this.V == i) {
+            return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return ((Float.valueOf(this.a).hashCode() + 527) * 31) + this.b;
-    }
-
-    public final String toString() {
-        return "smta: captureFrameRate=" + this.a + ", svcTemporalLayerCount=" + ((int) this.b);
-    }
-
-    @Override
-    public final void b(a17 a17Var) {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(wx3.m(str, getPaint().getFontMetricsInt(), false, null, 0));
+        SpannableStringBuilder append = spannableStringBuilder.append((CharSequence) " ");
+        String R0 = fc.R0(i);
+        if (avaVar != null) {
+            lw8Var = new lw8(this, avaVar, i, (byte) 16);
+        } else {
+            lw8Var = null;
+        }
+        append.append((CharSequence) h61.b(R0, lw8Var, this.T, null));
+        setText(spannableStringBuilder);
+        this.U = str;
+        this.V = i;
     }
 }

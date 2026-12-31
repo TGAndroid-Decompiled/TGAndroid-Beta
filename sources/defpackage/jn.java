@@ -1,37 +1,36 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class jn {
-    public ArrayList a;
-    public HashMap b;
-    public ArrayList c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class jn extends AnimatorListenerAdapter {
+    public final byte a;
+    public final pn b;
 
-    public final void a() {
-        ArrayList arrayList = this.a;
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((in) arrayList.get(i)).d.spanDrawn = false;
-        }
+    public jn(pn pnVar, byte b) {
+        this.a = b;
+        this.b = pnVar;
     }
 
-    public final void b(int i) {
-        in inVar = (in) this.a.remove(i);
-        HashMap hashMap = this.b;
-        ln lnVar = (ln) hashMap.get(inVar.c);
-        if (lnVar != null) {
-            ArrayList arrayList = lnVar.b;
-            arrayList.remove(inVar);
-            if (arrayList.isEmpty()) {
-                hashMap.remove(inVar.c);
-                this.c.remove(lnVar);
-            }
-            cn cnVar = inVar.f;
-            if (cnVar != null) {
-                cnVar.n(inVar);
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        pn pnVar = this.b;
+        switch (b) {
+            case 0:
+                pn.e(pnVar);
+                pn.f();
                 return;
-            }
-            return;
+            case 1:
+                pn.e(pnVar);
+                if (pn.a(pnVar) != null) {
+                    pn.a(pnVar).run();
+                    pn.d(pnVar);
+                    return;
+                }
+                return;
+            default:
+                pn.b(pnVar);
+                return;
         }
-        gn4.h("!!!");
     }
 }

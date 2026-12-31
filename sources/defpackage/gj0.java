@@ -1,32 +1,24 @@
 package defpackage;
+public final class gj0 implements Runnable {
+    public final byte a;
+    public final ij0 b;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class gj0 extends c4 {
-    public static final Parcelable.Creator<gj0> CREATOR = new f7g((byte) 22);
-    public final boolean a;
-
-    public gj0(boolean z) {
-        this.a = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof gj0) || this.a != ((gj0) obj).a) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    public gj0(ij0 ij0Var, byte b) {
+        this.a = b;
+        this.b = ij0Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        n0i.s(parcel, r);
+    public final void run() {
+        byte b = this.a;
+        ij0 ij0Var = this.b;
+        switch (b) {
+            case 0:
+                ij0Var.a(null, false);
+                return;
+            default:
+                ij0Var.b(true);
+                return;
+        }
     }
 }

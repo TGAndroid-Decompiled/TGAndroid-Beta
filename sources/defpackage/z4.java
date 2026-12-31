@@ -1,3 +1,10 @@
 package defpackage;
-public abstract class z4 extends yrg {
+
+import android.os.Bundle;
+import android.view.accessibility.AccessibilityNodeInfo;
+public final class z4 extends y4 {
+    @Override
+    public final void addExtraDataToAccessibilityNodeInfo(int i, AccessibilityNodeInfo accessibilityNodeInfo, String str, Bundle bundle) {
+        ((tm6) this.b).getClass();
+    }
 }

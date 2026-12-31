@@ -1,38 +1,36 @@
 package defpackage;
 
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class hk1 implements Runnable {
-    public final byte a;
-    public final zk1 b;
-    public final sbb c;
-    public final TwoStepVerificationActivity d;
+import android.view.View;
+public final class hk1 extends a61 {
+    public final byte k;
+    public final Object l;
 
-    public hk1(zk1 zk1Var, sbb sbbVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
-        this.a = b;
-        this.b = zk1Var;
-        this.c = sbbVar;
-        this.d = twoStepVerificationActivity;
+    public hk1(hx8 hx8Var) {
+        super((View) null);
+        this.k = (byte) 2;
+        this.l = hx8Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
-        sbb sbbVar = this.c;
-        zk1 zk1Var = this.b;
+    public final void b() {
+        byte b = this.k;
+        Object obj = this.l;
         switch (b) {
             case 0:
-                zk1Var.D0.setLoading(false);
-                sbbVar.presentFragment(twoStepVerificationActivity);
+                ((hc2) obj).B2();
                 return;
             case 1:
-                zk1Var.J0.setLoading(false);
-                sbbVar.presentFragment(twoStepVerificationActivity);
+                ((hc2) obj).B2();
                 return;
             default:
-                zk1Var.J0.setLoading(false);
-                sbbVar.presentFragment(twoStepVerificationActivity);
+                ((hx8) obj).invalidateSelf();
                 return;
         }
+    }
+
+    public hk1(hc2 hc2Var, hc2 hc2Var2, byte b) {
+        super(hc2Var);
+        this.k = b;
+        this.l = hc2Var2;
     }
 }

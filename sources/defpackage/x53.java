@@ -1,96 +1,106 @@
 package defpackage;
 
-import android.graphics.Matrix;
-public final class x53 {
-    public float a;
-    public float b;
-    public float f;
-    public float h;
-    public boolean j;
-    public final z53 l;
-    public float c = 0.0f;
-    public float d = 0.0f;
-    public float e = 1.0f;
-    public final float g = 0.0f;
-    public float i = 0.0f;
-    public final Matrix k = new Matrix();
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import android.os.Parcel;
+import android.os.ParcelFileDescriptor;
+import com.google.android.gms.common.api.Status;
+public final class x53 extends Binder implements IInterface {
+    public final byte a = 0;
+    public final Object b;
 
-    public x53(z53 z53Var, int i, int i2) {
-        this.l = z53Var;
-        this.a = i;
-        this.b = i2;
+    public x53(bj5 bj5Var) {
+        attachInterface(this, "android.support.customtabs.ICustomTabsCallback");
+        this.b = new Handler(Looper.getMainLooper());
     }
 
-    public final float a() {
-        if ((this.h + this.g) % 180.0f != 0.0f) {
-            return this.a;
+    @Override
+    public final IBinder asBinder() {
+        byte b = this.a;
+        return this;
+    }
+
+    @Override
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        switch (this.a) {
+            case 0:
+                Handler handler = (Handler) this.b;
+                Bundle bundle = null;
+                if (i != 2) {
+                    if (i != 3) {
+                        if (i != 4) {
+                            if (i != 5) {
+                                if (i != 1598968902) {
+                                    return super.onTransact(i, parcel, parcel2, i2);
+                                }
+                                parcel2.writeString("android.support.customtabs.ICustomTabsCallback");
+                                return true;
+                            }
+                            parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
+                            String readString = parcel.readString();
+                            if (parcel.readInt() != 0) {
+                                bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
+                            }
+                            handler.post(new yw(this, readString, bundle, (byte) 5));
+                            parcel2.writeNoException();
+                            return true;
+                        }
+                        parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
+                        if (parcel.readInt() != 0) {
+                            bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
+                        }
+                        handler.post(new yw(this, bundle, (byte) 4));
+                        parcel2.writeNoException();
+                        return true;
+                    }
+                    parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
+                    String readString2 = parcel.readString();
+                    if (parcel.readInt() != 0) {
+                        bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
+                    }
+                    handler.post(new yw(this, readString2, bundle, (byte) 3));
+                    parcel2.writeNoException();
+                    return true;
+                }
+                parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
+                int readInt = parcel.readInt();
+                if (parcel.readInt() != 0) {
+                    bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
+                }
+                handler.post(new yw(this, readInt, bundle));
+                parcel2.writeNoException();
+                return true;
+            default:
+                if (i > 16777215) {
+                    if (super.onTransact(i, parcel, parcel2, i2)) {
+                        return true;
+                    }
+                } else {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                }
+                if (i != 1) {
+                    if (i != 2) {
+                        if (i != 4) {
+                            return false;
+                        }
+                        eii eiiVar = (eii) eug.a(parcel, eii.CREATOR);
+                        return true;
+                    }
+                    Status status = (Status) eug.a(parcel, Status.CREATOR);
+                    ParcelFileDescriptor parcelFileDescriptor = (ParcelFileDescriptor) eug.a(parcel, ParcelFileDescriptor.CREATOR);
+                    return true;
+                }
+                ((nmi) this.b).a((Status) eug.a(parcel, Status.CREATOR));
+                return true;
         }
-        return this.b;
     }
 
-    public final float b() {
-        if ((this.h + this.g) % 180.0f != 0.0f) {
-            return this.b;
-        }
-        return this.a;
-    }
-
-    public final boolean c() {
-        if (Math.abs(this.c) <= 1.0E-5f && Math.abs(this.d) <= 1.0E-5f && Math.abs(this.e - this.f) <= 1.0E-5f && Math.abs(this.i) <= 1.0E-5f && Math.abs(this.h) <= 1.0E-5f) {
-            return false;
-        }
-        return true;
-    }
-
-    public final void d(float f) {
-        Matrix matrix = this.k;
-        matrix.reset();
-        this.c = 0.0f;
-        this.d = 0.0f;
-        this.i = 0.0f;
-        this.h = f;
-        h();
-        float f2 = this.f;
-        this.e = f2;
-        matrix.postScale(f2, f2);
-    }
-
-    public final void e(float f) {
-        this.i += f;
-        this.k.postRotate(f, 0.0f, 0.0f);
-    }
-
-    public final void f(float f, float f2, float f3) {
-        this.e *= f;
-        this.k.postScale(f, f, f2, f3);
-    }
-
-    public final void g(float f, float f2) {
-        this.c += f;
-        this.d += f2;
-        this.k.postTranslate(f, f2);
-    }
-
-    public final void h() {
-        float f;
-        float f2;
-        float f3 = this.h;
-        float f4 = this.g;
-        if ((f3 + f4) % 180.0f != 0.0f) {
-            f = this.b;
-        } else {
-            f = this.a;
-        }
-        if ((f3 + f4) % 180.0f != 0.0f) {
-            f2 = this.a;
-        } else {
-            f2 = this.b;
-        }
-        z53 z53Var = this.l;
-        if (z53Var.y) {
-            this.f = z53Var.a.getCropWidth() / f;
-        } else {
-            this.f = Math.max(z53Var.a.getCropWidth() / f, z53Var.a.getCropHeight() / f2);
-        }
+    public x53(nmi nmiVar) {
+        attachInterface(this, "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearchCallbacks");
+        this.b = nmiVar;
     }
 }

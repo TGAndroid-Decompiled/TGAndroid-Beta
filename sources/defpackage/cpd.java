@@ -1,27 +1,24 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class cpd extends TLMethod {
-    public String hash;
-    public tzb settings;
-
+import org.telegram.tgnet.Vector;
+public final class cpd extends apd {
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return l8d.a(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "account.sendConfirmPhoneCode";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(457157256);
-        outputSerializedData.writeString(this.hash);
-        this.settings.serializeToStream(outputSerializedData);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z) & (-9);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.posts_between = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.start_delay = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.between_delay = inputSerializedData.readInt32(z);
+        }
+        this.messages = Vector.deserialize(inputSerializedData, new mid((byte) 28), z);
+        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
     }
 }

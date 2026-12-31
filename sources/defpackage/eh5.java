@@ -1,30 +1,58 @@
 package defpackage;
 
-import android.graphics.RenderNode;
-import android.view.View;
-import android.view.ViewGroup;
-public final class eh5 extends ah5 {
-    public final hh5 h;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class eh5 implements Runnable {
+    public final byte a;
+    public final fh5 b;
+    public final String c;
+    public final int d;
 
-    public eh5(hh5 hh5Var) {
-        this.h = hh5Var;
-        this.e = -1;
+    public eh5(fh5 fh5Var, String str, int i, byte b) {
+        this.a = b;
+        this.b = fh5Var;
+        this.c = str;
+        this.d = i;
     }
 
     @Override
-    public final ci9 x(ViewGroup viewGroup, int i) {
-        zg5 zg5Var = new zg5(viewGroup.getContext());
-        zg5Var.setPadding(nm.M(22.0f), 0, nm.M(22.0f), 0);
-        yg5 yg5Var = new yg5(zg5Var);
-        hh5 hh5Var = this.h;
-        View view = hh5Var.a1;
-        RenderNode renderNode = hh5Var.Y0;
-        float f = hh5Var.Z0;
-        zg5 zg5Var2 = yg5Var.v;
-        zg5Var2.K = view;
-        zg5Var2.I = renderNode;
-        zg5Var2.J = f;
-        zg5Var2.setDelegate(hh5Var.c1);
-        return yg5Var;
+    public final void run() {
+        long j;
+        ArrayList arrayList = null;
+        switch (this.a) {
+            case 0:
+                fh5 fh5Var = this.b;
+                String str = this.c;
+                int i = this.d;
+                if (fh5Var.e != null) {
+                    fh5Var.e = null;
+                    pm.h3(new eh5(fh5Var, str, i, (byte) 1));
+                    return;
+                }
+                return;
+            default:
+                fh5 fh5Var2 = this.b;
+                String str2 = this.c;
+                int i2 = this.d;
+                fh5Var2.e = null;
+                if (!gd2.T(fh5Var2.x.O1) && fh5Var2.x.P1 != null) {
+                    arrayList = new ArrayList(fh5Var2.x.P1.participants.participants);
+                }
+                ArrayList arrayList2 = arrayList;
+                if (arrayList2 != null) {
+                    Utilities.g.b(new jt6(fh5Var2, str2, i2, arrayList2, (byte) 27));
+                } else {
+                    fh5Var2.h = false;
+                }
+                sz9 sz9Var = fh5Var2.d;
+                boolean w = gd2.w(3, fh5Var2.x.O1);
+                if (gd2.T(fh5Var2.x.O1)) {
+                    j = fh5Var2.x.O1.id;
+                } else {
+                    j = 0;
+                }
+                sz9Var.g(str2, w, false, true, false, j, false, 2, i2);
+                return;
+        }
     }
 }

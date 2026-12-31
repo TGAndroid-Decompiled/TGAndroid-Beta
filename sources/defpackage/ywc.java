@@ -1,34 +1,20 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class ywc extends rvc {
-    public long channel_id;
-    public ArrayList<Integer> messages;
-    public int pts;
-    public int pts_count;
-
-    @Override
-    public final String getName() {
-        return "updateDeleteChannelMessages";
-    }
-
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ywc extends xwc {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.channel_id = inputSerializedData.readInt64(z);
-        this.messages = Vector.deserializeInt(inputSerializedData, z);
-        this.pts = inputSerializedData.readInt32(z);
-        this.pts_count = inputSerializedData.readInt32(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1020437742);
-        outputSerializedData.writeInt64(this.channel_id);
-        Vector.serializeInt(outputSerializedData, this.messages);
-        outputSerializedData.writeInt32(this.pts);
-        outputSerializedData.writeInt32(this.pts_count);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.sender_id = ubi.b(inputSerializedData.readInt64(z));
+        }
+        this.recipient_id = ubi.b(inputSerializedData.readInt64(z));
+        this.date = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.message = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 }

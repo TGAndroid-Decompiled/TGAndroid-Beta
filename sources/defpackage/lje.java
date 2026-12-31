@@ -1,29 +1,41 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-public final class lje extends MetricAffectingSpan {
-    public TextPaint a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class lje extends TLMethod {
+    public byte[] block;
+    private int flags;
+    public boolean muted;
+    public nub params;
+    public byte[] public_key;
+    public int random_id;
+    public boolean video_stopped;
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        TextPaint textPaint2 = this.a;
-        textPaint.setColor(textPaint2.getColor());
-        textPaint.setTypeface(textPaint2.getTypeface());
-        textPaint.setFlags(textPaint2.getFlags());
-        textPaint.setTextSize(textPaint2.getTextSize());
-        textPaint.baselineShift = textPaint2.baselineShift;
-        textPaint.bgColor = textPaint2.bgColor;
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return g8d.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        TextPaint textPaint2 = this.a;
-        textPaint.setColor(textPaint2.getColor());
-        textPaint.setTypeface(textPaint2.getTypeface());
-        textPaint.setFlags(textPaint2.getFlags());
-        textPaint.setTextSize(textPaint2.getTextSize());
-        textPaint.baselineShift = textPaint2.baselineShift;
-        textPaint.bgColor = textPaint2.bgColor;
+    public final String getName() {
+        return "phone.createConferenceCall";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2097431739);
+        int flag = TLObject.setFlag(this.flags, 1, this.muted);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 4, this.video_stopped);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt32(this.random_id);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeBytes(this.public_key);
+            outputSerializedData.writeByteArray(this.block);
+            this.params.serializeToStream(outputSerializedData);
+        }
     }
 }

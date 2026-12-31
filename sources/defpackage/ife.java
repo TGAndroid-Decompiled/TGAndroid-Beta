@@ -2,30 +2,27 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class ife extends TLMethod {
-    public long session_id;
+    public e1c peer;
+    public boolean typing;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (1478780131 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (jvc) TLObject.TLdeserialize("tonConnectNextEventId", tLObject, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "wallet.tonConnectNextEventId";
+        return "messages.setEncryptedTyping";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2002612804);
-        outputSerializedData.writeInt64(this.session_id);
+        outputSerializedData.writeInt32(2031374829);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.typing);
     }
 }

@@ -2,59 +2,66 @@ package defpackage;
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class etc extends TLObject {
-    public static final int a = 0;
-    public long amount;
-    public String currency;
-    public boolean extended;
-    private int flags;
-    public boolean isDefault;
-    public boolean loadingStorePrice;
-    public boolean missingStorePrice;
-    public long stars;
-    public String store_product;
-    public ArrayList<ftc> winners;
-    public int yearly_boosts;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public abstract class etc extends TLObject {
+    public int can_craft_at;
+    public int can_export_at;
+    public int can_resell_at;
+    public int can_transfer_at;
+    public boolean can_upgrade;
+    public ArrayList<Integer> collection_id = new ArrayList<>();
+    public long convert_stars;
+    public int date;
+    public long drop_original_details_stars;
+    public int flags;
+    public bnc from_id;
+    public fwc gift;
+    public int gift_num;
+    public TLRPC.TL_textWithEntities message;
+    public int msg_id;
+    public boolean name_hidden;
+    public boolean pinned_to_top;
+    public String prepaid_upgrade_hash;
+    public boolean refunded;
+    public long saved_id;
+    public long transfer_stars;
+    public boolean unsaved;
+    public boolean upgrade_separate;
+    public long upgrade_stars;
 
-    @Override
-    public final String getName() {
-        return "starsGiveawayOption";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.extended = TLObject.hasFlag(readInt32, 1);
-        this.isDefault = TLObject.hasFlag(this.flags, 2);
-        this.stars = inputSerializedData.readInt64(z);
-        this.yearly_boosts = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.store_product = inputSerializedData.readString(z);
+    public static etc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject etcVar;
+        switch (i) {
+            case -1987861422:
+                etcVar = new etc();
+                break;
+            case -539360103:
+                etcVar = new etc();
+                break;
+            case -355041186:
+                etcVar = new etc();
+                break;
+            case 430552434:
+                etcVar = new etc();
+                break;
+            case 514213599:
+                etcVar = new etc();
+                break;
+            case 949728281:
+                etcVar = new TL_stars.TL_savedStarGift_layer221_2();
+                break;
+            case 1105150972:
+                etcVar = new etc();
+                break;
+            case 1616305061:
+                etcVar = new etc();
+                break;
+            default:
+                etcVar = null;
+                break;
         }
-        this.currency = inputSerializedData.readString(z);
-        this.amount = inputSerializedData.readInt64(z);
-        this.winners = Vector.deserialize(inputSerializedData, new xrb((byte) 28), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1798404822);
-        int flag = TLObject.setFlag(this.flags, 1, this.extended);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.isDefault);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        outputSerializedData.writeInt64(this.stars);
-        outputSerializedData.writeInt32(this.yearly_boosts);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeString(this.store_product);
-        }
-        outputSerializedData.writeString(this.currency);
-        outputSerializedData.writeInt64(this.amount);
-        Vector.serialize(outputSerializedData, this.winners);
+        return (etc) TLObject.TLdeserialize("SavedStarGift", etcVar, inputSerializedData, i, z);
     }
 }

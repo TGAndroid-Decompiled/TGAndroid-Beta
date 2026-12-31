@@ -1,59 +1,32 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.AbstractList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-public final class o5i extends AbstractList implements zwh, RandomAccess {
-    public final kwh a;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class o5i extends e4 {
+    public static final Parcelable.Creator<o5i> CREATOR = new avh((byte) 26);
+    public final String a;
+    public final wpi b;
+    public final int c;
+    public final byte[] d;
 
-    public o5i(kwh kwhVar) {
-        this.a = kwhVar;
+    static {
+        ArrayList arrayList = new ArrayList();
+        edi[] ediVarArr = (edi[]) arrayList.toArray(new edi[arrayList.size()]);
+    }
+
+    public o5i(java.lang.String r8, defpackage.wpi r9, int r10, byte[] r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.o5i.<init>(java.lang.String, wpi, int, byte[]):void");
     }
 
     @Override
-    public final Object e(int i) {
-        return this.a.b.get(i);
-    }
-
-    @Override
-    public final void f(noh nohVar) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final Object get(int i) {
-        return (String) this.a.get(i);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        fig figVar = new fig((byte) 3);
-        figVar.b = this.a.iterator();
-        return figVar;
-    }
-
-    @Override
-    public final ListIterator listIterator(int i) {
-        d5h d5hVar = new d5h((byte) 1);
-        d5hVar.b = this.a.listIterator(i);
-        return d5hVar;
-    }
-
-    @Override
-    public final int size() {
-        return this.a.size();
-    }
-
-    @Override
-    public final List zzd() {
-        return DesugarCollections.unmodifiableList(this.a.b);
-    }
-
-    @Override
-    public final zwh zze() {
-        return this;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.l(parcel, 1, this.a);
+        o8i.k(parcel, 3, this.b, i);
+        o8i.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        o8i.c(parcel, 5, this.d);
+        o8i.s(parcel, r);
     }
 }

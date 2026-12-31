@@ -1,151 +1,158 @@
 package defpackage;
 
-import android.app.IntentService;
-import android.app.NotificationChannel;
-import android.app.NotificationManager;
-import android.content.Intent;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.os.Build;
-import android.util.Log;
-public abstract class h5a extends IntentService {
-    public final boolean a;
-    public final short b;
-    public final Intent c;
-    public final Intent d;
-    public g5a e;
-    public g5a f;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.view.WindowManager;
+import android.widget.PopupWindow;
+import java.lang.reflect.Field;
+public abstract class h5a extends PopupWindow {
+    public static final Field c;
+    public static final g8 d = new Object();
+    public final ViewTreeObserver.OnScrollChangedListener a;
+    public ViewTreeObserver b;
 
-    public h5a() {
-        super("SearchActionVerificationClientService");
-        this.c = new Intent("com.google.android.googlequicksearchbox.SEARCH_ACTION_VERIFICATION_SERVICE").setPackage("com.google.android.googlequicksearchbox");
-        this.d = new Intent("com.google.android.apps.assistant.go.verification.VERIFICATION_SERVICE").setPackage("com.google.android.apps.assistant");
-        this.a = !"user".equals(Build.TYPE);
-        this.b = (short) 1000;
-    }
-
-    public final boolean a(String str) {
-        ApplicationInfo applicationInfo;
+    static {
+        Field field = null;
         try {
-            PackageInfo packageInfo = getPackageManager().getPackageInfo(str, 0);
-            if (packageInfo != null && (applicationInfo = packageInfo.applicationInfo) != null) {
-                if (applicationInfo.enabled) {
-                    return true;
-                }
+            field = PopupWindow.class.getDeclaredField("mOnScrollChangedListener");
+            field.setAccessible(true);
+        } catch (NoSuchFieldException unused) {
+        }
+        c = field;
+    }
+
+    public h5a(q5a q5aVar) {
+        super(q5aVar, -2, -2);
+        setFocusable(true);
+        setAnimationStyle(0);
+        setOutsideTouchable(true);
+        setClippingEnabled(true);
+        setInputMethodMode(0);
+        setSoftInputMode(4);
+        Field field = c;
+        if (field != null) {
+            try {
+                this.a = (ViewTreeObserver.OnScrollChangedListener) field.get(this);
+                field.set(this, d);
+            } catch (Exception unused) {
+                this.a = null;
             }
-            return false;
-        } catch (PackageManager.NameNotFoundException e) {
-            Log.w("SAVerificationClientS", "Couldn't find package name ".concat(str), e);
-            return false;
         }
     }
 
-    public final boolean b(java.lang.String r11, android.content.Intent r12, defpackage.g5a r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.h5a.b(java.lang.String, android.content.Intent, g5a):boolean");
+    public final void a() {
+        View rootView = getContentView().getRootView();
+        WindowManager.LayoutParams layoutParams = (WindowManager.LayoutParams) rootView.getLayoutParams();
+        layoutParams.flags |= 2;
+        layoutParams.dimAmount = 0.2f;
+        ((WindowManager) getContentView().getContext().getSystemService("window")).updateViewLayout(rootView, layoutParams);
     }
 
-    @Override
-    public final void onCreate() {
-        if (this.a) {
-            Log.d("SAVerificationClientS", "onCreate");
-        }
-        super.onCreate();
-        this.e = new g5a(this);
-        if (a("com.google.android.googlequicksearchbox") && (!"user".equals(Build.TYPE) || v0i.a(this, "com.google.android.googlequicksearchbox"))) {
-            bindService(this.c, this.e, 1);
-        }
-        this.f = new g5a(this);
-        if (a("com.google.android.apps.assistant") && (!"user".equals(Build.TYPE) || v0i.a(this, "com.google.android.apps.assistant"))) {
-            bindService(this.d, this.f, 1);
-        }
-        if (Build.VERSION.SDK_INT >= 26) {
-            ml.g();
-            NotificationChannel notificationChannel = new NotificationChannel("Assistant_verifier", getApplicationContext().getResources().getString(2131230720), 2);
-            notificationChannel.enableVibration(false);
-            notificationChannel.enableLights(false);
-            notificationChannel.setShowBadge(false);
-            ((NotificationManager) getApplicationContext().getSystemService(NotificationManager.class)).createNotificationChannel(notificationChannel);
-            rx7 rx7Var = new rx7(getApplicationContext(), "Assistant_verifier");
-            rx7Var.q = "Assistant_verifier";
-            rx7Var.e = rx7.c(getApplicationContext().getResources().getString(2131230721));
-            rx7Var.F.icon = 17301545;
-            rx7Var.j = -2;
-            rx7Var.x = 1;
-            startForeground(10000, rx7Var.b());
-        }
+    public final void b() {
+        super.dismiss();
     }
 
-    @Override
-    public final void onDestroy() {
-        if (this.a) {
-            Log.d("SAVerificationClientS", "onDestroy");
+    public final void c(View view) {
+        ViewTreeObserver viewTreeObserver;
+        if (getContentView() instanceof q5a) {
+            ((q5a) getContentView()).q(new g5a(this, (byte) 0));
         }
-        super.onDestroy();
-        if (this.e.a()) {
-            unbindService(this.e);
-        }
-        if (this.f.a()) {
-            unbindService(this.f);
-        }
-        if (Build.VERSION.SDK_INT >= 26) {
-            stopForeground(true);
-        }
-    }
-
-    @Override
-    public final void onHandleIntent(Intent intent) {
-        boolean z;
-        boolean z2 = this.a;
-        if (intent == null) {
-            if (z2) {
-                Log.d("SAVerificationClientS", "Unable to verify null intent");
-                return;
-            }
-            return;
-        }
-        long nanoTime = System.nanoTime();
-        while (true) {
-            boolean a = a("com.google.android.googlequicksearchbox");
-            boolean z3 = true;
-            if (a && !this.e.a()) {
-                z = false;
+        ViewTreeObserver.OnScrollChangedListener onScrollChangedListener = this.a;
+        if (onScrollChangedListener != null) {
+            if (view.getWindowToken() != null) {
+                viewTreeObserver = view.getViewTreeObserver();
             } else {
-                z = true;
+                viewTreeObserver = null;
             }
-            if (z2) {
-                Log.d("SAVerificationClientS", "GSA app com.google.android.googlequicksearchbox installed: " + a + " connected " + this.e.a());
-            }
-            boolean a2 = a("com.google.android.apps.assistant");
-            if (a2 && !this.f.a()) {
-                z3 = false;
-            }
-            if (z2) {
-                Log.d("SAVerificationClientS", "AssistantGo app com.google.android.apps.assistant installed: " + a2 + " connected " + this.f.a());
-            }
-            if ((!z || !z3) && System.nanoTime() - nanoTime < this.b * 1000000) {
-                try {
-                    Thread.sleep(50L);
-                } catch (InterruptedException e) {
-                    if (z2) {
-                        String valueOf = String.valueOf(e);
-                        StringBuilder sb = new StringBuilder(valueOf.length() + 33);
-                        sb.append("Unexpected InterruptedException: ");
-                        sb.append(valueOf);
-                        Log.d("SAVerificationClientS", sb.toString());
-                    }
+            ViewTreeObserver viewTreeObserver2 = this.b;
+            if (viewTreeObserver != viewTreeObserver2) {
+                if (viewTreeObserver2 != null && viewTreeObserver2.isAlive()) {
+                    this.b.removeOnScrollChangedListener(onScrollChangedListener);
+                }
+                this.b = viewTreeObserver;
+                if (viewTreeObserver != null) {
+                    viewTreeObserver.addOnScrollChangedListener(onScrollChangedListener);
                 }
             }
         }
-        if (b("com.google.android.googlequicksearchbox", intent, this.e)) {
-            Log.i("SAVerificationClientS", "Verified the intent with GSA.");
+    }
+
+    @Override
+    public void dismiss() {
+        if (getContentView() instanceof q5a) {
+            q5a q5aVar = (q5a) getContentView();
+            g5a g5aVar = new g5a(this, (byte) 1);
+            Integer num = q5aVar.d2;
+            if (num != null) {
+                q5a.h2.put(num, q5aVar.v0.d0());
+            }
+            ValueAnimator valueAnimator = q5aVar.a2;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                q5aVar.a2 = null;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            q5aVar.a2 = ofFloat;
+            ofFloat.addUpdateListener(new r3a(q5aVar, (byte) 1));
+            q5aVar.a2.addListener(new j68(q5aVar, g5aVar, (byte) 17));
+            q5aVar.a2.setDuration(200L);
+            q5aVar.a2.setInterpolator(t43.h);
+            q5aVar.a2.start();
+            h4a h4aVar = q5aVar.j0;
+            if (h4aVar != null) {
+                pm.x1(h4aVar.h);
+            }
+            View rootView = getContentView().getRootView();
+            WindowManager windowManager = (WindowManager) getContentView().getContext().getSystemService("window");
+            if (rootView.getLayoutParams() != null && (rootView.getLayoutParams() instanceof WindowManager.LayoutParams)) {
+                WindowManager.LayoutParams layoutParams = (WindowManager.LayoutParams) rootView.getLayoutParams();
+                try {
+                    int i = layoutParams.flags;
+                    if ((i & 2) != 0) {
+                        layoutParams.flags = i & (-3);
+                        layoutParams.dimAmount = 0.0f;
+                        windowManager.updateViewLayout(rootView, layoutParams);
+                        return;
+                    }
+                    return;
+                } catch (Exception unused) {
+                    return;
+                }
+            }
             return;
         }
-        Log.i("SAVerificationClientS", "Unable to verify the intent with GSA.");
-        if (b("com.google.android.apps.assistant", intent, this.f)) {
-            Log.i("SAVerificationClientS", "Verified the intent with Assistant Go.");
-        } else {
-            Log.i("SAVerificationClientS", "Unable to verify the intent with Assistant Go.");
+        super.dismiss();
+    }
+
+    @Override
+    public final void showAsDropDown(View view) {
+        super.showAsDropDown(view);
+        c(view);
+    }
+
+    @Override
+    public final void showAtLocation(View view, int i, int i2, int i3) {
+        ViewTreeObserver viewTreeObserver;
+        super.showAtLocation(view, i, i2, i3);
+        ViewTreeObserver.OnScrollChangedListener onScrollChangedListener = this.a;
+        if (onScrollChangedListener != null && (viewTreeObserver = this.b) != null) {
+            if (viewTreeObserver.isAlive()) {
+                this.b.removeOnScrollChangedListener(onScrollChangedListener);
+            }
+            this.b = null;
         }
+    }
+
+    @Override
+    public final void showAsDropDown(View view, int i, int i2) {
+        super.showAsDropDown(view, i, i2);
+        c(view);
+    }
+
+    @Override
+    public final void showAsDropDown(View view, int i, int i2, int i3) {
+        super.showAsDropDown(view, i, i2, i3);
+        c(view);
     }
 }

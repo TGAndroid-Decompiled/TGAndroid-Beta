@@ -1,70 +1,42 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.maps.model.LatLng;
-public final class ft6 extends c4 {
-    public static final Parcelable.Creator<ft6> CREATOR = new mnh((byte) 0);
-    public float H;
-    public LatLng a;
-    public String b;
-    public String c;
-    public kq6 d;
-    public float e;
-    public float f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public float s;
-    public float w;
-    public float x;
-    public float y;
+import org.telegram.tgnet.TLObject;
+public final class ft6 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+
+    public ft6(jxb jxbVar, yjf yjfVar, yjf yjfVar2) {
+        this.a = (byte) 20;
+        this.b = jxbVar;
+        this.c = yjfVar;
+        this.d = yjfVar2;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        IBinder asBinder;
-        int r = n0i.r(parcel, 20293);
-        n0i.k(parcel, 2, this.a, i);
-        n0i.l(parcel, 3, this.b);
-        n0i.l(parcel, 4, this.c);
-        kq6 kq6Var = this.d;
-        if (kq6Var == null) {
-            asBinder = null;
-        } else {
-            asBinder = ((pr5) kq6Var.b).asBinder();
-        }
-        n0i.f(parcel, 5, asBinder);
-        float f = this.e;
-        n0i.q(parcel, 6, 4);
-        parcel.writeFloat(f);
-        float f2 = this.f;
-        n0i.q(parcel, 7, 4);
-        parcel.writeFloat(f2);
-        boolean z = this.h;
-        n0i.q(parcel, 8, 4);
-        parcel.writeInt(z ? 1 : 0);
-        boolean z2 = this.n;
-        n0i.q(parcel, 9, 4);
-        parcel.writeInt(z2 ? 1 : 0);
-        boolean z3 = this.r;
-        n0i.q(parcel, 10, 4);
-        parcel.writeInt(z3 ? 1 : 0);
-        float f3 = this.s;
-        n0i.q(parcel, 11, 4);
-        parcel.writeFloat(f3);
-        float f4 = this.w;
-        n0i.q(parcel, 12, 4);
-        parcel.writeFloat(f4);
-        float f5 = this.x;
-        n0i.q(parcel, 13, 4);
-        parcel.writeFloat(f5);
-        float f6 = this.y;
-        n0i.q(parcel, 14, 4);
-        parcel.writeFloat(f6);
-        float f7 = this.H;
-        n0i.q(parcel, 15, 4);
-        parcel.writeFloat(f7);
-        n0i.s(parcel, r);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ft6.run():void");
+    }
+
+    public ft6(byte b, Object obj, Object obj2, TLObject tLObject) {
+        this.a = b;
+        this.c = obj;
+        this.d = tLObject;
+        this.b = obj2;
+    }
+
+    public ft6(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
+        this.d = obj3;
+    }
+
+    public ft6(TLObject tLObject, gg7 gg7Var, n6a n6aVar) {
+        this.a = (byte) 22;
+        this.d = tLObject;
+        this.c = gg7Var;
+        this.b = n6aVar;
     }
 }

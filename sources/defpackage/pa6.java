@@ -1,32 +1,42 @@
 package defpackage;
+public final class pa6 extends x1 {
+    public final na6 a;
+    public boolean b;
+    public int c;
 
-import android.animation.ValueAnimator;
-public final class pa6 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final sa6 b;
-    public final ra6 c;
-
-    public pa6(sa6 sa6Var, ra6 ra6Var, byte b) {
-        this.a = b;
-        this.b = sa6Var;
-        this.c = ra6Var;
+    public pa6(na6 na6Var) {
+        this.a = na6Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        ra6 ra6Var = this.c;
-        sa6 sa6Var = this.b;
-        switch (b) {
-            case 0:
-                ra6Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                sa6Var.invalidate();
-                return;
-            default:
-                sa6Var.getClass();
-                ra6Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                sa6Var.invalidate();
-                return;
+    public final boolean b(cm0 cm0Var) {
+        if (!(cm0Var instanceof ua6)) {
+            return false;
         }
+        if (this.b && this.c == 1) {
+            this.b = false;
+        }
+        return true;
+    }
+
+    @Override
+    public final cm0 e() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean f() {
+        return true;
+    }
+
+    @Override
+    public final yk2 h(mr3 mr3Var) {
+        if (mr3Var.h) {
+            this.b = true;
+            this.c = 0;
+        } else if (this.b) {
+            this.c++;
+        }
+        return yk2.a(mr3Var.b);
     }
 }

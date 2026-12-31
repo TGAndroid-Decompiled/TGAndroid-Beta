@@ -1,14 +1,14 @@
 package defpackage;
 
 import org.telegram.tgnet.OutputSerializedData;
-public final class ycc extends wcc {
+public final class ycc extends gac {
     @Override
     public final String getName() {
-        return "joinChatBotResultDeclined";
+        return "messageActionScreenshotTaken";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(251265428);
+        outputSerializedData.writeInt32(1200788123);
     }
 }

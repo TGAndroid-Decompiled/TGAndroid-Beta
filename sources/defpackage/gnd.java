@@ -1,35 +1,41 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class gnd extends TLMethod {
-    public long bot_id;
-    public String public_key;
-    public String scope;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        r5d r5dVar;
-        if (-1389486888 != i) {
-            r5dVar = null;
-        } else {
-            r5dVar = new r5d();
-        }
-        return (r5d) TLObject.TLdeserialize("account.authorizationForm", r5dVar, inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class gnd extends fnd {
+    public int flags;
+    public long hash;
+    public int next_offset;
+    public ArrayList<TLRPC.Document> stickers;
 
     @Override
     public final String getName() {
-        return "account.getAuthorizationForm";
+        return "messages.foundStickers";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.next_offset = inputSerializedData.readInt32(z);
+        }
+        this.hash = inputSerializedData.readInt64(z);
+        this.stickers = Vector.deserialize(inputSerializedData, new une((byte) 9), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1456907910);
-        outputSerializedData.writeInt64(this.bot_id);
-        outputSerializedData.writeString(this.scope);
-        outputSerializedData.writeString(this.public_key);
+        outputSerializedData.writeInt32(-2100698480);
+        outputSerializedData.writeInt32(this.flags);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.next_offset);
+        }
+        outputSerializedData.writeInt64(this.hash);
+        Vector.serialize(outputSerializedData, this.stickers);
     }
 }

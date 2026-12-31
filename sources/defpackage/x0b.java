@@ -1,86 +1,51 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.TextView;
-public final class x0b extends u6f {
-    static {
-        u6f.h(new u6f());
-    }
+import org.telegram.ui.ActionBar.e;
+public final class x0b implements Runnable {
+    public final byte a;
+    public final sy0[] b;
+    public final Context c;
 
-    public static v6f i(int i, w0b w0bVar) {
-        v6f M = v6f.M(x0b.class);
-        M.v = 1;
-        M.A = i;
-        M.H = w0bVar;
-        return M;
+    public x0b(Context context, sy0[] sy0VarArr) {
+        this.a = (byte) 0;
+        this.c = context;
+        this.b = sy0VarArr;
     }
 
     @Override
-    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
-        boolean z2;
-        String str;
-        y0b y0bVar = (y0b) view;
-        w0b w0bVar = (w0b) v6fVar.H;
-        int i = v6fVar.A;
-        Integer[] numArr = new Integer[1];
-        if (i == 0) {
-            z2 = true;
-        } else {
-            z2 = false;
+    public final void run() {
+        sy0 sy0Var;
+        e eVar;
+        byte b = this.a;
+        Context context = this.c;
+        sy0[] sy0VarArr = this.b;
+        switch (b) {
+            case 0:
+                zta ztaVar = new zta(context);
+                if (!pm.S1() && !pm.w1(sy0VarArr[0].i1) && (sy0Var = sy0VarArr[0]) != null && (eVar = sy0Var.i1) != null) {
+                    ztaVar.U(eVar);
+                }
+                ztaVar.show();
+                return;
+            case 1:
+                sy0VarArr[0].dismiss();
+                j4h.u(context, rf6.M0(2131751958, null));
+                return;
+            case 2:
+                sy0VarArr[0].dismiss();
+                j4h.w(context, rf6.M0(2131751953, null), false);
+                return;
+            default:
+                sy0VarArr[0].dismiss();
+                j4h.u(context, rf6.M0(2131751950, null));
+                return;
         }
-        y0bVar.s = z2;
-        cg0 cg0Var = y0bVar.d;
-        TextView textView = y0bVar.e;
-        n45 n45Var = y0bVar.c;
-        y0bVar.w = w0bVar;
-        if (i == 0) {
-            n45Var.d(null);
-            n45Var.e(null);
-            lsc lscVar = w0bVar.c;
-            textView.setText(lscVar.name);
-            y0bVar.b(80, v6fVar.H, lscVar.document, true);
-            cg0Var.setColorFilter(null);
-            n45Var.A = yle.xi;
-            str = v4b.y1(lscVar.rarity, numArr);
-        } else if (i == 1) {
-            jsc jscVar = w0bVar.a;
-            psc pscVar = w0bVar.b;
-            n45Var.d(jscVar);
-            n45Var.e(pscVar);
-            n45Var.A = yle.X5;
-            textView.setText(jscVar.name);
-            y0bVar.b(48, v6fVar.H, pscVar.document, false);
-            cg0Var.setColorFilter(new PorterDuffColorFilter(so2.p(jscVar.pattern_color, 64), PorterDuff.Mode.SRC_IN));
-            str = v4b.y1(jscVar.rarity, numArr);
-        } else if (i == 2) {
-            jsc jscVar2 = w0bVar.a;
-            psc pscVar2 = w0bVar.b;
-            n45Var.d(jscVar2);
-            n45Var.e(pscVar2);
-            n45Var.A = yle.X5;
-            textView.setText(pscVar2.name);
-            y0bVar.b(64, v6fVar.H, pscVar2.document, false);
-            cg0Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-            str = v4b.y1(pscVar2.rarity, numArr);
-        } else {
-            str = "";
-        }
-        if (i == 0) {
-            ane.X(textView, yle.d5, y0bVar.a);
-        } else {
-            ane.q(textView);
-            textView.setTextColor(-1);
-        }
-        y0bVar.f.setText(str);
-        y0bVar.h = numArr[0];
-        y0bVar.a();
     }
 
-    @Override
-    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
-        return new y0b(context, uleVar);
+    public x0b(sy0[] sy0VarArr, Context context, byte b) {
+        this.a = b;
+        this.b = sy0VarArr;
+        this.c = context;
     }
 }

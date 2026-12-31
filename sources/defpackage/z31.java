@@ -1,68 +1,66 @@
 package defpackage;
 
-import org.telegram.messenger.support.SparseLongArray;
-import org.telegram.ui.ActionBar.e;
-public final class z31 extends v31 implements ax7 {
-    public final w31 d;
-    public SparseLongArray e;
-    public final e f;
-    public final int h;
-    public o41 n;
+import android.content.Context;
+import android.graphics.Typeface;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+public final class z31 extends y21 {
+    public final d79 a;
+    public final aa6 b;
+    public final aa6 c;
+    public final LinearLayout d;
+    public final int e;
 
-    public z31(int i, e eVar) {
-        super(eVar.getContext(), eVar.getResourceProvider());
-        this.f = eVar;
-        this.h = i;
-        this.b.setLayoutParams(euh.i(-2.0f, -2.0f, 8388659, 56.0f, 6.0f, 8.0f, 0.0f));
-        this.a.setLayoutParams(euh.h(56.0f, 48.0f, 8388659));
-        w31 w31Var = new w31(this, eVar, getContext(), eVar.getCurrentAccount(), eVar.getResourceProvider());
-        this.d = w31Var;
-        w31Var.setPadding(nm.M(4.0f), nm.M(24.0f), nm.M(4.0f), nm.M(0.0f));
-        this.d.setDelegate(new y31(this));
-        this.d.setTop(true);
-        this.d.setClipChildren(false);
-        this.d.setClipToPadding(false);
-        this.d.setVisibility(0);
-        this.d.setBubbleOffset(-nm.M(80.0f));
-        this.d.setHint(fj6.M0(2131745404, null));
-        addView(this.d, euh.d(-2, 92.5f, 1, 0.0f, 36.0f, 0.0f, 0.0f));
-        this.d.m(null, null, true);
+    public z31(Context context, wue wueVar) {
+        super(context, wueVar);
+        int i = ave.qj;
+        this.e = getThemedColor(i);
+        setBackground(getThemedColor(ave.oj));
+        ?? imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView((View) imageView, g2i.h(56.0f, 48.0f, 8388627));
+        getThemedColor(i);
+        int i2 = ave.pj;
+        getThemedColor(i2);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.d = linearLayout;
+        linearLayout.setOrientation(1);
+        addView(linearLayout, g2i.i(-2.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
+        aa6 aa6Var = new aa6(context, null);
+        this.b = aa6Var;
+        aa6Var.setPadding(pm.M(4.0f), 0, pm.M(4.0f), 0);
+        bwe.X(aa6Var, i, wueVar);
+        aa6Var.setTextSize(1, 14.0f);
+        aa6Var.setTypeface(pm.o());
+        linearLayout.addView(aa6Var);
+        aa6 aa6Var2 = new aa6(context, null);
+        this.c = aa6Var2;
+        aa6Var2.setPadding(pm.M(4.0f), 0, pm.M(4.0f), 0);
+        bwe.X(aa6Var2, i, wueVar);
+        bwe.G(aa6Var2, i2, wueVar);
+        aa6Var2.setTypeface(Typeface.SANS_SERIF);
+        aa6Var2.setTextSize(1, 13.0f);
+        linearLayout.addView(aa6Var2);
     }
 
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ex7.q3) {
-            this.e = (SparseLongArray) objArr[0];
+    public final void g(int i, int i2, int i3, String... strArr) {
+        d79 d79Var = this.a;
+        d79Var.f(i, i2, i3, null);
+        for (String str : strArr) {
+            d79Var.h(this.e, str);
         }
     }
 
     @Override
-    public int getMeasuredBackgroundHeight() {
-        return nm.M(30.0f) + this.b.getMeasuredHeight();
-    }
-
-    public final void j() {
-        if (this.d.getReactionsWindow() != null) {
-            this.d.b();
-            if (this.d.getReactionsWindow().a != null) {
-                this.d.getReactionsWindow().a.animate().alpha(0.0f).setDuration(180L).start();
-            }
-        }
+    public CharSequence getAccessibilityText() {
+        return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ex7.f(t9f.w0).b(this, ex7.q3);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ex7.f(t9f.w0).n(this, ex7.q3);
-    }
-
-    public void setBulletin(o41 o41Var) {
-        this.n = o41Var;
+    public final void onShow() {
+        super.onShow();
+        this.a.d();
     }
 }

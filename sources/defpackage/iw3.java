@@ -1,3 +1,3 @@
 package defpackage;
-public final class iw3 extends Exception {
+public interface iw3 {
 }

@@ -1,43 +1,38 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.TLRPC;
-public final class rg2 implements ResultCallback {
-    public final fne a;
-    public final rm1 b;
+import android.view.View;
+import java.io.Serializable;
+public final class rg2 implements te, wjf {
+    public final byte a;
+    public final vg2 b;
 
-    public rg2(fne fneVar, rm1 rm1Var) {
-        this.a = fneVar;
-        this.b = rm1Var;
+    public rg2(vg2 vg2Var, byte b) {
+        this.a = b;
+        this.b = vg2Var;
     }
 
     @Override
-    public final void onComplete(Object obj) {
-        rm1 rm1Var;
-        y24 y24Var;
-        Iterator it = ((List) obj).iterator();
-        do {
-            boolean hasNext = it.hasNext();
-            rm1Var = this.b;
-            if (hasNext) {
-                y24Var = (y24) it.next();
-            } else {
-                rm1Var.onComplete(null);
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.b.l0((aff) obj, (View) obj2);
+    }
+
+    @Override
+    public final void q(bf bfVar, int i) {
+        byte b = this.a;
+        vg2 vg2Var = this.b;
+        switch (b) {
+            case 0:
+                vg2Var.m0();
                 return;
-            }
-        } while (!this.a.equals(y24Var.c));
-        y24Var.l();
-        rm1Var.onComplete(y24Var);
-    }
-
-    @Override
-    public final void onError(TLRPC.TL_error tL_error) {
-        this.b.onComplete(null);
-    }
-
-    @Override
-    public final void onError(Throwable th) {
+            case 1:
+                vg2Var.finishFragment();
+                return;
+            default:
+                vg2Var.m0();
+                return;
+        }
     }
 }

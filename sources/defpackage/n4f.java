@@ -1,254 +1,288 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import android.app.Activity;
 import android.content.Context;
-import android.content.res.Configuration;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.view.MotionEvent;
+import android.content.ContextWrapper;
+import android.content.res.Resources;
+import android.graphics.Rect;
+import android.os.Build;
+import android.util.DisplayMetrics;
+import android.util.Log;
 import android.view.View;
-public final class n4f extends uwa {
-    public final Paint a0;
-    public boolean b0;
-    public boolean c0;
-    public boolean d0;
-    public ValueAnimator e0;
-    public float f0;
-    public final float[] g0;
-    public boolean h0;
-    public final o4f i0;
+import android.view.ViewConfiguration;
+import android.view.ViewGroup;
+import android.view.WindowManager;
+import android.widget.TextView;
+import java.lang.reflect.Method;
+import java.util.WeakHashMap;
+public final class n4f implements View.OnLongClickListener, View.OnHoverListener, View.OnAttachStateChangeListener {
+    public static n4f w;
+    public static n4f x;
+    public final View a;
+    public final CharSequence b;
+    public final int c;
+    public final m4f d = new Runnable(this) {
+        public final n4f b;
 
-    public n4f(o4f o4fVar, Context context) {
-        super(context, null);
-        this.i0 = o4fVar;
-        this.a0 = new Paint(1);
-        this.b0 = false;
-        this.c0 = false;
-        this.d0 = false;
-        this.f0 = 0.0f;
-        this.g0 = new float[8];
-        setWillNotDraw(false);
-        int i = o4fVar.v0;
-        setPadding(i, 0, i, 0);
-        setDelegate(new m4f(this));
-    }
-
-    public final float Q() {
-        o4f o4fVar = this.i0;
-        return Math.min(1.0f, Math.max(0.0f, o4fVar.n1 / (o4fVar.k1 * 2.0f)));
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        boolean z;
-        boolean z2;
-        Canvas canvas2;
-        int u0;
-        int max;
-        boolean z3;
-        float f;
-        float f2;
-        o4f o4fVar = this.i0;
-        y4f y4fVar = o4fVar.m1;
-        int i = o4fVar.k1;
-        GradientDrawable gradientDrawable = o4fVar.l1;
-        float Q = Q();
-        boolean z4 = false;
-        if (Q == 0.0f && !o4fVar.L) {
-            z = true;
-        } else {
-            z = false;
+        {
+            this.b = this;
         }
-        if (this.d0 != z) {
-            ValueAnimator valueAnimator = this.e0;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
+
+        @Override
+        public final void run() {
+            byte b = r2;
+            n4f n4fVar = this.b;
+            switch (b) {
+                case 0:
+                    n4fVar.c(false);
+                    return;
+                default:
+                    n4fVar.a();
+                    return;
             }
-            this.d0 = z;
-            ValueAnimator valueAnimator2 = this.e0;
-            float f3 = this.f0;
-            if (valueAnimator2 == null) {
-                if (z) {
-                    f2 = 1.0f;
-                } else {
-                    f2 = 0.0f;
+        }
+    };
+    public final m4f e = new Runnable(this) {
+        public final n4f b;
+
+        {
+            this.b = this;
+        }
+
+        @Override
+        public final void run() {
+            byte b = r2;
+            n4f n4fVar = this.b;
+            switch (b) {
+                case 0:
+                    n4fVar.c(false);
+                    return;
+                default:
+                    n4fVar.a();
+                    return;
+            }
+        }
+    };
+    public int f;
+    public int h;
+    public o4f n;
+    public boolean r;
+    public boolean s;
+
+    public n4f(View view, CharSequence charSequence) {
+        int scaledTouchSlop;
+        this.a = view;
+        this.b = charSequence;
+        ViewConfiguration viewConfiguration = ViewConfiguration.get(view.getContext());
+        Method method = gqf.a;
+        if (Build.VERSION.SDK_INT >= 28) {
+            scaledTouchSlop = up.r(viewConfiguration);
+        } else {
+            scaledTouchSlop = viewConfiguration.getScaledTouchSlop() / 2;
+        }
+        this.c = scaledTouchSlop;
+        this.s = true;
+        view.setOnLongClickListener(this);
+        view.setOnHoverListener(this);
+    }
+
+    public static void b(n4f n4fVar) {
+        n4f n4fVar2 = w;
+        if (n4fVar2 != null) {
+            n4fVar2.a.removeCallbacks(n4fVar2.d);
+        }
+        w = n4fVar;
+        if (n4fVar != null) {
+            n4fVar.a.postDelayed(n4fVar.d, ViewConfiguration.getLongPressTimeout());
+        }
+    }
+
+    public final void a() {
+        n4f n4fVar = x;
+        View view = this.a;
+        if (n4fVar == this) {
+            x = null;
+            o4f o4fVar = this.n;
+            if (o4fVar != null) {
+                View view2 = (View) o4fVar.c;
+                if (view2.getParent() != null) {
+                    ((WindowManager) ((Context) o4fVar.b).getSystemService("window")).removeView(view2);
                 }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(f3, f2);
-                this.e0 = ofFloat;
-                ofFloat.addUpdateListener(new jib(this, (byte) 18));
-                this.e0.setDuration(200L);
+                this.n = null;
+                this.s = true;
+                view.removeOnAttachStateChangeListener(this);
             } else {
-                if (z) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
-                }
-                valueAnimator2.setFloatValues(f3, f);
+                Log.e("TooltipCompatHandler", "sActiveHandler.mPopup == null");
             }
-            this.e0.start();
         }
-        if (this.f0 > 0.5f) {
-            z2 = true;
-        } else {
-            z2 = false;
+        if (w == this) {
+            b(null);
         }
-        if (this.h0 != z2) {
-            this.h0 = z2;
-            if (nm.B(yle.u0(yle.b5, o4fVar.K0)) > 0.721f) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            if (nm.B(yle.s(yle.u0(yle.m8, o4fVar.K0), 855638016)) > 0.721f) {
-                z4 = true;
-            }
-            if (!z2) {
-                z3 = z4;
-            }
-            nm.s3(o4fVar.getWindow(), z3);
-        }
-        if (this.f0 > 0.0f) {
-            int u02 = yle.u0(yle.b5, o4fVar.K0);
-            Paint paint = this.a0;
-            paint.setColor(u02);
-            float max2 = (int) Math.max(0.0f, y4fVar.getTranslationY() + (nm.m - i) + ((1.0f - Q()) * i) + o4fVar.n1 + nm.M(24.0f));
-            canvas2 = canvas;
-            canvas2.drawRect(o4fVar.v0, nm.Y1(this.f0, max, -nm.m), getMeasuredWidth() - o4fVar.v0, max2, paint);
-        } else {
-            canvas2 = canvas;
-        }
-        super.dispatchDraw(canvas);
-        canvas2.save();
-        canvas2.translate(0.0f, (y4fVar.getTranslationY() + nm.m) - i);
-        int M = nm.M(36.0f);
-        int M2 = nm.M(4.0f);
-        int i2 = (int) ((1.0f - Q) * M2 * 2.0f);
-        gradientDrawable.setCornerRadius(nm.M(2.0f));
-        gradientDrawable.setColor(so2.p(yle.u0(yle.rj, o4fVar.K0), (int) (Color.alpha(u0) * Q)));
-        gradientDrawable.setBounds((getWidth() - M) / 2, y69.v(10.0f, o4fVar.n1, i2), (getWidth() + M) / 2, nm.M(10.0f) + o4fVar.n1 + i2 + M2);
-        gradientDrawable.draw(canvas2);
-        canvas2.restore();
+        view.removeCallbacks(this.e);
     }
 
-    @Override
-    public final float getTranslationY() {
-        return this.i0.m1.getTranslationY();
-    }
-
-    @Override
-    public final void onConfigurationChanged(Configuration configuration) {
-        super.onConfigurationChanged(configuration);
-        nm.i3(new axe(this, (byte) 12), 200L);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
+    public final void c(boolean z) {
+        int height;
         int i;
-        o4f o4fVar = this.i0;
-        GradientDrawable gradientDrawable = o4fVar.l1;
-        y4f y4fVar = o4fVar.m1;
-        if (y4fVar.c()) {
-            o4fVar.n1 = y4fVar.getContentTopOffset();
-            o4fVar.b.invalidate();
+        int i2;
+        int i3;
+        boolean z2;
+        int i4;
+        int i5;
+        int i6;
+        long longPressTimeout;
+        long j;
+        long j2;
+        WeakHashMap weakHashMap = fqf.a;
+        View view = this.a;
+        if (!view.isAttachedToWindow()) {
+            return;
         }
-        super.onDraw(canvas);
-        float Q = Q();
-        int i2 = o4fVar.k1;
-        int i3 = (int) ((1.0f - Q) * i2);
-        int i4 = nm.m - i2;
-        canvas.save();
-        canvas.translate(0.0f, y4fVar.getTranslationY() + i4);
-        Drawable drawable = o4fVar.t0;
-        int i5 = (o4fVar.n1 - o4fVar.u0) + i3;
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight = getMeasuredHeight();
-        if (i4 < 0) {
-            i = -i4;
+        b(null);
+        n4f n4fVar = x;
+        if (n4fVar != null) {
+            n4fVar.a();
+        }
+        x = this;
+        this.r = z;
+        o4f o4fVar = new o4f(view.getContext());
+        View view2 = (View) o4fVar.c;
+        Context context = (Context) o4fVar.b;
+        this.n = o4fVar;
+        int i7 = this.f;
+        int i8 = this.h;
+        boolean z3 = this.r;
+        WindowManager.LayoutParams layoutParams = (WindowManager.LayoutParams) o4fVar.e;
+        if (view2.getParent() != null && view2.getParent() != null) {
+            ((WindowManager) context.getSystemService("window")).removeView(view2);
+        }
+        ((TextView) o4fVar.d).setText(this.b);
+        int[] iArr = (int[]) o4fVar.h;
+        int[] iArr2 = (int[]) o4fVar.g;
+        Rect rect = (Rect) o4fVar.f;
+        layoutParams.token = view.getApplicationWindowToken();
+        int dimensionPixelOffset = context.getResources().getDimensionPixelOffset(2131165359);
+        if (view.getWidth() < dimensionPixelOffset) {
+            i7 = view.getWidth() / 2;
+        }
+        if (view.getHeight() >= dimensionPixelOffset) {
+            int dimensionPixelOffset2 = context.getResources().getDimensionPixelOffset(2131165358);
+            height = i8 + dimensionPixelOffset2;
+            i = i8 - dimensionPixelOffset2;
         } else {
+            height = view.getHeight();
             i = 0;
         }
-        drawable.setBounds(0, i5, measuredWidth, measuredHeight + i);
-        o4fVar.t0.draw(canvas);
-        if (Q > 0.0f && Q < 1.0f) {
-            float M = nm.M(12.0f) * Q;
-            gradientDrawable.setColor(yle.u0(yle.b5, o4fVar.K0));
-            float[] fArr = this.g0;
-            fArr[3] = M;
-            fArr[2] = M;
-            fArr[1] = M;
-            fArr[0] = M;
-            gradientDrawable.setCornerRadii(fArr);
-            gradientDrawable.setBounds(o4fVar.v0, o4fVar.n1 + i3, getWidth() - o4fVar.v0, nm.M(24.0f) + o4fVar.n1 + i3);
-            gradientDrawable.draw(canvas);
+        layoutParams.gravity = 49;
+        Resources resources = context.getResources();
+        if (z3) {
+            i2 = 2131165362;
+        } else {
+            i2 = 2131165361;
         }
-        canvas.restore();
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            o4f o4fVar = this.i0;
-            if (o4fVar.n1 != 0 && motionEvent.getY() < o4fVar.n1) {
-                o4fVar.dismiss();
-                return true;
+        int dimensionPixelOffset3 = resources.getDimensionPixelOffset(i2);
+        View rootView = view.getRootView();
+        ViewGroup.LayoutParams layoutParams2 = rootView.getLayoutParams();
+        int i9 = i7;
+        if (!(layoutParams2 instanceof WindowManager.LayoutParams) || ((WindowManager.LayoutParams) layoutParams2).type != 2) {
+            Context context2 = view.getContext();
+            while (true) {
+                if (!(context2 instanceof ContextWrapper)) {
+                    break;
+                } else if (context2 instanceof Activity) {
+                    rootView = ((Activity) context2).getWindow().getDecorView();
+                    break;
+                } else {
+                    context2 = ((ContextWrapper) context2).getBaseContext();
+                }
             }
         }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5 = nm.m;
-        int J = J();
-        int size = (int) (((View.MeasureSpec.getSize(getMeasuredHeight()) - i5) + J) * 0.2f);
-        this.c0 = true;
-        int M = nm.M(20.0f);
-        o4f o4fVar = this.i0;
-        y4f y4fVar = o4fVar.m1;
-        if (J > M) {
-            y4fVar.a(true);
-            o4fVar.s0 = false;
-            this.b0 = true;
+        if (rootView == null) {
+            Log.e("TooltipPopup", "Cannot find app view");
+            i5 = 1;
         } else {
-            y4fVar.a(false);
-            o4fVar.s0 = true;
-            this.b0 = false;
+            rootView.getWindowVisibleDisplayFrame(rect);
+            if (rect.left < 0 && rect.top < 0) {
+                Resources resources2 = context.getResources();
+                i5 = 1;
+                i3 = i;
+                z2 = z3;
+                int identifier = resources2.getIdentifier("status_bar_height", "dimen", "android");
+                if (identifier != 0) {
+                    i6 = resources2.getDimensionPixelSize(identifier);
+                } else {
+                    i6 = 0;
+                }
+                DisplayMetrics displayMetrics = resources2.getDisplayMetrics();
+                i4 = 0;
+                rect.set(0, i6, displayMetrics.widthPixels, displayMetrics.heightPixels);
+            } else {
+                i3 = i;
+                z2 = z3;
+                i4 = 0;
+                i5 = 1;
+            }
+            rootView.getLocationOnScreen(iArr);
+            view.getLocationOnScreen(iArr2);
+            int i10 = iArr2[i4] - iArr[i4];
+            iArr2[i4] = i10;
+            iArr2[i5] = iArr2[i5] - iArr[i5];
+            layoutParams.x = (i10 + i9) - (rootView.getWidth() / 2);
+            view2.measure(i4, i4);
+            int measuredHeight = view2.getMeasuredHeight();
+            int i11 = iArr2[i5];
+            int i12 = ((i11 + i3) - dimensionPixelOffset3) - measuredHeight;
+            int i13 = i11 + height + dimensionPixelOffset3;
+            if (z2) {
+                if (i12 >= 0) {
+                    layoutParams.y = i12;
+                } else {
+                    layoutParams.y = i13;
+                }
+            } else if (measuredHeight + i13 <= rect.height()) {
+                layoutParams.y = i13;
+            } else {
+                layoutParams.y = i12;
+            }
         }
-        y4fVar.setContentViewPaddingTop(size);
-        if (getPaddingTop() != i5) {
-            int i6 = o4fVar.v0;
-            setPadding(i6, i5, i6, 0);
+        ((WindowManager) context.getSystemService("window")).addView(view2, layoutParams);
+        view.addOnAttachStateChangeListener(this);
+        if (this.r) {
+            j2 = 2500;
+        } else {
+            if ((view.getWindowSystemUiVisibility() & 1) == i5) {
+                longPressTimeout = ViewConfiguration.getLongPressTimeout();
+                j = 3000;
+            } else {
+                longPressTimeout = ViewConfiguration.getLongPressTimeout();
+                j = 15000;
+            }
+            j2 = j - longPressTimeout;
         }
-        this.c0 = false;
-        super.onLayout(z, i, i2, i3, i4);
+        m4f m4fVar = this.e;
+        view.removeCallbacks(m4fVar);
+        view.postDelayed(m4fVar, j2);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
+    public final boolean onHover(android.view.View r4, android.view.MotionEvent r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n4f.onHover(android.view.View, android.view.MotionEvent):boolean");
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.i0.L && super.onTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
+    public final boolean onLongClick(View view) {
+        this.f = view.getWidth() / 2;
+        this.h = view.getHeight() / 2;
+        c(true);
+        return true;
     }
 
     @Override
-    public final void requestLayout() {
-        if (!this.c0) {
-            super.requestLayout();
-        }
+    public final void onViewDetachedFromWindow(View view) {
+        a();
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        this.i0.m1.setTranslationY(f);
-        invalidate();
+    public final void onViewAttachedToWindow(View view) {
     }
 }

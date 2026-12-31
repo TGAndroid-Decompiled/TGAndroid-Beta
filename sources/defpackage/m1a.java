@@ -1,22 +1,51 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Handler;
-import java.util.ArrayList;
-public final class m1a extends if3 {
-    @Override
-    public final void c(Context context, int i, a60 a60Var, Handler handler, z94 z94Var, ArrayList arrayList) {
-        arrayList.add(new mu6(context, this.b, handler, z94Var, a60Var));
+import org.telegram.messenger.support.LongSparseIntArray;
+public final class m1a implements Runnable {
+    public final byte a;
+    public final t1a b;
+    public final long c;
+
+    public m1a(t1a t1aVar, long j, byte b) {
+        this.a = b;
+        this.b = t1aVar;
+        this.c = j;
     }
 
     @Override
-    public final void e(Context context, int i, Handler handler, z94 z94Var, ArrayList arrayList) {
-        bv6 bv6Var = new bv6(context);
-        bv6Var.c = this.b;
-        bv6Var.d = (short) 5000;
-        bv6Var.e = handler;
-        bv6Var.f = z94Var;
-        bv6Var.g = (byte) 50;
-        arrayList.add(new dv6(bv6Var));
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        t1a t1aVar = this.b;
+        switch (b) {
+            case 0:
+                bm6 bm6Var = t1aVar.getMessagesController().W;
+                long j2 = this.c;
+                qub qubVar = (qub) bm6Var.f(j2);
+                if (qubVar != null) {
+                    qubVar.unread_count = 0;
+                    t1aVar.getMessagesController().X.l(qubVar.id);
+                }
+                t1aVar.getMessagesStorage().a.b(new m1a(t1aVar, j2, (byte) 1));
+                wi7 messagesStorage = t1aVar.getMessagesStorage();
+                messagesStorage.a.b(new xg7(messagesStorage, 1, j2, (byte) 0));
+                t1aVar.getNotificationCenter().k(3, new Object[0]);
+                t1aVar.getNotificationCenter().k(44, Long.valueOf(j2), Boolean.FALSE, null);
+                return;
+            case 1:
+                pm.h3(new m1a(t1aVar, j, (byte) 2));
+                return;
+            case 2:
+                vu7 notificationsController = t1aVar.getNotificationsController();
+                long j3 = this.c;
+                notificationsController.O(null, j3, 0, Integer.MAX_VALUE, false);
+                LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
+                longSparseIntArray.put(j3, 0);
+                t1aVar.getNotificationsController().M(longSparseIntArray);
+                return;
+            default:
+                t1aVar.getMessagesController().V(0, j, false);
+                return;
+        }
     }
 }

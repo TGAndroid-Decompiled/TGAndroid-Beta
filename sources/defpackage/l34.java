@@ -1,69 +1,51 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class l34 extends mh9 {
-    public final byte a;
-    public final u54 b;
+import android.content.Context;
+public final class l34 extends l5b {
+    public final byte K3;
+    public final o14 L3;
 
-    public l34(u54 u54Var, byte b) {
-        this.a = b;
-        this.b = u54Var;
+    public l34(o14 o14Var, Context context, int i, wue wueVar, int i2) {
+        super(i, wueVar, context);
+        this.L3 = o14Var;
+        this.K3 = i2;
     }
 
     @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, zh9 zh9Var) {
-        byte b = this.a;
-        u54 u54Var = this.b;
-        switch (b) {
-            case 0:
-                int U = RecyclerView.U(view);
-                gh9 adapter = u54Var.l0.getAdapter();
-                a54 a54Var = u54Var.r0;
-                int i = 0;
-                if (adapter == a54Var && U == a54Var.M) {
-                    rect.set(0, 0, 0, 0);
-                    return;
-                }
-                if (U == 0) {
-                    a54Var.getClass();
-                }
-                rect.left = 0;
-                rect.bottom = 0;
-                rect.top = nm.M(2.0f);
-                b54 b54Var = u54Var.m0;
-                a54Var.getClass();
-                if (!b54Var.C1(U)) {
-                    i = nm.M(2.0f);
-                }
-                rect.right = i;
-                return;
-            default:
-                i44 i44Var = u54Var.T;
-                if (view instanceof odb) {
-                    rect.left = nm.M(5.0f);
-                    rect.right = nm.M(5.0f);
-                    if (RecyclerView.U(view) + 1 > u54Var.V.I && !t9f.h(u54Var.g1).p() && !u54Var.Y0) {
-                        rect.top = nm.M(10.0f);
-                        return;
-                    }
-                    return;
-                } else if (!(view instanceof ch9) && !(view instanceof n44)) {
-                    if (view instanceof cg0) {
-                        rect.bottom = nm.M(12.0f);
-                        return;
-                    }
-                    return;
-                } else {
-                    rect.left = -i44Var.getPaddingLeft();
-                    rect.right = -i44Var.getPaddingRight();
-                    if (view instanceof n44) {
-                        rect.top = nm.M(8.0f);
-                        return;
-                    }
-                    return;
-                }
+    public final boolean K1() {
+        return a3i.e(8200);
+    }
+
+    @Override
+    public final void Q1(int i) {
+        boolean z;
+        v14 v14Var;
+        ry3 ry3Var;
+        super.Q1(i);
+        o14 o14Var = this.L3;
+        w34 w34Var = o14Var.K;
+        l34 l34Var = o14Var.r;
+        boolean z2 = true;
+        if (l34Var.getSelectedCategory() == null) {
+            z = true;
+        } else {
+            z = false;
         }
+        int i2 = w34.W2;
+        w34Var.K(z);
+        byte b = this.K3;
+        if (b == 1 && (ry3Var = w34Var.M) != null) {
+            if (l34Var.getSelectedCategory() != null) {
+                z2 = false;
+            }
+            ry3Var.n(z2);
+        } else if (b == 0 && (v14Var = w34Var.F0) != null) {
+            if (l34Var.getSelectedCategory() != null) {
+                z2 = false;
+            }
+            v14Var.s0 = z2;
+            v14Var.invalidate();
+        }
+        o14Var.g(false);
     }
 }

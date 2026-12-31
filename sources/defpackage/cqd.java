@@ -1,28 +1,45 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class cqd extends TLMethod {
-    public t7c peer;
-    public h8c settings;
+import org.telegram.tgnet.Vector;
+public final class cqd extends TLObject {
+    public ArrayList<iub> connected_bots;
+    public int count;
+    public ArrayList<s8d> users;
 
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+    public static cqd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-1730811363 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.connected_bots = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (cqd) TLObject.TLdeserialize("payments.connectedStarRefBots", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "account.updateNotifySettings";
+        return "payments.connectedStarRefBots";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.count = inputSerializedData.readInt32(z);
+        this.connected_bots = Vector.deserialize(inputSerializedData, new ppd((byte) 3), z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2067899501);
-        this.peer.serializeToStream(outputSerializedData);
-        this.settings.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1730811363);
+        outputSerializedData.writeInt32(this.count);
+        Vector.serialize(outputSerializedData, this.connected_bots);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

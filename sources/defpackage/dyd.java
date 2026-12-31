@@ -5,29 +5,23 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class dyd extends TLMethod {
-    public String lang_code;
-    public String lang_pack;
+    public String phone_number;
+    public dub settings;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-288727837 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (fdc) TLObject.TLdeserialize("langPackLanguage", tLObject, inputSerializedData, i, z);
+        return ngd.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "langpack.getLanguage";
+        return "account.sendChangePhoneCode";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1784243458);
-        outputSerializedData.writeString(this.lang_pack);
-        outputSerializedData.writeString(this.lang_code);
+        outputSerializedData.writeInt32(-2108208411);
+        outputSerializedData.writeString(this.phone_number);
+        this.settings.serializeToStream(outputSerializedData);
     }
 }

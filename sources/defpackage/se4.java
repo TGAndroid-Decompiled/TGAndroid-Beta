@@ -1,29 +1,34 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class se4 implements Runnable {
-    public final byte a;
-    public final tg b;
+import java.io.FileOutputStream;
+import java.nio.ByteBuffer;
+import java.nio.channels.FileChannel;
+import java.nio.channels.WritableByteChannel;
+public final class se4 implements WritableByteChannel {
+    public final FileOutputStream a;
+    public final FileChannel b;
 
-    public se4(tg tgVar, byte b) {
-        this.a = b;
-        this.b = tgVar;
+    public se4(FileOutputStream fileOutputStream) {
+        this.a = fileOutputStream;
+        this.b = fileOutputStream.getChannel();
+    }
+
+    public final void a(long j) {
+        this.b.position(j);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        tg tgVar = this.b;
-        switch (b) {
-            case 0:
-                ((bf4) tgVar.c).a(tgVar.b, -4, (ArrayList) tgVar.d);
-                return;
-            case 1:
-                ((bf4) tgVar.c).a(tgVar.b, -3, (ArrayList) tgVar.d);
-                return;
-            default:
-                ((bf4) tgVar.c).a(tgVar.b, -4, (ArrayList) tgVar.d);
-                return;
-        }
+    public final void close() {
+        this.a.close();
+    }
+
+    @Override
+    public final boolean isOpen() {
+        return this.b.isOpen();
+    }
+
+    @Override
+    public final int write(ByteBuffer byteBuffer) {
+        return this.b.write(byteBuffer);
     }
 }

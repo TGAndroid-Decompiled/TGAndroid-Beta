@@ -1,63 +1,135 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class tt1 implements Runnable {
-    public final byte a;
-    public final boolean b;
-    public final int c;
-    public final Object d;
-    public final Object e;
+import android.animation.Animator;
+import android.os.Bundle;
+import android.util.SparseArray;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class tt1 extends bte {
+    public wu1 w0;
 
-    public tt1(zz6 zz6Var, int i, boolean z, ubf ubfVar) {
-        this.a = (byte) 8;
-        this.d = zz6Var;
-        this.c = i;
-        this.b = z;
-        this.e = ubfVar;
+    @Override
+    public final void H(int i, int i2, z77 z77Var) {
+        a aVar;
+        a aVar2;
+        u77 d7;
+        wu1 wu1Var = this.w0;
+        if (wu1Var != null) {
+            int min = Math.min(i2, wu1Var.getMessagesController().r4.f2.f() + i);
+            if (z77Var.h1() != 0 && (d7 = this.w0.d7(z77Var.h1())) != null && !d7.i) {
+                z77Var = d7.h;
+            }
+            if (z77Var != null) {
+                nu1 b = nu1.b(i, min, z77Var);
+                if (b.i != null) {
+                    xr1 xr1Var = this.w0.e0;
+                    boolean z = false;
+                    if (xr1Var != null && xr1Var.getVisibility() == 0) {
+                        aVar = ((e) this.w0).actionBar;
+                        if (aVar != null) {
+                            aVar2 = ((e) this.w0).actionBar;
+                            if (aVar2.D()) {
+                                this.w0.S5(false);
+                            }
+                        }
+                        this.w0.vc(z77Var, b);
+                        xr1 xr1Var2 = this.w0.e0;
+                        if (xr1Var2 != null) {
+                            xr1Var2.v1();
+                            return;
+                        }
+                        return;
+                    }
+                    wu1 wu1Var2 = this.w0;
+                    wu1Var2.I5 = b;
+                    wu1Var2.K5 = z77Var;
+                    if (wu1Var2.h != null) {
+                        z = true;
+                    }
+                    wu1Var2.C5 = new d87(z, wu1Var2.i8(), gd2.p0(this.w0.e));
+                    wu1 wu1Var3 = this.w0;
+                    wu1Var3.C5.f(wu1Var3.K5, wu1Var3.d7(z77Var.h1()), this.w0.a(), this.w0.I5);
+                    Bundle l = of4.l(3, "onlySelect", "dialogsType", true);
+                    l.putBoolean("quote", true);
+                    l.putInt("messagesCount", 1);
+                    l.putBoolean("canSelectTopics", true);
+                    jl3 jl3Var = new jl3(l);
+                    wu1 wu1Var4 = this.w0;
+                    jl3Var.H2 = wu1Var4;
+                    wu1Var4.presentFragment(jl3Var);
+                }
+            }
+        }
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tt1.run():void");
+    public final boolean a() {
+        wu1 wu1Var;
+        wu1 wu1Var2 = this.w0;
+        if ((wu1Var2 == null || wu1Var2.a() != 489000) && (wu1Var = this.w0) != null) {
+            if (nth.B(wu1Var.a()) || !this.w0.i8()) {
+                hte hteVar = this.W;
+                if (hteVar != null && ((hc2) hteVar).getMessageObject() != null && ((hc2) this.W).getMessageObject().k != null && ((hc2) this.W).getMessageObject().k.noforwards) {
+                    return false;
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
     }
 
-    public tt1(gj2 gj2Var, boolean z, ArrayList arrayList, int i) {
-        this.a = (byte) 0;
-        this.d = gj2Var;
-        this.b = z;
-        this.e = arrayList;
-        this.c = i;
+    @Override
+    public final boolean d() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tt1.d():boolean");
     }
 
-    public tt1(ixa ixaVar, boolean z, int i, pd2 pd2Var) {
-        this.a = (byte) 10;
-        this.d = ixaVar;
-        this.b = z;
-        this.c = i;
-        this.e = pd2Var;
+    public final void d0(wu1 wu1Var) {
+        int i = 0;
+        while (true) {
+            SparseArray sparseArray = this.p0;
+            if (i < sparseArray.size()) {
+                ((Animator) sparseArray.get(sparseArray.keyAt(i))).cancel();
+                i++;
+            } else {
+                sparseArray.clear();
+                e(false);
+                this.C = null;
+                this.w0 = wu1Var;
+                return;
+            }
+        }
     }
 
-    public tt1(Object obj, int i, Object obj2, boolean z, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = i;
-        this.e = obj2;
-        this.b = z;
+    @Override
+    public final int n() {
+        wu1 wu1Var = this.w0;
+        if (wu1Var == null) {
+            return 0;
+        }
+        return wu1Var.kb;
     }
 
-    public tt1(Object obj, Object obj2, int i, boolean z, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.c = i;
-        this.b = z;
+    @Override
+    public final int o() {
+        wu1 wu1Var = this.w0;
+        if (wu1Var == null) {
+            return 0;
+        }
+        return (int) wu1Var.Y9;
     }
 
-    public tt1(Object obj, Object obj2, boolean z, int i, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.b = z;
-        this.c = i;
+    @Override
+    public final wue p() {
+        wu1 wu1Var = this.w0;
+        if (wu1Var != null) {
+            return wu1Var.Na;
+        }
+        return null;
+    }
+
+    @Override
+    public final int s(int i) {
+        return ave.u0(i, this.w0.Na);
     }
 }

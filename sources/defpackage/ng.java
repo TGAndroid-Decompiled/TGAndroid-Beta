@@ -1,43 +1,27 @@
 package defpackage;
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.ui.ActionBar.e;
-public final class ng implements re {
+import android.content.DialogInterface;
+import android.widget.EditText;
+public final class ng implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final String b;
-    public final e c;
+    public final EditText b;
 
-    public ng(byte b, String str, e eVar) {
+    public ng(EditText editText, byte b) {
         this.a = b;
-        this.b = str;
-        this.c = eVar;
+        this.b = editText;
     }
 
     @Override
-    public final void u(ze zeVar, int i) {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        e eVar = this.c;
-        String str = this.b;
+        EditText editText = this.b;
         switch (b) {
             case 0:
-                try {
-                    Intent intent = new Intent("android.intent.action.VIEW", Uri.fromParts("sms", str, null));
-                    intent.putExtra("sms_body", jx2.r(eVar.getCurrentAccount()).s(1));
-                    eVar.getParentActivity().startActivityForResult(intent, 500);
-                    return;
-                } catch (Exception e) {
-                    ug4.g(e, true);
-                    return;
-                }
+                pm.x1(editText);
+                return;
             default:
-                try {
-                    eVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", Uri.parse("market://details?id=" + str)), 500);
-                    return;
-                } catch (Exception e2) {
-                    ug4.g(e2, true);
-                    return;
-                }
+                pm.x1(editText);
+                return;
         }
     }
 }

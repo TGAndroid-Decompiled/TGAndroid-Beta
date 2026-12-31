@@ -1,29 +1,29 @@
 package defpackage;
-public final class s39 implements lc4, obf {
-    public final eqa a;
 
-    public s39(eqa eqaVar) {
-        this.a = eqaVar;
+import org.telegram.tgnet.TLRPC;
+public final class s39 implements Runnable {
+    public final byte a = 0;
+    public final d49 b;
+
+    public s39(d49 d49Var) {
+        this.b = d49Var;
     }
 
     @Override
-    public final void G(int i, float f, float f2, mc4 mc4Var) {
-        this.a.o();
-    }
-
-    @Override
-    public final Object h(Integer num, Object obj) {
-        Integer num2 = (Integer) obj;
-        eqa eqaVar = this.a;
-        eqaVar.j();
-        if (num.intValue() == -1) {
-            eqaVar.i(new r39(eqaVar, (byte) 1), null);
-            return Boolean.TRUE;
+    public final void run() {
+        byte b = this.a;
+        d49 d49Var = this.b;
+        switch (b) {
+            case 0:
+                d49Var.e();
+                return;
+            default:
+                d49Var.e();
+                return;
         }
-        return Boolean.FALSE;
     }
 
-    @Override
-    public final void V(float f, int i) {
+    public s39(d49 d49Var, TLRPC.Document document) {
+        this.b = d49Var;
     }
 }

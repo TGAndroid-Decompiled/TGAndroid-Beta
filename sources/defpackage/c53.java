@@ -1,22 +1,55 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class c53 extends c4 {
-    public static final Parcelable.Creator<c53> CREATOR = new y41((byte) 14);
-    public final Bundle a;
+import android.database.ContentObserver;
+import android.database.Cursor;
+import android.os.Handler;
+public final class c53 extends ContentObserver {
+    public final byte a;
+    public final Object b;
 
-    public c53(Bundle bundle) {
-        bundle.getClass();
-        this.a = bundle;
+    public c53(hib hibVar) {
+        super(new Handler());
+        this.a = (byte) 0;
+        this.b = hibVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = n0i.r(parcel, 20293);
-        n0i.b(parcel, 1, this.a);
-        n0i.s(parcel, r);
+    public final boolean deliverSelfNotifications() {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                return super.deliverSelfNotifications();
+        }
+    }
+
+    @Override
+    public final void onChange(boolean z) {
+        Cursor cursor;
+        switch (this.a) {
+            case 0:
+                hib hibVar = (hib) this.b;
+                if (hibVar.b && (cursor = hibVar.c) != null && !cursor.isClosed()) {
+                    hibVar.a = hibVar.c.requery();
+                    return;
+                }
+                return;
+            case 1:
+                pm.h3(new lj4(this, (byte) 18));
+                return;
+            default:
+                kjg kjgVar = (kjg) this.b;
+                synchronized (kjgVar.d) {
+                    kjgVar.e = null;
+                }
+                ((kjg) this.b).b();
+                return;
+        }
+    }
+
+    public c53(Object obj, byte b) {
+        super(null);
+        this.a = b;
+        this.b = obj;
     }
 }

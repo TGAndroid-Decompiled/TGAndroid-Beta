@@ -1,61 +1,36 @@
 package defpackage;
-public final class vv6 implements Runnable {
-    public final byte a;
-    public final xv6 b;
-    public final int c;
 
-    public vv6(xv6 xv6Var, int i, byte b) {
-        this.a = b;
-        this.b = xv6Var;
-        this.c = i;
+import java.util.ArrayList;
+public final class vv6 implements Runnable {
+    public final byte a = 0;
+    public final Object b;
+    public final boolean c;
+    public final ArrayList d;
+    public final byte e;
+
+    public vv6(cw6 cw6Var, boolean z, int i, ArrayList arrayList) {
+        this.b = cw6Var;
+        this.c = z;
+        this.e = i;
+        this.d = arrayList;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        xv6 xv6Var = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    xv6Var.b.o(i);
-                    return;
-                } catch (Exception e) {
-                    ug4.g(e, true);
-                    return;
-                }
-            case 1:
-                try {
-                    xv6Var.b.o(i);
-                    return;
-                } catch (Exception e2) {
-                    ug4.g(e2, true);
-                    return;
-                }
-            case 2:
-                try {
-                    xv6Var.b.o(i);
-                    return;
-                } catch (Exception e3) {
-                    ug4.g(e3, true);
-                    return;
-                }
-            case 3:
-                try {
-                    xv6Var.b.o(i);
-                    return;
-                } catch (Exception e4) {
-                    ug4.g(e4, true);
-                    return;
-                }
-            default:
-                try {
-                    xv6Var.b.o(i);
-                    return;
-                } catch (Exception e5) {
-                    ug4.g(e5, true);
-                    return;
-                }
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vv6.run():void");
+    }
+
+    public vv6(cw6 cw6Var, boolean z, ArrayList arrayList, int i) {
+        this.b = cw6Var;
+        this.c = z;
+        this.d = arrayList;
+        this.e = i;
+    }
+
+    public vv6(x68 x68Var, ArrayList arrayList, int i, boolean z) {
+        this.b = x68Var;
+        this.d = arrayList;
+        this.e = i;
+        this.c = z;
     }
 }

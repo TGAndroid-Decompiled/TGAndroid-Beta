@@ -1,19 +1,4 @@
 package defpackage;
-
-import android.graphics.Canvas;
-import android.graphics.drawable.RippleDrawable;
-public final class qw9 extends RippleDrawable {
-    @Override
-    public final void draw(Canvas canvas) {
-        int save = canvas.save();
-        try {
-            try {
-                super.draw(canvas);
-            } catch (Exception e) {
-                ug4.e("probably forgot to put setCallback", e);
-            }
-        } finally {
-            canvas.restoreToCount(save);
-        }
-    }
+public abstract class qw9 {
+    public static final op a = new op("SafetyNet.API", new iv5((byte) 21), new Object());
 }

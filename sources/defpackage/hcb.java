@@ -1,34 +1,50 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class hcb extends AnimatorListenerAdapter {
-    public final byte a;
-    public final icb b;
+import android.content.Context;
+import android.widget.FrameLayout;
+public final class hcb extends qcb {
+    public final ncb Q;
 
-    public hcb(icb icbVar, byte b) {
-        this.a = b;
-        this.b = icbVar;
+    public hcb(ncb ncbVar, Context context, wue wueVar, ecb ecbVar) {
+        super(context, wueVar, ecbVar);
+        this.Q = ncbVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        icb icbVar = this.b;
-        switch (b) {
-            case 0:
-                icbVar.H = 1.0f;
-                icbVar.invalidate();
-                icbVar.K = null;
-                return;
-            case 1:
-                icbVar.m(((Float) icbVar.w.getAnimatedValue()).floatValue());
-                icbVar.w = null;
-                return;
-            default:
-                super.onAnimationEnd(animator);
-                icbVar.J = null;
-                return;
+    public final void setContainerHeight(float f) {
+        int paddingTop;
+        super.setContainerHeight(f);
+        ncb ncbVar = this.Q;
+        qa5 qa5Var = ncbVar.H;
+        float y = getY();
+        FrameLayout frameLayout = ncbVar.e;
+        if (frameLayout == null) {
+            paddingTop = 0;
+        } else {
+            paddingTop = frameLayout.getPaddingTop();
+        }
+        qa5Var.setTranslationY((Math.min(pm.M(150.0f), this.N) + (y - paddingTop)) - 1.0f);
+        if (frameLayout != null) {
+            frameLayout.invalidate();
+        }
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        int paddingTop;
+        super.setTranslationY(f);
+        ncb ncbVar = this.Q;
+        qa5 qa5Var = ncbVar.H;
+        float y = getY();
+        FrameLayout frameLayout = ncbVar.e;
+        if (frameLayout == null) {
+            paddingTop = 0;
+        } else {
+            paddingTop = frameLayout.getPaddingTop();
+        }
+        qa5Var.setTranslationY((Math.min(pm.M(150.0f), this.N) + (y - paddingTop)) - 1.0f);
+        if (frameLayout != null) {
+            frameLayout.invalidate();
         }
     }
 }

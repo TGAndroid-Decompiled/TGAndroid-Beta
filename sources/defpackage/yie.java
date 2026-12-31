@@ -1,37 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-public final class yie extends od6 {
-    public final byte P;
-    public final zie Q;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class yie extends TLMethod {
+    public boolean enabled;
+    private int flags;
+    public h4c peer;
 
-    public yie(zie zieVar, Context context, ule uleVar, byte b) {
-        super(context, uleVar);
-        this.P = b;
-        this.Q = zieVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
-    public final int c() {
-        byte b = this.P;
-        zie zieVar = this.Q;
-        switch (b) {
-            case 0:
-                return zieVar.a(super.c());
-            default:
-                return zieVar.a(super.c());
-        }
+    public final String getName() {
+        return "payments.toggleChatStarGiftNotifications";
     }
 
     @Override
-    public final int d(int i) {
-        byte b = this.P;
-        zie zieVar = this.Q;
-        switch (b) {
-            case 0:
-                return zieVar.a(i);
-            default:
-                return zieVar.a(i);
-        }
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1626009505);
+        int flag = TLObject.setFlag(this.flags, 1, this.enabled);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

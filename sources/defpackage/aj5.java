@@ -1,42 +1,114 @@
 package defpackage;
 
-import android.view.View;
-public final class aj5 implements View.OnClickListener {
+import java.io.Serializable;
+import java.util.ArrayList;
+public final class aj5 extends x1 {
     public final byte a;
-    public final lj5 b;
+    public final cm0 b;
+    public final Serializable c;
 
-    public aj5(lj5 lj5Var, byte b) {
-        this.a = b;
-        this.b = lj5Var;
+    public aj5() {
+        this.a = (byte) 1;
+        this.b = new an6();
+        this.c = new ArrayList();
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        lj5 lj5Var = this.b;
-        switch (b) {
-            case 0:
-                lj5Var.b0 = null;
-                lj5Var.d0.b();
-                lj5Var.h.b();
-                lj5Var.u0();
-                lj5Var.E0();
-                lj5Var.F0();
-                return;
+    public final void a(CharSequence charSequence) {
+        switch (this.a) {
             case 1:
-                lj5Var.f.r.clearFocus();
-                lj5Var.f.r.requestFocus();
-                nm.J3(lj5Var.f.r);
-                return;
-            case 2:
-                lj5Var.A0();
-                return;
-            case 3:
-                lj5Var.z0(lj5Var.w0());
+                ((ArrayList) this.c).add(charSequence);
                 return;
             default:
-                lj5Var.z0(lj5Var.w0());
                 return;
         }
+    }
+
+    @Override
+    public final void d() {
+        int i;
+        switch (this.a) {
+            case 1:
+                ArrayList arrayList = (ArrayList) this.c;
+                int size = arrayList.size();
+                while (true) {
+                    size--;
+                    if (size >= 0) {
+                        CharSequence charSequence = (CharSequence) arrayList.get(size);
+                        int length = charSequence.length();
+                        int i2 = 0;
+                        while (true) {
+                            if (i2 < length) {
+                                char charAt = charSequence.charAt(i2);
+                                if (charAt != ' ') {
+                                    switch (charAt) {
+                                    }
+                                }
+                                i2++;
+                            } else {
+                                i2 = -1;
+                            }
+                        }
+                        if (i2 == -1) {
+                        }
+                    }
+                }
+                StringBuilder sb = new StringBuilder();
+                for (i = 0; i < size + 1; i++) {
+                    sb.append((CharSequence) arrayList.get(i));
+                    sb.append('\n');
+                }
+                ((ss5) this.b).g = sb.toString();
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final cm0 e() {
+        byte b = this.a;
+        cm0 cm0Var = this.b;
+        switch (b) {
+            case 0:
+                return (zi5) cm0Var;
+            default:
+                return (ss5) cm0Var;
+        }
+    }
+
+    @Override
+    public final void g(bt5 bt5Var) {
+        switch (this.a) {
+            case 0:
+                bt5Var.a((String) this.c, (zi5) this.b);
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final yk2 h(mr3 mr3Var) {
+        switch (this.a) {
+            case 0:
+                return null;
+            default:
+                if (mr3Var.g >= 4) {
+                    return new yk2(-1, mr3Var.c + 4, false);
+                }
+                if (!mr3Var.h) {
+                    return null;
+                }
+                return yk2.a(mr3Var.e);
+        }
+    }
+
+    public aj5(int i, String str) {
+        this.a = (byte) 0;
+        ?? an6Var = new an6();
+        this.b = an6Var;
+        an6Var.g = i;
+        this.c = str;
     }
 }

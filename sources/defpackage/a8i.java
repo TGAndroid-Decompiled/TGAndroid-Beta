@@ -1,30 +1,51 @@
 package defpackage;
 public abstract class a8i {
-    public mpg a(rug rugVar) {
-        return (mpg) rpg.d.getAndSet(rugVar, mpg.d);
+    public static void a(pf9 pf9Var, wue wueVar) {
+        boolean o;
+        if (wueVar != null) {
+            o = wueVar.a();
+        } else {
+            o = ave.I.o();
+        }
+        pf9Var.p(ave.u0(ave.xi, wueVar), o);
     }
 
-    public upg b(rug rugVar) {
-        return (upg) rpg.c.getAndSet(rugVar, upg.c);
+    public static int b(hm0 hm0Var) {
+        int i = 0;
+        if (hm0Var == null) {
+            return 0;
+        }
+        int c = c(hm0Var);
+        int max = Math.max(0, hm0Var.c);
+        if (max > 0) {
+            i = pm.M(vp1.i(max, 1, 24, 28));
+        }
+        return c + i;
     }
 
-    public void c(upg upgVar, upg upgVar2) {
-        rpg.b.lazySet(upgVar, upgVar2);
+    public static int c(hm0 hm0Var) {
+        int size;
+        if (hm0Var == null) {
+            size = 0;
+        } else {
+            size = hm0Var.k.size();
+        }
+        if (size <= 0) {
+            return 0;
+        }
+        return pm.M(((size - 1) << 4) + 12);
     }
 
-    public void d(upg upgVar, Thread thread) {
-        rpg.a.lazySet(upgVar, thread);
-    }
-
-    public boolean e(rug rugVar, mpg mpgVar, mpg mpgVar2) {
-        return b8i.a(rpg.d, rugVar, mpgVar, mpgVar2);
-    }
-
-    public boolean f(aqg aqgVar, Object obj, Object obj2) {
-        return b8i.a(rpg.e, aqgVar, obj, obj2);
-    }
-
-    public boolean g(aqg aqgVar, upg upgVar, upg upgVar2) {
-        return b8i.a(rpg.c, aqgVar, upgVar, upgVar2);
+    public static int d(hm0 hm0Var) {
+        int size;
+        if (hm0Var == null) {
+            size = 0;
+        } else {
+            size = hm0Var.k.size();
+        }
+        if (size <= 0) {
+            return 0;
+        }
+        return pm.M(((size - 1) << 4) + 8);
     }
 }

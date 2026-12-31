@@ -1,195 +1,159 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.HashSet;
-public final class c1f extends View implements rle {
-    public int a;
-    public float b;
-    public final Paint c;
-    public final Paint d;
-    public Drawable e;
-    public boolean f;
-    public int h;
-    public final RectF n;
+import java.util.Arrays;
+public final class c1f {
+    public static final char[] r;
+    public static final int[] s = {8364, 129, 8218, 402, 8222, 8230, 8224, 8225, 710, 8240, 352, 8249, 338, 141, 381, 143, 144, 8216, 8217, 8220, 8221, 8226, 8211, 8212, 732, 8482, 353, 8250, 339, 157, 382, 376};
+    public final fl1 a;
+    public final i48 b;
+    public zx5 d;
+    public x0f i;
+    public final w0f j;
+    public final v0f k;
+    public final r0f l;
+    public final t0f m;
+    public final s0f n;
+    public String o;
+    public final int[] p;
+    public final int[] q;
+    public s3f c = s3f.a;
+    public boolean e = false;
+    public String f = null;
+    public final StringBuilder g = new StringBuilder(1024);
+    public final StringBuilder h = new StringBuilder(1024);
 
-    public c1f(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        this.f = true;
-        this.h = 0;
-        this.n = new RectF();
-        int v0 = yle.v0(null, yle.J9, false);
-        this.a = v0;
-        paint.setColor(v0);
-        paint2.setStrokeWidth(nm.M(2.0f));
-        paint2.setStyle(Paint.Style.STROKE);
-        paint2.setStrokeCap(Paint.Cap.ROUND);
+    static {
+        char[] cArr = {'\t', '\n', '\r', '\f', ' ', '<', '&'};
+        r = cArr;
+        Arrays.sort(cArr);
     }
 
-    @Override
-    public final void drawableHotspotChanged(float f, float f2) {
-        super.drawableHotspotChanged(f, f2);
-        Drawable drawable = this.e;
-        if (drawable != null) {
-            drawable.setHotspot(f, f2);
+    public c1f(fl1 fl1Var, i48 i48Var) {
+        ?? x0fVar = new x0f(2);
+        x0fVar.m = new b00();
+        this.j = x0fVar;
+        this.k = new x0f(3);
+        this.l = new zx5(5, (byte) 2);
+        this.m = new t0f();
+        this.n = new s0f();
+        this.p = new int[1];
+        this.q = new int[2];
+        this.a = fl1Var;
+        this.b = i48Var;
+    }
+
+    public final void a(s3f s3fVar) {
+        this.a.a();
+        this.c = s3fVar;
+    }
+
+    public final void b(String str) {
+        i48 i48Var = this.b;
+        if (i48Var.size() < 0) {
+            fl1 fl1Var = this.a;
+            i48Var.add(new am5(fl1Var.f + fl1Var.e, "Invalid character reference: %s", new Object[]{str}));
         }
     }
 
-    @Override
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        Drawable drawable = this.e;
-        if (drawable != null) {
-            drawable.setState(getDrawableState());
-            invalidate();
-        }
+    public final int[] c(java.lang.Character r18, boolean r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.c1f.c(java.lang.Character, boolean):int[]");
     }
 
-    @Override
-    public final void jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState();
-        Drawable drawable = this.e;
-        if (drawable != null) {
-            drawable.jumpToCurrentState();
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        boolean z;
-        float f;
-        Canvas canvas2 = canvas;
-        if (this.f) {
-            if (this.h == 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (z) {
-                f = this.b;
-            } else {
-                f = 1.0f;
-            }
-            float M = nm.M((f * 26.0f) + 6.0f);
-            RectF rectF = this.n;
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            canvas2.drawRoundRect(rectF, M, M, this.c);
-        }
-        int i = this.h;
-        Paint paint = this.d;
-        if (i != 0) {
-            if (i == 1) {
-                float M2 = nm.M(21.0f);
-                float width = getWidth() - nm.M(21.0f);
-                float height = getHeight() / 2.0f;
-                canvas2.save();
-                canvas2.translate((-nm.M(2.0f)) * this.b, 0.0f);
-                canvas2.rotate(this.b * 90.0f, getWidth() / 2.0f, getHeight() / 2.0f);
-                canvas2.drawLine(M2 + ((width - M2) * this.b), height, width, height, paint);
-                int M3 = nm.M((this.b * (-1.0f)) + 9.0f);
-                int M4 = nm.M((this.b * 7.0f) + 9.0f);
-                double d = width;
-                double d2 = M3;
-                double d3 = height;
-                canvas.drawLine(width, height, (float) (d - (d2 * 0.7071067811865476d)), (float) ((d2 * 0.7071067811865475d) + d3), paint);
-                double d4 = M4;
-                canvas2 = canvas;
-                canvas2.drawLine(width, height, (float) (d - (0.7071067811865476d * d4)), (float) (d3 - (d4 * 0.7071067811865475d)), paint);
-                canvas.restore();
-            }
+    public final x0f d(boolean z) {
+        x0f x0fVar;
+        if (z) {
+            x0fVar = this.j;
+            x0fVar.B();
         } else {
-            float max = (Math.max(0.4f, this.b) - 0.4f) / 0.6f;
-            if (max != 0.0f) {
-                float width2 = ((getWidth() - (nm.M(21.0f) << 1)) * max) + nm.M(21.0f);
-                float height2 = getHeight() / 2.0f;
-                canvas.drawLine(nm.M(21.0f), height2, width2, height2, paint);
-                double M5 = nm.M(9.0f) * max;
-                float f2 = (float) (width2 - (0.7071067811865476d * M5));
-                float f3 = (float) (M5 * 0.7071067811865475d);
-                canvas2 = canvas;
-                canvas2.drawLine(width2, height2, f2, height2 - f3, paint);
-                canvas2.drawLine(width2, height2, f2, height2 + f3, paint);
-            } else {
-                canvas2 = canvas;
-            }
+            x0fVar = this.k;
+            x0fVar.s();
         }
-        Drawable drawable = this.e;
-        if (drawable != null) {
-            drawable.setBounds(0, 0, getWidth(), getHeight());
-            this.e.setHotspotBounds(0, 0, getWidth(), getHeight());
-            this.e.draw(canvas2);
-        }
+        this.i = x0fVar;
+        return x0fVar;
     }
 
-    @Override
-    public void setBackgroundColor(int i) {
-        this.c.setColor(i);
-        invalidate();
+    public final void e() {
+        zx5.t(this.h);
     }
 
-    public void setColor(int i) {
-        this.d.setColor(i);
-        invalidate();
+    public final void f(char c) {
+        h(String.valueOf(c));
     }
 
-    public void setDrawBackground(boolean z) {
-        this.f = z;
-    }
-
-    public void setProgress(float f) {
-        this.b = f;
-        invalidate();
-    }
-
-    public void setRippleDrawable(Drawable drawable) {
-        this.e = drawable;
-        invalidate();
-    }
-
-    public void setTransformType(int i) {
-        this.h = i;
-        invalidate();
-    }
-
-    @Override
-    public final void updateColors() {
-        Paint paint = this.c;
-        try {
-            if (paint.getColor() == this.a) {
-                this.a = yle.v0(null, yle.J9, false);
-                int color = paint.getColor();
-                int i = this.a;
-                if (color != i) {
-                    paint.setColor(i);
-                    invalidate();
+    public final void g(zx5 zx5Var) {
+        if (!this.e) {
+            this.d = zx5Var;
+            this.e = true;
+            int i = zx5Var.b;
+            if (i == 2) {
+                this.o = ((w0f) zx5Var).e;
+                return;
+            } else if (i == 3 && ((v0f) zx5Var).m != null) {
+                i48 i48Var = this.b;
+                if (i48Var.size() < 0) {
+                    fl1 fl1Var = this.a;
+                    am5 am5Var = new am5();
+                    am5Var.b = fl1Var.f + fl1Var.e;
+                    am5Var.c = "Attributes incorrectly present on end tag";
+                    i48Var.add(am5Var);
+                    return;
                 }
+                return;
+            } else {
+                return;
             }
-        } catch (Exception e) {
-            ug4.g(e, true);
+        }
+        qf6.j("There is an unread token pending!");
+    }
+
+    public final void h(String str) {
+        if (this.f == null) {
+            this.f = str;
+            return;
+        }
+        StringBuilder sb = this.g;
+        if (sb.length() == 0) {
+            sb.append(this.f);
+        }
+        sb.append(str);
+    }
+
+    public final void i() {
+        g(this.n);
+    }
+
+    public final void j() {
+        g(this.m);
+    }
+
+    public final void k() {
+        x0f x0fVar = this.i;
+        if (x0fVar.g != null) {
+            x0fVar.A();
+        }
+        g(this.i);
+    }
+
+    public final void l(s3f s3fVar) {
+        i48 i48Var = this.b;
+        if (i48Var.size() < 0) {
+            fl1 fl1Var = this.a;
+            i48Var.add(new am5(fl1Var.f + fl1Var.e, "Unexpectedly reached end of file (EOF) in input state [%s]", new Object[]{s3fVar}));
         }
     }
 
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (!super.verifyDrawable(drawable)) {
-            Drawable drawable2 = this.e;
-            if (drawable2 == null || drawable != drawable2) {
-                return false;
-            }
+    public final void m(s3f s3fVar) {
+        i48 i48Var = this.b;
+        if (i48Var.size() < 0) {
+            fl1 fl1Var = this.a;
+            i48Var.add(new am5(fl1Var.f + fl1Var.e, "Unexpected character '%s' in input state [%s]", new Object[]{Character.valueOf(fl1Var.i()), s3fVar}));
+        }
+    }
+
+    public final boolean n() {
+        if (this.o != null && this.i.z().equalsIgnoreCase(this.o)) {
             return true;
         }
-        return true;
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+        return false;
     }
 }

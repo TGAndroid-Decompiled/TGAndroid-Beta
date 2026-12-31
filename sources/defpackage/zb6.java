@@ -1,96 +1,298 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PointF;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.LinearInterpolator;
-public class zb6 extends yh9 {
-    public final LinearInterpolator i;
-    public final DecelerateInterpolator j;
-    public final float k;
-    public int l;
-    public int m;
-    public final byte n;
-    public final float o;
-    public int p;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import org.telegram.ui.Components.Switch;
+public final class zb6 extends FrameLayout {
+    public final ac6 H;
+    public final ImageView a;
+    public final LinearLayout b;
+    public final ac c;
+    public final xo d;
+    public final ImageView e;
+    public final Switch f;
+    public final xg2 h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
+    public boolean w;
+    public int x;
+    public int y;
 
-    public zb6(Context context, int i) {
-        this.i = new LinearInterpolator();
-        this.j = new DecelerateInterpolator(1.5f);
-        this.l = 0;
-        this.m = 0;
-        this.o = 1.0f;
-        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
-        this.n = i;
+    public zb6(ac6 ac6Var, Context context) {
+        super(context);
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        float f;
+        float f2;
+        this.H = ac6Var;
+        setImportantForAccessibility(1);
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        int i7 = ave.g6;
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        bwe.s(imageView, i7, null, mode);
+        imageView.setVisibility(8);
+        if (rf6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        addView(imageView, g2i.d(24, 24.0f, i | 16, 20.0f, 0.0f, 20.0f, 0.0f));
+        ac acVar = new ac(context, (byte) 27);
+        this.c = acVar;
+        acVar.setLines(1);
+        acVar.setSingleLine(true);
+        acVar.setEllipsize(TextUtils.TruncateAt.END);
+        acVar.setTextSize(1, 16.0f);
+        int i8 = ave.A6;
+        bwe.X(acVar, i8, null);
+        if (rf6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        acVar.setGravity(i2);
+        acVar.setImportantForAccessibility(2);
+        xo xoVar = new xo(context, false, true, true);
+        this.d = xoVar;
+        xoVar.b(0.35f, 200L, t43.h);
+        xoVar.setTypeface(pm.o());
+        xoVar.setTextSize(pm.M(14.0f));
+        bwe.U(xoVar, i8, null);
+        xoVar.setImportantForAccessibility(2);
+        ImageView imageView2 = new ImageView(context);
+        this.e = imageView2;
+        imageView2.setVisibility(8);
+        bwe.s(imageView2, i8, null, mode);
+        imageView2.setImageResource(2131230875);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.b = linearLayout;
+        linearLayout.setOrientation(0);
+        if (rf6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        linearLayout.setGravity(i3);
+        if (rf6.a0) {
+            linearLayout.addView(imageView2, g2i.q(16, 16, 0.0f, 16, 0, 0, 6, 0));
+            linearLayout.addView(xoVar, g2i.q(-2, -2, 0.0f, 16, 0, 0, 6, 0));
+            linearLayout.addView(acVar, g2i.p(-2, -2, 1.0f, 16));
+        } else {
+            linearLayout.addView(acVar, g2i.p(-2, -2, 1.0f, 16));
+            linearLayout.addView(xoVar, g2i.q(-2, -2, 0.0f, 16, 6, 0, 0, 0));
+            linearLayout.addView(imageView2, g2i.q(16, 16, 0.0f, 16, 2, 0, 0, 0));
+        }
+        if (rf6.a0) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        addView(linearLayout, g2i.d(-1, -2.0f, i4 | 16, 64.0f, 0.0f, 8.0f, 0.0f));
+        Switch r3 = new Switch(context, null);
+        this.f = r3;
+        r3.setVisibility(8);
+        int i9 = ave.G6;
+        int i10 = ave.H6;
+        int i11 = ave.X5;
+        r3.d(i9, i10, i11, i11);
+        r3.setImportantForAccessibility(2);
+        if (rf6.a0) {
+            i5 = 3;
+        } else {
+            i5 = 5;
+        }
+        addView(r3, g2i.d(37, 50.0f, i5 | 16, 19.0f, 0.0f, 19.0f, 0.0f));
+        xg2 xg2Var = new xg2(21, null, context);
+        this.h = xg2Var;
+        xg2Var.b(ave.b7, ave.d7, ave.e7);
+        xg2Var.setDrawUnchecked(true);
+        xg2Var.a(true, false);
+        xg2Var.setDrawBackgroundAsArc(10);
+        xg2Var.setVisibility(8);
+        xg2Var.setImportantForAccessibility(2);
+        boolean z = rf6.a0;
+        if (z) {
+            i6 = 5;
+        } else {
+            i6 = 3;
+        }
+        int i12 = i6 | 16;
+        if (z) {
+            f = 0.0f;
+        } else {
+            f = 64.0f;
+        }
+        if (z) {
+            f2 = 64.0f;
+        } else {
+            f2 = 0.0f;
+        }
+        addView(xg2Var, g2i.d(21, 21.0f, i12, f, 0.0f, f2, 0.0f));
+        setFocusable(true);
+    }
+
+    public final int a(int r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zb6.a(int):int");
+    }
+
+    public final void b(boolean z, boolean z2) {
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        float f6;
+        if (this.s != z) {
+            this.s = z;
+            xg2 xg2Var = this.h;
+            Switch r1 = this.f;
+            LinearLayout linearLayout = this.b;
+            float f7 = 1.0f;
+            ImageView imageView = this.a;
+            if (z2) {
+                ViewPropertyAnimator animate = imageView.animate();
+                if (z) {
+                    f4 = 0.5f;
+                } else {
+                    f4 = 1.0f;
+                }
+                animate.alpha(f4).setDuration(220L).start();
+                ViewPropertyAnimator animate2 = linearLayout.animate();
+                if (z) {
+                    f5 = 0.5f;
+                } else {
+                    f5 = 1.0f;
+                }
+                animate2.alpha(f5).setDuration(220L).start();
+                ViewPropertyAnimator animate3 = r1.animate();
+                if (z) {
+                    f6 = 0.5f;
+                } else {
+                    f6 = 1.0f;
+                }
+                animate3.alpha(f6).setDuration(220L).start();
+                ViewPropertyAnimator animate4 = xg2Var.animate();
+                if (z) {
+                    f7 = 0.5f;
+                }
+                qp8.t(animate4, f7, 220L);
+            } else {
+                if (z) {
+                    f = 0.5f;
+                } else {
+                    f = 1.0f;
+                }
+                imageView.setAlpha(f);
+                if (z) {
+                    f2 = 0.5f;
+                } else {
+                    f2 = 1.0f;
+                }
+                linearLayout.setAlpha(f2);
+                if (z) {
+                    f3 = 0.5f;
+                } else {
+                    f3 = 1.0f;
+                }
+                r1.setAlpha(f3);
+                if (z) {
+                    f7 = 0.5f;
+                }
+                xg2Var.setAlpha(f7);
+            }
+            setEnabled(!z);
+        }
+    }
+
+    public final void c(ub6 ub6Var, boolean z) {
+        int d = a3i.d(true);
+        int i = ub6Var.e;
+        this.x = a(d & i);
+        this.y = a(i);
+        boolean z2 = false;
+        String format = String.format("%d/%d", Integer.valueOf(this.x), Integer.valueOf(this.y));
+        if (z && !rf6.a0) {
+            z2 = true;
+        }
+        this.d.c(format, z2, true);
     }
 
     @Override
-    public final PointF a(int i) {
-        nh9 nh9Var = this.c;
-        if (nh9Var instanceof xb6) {
-            return ((xb6) nh9Var).D0(i);
-        }
-        return null;
-    }
-
-    @Override
-    public final void d(int i, int i2, xh9 xh9Var) {
-        if (this.b.y.r() == 0) {
-            h();
-            return;
-        }
-        int i3 = this.l;
-        int i4 = i3 - i;
-        int i5 = 0;
-        if (i3 * i4 <= 0) {
-            i4 = 0;
-        }
-        this.l = i4;
-        int i6 = this.m;
-        int i7 = i6 - i2;
-        if (i6 * i7 > 0) {
-            i5 = i7;
-        }
-        this.m = i5;
-        if (i4 == 0 && i5 == 0) {
-            PointF a = a(this.a);
-            if (a != null && (a.x != 0.0f || a.y != 0.0f)) {
-                yh9.b(a);
-                this.l = (int) (a.x * 10000.0f);
-                this.m = (int) (a.y * 10000.0f);
-                xh9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
+    public final void onDraw(Canvas canvas) {
+        int i;
+        super.onDraw(canvas);
+        boolean z = rf6.a0;
+        boolean z2 = this.r;
+        ac acVar = this.c;
+        if (z) {
+            if (z2) {
+                float M = pm.M(75.0f);
+                canvas.drawRect(M - pm.M(0.66f), (getMeasuredHeight() - pm.M(20.0f)) / 2.0f, M, (pm.M(20.0f) + getMeasuredHeight()) / 2.0f, ave.h0);
+            }
+            if (this.n) {
+                int measuredWidth = getMeasuredWidth() - pm.M(64.0f);
+                if (acVar.getTranslationX() < 0.0f) {
+                    i = pm.M(-32.0f);
+                } else {
+                    i = 0;
+                }
+                canvas.drawLine(measuredWidth + i, getMeasuredHeight() - 1, 0.0f, getMeasuredHeight() - 1, ave.h0);
                 return;
             }
-            xh9Var.d = this.a;
-            h();
+            return;
+        }
+        if (z2) {
+            float measuredWidth2 = getMeasuredWidth() - pm.M(75.0f);
+            canvas.drawRect(measuredWidth2 - pm.M(0.66f), (getMeasuredHeight() - pm.M(20.0f)) / 2.0f, measuredWidth2, (pm.M(20.0f) + getMeasuredHeight()) / 2.0f, ave.h0);
+        }
+        if (this.n) {
+            canvas.drawLine(acVar.getTranslationX() + pm.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, ave.h0);
         }
     }
 
     @Override
-    public final void f() {
-        this.m = 0;
-        this.l = 0;
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        CharSequence charSequence;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        xg2 xg2Var = this.h;
+        if (xg2Var.getVisibility() == 0) {
+            charSequence = "android.widget.CheckBox";
+        } else {
+            charSequence = "android.widget.Switch";
+        }
+        accessibilityNodeInfo.setClassName(charSequence);
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setEnabled(true);
+        if (xg2Var.getVisibility() == 0) {
+            accessibilityNodeInfo.setChecked(xg2Var.a.q);
+        } else {
+            accessibilityNodeInfo.setChecked(this.f.h);
+        }
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.c.getText());
+        if (this.w) {
+            sb.append('\n');
+            sb.append(rf6.a0("Of", null, 2131747361, Integer.valueOf(this.x), Integer.valueOf(this.y)));
+        }
+        accessibilityNodeInfo.setContentDescription(sb);
     }
 
     @Override
-    public final void g(android.view.View r8, defpackage.xh9 r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zb6.g(android.view.View, xh9):void");
-    }
-
-    @Override
-    public void e() {
-    }
-
-    public void i() {
-    }
-
-    public zb6(Context context, int i, float f) {
-        this.i = new LinearInterpolator();
-        this.j = new DecelerateInterpolator(1.5f);
-        this.l = 0;
-        this.m = 0;
-        this.o = f;
-        this.k = (25.0f / context.getResources().getDisplayMetrics().densityDpi) * f;
-        this.n = i;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pm.M(50.0f), 1073741824));
     }
 }

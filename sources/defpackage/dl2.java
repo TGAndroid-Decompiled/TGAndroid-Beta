@@ -1,114 +1,73 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class dl2 extends Drawable {
-    public final Drawable a;
-    private Path b;
-    public final RectF c;
-    public final RectF d;
-    public boolean e;
-    public final float[] f;
+import java.io.IOException;
+public abstract class dl2 {
+    public int a;
+    public vg0 b;
 
-    public dl2(Drawable drawable) {
-        wo woVar = new wo(this, (byte) 3);
-        this.c = new RectF();
-        this.d = new RectF();
-        this.e = false;
-        this.f = new float[8];
-        Drawable drawable2 = this.a;
-        if (drawable2 != null) {
-            drawable2.setCallback(null);
-        }
-        this.a = drawable;
-        if (drawable != null) {
-            drawable.setBounds(getBounds());
-            this.a.setCallback(woVar);
-        }
-    }
+    public abstract void a(int i);
 
-    public final void a() {
-        if (!this.e) {
-            return;
-        }
-        Path path = this.b;
-        if (path == null) {
-            this.b = new Path();
-        } else {
-            path.rewind();
-        }
-        Rect bounds = getBounds();
-        RectF rectF = this.c;
-        rectF.set(bounds);
-        float f = rectF.left;
-        RectF rectF2 = this.d;
-        rectF.left = f + rectF2.left;
-        rectF.top += rectF2.top;
-        rectF.right -= rectF2.right;
-        rectF.bottom -= rectF2.bottom;
-        this.b.addRoundRect(rectF, this.f, Path.Direction.CW);
-    }
+    public abstract int b();
 
-    @Override
-    public final void draw(Canvas canvas) {
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            drawable.setBounds(getBounds());
-            if (!this.e) {
-                canvas.save();
-                canvas.clipRect(getBounds());
-                drawable.draw(canvas);
-                canvas.restore();
+    public abstract boolean c();
+
+    public abstract void d(int i);
+
+    public abstract int e(int i);
+
+    public abstract boolean f();
+
+    public abstract v61 g();
+
+    public abstract double h();
+
+    public abstract int i();
+
+    public abstract int j();
+
+    public abstract long k();
+
+    public abstract float l();
+
+    public abstract int m();
+
+    public abstract long n();
+
+    public abstract int o();
+
+    public abstract long p();
+
+    public abstract int q();
+
+    public abstract long r();
+
+    public abstract String s();
+
+    public abstract String t();
+
+    public abstract int u();
+
+    public abstract int v();
+
+    public abstract long w();
+
+    public abstract boolean x(int i);
+
+    public final void y() {
+        int u;
+        do {
+            u = u();
+            if (u != 0) {
+                int i = this.a;
+                if (i < 100) {
+                    this.a = i + 1;
+                    this.a--;
+                } else {
+                    throw new IOException("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
+                }
+            } else {
                 return;
             }
-            canvas.save();
-            a();
-            canvas.clipPath(this.b);
-            drawable.draw(canvas);
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            return drawable.getIntrinsicHeight();
-        }
-        return super.getIntrinsicHeight();
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            return drawable.getIntrinsicWidth();
-        }
-        return super.getIntrinsicWidth();
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            drawable.setAlpha(i);
-        }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            drawable.setColorFilter(colorFilter);
-        }
+        } while (x(u));
     }
 }

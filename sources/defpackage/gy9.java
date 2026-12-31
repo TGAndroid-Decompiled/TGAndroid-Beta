@@ -1,12 +1,20 @@
 package defpackage;
-public final class gy9 extends qe0 {
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
+public interface gy9 {
+    mx4 a();
 
-    public gy9(boolean r8, boolean r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gy9.<init>(boolean, boolean):void");
-    }
+    void b(Object obj, Object obj2);
+
+    void c(Object obj);
+
+    void d(Object obj, tm6 tm6Var);
+
+    boolean e(Object obj);
+
+    boolean f(mx4 mx4Var, mx4 mx4Var2);
+
+    int g(mx4 mx4Var);
+
+    int h(mx4 mx4Var);
+
+    void i(Object obj, vg0 vg0Var, m94 m94Var);
 }

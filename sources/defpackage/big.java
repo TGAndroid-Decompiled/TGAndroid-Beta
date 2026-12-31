@@ -1,42 +1,45 @@
 package defpackage;
-public final class big implements ci1 {
-    public final w2g a;
 
-    public big(w2g w2gVar) {
-        this.a = w2gVar;
+import j$.util.Objects;
+public final class big extends zhg {
+    public static final big w = new big(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient boolean s;
+
+    public big(int i, Object[] objArr) {
+        super((byte) 1);
+        this.r = objArr;
+        this.s = i;
     }
 
     @Override
-    public final void a(nkg nkgVar) {
-        ryh.i(nkgVar, "channel must not be null");
+    public final Object get(int i) {
+        kfi.a(i, this.s ? 1 : 0);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
     @Override
-    public final void b(nkg nkgVar) {
-        ryh.i(nkgVar, "channel must not be null");
+    public final int l(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        boolean z = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, z ? 1 : 0);
+        return z ? 1 : 0;
     }
 
     @Override
-    public final void c(nkg nkgVar) {
-        ryh.i(nkgVar, "channel must not be null");
+    public final int m() {
+        return this.s ? 1 : 0;
     }
 
     @Override
-    public final void d(nkg nkgVar) {
-        ryh.i(nkgVar, "channel must not be null");
+    public final Object[] o() {
+        return this.r;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && big.class == obj.getClass() && this.a == ((big) obj).a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override
+    public final int size() {
+        return this.s ? 1 : 0;
     }
 }

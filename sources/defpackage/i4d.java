@@ -2,25 +2,46 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class i4d extends f4d {
-    public int x;
-    public int y;
+import org.telegram.tgnet.TLObject;
+public final class i4d extends a2d {
+    public tyb call;
+    private int flags;
+    public boolean live_story;
+    public bnc peer;
 
     @Override
     public final String getName() {
-        return "videoMessageTrackEventDataPipMove";
+        return "updateGroupCall";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.x = inputSerializedData.readInt32(z);
-        this.y = inputSerializedData.readInt32(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.live_story = TLObject.hasFlag(readInt32, 4);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.call = tyb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-789430660);
-        outputSerializedData.writeInt32(this.x);
-        outputSerializedData.writeInt32(this.y);
+        boolean z;
+        outputSerializedData.writeInt32(-1658710304);
+        int flag = TLObject.setFlag(this.flags, 4, this.live_story);
+        this.flags = flag;
+        if (this.peer != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag2 = TLObject.setFlag(flag, 2, z);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.peer.serializeToStream(outputSerializedData);
+        }
+        this.call.serializeToStream(outputSerializedData);
     }
 }

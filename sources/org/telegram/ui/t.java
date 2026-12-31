@@ -15,16 +15,16 @@ public final class t extends AnimatorListenerAdapter {
         u uVar = this.a;
         PhotoViewer photoViewer = uVar.c;
         photoViewer.p4 = (byte) 0;
-        photoViewer.I0();
+        photoViewer.H0();
         photoViewer.P0.setAlpha(255);
         photoViewer.i0.invalidate();
         photoViewer.T0.setTranslationY(0.0f);
         if (photoViewer.v4) {
-            photoViewer.H0(uVar.b.intValue());
+            photoViewer.F0(uVar.b.intValue());
         }
-        fn8 fn8Var = uVar.a;
-        if (fn8Var != null) {
-            fn8Var.e();
+        ki8 ki8Var = uVar.a;
+        if (ki8Var != null) {
+            ki8Var.e();
         }
     }
 }

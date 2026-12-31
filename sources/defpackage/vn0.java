@@ -1,119 +1,77 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.WeakHashMap;
-public final class vn0 implements View.OnAttachStateChangeListener {
+import android.os.Bundle;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PrivacyControlActivity;
+public final class vn0 implements Runnable {
     public final byte a;
-    public final Object b;
-    public final Object c;
+    public final int b;
+    public final long c;
 
-    public vn0(Object obj, Object obj2, byte b) {
+    public vn0(int i, long j, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = obj2;
+        this.b = i;
+        this.c = j;
     }
 
     @Override
-    public final void onViewAttachedToWindow(View view) {
+    public final void run() {
         byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
+        long j = this.c;
+        int i = this.b;
         switch (b) {
             case 0:
-                tn0 tn0Var = (tn0) obj;
-                if (tn0Var != null) {
-                    tn0Var.d.add((xn0) obj2);
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    T.presentFragment(wu1.qa(i, j));
                     return;
                 }
                 return;
             case 1:
-                mie mieVar = (mie) obj2;
-                mieVar.k = nn.update(mieVar.l, (View) obj, mieVar.k, mieVar.b);
+                hba.B(i).q0(fba.d("/privacy", this.c, null, null, null, false, null, null, null, true, 0, 0, null, false));
                 return;
-            default:
-                aqf aqfVar = (aqf) obj2;
-                zpf zpfVar = aqfVar.m;
-                if (zpfVar != null) {
-                    zpfVar.setPaused(!aqfVar.n);
+            case 2:
+                try {
+                    SQLitePreparedStatement executeFast = wi7.c0(i).b.executeFast("REPLACE INTO search_recent VALUES(?, ?)");
+                    executeFast.requery();
+                    executeFast.bindLong(1, j);
+                    executeFast.bindInteger(2, (int) (System.currentTimeMillis() / 1000));
+                    executeFast.step();
+                    executeFast.dispose();
+                    return;
+                } catch (Exception e) {
+                    qe4.g(e, true);
+                    return;
                 }
-                aqfVar.a.isAttachedToWindow();
-                int i = aqfVar.v0;
-                if (-1 != i) {
-                    if (i >= 0) {
-                        ex7.f(i).n(aqfVar.x0, 70);
+            default:
+                e T2 = LaunchActivity.T();
+                if (T2 != null) {
+                    if (j >= 0) {
+                        T2.presentFragment(new PrivacyControlActivity(10, false));
+                        return;
                     }
-                    aqfVar.v0 = -1;
+                    long j2 = -j;
+                    if (gd2.V(gg7.w1(i).O0(Long.valueOf(j2)))) {
+                        T2.presentFragment(new qo8(j2));
+                        return;
+                    }
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("chat_id", j2);
+                    bundle.putInt("type", 3);
+                    ig2 ig2Var = new ig2(bundle);
+                    ig2Var.J0(gg7.w1(i).P0(j2));
+                    T2.presentFragment(ig2Var);
                     return;
                 }
                 return;
         }
     }
 
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                xn0 xn0Var = (xn0) obj2;
-                tn0 tn0Var = (tn0) obj;
-                if (tn0Var != null) {
-                    ArrayList arrayList = tn0Var.d;
-                    arrayList.remove(xn0Var);
-                    if (tn0Var.e.isEmpty() && arrayList.isEmpty()) {
-                        tn0Var.n.a();
-                    }
-                }
-                xn0Var.n = null;
-                Paint paint = xn0Var.h;
-                xn0Var.o = null;
-                paint.setShader(null);
-                return;
-            case 1:
-                nn.release((View) obj, ((mie) obj2).k);
-                return;
-            default:
-                aqf aqfVar = (aqf) obj2;
-                xh2 xh2Var = aqfVar.a;
-                aqfVar.o();
-                aqfVar.M = false;
-                aqfVar.N = 0L;
-                aqfVar.s();
-                sza szaVar = aqfVar.Z;
-                if (szaVar != null) {
-                    szaVar.d();
-                    aqfVar.Z = null;
-                }
-                aqfVar.a0 = 1.0f;
-                xh2Var.invalidate();
-                if (xh2Var.getParent() instanceof View) {
-                    ((View) xh2Var.getParent()).invalidate();
-                }
-                aqfVar.t();
-                ksf ksfVar = aqfVar.k;
-                WeakHashMap weakHashMap = ksfVar.e;
-                weakHashMap.remove((xh2) obj);
-                if (weakHashMap.isEmpty()) {
-                    ksfVar.a();
-                }
-                xh2Var.isAttachedToWindow();
-                int i = aqfVar.v0;
-                if (-1 != i) {
-                    if (i >= 0) {
-                        ex7.f(i).n(aqfVar.x0, 70);
-                    }
-                    aqfVar.v0 = -1;
-                }
-                zpf zpfVar = aqfVar.m;
-                if (zpfVar != null) {
-                    zpfVar.setPaused(true);
-                }
-                aqfVar.l.stop();
-                aqfVar.H = false;
-                return;
-        }
+    public vn0(long j, int i, byte b) {
+        this.a = b;
+        this.c = j;
+        this.b = i;
     }
 }

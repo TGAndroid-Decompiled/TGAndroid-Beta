@@ -1,4 +1,18 @@
 package defpackage;
-public abstract class jig {
-    public static final oia[] a = new oia[0];
+
+import android.os.Process;
+public final class jig extends Thread {
+    @Override
+    public final void run() {
+        Process.setThreadPriority(19);
+        synchronized (this) {
+            while (true) {
+                try {
+                    wait();
+                } catch (InterruptedException unused) {
+                    return;
+                }
+            }
+        }
+    }
 }

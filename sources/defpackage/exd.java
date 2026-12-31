@@ -1,27 +1,38 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class exd extends TLMethod {
-    public int filter_id;
-    public c3c max_position;
+    public long hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (i != -842824308) {
+            if (i != 471437699) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.wallpapers = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (mfd) TLObject.TLdeserialize("account.WallPapers", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "feed.readFeed";
+        return "account.getWallPapers";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1271479809);
-        outputSerializedData.writeInt32(this.filter_id);
-        this.max_position.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(127302966);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

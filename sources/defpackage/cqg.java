@@ -1,17 +1,23 @@
 package defpackage;
-public final class cqg implements s08 {
-    public static final cqg a = new Object();
 
-    static {
-        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)), 4)));
+import android.content.pm.PackageInfo;
+import java.io.DataOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+public abstract class cqg {
+    public static final fk7 a = new fk7((byte) 25);
+
+    public static void a(PackageInfo packageInfo, File file) {
+        try {
+            DataOutputStream dataOutputStream = new DataOutputStream(new FileOutputStream(new File(file, "profileinstaller_profileWrittenFor_lastUpdateTime.dat")));
+            dataOutputStream.writeLong(packageInfo.lastUpdateTime);
+            dataOutputStream.close();
+        } catch (IOException unused) {
+        }
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static void b(android.content.Context r18, java.util.concurrent.Executor r19, defpackage.oz8 r20, boolean r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cqg.b(android.content.Context, java.util.concurrent.Executor, oz8, boolean):void");
     }
 }

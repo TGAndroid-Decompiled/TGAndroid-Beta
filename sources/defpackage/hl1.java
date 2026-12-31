@@ -1,3 +1,17 @@
 package defpackage;
-public interface hl1 extends mn7 {
+
+import java.nio.charset.Charset;
+public abstract class hl1 {
+    public static final Charset a;
+
+    static {
+        Charset forName = Charset.forName("UTF-8");
+        forName.getClass();
+        a = forName;
+        Charset.forName("UTF-16").getClass();
+        Charset.forName("UTF-16BE").getClass();
+        Charset.forName("UTF-16LE").getClass();
+        Charset.forName("US-ASCII").getClass();
+        Charset.forName("ISO-8859-1").getClass();
+    }
 }

@@ -2,22 +2,40 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class old extends mld {
-    public int count;
+import org.telegram.tgnet.TLObject;
+public final class old extends TLObject {
+    private int flags;
+    public String result;
 
     @Override
     public final String getName() {
-        return "users.savedMusicNotModified";
+        return "messages.botWidgetQueryAnswer";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.count = inputSerializedData.readInt32(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.result = inputSerializedData.readString(z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-477656412);
-        outputSerializedData.writeInt32(this.count);
+        boolean z;
+        outputSerializedData.writeInt32(-1783156701);
+        int i = this.flags;
+        if (this.result != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.result);
+        }
     }
 }

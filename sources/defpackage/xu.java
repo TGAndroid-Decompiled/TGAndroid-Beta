@@ -1,52 +1,44 @@
 package defpackage;
 
-import android.content.Context;
-import android.net.Uri;
+import java.util.HashMap;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.l;
 public final class xu implements RequestDelegate {
     public final byte a = 1;
-    public final int b;
-    public final boolean c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
+    public final long b;
+    public final int c;
+    public final ss7 d;
 
-    public xu(e21 e21Var, ze[] zeVarArr, int i, Uri uri, Context context, boolean z) {
-        this.d = e21Var;
-        this.e = zeVarArr;
-        this.b = i;
-        this.f = uri;
-        this.g = context;
-        this.c = z;
+    public xu(gg7 gg7Var, long j, int i) {
+        this.d = gg7Var;
+        this.b = j;
+        this.c = i;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run(TLObject tLObject, jxb jxbVar) {
         byte b = this.a;
-        Object obj = this.g;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
+        ss7 ss7Var = this.d;
         switch (b) {
             case 0:
-                nm.h3(new ru((l) obj4, tLObject, this.b, (d5d) obj3, (dc7) obj2, this.c, (String) obj));
+                pm.h3(new bb7((l) ss7Var, tLObject, this.c, this.b, (byte) 2));
                 return;
             default:
-                nm.h3(new ru((e21) obj4, (ze[]) obj3, tLObject, this.b, (Uri) obj2, (Context) obj, this.c));
+                gg7 gg7Var = (gg7) ss7Var;
+                HashMap hashMap = gg7Var.q5;
+                hashMap.remove(this.b + "_" + this.c);
+                if (jxbVar == null && tLObject != null) {
+                    gg7Var.d4((g8d) tLObject, false);
+                    return;
+                }
                 return;
         }
     }
 
-    public xu(l lVar, int i, d5d d5dVar, dc7 dc7Var, boolean z, String str) {
+    public xu(l lVar, int i, long j) {
         this.d = lVar;
-        this.b = i;
-        this.e = d5dVar;
-        this.f = dc7Var;
-        this.c = z;
-        this.g = str;
+        this.c = i;
+        this.b = j;
     }
 }

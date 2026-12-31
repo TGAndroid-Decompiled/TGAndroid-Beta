@@ -1,35 +1,55 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class z04 extends pmh {
-    public final zk a;
+import android.text.InputFilter;
+import android.widget.TextView;
+public final class z04 extends xvh {
+    public final y04 a;
 
-    public z04(zk zkVar) {
-        this.a = zkVar;
+    public z04(TextView textView) {
+        this.a = new y04(textView);
     }
 
     @Override
-    public final void a(Throwable th) {
-        ((d14) this.a.b).d(th);
+    public final InputFilter[] a(InputFilter[] inputFilterArr) {
+        boolean z;
+        if (mz3.j != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (!z) {
+            return inputFilterArr;
+        }
+        return this.a.a(inputFilterArr);
     }
 
     @Override
-    public final void b(zia ziaVar) {
-        zk zkVar = this.a;
-        zkVar.c = ziaVar;
-        zkVar.a = new ey3((zia) zkVar.c, new fm5((byte) 20), ((d14) zkVar.b).h);
-        d14 d14Var = (d14) zkVar.b;
-        ArrayList arrayList = new ArrayList();
-        d14Var.a.writeLock().lock();
-        try {
-            d14Var.c = (byte) 1;
-            arrayList.addAll(d14Var.b);
-            d14Var.b.clear();
-            d14Var.a.writeLock().unlock();
-            d14Var.d.post(new b14(arrayList, d14Var.c, null));
-        } catch (Throwable th) {
-            d14Var.a.writeLock().unlock();
-            throw th;
+    public final void b(boolean z) {
+        boolean z2;
+        if (mz3.j != null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (!z2) {
+            return;
+        }
+        this.a.b(z);
+    }
+
+    @Override
+    public final void c(boolean z) {
+        boolean z2;
+        if (mz3.j != null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        y04 y04Var = this.a;
+        if (!z2) {
+            y04Var.c = z;
+        } else {
+            y04Var.c(z);
         }
     }
 }

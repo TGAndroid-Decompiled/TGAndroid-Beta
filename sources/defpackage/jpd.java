@@ -1,25 +1,12 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class jpd extends TLMethod {
-    public o3c settings;
-
+import org.telegram.tgnet.Vector;
+public final class jpd extends hpd {
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return o3c.a(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "account.setGlobalPrivacySettings";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(517647042);
-        this.settings.serializeToStream(outputSerializedData);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.set = rzc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.packs = Vector.deserialize(inputSerializedData, new zgc((byte) 16), z);
+        this.documents = Vector.deserialize(inputSerializedData, new une((byte) 9), z);
     }
 }

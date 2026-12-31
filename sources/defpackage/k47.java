@@ -1,32 +1,27 @@
 package defpackage;
+public final class k47 implements Runnable {
+    public final byte a;
+    public final i47 b;
 
-import java.util.List;
-public final class k47 {
-    public final fv5 a;
-    public final int b;
-    public final long c;
-
-    public k47(List list, int i, long j) {
-        this.a = fv5.q(list);
-        this.b = i;
-        this.c = j;
+    public k47(i47 i47Var, byte b) {
+        this.a = b;
+        this.b = i47Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        i47 i47Var = this.b;
+        switch (b) {
+            case 0:
+                i47Var.e();
+                return;
+            case 1:
+                i47.l(i47Var.q, true, true);
+                return;
+            default:
+                i47Var.e();
+                return;
         }
-        if (!(obj instanceof k47)) {
-            return false;
-        }
-        k47 k47Var = (k47) obj;
-        if (this.a.equals(k47Var.a) && this.b == k47Var.b && this.c == k47Var.c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return yuh.b(this.c) + (((this.a.hashCode() * 31) + this.b) * 31);
     }
 }

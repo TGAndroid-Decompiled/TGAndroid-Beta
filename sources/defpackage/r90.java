@@ -1,24 +1,17 @@
 package defpackage;
-public final class r90 {
-    public short a;
-    public short b;
-    public float c;
-    public long d;
-    public long e;
-    public long f;
-    public float g;
-    public int h;
+public final class r90 implements lw7 {
+    public static final r90 a = new Object();
+    public static final hd4 b = hd4.c("eventType");
+    public static final hd4 c = hd4.c("sessionData");
+    public static final hd4 d = hd4.c("applicationInfo");
 
-    public final float a(long j) {
-        long j2 = this.d;
-        if (j < j2) {
-            return 0.0f;
-        }
-        long j3 = this.f;
-        if (j3 >= 0 && j >= j3) {
-            float f = this.g;
-            return (ve6.b(((float) (j - j3)) / this.h, 0.0f, 1.0f) * f) + (1.0f - f);
-        }
-        return ve6.b(((float) (j - j2)) / this.a, 0.0f, 1.0f) * 0.5f;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        mda mdaVar = (mda) obj;
+        mw7 mw7Var = (mw7) obj2;
+        mdaVar.getClass();
+        mw7Var.a(b, p64.SESSION_START);
+        mw7Var.a(c, mdaVar.a);
+        mw7Var.a(d, mdaVar.b);
     }
 }

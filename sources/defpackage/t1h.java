@@ -1,17 +1,10 @@
 package defpackage;
-public final class t1h implements s08 {
-    public static final t1h a = new Object();
 
-    static {
-        zkg.l(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, new cpg(1)), 2)), 3)), 4)), 5)));
-    }
-
+import java.util.concurrent.TimeoutException;
+public final class t1h extends TimeoutException {
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final synchronized Throwable fillInStackTrace() {
+        setStackTrace(new StackTraceElement[0]);
+        return this;
     }
 }

@@ -1,70 +1,63 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.e;
-public final class ipa implements View.OnClickListener {
-    public final byte a;
-    public final nsa b;
+import java.util.ArrayList;
+public abstract class ipa extends ac9 {
+    public boolean m;
+    public boolean n;
 
-    public ipa(nsa nsaVar, byte b) {
-        this.a = b;
-        this.b = nsaVar;
+    public ipa() {
+        this.a = null;
+        this.b = new ArrayList();
+        this.c = (short) 120;
+        this.d = (short) 120;
+        this.e = (short) 250;
+        this.f = (short) 250;
+        this.g = (short) 250;
+        this.l = (short) 0;
+        this.m = true;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        nsa nsaVar = this.b;
-        switch (b) {
-            case 0:
-                nsaVar.E(true);
-                return;
-            case 1:
-                if (nsaVar.h0.getAlpha() >= 0.1f) {
-                    eqa eqaVar = nsaVar.O;
-                    if (eqaVar != null && eqaVar.h()) {
-                        eqaVar.j();
-                    }
-                    gqa gqaVar = nsaVar.P;
-                    if (gqaVar != null && gqaVar.f) {
-                        nsaVar.x1(true);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 2:
-                e eVar = nsaVar.k1;
-                eVar.getMessagesController().d4.edit().putBoolean("story_keep", true).apply();
-                rlb.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
-                return;
-            case 3:
-                int closestTab = nsaVar.getClosestTab();
-                h16 K = h16.K(nsaVar.k1, view);
-                K.Q = false;
-                if (nsaVar.M(closestTab, new hj8(K, (byte) 18))) {
-                    if (closestTab != 13 && closestTab != 11) {
-                        K.q0 = true;
-                    } else {
-                        K.d0(0.0f, -nm.M(52.0f));
-                    }
-                    K.s = (short) 0;
-                    K.c0();
-                    return;
-                }
-                return;
-            default:
-                nva nvaVar = nsaVar.h;
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = nvaVar.b;
-                if (actionBarPopupWindow$ActionBarPopupWindowLayout != null) {
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.d();
-                }
-                if (nsaVar.M(nsaVar.getClosestTab(), new mqa(nsaVar))) {
-                    nvaVar.V(null, null);
-                    return;
-                }
-                return;
+    public boolean a(rc9 rc9Var, n59 n59Var, n59 n59Var2) {
+        int i;
+        int i2;
+        if (n59Var != null && ((i = n59Var.b) != (i2 = n59Var2.b) || n59Var.c != n59Var2.c || this.n)) {
+            return r(rc9Var, n59Var, i, n59Var.c, i2, n59Var2.c);
         }
+        p(rc9Var);
+        return true;
+    }
+
+    public abstract void p(rc9 rc9Var);
+
+    public abstract boolean q(rc9 rc9Var, rc9 rc9Var2, n59 n59Var, int i, int i2, int i3, int i4);
+
+    public abstract boolean r(rc9 rc9Var, n59 n59Var, int i, int i2, int i3, int i4);
+
+    public abstract void s(rc9 rc9Var, n59 n59Var);
+
+    public boolean t(rc9 rc9Var) {
+        if (this.m && !rc9Var.h()) {
+            return false;
+        }
+        return true;
+    }
+
+    public final void u(rc9 rc9Var) {
+        w(rc9Var);
+        d(rc9Var);
+    }
+
+    public final void v(rc9 rc9Var) {
+        x(rc9Var);
+        d(rc9Var);
+    }
+
+    public abstract void y();
+
+    public void w(rc9 rc9Var) {
+    }
+
+    public void x(rc9 rc9Var) {
     }
 }

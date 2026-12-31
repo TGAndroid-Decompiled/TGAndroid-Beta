@@ -1,19 +1,18 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-public final class qf9 extends u6f {
-    public static final int b = 0;
-
-    static {
-        u6f.h(new u6f());
-    }
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class qf9 extends FrameLayout {
+    public View a;
+    public TextView b;
 
     @Override
-    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
-        lp4 lp4Var = new lp4(context, null);
-        lp4Var.setViewType(16);
-        lp4Var.setMinimumHeight(nm.M(48.0f));
-        return lp4Var;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(80.0f), 1073741824));
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

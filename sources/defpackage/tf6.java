@@ -1,127 +1,52 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class tf6 extends Drawable {
-    public static final float[][] h = {new float[]{7.0f, 9.5f, 10.25f}, new float[]{12.0f, 17.0f, 10.25f}, new float[]{7.0f, 13.0f, 13.75f}, new float[]{15.5f, 17.0f, 13.75f}};
-    public final Paint a;
-    public final Paint b;
-    public final RectF c;
-    public float d;
-    public boolean e;
-    public ValueAnimator f;
-    public int g;
+import android.os.Build;
+import java.util.Locale;
+public final class tf6 {
+    public static final tf6 b = a(new Locale[0]);
+    public final vf6 a;
 
-    public tf6(boolean z) {
-        float f;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        this.c = new RectF();
-        this.g = 255;
-        this.e = z;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        this.d = f;
-        paint.setColor(-1);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        Paint.Cap cap = Paint.Cap.ROUND;
-        paint.setStrokeCap(cap);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint2.setStyle(style);
-        paint2.setStrokeCap(cap);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public tf6(vf6 vf6Var) {
+        this.a = vf6Var;
     }
 
-    public final void a(boolean z, boolean z2) {
-        long j;
-        float f;
-        float f2 = 0.0f;
-        if (this.e == z) {
-            if (this.f == null) {
-                float f3 = this.d;
-                if (z) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
-                }
-                if (f3 == f) {
-                    return;
-                }
-            } else {
-                return;
+    public static tf6 a(Locale... localeArr) {
+        if (Build.VERSION.SDK_INT >= 24) {
+            return new tf6(new wf6(ej0.e(localeArr)));
+        }
+        return new tf6(new uf6(localeArr));
+    }
+
+    public static tf6 b(String str) {
+        if (str != null && !str.isEmpty()) {
+            String[] split = str.split(",", -1);
+            int length = split.length;
+            Locale[] localeArr = new Locale[length];
+            for (int i = 0; i < length; i++) {
+                String str2 = split[i];
+                int i2 = sf6.a;
+                localeArr[i] = Locale.forLanguageTag(str2);
             }
+            return a(localeArr);
         }
-        this.e = z;
-        ValueAnimator valueAnimator = this.f;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.f = null;
-        }
-        if (!z2) {
-            if (z) {
-                f2 = 1.0f;
+        return b;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof tf6) {
+            if (this.a.equals(((tf6) obj).a)) {
+                return true;
             }
-            this.d = f2;
-            invalidateSelf();
-            return;
+            return false;
         }
-        float f4 = this.d;
-        if (z) {
-            f2 = 1.0f;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f4, f2);
-        this.f = ofFloat;
-        if (z) {
-            j = 420;
-        } else {
-            j = 340;
-        }
-        ofFloat.setDuration(j);
-        this.f.setInterpolator(i63.h);
-        this.f.addUpdateListener(new na6(this, (byte) 1));
-        this.f.start();
+        return false;
     }
 
-    @Override
-    public final void draw(android.graphics.Canvas r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tf6.draw(android.graphics.Canvas):void");
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return nm.M(24.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return nm.M(24.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.g = i;
-        invalidateSelf();
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-        invalidateSelf();
+    public final String toString() {
+        return this.a.toString();
     }
 }

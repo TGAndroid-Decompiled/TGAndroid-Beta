@@ -1,5 +1,32 @@
 package defpackage;
 
-import android.graphics.drawable.BitmapDrawable;
-public final class gu5 extends BitmapDrawable {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.s;
+public final class gu5 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final s b;
+
+    public gu5(s sVar, byte b) {
+        this.a = b;
+        this.b = sVar;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        s sVar = this.b;
+        switch (b) {
+            case 0:
+                sVar.postDelayed(new bu5(sVar, (byte) 2), 1500L);
+                return;
+            default:
+                if (animator == sVar.i0) {
+                    sVar.v();
+                    sVar.setVisibility(4);
+                    return;
+                }
+                return;
+        }
+    }
 }

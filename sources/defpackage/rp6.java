@@ -1,20 +1,20 @@
 package defpackage;
-public final class rp6 implements e46 {
-    public static final rp6 a = new Object();
-    public static final vw8 b = new vw8("kotlin.Long", uw8.e);
+public final class rp6 extends zye {
+    public final ww6 e;
 
-    @Override
-    public final void b(d50 d50Var, Object obj) {
-        d50Var.e(((Number) obj).longValue());
+    public rp6(ww6 ww6Var) {
+        this.e = ww6Var;
     }
 
     @Override
-    public final Object c(cmi cmiVar) {
-        return Long.valueOf(cmiVar.f());
+    public final yye m(int i, yye yyeVar, long j) {
+        yyeVar.b(yye.p, this.e, null, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, false, true, null, 0L, -9223372036854775807L, 0, 0, 0L);
+        yyeVar.j = true;
+        return yyeVar;
     }
 
     @Override
-    public final oia d() {
-        return b;
+    public final int o() {
+        return 1;
     }
 }

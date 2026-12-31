@@ -1,69 +1,74 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewConfiguration;
-public abstract class ot4 implements View.OnTouchListener, View.OnAttachStateChangeListener {
-    public final float a;
-    public final int b;
-    public final int c;
-    public final View d;
-    public nt4 e;
-    public nt4 f;
-    public boolean h;
-    public int n;
-    public final int[] r = new int[2];
+import android.graphics.Bitmap;
+import java.util.Map;
+public final class ot4 implements ru4 {
+    public final byte a;
+    public final Object b;
 
-    public ot4(View view) {
-        this.d = view;
-        view.setLongClickable(true);
-        view.addOnAttachStateChangeListener(this);
-        this.a = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
-        int tapTimeout = ViewConfiguration.getTapTimeout();
-        this.b = tapTimeout;
-        this.c = (ViewConfiguration.getLongPressTimeout() + tapTimeout) / 2;
-    }
-
-    public final void a() {
-        nt4 nt4Var = this.f;
-        View view = this.d;
-        if (nt4Var != null) {
-            view.removeCallbacks(nt4Var);
-        }
-        nt4 nt4Var2 = this.e;
-        if (nt4Var2 != null) {
-            view.removeCallbacks(nt4Var2);
-        }
-    }
-
-    public abstract vta b();
-
-    public abstract boolean c();
-
-    public boolean d() {
-        vta b = b();
-        if (b != null && b.a()) {
-            b.dismiss();
-            return true;
-        }
-        return true;
+    public ot4(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final boolean onTouch(android.view.View r13, android.view.MotionEvent r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ot4.onTouch(android.view.View, android.view.MotionEvent):boolean");
-    }
-
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        this.h = false;
-        this.n = -1;
-        nt4 nt4Var = this.e;
-        if (nt4Var != null) {
-            this.d.removeCallbacks(nt4Var);
+    public final Object apply(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                st4 st4Var = (st4) obj2;
+                e8f e8fVar = (e8f) obj;
+                if (e8fVar == null) {
+                    return null;
+                }
+                if ((st4Var.b & 2048) != 0 && zk2.f(e8fVar.g)) {
+                    return null;
+                }
+                return e8fVar;
+            case 1:
+                q56 q56Var = (q56) obj2;
+                Map.Entry entry = (Map.Entry) obj;
+                q56Var.getClass();
+                entry.getClass();
+                return new xo6(entry, q56Var);
+            case 2:
+                jl7 jl7Var = (jl7) obj2;
+                e8f e8fVar2 = (e8f) obj;
+                if (e8fVar2 == null) {
+                    return null;
+                }
+                if ((jl7Var.b & 1024) != 0 && zk2.f(e8fVar2.g)) {
+                    return null;
+                }
+                return e8fVar2;
+            case 3:
+                Bitmap bitmap = (Bitmap) obj;
+                int height = bitmap.getHeight();
+                int width = bitmap.getWidth();
+                sr5 sr5Var = (sr5) ((xc9) obj2).c;
+                if (sr5Var.a(Math.max(height, width))) {
+                    if (sr5Var.a(height)) {
+                        height--;
+                    }
+                    if (sr5Var.a(width)) {
+                        width--;
+                    }
+                    return rz.r(Bitmap.createScaledBitmap(bitmap, width, height, true));
+                }
+                return bitmap;
+            default:
+                Bitmap bitmap2 = (Bitmap) obj;
+                int width2 = bitmap2.getWidth();
+                int i = ((pe) obj2).b;
+                if (width2 > i || bitmap2.getHeight() > i) {
+                    float f = i;
+                    float width3 = bitmap2.getWidth();
+                    float height2 = bitmap2.getHeight();
+                    float min = Math.min(f / width3, f / height2);
+                    bitmap2 = Bitmap.createScaledBitmap(bitmap2, (int) (width3 * min), (int) (height2 * min), true);
+                }
+                return rz.r(bitmap2);
         }
-    }
-
-    @Override
-    public final void onViewAttachedToWindow(View view) {
     }
 }

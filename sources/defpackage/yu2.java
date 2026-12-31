@@ -1,37 +1,142 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class yu2 extends c4 {
-    public static final Parcelable.Creator<yu2> CREATOR = new mnh((byte) 24);
-    public final tw9 a;
-    public final boolean b;
-    public final boolean c;
-    public final int[] d;
-    public final int e;
-    public final int[] f;
+import android.accounts.Account;
+import android.accounts.AccountManager;
+import android.provider.ContactsContract;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+public final class yu2 implements Runnable {
+    public final byte a;
+    public final uv2 b;
 
-    public yu2(tw9 tw9Var, boolean z, boolean z2, int[] iArr, int i, int[] iArr2) {
-        this.a = tw9Var;
-        this.b = z;
-        this.c = z2;
-        this.d = iArr;
-        this.e = i;
-        this.f = iArr2;
+    public yu2(uv2 uv2Var, byte b) {
+        this.a = b;
+        this.b = uv2Var;
+    }
+
+    private final void a() {
+        uv2 uv2Var = this.b;
+        if (uv2Var.i0.isEmpty() && !uv2Var.h) {
+            uv2Var.A(0L, true);
+            return;
+        }
+        synchronized (uv2Var.c) {
+            uv2Var.b = false;
+        }
+    }
+
+    private final void b() {
+        uv2 uv2Var = this.b;
+        synchronized (uv2Var.c) {
+            uv2Var.b = false;
+        }
+        uv2Var.getNotificationCenter().k(ws7.N, new Object[0]);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.k(parcel, 1, this.a, i);
-        n0i.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        n0i.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        n0i.g(parcel, 4, this.d);
-        n0i.q(parcel, 5, 4);
-        parcel.writeInt(this.e);
-        n0i.g(parcel, 6, this.f);
-        n0i.s(parcel, r);
+    public final void run() {
+        s8d f;
+        switch (this.a) {
+            case 0:
+                uv2 uv2Var = this.b;
+                AccountManager accountManager = AccountManager.get(a.b);
+                try {
+                    Account[] accountsByType = accountManager.getAccountsByType("org.telegram.messenger");
+                    for (int i = 0; i < accountsByType.length; i++) {
+                        Account account = accountsByType[i];
+                        int i2 = 0;
+                        while (true) {
+                            if (i2 < 4) {
+                                if (zhf.h(i2).f() != null) {
+                                    if (account.name.equals("" + f.id)) {
+                                        if (i2 == uv2Var.currentAccount) {
+                                            uv2Var.a = account;
+                                        }
+                                    }
+                                }
+                                i2++;
+                            } else {
+                                try {
+                                    accountManager.removeAccount(accountsByType[i], null, null);
+                                } catch (Exception unused) {
+                                }
+                            }
+                        }
+                    }
+                } catch (Throwable unused2) {
+                }
+                if (uv2Var.getUserConfig().o()) {
+                    synchronized (uv2Var.c) {
+                        if (!uv2Var.b) {
+                            uv2Var.b = true;
+                            Utilities.d.b(new yu2(uv2Var, (byte) 5));
+                        }
+                    }
+                    if (uv2Var.a == null) {
+                        try {
+                            Account account2 = new Account("" + uv2Var.getUserConfig().e(), "org.telegram.messenger");
+                            uv2Var.a = account2;
+                            accountManager.addAccountExplicitly(account2, "", null);
+                            return;
+                        } catch (Exception unused3) {
+                            return;
+                        }
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                uv2 uv2Var2 = this.b;
+                if (n21.a) {
+                    qe4.b("force import contacts");
+                }
+                uv2Var2.F(new HashMap(), true, true, true, true, false, false);
+                return;
+            case 2:
+                this.b.A(0L, false);
+                return;
+            case 3:
+                uv2 uv2Var3 = this.b;
+                if (uv2Var3.e()) {
+                    if (n21.a) {
+                        qe4.b("detected contacts change");
+                    }
+                    uv2Var3.F(uv2.q(uv2Var3.c0), true, false, true, false, true, false);
+                    return;
+                }
+                return;
+            case 4:
+                uv2 uv2Var4 = this.b;
+                uv2Var4.s = false;
+                uv2Var4.q0 = 0;
+                return;
+            case 5:
+                a();
+                return;
+            case 6:
+                uv2 uv2Var5 = this.b;
+                try {
+                    if (uv2.w()) {
+                        a.b.getContentResolver().registerContentObserver(ContactsContract.Contacts.CONTENT_URI, true, new sv2(uv2Var5));
+                        return;
+                    }
+                    return;
+                } catch (Throwable unused4) {
+                    return;
+                }
+            case 7:
+                b();
+                return;
+            case 8:
+                wi7 messagesStorage = this.b.getMessagesStorage();
+                messagesStorage.a.b(new wh7(messagesStorage, true, (byte) 0));
+                return;
+            default:
+                uv2 uv2Var6 = this.b;
+                uv2Var6.n = true;
+                uv2Var6.getNotificationCenter().k(25, new Object[0]);
+                return;
+        }
     }
 }

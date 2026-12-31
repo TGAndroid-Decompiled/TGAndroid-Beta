@@ -1,41 +1,22 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.view.View;
-public final class cn3 extends View {
-    public final Paint a;
-    public final Matrix b;
-    public LinearGradient c;
-    public int d;
-    public float e;
-    public float f;
+public final class cn3 extends hh3 {
+    public final byte e5;
 
-    public cn3(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = new Matrix();
+    public cn3(jl3 jl3Var, Context context, boolean z, int i, wue wueVar) {
+        super(jl3Var, context, z, i, wueVar);
+        this.e5 = (byte) 2;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), this.e + this.f, this.a);
+    public final boolean V() {
+        byte b = this.e5;
+        return false;
     }
 
-    public void setColor(int i) {
-        if (this.d != i) {
-            this.d = i;
-            int alpha = Color.alpha(i);
-            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{so2.p(i, (alpha * 232) / 255), so2.p(i, (alpha * 192) / 255), so2.p(i, (alpha * 144) / 255), so2.p(i, 0)}, (float[]) null, Shader.TileMode.CLAMP);
-            this.c = linearGradient;
-            this.a.setShader(linearGradient);
-            this.c.setLocalMatrix(this.b);
-            invalidate();
-        }
+    public cn3(byte b, Context context, boolean z) {
+        super(context, z);
+        this.e5 = b;
     }
 }

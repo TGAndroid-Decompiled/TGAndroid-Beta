@@ -20,7 +20,7 @@ public class RefCountDelegate implements RefCounted {
             }
             return;
         }
-        rfe.b("release() called on an object with refcount < 1");
+        une.b("release() called on an object with refcount < 1");
     }
 
     @Override
@@ -28,7 +28,7 @@ public class RefCountDelegate implements RefCounted {
         if (this.refCount.incrementAndGet() >= 2) {
             return;
         }
-        rfe.b("retain() called on an object with refcount < 1");
+        une.b("retain() called on an object with refcount < 1");
     }
 
     public boolean safeRetain() {

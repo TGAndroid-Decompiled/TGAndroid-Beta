@@ -1,14 +1,9 @@
 package defpackage;
 
-import org.telegram.tgnet.OutputSerializedData;
-public final class xac extends oac {
+import org.telegram.tgnet.InputSerializedData;
+public final class xac extends wac {
     @Override
-    public final String getName() {
-        return "inputStickerSetPremiumGifts";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-930399486);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt32(z);
     }
 }

@@ -1,24 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class ada extends u6f {
-    public static final int b = 0;
+import j$.util.Objects;
+import java.util.HashSet;
+public final class ada {
+    public static final ada b = new ada(new HashSet());
+    public static final String c;
+    public final hs5 a;
 
     static {
-        u6f.h(new u6f());
+        String str = pjf.a;
+        c = "0";
     }
 
-    @Override
-    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
-        bda bdaVar = (bda) view;
-        bdaVar.setUser((k2d) v6fVar.H);
-        bdaVar.c(v6fVar.e, false);
-        bdaVar.setDivider(z);
+    public ada(HashSet hashSet) {
+        this.a = hs5.q(hashSet);
     }
 
-    @Override
-    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
-        return new bda(context, true, false, uleVar, false);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof ada)) {
+            return false;
+        }
+        return this.a.equals(((ada) obj).a);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a);
     }
 }

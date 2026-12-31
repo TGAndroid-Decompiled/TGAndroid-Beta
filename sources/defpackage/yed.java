@@ -1,5 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-public abstract class yed extends TLObject {
+import org.telegram.tgnet.OutputSerializedData;
+public final class yed extends wed {
+    @Override
+    public final String getName() {
+        return "account.savedMusicIdsNotModified";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1338514798);
+    }
 }

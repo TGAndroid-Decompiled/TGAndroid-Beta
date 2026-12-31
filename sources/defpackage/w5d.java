@@ -5,50 +5,39 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
-public final class w5d extends v5d {
-    public ArrayList<bxb> chats;
+public final class w5d extends a2d {
+    public long channel_id;
     private int flags;
-    public long hash;
-    public String next_offset;
-    public ArrayList<czb> themes;
-    public ArrayList<k2d> users;
+    public ArrayList<Integer> messages;
+    public boolean pinned;
+    public int pts;
+    public int pts_count;
 
     @Override
     public final String getName() {
-        return "account.chatThemes";
+        return "updatePinnedChannelMessages";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.hash = inputSerializedData.readInt64(z);
-        this.themes = Vector.deserialize(inputSerializedData, new wxc((byte) 12), z);
-        this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
-        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.next_offset = inputSerializedData.readString(z);
-        }
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.pinned = TLObject.hasFlag(readInt32, 1);
+        this.channel_id = inputSerializedData.readInt64(z);
+        this.messages = Vector.deserializeInt(inputSerializedData, z);
+        this.pts = inputSerializedData.readInt32(z);
+        this.pts_count = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-1106673293);
-        int i = this.flags;
-        if (this.next_offset != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
+        outputSerializedData.writeInt32(1538885128);
+        int flag = TLObject.setFlag(this.flags, 1, this.pinned);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.hash);
-        Vector.serialize(outputSerializedData, this.themes);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.next_offset);
-        }
+        outputSerializedData.writeInt64(this.channel_id);
+        Vector.serializeInt(outputSerializedData, this.messages);
+        outputSerializedData.writeInt32(this.pts);
+        outputSerializedData.writeInt32(this.pts_count);
     }
 }

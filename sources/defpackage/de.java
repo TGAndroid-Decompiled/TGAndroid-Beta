@@ -1,60 +1,104 @@
 package defpackage;
 
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.graphics.drawable.Drawable;
+import android.os.Message;
 import android.view.View;
-import android.view.inputmethod.InputMethodManager;
-public final class de implements Runnable {
-    public final byte a;
-    public final View b;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+import android.view.ViewStub;
+import android.view.Window;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.ListAdapter;
+import android.widget.TextView;
+import androidx.appcompat.app.AlertController$RecycleListView;
+import androidx.core.widget.NestedScrollView;
+import java.lang.ref.WeakReference;
+public final class de {
+    public final Context a;
+    public final cf b;
+    public final Window c;
+    public CharSequence d;
+    public AlertController$RecycleListView e;
+    public View f;
+    public Button h;
+    public Button i;
+    public CharSequence j;
+    public Message k;
+    public Button l;
+    public NestedScrollView m;
+    public Drawable n;
+    public ImageView o;
+    public TextView p;
+    public TextView q;
+    public View r;
+    public ListAdapter s;
+    public final int u;
+    public final int v;
+    public final int w;
+    public final int x;
+    public final boolean y;
+    public final be z;
+    public boolean g = false;
+    public int t = -1;
+    public final i6 A = new i6(this, (byte) 1);
 
-    public de(View view, byte b) {
-        this.a = b;
-        this.b = view;
+    public de(Context context, cf cfVar, Window window) {
+        this.a = context;
+        this.b = cfVar;
+        this.c = window;
+        be beVar = new be();
+        beVar.b = new WeakReference(cfVar);
+        this.z = beVar;
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(null, v69.e, 2130968614, 0);
+        this.u = obtainStyledAttributes.getResourceId(0, 0);
+        obtainStyledAttributes.getResourceId(2, 0);
+        this.v = obtainStyledAttributes.getResourceId(4, 0);
+        obtainStyledAttributes.getResourceId(5, 0);
+        this.w = obtainStyledAttributes.getResourceId(7, 0);
+        this.x = obtainStyledAttributes.getResourceId(3, 0);
+        this.y = obtainStyledAttributes.getBoolean(6, true);
+        obtainStyledAttributes.getDimensionPixelSize(1, 0);
+        obtainStyledAttributes.recycle();
+        cfVar.c().c(1);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        View view = this.b;
-        switch (b) {
-            case 0:
-                if (view instanceof wke) {
-                    wke wkeVar = (wke) view;
-                    if (!wkeVar.a) {
-                        wkeVar.a = true;
-                        wkeVar.invalidate();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                view.setBackgroundDrawable(null);
-                return;
-            case 2:
-            case 4:
-                view.callOnClick();
-                return;
-            case 3:
-                view.performClick();
-                return;
-            case 5:
-                view.invalidate();
-                return;
-            case 6:
-                ((InputMethodManager) view.getContext().getSystemService("input_method")).showSoftInput(view, 0);
-                return;
-            case 7:
-                apa.J(0);
-                ((nke) view).c.c(fj6.M0(2131743816, null), true, true);
-                return;
-            case 8:
-                apa.J(1);
-                ((nke) view).c.c(fj6.M0(2131743815, null), true, true);
-                return;
-            default:
-                apa.J(2);
-                ((nke) view).c.c(fj6.M0(2131743814, null), true, true);
-                return;
+    public static boolean a(View view) {
+        if (view.onCheckIsTextEditor()) {
+            return true;
         }
+        if (!(view instanceof ViewGroup)) {
+            return false;
+        }
+        ViewGroup viewGroup = (ViewGroup) view;
+        int childCount = viewGroup.getChildCount();
+        while (childCount > 0) {
+            childCount--;
+            if (a(viewGroup.getChildAt(childCount))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static ViewGroup b(View view, View view2) {
+        if (view == null) {
+            if (view2 instanceof ViewStub) {
+                view2 = ((ViewStub) view2).inflate();
+            }
+            return (ViewGroup) view2;
+        }
+        if (view2 != null) {
+            ViewParent parent = view2.getParent();
+            if (parent instanceof ViewGroup) {
+                ((ViewGroup) parent).removeView(view2);
+            }
+        }
+        if (view instanceof ViewStub) {
+            view = ((ViewStub) view).inflate();
+        }
+        return (ViewGroup) view;
     }
 }

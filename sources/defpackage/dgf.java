@@ -1,32 +1,54 @@
 package defpackage;
 
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-public final class dgf implements Runnable {
-    public final byte a;
-    public final VideoPlayerHolderBase b;
-    public final float c;
+import android.text.TextUtils;
+import org.json.JSONObject;
+public final class dgf {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final int d;
 
-    public dgf(VideoPlayerHolderBase videoPlayerHolderBase, float f, byte b) {
-        this.a = b;
-        this.b = videoPlayerHolderBase;
-        this.c = f;
+    public dgf(String str) {
+        int i;
+        this.a = str;
+        JSONObject jSONObject = new JSONObject(str);
+        this.b = jSONObject.optString("productId");
+        String optString = jSONObject.optString("type");
+        this.c = optString;
+        if (jSONObject.has("statusCode")) {
+            i = jSONObject.optInt("statusCode");
+        } else {
+            i = 0;
+        }
+        this.d = i;
+        if (!TextUtils.isEmpty(optString)) {
+            jSONObject.optString("serializedDocid");
+        } else {
+            qf6.j("Product type cannot be empty.");
+            throw null;
+        }
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        float f = this.c;
-        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
-        switch (b) {
-            case 0:
-                videoPlayerHolderBase.lambda$setSpeed$5(f);
-                return;
-            case 1:
-                videoPlayerHolderBase.lambda$play$7(f);
-                return;
-            default:
-                videoPlayerHolderBase.lambda$setVolume$10(f);
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof dgf)) {
+            return false;
+        }
+        return TextUtils.equals(this.a, ((dgf) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("UnfetchedProduct{productId='");
+        sb.append(this.b);
+        sb.append("', productType='");
+        sb.append(this.c);
+        sb.append("', statusCode=");
+        return loa.l(sb, this.d, "}");
     }
 }

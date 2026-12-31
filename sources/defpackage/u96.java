@@ -1,12 +1,39 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
 public final class u96 {
-    public static final r75 b = new r75("LibraryVersion", "", (byte) 0);
-    public static final u96 c = new u96();
-    public final ConcurrentHashMap a = new ConcurrentHashMap();
+    public StringBuilder d;
+    public String e;
+    public String f;
+    public char g;
+    public StringBuilder h;
+    public int a = 1;
+    public final StringBuilder b = new StringBuilder();
+    public final ArrayList c = new ArrayList();
+    public boolean i = false;
 
-    public final java.lang.String a(java.lang.String r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u96.a(java.lang.String):java.lang.String");
+    public final void a() {
+        String str;
+        if (!this.i) {
+            return;
+        }
+        String a = a64.a(this.f);
+        StringBuilder sb = this.h;
+        if (sb != null) {
+            str = a64.a(sb.toString());
+        } else {
+            str = null;
+        }
+        String str2 = this.e;
+        ?? an6Var = new an6();
+        an6Var.g = str2;
+        an6Var.h = a;
+        an6Var.i = str;
+        this.c.add(an6Var);
+        this.d = null;
+        this.i = false;
+        this.e = null;
+        this.f = null;
+        this.h = null;
     }
 }

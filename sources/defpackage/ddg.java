@@ -1,177 +1,71 @@
 package defpackage;
 
-import j$.util.List;
-import j$.util.Objects;
-import java.util.Collection;
-import java.util.Comparator;
+import android.content.Context;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+import android.os.Build;
+import android.util.Base64;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
 import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-import java.util.function.UnaryOperator;
-public abstract class ddg extends o5g implements List, RandomAccess, j$.util.List {
-    public static final kcg n = new kcg(tdg.w, 0);
+public abstract class ddg {
+    public static final keg a = new keg("PhoneskyVerificationUtils");
 
-    @Override
-    public final kcg listIterator(int i) {
-        int size = size();
-        if (i >= 0 && i <= size) {
-            if (isEmpty()) {
-                return n;
+    public static int a(Context context) {
+        try {
+            PackageInfo packageInfo = context.getPackageManager().getPackageInfo("com.android.vending", 64);
+            ApplicationInfo applicationInfo = packageInfo.applicationInfo;
+            if (applicationInfo != null && applicationInfo.enabled && b(packageInfo.signatures)) {
+                return packageInfo.versionCode;
             }
-            return new kcg(this, i);
+            return 0;
+        } catch (PackageManager.NameNotFoundException unused) {
+            return 0;
         }
-        bs3.d(uci.c(i, size, "index"));
-        return null;
     }
 
-    @Override
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public boolean contains(Object obj) {
-        if (indexOf(obj) >= 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof List) {
-                List list = (List) obj;
-                int size = size();
-                if (size == list.size()) {
-                    if (list instanceof RandomAccess) {
-                        for (int i = 0; i < size; i++) {
-                            if (Objects.equals(get(i), list.get(i))) {
-                            }
-                        }
+    public static boolean b(Signature[] signatureArr) {
+        String str;
+        keg kegVar = a;
+        if (signatureArr != null && (r2 = signatureArr.length) != 0) {
+            ArrayList arrayList = new ArrayList();
+            for (Signature signature : signatureArr) {
+                byte[] byteArray = signature.toByteArray();
+                try {
+                    MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+                    messageDigest.update(byteArray);
+                    str = Base64.encodeToString(messageDigest.digest(), 11);
+                } catch (NoSuchAlgorithmException unused) {
+                    str = "";
+                }
+                arrayList.add(str);
+                if (!"8P1sW0EPJcslw7UzRsiXL64w-O50Ed-RBICtay1g24M".equals(str)) {
+                    String str2 = Build.TAGS;
+                    if ((str2.contains("dev-keys") || str2.contains("test-keys")) && "GXWy8XF3vIml3_MfnmSmyuKBpT3B0dWbHRR_4cgq-gA".equals(str)) {
                         return true;
                     }
-                    kcg listIterator = listIterator(0);
-                    Iterator it = list.iterator();
-                    while (true) {
-                        if (listIterator.hasNext()) {
-                            if (it.hasNext()) {
-                                if (!Objects.equals(listIterator.next(), it.next())) {
-                                    break;
-                                }
-                            } else {
-                                break;
-                            }
-                        } else if (!it.hasNext()) {
-                            return true;
-                        }
-                    }
+                } else {
+                    return true;
                 }
             }
+            StringBuilder sb = new StringBuilder();
+            Iterator it = arrayList.iterator();
+            if (it.hasNext()) {
+                while (true) {
+                    sb.append((CharSequence) it.next());
+                    if (!it.hasNext()) {
+                        break;
+                    }
+                    sb.append((CharSequence) ", ");
+                }
+            }
+            kegVar.c(zo6.o("Play Store package certs are not valid. Found these sha256 certs: [", sb.toString(), "]."), new Object[0]);
             return false;
         }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override
-    public int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public final ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void replaceAll(UnaryOperator unaryOperator) {
-        List.CC.$default$replaceAll(this, unaryOperator);
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void sort(Comparator comparator) {
-        List.CC.$default$sort(this, comparator);
-    }
-
-    @Override
-    public int w(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
-        }
-        return size;
-    }
-
-    public ddg y() {
-        if (size() <= 1) {
-            return this;
-        }
-        return new tcg(this);
-    }
-
-    @Override
-    public ddg subList(int i, int i2) {
-        uci.b(i, i2, size());
-        int i3 = i2 - i;
-        if (i3 == size()) {
-            return this;
-        }
-        if (i3 == 0) {
-            return tdg.w;
-        }
-        return new xcg(this, i, i3);
+        kegVar.c("Play Store package is not signed -- possibly self-built package. Could not verify.", new Object[0]);
+        return false;
     }
 }

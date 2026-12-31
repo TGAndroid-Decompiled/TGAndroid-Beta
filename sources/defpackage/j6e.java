@@ -1,28 +1,28 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class j6e extends TLMethod {
-    public g8c peer;
-    public hrc theme;
+    public ArrayList<Integer> category_ids = new ArrayList<>();
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "messages.setShareTheme";
+        return "feed.setInterestCategories";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1770691354);
-        this.peer.serializeToStream(outputSerializedData);
-        this.theme.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1624680228);
+        Vector.serializeInt(outputSerializedData, this.category_ids);
     }
 }

@@ -1,32 +1,44 @@
 package defpackage;
+public final class ecg {
+    public static final ecg a;
+    public static final ecg b;
+    public static final ecg c;
+    public static final ecg d;
+    public static final ecg e;
+    public static final ecg f;
+    public static final ecg h;
+    public static final ecg n;
+    public static final ecg r;
+    public static final ecg[] s;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class ecg extends c4 {
-    public static final Parcelable.Creator<ecg> CREATOR = new zag((byte) 14);
-    public final boolean a;
-
-    public ecg(boolean z) {
-        this.a = z;
+    static {
+        ?? r0 = new Enum("INT", 0);
+        a = r0;
+        ?? r1 = new Enum("LONG", 1);
+        b = r1;
+        ?? r3 = new Enum("FLOAT", 2);
+        c = r3;
+        ?? r5 = new Enum("DOUBLE", 3);
+        d = r5;
+        ?? r7 = new Enum("BOOLEAN", 4);
+        e = r7;
+        ?? r9 = new Enum("STRING", 5);
+        f = r9;
+        v61 v61Var = v61.c;
+        ?? r11 = new Enum("BYTE_STRING", 6);
+        h = r11;
+        ?? r13 = new Enum("ENUM", 7);
+        n = r13;
+        ?? r15 = new Enum("MESSAGE", 8);
+        r = r15;
+        s = new ecg[]{r0, r1, r3, r5, r7, r9, r11, r13, r15};
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ecg) || this.a != ((ecg) obj).a) {
-            return false;
-        }
-        return true;
+    public static ecg valueOf(String str) {
+        return (ecg) Enum.valueOf(ecg.class, str);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        n0i.s(parcel, r);
+    public static ecg[] values() {
+        return (ecg[]) s.clone();
     }
 }

@@ -1,46 +1,41 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.view.ViewGroup;
-import org.telegram.ui.ProfileActivity;
-public final class gf5 extends Paint {
+import android.animation.ValueAnimator;
+public final class gf5 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final Object b;
+    public final jf5 b;
 
-    public gf5(Object obj, byte b) {
-        super(1);
+    public gf5(jf5 jf5Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = jf5Var;
     }
 
     @Override
-    public final void setAlpha(int i) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float f;
         byte b = this.a;
-        Object obj = this.b;
+        jf5 jf5Var = this.b;
         switch (b) {
             case 0:
-                super.setAlpha(i);
-                ViewGroup viewGroup = ((og5) obj).b;
-                if (viewGroup != null) {
-                    viewGroup.invalidate();
-                    return;
-                }
-                return;
-            case 1:
-                super.setAlpha(i);
-                ((ProfileActivity) obj).fragmentView.invalidate();
+                jf5Var.M0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jf5Var.invalidate();
                 return;
             default:
-                super.setAlpha(i);
-                ly9 ly9Var = (ly9) obj;
-                ly9Var.a.setAlpha(Math.round(i * 0.2f));
-                ly9Var.invalidate();
+                jf5Var.getClass();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jf5Var.c = floatValue;
+                rd5 rd5Var = jf5Var.n0;
+                rd5Var.t3.setAlpha(1.0f - floatValue);
+                pz0 pz0Var = rd5Var.G1;
+                if (pz0Var.getTag() != null) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                pz0Var.setAlpha((1.0f - rd5Var.S3.c) * f);
+                rd5Var.u1(rd5Var.r2);
+                jf5Var.j();
                 return;
         }
-    }
-
-    public gf5(og5 og5Var) {
-        this.a = (byte) 0;
-        this.b = og5Var;
     }
 }

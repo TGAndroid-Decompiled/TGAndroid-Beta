@@ -1,69 +1,59 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.tl.TL_account;
-public final class bi2 implements Runnable {
-    public final byte a;
-    public final ii2 b;
+import java.util.Arrays;
+public final class bi2 implements a3a {
+    public final int a;
+    public final int[] b;
+    public final long[] c;
+    public final long[] d;
+    public final long[] e;
+    public final long f;
 
-    public bi2(ii2 ii2Var, byte b) {
-        this.a = b;
-        this.b = ii2Var;
+    public bi2(int[] iArr, long[] jArr, long[] jArr2, long[] jArr3) {
+        this.b = iArr;
+        this.c = jArr;
+        this.d = jArr2;
+        this.e = jArr3;
+        int length = iArr.length;
+        this.a = length;
+        if (length > 0) {
+            int i = length - 1;
+            this.f = jArr2[i] + jArr3[i];
+            return;
+        }
+        this.f = 0L;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ii2 ii2Var = this.b;
-        switch (b) {
-            case 0:
-                TL_account.TL_businessBotRights tL_businessBotRights = ii2Var.N;
-                tL_businessBotRights.manage_stories = !tL_businessBotRights.manage_stories;
-                ii2Var.c.j3.O(true);
-                ii2Var.i0(true);
-                return;
-            case 1:
-                TL_account.TL_businessBotRights tL_businessBotRights2 = ii2Var.N;
-                tL_businessBotRights2.transfer_stars = true;
-                tL_businessBotRights2.transfer_and_upgrade_gifts = true;
-                tL_businessBotRights2.change_gift_settings = true;
-                tL_businessBotRights2.sell_gifts = true;
-                tL_businessBotRights2.view_gifts = true;
-                ii2Var.c.j3.O(true);
-                ii2Var.i0(true);
-                return;
-            case 2:
-                TL_account.TL_businessBotRights tL_businessBotRights3 = ii2Var.N;
-                tL_businessBotRights3.edit_username = true;
-                tL_businessBotRights3.edit_profile_photo = true;
-                tL_businessBotRights3.edit_bio = true;
-                tL_businessBotRights3.edit_name = true;
-                ii2Var.c.j3.O(true);
-                ii2Var.i0(true);
-                return;
-            case 3:
-                ii2Var.c.j3.O(true);
-                ii2Var.i0(true);
-                return;
-            default:
-                String obj = ii2Var.f.getText().toString();
-                String str = ii2Var.H;
-                if (str == null || !TextUtils.equals(str, obj)) {
-                    ii2Var.y = false;
-                    if (TextUtils.isEmpty(obj)) {
-                        ii2Var.H = null;
-                        ii2Var.d.b();
-                        ii2Var.c.j3.O(true);
-                        return;
-                    }
-                    q5a q5aVar = ii2Var.d;
-                    ii2Var.H = obj;
-                    int i = ii2Var.I;
-                    ii2Var.I = i + 1;
-                    q5aVar.h(obj, true, false, true, false, false, 0L, false, 0, i, 0L, null);
-                    return;
-                }
-                return;
+    public final boolean d() {
+        return true;
+    }
+
+    @Override
+    public final boolean e() {
+        return false;
+    }
+
+    @Override
+    public final z2a f(long j) {
+        long[] jArr = this.e;
+        int f = pjf.f(jArr, j, true);
+        long j2 = jArr[f];
+        long[] jArr2 = this.c;
+        c3a c3aVar = new c3a(j2, jArr2[f]);
+        if (j2 < j && f != this.a - 1) {
+            int i = f + 1;
+            return new z2a(c3aVar, new c3a(jArr[i], jArr2[i]));
         }
+        return new z2a(c3aVar, c3aVar);
+    }
+
+    @Override
+    public final long h() {
+        return this.f;
+    }
+
+    public final String toString() {
+        return "ChunkIndex(length=" + this.a + ", sizes=" + Arrays.toString(this.b) + ", offsets=" + Arrays.toString(this.c) + ", timeUs=" + Arrays.toString(this.e) + ", durationsUs=" + Arrays.toString(this.d) + ")";
     }
 }

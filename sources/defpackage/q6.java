@@ -1,115 +1,121 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import java.util.ArrayList;
-public final class q6 {
-    public r6 a;
-    public byte b;
-    public int c;
-    public String d;
-    public int e;
-    public Drawable f;
-    public int g;
-    public ule h;
-    public float i;
-    public Boolean j;
-    public Boolean k;
-    public byte l;
-    public r7 m;
-    public ArrayList n;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Parcelable;
+import android.util.Log;
+import com.google.android.gms.tasks.Tasks;
+import com.google.firebase.iid.FirebaseInstanceIdReceiver;
+import java.lang.ref.SoftReference;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+public final class q6 implements Runnable {
+    public final byte a = 1;
+    public final boolean b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public final void a() {
-        r6 r6Var = this.a;
-        if (this.m == null) {
-            int childCount = r6Var.getChildCount();
-            ArrayList arrayList = r6Var.e;
-            int i = 0;
-            if (arrayList != null) {
-                int indexOf = arrayList.indexOf(Integer.valueOf(this.b));
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= r6Var.getChildCount()) {
-                        break;
+    public q6(FirebaseInstanceIdReceiver firebaseInstanceIdReceiver, Intent intent, Context context, boolean z, BroadcastReceiver.PendingResult pendingResult) {
+        this.c = intent;
+        this.d = context;
+        this.b = z;
+        this.e = pendingResult;
+    }
+
+    @Override
+    public final void run() {
+        Intent intent;
+        int i;
+        Executor executor = null;
+        switch (this.a) {
+            case 0:
+                ActionBarLayout actionBarLayout = (ActionBarLayout) this.e;
+                if (actionBarLayout.e == this) {
+                    actionBarLayout.e = null;
+                    e eVar = (e) this.c;
+                    if (eVar != null) {
+                        eVar.onTransitionAnimationStart(false, false);
                     }
-                    Object tag = r6Var.getChildAt(i2).getTag();
-                    if (tag instanceof Integer) {
-                        if (r6Var.e.indexOf((Integer) tag) > indexOf) {
-                            childCount = i2;
-                            break;
+                    ((e) this.d).onTransitionAnimationStart(true, false);
+                    actionBarLayout.g0(true, true, this.b);
+                    return;
+                }
+                return;
+            default:
+                Intent intent2 = (Intent) this.c;
+                Context context = (Context) this.d;
+                boolean z = this.b;
+                BroadcastReceiver.PendingResult pendingResult = (BroadcastReceiver.PendingResult) this.e;
+                try {
+                    Parcelable parcelableExtra = intent2.getParcelableExtra("wrapped_intent");
+                    if (parcelableExtra instanceof Intent) {
+                        intent = (Intent) parcelableExtra;
+                    } else {
+                        intent = null;
+                    }
+                    if (intent != null) {
+                        i = FirebaseInstanceIdReceiver.a(intent);
+                    } else {
+                        int i2 = 500;
+                        if (intent2.getExtras() != null) {
+                            dk2 dk2Var = new dk2(intent2);
+                            CountDownLatch countDownLatch = new CountDownLatch(1);
+                            synchronized (FirebaseInstanceIdReceiver.class) {
+                                SoftReference softReference = FirebaseInstanceIdReceiver.b;
+                                if (softReference != null) {
+                                    executor = (Executor) softReference.get();
+                                }
+                                if (executor == null) {
+                                    ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(1, 1, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new yv7("pscm-ack-executor"));
+                                    threadPoolExecutor.allowCoreThreadTimeOut(true);
+                                    executor = Executors.unconfigurableExecutorService(threadPoolExecutor);
+                                    FirebaseInstanceIdReceiver.b = new SoftReference(executor);
+                                }
+                            }
+                            executor.execute(new ty1(context, dk2Var, countDownLatch, false, (byte) 8));
+                            try {
+                                i2 = ((Integer) Tasks.await(new e17(context, (byte) 1).y(intent2))).intValue();
+                            } catch (InterruptedException | ExecutionException e) {
+                                Log.e("FirebaseMessaging", "Failed to send message to service.", e);
+                            }
+                            try {
+                                if (!countDownLatch.await(1000L, TimeUnit.MILLISECONDS)) {
+                                    Log.w("CloudMessagingReceiver", "Message ack timed out");
+                                }
+                            } catch (InterruptedException e2) {
+                                Log.w("CloudMessagingReceiver", "Message ack failed: ".concat(e2.toString()));
+                            }
                         }
+                        i = i2;
                     }
-                    i2++;
+                    if (z && pendingResult != null) {
+                        pendingResult.setResultCode(i);
+                    }
+                    if (pendingResult != null) {
+                        return;
+                    }
+                    return;
+                } finally {
+                    if (pendingResult != null) {
+                        pendingResult.finish();
+                    }
                 }
-            }
-            r7 e = r6Var.e(childCount, this.b, this.c, null, this.e, this.f, this.g, null, this.h);
-            this.m = e;
-            e.setVisibility(this.l);
-            String str = this.d;
-            if (str != null) {
-                this.m.setContentDescription(str);
-            }
-            Boolean bool = this.k;
-            if (bool != null) {
-                this.m.V = bool.booleanValue();
-            }
-            Boolean bool2 = this.j;
-            if (bool2 != null) {
-                this.m.W = bool2.booleanValue();
-            }
-            this.m.setAlpha(this.i);
-            ArrayList arrayList2 = this.n;
-            if (arrayList2 != null) {
-                int size = arrayList2.size();
-                while (i < size) {
-                    Object obj = arrayList2.get(i);
-                    i++;
-                    ((ubf) obj).a(this.m);
-                }
-                this.n = null;
-            }
         }
     }
 
-    public final void b(sm1 sm1Var) {
-        r7 r7Var = this.m;
-        if (r7Var != null) {
-            sm1Var.a(r7Var);
-            return;
-        }
-        ArrayList arrayList = this.n;
-        if (arrayList == null) {
-            arrayList = new ArrayList();
-            this.n = arrayList;
-        }
-        arrayList.add(sm1Var);
-    }
-
-    public final void c() {
-        this.k = Boolean.FALSE;
-        r7 r7Var = this.m;
-        if (r7Var != null) {
-            r7Var.V = false;
-        }
-    }
-
-    public final void d() {
-        this.j = Boolean.TRUE;
-        r7 r7Var = this.m;
-        if (r7Var != null) {
-            r7Var.W = true;
-        }
-    }
-
-    public final void e(int i) {
-        if (this.l != i) {
-            this.l = i;
-            if (i == 0) {
-                a();
-            }
-            r7 r7Var = this.m;
-            if (r7Var != null) {
-                r7Var.setVisibility(i);
-            }
-        }
+    public q6(ActionBarLayout actionBarLayout, e eVar, e eVar2, boolean z) {
+        this.e = actionBarLayout;
+        this.c = eVar;
+        this.d = eVar2;
+        this.b = z;
     }
 }

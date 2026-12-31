@@ -2,22 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class hwb extends mub {
-    public boolean join_muted;
-
+import org.telegram.tgnet.Vector;
+public final class hwb extends gwb {
     @Override
     public final String getName() {
-        return "channelAdminLogEventActionToggleGroupCallSetting";
+        return "emojiGroup";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.join_muted = inputSerializedData.readBool(z);
+        this.title = inputSerializedData.readString(z);
+        this.icon_emoji_id = inputSerializedData.readInt64(z);
+        this.emoticons = Vector.deserializeString(inputSerializedData, z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1456906823);
-        outputSerializedData.writeBool(this.join_muted);
+        outputSerializedData.writeInt32(2056961449);
+        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeInt64(this.icon_emoji_id);
+        Vector.serializeString(outputSerializedData, this.emoticons);
     }
 }

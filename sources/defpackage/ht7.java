@@ -1,3 +1,10 @@
 package defpackage;
-public abstract class ht7 {
+
+import android.app.PendingIntent;
+import androidx.core.graphics.drawable.IconCompat;
+public final class ht7 {
+    public PendingIntent a;
+    public IconCompat b;
+    public int c;
+    public int d;
 }

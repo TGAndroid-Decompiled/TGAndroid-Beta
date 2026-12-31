@@ -1,29 +1,20 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class l56 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final u56 b;
-
-    public l56(u56 u56Var, byte b) {
-        this.a = b;
-        this.b = u56Var;
-    }
+import android.view.View;
+public final class l56 implements View.OnLayoutChangeListener {
+    public boolean a;
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        u56 u56Var = this.b;
-        switch (b) {
-            case 0:
-                u56Var.O1.setTranslationY(0.0f);
-                return;
-            default:
-                u56Var.R1 = false;
-                u56Var.O1.setTranslationY(0.0f);
-                u56Var.d0();
-                return;
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        boolean z;
+        if (i4 - i2 > i3 - i) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z != this.a) {
+            pm.h3(new hp3(this));
+            this.a = z;
         }
     }
 }

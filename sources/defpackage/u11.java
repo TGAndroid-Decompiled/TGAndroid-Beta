@@ -1,40 +1,33 @@
 package defpackage;
 
-import java.util.Iterator;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
-import org.webrtc.VideoSource;
-public final class u11 implements VideoSink {
-    public final byte a;
-    public final Object b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class u11 extends TLObject {
+    public long a;
+    public long b;
+    public String c;
+    public d7g d;
 
-    public u11(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.a = inputSerializedData.readInt64(z);
+        this.b = inputSerializedData.readInt64(z);
+        this.c = inputSerializedData.readString(z);
+        d7g d7gVar = new d7g();
+        this.d = d7gVar;
+        d7gVar.readParams(inputSerializedData, z);
     }
 
     @Override
-    public final void onFrame(VideoFrame videoFrame) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                v11 v11Var = (v11) obj;
-                VideoSink incomingVideoSink = v11Var.v.a.getIncomingVideoSink(v11Var.a);
-                if (incomingVideoSink != null) {
-                    incomingVideoSink.onFrame(videoFrame);
-                    return;
-                }
-                return;
-            case 1:
-                Iterator it = ((q1a) obj).a.iterator();
-                while (it.hasNext()) {
-                    ((VideoSink) it.next()).onFrame(videoFrame);
-                }
-                return;
-            default:
-                ((VideoSource) obj).lambda$setVideoProcessor$3(videoFrame);
-                return;
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt64(this.a);
+        outputSerializedData.writeInt64(this.b);
+        String str = this.c;
+        if (str == null) {
+            str = "";
         }
+        outputSerializedData.writeString(str);
+        this.d.serializeToStream(outputSerializedData);
     }
 }

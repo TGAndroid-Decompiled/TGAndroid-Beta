@@ -1,113 +1,131 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public abstract class vm0 {
-    public static final Matrix a = new Matrix();
-    public static final RectF b = new RectF();
-    public static final RectF c = new RectF();
-    public static final ArrayList d = new ArrayList();
-    public static final Matrix e = new Matrix();
-    public static int f;
+import android.graphics.Color;
+public class vm0 implements um0 {
+    public final wue a;
+    public final int b;
+    public final float c;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public int r;
 
-    public static void a(np5 np5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup) {
-        b(np5Var, canvas, rectF, view, viewGroup, 255);
+    public vm0(float f, int i, wue wueVar) {
+        this.n = -1;
+        this.r = bwe.b;
+        this.a = wueVar;
+        this.b = i;
+        this.c = f;
+        d();
     }
 
-    public static void b(np5 np5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup, int i) {
-        boolean z;
-        if (i > 0 && np5Var != null) {
-            RectF rectF2 = c;
-            if (tjf.c(view, viewGroup, rectF2)) {
-                float f2 = rectF2.left;
-                float f3 = rectF2.top;
-                RectF rectF3 = b;
-                rectF3.set(rectF);
-                rectF3.offset(-f2, -f3);
-                boolean z2 = true;
-                if (f2 == 0.0f && f3 == 0.0f) {
-                    z = false;
-                } else {
-                    z = true;
-                }
-                if (i == 255) {
-                    z2 = false;
-                }
-                if (z) {
-                    canvas.save();
-                    canvas.translate(f2, f3);
-                }
-                if (z2) {
-                    canvas.saveLayerAlpha(rectF3, i);
-                }
-                np5Var.e(canvas, rectF3);
-                if (z2) {
-                    canvas.restore();
-                }
-                if (z) {
-                    canvas.restore();
-                }
-            }
+    @Override
+    public int C0() {
+        a();
+        if (b() && Color.alpha(ave.u0(this.n, this.a)) != 0) {
+            return 0;
+        }
+        return this.h;
+    }
+
+    @Override
+    public final float D0() {
+        if (b()) {
+            return pm.O(1.0f);
+        }
+        return -1.0f;
+    }
+
+    @Override
+    public final float H0() {
+        if (b()) {
+            return pm.O(2.25f);
+        }
+        return -1.0f;
+    }
+
+    public final void a() {
+        if (this.r != bwe.b) {
+            d();
         }
     }
 
-    public static void c(Canvas canvas, RectF rectF, View view, j22 j22Var) {
-        if (view.getVisibility() == 0 && view.getAlpha() > 0.0f) {
-            int i = f;
-            ArrayList arrayList = d;
-            if (i == arrayList.size()) {
-                arrayList.add(new RectF());
-            }
-            int i2 = f;
-            f = i2 + 1;
-            RectF rectF2 = (RectF) arrayList.get(i2);
-            int save = canvas.save();
-            try {
-                canvas.translate(view.getLeft(), view.getTop());
-                rectF2.set(rectF);
-                rectF2.offset(-view.getLeft(), -view.getTop());
-                Matrix matrix = view.getMatrix();
-                if (!matrix.isIdentity()) {
-                    canvas.concat(matrix);
-                    Matrix matrix2 = e;
-                    if (matrix.invert(matrix2)) {
-                        matrix2.mapRect(rectF2);
-                    }
-                }
-                int scrollX = view.getScrollX();
-                int scrollY = view.getScrollY();
-                if (scrollX != 0 || scrollY != 0) {
-                    canvas.translate(-scrollX, -scrollY);
-                    rectF2.offset(scrollX, scrollY);
-                }
-                float alpha = view.getAlpha();
-                if (alpha < 1.0f) {
-                    canvas.saveLayerAlpha(rectF2, (int) (alpha * 255.0f));
-                }
-                j22Var.a(canvas, rectF2);
-            } finally {
-                canvas.restoreToCount(save);
-                f--;
-            }
+    @Override
+    public int a0() {
+        a();
+        if (b() && Color.alpha(ave.u0(this.n, this.a)) != 0) {
+            return 0;
         }
+        return this.f;
     }
 
-    public static void d(z65 z65Var, View view) {
-        Bitmap bitmap;
-        if (z65Var != null && view != null && view.getWidth() != 0 && view.getHeight() != 0 && (bitmap = z65Var.f) != null && !bitmap.isRecycled() && bitmap.getWidth() != 0 && bitmap.getHeight() != 0) {
-            Matrix matrix = a;
-            matrix.reset();
-            matrix.setScale(view.getWidth() / bitmap.getWidth(), view.getHeight() / bitmap.getHeight());
-            z65Var.c(matrix);
+    public final boolean b() {
+        if (this.n >= 0 && ave.h1(this.a)) {
+            return true;
         }
+        return false;
     }
 
-    public static um0 e(in0 in0Var, int i, int i2) {
-        return new um0(i, i2, in0Var);
+    public boolean c() {
+        if (pm.B(ave.u0(this.b, this.a)) < 0.721f) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final float c1() {
+        return pm.O(0.6f);
+    }
+
+    public final void d() {
+        this.r = bwe.b;
+        this.d = ave.q1(this.c, ave.u0(this.b, this.a));
+        if (c()) {
+            this.f = 687865855;
+            this.h = 352321535;
+            this.e = 0;
+            return;
+        }
+        this.f = -1;
+        this.h = -1;
+        this.e = 536870912;
+    }
+
+    @Override
+    public int f1() {
+        if (b()) {
+            return ave.u0(ave.sa, this.a);
+        }
+        return 0;
+    }
+
+    @Override
+    public int j() {
+        a();
+        return this.d;
+    }
+
+    @Override
+    public int o1() {
+        a();
+        if (b()) {
+            return ave.u0(ave.ra, this.a);
+        }
+        return this.e;
+    }
+
+    @Override
+    public int y0() {
+        if (b()) {
+            return ave.u0(this.n, this.a);
+        }
+        return 0;
+    }
+
+    public vm0(int i, wue wueVar) {
+        this(a3i.e(262144) ? 0.85f : 0.76f, i, wueVar);
     }
 }

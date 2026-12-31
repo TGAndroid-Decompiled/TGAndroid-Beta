@@ -1,27 +1,20 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class rud extends TLMethod {
-    public y4c channel;
-    public boolean enabled;
-
+import org.telegram.tgnet.Vector;
+public final class rud extends qud {
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "channels.togglePreHistoryHidden";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-356796084);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.enabled);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z) & (-13);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.stickers = Vector.deserialize(inputSerializedData, new ctd((byte) 7), z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.bg_nft_item = wud.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.address = inputSerializedData.readString(z);
+        this.balance = inputSerializedData.readInt64(z);
     }
 }

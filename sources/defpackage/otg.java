@@ -1,15 +1,17 @@
 package defpackage;
+public final class otg implements lw7 {
+    public static final otg a = new Object();
 
-import dalvik.system.PathClassLoader;
-public final class otg extends PathClassLoader {
+    static {
+        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)), 3)));
+    }
+
     @Override
-    public final Class loadClass(String str, boolean z) {
-        if (!str.startsWith("java.") && !str.startsWith("android.")) {
-            try {
-                return findClass(str);
-            } catch (ClassNotFoundException unused) {
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
         }
-        return super.loadClass(str, z);
+        throw new ClassCastException();
     }
 }

@@ -1,32 +1,17 @@
 package defpackage;
+public final class avg implements lw7 {
+    public static final avg a = new Object();
 
-import java.util.Arrays;
-public final class avg {
-    public final syh a;
-    public final Boolean b;
-    public final f3i c;
-
-    public avg(sbg sbgVar) {
-        this.a = (syh) sbgVar.b;
-        this.b = (Boolean) sbgVar.c;
-        this.c = (f3i) sbgVar.d;
+    static {
+        emg.o(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, new tkg(1)), 2)), 3)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
         }
-        if (!(obj instanceof avg)) {
-            return false;
-        }
-        avg avgVar = (avg) obj;
-        if (kxh.a(this.a, avgVar.a) && kxh.a(this.b, avgVar.b) && kxh.a(null, null) && kxh.a(this.c, avgVar.c)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
+        throw new ClassCastException();
     }
 }

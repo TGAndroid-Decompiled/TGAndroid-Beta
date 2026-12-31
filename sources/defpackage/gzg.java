@@ -1,22 +1,13 @@
 package defpackage;
-
-import java.util.concurrent.CancellationException;
-public final class gzg {
-    public static final gzg b;
-    public static final gzg c;
-    public final CancellationException a;
-
-    static {
-        if (tai.d) {
-            c = null;
-            b = null;
+public abstract class gzg {
+    public static void a(int i, int i2, int i3) {
+        if (i >= 0 && i2 <= i3) {
+            if (i <= i2) {
+                return;
+            }
+            qf6.j(c50.h(i, i2, "fromIndex: ", " > toIndex: "));
             return;
         }
-        c = new gzg(null);
-        b = new gzg(null);
-    }
-
-    public gzg(CancellationException cancellationException) {
-        this.a = cancellationException;
+        qf6.h(i3, os2.p("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
     }
 }

@@ -1,51 +1,58 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public class dc8 extends c4 {
-    public static final Parcelable.Creator<dc8> CREATOR = new mnh((byte) 7);
-    public final int a;
-    public final Float b;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class dc8 extends s79 {
+    public static final String c;
+    public final float b;
 
-    public dc8(int i, Float f) {
-        boolean z = true;
-        if (i != 1 && (f == null || f.floatValue() < 0.0f)) {
+    static {
+        String str = pjf.a;
+        c = "1";
+    }
+
+    public dc8(float f) {
+        boolean z;
+        if (f >= 0.0f && f <= 100.0f) {
+            z = true;
+        } else {
             z = false;
         }
-        ryh.a("Invalid PatternItem: type=" + i + " length=" + f, z);
-        this.a = i;
+        a7i.e("percent must be in the range of [0, 100]", z);
         this.b = f;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof dc8)) {
-            return false;
-        }
-        dc8 dc8Var = (dc8) obj;
-        if (this.a == dc8Var.a && kxh.a(this.b, dc8Var.b)) {
+    @Override
+    public final boolean b() {
+        if (this.b != -1.0f) {
             return true;
         }
         return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.b});
-    }
-
-    public String toString() {
-        return "[PatternItem: type=" + this.a + " length=" + this.b + "]";
-    }
-
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        n0i.e(parcel, 3, this.b);
-        n0i.s(parcel, r);
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(s79.a, 1);
+        bundle.putFloat(c, this.b);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof dc8)) {
+            return false;
+        }
+        if (this.b != ((dc8) obj).b) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Float.valueOf(this.b));
+    }
+
+    public dc8() {
+        this.b = -1.0f;
     }
 }

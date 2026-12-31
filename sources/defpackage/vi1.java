@@ -1,59 +1,60 @@
 package defpackage;
-
-import android.animation.ValueAnimator;
-public final class vi1 implements ValueAnimator.AnimatorUpdateListener {
+public final class vi1 implements Runnable {
     public final byte a;
-    public boolean b = false;
-    public final ax7 c;
+    public final ej1 b;
 
-    public vi1(ax7 ax7Var, byte b) {
+    public vi1(ej1 ej1Var, byte b) {
         this.a = b;
-        this.c = ax7Var;
+        this.b = ej1Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        ax7 ax7Var = this.c;
+        ej1 ej1Var = this.b;
         switch (b) {
             case 0:
-                kj1 kj1Var = (kj1) ax7Var;
-                kj1Var.r0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                kj1Var.q0.invalidate();
-                if (!this.b && kj1Var.r0 > 0.5f) {
-                    this.b = true;
-                    return;
-                }
+                ej1Var.y = null;
+                ej1Var.H = null;
+                ej1Var.p0 = null;
+                ej1Var.q0 = null;
+                ej1Var.s0 = null;
+                ej1Var.r0 = null;
+                ej1Var.t0 = 0.0d;
+                ej1Var.p0(false, true);
+                ej1Var.e.n(null, null, ej1Var.s, null);
+                ej1Var.h.setAnimation(ej1Var.N);
+                ej1Var.N.I(0);
                 return;
             case 1:
-                ne8 ne8Var = (ne8) ax7Var;
-                ne8Var.c0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ne8Var.b0.invalidate();
-                if (!this.b && ne8Var.c0 > 0.5f) {
-                    this.b = true;
-                    return;
-                }
+                ej1Var.n0 = true;
+                ej1Var.t0();
                 return;
             case 2:
-                rlb rlbVar = (rlb) ax7Var;
-                rlbVar.I2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                clb clbVar = rlbVar.H2;
-                if (clbVar != null) {
-                    clbVar.invalidate();
-                }
-                if (!this.b && rlbVar.I2 > 0.5f) {
-                    this.b = true;
+                ej1Var.s0(false);
+                rjf rjfVar = ej1Var.x0;
+                if (rjfVar != null) {
+                    rjfVar.a(ej1Var, Long.valueOf(ej1Var.m0));
                     return;
                 }
                 return;
-            default:
-                ooe ooeVar = (ooe) ax7Var;
-                ooeVar.n2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ooeVar.m2.invalidate();
-                if (!this.b && ooeVar.n2 > 0.5f) {
-                    this.b = true;
+            case 3:
+                ej1Var.s0(false);
+                rjf rjfVar2 = ej1Var.x0;
+                if (rjfVar2 != null) {
+                    rjfVar2.a(ej1Var, Long.valueOf(ej1Var.m0));
                     return;
                 }
+                return;
+            case 4:
+                ej1Var.s0(true);
+                return;
+            default:
+                ej1Var.n0 = true;
+                if (ej1Var.x.length() > 0) {
+                    ej1Var.j0(ej1Var.x.getText().toString());
+                }
+                ej1Var.t0();
                 return;
         }
     }

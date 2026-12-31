@@ -1,52 +1,45 @@
 package defpackage;
-public final class qp7 implements mn7 {
-    public final float a;
-    public final float b;
+public final class qp7 implements Runnable {
+    public final byte a;
+    public final rq7 b;
+    public final int c;
 
-    public qp7(float f, float f2) {
-        boolean z;
-        if (f >= -90.0f && f <= 90.0f && f2 >= -180.0f && f2 <= 180.0f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        wyh.e("Invalid latitude or longitude", z);
-        this.a = f;
-        this.b = f2;
+    public qp7(rq7 rq7Var, int i, byte b) {
+        this.a = b;
+        this.b = rq7Var;
+        this.c = i;
     }
 
     @Override
-    public final et4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void run() {
+        mq7 mq7Var;
+        byte b = this.a;
+        int i = this.c;
+        rq7 rq7Var = this.b;
+        switch (b) {
+            case 0:
+                rq7Var.e2(i);
+                return;
+            case 1:
+                if (!rq7Var.h && (mq7Var = rq7Var.b[i].h) != null) {
+                    mq7Var.post(new qp7(rq7Var, i, (byte) 2));
+                    return;
+                }
+                return;
+            case 2:
+                rq7Var.H1(i);
+                return;
+            case 3:
+                rq7Var.J1(i);
+                rq7Var.H1(i);
+                rq7Var.e2(i);
+                return;
+            default:
+                rq7Var.J1(i);
+                rq7Var.H1(i);
+                rq7Var.m2();
+                rq7Var.j2(i, false);
+                return;
         }
-        if (obj != null && qp7.class == obj.getClass()) {
-            qp7 qp7Var = (qp7) obj;
-            if (this.a == qp7Var.a && this.b == qp7Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Float.valueOf(this.b).hashCode() + ((Float.valueOf(this.a).hashCode() + 527) * 31);
-    }
-
-    public final String toString() {
-        return "xyz: latitude=" + this.a + ", longitude=" + this.b;
-    }
-
-    @Override
-    public final void b(a17 a17Var) {
     }
 }

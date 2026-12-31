@@ -1,17 +1,10 @@
 package defpackage;
-public final class fxg implements s08 {
-    public static final fxg a = new Object();
 
-    static {
-        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+public final class fxg extends uhi {
+    public static final AtomicReferenceFieldUpdater a = AtomicReferenceFieldUpdater.newUpdater(ixg.class, Thread.class, "a");
+    public static final AtomicReferenceFieldUpdater b = AtomicReferenceFieldUpdater.newUpdater(ixg.class, ixg.class, "b");
+    public static final AtomicReferenceFieldUpdater c = AtomicReferenceFieldUpdater.newUpdater(oxg.class, ixg.class, "c");
+    public static final AtomicReferenceFieldUpdater d = AtomicReferenceFieldUpdater.newUpdater(oxg.class, axg.class, "b");
+    public static final AtomicReferenceFieldUpdater e = AtomicReferenceFieldUpdater.newUpdater(oxg.class, Object.class, "a");
 }

@@ -1,65 +1,91 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.charset.CharacterCodingException;
-import java.nio.charset.CharsetDecoder;
-import java.nio.charset.StandardCharsets;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class gs5 extends h1i {
-    public static final Pattern c = Pattern.compile("(.+?)='(.*?)';", 32);
-    public final CharsetDecoder a = StandardCharsets.UTF_8.newDecoder();
-    public final CharsetDecoder b = StandardCharsets.ISO_8859_1.newDecoder();
+import j$.util.Objects;
+import java.util.Arrays;
+import java.util.Collection;
+public final class gs5 extends pr5 {
+    public Object[] d;
+    public int e;
 
     @Override
-    public final on7 b(qn7 qn7Var, ByteBuffer byteBuffer) {
-        String str;
-        CharsetDecoder charsetDecoder = this.b;
-        CharsetDecoder charsetDecoder2 = this.a;
-        String str2 = null;
-        try {
-            str = charsetDecoder2.decode(byteBuffer).toString();
-        } catch (CharacterCodingException unused) {
-            try {
-                String charBuffer = charsetDecoder.decode(byteBuffer).toString();
-                charsetDecoder.reset();
-                byteBuffer.rewind();
-                str = charBuffer;
-            } catch (CharacterCodingException unused2) {
-                charsetDecoder.reset();
-                byteBuffer.rewind();
-                str = null;
-            } catch (Throwable th) {
-                charsetDecoder.reset();
-                byteBuffer.rewind();
-                throw th;
-            }
-        } finally {
-            charsetDecoder2.reset();
-            byteBuffer.rewind();
-        }
-        byte[] bArr = new byte[byteBuffer.limit()];
-        byteBuffer.get(bArr);
-        if (str == null) {
-            return new on7(new is5(bArr, null, null));
-        }
-        Matcher matcher = c.matcher(str);
-        String str3 = null;
-        for (int i = 0; matcher.find(i); i = matcher.end()) {
-            String group = matcher.group(1);
-            String group2 = matcher.group(2);
-            if (group != null) {
-                String c2 = aug.c(group);
-                c2.getClass();
-                if (!c2.equals("streamurl")) {
-                    if (c2.equals("streamtitle")) {
-                        str2 = group2;
+    public final qr5 a(Object obj) {
+        f(obj);
+        return this;
+    }
+
+    public final void f(Object obj) {
+        obj.getClass();
+        if (this.d != null) {
+            int o = hs5.o(this.b);
+            Object[] objArr = this.d;
+            if (o <= objArr.length) {
+                int length = objArr.length - 1;
+                int hashCode = obj.hashCode();
+                int a = vyh.a(hashCode);
+                while (true) {
+                    int i = a & length;
+                    Object[] objArr2 = this.d;
+                    Object obj2 = objArr2[i];
+                    if (obj2 == null) {
+                        objArr2[i] = obj;
+                        this.e += hashCode;
+                        c(obj);
+                        return;
+                    } else if (obj2.equals(obj)) {
+                        return;
+                    } else {
+                        a = i + 1;
                     }
-                } else {
-                    str3 = group2;
                 }
             }
         }
-        return new on7(new is5(bArr, str2, str3));
+        this.d = null;
+        c(obj);
+    }
+
+    public final void g(Collection collection) {
+        collection.getClass();
+        if (this.d != null) {
+            for (Object obj : collection) {
+                f(obj);
+            }
+            return;
+        }
+        d(collection);
+    }
+
+    public final hs5 h() {
+        hs5 p;
+        Object[] objArr;
+        int i = this.b;
+        if (i != 0) {
+            boolean z = false;
+            if (i != 1) {
+                if (this.d != null && hs5.o(i) == this.d.length) {
+                    int i2 = this.b;
+                    Object[] objArr2 = this.a;
+                    int length = objArr2.length;
+                    if (i2 < (length >> 1) + (length >> 2)) {
+                        z = true;
+                    }
+                    if (z) {
+                        objArr2 = Arrays.copyOf(objArr2, i2);
+                    }
+                    p = new de9(this.e, objArr.length - 1, this.b, objArr2, this.d);
+                } else {
+                    p = hs5.p(this.b, this.a);
+                    this.b = p.size();
+                }
+                this.c = true;
+                this.d = null;
+                return p;
+            }
+            Object obj = this.a[0];
+            Objects.requireNonNull(obj);
+            int i3 = hs5.c;
+            return new vpa(obj);
+        }
+        int i4 = hs5.c;
+        return de9.s;
     }
 }

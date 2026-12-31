@@ -1,104 +1,31 @@
 package defpackage;
+public final class ya0 {
+    public long a;
+    public String b;
+    public String c;
+    public long d;
+    public int e;
+    public byte f;
 
-import java.util.List;
-public final class ya0 extends m13 {
-    public final List a;
-    public final ab0 b;
-    public final y03 c;
-    public final d13 d;
-    public final bb0 e;
-    public final List f;
-
-    public ya0(List list, ab0 ab0Var, y03 y03Var, d13 d13Var, bb0 bb0Var, List list2) {
-        this.a = list;
-        this.b = ab0Var;
-        this.c = y03Var;
-        this.d = d13Var;
-        this.e = bb0Var;
-        this.f = list2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof m13) {
-                m13 m13Var = (m13) obj;
-                List list = this.a;
-                if (list == null) {
-                    if (((ya0) m13Var).a != null) {
-                        return false;
-                    }
-                } else if (!list.equals(((ya0) m13Var).a)) {
-                    return false;
-                }
-                ab0 ab0Var = this.b;
-                if (ab0Var == null) {
-                    if (((ya0) m13Var).b != null) {
-                        return false;
-                    }
-                } else if (!ab0Var.equals(((ya0) m13Var).b)) {
-                    return false;
-                }
-                y03 y03Var = this.c;
-                if (y03Var == null) {
-                    if (((ya0) m13Var).c != null) {
-                        return false;
-                    }
-                } else if (!y03Var.equals(((ya0) m13Var).c)) {
-                    return false;
-                }
-                d13 d13Var = this.d;
-                if (d13Var == null) {
-                    if (((ya0) m13Var).d != null) {
-                        return false;
-                    }
-                } else if (!d13Var.equals(((ya0) m13Var).d)) {
-                    return false;
-                }
-                ya0 ya0Var = (ya0) m13Var;
-                if (this.e.equals(ya0Var.e) && this.f.equals(ya0Var.f)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final za0 a() {
+        String str;
+        if (this.f == 7 && (str = this.b) != null) {
+            return new za0(str, this.e, this.c, this.a, this.d);
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        int hashCode2;
-        int hashCode3;
-        int i = 0;
-        List list = this.a;
-        if (list == null) {
-            hashCode = 0;
-        } else {
-            hashCode = list.hashCode();
+        StringBuilder sb = new StringBuilder();
+        if ((this.f & 1) == 0) {
+            sb.append(" pc");
         }
-        int i2 = (hashCode ^ 1000003) * 1000003;
-        ab0 ab0Var = this.b;
-        if (ab0Var == null) {
-            hashCode2 = 0;
-        } else {
-            hashCode2 = ab0Var.hashCode();
+        if (this.b == null) {
+            sb.append(" symbol");
         }
-        int i3 = (i2 ^ hashCode2) * 1000003;
-        y03 y03Var = this.c;
-        if (y03Var == null) {
-            hashCode3 = 0;
-        } else {
-            hashCode3 = y03Var.hashCode();
+        if ((this.f & 2) == 0) {
+            sb.append(" offset");
         }
-        int i4 = (i3 ^ hashCode3) * 1000003;
-        d13 d13Var = this.d;
-        if (d13Var != null) {
-            i = d13Var.hashCode();
+        if ((this.f & 4) == 0) {
+            sb.append(" importance");
         }
-        return ((((i4 ^ i) * 1000003) ^ this.e.hashCode()) * 1000003) ^ this.f.hashCode();
-    }
-
-    public final String toString() {
-        return "Execution{threads=" + this.a + ", exception=" + this.b + ", appExitInfo=" + this.c + ", profilingManagerInfo=" + this.d + ", signal=" + this.e + ", binaries=" + this.f + "}";
+        une.b(os2.o("Missing required properties:", sb));
+        return null;
     }
 }

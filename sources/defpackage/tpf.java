@@ -1,4 +1,20 @@
 package defpackage;
-public abstract class tpf {
-    public static final mp a = new mp("Wallet.API", new sy5((byte) 12), new Object());
+public final class tpf {
+    public final int a;
+    public final Class b;
+    public final byte c;
+    public final byte d;
+    public final byte e;
+
+    public tpf(int i, Class cls, int i2, int i3, byte b) {
+        this.e = b;
+        this.a = i;
+        this.b = cls;
+        this.d = i2;
+        this.c = i3;
+    }
+
+    public final void a(android.view.View r7, java.lang.Object r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tpf.a(android.view.View, java.lang.Object):void");
+    }
 }

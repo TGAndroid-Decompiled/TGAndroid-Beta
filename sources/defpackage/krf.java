@@ -1,36 +1,29 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class krf extends FrameLayout {
-    public View a;
-    public float b;
-    public int c;
-    public final ec d;
-    public final wrf e;
+public final class krf extends trf {
+    public final urf y0;
 
-    public krf(wrf wrfVar, Context context) {
-        super(context);
-        this.e = wrfVar;
-        this.d = new ec(this, (byte) 14);
+    public krf(urf urfVar, Context context, boolean z, int i, wue wueVar) {
+        super(i, wueVar, context, z);
+        this.y0 = urfVar;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        getViewTreeObserver().addOnPreDrawListener(this.d);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        getViewTreeObserver().removeOnPreDrawListener(this.d);
-        super.onDetachedFromWindow();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.e.m1();
+    public final void g(float f, int i, int i2) {
+        int i3;
+        boolean z;
+        super.g(f, i, i2);
+        if (f <= 0.5f) {
+            i3 = i;
+        } else {
+            i3 = i2;
+        }
+        if (i < i2) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.y0.x(i3, z);
     }
 }

@@ -1,20 +1,16 @@
 package defpackage;
+public interface m8f {
+    void a(long j, int i, int i2, int i3, l8f l8fVar);
 
-import java.nio.ByteBuffer;
-import java.util.logging.Logger;
-public final class m8f extends rh0 {
-    public ByteBuffer d;
+    void b(h48 h48Var, int i, int i2);
 
-    static {
-        Logger.getLogger(m8f.class.getName());
-    }
+    int c(l73 l73Var, int i, boolean z);
 
-    @Override
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = (ByteBuffer) byteBuffer.slice().limit(this.b);
-    }
+    void d(long j);
 
-    public final String toString() {
-        return "UnknownDescriptor{tag=" + this.a + ", sizeOfInstance=" + this.b + ", data=" + this.d + '}';
-    }
+    void e(int i, h48 h48Var);
+
+    int f(l73 l73Var, int i, boolean z);
+
+    void g(qq4 qq4Var);
 }

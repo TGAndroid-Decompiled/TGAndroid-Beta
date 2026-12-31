@@ -1,76 +1,45 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class obc extends TLObject {
-    public int accent_color;
-    public nsb base_theme;
-    public int flags;
-    public ArrayList<Integer> message_colors;
-    public boolean message_colors_animated;
-    public int outbox_accent_color;
-    public zbc wallpaper;
-    public n4d wallpaper_settings;
+import org.telegram.tgnet.TLRPC;
+public class obc extends gac {
+    public TLRPC.TL_textWithEntities message;
 
     @Override
     public final String getName() {
-        return "inputThemeSettings";
+        return "messageActionGiftPremium";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        TLObject tLObject;
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.message_colors_animated = TLObject.hasFlag(readInt32, 4);
-        this.base_theme = nsb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.accent_color = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.outbox_accent_color = inputSerializedData.readInt32(z);
-        }
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.currency = inputSerializedData.readString(z);
+        this.amount = inputSerializedData.readInt64(z);
+        this.days = inputSerializedData.readInt32(z);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.message_colors = Vector.deserializeInt(inputSerializedData, z);
+            this.cryptoCurrency = inputSerializedData.readString(z);
+            this.cryptoAmount = inputSerializedData.readInt64(z);
         }
         if (TLObject.hasFlag(this.flags, 2)) {
-            int readInt322 = inputSerializedData.readInt32(z);
-            if (readInt322 != -1770371538) {
-                if (readInt322 != -433014407) {
-                    if (readInt322 != 1913199744) {
-                        tLObject = null;
-                    } else {
-                        tLObject = new TLObject();
-                    }
-                } else {
-                    tLObject = new TLObject();
-                }
-            } else {
-                tLObject = new TLObject();
-            }
-            this.wallpaper = (zbc) TLObject.TLdeserialize("InputWallPaper", tLObject, inputSerializedData, readInt322, z);
-            this.wallpaper_settings = n4d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.message = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1881255857);
-        int flag = TLObject.setFlag(this.flags, 4, this.message_colors_animated);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.base_theme.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.accent_color);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeInt32(this.outbox_accent_color);
-        }
+        outputSerializedData.writeInt32(1223234306);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeString(this.currency);
+        outputSerializedData.writeInt64(this.amount);
+        outputSerializedData.writeInt32(this.days);
         if (TLObject.hasFlag(this.flags, 1)) {
-            Vector.serializeInt(outputSerializedData, this.message_colors);
+            outputSerializedData.writeString(this.cryptoCurrency);
+            outputSerializedData.writeInt64(this.cryptoAmount);
         }
         if (TLObject.hasFlag(this.flags, 2)) {
-            this.wallpaper.serializeToStream(outputSerializedData);
-            this.wallpaper_settings.serializeToStream(outputSerializedData);
+            this.message.serializeToStream(outputSerializedData);
         }
     }
 }

@@ -1,8 +1,58 @@
 package defpackage;
-public interface dr4 {
-    void a(int i, int i2, int i3);
+public abstract class dr4 extends zye {
+    public final zye e;
 
-    void b(int i, int i2, int i3);
+    public dr4(zye zyeVar) {
+        this.e = zyeVar;
+    }
 
-    int c(int i, int i2);
+    @Override
+    public final int a(boolean z) {
+        return this.e.a(z);
+    }
+
+    @Override
+    public int b(Object obj) {
+        return this.e.b(obj);
+    }
+
+    @Override
+    public final int c(boolean z) {
+        return this.e.c(z);
+    }
+
+    @Override
+    public int e(int i, int i2, boolean z) {
+        return this.e.e(i, i2, z);
+    }
+
+    @Override
+    public wye f(int i, wye wyeVar, boolean z) {
+        return this.e.f(i, wyeVar, z);
+    }
+
+    @Override
+    public final int h() {
+        return this.e.h();
+    }
+
+    @Override
+    public int k(int i, int i2, boolean z) {
+        return this.e.k(i, i2, z);
+    }
+
+    @Override
+    public Object l(int i) {
+        return this.e.l(i);
+    }
+
+    @Override
+    public yye m(int i, yye yyeVar, long j) {
+        return this.e.m(i, yyeVar, j);
+    }
+
+    @Override
+    public final int o() {
+        return this.e.o();
+    }
 }

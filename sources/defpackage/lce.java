@@ -5,34 +5,37 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class lce extends TLMethod {
-    public boolean dark;
+    public int add_offset;
     private int flags;
-    public int id;
-    public g8c peer;
+    public int limit;
+    public int max_id;
+    public int min_id;
+    public int offset_id;
+    public h4c peer;
+    public int top_msg_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (1355613820 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (ckd) TLObject.TLdeserialize("stats.storyStats", tLObject, inputSerializedData, i, z);
+        return pnd.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "stats.getStoryStats";
+        return "messages.getUnreadPollVotes";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(927985472);
-        int flag = TLObject.setFlag(this.flags, 1, this.dark);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(1126722802);
+        outputSerializedData.writeInt32(this.flags);
         this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.top_msg_id);
+        }
+        outputSerializedData.writeInt32(this.offset_id);
+        outputSerializedData.writeInt32(this.add_offset);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(this.max_id);
+        outputSerializedData.writeInt32(this.min_id);
     }
 }

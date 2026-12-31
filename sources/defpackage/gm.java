@@ -5,16 +5,20 @@ import android.text.style.ClickableSpan;
 import android.view.View;
 public final class gm extends ClickableSpan {
     public final int a;
-    public final Runnable b;
+    public final int b;
+    public final wue c;
+    public final Runnable d;
 
-    public gm(int i, Runnable runnable) {
+    public gm(int i, int i2, wue wueVar, Runnable runnable) {
         this.a = i;
-        this.b = runnable;
+        this.b = i2;
+        this.c = wueVar;
+        this.d = runnable;
     }
 
     @Override
     public final void onClick(View view) {
-        Runnable runnable = this.b;
+        Runnable runnable = this.d;
         if (runnable != null) {
             runnable.run();
         }
@@ -22,8 +26,21 @@ public final class gm extends ClickableSpan {
 
     @Override
     public final void updateDrawState(TextPaint textPaint) {
+        boolean z;
         super.updateDrawState(textPaint);
-        textPaint.setUnderlineText(false);
-        textPaint.setColor(this.a);
+        int i = this.a;
+        if (i == 4) {
+            z = true;
+        } else {
+            z = false;
+        }
+        textPaint.setUnderlineText(z);
+        int i2 = this.b;
+        if (i2 >= 0) {
+            textPaint.setColor(ave.u0(i2, this.c));
+        }
+        if (i == 2) {
+            textPaint.setTypeface(pm.o());
+        }
     }
 }

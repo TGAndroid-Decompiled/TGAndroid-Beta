@@ -2,26 +2,31 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class b4c extends r3c {
-    public int duration;
+public final class b4c extends a4c {
+    public byte[] authenticator_data;
+    public nub client_data;
+    public byte[] signature;
+    public String user_handle;
 
     @Override
     public final String getName() {
-        return "groupCallDiscarded";
+        return "inputPasskeyResponseLogin";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.id = inputSerializedData.readInt64(z);
-        this.access_hash = inputSerializedData.readInt64(z);
-        this.duration = inputSerializedData.readInt32(z);
+        this.client_data = nub.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.authenticator_data = inputSerializedData.readByteArray(z);
+        this.signature = inputSerializedData.readByteArray(z);
+        this.user_handle = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2004925620);
-        outputSerializedData.writeInt64(this.id);
-        outputSerializedData.writeInt64(this.access_hash);
-        outputSerializedData.writeInt32(this.duration);
+        outputSerializedData.writeInt32(-1021329078);
+        this.client_data.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByteArray(this.authenticator_data);
+        outputSerializedData.writeByteArray(this.signature);
+        outputSerializedData.writeString(this.user_handle);
     }
 }

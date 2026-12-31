@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class hgi {
+public final class hgi extends ycg {
 }

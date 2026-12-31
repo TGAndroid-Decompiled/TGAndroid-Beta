@@ -1,101 +1,60 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class tr9 extends yje {
-    public final ds9 F0;
-    public final fs9 G0;
-
-    public tr9(fs9 fs9Var, ds9 ds9Var) {
-        this.G0 = fs9Var;
-        this.F0 = ds9Var;
-    }
-
-    @Override
-    public final boolean B() {
-        fs9 fs9Var = this.G0;
-        CharSequence q = fs9Var.y3.q();
-        if (q != null && q.length() != 0) {
-            fs9Var.o5(q);
-            return true;
-        }
-        return true;
-    }
-
-    @Override
-    public final void C() {
-        fs9 fs9Var = this.G0;
-        CharSequence q = fs9Var.y3.q();
-        if (q != null && q.length() > 0) {
-            fs9Var.o5(q);
-        }
-        fs9Var.J2();
-    }
-
-    @Override
-    public final void E() {
-        super.E();
-        this.F0.w();
-    }
-
-    @Override
-    public final void G() {
-        this.G0.l4();
-    }
-
-    @Override
-    public final boolean I() {
-        if (Z()) {
-            return true;
-        }
-        return this.G0.e5();
-    }
-
-    @Override
-    public final void J(float f, float f2) {
-        fs9 fs9Var = this.G0;
-        fs9Var.D3 = true;
-        fs9Var.E3 = f;
-        fs9Var.F3 = f2;
-    }
-
-    @Override
-    public final boolean i() {
-        int size;
-        String str;
-        int length;
-        fs9 fs9Var = this.G0;
-        tr9 tr9Var = fs9Var.y3;
-        ArrayList arrayList = fs9Var.w3;
-        boolean z = false;
-        if (!arrayList.isEmpty() && tr9Var.w() && tr9Var.p0 == 0 && tr9Var.q0 == 0 && tr9Var.r0 <= 0 && tr9Var.s0 == (size = arrayList.size() - 1)) {
-            nm0 nm0Var = (nm0) arrayList.get(size);
-            if (bw9.n(nm0Var.b)) {
-                str = dw9.l(bw9.i(nm0Var.b));
+import android.os.Handler;
+import android.os.HandlerThread;
+import java.io.File;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.atomic.AtomicBoolean;
+public abstract class tr9 {
+    public static File a(z77 z77Var, File file, AtomicBoolean atomicBoolean, yjf yjfVar) {
+        int i;
+        st9 st9Var;
+        st9 st9Var2;
+        if (z77Var != null && z77Var.u4() && z77Var.p2() != null && file.exists()) {
+            long[] d = p4i.d(file);
+            if (d != null) {
+                i = (int) d[0];
             } else {
-                str = "";
+                i = 0;
             }
-            int i = !str.isEmpty();
-            if (tr9Var.t0 == i) {
-                if (i == 1) {
-                    length = str.length();
+            if (i > 0) {
+                tad p2 = z77Var.p2();
+                if (i <= 0) {
+                    i = 30;
+                }
+                qvb V1 = z77.V1(z77Var.I0());
+                if (p2 != null && V1 != null) {
+                    st9Var2 = st9.c(p2, V1.w, V1.h, i);
                 } else {
-                    length = bw9.y(nm0Var.b).length();
+                    st9Var2 = null;
                 }
-                if (tr9Var.u0 >= length) {
-                    z = true;
+                st9Var = st9Var2;
+            } else {
+                st9Var = null;
+            }
+            if (st9Var != null) {
+                File file2 = new File(pm.F0(), "round_export_" + z77Var.I0().id + "_" + System.nanoTime() + ".mp4");
+                HandlerThread handlerThread = new HandlerThread("RoundVideoExport");
+                handlerThread.start();
+                Handler handler = new Handler(handlerThread.getLooper());
+                CountDownLatch countDownLatch = new CountDownLatch(1);
+                boolean[] zArr = new boolean[1];
+                r9f[] r9fVarArr = new r9f[1];
+                handler.post(new y85(file, st9Var, r9fVarArr, handlerThread, zArr, countDownLatch, file2, handler, new rr9(r9fVarArr, countDownLatch, atomicBoolean, yjfVar, new Object(), handler), (byte) 4));
+                try {
+                    countDownLatch.await();
+                } catch (InterruptedException unused) {
+                    handler.post(new jj9(r9fVarArr, (byte) 11));
+                    Thread.currentThread().interrupt();
                 }
+                handlerThread.quitSafely();
+                if (!zArr[0]) {
+                    file2.delete();
+                    return null;
+                }
+                return file2;
             }
         }
-        return !z;
-    }
-
-    @Override
-    public final int n() {
-        return this.G0.getPaddingBottom();
-    }
-
-    @Override
-    public final int o() {
-        return this.G0.getPaddingTop();
+        return null;
     }
 }

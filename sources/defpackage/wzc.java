@@ -2,23 +2,23 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class wzc extends rvc {
-    public TLRPC.Message message;
-
+import org.telegram.tgnet.Vector;
+public final class wzc extends szc {
     @Override
     public final String getName() {
-        return "updateQuickReplyMessage";
+        return "stickerSetMultiCovered";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.message = TLRPC.Message.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.set = rzc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.covers = Vector.deserialize(inputSerializedData, new une((byte) 9), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1040518415);
-        this.message.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(872932635);
+        this.set.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.covers);
     }
 }

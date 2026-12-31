@@ -25,7 +25,7 @@ public class GlShader {
                 return;
             }
             Logging.e("GlShader", "Could not link program: " + GLES20.glGetProgramInfoLog(this.program));
-            gn4.h(GLES20.glGetProgramInfoLog(this.program));
+            tk4.h(GLES20.glGetProgramInfoLog(this.program));
             throw null;
         }
         int glGetError = GLES20.glGetError();
@@ -44,7 +44,7 @@ public class GlShader {
                 return glCreateShader;
             }
             Logging.e("GlShader", "Compile error " + GLES20.glGetShaderInfoLog(glCreateShader) + " in shader:\n" + str);
-            gn4.h(GLES20.glGetShaderInfoLog(glCreateShader));
+            tk4.h(GLES20.glGetShaderInfoLog(glCreateShader));
             return 0;
         }
         int glGetError = GLES20.glGetError();
@@ -58,10 +58,10 @@ public class GlShader {
             if (glGetAttribLocation >= 0) {
                 return glGetAttribLocation;
             }
-            gn4.h(zt6.o("Could not locate '", str, "' in program"));
+            tk4.h(zo6.o("Could not locate '", str, "' in program"));
             return 0;
         }
-        gn4.h("The program has been released");
+        tk4.h("The program has been released");
         return 0;
     }
 
@@ -72,10 +72,10 @@ public class GlShader {
             if (glGetUniformLocation >= 0) {
                 return glGetUniformLocation;
             }
-            gn4.h(zt6.o("Could not locate uniform '", str, "' in program"));
+            tk4.h(zo6.o("Could not locate uniform '", str, "' in program"));
             return 0;
         }
-        gn4.h("The program has been released");
+        tk4.h("The program has been released");
         return 0;
     }
 
@@ -96,7 +96,7 @@ public class GlShader {
             GlUtil.checkNoGLES2Error("setVertexAttribArray");
             return;
         }
-        gn4.h("The program has been released");
+        tk4.h("The program has been released");
     }
 
     public void useProgram() {
@@ -107,7 +107,7 @@ public class GlShader {
             GlUtil.checkNoGLES2Error("glUseProgram");
             return;
         }
-        gn4.h("The program has been released");
+        tk4.h("The program has been released");
     }
 
     public void setVertexAttribArray(String str, int i, FloatBuffer floatBuffer) {

@@ -1,30 +1,16 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class uy4 extends sh9 {
-    public final byte a;
-    public final dz4 b;
+import android.graphics.Canvas;
+import android.graphics.RenderNode;
+public final class uy4 {
+    public final RenderNode a = yu1.o();
 
-    public uy4(dz4 dz4Var, byte b) {
-        this.a = b;
-        this.b = dz4Var;
+    public final Canvas a(int i, int i2) {
+        this.a.setPosition(0, 0, i, i2);
+        return this.a.beginRecording(i, i2);
     }
 
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        dz4 dz4Var = this.b;
-        switch (b) {
-            case 0:
-                dz4Var.invalidate();
-                return;
-            default:
-                r7 r7Var = dz4Var.K;
-                if (dz4Var.n.M1 && r7Var != null && r7Var.getSearchField() != null) {
-                    nm.x1(r7Var.getSearchContainer());
-                    return;
-                }
-                return;
-        }
+    public final void b() {
+        this.a.endRecording();
     }
 }

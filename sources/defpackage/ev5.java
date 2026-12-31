@@ -1,68 +1,12 @@
 package defpackage;
+public interface ev5 {
+    Object a(z83 z83Var);
 
-import java.util.Iterator;
-import java.util.ListIterator;
-public final class ev5 extends fv5 {
-    public final transient int c;
-    public final transient int d;
-    public final fv5 e;
+    Object b(hx2 hx2Var);
 
-    public ev5(fv5 fv5Var, int i, int i2) {
-        this.e = fv5Var;
-        this.c = i;
-        this.d = i2;
-    }
+    Object c(hu4 hu4Var, hx2 hx2Var);
 
-    @Override
-    public final Object get(int i) {
-        wyh.j(i, this.d);
-        return this.e.get(i + this.c);
-    }
+    to4 d();
 
-    @Override
-    public final Object[] h() {
-        return this.e.h();
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final int k() {
-        return this.e.l() + this.c + this.d;
-    }
-
-    @Override
-    public final int l() {
-        return this.e.l() + this.c;
-    }
-
-    @Override
-    public final ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final boolean m() {
-        return true;
-    }
-
-    @Override
-    public final int size() {
-        return this.d;
-    }
-
-    @Override
-    public final fv5 subList(int i, int i2) {
-        wyh.n(i, i2, this.d);
-        int i3 = this.c;
-        return this.e.subList(i + i3, i2 + i3);
-    }
-
-    @Override
-    public final ListIterator listIterator(int i) {
-        return listIterator(i);
-    }
+    Object e(vu4 vu4Var, hx2 hx2Var);
 }

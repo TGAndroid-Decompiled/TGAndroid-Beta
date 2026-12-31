@@ -1,10 +1,18 @@
 package defpackage;
-public final class iq8 {
-    public final long a;
-    public final long b;
 
-    public iq8(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+public final class iq8 extends BitmapDrawable {
+    public int[] a;
+    public Drawable b;
+
+    @Override
+    public final void setColorFilter(int i, PorterDuff.Mode mode) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

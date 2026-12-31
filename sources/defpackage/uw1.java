@@ -1,98 +1,91 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.animation.AnimationUtils;
-import org.telegram.messenger.Utilities;
+import android.app.Activity;
+import android.content.SharedPreferences;
+import android.view.View;
+import android.widget.ImageView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class uw1 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a = 0;
-    public final float b;
+import org.telegram.ui.Components.UndoView;
+public final class uw1 implements View.OnClickListener {
+    public final byte a;
+    public final Object b;
     public final Object c;
     public final Object d;
-    public final Object e;
 
-    public uw1(tw5 tw5Var, zq8 zq8Var, o21 o21Var, float f) {
-        this.c = tw5Var;
-        this.d = zq8Var;
-        this.e = o21Var;
-        this.b = f;
+    public uw1(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float f;
-        int currentColor;
+    public final void onClick(View view) {
+        String str;
+        int i;
+        int i2;
         byte b = this.a;
-        float f2 = this.b;
-        Object obj = this.e;
-        Object obj2 = this.d;
-        Object obj3 = this.c;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        Object obj3 = this.d;
         switch (b) {
             case 0:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj3;
-                e02 e02Var = (e02) obj2;
-                ChatActivityEnterView.RecordCircle recordCircle = (ChatActivityEnterView.RecordCircle) obj;
-                float f3 = ChatActivityEnterView.s9;
-                int i = (chatActivityEnterView.P5 > 0.0f ? 1 : (chatActivityEnterView.P5 == 0.0f ? 0 : -1));
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (i != 0) {
-                    if (chatActivityEnterView.P5 != 0.0f) {
-                        f = (float) (AnimationUtils.currentAnimationTimeMillis() - chatActivityEnterView.Q5);
+                ImageView imageView = chatActivityEnterView.A2;
+                wu1 wu1Var = (wu1) obj2;
+                if (wu1Var != null) {
+                    chatActivityEnterView.Y2 = !chatActivityEnterView.Y2;
+                    l43 l43Var = chatActivityEnterView.i0;
+                    if (l43Var == null) {
+                        l43Var = new l43((Activity) obj, 2131231519);
+                        chatActivityEnterView.i0 = l43Var;
+                    }
+                    l43Var.a(chatActivityEnterView.Y2, true);
+                    imageView.setImageDrawable(chatActivityEnterView.i0);
+                    SharedPreferences.Editor edit = gg7.w1(chatActivityEnterView.U).c4.edit();
+                    edit.putBoolean("silent_" + chatActivityEnterView.I3, chatActivityEnterView.Y2).commit();
+                    vu7.o(chatActivityEnterView.U).g0(chatActivityEnterView.I3, wu1Var.b(), true);
+                    wu1Var.o6();
+                    UndoView undoView = wu1Var.R3;
+                    if (undoView != null) {
+                        if (!chatActivityEnterView.Y2) {
+                            i2 = 54;
+                        } else {
+                            i2 = 55;
+                        }
+                        undoView.j(i2, 0L, null);
+                    }
+                    if (chatActivityEnterView.Y2) {
+                        str = "AccDescrChanSilentOn";
+                        i = 2131754902;
                     } else {
-                        f = chatActivityEnterView.W5;
+                        str = "AccDescrChanSilentOff";
+                        i = 2131754903;
                     }
-                    floatValue = Math.max(floatValue, (f / 1000.0f) * 1000.0f);
+                    imageView.setContentDescription(rf6.M0(i, str));
+                    chatActivityEnterView.G2(true);
+                    return;
                 }
-                chatActivityEnterView.W5 = floatValue;
-                float interpolation = i63.g.getInterpolation(Utilities.i((floatValue - 60.0f) / 170.0f, 1.0f, 0.0f));
-                float f4 = chatActivityEnterView.X5;
-                float i2 = Utilities.i((floatValue - f4) / Math.max(60.0f, chatActivityEnterView.Y5 - f4), 1.0f, 0.0f);
-                e02Var.w = interpolation;
-                e02Var.x = i2;
-                e02Var.invalidate();
-                double radians = Math.toRadians(e02Var.g());
-                chatActivityEnterView.O5.S = ((float) Math.sin(radians)) * f2;
-                chatActivityEnterView.O5.T = (1.0f - ((float) Math.cos(radians))) * f2;
-                float f5 = chatActivityEnterView.Z5;
-                if (floatValue >= f5) {
-                    float min = Math.min(1.0f, (floatValue - f5) / 260.0f);
-                    e02Var.y = min;
-                    e02Var.invalidate();
-                    chatActivityEnterView.u(min);
-                    if (!chatActivityEnterView.b6) {
-                        chatActivityEnterView.b6 = true;
-                        chatActivityEnterView.O2(true);
-                    }
-                }
-                recordCircle.invalidate();
                 return;
             default:
-                o21 o21Var = (o21) obj;
-                mk9 mk9Var = ((tw5) obj3).a;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ub8 ub8Var = new ub8(new zq8[]{(zq8) obj2});
-                o21Var.getClass();
-                if (o21Var instanceof k21) {
-                    currentColor = -1;
-                } else {
-                    currentColor = mk9Var.getCurrentColor();
-                }
-                ub8Var.c = currentColor;
-                ub8Var.d = floatValue2 * f2;
-                ub8Var.e = o21Var;
-                a88 painting = mk9Var.getPainting();
-                if (painting.L == null) {
-                    painting.f.f(new a67(painting, ub8Var, true, true, null, (byte) 1));
+                z24 z24Var = (z24) ((i6) obj3).b;
+                boolean[] zArr = (boolean[]) obj2;
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    bf[] bfVarArr = {new bf(3, null, z24Var.J.getContext())};
+                    ?? tLMethod = new TLMethod();
+                    w34 w34Var = z24Var.J;
+                    String str2 = z24Var.x;
+                    if (str2 == null) {
+                        str2 = w34Var.a1[0];
+                    }
+                    tLMethod.lang_code = str2;
+                    pm.i3(new rg7(this, bfVarArr, ConnectionsManager.getInstance(w34Var.g1).sendRequest(tLMethod, new wo0(this, bfVarArr, (jt2) obj, (byte) 23)), (byte) 24), 1000L);
                     return;
                 }
                 return;
         }
-    }
-
-    public uw1(ChatActivityEnterView chatActivityEnterView, e02 e02Var, float f, ChatActivityEnterView.RecordCircle recordCircle) {
-        this.c = chatActivityEnterView;
-        this.d = e02Var;
-        this.b = f;
-        this.e = recordCircle;
     }
 }

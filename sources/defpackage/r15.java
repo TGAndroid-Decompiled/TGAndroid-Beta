@@ -1,95 +1,39 @@
 package defpackage;
 
-import android.graphics.BlendMode;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.RecordingCanvas;
-import android.graphics.RenderNode;
-import android.graphics.RuntimeShader;
-import android.graphics.Shader;
-public final class r15 {
-    public static String f;
-    public final Paint a;
-    public final Paint b;
-    public final RuntimeShader c;
-    public final RuntimeShader d;
-    public final RenderNode e;
+import android.content.Context;
+import android.view.View;
+public final class r15 extends zxa {
+    public final byte F3 = 0;
+    public final sz0 G3;
 
-    public r15(RuntimeShader runtimeShader, RuntimeShader runtimeShader2) {
-        BlendMode blendMode;
-        Paint paint = new Paint();
-        this.a = paint;
-        Paint paint2 = new Paint();
-        this.b = paint2;
-        this.e = new RenderNode("giftClub");
-        this.c = runtimeShader;
-        this.d = runtimeShader2;
-        paint.setShader(runtimeShader);
-        paint2.setShader(runtimeShader2);
-        blendMode = BlendMode.PLUS;
-        paint2.setBlendMode(blendMode);
+    public r15(d25 d25Var, Context context, int i, long j, wue wueVar) {
+        super(context, i, j, wueVar, null);
+        this.G3 = d25Var;
     }
 
-    public static r15 a() {
-        try {
-            if (f == null) {
-                f = nm.z2(null, 2131624052);
-            }
-            ed.c();
-            RuntimeShader e = ed.e(f);
-            ed.c();
-            RuntimeShader e2 = ed.e(f);
-            e.setFloatUniform("mode", 0.0f);
-            e2.setFloatUniform("mode", 1.0f);
-            RuntimeShader[] runtimeShaderArr = {e, e2};
-            for (int i = 0; i < 2; i++) {
-                RuntimeShader runtimeShader = runtimeShaderArr[i];
-                runtimeShader.setFloatUniform("music", 0.0f, 0.0f);
-                runtimeShader.setFloatUniform("fallback", 1.0f, 1.0f, 1.0f);
-                runtimeShader.setFloatUniform("dropCount", 0.0f);
-            }
-            return new r15(e, e2);
-        } catch (Exception e3) {
-            ug4.g(e3, true);
-            return null;
+    @Override
+    public final int I() {
+        switch (this.F3) {
+            case 1:
+                return ((zxa) this.G3).I();
+            default:
+                return super.I();
         }
     }
 
-    public final void b(Canvas canvas, float f2, float f3, float f4) {
-        int ceil = (int) Math.ceil(f2 * 0.25f);
-        int ceil2 = (int) Math.ceil(f3 * 0.25f);
-        if (ceil > 0 && ceil2 > 0) {
-            this.e.setPosition(0, 0, ceil, ceil2);
-            this.e.setUseCompositingLayer(true, null);
-            RecordingCanvas beginRecording = this.e.beginRecording(ceil, ceil2);
-            float f5 = 0.25f * f4;
-            beginRecording.scale(f5, f5);
-            beginRecording.drawRect(0.0f, 0.0f, f2 / f4, f3 / f4, this.a);
-            this.e.endRecording();
-            canvas.save();
-            canvas.scale(4.0f, 4.0f);
-            canvas.drawRenderNode(this.e);
-            canvas.restore();
+    @Override
+    public final j41 j() {
+        switch (this.F3) {
+            case 0:
+                d25 d25Var = (d25) this.G3;
+                return new j41(d25Var.c, d25Var.K0);
+            default:
+                return super.j();
         }
     }
 
-    public final void c(float f2, float f3, float f4, float f5, float f6, float f7, int i, float[] fArr, int i2) {
-        this.c.setFloatUniform("avatar", f2, f3, f4, f5);
-        this.c.setFloatUniform("music", f6, f7);
-        this.c.setFloatUniform("fallback", Color.red(i) / 255.0f, Color.green(i) / 255.0f, Color.blue(i) / 255.0f);
-        this.c.setFloatUniform("drops", fArr);
-        this.c.setFloatUniform("dropCount", i2);
-        this.a.setShader(this.c);
-    }
-
-    public final void d(float f2, float f3, float f4, float f5, int i, float[] fArr) {
-        this.d.setFloatUniform("avatar", f2, f3, f4, 0.0f);
-        this.d.setFloatUniform("drops", fArr);
-        this.d.setFloatUniform("dropCount", i);
-        Shader shader = this.d;
-        Paint paint = this.b;
-        paint.setShader(shader);
-        paint.setAlpha((int) (f5 * 255.0f));
+    public r15(zxa zxaVar, Context context, int i, long j, wue wueVar, View view) {
+        super(context, i, j, wueVar, view);
+        this.G3 = zxaVar;
     }
 }

@@ -1,62 +1,10 @@
 package defpackage;
+public final class cq4 {
+    public final lz3 a;
+    public boolean b = false;
+    public final gc3 c = new gc3();
 
-import android.graphics.Canvas;
-import android.os.Bundle;
-import android.text.TextPaint;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import java.util.Locale;
-public final class cq4 extends FrameLayout {
-    public w8a a;
-    public float b;
-    public float c;
-    public float d;
-    public ep e;
-    public String f;
-    public TextPaint h;
-    public int n;
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.a.invalidate();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        TextPaint textPaint = this.h;
-        textPaint.setColor(yle.v0(null, yle.A6, false));
-        canvas.drawText(this.f, nm.M(24.0f), nm.M(24.0f), textPaint);
-        textPaint.setColor(yle.v0(null, yle.C6, false));
-        String format = String.format(Locale.ROOT, "%.2f", Float.valueOf(this.d));
-        canvas.drawText(format, (getMeasuredWidth() - nm.M(8.0f)) - textPaint.measureText(format), this.a.getY() + nm.M(23.0f), textPaint);
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        this.a.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        int size = View.MeasureSpec.getSize(i);
-        if (this.n != size) {
-            w8a w8aVar = this.a;
-            float floatValue = ((Float) this.e.get(null)).floatValue();
-            float f = this.b;
-            w8aVar.setProgress((floatValue - f) / (this.c - f));
-            this.n = size;
-        }
-    }
-
-    @Override
-    public final boolean performAccessibilityAction(int i, Bundle bundle) {
-        if (!super.performAccessibilityAction(i, bundle) && !this.a.getSeekBarAccessibilityDelegate().g(this, i, bundle)) {
-            return false;
-        }
-        return true;
+    public cq4(lz3 lz3Var) {
+        this.a = lz3Var;
     }
 }

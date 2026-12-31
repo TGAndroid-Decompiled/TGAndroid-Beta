@@ -1789,6 +1789,7 @@ messages?";
 "LinkSharedTo" = "Link forwarded to **%s**.";
 "ArticleToggleBlock" = "Toggle block";
 "StarsConfirmPurchaseTOS" = "By purchasing you agree to the **Terms of Service**.";
+"#res_575662751" = "Open Settings";
 "ProfileEditBio" = "Edit bio";
 "FolderLinkChatlistUpdate" = "It will not affect chatlist of the links of this folder.";
 "TypePrivateRestrictedForwards" = "Private restricted";
@@ -2176,6 +2177,9 @@ Stay tuned!";
 "BotAttachMenuShortcatAddedAttachAndSide" = "**%s** shortcut added in attachment menu and side menu.";
 "StoriesAlbum" = "Album";
 "MembersOverviewTitle" = "Members";
+"#res_718135204" = "Telegram can’t check that the SIM card with the number **%1$s** is in this phone without access to its phone number. The number never leaves your device.
+
+To create an account, open **Settings**, go to **Permissions › Phone** and choose **Allow**.";
 "WidgetChats" = "Chats";
 "BlockedUsersInfo" = "Blocked users will not be able to contact you and will not see your Last Seen time.";
 "ContactsPermissionAlertNotNow" = "Not now";

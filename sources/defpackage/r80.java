@@ -1,10 +1,21 @@
 package defpackage;
-public final class r80 implements s08 {
-    public static final r80 a = new Object();
-    public static final lf4 b = lf4.c("assignments");
+
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+public final class r80 implements RequestDelegate {
+    public final byte a;
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        ((t08) obj2).a(b, ((mb0) ((t13) obj)).a);
+    public final void run(TLObject tLObject, jxb jxbVar) {
+        byte b = this.a;
+    }
+
+    private final void a(jxb jxbVar, TLObject tLObject) {
+    }
+
+    private final void b(jxb jxbVar, TLObject tLObject) {
+    }
+
+    private final void c(jxb jxbVar, TLObject tLObject) {
     }
 }

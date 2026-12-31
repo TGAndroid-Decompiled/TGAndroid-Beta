@@ -1,168 +1,64 @@
 package defpackage;
 
+import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.view.View;
+import android.view.MotionEvent;
 import android.view.ViewGroup;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.regex.Pattern;
-import org.telegram.tgnet.TLRPC;
-public final class w14 extends bh9 {
-    public final f24 c;
+public final class w14 extends erf {
+    public final w34 A0;
 
-    public w14(f24 f24Var) {
-        this.c = f24Var;
+    public w14(w34 w34Var, Context context) {
+        super(context);
+        this.A0 = w34Var;
     }
 
     @Override
-    public final boolean D(ci9 ci9Var) {
-        if (ci9Var.f == 1) {
-            return true;
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (this.A0.f) {
+            return false;
         }
-        return false;
-    }
-
-    public final int E(int i) {
-        int i2;
-        f24 f24Var = this.c;
-        t14 t14Var = f24Var.n1;
-        if (f24Var.B1) {
-            i2 = 2;
-        } else {
-            i2 = 1;
+        if (getParent() != null) {
+            getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
         }
-        int i3 = 0;
-        while (true) {
-            ArrayList[] arrayListArr = t14Var.c;
-            if (i3 >= arrayListArr.length || i3 == i) {
-                break;
-            }
-            int size = arrayListArr[i3].size();
-            if (t14Var.c.length > 1) {
-                size = Math.min(f24Var.w1.J << 1, size);
-            }
-            i2 += size + 2;
-            i3++;
+        try {
+            return super.onInterceptTouchEvent(motionEvent);
+        } catch (IllegalArgumentException unused) {
+            return false;
         }
-        return i2;
     }
 
     @Override
-    public final int b() {
-        ?? r1;
-        int i;
-        int min;
-        ArrayList arrayList;
-        f24 f24Var = this.c;
-        t14 t14Var = f24Var.n1;
-        if (!t9f.h(f24Var.a).p() && (arrayList = t14Var.b) != null && arrayList.size() == 1 && dc7.i4((TLRPC.TL_messages_stickerSet) t14Var.b.get(0))) {
-            r1 = 1;
+    public final void x(int i, boolean z) {
+        boolean z2;
+        w34 w34Var = this.A0;
+        ry3 ry3Var = w34Var.M;
+        if (i == 1) {
+            z2 = true;
         } else {
-            r1 = 0;
+            z2 = false;
         }
-        f24Var.B1 = r1;
-        int i2 = r1 + 1;
-        if (t14Var.c == null) {
-            i = 0;
-        } else {
-            int i3 = 0;
-            i = 0;
-            while (true) {
-                ArrayList[] arrayListArr = t14Var.c;
-                if (i3 >= arrayListArr.length) {
-                    break;
+        w34Var.P(z2);
+        if (i == getCurrentItem()) {
+            if (i == 0) {
+                w34Var.U0[1] = 0;
+                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(ry3Var, ViewGroup.TRANSLATION_Y, 0.0f);
+                ofFloat.setDuration(150L);
+                ofFloat.setInterpolator(t43.h);
+                ofFloat.start();
+                w34Var.D(1, 0);
+                if (ry3Var != null) {
+                    ry3Var.j(0, true);
+                    return;
                 }
-                ArrayList arrayList2 = arrayListArr[i3];
-                if (arrayList2 != null) {
-                    if (arrayListArr.length == 1) {
-                        min = arrayList2.size();
-                    } else {
-                        min = Math.min(t14Var.f.w1.J << 1, arrayList2.size());
-                    }
-                    i = min + i + 1;
-                }
-                i3++;
-            }
-        }
-        return Math.max(0, t14Var.c.length - 1) + i2 + i;
-    }
-
-    @Override
-    public final int d(int i) {
-        f24 f24Var = this.c;
-        t14 t14Var = f24Var.n1;
-        int i2 = 0;
-        if (i == 0) {
-            return 0;
-        }
-        int i3 = i - 1;
-        if (f24Var.B1) {
-            if (i3 == 1) {
-                return 3;
-            }
-            if (i3 > 0) {
-                i3 = i - 2;
-            }
-        }
-        int i4 = 0;
-        while (true) {
-            ArrayList[] arrayListArr = t14Var.c;
-            if (i2 >= arrayListArr.length) {
-                return 1;
-            }
-            if (i3 == i4) {
-                return 2;
-            }
-            int size = arrayListArr[i2].size();
-            if (t14Var.c.length > 1) {
-                size = Math.min(f24Var.w1.J << 1, size);
-            }
-            int i5 = size + 1 + i4;
-            if (i3 == i5) {
-                return 4;
-            }
-            i4 = i5 + 1;
-            i2++;
-        }
-    }
-
-    @Override
-    public final void t(defpackage.ci9 r17, int r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.w14.t(ci9, int):void");
-    }
-
-    @Override
-    public final ci9 x(ViewGroup viewGroup, int i) {
-        View view;
-        View view2;
-        f24 f24Var = this.c;
-        if (i == 0) {
-            view = f24Var.m1;
-        } else {
-            boolean z = true;
-            if (i == 1) {
-                view2 = new View(f24Var.getContext());
-            } else if (i == 2) {
-                Context context = f24Var.getContext();
-                if (f24Var.n1.c.length > 1) {
-                    z = false;
-                }
-                view = new b24(f24Var, context, z);
-            } else if (i == 3) {
-                view2 = new TextView(f24Var.getContext());
-            } else if (i == 4) {
-                view2 = new View(f24Var.getContext());
-                int i2 = yle.wf;
-                Pattern pattern = f24.O1;
-                ane.h(i2, f24Var.K0, view2);
-                oh9 oh9Var = new oh9(-1, nm.i1());
-                ((ViewGroup.MarginLayoutParams) oh9Var).topMargin = nm.M(14.0f);
-                view2.setLayoutParams(oh9Var);
+                return;
+            } else if (i == 1) {
+                w34Var.l0.E0(0);
+                return;
             } else {
-                view = null;
+                w34Var.H0.E0(1);
+                return;
             }
-            view = view2;
         }
-        return new ci9(view);
+        super.x(i, z);
     }
 }

@@ -1,358 +1,205 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.opengl.EGLDisplay;
-import android.os.Build;
-import j$.util.Objects;
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.Executor;
-public final class xg3 implements qef {
-    public static final int z = 0;
-    public final Context b;
-    public final g55 c;
-    public final boolean d;
-    public final EGLDisplay e;
-    public final xd1 f;
-    public final mef g;
-    public final pef h;
-    public final Executor i;
-    public final boolean j;
-    public final qm4 k;
-    public final rt2 m;
-    public final rt2 n;
-    public wg3 o;
-    public wg3 p;
-    public boolean q;
-    public final xn2 t;
-    public final yk9 v;
-    public volatile kw4 w;
-    public volatile boolean x;
-    public volatile boolean y;
-    public final ArrayList r = new ArrayList();
-    public final Object s = new Object();
-    public final pb3 u = pb3.b;
-    public final ArrayList l = new ArrayList();
+import android.app.Activity;
+import android.graphics.Paint;
+import android.widget.LinearLayout;
+import org.telegram.ui.ActionBar.e;
+public final class xg3 extends sz0 {
+    public final wg3 R1;
+    public final a81 S1;
+    public final e17 T1;
+    public v71 U1;
+    public final k85[] V1;
+    public final bh2[] W1;
+    public final LinearLayout X1;
+    public final s71 Y1;
+    public final long Z1;
+    public final l81 a2;
 
-    static {
-        v07.a("media3.effect");
-    }
-
-    public xg3(Context context, g55 g55Var, boolean z2, EGLDisplay eGLDisplay, xd1 xd1Var, mef mefVar, pef pefVar, Executor executor, qm4 qm4Var, boolean z3, xn2 xn2Var, yk9 yk9Var) {
-        this.b = context;
-        this.c = g55Var;
-        this.d = z2;
-        this.e = eGLDisplay;
-        this.f = xd1Var;
-        this.g = mefVar;
-        this.h = pefVar;
-        this.i = executor;
-        this.j = z3;
-        this.t = xn2Var;
-        this.v = yk9Var;
-        this.k = qm4Var;
-        rt2 rt2Var = new rt2();
-        this.m = rt2Var;
-        rt2Var.e();
-        rt2 rt2Var2 = new rt2();
-        this.n = rt2Var2;
-        rt2Var2.e();
-        vn2 vn2Var = new vn2((byte) 5, this, executor, pefVar, mefVar, yk9Var, false);
-        qm4Var.h.h();
-        qm4Var.w = vn2Var;
-    }
-
-    public static void a(g55 g55Var, gj9 gj9Var, qm4 qm4Var, mef mefVar, pef pefVar, Executor executor) {
-        ArrayList arrayList = new ArrayList(gj9Var);
-        arrayList.add(qm4Var);
-        int i = 0;
-        while (i < arrayList.size() - 1) {
-            m55 m55Var = (m55) arrayList.get(i);
-            i++;
-            m55 m55Var2 = (m55) arrayList.get(i);
-            d57 d57Var = new d57(g55Var, m55Var, m55Var2, mefVar);
-            m55Var.f(d57Var);
-            m55Var.e(executor, new pg3(pefVar, (byte) 0));
-            m55Var2.g(d57Var);
-        }
-    }
-
-    public static defpackage.gj9 d(android.content.Context r10, defpackage.gj9 r11, defpackage.xn2 r12, defpackage.qm4 r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xg3.d(android.content.Context, gj9, xn2, qm4):gj9");
-    }
-
-    public final void b(defpackage.wg3 r11, boolean r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xg3.b(wg3, boolean):void");
-    }
-
-    public final void c() {
-        wg3 wg3Var;
-        this.g.h();
-        synchronized (this.s) {
-            wg3Var = this.p;
-            if (wg3Var != null) {
-                this.p = null;
+    public xg3(h81 h81Var, a81 a81Var, l81 l81Var, e17 e17Var) {
+        super((e) h81Var, false, !l81Var.h(), (wue) null);
+        String M0;
+        int i;
+        long j;
+        String str;
+        ?? r6 = 1;
+        String str2 = null;
+        int i2 = 8;
+        this.V1 = new k85[8];
+        this.W1 = new bh2[8];
+        this.T1 = e17Var;
+        this.S1 = a81Var;
+        this.a2 = l81Var;
+        this.Z1 = a81Var.a;
+        this.s0 = false;
+        S0();
+        this.s0 = true;
+        this.t1 = 0.2f;
+        Activity parentActivity = h81Var.getParentActivity();
+        D();
+        this.x0 = false;
+        LinearLayout linearLayout = new LinearLayout(parentActivity);
+        this.X1 = linearLayout;
+        linearLayout.setOrientation(1);
+        wg3 wg3Var = new wg3(getContext(), a81Var.a, e17Var);
+        this.R1 = wg3Var;
+        linearLayout.addView(wg3Var, g2i.t(-2, -2, 1, 0, 16, 0, 16));
+        int i3 = 0;
+        bh2 bh2Var = null;
+        while (i3 < i2) {
+            if (i3 == 0) {
+                M0 = rf6.M0(2131748399, str2);
+                i = ave.Uj;
+            } else if (i3 == r6) {
+                M0 = rf6.M0(2131748365, str2);
+                i = ave.Qj;
+            } else if (i3 == 2) {
+                M0 = rf6.M0(2131748404, str2);
+                i = ave.Rj;
+            } else if (i3 == 3) {
+                M0 = rf6.M0(2131748401, str2);
+                i = ave.Sj;
+            } else if (i3 == 4) {
+                M0 = rf6.M0(2131748411, str2);
+                i = ave.Vj;
+            } else if (i3 == 5) {
+                M0 = rf6.M0(2131748397, str2);
+                i = ave.Wj;
+            } else if (i3 == 7) {
+                M0 = rf6.M0(2131748396, str2);
+                i = ave.Xj;
             } else {
-                wg3Var = null;
+                M0 = rf6.M0(2131748402, str2);
+                i = ave.Yj;
             }
-        }
-        if (wg3Var != null) {
-            b(wg3Var, false);
-        }
-    }
-
-    public final void e() {
-        boolean z2;
-        try {
-            this.n.a();
-            this.x = false;
-            ws2 ws2Var = (ws2) this.f.j;
-            if (ws2Var != null) {
-                z2 = true;
+            String str3 = M0;
+            int i4 = i;
+            b81 b81Var = (b81) a81Var.d.get(i3);
+            if (b81Var != null) {
+                j = b81Var.a;
             } else {
-                z2 = false;
+                j = 0;
             }
-            if (!z2) {
-                return;
-            }
-            ws2Var.getClass();
-            ws2Var.d();
-            this.g.a();
-            ws2Var.m();
-            CountDownLatch countDownLatch = new CountDownLatch(1);
-            sg3 sg3Var = new sg3(countDownLatch, (byte) 0);
-            synchronized (ws2Var.b) {
-                ws2Var.c = sg3Var;
-            }
-            mef mefVar = this.g;
-            final qm4 qm4Var = this.k;
-            Objects.requireNonNull(qm4Var);
-            mefVar.f(new lef() {
-                @Override
-                public final void run() {
-                    int d;
-                    byte b = r2;
-                    qm4 qm4Var2 = qm4Var;
-                    switch (b) {
-                        case 0:
-                            qm4Var2.flush();
-                            return;
-                        default:
-                            oi oiVar = qm4Var2.o;
-                            yke ykeVar = qm4Var2.l;
-                            if (oiVar != null) {
-                                ArrayDeque arrayDeque = ykeVar.a;
-                                ArrayDeque arrayDeque2 = ykeVar.b;
-                                arrayDeque.addAll(arrayDeque2);
-                                arrayDeque2.clear();
-                                ny4 ny4Var = qm4Var2.m;
-                                int i = 0;
-                                ny4Var.a = 0;
-                                ny4Var.b = -1;
-                                ny4Var.c = 0;
-                                ny4 ny4Var2 = qm4Var2.n;
-                                ny4Var2.a = 0;
-                                ny4Var2.b = -1;
-                                ny4Var2.c = 0;
-                                while (true) {
-                                    if (qm4Var2.o == null) {
-                                        d = 1;
-                                    } else {
-                                        d = ykeVar.d();
-                                    }
-                                    if (i < d) {
-                                        qm4Var2.u.C();
-                                        i++;
-                                    } else {
-                                        return;
-                                    }
-                                }
-                            } else {
-                                return;
-                            }
-                    }
-                }
-            }, true);
-            countDownLatch.await();
-            ws2Var.o(null);
-            mef mefVar2 = this.g;
-            final qm4 qm4Var2 = this.k;
-            Objects.requireNonNull(qm4Var2);
-            mefVar2.c(new lef() {
-                @Override
-                public final void run() {
-                    int d;
-                    byte b = r2;
-                    qm4 qm4Var22 = qm4Var2;
-                    switch (b) {
-                        case 0:
-                            qm4Var22.flush();
-                            return;
-                        default:
-                            oi oiVar = qm4Var22.o;
-                            yke ykeVar = qm4Var22.l;
-                            if (oiVar != null) {
-                                ArrayDeque arrayDeque = ykeVar.a;
-                                ArrayDeque arrayDeque2 = ykeVar.b;
-                                arrayDeque.addAll(arrayDeque2);
-                                arrayDeque2.clear();
-                                ny4 ny4Var = qm4Var22.m;
-                                int i = 0;
-                                ny4Var.a = 0;
-                                ny4Var.b = -1;
-                                ny4Var.c = 0;
-                                ny4 ny4Var2 = qm4Var22.n;
-                                ny4Var2.a = 0;
-                                ny4Var2.b = -1;
-                                ny4Var2.c = 0;
-                                while (true) {
-                                    if (qm4Var22.o == null) {
-                                        d = 1;
-                                    } else {
-                                        d = ykeVar.d();
-                                    }
-                                    if (i < d) {
-                                        qm4Var22.u.C();
-                                        i++;
-                                    } else {
-                                        return;
-                                    }
-                                }
-                            } else {
-                                return;
-                            }
-                    }
-                }
-            });
-            this.g.c(new qg3(this, (byte) 1));
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            this.i.execute(new rg3(this, e, (byte) 1));
-        }
-    }
-
-    public final boolean f(Bitmap bitmap, kv2 kv2Var) {
-        boolean z2;
-        wyh.q(!this.x);
-        rt2 rt2Var = this.m;
-        synchronized (rt2Var) {
-            z2 = rt2Var.b;
-        }
-        boolean z3 = false;
-        if (!z2 || this.y) {
-            return false;
-        }
-        if (xn2.h(this.t)) {
-            if (Build.VERSION.SDK_INT >= 34 && bitmap.hasGainmap()) {
-                z3 = true;
-            }
-            wyh.e("VideoFrameProcessor configured for HDR output, but either received SDR input, or is on an API level that doesn't support gainmaps. SDR to HDR tonemapping is not supported.", z3);
-        }
-        kw4 kw4Var = this.w;
-        kw4Var.getClass();
-        ws2 ws2Var = (ws2) this.f.j;
-        ws2Var.getClass();
-        ws2Var.i(bitmap, kw4Var, kv2Var);
-        return true;
-    }
-
-    public final boolean g() {
-        boolean z2;
-        wyh.q(!this.x);
-        wyh.l(this.w, "registerInputStream must be called before registering input frames");
-        rt2 rt2Var = this.m;
-        synchronized (rt2Var) {
-            z2 = rt2Var.b;
-        }
-        if (z2 && !this.y) {
-            ws2 ws2Var = (ws2) this.f.j;
-            ws2Var.getClass();
-            ws2Var.k(this.w);
-            return true;
-        }
-        return false;
-    }
-
-    public final void h(int i, long j, et4 et4Var, List list) {
-        et4 et4Var2;
-        if (!this.y) {
-            if (i != 1 && i != 2 && i != 3 && i != 4) {
-                ej6.j(String.valueOf(i));
-                return;
-            }
-            int i2 = et4Var.A;
-            nb3.b();
-            float f = et4Var.I;
-            if (f > 1.0f) {
-                dt4 a = et4Var.a();
-                a.z = (int) (et4Var.A * f);
-                a.H = 1.0f;
-                et4Var2 = new et4(a);
-            } else if (f < 1.0f) {
-                dt4 a2 = et4Var.a();
-                a2.A = (int) (et4Var.B / f);
-                a2.H = 1.0f;
-                et4Var2 = new et4(a2);
-            } else {
-                et4Var2 = et4Var;
-            }
-            this.w = new kw4(et4Var2, j);
-            try {
-                this.m.a();
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                this.i.execute(new rg3(this, e, (byte) 0));
-            }
-            synchronized (this.s) {
-                wg3 wg3Var = new wg3(i, j, et4Var, list);
-                if (!this.q) {
-                    this.q = true;
-                    this.m.d();
-                    this.g.f(new wf1(this, wg3Var, (byte) 1), true);
+            int i5 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+            k85[] k85VarArr = this.V1;
+            if (i5 > 0) {
+                ?? obj = new Object();
+                Paint paint = new Paint((int) r6);
+                obj.e = paint;
+                obj.b = r6;
+                obj.c = false;
+                paint.setStyle(Paint.Style.STROKE);
+                paint.setStrokeWidth(pm.M(5.0f));
+                paint.setStrokeCap(Paint.Cap.ROUND);
+                paint.setStrokeJoin(Paint.Join.ROUND);
+                k85VarArr[i3] = obj;
+                k85 k85Var = this.V1[i3];
+                k85Var.d = j;
+                k85Var.a = i4;
+                bh2 bh2Var2 = new bh2(4, 21, null, parentActivity, false);
+                bh2Var2.setTag(Integer.valueOf(i3));
+                bh2Var2.setBackgroundDrawable(ave.L0(false));
+                this.X1.addView(bh2Var2, g2i.o(-1, 50));
+                bh2Var2.e(str3, pm.j0(j, false, false), true, true, false);
+                if (bh2Var2.getTextView() != null) {
+                    bwe.X(bh2Var2.getTextView(), ave.d5, null);
                 } else {
-                    this.p = wg3Var;
-                    this.m.d();
-                    ws2 ws2Var = (ws2) this.f.j;
-                    ws2Var.getClass();
-                    ws2Var.s();
+                    bh2Var2.setTextColor(ave.v0(null, ave.d5, false));
                 }
+                int i6 = ave.e7;
+                xg2 xg2Var = bh2Var2.r;
+                if (xg2Var != null) {
+                    xg2Var.b(i4, i4, i6);
+                }
+                bh2Var2.setOnClickListener(new ug3(this, l81Var, (byte) 0));
+                this.W1[i3] = bh2Var2;
+                bh2Var = bh2Var2;
+                str = null;
+            } else {
+                str = str2;
+                k85VarArr[i3] = str;
+                this.W1[i3] = str;
+            }
+            i3++;
+            str2 = str;
+            i2 = 8;
+            r6 = 1;
+        }
+        if (bh2Var != null) {
+            bh2Var.setNeedDivider(false);
+        }
+        wg3 wg3Var2 = this.R1;
+        k85[] k85VarArr2 = this.V1;
+        wg3Var2.b = k85VarArr2;
+        wg3Var2.J = l81Var;
+        wg3Var2.invalidate();
+        wg3Var2.c = new float[k85VarArr2.length];
+        wg3Var2.d = new float[k85VarArr2.length];
+        wg3Var2.e = new float[k85VarArr2.length];
+        wg3Var2.c(false);
+        if (wg3Var2.H > 1) {
+            wg3Var2.f = 0.0f;
+        } else {
+            wg3Var2.f = 1.0f;
+        }
+        s71 s71Var = new s71(this, getContext(), h81Var);
+        this.Y1 = s71Var;
+        int M = pm.M(80.0f);
+        if (s71Var.x == null) {
+            s71Var.w = M;
+            int i7 = 0;
+            while (true) {
+                urf urfVar = s71Var.n;
+                if (i7 >= urfVar.getViewPages().length) {
+                    break;
+                }
+                rb9 a = s71Var.a(urfVar.getViewPages()[i7]);
+                if (a != null) {
+                    a.setPadding(a.getPaddingLeft(), 0, a.getPaddingRight(), M);
+                }
+                i7++;
             }
         }
-    }
-
-    public final void i() {
-        this.y = true;
-        try {
-            this.g.e(new qg3(this, (byte) 2));
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            xha.p(e);
+        this.Y1.setCacheModel(l81Var);
+        this.Y1.setDelegate(new uh2(this, l81Var, (byte) 28));
+        nz0 nz0Var = this.s1;
+        if (nz0Var != null) {
+            nz0Var.setChildLayout(this.Y1);
+        } else {
+            U0();
+            this.X1.addView(this.U1, g2i.r(-1, 72, 80));
+        }
+        if (this.U1 != null) {
+            this.U1.a(this.R1.a(), true);
         }
     }
 
-    public final void j(iqb iqbVar) {
-        qm4 qm4Var = this.k;
-        qm4Var.getClass();
-        try {
-            qm4Var.h.c(new wf1(qm4Var, iqbVar, (byte) 3));
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            qm4Var.i.execute(new nj4(qm4Var, e, (byte) 9));
+    @Override
+    public final qb9 B0(rb9 rb9Var) {
+        return new xc(this, (byte) 5);
+    }
+
+    @Override
+    public final CharSequence E0() {
+        return this.q1.getMessagesController().e1(this.Z1);
+    }
+
+    @Override
+    public final void L0(cqa cqaVar) {
+        this.m1.l(new qo2(this, (byte) 6));
+        if (this.s1 != null) {
+            U0();
+            cqaVar.addView(this.U1, g2i.e(-1, 72, 80));
         }
     }
 
-    public final void k() {
-        nb3.c();
-        wyh.q(!this.x);
-        this.x = true;
-        if (this.y) {
-            return;
+    public final void U0() {
+        v71 v71Var = new v71(getContext());
+        this.U1 = v71Var;
+        v71Var.a.setOnClickListener(new dg3(this, (byte) 1));
+        wg3 wg3Var = this.R1;
+        if (wg3Var != null) {
+            this.U1.a(wg3Var.a(), true);
         }
-        ws2 ws2Var = (ws2) this.f.j;
-        ws2Var.getClass();
-        ws2Var.s();
     }
 }

@@ -1,22 +1,32 @@
 package defpackage;
-public interface bl {
-    void a(y07 y07Var);
 
-    void b(ub3 ub3Var);
+import android.content.Context;
+import java.util.ArrayList;
+public final class bl {
+    public volatile Object a;
+    public final Object b;
+    public volatile Object c;
 
-    void d(al alVar, int i, long j);
+    public bl(c08 c08Var) {
+        qci qciVar = new qci((byte) 19);
+        wii wiiVar = new wii((byte) 29);
+        this.c = qciVar;
+        this.b = new ArrayList();
+        this.a = wiiVar;
+        c08Var.a(new uh(this));
+    }
 
-    void n(ahf ahfVar);
+    public final boolean a() {
+        try {
+            Context context = (Context) this.b;
+            return context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData.getBoolean("com.google.android.play.billingclient.enableBillingOverridesTesting", false);
+        } catch (Exception e) {
+            mug.i("BillingClient", "Unable to retrieve metadata value for enableBillingOverridesTesting.", e);
+            return false;
+        }
+    }
 
-    void onRenderedFirstFrame(al alVar);
-
-    void onSeekStarted(al alVar);
-
-    void s(o94 o94Var);
-
-    void u(al alVar, y07 y07Var);
-
-    void w(al alVar, int i);
-
-    void x(fa4 fa4Var, gj2 gj2Var);
+    public bl(Object obj) {
+        this.b = obj;
+    }
 }

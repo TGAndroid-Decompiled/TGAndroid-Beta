@@ -1,8 +1,4 @@
 package defpackage;
-public final class vu4 {
-    public final cv4 a;
-
-    public vu4(cv4 cv4Var) {
-        this.a = cv4Var;
-    }
+public interface vu4 extends wu4 {
+    Object invoke(Object obj, Object obj2);
 }

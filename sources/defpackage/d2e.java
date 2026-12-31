@@ -5,27 +5,28 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class d2e extends TLMethod {
-    public g8c peer;
+    public c0c channel;
+    private int flags;
+    public boolean for_everyone;
+    public int max_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-264117680 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (syb) TLObject.TLdeserialize("chatOnlines", tLObject, inputSerializedData, i, z);
+        return g8d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getOnlines";
+        return "channels.deleteHistory";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1848369232);
-        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1683319225);
+        int flag = TLObject.setFlag(this.flags, 1, this.for_everyone);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.max_id);
     }
 }

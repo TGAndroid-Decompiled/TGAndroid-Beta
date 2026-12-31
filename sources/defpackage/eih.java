@@ -1,4 +1,17 @@
 package defpackage;
-public abstract class eih extends h5g implements snh {
-    public static final int b = 0;
+public final class eih implements lw7 {
+    public static final eih a = new Object();
+
+    static {
+        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

@@ -1,128 +1,108 @@
 package defpackage;
-public final class g4 implements zy3 {
-    public final byte a;
-    public final pf1 b;
-    public final r88 c;
-    public final String d;
-    public final int e;
-    public final String f;
-    public String g;
-    public e0f h;
-    public byte i;
-    public int j;
-    public boolean k;
-    public long l;
-    public et4 m;
-    public int n;
-    public long o;
 
-    public g4(String str, int i, String str2, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                pf1 pf1Var = new pf1(16, new byte[16]);
-                this.b = pf1Var;
-                this.c = new r88(pf1Var.b);
-                this.i = (byte) 0;
-                this.j = 0;
-                this.k = false;
-                this.o = -9223372036854775807L;
-                this.d = str;
-                this.e = i;
-                this.f = str2;
-                return;
-            default:
-                pf1 pf1Var2 = new pf1(128, new byte[128]);
-                this.b = pf1Var2;
-                this.c = new r88(pf1Var2.b);
-                this.i = (byte) 0;
-                this.o = -9223372036854775807L;
-                this.d = str;
-                this.e = i;
-                this.f = str2;
-                return;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.ExecutionException;
+public final class g4 extends lp4 implements Runnable {
+    public ib6 n;
+    public Object r;
+
+    public static g4 p(ib6 ib6Var, ru4 ru4Var) {
+        ?? obj = new Object();
+        ib6Var.getClass();
+        obj.n = ib6Var;
+        obj.r = ru4Var;
+        ib6Var.b(obj, mq3.a);
+        return obj;
+    }
+
+    @Override
+    public final void f() {
+        boolean z;
+        ib6 ib6Var = this.n;
+        boolean z2 = false;
+        if (ib6Var != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z & (this.a instanceof h2)) {
+            Object obj = this.a;
+            if ((obj instanceof h2) && ((h2) obj).a) {
+                z2 = true;
+            }
+            ib6Var.cancel(z2);
+        }
+        this.n = null;
+        this.r = null;
+    }
+
+    @Override
+    public final String l() {
+        String str;
+        ib6 ib6Var = this.n;
+        Object obj = this.r;
+        String l = super.l();
+        if (ib6Var != null) {
+            str = "inputFuture=[" + ib6Var + "], ";
+        } else {
+            str = "";
+        }
+        if (obj != null) {
+            return str + "function=[" + obj + "]";
+        } else if (l != null) {
+            return str.concat(l);
+        } else {
+            return null;
         }
     }
 
     @Override
-    public final void e(defpackage.r88 r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g4.e(r88):void");
-    }
-
-    @Override
-    public final void g() {
-        switch (this.a) {
-            case 0:
-                this.i = (byte) 0;
-                this.j = 0;
-                this.k = false;
-                this.o = -9223372036854775807L;
-                return;
-            default:
-                this.i = (byte) 0;
-                this.j = 0;
-                this.k = false;
-                this.o = -9223372036854775807L;
-                return;
+    public final void run() {
+        boolean z;
+        ib6 ib6Var = this.n;
+        Object obj = this.r;
+        boolean z2 = this.a instanceof h2;
+        boolean z3 = true;
+        if (ib6Var == null) {
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    @Override
-    public final void h() {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void i() {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void j(int i, long j) {
-        switch (this.a) {
-            case 0:
-                this.o = j;
-                return;
-            default:
-                this.o = j;
-                return;
+        boolean z4 = z2 | z;
+        if (obj != null) {
+            z3 = false;
         }
-    }
-
-    @Override
-    public final void k(zb4 zb4Var, g5f g5fVar) {
-        switch (this.a) {
-            case 0:
-                g5fVar.a();
-                g5fVar.b();
-                this.g = g5fVar.e;
-                g5fVar.b();
-                this.h = zb4Var.Z0(g5fVar.d, 1);
-                return;
-            default:
-                g5fVar.a();
-                g5fVar.b();
-                this.g = g5fVar.e;
-                g5fVar.b();
-                this.h = zb4Var.Z0(g5fVar.d, 1);
-                return;
+        if (z4 | z3) {
+            return;
         }
-    }
-
-    private final void a() {
-    }
-
-    private final void b() {
-    }
-
-    private final void c() {
-    }
-
-    private final void d() {
-    }
-
-    public g4(String str) {
-        this(null, 0, str, (byte) 0);
-        this.a = (byte) 0;
+        this.n = null;
+        if (ib6Var.isCancelled()) {
+            o(ib6Var);
+            return;
+        }
+        try {
+            try {
+                Object apply = ((ru4) obj).apply(hyh.a(ib6Var));
+                this.r = null;
+                m(apply);
+            } catch (Throwable th) {
+                try {
+                    if (th instanceof InterruptedException) {
+                        Thread.currentThread().interrupt();
+                    }
+                    n(th);
+                } finally {
+                    this.r = null;
+                }
+            }
+        } catch (Error e) {
+            n(e);
+        } catch (CancellationException unused) {
+            cancel(false);
+        } catch (ExecutionException e2) {
+            n(e2.getCause());
+        } catch (Exception e3) {
+            n(e3);
+        }
     }
 }

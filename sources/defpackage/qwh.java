@@ -1,12 +1,6 @@
 package defpackage;
-public final class qwh extends c6h {
-    public final void c(boolean z) {
-        b();
-        ywh.n((ywh) this.b, z);
-    }
-
-    public final void d() {
-        b();
-        ywh.o((ywh) this.b);
+public abstract class qwh {
+    public static float a(float f) {
+        return 1.0f - o3i.a(f, 0.0f, 1.0f);
     }
 }

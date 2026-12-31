@@ -7,111 +7,101 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.l;
-public final class dw extends View implements xje, mx {
-    public final mp5 a;
-    public final my b;
-    public kx c;
+public final class dw extends View implements zse, ix {
+    public final gm5 a;
+    public final iy b;
+    public gx c;
     public int d;
     public int e;
-    public TL_iv.pageBlockFooter f;
+    public wjc f;
 
-    public dw(Activity activity, mp5 mp5Var, my myVar) {
+    public dw(Activity activity, gm5 gm5Var, iy iyVar) {
         super(activity);
-        this.a = mp5Var;
-        this.b = myVar;
+        this.a = gm5Var;
+        this.b = iyVar;
+    }
+
+    @Override
+    public final void f(ArrayList arrayList) {
+        gx gxVar = this.c;
+        if (gxVar != null) {
+            arrayList.add(gxVar);
+        }
     }
 
     @Override
     public int getBoundLeft() {
-        kx kxVar = this.c;
-        if (kxVar == null) {
+        gx gxVar = this.c;
+        if (gxVar == null) {
             return -1;
         }
-        int i = kxVar.s;
-        return nu8.i(this.a, 18.0f, kxVar.m() + i);
+        int i = this.d;
+        return qp8.i(this.a, 18.0f, gxVar.m() + i);
     }
 
     @Override
     public int getBoundRight() {
-        kx kxVar = this.c;
-        if (kxVar == null) {
+        gx gxVar = this.c;
+        if (gxVar == null) {
             return -1;
         }
-        int i = kxVar.s;
-        return nu8.D(this.a, 18.0f, kxVar.n() + i);
+        int i = this.d;
+        return qp8.D(this.a, 18.0f, gxVar.n() + i);
     }
 
     @Override
     public int getLastLineBoundRight() {
-        kx kxVar = this.c;
-        if (kxVar == null) {
+        gx gxVar = this.c;
+        if (gxVar == null) {
             return -1;
         }
-        int i = kxVar.s;
-        return nu8.D(this.a, 18.0f, kxVar.o() + i);
+        int i = this.d;
+        return qp8.D(this.a, 18.0f, gxVar.o() + i);
     }
 
     public int getMinWidth() {
-        return nu8.a(this);
-    }
-
-    @Override
-    public final void h(ArrayList arrayList) {
-        kx kxVar = this.c;
-        if (kxVar != null) {
-            arrayList.add(kxVar);
-        }
+        return qp8.a(this);
     }
 
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        kx kxVar = this.c;
-        if (kxVar != null) {
-            kxVar.k(this);
+        gx gxVar = this.c;
+        if (gxVar != null) {
+            gxVar.k(this);
         }
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        kx kxVar = this.c;
-        if (kxVar != null) {
-            kxVar.h(this);
+        gx gxVar = this.c;
+        if (gxVar != null) {
+            gxVar.h(this);
         }
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        if (this.f == null) {
-            return;
-        }
-        kx kxVar = this.c;
-        mp5 mp5Var = this.a;
-        if (kxVar != null) {
+        if (this.f != null && this.c != null) {
             canvas.save();
             canvas.translate(this.d, this.e);
-            l.s(mp5Var, canvas, this, 0);
+            l.s(this.a, canvas, this, 0);
             this.c.d(canvas, this);
             canvas.restore();
         }
-        l.r(canvas, mp5Var, this.f, getMeasuredHeight());
     }
 
     @Override
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.TextView");
         accessibilityNodeInfo.setEnabled(true);
-        accessibilityNodeInfo.setClickable(false);
-        accessibilityNodeInfo.setLongClickable(false);
-        kx kxVar = this.c;
-        if (kxVar == null) {
+        gx gxVar = this.c;
+        if (gxVar == null) {
             return;
         }
-        accessibilityNodeInfo.setText(l.f(2131754860, l.g(this.a, this.b, kxVar)));
+        accessibilityNodeInfo.setText(l.f(2131754858, l.g(this.a, this.b, gxVar)));
     }
 
     @Override
@@ -119,47 +109,35 @@ public final class dw extends View implements xje, mx {
         dw dwVar;
         int i3;
         Layout.Alignment alignment;
-        int D;
         int size = View.MeasureSpec.getSize(i);
-        TL_iv.pageBlockFooter pageblockfooter = this.f;
-        if (pageblockfooter != null) {
-            int i4 = pageblockfooter.level;
-            mp5 mp5Var = this.a;
-            i3 = 0;
-            if (i4 == 0) {
-                mp5Var.getClass();
-                this.e = nm.M(8.0f);
-                mp5Var.getClass();
-                this.d = nm.M(18.0f);
-            } else {
-                this.e = 0;
-                mp5Var.getClass();
-                this.d = nm.M((this.f.level * 14) + 18);
-            }
-            TL_iv.RichText richText = this.f.text;
-            mp5 mp5Var2 = this.a;
-            int i5 = nu8.i(mp5Var2, 36.0f, size) - this.d;
-            TL_iv.pageBlockFooter pageblockfooter2 = this.f;
-            my myVar = this.b;
-            if (myVar != null && myVar.K) {
-                alignment = mab.a();
+        gm5 gm5Var = this.a;
+        gm5Var.getClass();
+        this.d = pm.M(18.0f);
+        gm5Var.getClass();
+        this.e = pm.M(8.0f);
+        wjc wjcVar = this.f;
+        if (wjcVar != null) {
+            urc urcVar = wjcVar.text;
+            gm5 gm5Var2 = this.a;
+            int i4 = qp8.i(gm5Var2, 36.0f, size);
+            wjc wjcVar2 = this.f;
+            iy iyVar = this.b;
+            if (iyVar != null && iyVar.K) {
+                alignment = o3b.a();
             } else {
                 alignment = Layout.Alignment.ALIGN_NORMAL;
             }
             dwVar = this;
-            kx n = l.n(mp5Var2, dwVar, null, richText, i5, 0, pageblockfooter2, alignment, 0, this.b);
+            gx n = l.n(gm5Var2, dwVar, null, urcVar, i4, 0, wjcVar2, alignment, 0, this.b);
             dwVar.c = n;
             if (n != null) {
-                int height = n.d.getHeight();
-                if (dwVar.f.level > 0) {
-                    D = nu8.D(mp5Var, 8.0f, height);
-                } else {
-                    D = nu8.D(mp5Var, 16.0f, height);
-                }
-                i3 = D;
-                kx kxVar = dwVar.c;
-                kxVar.s = dwVar.d;
-                kxVar.w = dwVar.e;
+                gm5Var.getClass();
+                i3 = dwVar.c.d.getHeight() + pm.M(16.0f);
+                gx gxVar = dwVar.c;
+                gxVar.s = dwVar.d;
+                gxVar.w = dwVar.e;
+            } else {
+                i3 = 0;
             }
         } else {
             dwVar = this;
@@ -176,8 +154,8 @@ public final class dw extends View implements xje, mx {
         return true;
     }
 
-    public void setBlock(TL_iv.pageBlockFooter pageblockfooter) {
-        this.f = pageblockfooter;
+    public void setBlock(wjc wjcVar) {
+        this.f = wjcVar;
         requestLayout();
     }
 }

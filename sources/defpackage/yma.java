@@ -1,14 +1,21 @@
 package defpackage;
-public final class yma {
-    public double a;
-    public double b;
 
-    public yma(double d, double d2) {
-        this.a = d;
-        this.b = d2;
+import java.util.ArrayList;
+import java.util.List;
+public abstract class yma {
+    public Object a(List list) {
+        return null;
     }
 
-    public final double a(double d, double d2) {
-        return Math.sqrt(Math.pow(d2 - this.b, 2.0d) + Math.pow(d - this.a, 2.0d));
+    public List b() {
+        return new ArrayList();
+    }
+
+    public Object c() {
+        return null;
+    }
+
+    public Object d(List list) {
+        return null;
     }
 }

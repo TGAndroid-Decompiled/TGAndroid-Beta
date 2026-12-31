@@ -10,6 +10,6 @@ class PaymentFormActivity$TelegramWebviewProxy {
 
     @JavascriptInterface
     public void postEvent(String str, String str2) {
-        nm.h3(new f(this, str, str2, (byte) 1));
+        pm.h3(new f(this, str, str2, (byte) 1));
     }
 }

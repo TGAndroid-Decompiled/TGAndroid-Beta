@@ -1,187 +1,87 @@
 package defpackage;
 
-import android.graphics.Canvas;
+import android.animation.ValueAnimator;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.RadioButton;
-public final class mj3 extends FrameLayout {
-    public int a;
-    public TextView b;
-    public TextView c;
-    public RadioButton d;
-    public boolean e;
-    public int f;
+import androidx.recyclerview.widget.RecyclerView;
+public final class mj3 extends l86 {
+    public boolean I;
+    public boolean J;
+    public ValueAnimator K;
+    public final il3 L;
+    public final jl3 M;
 
-    public final void a(boolean z, boolean z2) {
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        RadioButton radioButton = this.d;
-        TextView textView = this.c;
-        setEnabled(z);
-        TextView textView2 = this.b;
-        float f5 = 0.5f;
-        if (z2) {
-            ViewPropertyAnimator animate = textView2.animate();
-            if (z) {
-                f3 = 1.0f;
-            } else {
-                f3 = 0.5f;
-            }
-            animate.alpha(f3).start();
-            ViewPropertyAnimator animate2 = textView.animate();
-            if (z) {
-                f4 = 1.0f;
-            } else {
-                f4 = 0.5f;
-            }
-            animate2.alpha(f4).start();
-            ViewPropertyAnimator animate3 = radioButton.animate();
-            if (z) {
-                f5 = 1.0f;
-            }
-            animate3.alpha(f5).start();
+    public mj3(jl3 jl3Var, il3 il3Var) {
+        this.M = jl3Var;
+        this.L = il3Var;
+    }
+
+    @Override
+    public final int Q0() {
+        il3 il3Var = this.L;
+        if (il3Var.s == 0 && this.M.F3() && il3Var.w == 2) {
+            return 1;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void a0(xh2 xh2Var, oc9 oc9Var) {
+        boolean z = n21.a;
+        try {
+            super.a0(xh2Var, oc9Var);
+        } catch (IndexOutOfBoundsException e) {
+            qe4.g(e, true);
+            pm.h3(new lj3(this.L, (byte) 0));
+        }
+    }
+
+    @Override
+    public final void a1(View view, View view2, int i, int i2) {
+        this.I = true;
+        super.a1(view, view2, i, i2);
+        this.I = false;
+    }
+
+    @Override
+    public final void e0() {
+        ValueAnimator valueAnimator = this.K;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            this.K.cancel();
+        }
+        il3 il3Var = this.L;
+        if (il3Var.a.getScrollState() != 1) {
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.M.X, 0.0f);
+            this.K = ofFloat;
+            ofFloat.addUpdateListener(new tl(this, il3Var, (byte) 14));
+            this.K.addListener(new qf2(this, (byte) 11));
+            this.K.setDuration(200L);
+            this.K.setInterpolator(t43.f);
+            this.K.start();
+        }
+    }
+
+    @Override
+    public final void g1(int i, int i2) {
+        if (this.I) {
+            i2 -= this.L.a.getPaddingTop();
+        }
+        super.g1(i, i2);
+    }
+
+    @Override
+    public final int n0(int r23, defpackage.xh2 r24, defpackage.oc9 r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mj3.n0(int, xh2, oc9):int");
+    }
+
+    @Override
+    public final void u0(RecyclerView recyclerView, oc9 oc9Var, int i) {
+        if (this.M.F3() && i == 1) {
+            super.u0(recyclerView, oc9Var, i);
             return;
         }
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.5f;
-        }
-        textView2.setAlpha(f);
-        if (z) {
-            f2 = 1.0f;
-        } else {
-            f2 = 0.5f;
-        }
-        textView.setAlpha(f2);
-        if (z) {
-            f5 = 1.0f;
-        }
-        radioButton.setAlpha(f5);
-    }
-
-    public final void b() {
-        int i;
-        float f;
-        FrameLayout.LayoutParams d;
-        FrameLayout.LayoutParams d2;
-        int i2;
-        float f2;
-        TextView textView = this.b;
-        TextView textView2 = this.c;
-        int visibility = textView2.getVisibility();
-        boolean z = fj6.a0;
-        float f3 = 61.0f;
-        int i3 = 3;
-        if (visibility == 0) {
-            if (z) {
-                i2 = 5;
-            } else {
-                i2 = 3;
-            }
-            int i4 = i2 | 48;
-            if (z) {
-                f2 = this.f;
-            } else {
-                f2 = 61.0f;
-            }
-            if (!z) {
-                f3 = this.f;
-            }
-            d = euh.d(-1, -1.0f, i4, f2, 0.0f, f3, 0.0f);
-        } else {
-            if (z) {
-                i = 5;
-            } else {
-                i = 3;
-            }
-            int i5 = i | 48;
-            if (z) {
-                f = 61.0f;
-            } else {
-                f = this.f;
-            }
-            if (z) {
-                f3 = this.f;
-            }
-            d = euh.d(-1, -1.0f, i5, f, 0.0f, f3, 0.0f);
-        }
-        textView.setLayoutParams(d);
-        RadioButton radioButton = this.d;
-        int visibility2 = textView2.getVisibility();
-        boolean z2 = fj6.a0;
-        if (visibility2 == 0) {
-            if (z2) {
-                i3 = 5;
-            }
-            d2 = euh.d(22, 22.0f, i3 | 48, 20.0f, 15.0f, 20.0f, 0.0f);
-        } else {
-            if (!z2) {
-                i3 = 5;
-            }
-            d2 = euh.d(22, 22.0f, i3 | 48, 20.0f, 15.0f, 20.0f, 0.0f);
-        }
-        radioButton.setLayoutParams(d2);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        if (this.e) {
-            float f2 = 0.0f;
-            if (fj6.a0) {
-                f = 0.0f;
-            } else {
-                f = this.f;
-            }
-            float M = nm.M(f);
-            float height = getHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (fj6.a0) {
-                f2 = this.f;
-            }
-            canvas.drawLine(M, height, measuredWidth - nm.M(f2), getHeight() - 1, yle.h0);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        setMeasuredDimension(View.MeasureSpec.getSize(i), nm.M(50.0f) + (this.e ? 1 : 0));
-        int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();
-        int i4 = this.f + 61;
-        TextView textView = this.c;
-        if (textView.getVisibility() == 0) {
-            i3 = 12;
-        } else {
-            i3 = 0;
-        }
-        int M = measuredWidth - nm.M(i4 + i3);
-        this.d.measure(View.MeasureSpec.makeMeasureSpec(nm.M(22.0f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(nm.M(22.0f), 1073741824));
-        if (textView.getVisibility() == 0) {
-            textView.measure(View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
-            M = nu8.C(12.0f, textView.getMeasuredWidth(), M);
-        }
-        this.b.measure(View.MeasureSpec.makeMeasureSpec(M, 1073741824), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
-    }
-
-    public void setHorizontalPadding(int i) {
-        TextView textView = this.c;
-        if (this.f != i) {
-            this.f = i;
-            float f = i;
-            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).leftMargin = nm.M(f);
-            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).rightMargin = nm.M(f);
-            b();
-        }
-    }
-
-    public void setTextColor(int i) {
-        this.b.setTextColor(i);
+        n86 n86Var = new n86(recyclerView.getContext(), 0);
+        n86Var.a = i;
+        v0(n86Var);
     }
 }

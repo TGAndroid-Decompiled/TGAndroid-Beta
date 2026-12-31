@@ -1,42 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.TextView;
-public final class drf extends TextView {
-    public final zff a;
-    public final bb5 b;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class drf extends w1 {
+    public static final Parcelable.Creator<drf> CREATOR = new v1((byte) 4);
+    public int c;
+    public Parcelable d;
+    public final ClassLoader e;
 
-    public drf(Context context, bb5 bb5Var) {
-        super(context);
-        this.b = bb5Var;
-        this.a = new zff(this, (byte) 21);
+    public drf(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        classLoader = classLoader == null ? drf.class.getClassLoader() : classLoader;
+        this.c = parcel.readInt();
+        this.d = parcel.readParcelable(classLoader);
+        this.e = classLoader;
     }
 
-    public final void a() {
-        String M0;
-        zff zffVar = this.a;
-        removeCallbacks(zffVar);
-        int o = this.b.o();
-        if (o > 0) {
-            M0 = fj6.a0(null, null, 2131742344, bb5.c(o));
-        } else {
-            M0 = fj6.M0(2131742343, null);
-        }
-        setText(M0);
-        if (o > 0 && isAttachedToWindow()) {
-            postDelayed(zffVar, 1000L);
-        }
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("FragmentPager.SavedState{");
+        sb.append(Integer.toHexString(System.identityHashCode(this)));
+        sb.append(" position=");
+        return loa.l(sb, this.c, "}");
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        removeCallbacks(this.a);
-        super.onDetachedFromWindow();
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeInt(this.c);
+        parcel.writeParcelable(this.d, i);
     }
 }

@@ -1,12 +1,8 @@
 package defpackage;
 
-import java.util.HashSet;
-public final class s73 {
-    public final cs2 a;
-    public final HashSet b = new HashSet();
-    public final HashSet c = new HashSet();
+import java.io.Closeable;
+public interface s73 extends Closeable {
+    long position();
 
-    public s73(cs2 cs2Var) {
-        this.a = cs2Var;
-    }
+    void m23position();
 }

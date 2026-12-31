@@ -1,14 +1,22 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class rac extends oac {
+import org.telegram.tgnet.Vector;
+public class rac extends gac {
     @Override
     public final String getName() {
-        return "inputStickerSetEmojiChannelDefaultStatuses";
+        return "messageActionChatAddUser";
+    }
+
+    @Override
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.users = Vector.deserializeLong(inputSerializedData, z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1232373075);
+        outputSerializedData.writeInt32(365886720);
+        Vector.serializeLong(outputSerializedData, this.users);
     }
 }

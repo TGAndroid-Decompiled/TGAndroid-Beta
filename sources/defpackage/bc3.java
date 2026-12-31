@@ -1,47 +1,178 @@
 package defpackage;
 
-import android.text.TextUtils;
-public final class bc3 {
-    public final String a;
-    public final et4 b;
-    public final et4 c;
-    public final byte d;
-    public final int e;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.locks.LockSupport;
+import sun.misc.Unsafe;
+public final class bc3 extends k64 implements Runnable {
+    private static volatile Thread _thread;
+    private static volatile int debugStatus;
+    public static final bc3 w;
+    public static final long x;
 
-    public bc3(String str, et4 et4Var, et4 et4Var2, int i, int i2) {
+    static {
+        Long l;
+        ?? k64Var = new k64();
+        w = k64Var;
+        k64Var.j(false);
+        try {
+            l = Long.getLong("kotlinx.coroutines.DefaultExecutor.keepAlive", 1000L);
+        } catch (SecurityException unused) {
+            l = 1000L;
+        }
+        x = TimeUnit.MILLISECONDS.toNanos(l.longValue());
+    }
+
+    @Override
+    public final er3 a(long j, rze rzeVar, ux2 ux2Var) {
+        long j2 = 0;
+        if (j > 0) {
+            if (j >= 9223372036854L) {
+                j2 = Long.MAX_VALUE;
+            } else {
+                j2 = 1000000 * j;
+            }
+        }
+        if (j2 < 4611686018427387903L) {
+            long nanoTime = System.nanoTime();
+            h64 h64Var = new h64(j2 + nanoTime, rzeVar);
+            t(nanoTime, h64Var);
+            return h64Var;
+        }
+        return ds7.a;
+    }
+
+    @Override
+    public final void n(Runnable runnable) {
+        if (debugStatus != 4) {
+            super.n(runnable);
+            return;
+        }
+        throw new RejectedExecutionException("DefaultExecutor was shut down. This error indicates that Dispatchers.shutdown() was invoked prior to completion of exiting coroutines, leaving coroutines in incomplete state. Please refer to Dispatchers.shutdown documentation for more details");
+    }
+
+    @Override
+    public final Thread q() {
+        Thread thread;
+        Thread thread2 = _thread;
+        if (thread2 == null) {
+            synchronized (this) {
+                thread = _thread;
+                if (thread == null) {
+                    thread = new Thread(this, "kotlinx.coroutines.DefaultExecutor");
+                    _thread = thread;
+                    thread.setContextClassLoader(w.getClass().getClassLoader());
+                    thread.setDaemon(true);
+                    thread.start();
+                }
+            }
+            return thread;
+        }
+        return thread2;
+    }
+
+    @Override
+    public final void run() {
         boolean z;
-        if (i != 0 && i2 != 0) {
+        boolean z2;
+        boolean r;
+        yxe.a.set(this);
+        try {
+            synchronized (this) {
+                int i = debugStatus;
+                if (i != 2 && i != 3) {
+                    z = false;
+                } else {
+                    z = true;
+                }
+                if (z) {
+                    _thread = null;
+                    u();
+                    if (r()) {
+                    }
+                } else {
+                    debugStatus = 1;
+                    notifyAll();
+                    long j = Long.MAX_VALUE;
+                    while (true) {
+                        Thread.interrupted();
+                        long l = l();
+                        if (l == Long.MAX_VALUE) {
+                            long nanoTime = System.nanoTime();
+                            if (j == Long.MAX_VALUE) {
+                                j = x + nanoTime;
+                            }
+                            long j2 = j - nanoTime;
+                            if (j2 <= 0) {
+                                _thread = null;
+                                u();
+                                if (r()) {
+                                    return;
+                                }
+                            } else if (l > j2) {
+                                l = j2;
+                            }
+                        } else {
+                            j = Long.MAX_VALUE;
+                        }
+                        if (l > 0) {
+                            int i2 = debugStatus;
+                            if (i2 != 2 && i2 != 3) {
+                                z2 = false;
+                            } else {
+                                z2 = true;
+                            }
+                            if (z2) {
+                                if (r) {
+                                    return;
+                                }
+                            } else {
+                                LockSupport.parkNanos(this, l);
+                            }
+                        }
+                    }
+                }
+            }
+        } finally {
+            _thread = null;
+            u();
+            if (!r()) {
+                q();
+            }
+        }
+    }
+
+    @Override
+    public final void s(long j, i64 i64Var) {
+        throw new RejectedExecutionException("DefaultExecutor was shut down. This error indicates that Dispatchers.shutdown() was invoked prior to completion of exiting coroutines, leaving coroutines in incomplete state. Please refer to Dispatchers.shutdown documentation for more details");
+    }
+
+    @Override
+    public final void shutdown() {
+        debugStatus = 4;
+        super.shutdown();
+    }
+
+    @Override
+    public final String toString() {
+        return "DefaultExecutor";
+    }
+
+    public final synchronized void u() {
+        boolean z;
+        int i = debugStatus;
+        if (i != 2 && i != 3) {
             z = false;
         } else {
             z = true;
         }
-        wyh.f(z);
-        wyh.f(!TextUtils.isEmpty(str));
-        this.a = str;
-        et4Var.getClass();
-        this.b = et4Var;
-        et4Var2.getClass();
-        this.c = et4Var2;
-        this.d = i;
-        this.e = i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && bc3.class == obj.getClass()) {
-                bc3 bc3Var = (bc3) obj;
-                if (this.d == bc3Var.d && this.e == bc3Var.e && this.a.equals(bc3Var.a) && this.b.equals(bc3Var.b) && this.c.equals(bc3Var.c)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+        if (!z) {
+            return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        int k = eu2.k((((527 + this.d) * 31) + this.e) * 31, 31, this.a);
-        return this.c.hashCode() + ((this.b.hashCode() + k) * 31);
+        debugStatus = 3;
+        Unsafe unsafe = jy.a;
+        unsafe.putObjectVolatile(this, k64.r, (Object) null);
+        unsafe.putObjectVolatile(this, k64.h, (Object) null);
+        notifyAll();
     }
 }

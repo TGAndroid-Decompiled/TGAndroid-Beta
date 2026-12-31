@@ -1,10 +1,35 @@
 package defpackage;
-public final class zli extends tai {
-    public final boolean i(Object obj) {
-        if (tai.f.d(this, null, tai.h)) {
-            tai.d(this);
-            return true;
+public final class zli extends asi {
+    private static final zli zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+
+    static {
+        ?? asiVar = new asi();
+        zzb = asiVar;
+        asi.e(zli.class, asiVar);
+    }
+
+    @Override
+    public final Object h(int i, asi asiVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new zri(zzb);
+                }
+                return new asi();
+            }
+            return new xti(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003င\u0002", new Object[]{"zzd", "zze", "zzf", "zzg"});
         }
-        return false;
+        return (byte) 1;
     }
 }

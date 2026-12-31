@@ -1,45 +1,21 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class lqd extends TLMethod {
-    public g6c file;
-    public String file_name;
-    private int flags;
-    public String mime_type;
-    public g6c thumb;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Document.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "account.uploadTheme";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(473805619);
-        int i = this.flags;
-        if (this.thumb != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.file.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.thumb.serializeToStream(outputSerializedData);
-        }
-        outputSerializedData.writeString(this.file_name);
-        outputSerializedData.writeString(this.mime_type);
-    }
+public abstract class lqd extends TLObject {
+    public long bot_id;
+    public String credentials_title;
+    public String currency;
+    public int date;
+    public String description;
+    public zmc info;
+    public p8c invoice;
+    public ocd photo;
+    public long provider_id;
+    public zvc shipping;
+    public long tip_amount;
+    public String title;
+    public long total_amount;
+    public String transaction_id;
+    public ArrayList<s8d> users = new ArrayList<>();
 }

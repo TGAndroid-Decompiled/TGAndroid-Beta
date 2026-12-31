@@ -2,27 +2,33 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class yzd extends TLMethod {
-    public String shortcut;
-    public int shortcut_id;
+    public boolean display_author;
+    public long emoji_id;
+    private int flags;
+    public String prompt;
+    public String title;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+        return ikb.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.editQuickReplyShortcut";
+        return "aicompose.createTone";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1543519471);
-        outputSerializedData.writeInt32(this.shortcut_id);
-        outputSerializedData.writeString(this.shortcut);
+        outputSerializedData.writeInt32(1252538643);
+        int flag = TLObject.setFlag(this.flags, 1, this.display_author);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.emoji_id);
+        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeString(this.prompt);
     }
 }

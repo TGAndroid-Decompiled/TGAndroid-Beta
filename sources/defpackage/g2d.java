@@ -1,26 +1,50 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public abstract class g2d extends TLObject {
-    public static g2d a(InputSerializedData inputSerializedData, int i, boolean z) {
+public final class g2d extends a2d {
+    public long bot_id;
+    private int flags;
+    public xmb widget;
+
+    @Override
+    public final String getName() {
+        return "updateBotProfileWidget";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
         TLObject tLObject;
-        if (i != -1445536993) {
-            if (i != -1110810265) {
-                if (i != 1648005024) {
-                    tLObject = null;
-                } else {
-                    tLObject = new TLObject();
-                }
+        this.flags = inputSerializedData.readInt32(z);
+        this.bot_id = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            int readInt32 = inputSerializedData.readInt32(z);
+            if (2082111522 != readInt32) {
+                tLObject = null;
             } else {
-                ?? tLObject2 = new TLObject();
-                tLObject2.match_codes = new ArrayList<>();
-                tLObject = tLObject2;
+                tLObject = new TLObject();
             }
-        } else {
-            tLObject = new TLObject();
+            this.widget = (xmb) TLObject.TLdeserialize("botProfileWidget", tLObject, inputSerializedData, readInt32, z);
         }
-        return (g2d) TLObject.TLdeserialize("UrlAuthResult", tLObject, inputSerializedData, i, z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-1899234323);
+        int i = this.flags;
+        if (this.widget != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.bot_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.widget.serializeToStream(outputSerializedData);
+        }
     }
 }

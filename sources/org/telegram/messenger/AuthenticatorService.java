@@ -5,19 +5,19 @@ import android.app.Service;
 import android.content.Intent;
 import android.os.IBinder;
 public class AuthenticatorService extends Service {
-    public static h70 a;
+    public static c70 a;
 
     @Override
     public final IBinder onBind(Intent intent) {
         if (intent.getAction().equals("android.accounts.AccountAuthenticator")) {
-            h70 h70Var = a;
-            h70 h70Var2 = h70Var;
-            if (h70Var == null) {
+            c70 c70Var = a;
+            c70 c70Var2 = c70Var;
+            if (c70Var == null) {
                 ?? abstractAccountAuthenticator = new AbstractAccountAuthenticator(this);
                 a = abstractAccountAuthenticator;
-                h70Var2 = abstractAccountAuthenticator;
+                c70Var2 = abstractAccountAuthenticator;
             }
-            return h70Var2.getIBinder();
+            return c70Var2.getIBinder();
         }
         return null;
     }

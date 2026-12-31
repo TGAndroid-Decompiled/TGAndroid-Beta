@@ -1,41 +1,40 @@
 package defpackage;
-public final class wb0 extends sb4 {
-    public final Integer a;
+public final class wb0 {
+    public final String a;
+    public final long b;
+    public final long c;
 
-    public wb0(Integer num) {
-        this.a = num;
+    public wb0(long j, long j2, String str) {
+        this.a = str;
+        this.b = j;
+        this.c = j2;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof sb4)) {
-            return false;
-        }
-        Integer num = this.a;
-        wb0 wb0Var = (wb0) ((sb4) obj);
-        if (num == null) {
-            if (wb0Var.a == null) {
+        if (obj instanceof wb0) {
+            wb0 wb0Var = (wb0) obj;
+            if (this.a.equals(wb0Var.a) && this.b == wb0Var.b && this.c == wb0Var.c) {
                 return true;
             }
-            return false;
         }
-        return num.equals(wb0Var.a);
+        return false;
     }
 
     public final int hashCode() {
-        int hashCode;
-        Integer num = this.a;
-        if (num == null) {
-            hashCode = 0;
-        } else {
-            hashCode = num.hashCode();
-        }
-        return 1000003 ^ hashCode;
+        long j = this.b;
+        long j2 = this.c;
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2));
     }
 
     public final String toString() {
-        return "ExternalPRequestContext{originAssociatedProductId=" + this.a + "}";
+        StringBuilder sb = new StringBuilder("InstallationTokenResult{token=");
+        sb.append(this.a);
+        sb.append(", tokenExpirationTimestamp=");
+        sb.append(this.b);
+        sb.append(", tokenCreationTimestamp=");
+        return zo6.r(sb, this.c, "}");
     }
 }

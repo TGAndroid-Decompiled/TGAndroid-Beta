@@ -1,48 +1,42 @@
 package defpackage;
+public final class ini extends asi {
+    private static final ini zzb;
+    private int zzd;
+    private String zze = "";
+    private isi zzf;
+    private isi zzg;
+    private boolean zzh;
 
-import java.util.Map;
-import java.util.Set;
-public abstract class ini implements fjg {
-    public transient r5i a;
-    public transient e3 b;
-
-    public final Map a() {
-        e3 e3Var = this.b;
-        if (e3Var == null) {
-            pni pniVar = (pni) this;
-            e3 e3Var2 = new e3(pniVar, pniVar.c, (byte) 1);
-            this.b = e3Var2;
-            return e3Var2;
-        }
-        return e3Var;
+    static {
+        ini iniVar = new ini();
+        zzb = iniVar;
+        asi.e(ini.class, iniVar);
     }
 
-    public final Set b() {
-        r5i r5iVar = this.a;
-        if (r5iVar == null) {
-            pni pniVar = (pni) this;
-            r5i r5iVar2 = new r5i(pniVar, pniVar.c);
-            this.a = r5iVar2;
-            return r5iVar2;
-        }
-        return r5iVar;
+    public ini() {
+        wti wtiVar = wti.d;
+        this.zzf = wtiVar;
+        this.zzg = wtiVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override
+    public final Object h(int i, asi asiVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new zri(zzb);
+                }
+                return new ini();
+            }
+            return new xti(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001ဈ\u0000\u0002\u001b\u0003\u001b\u0004ဇ\u0001", new Object[]{"zzd", "zze", "zzf", lki.class, "zzg", pji.class, "zzh"});
         }
-        if (!(obj instanceof fjg)) {
-            return false;
-        }
-        return a().equals(((ini) ((fjg) obj)).a());
-    }
-
-    public final int hashCode() {
-        return ((ir2) ((e3) a()).d).hashCode();
-    }
-
-    public final String toString() {
-        return ((ir2) ((e3) a()).d).toString();
+        return (byte) 1;
     }
 }

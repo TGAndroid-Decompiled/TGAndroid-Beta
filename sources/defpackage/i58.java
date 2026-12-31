@@ -1,51 +1,34 @@
 package defpackage;
 
-import android.database.DataSetObservable;
-import android.database.DataSetObserver;
-import android.view.View;
-public abstract class i58 {
-    public final DataSetObservable a = new DataSetObservable();
-    public DataSetObserver b;
+import org.telegram.ui.LaunchActivity;
+public final class i58 extends g58 {
+    public final j58 n0;
 
-    public void a(ajf ajfVar, Object obj) {
-        ajfVar.removeView(((vw) obj).b);
+    public i58(j58 j58Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.n0 = j58Var;
     }
 
-    public abstract int b();
-
-    public int c(Object obj) {
-        return -1;
-    }
-
-    public CharSequence d(int i) {
-        return null;
-    }
-
-    public abstract Object e(ajf ajfVar, int i);
-
-    public boolean f(View view, Object obj) {
-        if (((vw) obj).b == view) {
-            return true;
+    @Override
+    public final void h(float f) {
+        LaunchActivity launchActivity = LaunchActivity.N1;
+        if (launchActivity == null) {
+            return;
         }
-        return false;
+        ft3 ft3Var = launchActivity.B0;
+        ft3Var.setScaleX(pm.V1(1.0f, 1.25f, f));
+        ft3Var.setScaleY(pm.V1(1.0f, 1.25f, f));
     }
 
-    public void g() {
-        synchronized (this) {
-            DataSetObserver dataSetObserver = this.b;
-            if (dataSetObserver != null) {
-                dataSetObserver.onChanged();
-            }
+    @Override
+    public final void j() {
+        j58.a(this.n0);
+        LaunchActivity launchActivity = LaunchActivity.N1;
+        if (launchActivity == null) {
+            return;
         }
-        this.a.notifyChanged();
-    }
-
-    public final void i(DataSetObserver dataSetObserver) {
-        synchronized (this) {
-            this.b = dataSetObserver;
-        }
-    }
-
-    public void h(int i) {
+        ft3 ft3Var = launchActivity.B0;
+        ft3Var.setScaleX(1.0f);
+        ft3Var.setScaleY(1.0f);
     }
 }

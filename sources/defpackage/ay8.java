@@ -1,12 +1,10 @@
 package defpackage;
+public interface ay8 {
+    void a();
 
-import org.webrtc.RendererCommon;
-public final class ay8 implements RendererCommon.RendererEvents {
-    @Override
-    public final void onFirstFrameRendered() {
-    }
+    void b(boolean z);
 
-    @Override
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
-    }
+    void c();
+
+    void d();
 }

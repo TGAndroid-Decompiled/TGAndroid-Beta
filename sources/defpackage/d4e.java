@@ -2,26 +2,27 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class d4e extends TLMethod {
-    public int max_id;
-    public g8c peer;
+    public q0c chatlist;
+    public String slug;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return rcd.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "messages.readHistory";
+        return "chatlists.deleteExportedInvite";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(238054714);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.max_id);
+        outputSerializedData.writeInt32(1906072670);
+        this.chatlist.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.slug);
     }
 }

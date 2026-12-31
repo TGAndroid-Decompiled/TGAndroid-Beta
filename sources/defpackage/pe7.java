@@ -1,168 +1,53 @@
 package defpackage;
-
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class pe7 implements RequestDelegate {
+public final class pe7 implements Runnable {
     public final byte a;
-    public final mk7 b;
-    public final long c;
+    public final gg7 b;
+    public final qub c;
 
-    public pe7(mk7 mk7Var, long j, byte b) {
+    public pe7(gg7 gg7Var, qub qubVar, byte b) {
         this.a = b;
-        this.b = mk7Var;
-        this.c = j;
+        this.b = gg7Var;
+        this.c = qubVar;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        long j = this.c;
-        mk7 mk7Var = this.b;
+        qub qubVar = this.c;
+        gg7 gg7Var = this.b;
         switch (b) {
             case 0:
-                if (tLObject instanceof g9d) {
-                    mk7Var.X3(j, (g9d) tLObject);
+                if (n21.a) {
+                    qe4.b("checkLastDialogMessage for " + qubVar.id + " has not message");
+                }
+                if (gg7Var.getMediaDataController().U(qubVar.id, 0L) == null) {
+                    qub qubVar2 = (qub) gg7Var.W.f(qubVar.id);
+                    if (qubVar2 == null) {
+                        if (n21.a) {
+                            qe4.b("checkLastDialogMessage for " + qubVar.id + " current dialog not found");
+                        }
+                        wi7 messagesStorage = gg7Var.getMessagesStorage();
+                        messagesStorage.a.b(new ag6(messagesStorage, qubVar.id, new pe7(gg7Var, qubVar, (byte) 2), (byte) 20));
+                        return;
+                    }
+                    if (n21.a) {
+                        StringBuilder sb = new StringBuilder("checkLastDialogMessage for ");
+                        sb.append(qubVar.id);
+                        sb.append(" current dialog top message ");
+                        c50.q(qubVar2.top_message, sb);
+                    }
+                    if (qubVar2.top_message == 0) {
+                        gg7Var.V(3, qubVar.id, false);
+                        return;
+                    }
                     return;
                 }
                 return;
             case 1:
-                if (tL_error == null) {
-                    mk7Var.d4((y1d) tLObject, false);
-                }
-                if (j != 0) {
-                    mk7Var.getMessagesStorage().w1(j);
-                    return;
-                }
+                gg7Var.Z0.e(qubVar.id);
                 return;
-            case 2:
-                if (tL_error == null) {
-                    mk7Var.d4((y1d) tLObject, false);
-                }
-                if (j != 0) {
-                    mk7Var.getMessagesStorage().w1(j);
-                    return;
-                }
-                return;
-            case 3:
-                if (tL_error == null) {
-                    rcd rcdVar = (rcd) tLObject;
-                    mk7Var.b4(rcdVar.pts, -1, rcdVar.pts_count);
-                }
-                if (j != 0) {
-                    mk7Var.getMessagesStorage().w1(j);
-                    return;
-                }
-                return;
-            case 4:
-                if (tL_error == null) {
-                    nm.h3(new hg7(mk7Var, tLObject, j));
-                    return;
-                }
-                return;
-            case 5:
-                if (j != 0) {
-                    mk7Var.getMessagesStorage().w1(j);
-                    return;
-                }
-                return;
-            case 6:
-                if (tL_error == null) {
-                    rcd rcdVar2 = (rcd) tLObject;
-                    mk7Var.b4(rcdVar2.pts, -1, rcdVar2.pts_count);
-                }
-                if (j != 0) {
-                    mk7Var.getMessagesStorage().w1(j);
-                    return;
-                }
-                return;
-            case 7:
-                if (j != 0) {
-                    mk7Var.getMessagesStorage().w1(j);
-                    return;
-                } else {
-                    mk7Var.getClass();
-                    return;
-                }
-            case 8:
-                if (j != 0) {
-                    mk7Var.getMessagesStorage().w1(j);
-                    return;
-                } else {
-                    mk7Var.getClass();
-                    return;
-                }
-            case 9:
-                mk7Var.getMessagesStorage().w1(j);
-                return;
-            case 10:
-                if (j != 0) {
-                    mk7Var.getMessagesStorage().w1(j);
-                    return;
-                }
-                return;
-            case 11:
-                if (tL_error == null) {
-                    mk7Var.d4((y1d) tLObject, false);
-                }
-                if (j != 0) {
-                    mk7Var.getMessagesStorage().w1(j);
-                    return;
-                }
-                return;
-            case 12:
-                if (tLObject != null) {
-                    syb sybVar = (syb) tLObject;
-                    mk7 mk7Var2 = this.b;
-                    cn7 messagesStorage = mk7Var2.getMessagesStorage();
-                    int i = sybVar.onlines;
-                    js3 js3Var = messagesStorage.a;
-                    long j2 = this.c;
-                    js3Var.b(new cl7(messagesStorage, i, j2, (byte) 7));
-                    nm.h3(new oj6(mk7Var2, j2, sybVar, (byte) 9));
-                    return;
-                }
-                return;
-            case 13:
-                if (j != 0) {
-                    mk7Var.getMessagesStorage().w1(j);
-                }
-                if (tLObject != null) {
-                    mk7Var.d4((y1d) tLObject, false);
-                    return;
-                }
-                return;
-            case 14:
-                if (tL_error == null) {
-                    mk7Var.getMessagesController().d4((y1d) tLObject, false);
-                    nm.i3(new ki7(mk7Var, j, (byte) 21), 1000L);
-                    return;
-                }
-                return;
-            case 15:
-                if (tL_error == null) {
-                    mk7Var.getMessagesController().d4((y1d) tLObject, false);
-                    nm.i3(new ki7(mk7Var, j, (byte) 19), 1000L);
-                    return;
-                }
-                mk7Var.getClass();
-                return;
-            case 16:
-                if (mob.d(psb.boolTrue, tLObject)) {
-                    long j3 = -j;
-                    if (mk7Var.P0(j3) == null) {
-                        mk7Var.h3(0, j3, true);
-                        return;
-                    }
-                    return;
-                } else if (tL_error != null && tL_error.code == 400) {
-                    mk7Var.h3(0, -j, true);
-                    return;
-                } else {
-                    return;
-                }
             default:
-                nm.h3(new hg7(mk7Var, j, tLObject));
+                gg7Var.V(3, qubVar.id, false);
                 return;
         }
     }

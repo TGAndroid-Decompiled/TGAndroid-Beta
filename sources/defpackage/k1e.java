@@ -1,25 +1,37 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class k1e extends TLMethod {
-    public long hash;
+    public w7c bot;
+    public String lang_code;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return red.a(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (212278628 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.media = new ArrayList<>();
+            tLObject2.lang_codes = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (ehd) TLObject.TLdeserialize("bots.previewInfo", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getFeaturedEmojiStickers";
+        return "bots.getPreviewInfo";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(248473398);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(1111143341);
+        this.bot.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.lang_code);
     }
 }

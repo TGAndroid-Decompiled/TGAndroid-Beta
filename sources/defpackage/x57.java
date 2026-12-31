@@ -1,35 +1,355 @@
 package defpackage;
-public final class x57 implements Runnable {
-    public final byte a;
-    public final d67 b;
-    public final sq8 c;
 
-    public x57(d67 d67Var, sq8 sq8Var, byte b) {
-        this.a = b;
-        this.b = d67Var;
-        this.c = sq8Var;
+import android.content.Context;
+import android.content.Intent;
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.view.ActionProvider;
+import android.view.CollapsibleActionView;
+import android.view.ContextMenu;
+import android.view.MenuItem;
+import android.view.SubMenu;
+import android.view.View;
+import java.lang.reflect.Method;
+public final class x57 extends mq implements MenuItem {
+    public final vib c;
+    public Method d;
+
+    public x57(Context context, vib vibVar) {
+        super(context);
+        if (vibVar != null) {
+            this.c = vibVar;
+        } else {
+            qf6.j("Wrapped Object can not be null.");
+            throw null;
+        }
     }
 
     @Override
-    public final void run() {
-        dqe dqeVar;
-        byte b = this.a;
-        sq8 sq8Var = this.c;
-        d67 d67Var = this.b;
-        switch (b) {
-            case 0:
-                d67Var.p.J(d67Var.f0(sq8Var));
-                c90 c90Var = d67Var.l;
-                if (sq8Var.q().a(17)) {
-                    dqeVar = sq8Var.y0();
-                } else {
-                    dqeVar = dqe.a;
-                }
-                c90Var.I(dqeVar);
-                return;
-            default:
-                d67Var.p.J(d67Var.f0(sq8Var));
-                return;
+    public final boolean collapseActionView() {
+        return this.c.collapseActionView();
+    }
+
+    @Override
+    public final boolean expandActionView() {
+        return this.c.expandActionView();
+    }
+
+    @Override
+    public final ActionProvider getActionProvider() {
+        u57 b = this.c.b();
+        if (b instanceof u57) {
+            return b.a;
         }
+        return null;
+    }
+
+    @Override
+    public final View getActionView() {
+        View actionView = this.c.getActionView();
+        if (actionView instanceof v57) {
+            return (View) ((v57) actionView).a;
+        }
+        return actionView;
+    }
+
+    @Override
+    public final int getAlphabeticModifiers() {
+        return this.c.getAlphabeticModifiers();
+    }
+
+    @Override
+    public final char getAlphabeticShortcut() {
+        return this.c.getAlphabeticShortcut();
+    }
+
+    @Override
+    public final CharSequence getContentDescription() {
+        return this.c.getContentDescription();
+    }
+
+    @Override
+    public final int getGroupId() {
+        return this.c.getGroupId();
+    }
+
+    @Override
+    public final Drawable getIcon() {
+        return this.c.getIcon();
+    }
+
+    @Override
+    public final ColorStateList getIconTintList() {
+        return this.c.getIconTintList();
+    }
+
+    @Override
+    public final PorterDuff.Mode getIconTintMode() {
+        return this.c.getIconTintMode();
+    }
+
+    @Override
+    public final Intent getIntent() {
+        return this.c.getIntent();
+    }
+
+    @Override
+    public final int getItemId() {
+        return this.c.getItemId();
+    }
+
+    @Override
+    public final ContextMenu.ContextMenuInfo getMenuInfo() {
+        return this.c.getMenuInfo();
+    }
+
+    @Override
+    public final int getNumericModifiers() {
+        return this.c.getNumericModifiers();
+    }
+
+    @Override
+    public final char getNumericShortcut() {
+        return this.c.getNumericShortcut();
+    }
+
+    @Override
+    public final int getOrder() {
+        return this.c.getOrder();
+    }
+
+    @Override
+    public final SubMenu getSubMenu() {
+        return this.c.getSubMenu();
+    }
+
+    @Override
+    public final CharSequence getTitle() {
+        return this.c.getTitle();
+    }
+
+    @Override
+    public final CharSequence getTitleCondensed() {
+        return this.c.getTitleCondensed();
+    }
+
+    @Override
+    public final CharSequence getTooltipText() {
+        return this.c.getTooltipText();
+    }
+
+    @Override
+    public final boolean hasSubMenu() {
+        return this.c.hasSubMenu();
+    }
+
+    @Override
+    public final boolean isActionViewExpanded() {
+        return this.c.isActionViewExpanded();
+    }
+
+    @Override
+    public final boolean isCheckable() {
+        return this.c.isCheckable();
+    }
+
+    @Override
+    public final boolean isChecked() {
+        return this.c.isChecked();
+    }
+
+    @Override
+    public final boolean isEnabled() {
+        return this.c.isEnabled();
+    }
+
+    @Override
+    public final boolean isVisible() {
+        return this.c.isVisible();
+    }
+
+    @Override
+    public final MenuItem setActionProvider(ActionProvider actionProvider) {
+        u57 u57Var = new u57(this, actionProvider);
+        if (actionProvider == null) {
+            u57Var = null;
+        }
+        this.c.a(u57Var);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setActionView(int i) {
+        vib vibVar = this.c;
+        vibVar.setActionView(i);
+        View actionView = vibVar.getActionView();
+        if (actionView instanceof CollapsibleActionView) {
+            vibVar.setActionView(new v57(actionView));
+        }
+        return this;
+    }
+
+    @Override
+    public final MenuItem setAlphabeticShortcut(char c) {
+        this.c.setAlphabeticShortcut(c);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setCheckable(boolean z) {
+        this.c.setCheckable(z);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setChecked(boolean z) {
+        this.c.setChecked(z);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setContentDescription(CharSequence charSequence) {
+        this.c.setContentDescription(charSequence);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setEnabled(boolean z) {
+        this.c.setEnabled(z);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setIcon(Drawable drawable) {
+        this.c.setIcon(drawable);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setIconTintList(ColorStateList colorStateList) {
+        this.c.setIconTintList(colorStateList);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setIconTintMode(PorterDuff.Mode mode) {
+        this.c.setIconTintMode(mode);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setIntent(Intent intent) {
+        this.c.setIntent(intent);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setNumericShortcut(char c) {
+        this.c.setNumericShortcut(c);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setOnActionExpandListener(MenuItem.OnActionExpandListener onActionExpandListener) {
+        w57 w57Var;
+        if (onActionExpandListener != null) {
+            w57Var = new w57(this, onActionExpandListener);
+        } else {
+            w57Var = null;
+        }
+        this.c.setOnActionExpandListener(w57Var);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setOnMenuItemClickListener(MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
+        sib sibVar;
+        if (onMenuItemClickListener != null) {
+            sibVar = new sib(this, onMenuItemClickListener);
+        } else {
+            sibVar = null;
+        }
+        this.c.setOnMenuItemClickListener(sibVar);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setShortcut(char c, char c2) {
+        this.c.setShortcut(c, c2);
+        return this;
+    }
+
+    @Override
+    public final void setShowAsAction(int i) {
+        this.c.setShowAsAction(i);
+    }
+
+    @Override
+    public final MenuItem setShowAsActionFlags(int i) {
+        this.c.setShowAsActionFlags(i);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setTitle(CharSequence charSequence) {
+        this.c.setTitle(charSequence);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setTitleCondensed(CharSequence charSequence) {
+        this.c.setTitleCondensed(charSequence);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setTooltipText(CharSequence charSequence) {
+        this.c.setTooltipText(charSequence);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setVisible(boolean z) {
+        return this.c.setVisible(z);
+    }
+
+    @Override
+    public final MenuItem setAlphabeticShortcut(char c, int i) {
+        this.c.setAlphabeticShortcut(c, i);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setIcon(int i) {
+        this.c.setIcon(i);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setNumericShortcut(char c, int i) {
+        this.c.setNumericShortcut(c, i);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setShortcut(char c, char c2, int i, int i2) {
+        this.c.setShortcut(c, c2, i, i2);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setTitle(int i) {
+        this.c.setTitle(i);
+        return this;
+    }
+
+    @Override
+    public final MenuItem setActionView(View view) {
+        if (view instanceof CollapsibleActionView) {
+            view = new v57(view);
+        }
+        this.c.setActionView(view);
+        return this;
     }
 }

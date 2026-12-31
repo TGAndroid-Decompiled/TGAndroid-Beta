@@ -1,6 +1,10 @@
 package defpackage;
-public interface p93 {
-    Object a(lx4 lx4Var, xy2 xy2Var);
 
-    fr4 getData();
+import android.view.MotionEvent;
+import android.view.View;
+public final class p93 implements View.OnTouchListener {
+    @Override
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        return true;
+    }
 }

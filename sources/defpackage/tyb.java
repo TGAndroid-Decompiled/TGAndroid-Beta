@@ -1,41 +1,56 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 public abstract class tyb extends TLObject {
-    public long admin_id;
-    public long chat_id;
-    public ArrayList<TLRPC.ChatParticipant> participants = new ArrayList<>();
-    public TLRPC.ChatParticipant self_participant;
+    public long access_hash;
+    public boolean can_change_join_muted;
+    public boolean can_change_messages_enabled;
+    public boolean can_start_video;
+    public boolean creator;
+    public bnc default_send_as;
+    public int flags;
+    public long id;
+    public String invite_link;
+    public boolean join_date_asc;
+    public boolean join_muted;
+    public boolean messages_enabled;
+    public int participants_count;
+    public int record_start_date;
+    public boolean record_video_active;
+    public boolean rtmp_stream;
+    public int schedule_date;
+    public boolean schedule_start_subscribed;
+    public long send_paid_messages_stars;
+    public int stream_dc_id;
+    public String title;
+    public int unmuted_video_count;
+    public int unmuted_video_limit;
     public int version;
 
     public static tyb TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tybVar;
+        TLObject tL_groupCall_layer201;
         switch (i) {
-            case -2023500831:
-                tybVar = new tyb();
+            case -839330845:
+                tL_groupCall_layer201 = new TLRPC.TL_groupCall_layer201();
                 break;
-            case -57668565:
-                tybVar = new tyb();
+            case -711498484:
+                tL_groupCall_layer201 = new TLRPC.TL_groupCall_layer201_2();
                 break;
-            case 265468810:
-                tybVar = new TLRPC.TL_chatParticipantsForbidden_old();
+            case -273500649:
+                tL_groupCall_layer201 = new TLObject();
                 break;
-            case 1018991608:
-                tybVar = new tyb();
+            case 1429932961:
+                tL_groupCall_layer201 = new TLObject();
                 break;
-            case 1061556205:
-                tybVar = new tyb();
-                break;
-            case 2017571861:
-                tybVar = new TLRPC.TL_chatParticipants_old();
+            case 2004925620:
+                tL_groupCall_layer201 = new TLObject();
                 break;
             default:
-                tybVar = null;
+                tL_groupCall_layer201 = null;
                 break;
         }
-        return (tyb) TLObject.TLdeserialize("ChatParticipants", tybVar, inputSerializedData, i, z);
+        return (tyb) TLObject.TLdeserialize("GroupCall", tL_groupCall_layer201, inputSerializedData, i, z);
     }
 }

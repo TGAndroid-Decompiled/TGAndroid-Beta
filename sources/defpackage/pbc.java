@@ -1,26 +1,17 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public final class pbc extends nbc {
-    public long access_hash;
-    public long id;
-
-    @Override
-    public final String getName() {
-        return "inputTheme";
-    }
-
+import org.telegram.tgnet.TLObject;
+public final class pbc extends obc {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.id = inputSerializedData.readInt64(z);
-        this.access_hash = inputSerializedData.readInt64(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1012306921);
-        outputSerializedData.writeInt64(this.id);
-        outputSerializedData.writeInt64(this.access_hash);
+        this.flags = inputSerializedData.readInt32(z) & (-3);
+        this.currency = inputSerializedData.readString(z);
+        this.amount = inputSerializedData.readInt64(z);
+        this.days = inputSerializedData.readInt32(z) * 30;
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.cryptoCurrency = inputSerializedData.readString(z);
+            this.cryptoAmount = inputSerializedData.readInt64(z);
+        }
     }
 }

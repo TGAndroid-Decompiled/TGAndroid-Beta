@@ -1,15 +1,21 @@
 package defpackage;
-public final class t4a implements Runnable {
-    public final byte a;
-    public final w4a b;
 
-    public t4a(w4a w4aVar, byte b) {
-        this.a = b;
-        this.b = w4aVar;
-    }
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class t4a extends FrameLayout {
+    public FrameLayout a;
+    public ek b;
+    public xp8 c;
+    public String d;
+    public ValueAnimator e;
+    public float f;
+    public Boolean h;
+    public ValueAnimator n;
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t4a.run():void");
+    public final void onMeasure(int i, int i2) {
+        setPadding(pm.M(5.0f), pm.M(8.0f), pm.M(5.0f), pm.M(8.0f));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + pm.M(44.0f), 1073741824));
     }
 }

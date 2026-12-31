@@ -1,198 +1,113 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.HashMap;
-import java.util.WeakHashMap;
-public final class w25 extends ViewGroup {
-    public final byte a;
-    public boolean b;
-    public final Object c;
-    public Object d;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+public final class w25 {
+    public final RenderNode e;
+    public final RenderNode f;
+    public final RenderNode g;
+    public final RenderNode h;
+    public final RenderNode i;
+    public ColorMatrixColorFilter j;
+    public int k;
+    public int l;
+    public int m;
+    public int n;
+    public byte o;
+    public byte p;
+    public float s;
+    public float t;
+    public int u;
+    public int v;
+    public int w;
+    public int x;
+    public final RectF a = new RectF();
+    public final Rect b = new Rect();
+    public final RectF c = new RectF();
+    public final RectF d = new RectF();
+    public int q = 1;
+    public final RectF r = new RectF();
 
-    public w25(Context context, byte b) {
-        super(context);
-        this.a = b;
-        switch (b) {
-            case 1:
-                super(context);
-                this.c = new Paint(1);
-                setClipToPadding(false);
-                return;
-            default:
-                this.c = new HashMap();
-                this.d = i63.h;
-                return;
-        }
+    public w25(int i) {
+        yu1.l();
+        RenderNode renderNode = new RenderNode("cap-" + i);
+        this.e = renderNode;
+        renderNode.setUseCompositingLayer(true, null);
+        yu1.l();
+        RenderNode renderNode2 = new RenderNode("glass-" + i);
+        this.f = renderNode2;
+        renderNode2.setRenderEffect(rz.o());
+        yu1.l();
+        this.g = new RenderNode("glass-frosted-" + i);
+        yu1.l();
+        RenderNode renderNode3 = new RenderNode("filtered-" + i);
+        this.h = renderNode3;
+        renderNode3.setRenderEffect(RenderEffect.createColorFilterEffect(y25.v));
+        yu1.l();
+        this.i = new RenderNode("frosted-filtered-" + i);
     }
 
-    public final boolean a() {
-        View view = (View) this.d;
-        if (view != null && view.getVisibility() == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                int paddingBottom = getPaddingBottom();
-                float V1 = nm.V1(0.1f, 0.75f, nm.T0(paddingBottom));
-                int v0 = yle.v0(null, yle.xi, false);
-                int l = so2.l(yle.q1(V1, yle.v0(null, yle.X5, false)), v0);
-                Paint paint = (Paint) this.c;
-                paint.setColor(v0);
-                canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - paddingBottom, paint);
-                paint.setColor(l);
-                canvas.drawRect(0.0f, getMeasuredHeight() - paddingBottom, getMeasuredWidth(), getMeasuredHeight(), paint);
-                super.dispatchDraw(canvas);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        switch (this.a) {
-            case 0:
-                HashMap hashMap = (HashMap) this.c;
-                int i6 = i3 - i;
-                int M = nm.M(6.0f);
-                int M2 = nm.M(28.0f);
-                boolean z2 = this.b;
-                this.b = false;
-                int i7 = 0;
-                int i8 = 0;
-                for (int i9 = 0; i9 < getChildCount(); i9++) {
-                    View childAt = getChildAt(i9);
-                    int measuredWidth = childAt.getMeasuredWidth();
-                    if (i7 > 0 && i7 + measuredWidth > i6) {
-                        i8 += M2 + M;
-                        i7 = 0;
+    public final RenderNode a(int i) {
+        int F = qp8.F(i);
+        if (F != 0) {
+            if (F != 1) {
+                if (F != 2) {
+                    if (F == 3) {
+                        return this.i;
                     }
-                    if (childAt.getVisibility() != 8) {
-                        int[] iArr = (int[]) hashMap.get(childAt);
-                        childAt.layout(i7, i8, i7 + measuredWidth, i8 + M2);
-                        if (z2 && iArr != null && ((i5 = iArr[0]) != i7 || iArr[1] != i8)) {
-                            childAt.setTranslationX(childAt.getTranslationX() + (i5 - i7));
-                            childAt.setTranslationY(childAt.getTranslationY() + (iArr[1] - i8));
-                            childAt.animate().translationX(0.0f).translationY(0.0f).setStartDelay(0L).setDuration(240L).setInterpolator((i63) this.d).start();
-                        }
-                        hashMap.put(childAt, new int[]{i7, i8});
-                    }
-                    i7 += measuredWidth + M;
+                    qf6.j("Unknown source index: ".concat(of4.B(i)));
+                    return null;
                 }
-                return;
-            default:
-                int childCount = getChildCount();
-                for (int i10 = 0; i10 < childCount; i10++) {
-                    View childAt2 = getChildAt(i10);
-                    childAt2.layout(0, 0, childAt2.getMeasuredWidth(), childAt2.getMeasuredHeight());
-                }
-                return;
+                return this.g;
+            }
+            return this.f;
         }
+        return this.e;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int i4;
-        int i5;
-        int i6 = 0;
-        switch (this.a) {
-            case 0:
-                int size = View.MeasureSpec.getSize(i);
-                int M = nm.M(6.0f);
-                int M2 = nm.M(28.0f);
-                int i7 = 0;
-                int i8 = 0;
-                for (int i9 = 0; i9 < getChildCount(); i9++) {
-                    View childAt = getChildAt(i9);
-                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(M2, 1073741824));
-                    int measuredWidth = childAt.getMeasuredWidth();
-                    if (i7 > 0 && i7 + measuredWidth > size) {
-                        i8++;
-                        i7 = 0;
-                    }
-                    if (i8 < 3) {
-                        i4 = 0;
-                    } else {
-                        i4 = 8;
-                    }
-                    childAt.setVisibility(i4);
-                    i7 += measuredWidth + M;
-                }
-                if (getChildCount() == 0) {
-                    i3 = 0;
-                } else {
-                    i3 = i8 + 1;
-                }
-                int min = Math.min(3, i3);
-                if (min != 0) {
-                    i6 = oq1.i(min, 1, M, M2 * min);
-                }
-                setMeasuredDimension(size, i6);
-                return;
-            default:
-                boolean a = a();
-                int size2 = View.MeasureSpec.getSize(i);
-                if (a) {
-                    i5 = getPaddingBottom() + nm.M(44.0f);
-                } else {
-                    i5 = 0;
-                }
-                setMeasuredDimension(size2, i5);
-                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size2, 1073741824);
-                int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(i5, 1073741824);
-                int childCount = getChildCount();
-                while (i6 < childCount) {
-                    getChildAt(i6).measure(makeMeasureSpec, makeMeasureSpec2);
-                    i6++;
-                }
-                if (this.b != a) {
-                    this.b = a;
-                    WeakHashMap weakHashMap = cif.a;
-                    shf.c(this);
-                    return;
-                }
-                return;
+    public final void b(int i, int i2, int i3) {
+        float max;
+        float f = 0.0f;
+        if (this.o != i) {
+            this.o = i;
+            float O = pm.O(7.0f);
+            if (O <= 0.0f) {
+                max = 0.0f;
+            } else {
+                max = Math.max(0.0f, ((((O * 0.57735f) + 0.5f) / i) - 0.5f) / 0.57735f);
+            }
+            this.s = max;
+            this.e.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
         }
+        if (this.p != i2) {
+            this.p = i2;
+            float O2 = pm.O(36.0f);
+            if (O2 > 0.0f) {
+                f = Math.max(0.0f, ((((O2 * 0.57735f) + 0.5f) / i2) - 0.5f) / 0.57735f);
+            }
+            this.t = f;
+            RenderNode renderNode = this.g;
+            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+            renderNode.setRenderEffect(RenderEffect.createBlurEffect(f, f, tileMode));
+            RenderNode renderNode2 = this.i;
+            float f2 = this.t;
+            renderNode2.setRenderEffect(RenderEffect.createBlurEffect(f2, f2, tileMode));
+        }
+        this.q = i3;
     }
 
-    @Override
-    public final void onViewAdded(View view) {
-        switch (this.a) {
-            case 1:
-                super.onViewAdded(view);
-                this.d = view;
-                return;
-            default:
-                super.onViewAdded(view);
-                return;
-        }
-    }
-
-    @Override
-    public final void setPadding(int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 1:
-                super.setPadding(i, i2, i3, i4);
-                int childCount = getChildCount();
-                for (int i5 = 0; i5 < childCount; i5++) {
-                    getChildAt(i5).setPadding(i, i2, i3, i4);
-                }
-                return;
-            default:
-                super.setPadding(i, i2, i3, i4);
-                return;
+    public final void c(ColorMatrixColorFilter colorMatrixColorFilter) {
+        if (this.j != colorMatrixColorFilter) {
+            this.j = colorMatrixColorFilter;
+            RenderNode renderNode = this.h;
+            if (colorMatrixColorFilter == null) {
+                colorMatrixColorFilter = y25.v;
+            }
+            renderNode.setRenderEffect(RenderEffect.createColorFilterEffect(colorMatrixColorFilter));
         }
     }
 }

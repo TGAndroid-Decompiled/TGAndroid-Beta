@@ -1,19 +1,25 @@
 package defpackage;
 
-import android.view.ViewGroup;
-public final class jqa extends kq {
-    public final byte c;
-    public final Object d;
-    public final ViewGroup e;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class jqa extends FrameLayout {
+    public final fqa a;
+    public final View b;
 
-    public jqa(ViewGroup viewGroup, Object obj, byte b) {
-        this.c = b;
-        this.e = viewGroup;
-        this.d = obj;
+    public jqa(Context context, wue wueVar) {
+        super(context);
+        View view = new View(context);
+        this.b = view;
+        addView(view, g2i.o(-1, -1));
+        bwe.h(ave.b5, wueVar, view);
+        fqa fqaVar = new fqa(context, wueVar);
+        this.a = fqaVar;
+        addView(fqaVar, g2i.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
+        bwe.Z(this, getContext(), 2131231240, ave.V6);
     }
 
-    @Override
-    public final int i(int r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jqa.i(int):int");
+    public void setCallBack(eqa eqaVar) {
+        this.a.setCallback(eqaVar);
     }
 }

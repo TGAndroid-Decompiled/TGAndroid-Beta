@@ -1,17 +1,15 @@
 package defpackage;
-public final class eog implements s08 {
-    public static final eog a = new Object();
 
-    static {
-        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)), 4)), 5)), 6)));
-    }
+import android.os.SystemClock;
+public final class eog {
+    public final byte a;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
+    public final long a() {
+        switch (this.a) {
+            case 0:
+                return SystemClock.elapsedRealtimeNanos();
+            default:
+                return SystemClock.elapsedRealtime() * 1000000;
         }
-        throw new ClassCastException();
     }
 }

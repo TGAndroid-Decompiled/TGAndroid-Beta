@@ -1,36 +1,22 @@
 package defpackage;
+public interface v63 {
+    boolean F();
 
-import android.os.Bundle;
-import org.json.JSONObject;
-public class v63 extends a43 {
-    public v63(String str, Bundle bundle, byte b) {
-        super(str, bundle);
-        switch (b) {
-            case 2:
-                super("android.credentials.TYPE_PASSWORD_CREDENTIAL", bundle);
-                if (str.length() > 0) {
-                    return;
-                }
-                ej6.j("password should not be empty");
-                throw null;
-            case 3:
-                super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle);
-                if (str.length() != 0) {
-                    try {
-                        new JSONObject(str);
-                        return;
-                    } catch (Exception unused) {
-                    }
-                }
-                ej6.j("authenticationResponseJson must not be empty, and must be a valid JSON");
-                throw null;
-            default:
-                bundle.getClass();
-                if (str.length() > 0) {
-                    return;
-                }
-                ej6.j("type should not be empty");
-                throw null;
-        }
-    }
+    long a(long j);
+
+    long g0();
+
+    long m(long j, long j2);
+
+    long n(long j, long j2);
+
+    long o(long j, long j2);
+
+    long q0(long j);
+
+    n79 r(long j);
+
+    long r0(long j, long j2);
+
+    long y(long j, long j2);
 }

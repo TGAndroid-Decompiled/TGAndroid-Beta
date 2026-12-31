@@ -1,36 +1,64 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
-public final class sm3 implements Runnable {
+import android.view.View;
+public final class sm3 implements View.OnClickListener {
     public final byte a;
-    public final tm3 b;
+    public final Runnable b;
 
-    public sm3(tm3 tm3Var, byte b) {
+    public sm3(Runnable runnable, byte b) {
         this.a = b;
-        this.b = tm3Var;
+        this.b = runnable;
     }
 
     @Override
-    public final void run() {
-        int i;
+    public final void onClick(View view) {
         byte b = this.a;
-        tm3 tm3Var = this.b;
+        Runnable runnable = this.b;
         switch (b) {
             case 0:
-                an3 an3Var = tm3Var.i0;
-                Context context = tm3Var.getContext();
-                i = ((e) an3Var).currentAccount;
-                an3Var.showDialog(new kb6(3, i, null, context, an3Var));
+                runnable.run();
                 return;
-            default:
-                an3 an3Var2 = tm3Var.i0;
-                wl3 wl3Var = an3Var2.Q0;
-                if (wl3Var != null) {
-                    wl3Var.dismiss();
-                    an3Var2.Q0 = null;
+            case 1:
+                runnable.run();
+                return;
+            case 2:
+                runnable.run();
+                return;
+            case 3:
+                if (runnable != null) {
+                    runnable.run();
                     return;
                 }
+                return;
+            case 4:
+                runnable.run();
+                return;
+            case 5:
+                runnable.run();
+                return;
+            case 6:
+                runnable.run();
+                return;
+            case 7:
+                runnable.run();
+                return;
+            case 8:
+                runnable.run();
+                return;
+            case 9:
+                runnable.run();
+                return;
+            case 10:
+                runnable.run();
+                return;
+            case 11:
+                runnable.run();
+                return;
+            case 12:
+                runnable.run();
+                return;
+            default:
+                runnable.run();
                 return;
         }
     }

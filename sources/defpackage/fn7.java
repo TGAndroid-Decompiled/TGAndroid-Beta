@@ -1,18 +1,19 @@
 package defpackage;
-public enum fn7 implements u69 {
-    UNKNOWN(0),
-    DATA_MESSAGE(1),
-    TOPIC(2),
-    DISPLAY_NOTIFICATION(3);
-    
-    public final byte a;
 
-    fn7(int i) {
-        this.a = i;
+import java.util.LinkedHashMap;
+public final class fn7 extends m23 {
+    public fn7(m23 m23Var) {
+        super((byte) 0);
+        m23Var.getClass();
+        ((LinkedHashMap) this.a).putAll((LinkedHashMap) m23Var.a);
     }
 
     @Override
-    public final int a() {
-        return this.a;
+    public final Object b(l23 l23Var) {
+        return ((LinkedHashMap) this.a).get(l23Var);
+    }
+
+    public fn7() {
+        this(k23.b);
     }
 }

@@ -1,35 +1,46 @@
 package defpackage;
+public final class v95 implements Runnable {
+    public final byte a;
+    public final boolean[] b;
+    public final x95 c;
+    public final no7 d;
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.b;
-import org.telegram.ui.Wallet.c;
-public final class v95 implements pbf {
-    public final c a;
-    public final qp1 b;
-    public final oha c;
-    public final dc7 d;
-    public final TL_wallet.walletTransaction e;
-    public final String f;
-    public final b g;
-    public final long h;
-    public final k2d i;
-    public final na5 j;
-
-    public v95(c cVar, qp1 qp1Var, oha ohaVar, dc7 dc7Var, TL_wallet.walletTransaction wallettransaction, String str, b bVar, long j, k2d k2dVar, na5 na5Var) {
-        this.a = cVar;
-        this.b = qp1Var;
-        this.c = ohaVar;
-        this.d = dc7Var;
-        this.e = wallettransaction;
-        this.f = str;
-        this.g = bVar;
-        this.h = j;
-        this.i = k2dVar;
-        this.j = na5Var;
+    public v95(boolean[] zArr, x95 x95Var, no7 no7Var, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = x95Var;
+        this.d = no7Var;
     }
 
     @Override
-    public final void a(java.lang.Object r27, java.lang.Object r28, java.lang.Object r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v95.a(java.lang.Object, java.lang.Object, java.lang.Object):void");
+    public final void run() {
+        byte b = this.a;
+        no7 no7Var = this.d;
+        x95 x95Var = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    if (x95Var.m) {
+                        pm.i3(this, 1000L);
+                        return;
+                    } else {
+                        no7Var.dismiss();
+                        return;
+                    }
+                }
+                return;
+            default:
+                if (!zArr[0]) {
+                    if (x95Var.m) {
+                        pm.i3(this, 1000L);
+                        return;
+                    } else {
+                        no7Var.dismiss();
+                        return;
+                    }
+                }
+                return;
+        }
     }
 }

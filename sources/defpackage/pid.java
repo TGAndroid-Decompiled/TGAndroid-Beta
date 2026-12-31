@@ -1,22 +1,14 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public abstract class pid extends TLObject {
-    public static pid a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -2097560905) {
-            if (i != 1024677616) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.messages = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (pid) TLObject.TLdeserialize("payments.StarGiftOnchainSalePayload", tLObject, inputSerializedData, i, z);
+import org.telegram.tgnet.OutputSerializedData;
+public final class pid extends lid {
+    @Override
+    public final String getName() {
+        return "contacts.topPeersNotModified";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-567906571);
     }
 }

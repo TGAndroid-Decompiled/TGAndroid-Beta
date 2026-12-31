@@ -1,35 +1,42 @@
 package defpackage;
 public final class oi6 implements Runnable {
-    public final byte a;
-    public final String b;
-    public final long c;
+    public final byte a = 1;
+    public final tl6 b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
 
-    public oi6(byte b, long j, String str) {
-        this.a = b;
-        this.b = str;
-        this.c = j;
+    public oi6(tl6 tl6Var, int i, boolean z, boolean z2) {
+        this.b = tl6Var;
+        this.c = i;
+        this.d = z;
+        this.e = z2;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        long j = this.c;
-        String str = this.b;
+        boolean z = this.e;
+        boolean z2 = this.d;
+        boolean z3 = this.c;
+        tl6 tl6Var = this.b;
         switch (b) {
             case 0:
-                long[] jArr = (long[]) qi6.j.get(str);
-                if (jArr != null) {
-                    jArr[1] = j;
-                    return;
-                }
+                tl6Var.c2(z3, z2, z);
                 return;
             default:
-                long[] jArr2 = (long[]) qi6.j.get(str);
-                if (jArr2 != null) {
-                    jArr2[0] = j;
-                }
-                qi6.n();
+                boolean z4 = tl6Var.N;
+                tl6Var.N = z3;
+                tl6Var.c2(z2, z, true);
+                tl6Var.N = z4;
                 return;
         }
+    }
+
+    public oi6(tl6 tl6Var, boolean z, boolean z2, boolean z3) {
+        this.b = tl6Var;
+        this.c = z;
+        this.d = z2;
+        this.e = z3;
     }
 }

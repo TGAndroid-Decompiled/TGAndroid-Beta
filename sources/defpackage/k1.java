@@ -36,7 +36,7 @@ public final class k1 implements ValueAnimator.AnimatorUpdateListener {
                 FrameLayout frameLayout2 = s1Var.N;
                 Float f3 = (Float) valueAnimator.getAnimatedValue();
                 ((Float) valueAnimator.getAnimatedValue()).getClass();
-                Typeface typeface = nm.a;
+                Typeface typeface = pm.a;
                 float min = Math.min((f3.floatValue() - ((Float) ((AtomicReference) obj2).getAndSet(f3)).floatValue()) * 1000.0f * 8.0f, 250.0f);
                 while (true) {
                     int i = (min > 0.0f ? 1 : (min == 0.0f ? 0 : -1));
@@ -49,7 +49,7 @@ public final class k1 implements ValueAnimator.AnimatorUpdateListener {
                         r1Var.a = (f6 * min2) + f4;
                         min -= min2;
                     } else {
-                        float V1 = nm.V1(f2, f, f4);
+                        float V1 = pm.V1(f2, f, f4);
                         s1Var.c0 = V1;
                         if (V1 > 0.8f && frameLayout2.getBackground() == null) {
                             frameLayout2.setBackground(s1Var.O);
@@ -64,18 +64,18 @@ public final class k1 implements ValueAnimator.AnimatorUpdateListener {
                 break;
             default:
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ((HorizontalScrollView) frameLayout).setScrollX((int) sh4.z(f, f2, floatValue, f2));
-                ((xd9) obj2).setOutlineProgress(1.0f - floatValue);
-                ((xd9) obj).setOutlineProgress(floatValue);
+                ((HorizontalScrollView) frameLayout).setScrollX((int) of4.A(f, f2, floatValue, f2));
+                ((m89) obj2).setOutlineProgress(1.0f - floatValue);
+                ((m89) obj).setOutlineProgress(floatValue);
                 return;
         }
     }
 
-    public k1(HorizontalScrollView horizontalScrollView, float f, float f2, xd9 xd9Var, xd9 xd9Var2) {
+    public k1(HorizontalScrollView horizontalScrollView, float f, float f2, m89 m89Var, m89 m89Var2) {
         this.d = horizontalScrollView;
         this.b = f;
         this.c = f2;
-        this.e = xd9Var;
-        this.f = xd9Var2;
+        this.e = m89Var;
+        this.f = m89Var2;
     }
 }

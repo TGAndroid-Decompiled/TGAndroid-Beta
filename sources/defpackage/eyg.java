@@ -1,17 +1,5 @@
 package defpackage;
-public final class eyg implements s08 {
-    public static final eyg a = new Object();
-
-    static {
-        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public abstract class eyg {
+    public static final qsh a = new qsh("id");
+    public static final qsh b = new qsh("type");
 }

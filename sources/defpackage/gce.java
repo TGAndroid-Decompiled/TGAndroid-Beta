@@ -6,37 +6,35 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class gce extends TLMethod {
-    public y4c channel;
-    public boolean dark;
-    private int flags;
+    public String emoticon;
+    public long hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
         TLObject tLObject;
-        if (-276825834 != i) {
-            tLObject = null;
+        if (i != -244016606) {
+            if (i != 816245886) {
+                tLObject = null;
+            } else {
+                ?? tLObject2 = new TLObject();
+                tLObject2.stickers = new ArrayList<>();
+                tLObject = tLObject2;
+            }
         } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.top_posters = new ArrayList<>();
-            tLObject2.top_admins = new ArrayList<>();
-            tLObject2.top_inviters = new ArrayList<>();
-            tLObject2.users = new ArrayList<>();
-            tLObject = tLObject2;
+            tLObject = new TLObject();
         }
-        return (xjd) TLObject.TLdeserialize("stats.megagroupStats", tLObject, inputSerializedData, i, z);
+        return (kpd) TLObject.TLdeserialize("messages.Stickers", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "stats.getMegagroupStats";
+        return "messages.getStickers";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-589330937);
-        int flag = TLObject.setFlag(this.flags, 1, this.dark);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-710552671);
+        outputSerializedData.writeString(this.emoticon);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

@@ -1,26 +1,39 @@
 package defpackage;
-public final class zrf implements Runnable {
-    public final byte a;
-    public final csf b;
 
-    public zrf(csf csfVar, byte b) {
-        this.a = b;
-        this.b = csfVar;
+import java.util.ArrayList;
+public final class zrf extends csf {
+    public boolean a = false;
+    public int b = 0;
+    public final asf c;
+
+    public zrf(asf asfVar) {
+        this.c = asfVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        csf csfVar = this.b;
-        switch (b) {
-            case 0:
-                csfVar.performClick();
-                return;
-            default:
-                csfVar.h.invalidate();
-                csfVar.n.invalidate();
-                csfVar.e.invalidate();
-                return;
+    public final void b() {
+        if (!this.a) {
+            this.a = true;
+            csf csfVar = (csf) this.c.e;
+            if (csfVar != null) {
+                csfVar.b();
+            }
+        }
+    }
+
+    @Override
+    public final void c() {
+        int i = this.b + 1;
+        this.b = i;
+        asf asfVar = this.c;
+        if (i == ((ArrayList) asfVar.c).size()) {
+            csf csfVar = (csf) asfVar.e;
+            if (csfVar != null) {
+                csfVar.c();
+            }
+            this.b = 0;
+            this.a = false;
+            asfVar.b = false;
         }
     }
 }

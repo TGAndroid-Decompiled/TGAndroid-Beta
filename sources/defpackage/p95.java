@@ -1,95 +1,83 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.ui.Wallet.c;
-public final class p95 implements Runnable {
-    public final ubf H;
-    public final tc5 I;
+public final class p95 implements rjf {
     public final byte a;
-    public final c b;
-    public final String c;
-    public final ubf d;
-    public final TL_wallet.nftItem e;
-    public final String f;
-    public final String h;
-    public final byte[] n;
-    public final long r;
-    public final na5 s;
-    public final tc5 w;
-    public final k2d x;
-    public final String y;
+    public final aa5 b;
+    public final long c;
+    public final int d;
+    public final Object e;
 
-    public p95(c cVar, String str, ubf ubfVar, TL_wallet.nftItem nftitem, String str2, String str3, byte[] bArr, long j, na5 na5Var, tc5 tc5Var, k2d k2dVar, String str4, ubf ubfVar2, tc5 tc5Var2, byte b) {
+    public p95(aa5 aa5Var, Object obj, long j, int i, byte b) {
         this.a = b;
-        this.b = cVar;
-        this.c = str;
-        this.d = ubfVar;
-        this.e = nftitem;
-        this.f = str2;
-        this.h = str3;
-        this.n = bArr;
-        this.r = j;
-        this.s = na5Var;
-        this.w = tc5Var;
-        this.x = k2dVar;
-        this.y = str4;
-        this.H = ubfVar2;
-        this.I = tc5Var2;
+        this.b = aa5Var;
+        this.e = obj;
+        this.c = j;
+        this.d = i;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
+    public final void a(Object obj, Object obj2) {
+        long j;
+        int i;
+        t1d t1dVar;
+        u1d u1dVar;
+        byte b = this.a;
+        Object obj3 = this.e;
+        switch (b) {
             case 0:
-                c cVar = this.b;
-                String str = this.c;
-                ubf ubfVar = this.d;
-                p95 p95Var = new p95(cVar, str, ubfVar, this.e, this.f, this.h, this.n, this.r, this.s, this.w, this.x, this.y, this.H, this.I, (byte) 1);
-                if (cVar.Y() && !cVar.X()) {
-                    c.V("send " + str + ": asking passcode");
-                    e T = LaunchActivity.T();
-                    if (T == 0) {
-                        ubfVar.a("PASSCODE_FAILED");
+                g95 g95Var = (g95) obj3;
+                fvd fvdVar = (fvd) obj;
+                jxb jxbVar = (jxb) obj2;
+                aa5 aa5Var = this.b;
+                c cVar = aa5Var.b;
+                byte[] bArr = null;
+                if (jxbVar == null && fvdVar != null) {
+                    ArrayList<t1d> arrayList = fvdVar.requests;
+                    int size = arrayList.size();
+                    int i2 = 0;
+                    while (true) {
+                        j = this.c;
+                        i = this.d;
+                        if (i2 < size) {
+                            t1d t1dVar2 = arrayList.get(i2);
+                            i2++;
+                            t1d t1dVar3 = t1dVar2;
+                            if (t1dVar3.session_id == j && t1dVar3.msg_id == i) {
+                                t1dVar = t1dVar3;
+                            }
+                        } else {
+                            t1dVar = null;
+                        }
+                    }
+                    if (t1dVar != null && (u1dVar = fvdVar.session) != null && u1dVar.id == j && t1dVar.expires > aa5Var.f.getCurrentTime()) {
+                        String A = cVar.A();
+                        if (cVar.G() != null) {
+                            bArr = (byte[]) cVar.G().clone();
+                        }
+                        cVar.H(true, false, false, new q95(aa5Var, g95Var, fvdVar, t1dVar, A, bArr, j, i));
                         return;
                     }
-                    ?? obj = new Object();
-                    obj.a = true;
-                    boolean[] zArr = {false};
-                    ea5 ea5Var = new ea5(zArr, ubfVar);
-                    ea5Var.Z = new nj4(zArr, p95Var, (byte) 29);
-                    T.showAsSheet(ea5Var, obj);
+                    aa5Var.h = false;
+                    g95Var.a(null, "This request has expired or has already been answered");
                     return;
                 }
-                p95Var.run();
+                aa5Var.h = false;
+                g95Var.a(null, aa5.z(jxbVar, "getPending"));
                 return;
             default:
-                StringBuilder sb = new StringBuilder("send ");
-                final String str2 = this.c;
-                sb.append(str2);
-                sb.append(": ready, get secret phrase");
-                c.V(sb.toString());
-                final c cVar2 = this.b;
-                final ubf ubfVar2 = this.d;
-                final TL_wallet.nftItem nftitem = this.e;
-                final String str3 = this.f;
-                final String str4 = this.h;
-                final byte[] bArr = this.n;
-                final long j = this.r;
-                final na5 na5Var = this.s;
-                final tc5 tc5Var = this.w;
-                final k2d k2dVar = this.x;
-                final String str5 = this.y;
-                final ubf ubfVar3 = this.H;
-                final tc5 tc5Var2 = this.I;
-                cVar2.H(false, true, true, new nbf() {
-                    @Override
-                    public final void a(java.lang.Object r38, java.lang.Object r39) {
-                        throw new UnsupportedOperationException("Method not decompiled: defpackage.s95.a(java.lang.Object, java.lang.Object):void");
-                    }
-                });
-                return;
+                yjf yjfVar = (yjf) obj3;
+                TLEnumObject tLEnumObject = (TLEnumObject) obj;
+                jxb jxbVar2 = (jxb) obj2;
+                if (jxbVar2 == null && loa.d(flb.boolTrue, tLEnumObject)) {
+                    this.b.d(this.d, this.c, yjfVar);
+                    return;
+                } else {
+                    yjfVar.a(aa5.z(jxbVar2, "closeSession"));
+                    return;
+                }
         }
     }
 }

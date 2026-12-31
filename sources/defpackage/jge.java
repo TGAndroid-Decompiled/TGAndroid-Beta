@@ -1,62 +1,42 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.TableLayout;
-import android.widget.TextView;
-public final class jge extends TableLayout {
-    public final ule a;
-    public final lge b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class jge extends TLMethod {
+    public String business_connection_id;
+    private int flags;
+    public v2c media;
+    public h4c peer;
 
-    public jge(lge lgeVar, Context context, ule uleVar) {
-        super(context);
-        this.b = lgeVar;
-        this.a = uleVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return mfc.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Path path;
-        Path path2;
-        float f;
-        int left;
-        Path path3;
-        lge lgeVar = this.b;
-        RectF rectF = lgeVar.w;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        path = lgeVar.s;
-        path.rewind();
-        path2 = lgeVar.s;
-        path2.addRoundRect(rectF, nm.M(6.0f), nm.M(6.0f), Path.Direction.CW);
-        super.dispatchDraw(canvas);
-        Paint paint = lgeVar.r;
-        paint.setColor(so2.f(0.1f, yle.u0(yle.X6, this.a), -1));
-        paint.setStrokeWidth(nm.M(1.0f));
-        float height = getHeight();
-        if (lgeVar.H.getVisibility() == 0) {
-            f = 5.0f;
+    public final String getName() {
+        return "messages.uploadMedia";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(345405816);
+        int i = this.flags;
+        if (this.business_connection_id != null) {
+            z = true;
         } else {
-            f = 4.0f;
+            z = false;
         }
-        float f2 = height / f;
-        for (int i = 1; i <= 4; i++) {
-            float f3 = f2 * i;
-            canvas.drawLine(0.0f, f3, getWidth(), f3, paint);
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.business_connection_id);
         }
-        boolean z = fj6.a0;
-        TextView textView = lgeVar.e;
-        if (z) {
-            left = textView.getRight();
-        } else {
-            left = textView.getLeft();
-        }
-        float f4 = left;
-        canvas.drawLine(f4, 0.0f, f4, getHeight(), paint);
-        paint.setStrokeWidth(nm.M(2.0f));
-        path3 = lgeVar.s;
-        canvas.drawPath(path3, paint);
+        this.peer.serializeToStream(outputSerializedData);
+        this.media.serializeToStream(outputSerializedData);
     }
 }

@@ -1,4 +1,6 @@
 package defpackage;
-public interface lx4 extends mx4 {
-    Object invoke(Object obj, Object obj2);
+public final class lx4 implements j48 {
+    static {
+        m94.a();
+    }
 }

@@ -5,33 +5,38 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class t0e extends TLMethod {
-    public int random_length;
-    public int version;
+    private int flags;
+    public String phone_code_hash;
+    public String phone_number;
+    public String reason;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1058912715) {
-            if (i != 740433629) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            tLObject = new TLObject();
-        }
-        return (udd) TLObject.TLdeserialize("messages.DhConfig", tLObject, inputSerializedData, i, z);
+        return ngd.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getDhConfig";
+        return "auth.resendCode";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(651135312);
-        outputSerializedData.writeInt32(this.version);
-        outputSerializedData.writeInt32(this.random_length);
+        boolean z;
+        outputSerializedData.writeInt32(-890997469);
+        int i = this.flags;
+        if (this.reason != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.phone_number);
+        outputSerializedData.writeString(this.phone_code_hash);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.reason);
+        }
     }
 }

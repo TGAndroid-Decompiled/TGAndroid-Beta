@@ -1,37 +1,32 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class aw6 implements Runnable {
-    public final byte a;
-    public final bw6 b;
+import j$.util.Objects;
+public final class aw6 {
+    public final boolean a;
+    public final String b;
+    public final String c;
 
-    public aw6(bw6 bw6Var, byte b) {
-        this.a = b;
-        this.b = bw6Var;
+    public aw6(String str, String str2, boolean z) {
+        this.a = z;
+        this.b = str;
+        this.c = str2;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        bw6 bw6Var = this.b;
-        switch (b) {
-            case 0:
-                bw6Var.d();
-                nm.h3(new aw6(bw6Var, (byte) 1));
-                return;
-            default:
-                bw6Var.X = false;
-                bw6Var.Y = false;
-                bw6Var.Z = null;
-                ArrayList arrayList = bw6Var.a0;
-                bw6Var.a0 = null;
-                if (arrayList != null) {
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        ((Runnable) arrayList.get(i)).run();
-                    }
-                    return;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && aw6.class == obj.getClass()) {
+                aw6 aw6Var = (aw6) obj;
+                if (this.a == aw6Var.a && Objects.equals(this.b, aw6Var.b) && Objects.equals(this.c, aw6Var.c)) {
+                    return true;
                 }
-                return;
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.a), this.b, this.c);
     }
 }

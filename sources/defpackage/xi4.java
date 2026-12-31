@@ -1,56 +1,48 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.ScrollView;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.e;
-public abstract class xi4 extends FrameLayout {
-    public float[] H;
-    public FrameLayout a;
-    public bwa b;
-    public bwa c;
-    public ImageView d;
-    public wi4 e;
-    public yb f;
-    public yb h;
-    public TextView n;
-    public e r;
-    public String s;
-    public float w;
-    public ValueAnimator x;
-    public m8 y;
+import android.content.Context;
+public final class xi4 extends zm4 {
+    public final byte b0;
+    public final Object c0;
 
-    public static void a(FrameLayout frameLayout, FrameLayout frameLayout2, float[] fArr) {
-        float f = 0.0f;
-        float f2 = 0.0f;
-        FrameLayout frameLayout3 = frameLayout;
-        while (frameLayout3 != frameLayout2) {
-            float y = frameLayout3.getY() + f;
-            f2 += frameLayout3.getX();
-            if (frameLayout3 instanceof ScrollView) {
-                y -= frameLayout3.getScrollY();
-            }
-            f = y;
-            if (!(frameLayout3.getParent() instanceof View)) {
-                break;
-            }
-            ?? r3 = (View) frameLayout3.getParent();
-            boolean z = r3 instanceof ViewGroup;
-            frameLayout3 = r3;
-            if (!z) {
-                return;
-            }
-        }
-        fArr[0] = f2 - frameLayout2.getPaddingLeft();
-        fArr[1] = f - frameLayout2.getPaddingTop();
+    public xi4(byte b, Context context, Object obj) {
+        super(context, null);
+        this.b0 = b;
+        this.c0 = obj;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(127.0f), 1073741824));
+    public final int getAdditionalHeight() {
+        y67 y67Var;
+        switch (this.b0) {
+            case 2:
+                k89 k89Var = (k89) this.c0;
+                if (!k89Var.L.isEmpty() && (y67Var = k89Var.N) != null) {
+                    return pm.M(8.0f) + y67Var.getMeasuredHeight();
+                }
+                return 0;
+            default:
+                return super.getAdditionalHeight();
+        }
+    }
+
+    @Override
+    public final int getColumnsCount() {
+        byte b = this.b0;
+        Object obj = this.c0;
+        switch (b) {
+            case 0:
+                return ((hj4) obj).s;
+            case 1:
+                return ((hj4) ((st) obj).e).s;
+            default:
+                return super.getColumnsCount();
+        }
+    }
+
+    public xi4(k89 k89Var, Context context, wue wueVar) {
+        super(context, wueVar);
+        this.b0 = (byte) 2;
+        this.c0 = k89Var;
     }
 }

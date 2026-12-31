@@ -1,44 +1,31 @@
 package defpackage;
-public final class cci extends pki {
-    private static final cci zzb;
-    private int zzd;
-    private String zze = "";
-    private String zzf = "";
 
-    static {
-        cci cciVar = new cci();
-        zzb = cciVar;
-        pki.e(cci.class, cciVar);
-    }
+import android.content.Context;
+public final class cci implements xai {
+    public final w56 a;
+    public final q9i b;
 
-    public static aci l() {
-        return (aci) zzb.j();
-    }
-
-    public static void m(cci cciVar, String str) {
-        str.getClass();
-        cciVar.zzd |= 1;
-        cciVar.zze = str;
+    public cci(Context context, q9i q9iVar) {
+        this.b = q9iVar;
+        y61 y61Var = y61.e;
+        ocf.b(context);
+        mcf c = ocf.a().c(y61Var);
+        if (y61.d.contains(new y44("json"))) {
+            new w56(new sbi(c, (byte) 0));
+        }
+        this.a = new w56(new sbi(c, (byte) 1));
     }
 
     @Override
-    public final Object h(int i, pki pkiVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new oki(zzb);
-                }
-                return new cci();
-            }
-            return new mmi(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
+    public final void a(yy yyVar) {
+        mb0 mb0Var;
+        this.b.getClass();
+        ncf ncfVar = (ncf) this.a.get();
+        if (yyVar.b) {
+            mb0Var = mb0.a(yyVar.l());
+        } else {
+            mb0Var = new mb0(null, yyVar.l(), xr8.b, null);
         }
-        return (byte) 1;
+        ncfVar.a(mb0Var, new v8f((byte) 8));
     }
 }

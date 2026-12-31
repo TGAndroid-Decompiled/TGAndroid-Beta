@@ -2,23 +2,23 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class tkd extends TLObject {
-    public d0c response;
-
+import org.telegram.tgnet.Vector;
+public final class tkd extends skd {
     @Override
     public final String getName() {
-        return "toncenter.apiResponse";
+        return "help.timezonesList";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.response = d0c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.timezones = Vector.deserialize(inputSerializedData, new mid((byte) 9), z);
+        this.hash = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1399980519);
-        this.response.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(2071260529);
+        Vector.serialize(outputSerializedData, this.timezones);
+        outputSerializedData.writeInt32(this.hash);
     }
 }

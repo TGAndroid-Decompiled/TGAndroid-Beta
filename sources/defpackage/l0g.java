@@ -1,7 +1,13 @@
 package defpackage;
-
-import android.net.Uri;
-import android.webkit.WebView;
-public interface l0g {
-    void d(WebView webView, cz czVar, Uri uri, boolean z, g26 g26Var);
+public final class l0g {
+    public boolean a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public long h;
+    public long i;
+    public long j;
 }

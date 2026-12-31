@@ -2,25 +2,20 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class lwc extends rvc {
-    public long channel_id;
-    public boolean enabled;
-
+public final class lwc extends jwc {
     @Override
     public final String getName() {
-        return "updateChannelViewForumAsMessages";
+        return "starGiftAttributeIdModel";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.channel_id = inputSerializedData.readInt64(z);
-        this.enabled = inputSerializedData.readBool(z);
+        this.document_id = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(129403168);
-        outputSerializedData.writeInt64(this.channel_id);
-        outputSerializedData.writeBool(this.enabled);
+        outputSerializedData.writeInt32(1219145276);
+        outputSerializedData.writeInt64(this.document_id);
     }
 }

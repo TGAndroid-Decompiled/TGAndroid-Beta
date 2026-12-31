@@ -1,26 +1,28 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-import java.util.ArrayList;
-public final class rai extends c4 implements do9 {
-    public static final Parcelable.Creator<rai> CREATOR = new w5i((byte) 12);
-    public Status a;
-    public ArrayList b;
-    public String[] c;
+import java.util.concurrent.Callable;
+public final class rai implements Callable {
+    public final byte a;
+    public final yla b;
 
-    @Override
-    public final Status a() {
-        return this.a;
+    public rai(yla ylaVar, byte b) {
+        this.a = b;
+        this.b = ylaVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.k(parcel, 1, this.a, i);
-        n0i.p(parcel, 2, this.b);
-        n0i.m(parcel, 3, this.c);
-        n0i.s(parcel, r);
+    public final Object call() {
+        switch (this.a) {
+            case 0:
+                return this.b.a();
+            case 1:
+                return this.b.a();
+            case 2:
+                return this.b.a();
+            case 3:
+                return this.b.a();
+            default:
+                return this.b.a();
+        }
     }
 }

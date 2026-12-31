@@ -1,49 +1,33 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-public final class o39 implements Runnable {
-    public final byte a;
-    public final eqa b;
+import android.util.SparseArray;
+public final class o39 {
+    public static final o39 a;
+    public static final o39[] b;
 
-    public o39(eqa eqaVar, byte b) {
-        this.a = b;
-        this.b = eqaVar;
+    static {
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        Enum r1 = new Enum("UNMETERED_ONLY", 1);
+        Enum r3 = new Enum("UNMETERED_OR_DAILY", 2);
+        Enum r5 = new Enum("FAST_IF_RADIO_AWAKE", 3);
+        Enum r7 = new Enum("NEVER", 4);
+        Enum r9 = new Enum("UNRECOGNIZED", 5);
+        b = new o39[]{r0, r1, r3, r5, r7, r9};
+        SparseArray sparseArray = new SparseArray();
+        sparseArray.put(0, r0);
+        sparseArray.put(1, r1);
+        sparseArray.put(2, r3);
+        sparseArray.put(3, r5);
+        sparseArray.put(4, r7);
+        sparseArray.put(-1, r9);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        eqa eqaVar = this.b;
-        switch (b) {
-            case 0:
-                x6b x6bVar = eqaVar.e;
-                x6bVar.getClass();
-                ?? tLMethod = new TLMethod();
-                tLMethod.order = new ArrayList<>();
-                int i = x6bVar.a;
-                tLMethod.peer = mk7.w1(i).n1(x6bVar.b);
-                ArrayList arrayList = x6bVar.e;
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList.get(i2);
-                    i2++;
-                    tLMethod.order.add(Integer.valueOf(((atc) obj).collection_id));
-                }
-                ConnectionsManager.getInstance(i).sendRequest(tLMethod, null);
-                x6bVar.j();
-                return;
-            case 1:
-                eqaVar.setReorderingCollections(true);
-                return;
-            case 2:
-                eqaVar.a();
-                return;
-            default:
-                eqaVar.s();
-                return;
-        }
+    public static o39 valueOf(String str) {
+        return (o39) Enum.valueOf(o39.class, str);
+    }
+
+    public static o39[] values() {
+        return (o39[]) b.clone();
     }
 }

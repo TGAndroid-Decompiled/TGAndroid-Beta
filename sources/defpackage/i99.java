@@ -1,40 +1,62 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.drawable.GradientDrawable;
-import android.text.TextUtils;
+import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 public final class i99 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final z99 c;
+    public final e a;
+    public final View b;
+    public final boolean c;
+    public final z77 d;
+    public final wu1 e;
+    public final int f;
+    public final int h;
+    public final boolean n;
+    public final float r;
+    public final float s;
+    public final float w;
+    public final p99 x;
+    public final l99 y;
 
-    public i99(z99 z99Var, Context context) {
+    public i99(l99 l99Var, Context context, e eVar, View view, boolean z, z77 z77Var, wu1 wu1Var, int i, int i2, boolean z2, float f, float f2, float f3, p99 p99Var) {
         super(context);
-        this.c = z99Var;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextColor(z99Var.y);
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(nm.o());
-        textView.setSingleLine();
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity(16);
-        addView(textView, euh.d(-1, -1.0f, 51, 15.0f, 8.0f, 15.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        textView2.setTextColor(-1);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setTypeface(nm.o());
-        textView2.setGravity(17);
-        textView2.setPadding(nm.M(10.0f), 0, nm.M(10.0f), 0);
-        textView2.setText(fj6.M0(2131743291, null));
-        GradientDrawable gradientDrawable = new GradientDrawable();
-        gradientDrawable.setColor(620756991);
-        gradientDrawable.setCornerRadius(nm.M(13.0f));
-        textView2.setBackground(gradientDrawable);
-        textView2.setOnClickListener(new xs8(this, (byte) 12));
-        addView(textView2, euh.d(-2, 26.0f, 21, 0.0f, 4.0f, 12.0f, 0.0f));
+        this.y = l99Var;
+        this.a = eVar;
+        this.b = view;
+        this.c = z;
+        this.d = z77Var;
+        this.e = wu1Var;
+        this.f = i;
+        this.h = i2;
+        this.n = z2;
+        this.r = f;
+        this.s = f2;
+        this.w = f3;
+        this.x = p99Var;
+    }
+
+    @Override
+    public final void dispatchDraw(android.graphics.Canvas r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i99.dispatchDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        ArrayList arrayList = this.y.x;
+        super.onAttachedToWindow();
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((k99) arrayList.get(i)).a.H();
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        ArrayList arrayList = this.y.x;
+        super.onDetachedFromWindow();
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((k99) arrayList.get(i)).a.J();
+        }
     }
 }

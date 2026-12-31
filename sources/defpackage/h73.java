@@ -1,57 +1,48 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.HashSet;
-public final class h73 extends View implements rle {
-    public final TextPaint a;
-    public final TextPaint b;
-    public final String c;
-    public final String d;
-    public final Rect e;
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
+public final class h73 extends a2 {
+    public final byte f;
 
-    public h73(Context context, String str, String str2) {
-        super(context);
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        TextPaint textPaint2 = new TextPaint(1);
-        this.b = textPaint2;
-        this.e = new Rect();
-        this.c = str;
-        this.d = str2;
-        textPaint.setTextSize(nm.M(24.0f));
-        textPaint2.setTextSize(nm.M(14.0f));
-        textPaint.setColor(yle.v0(null, yle.A6, false));
-        textPaint2.setColor(yle.v0(null, yle.B6, false));
+    public h73(String str, byte b) {
+        super(str);
+        this.f = b;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        TextPaint textPaint = this.b;
-        String str = this.d;
-        float measureText = textPaint.measureText(str);
-        TextPaint textPaint2 = this.a;
-        String str2 = this.c;
-        float measureText2 = textPaint2.measureText(str2);
-        int length = str2.length();
-        Rect rect = this.e;
-        textPaint2.getTextBounds(str2, 0, length, rect);
-        textPaint.getTextBounds(str, 0, str.length(), rect);
-        canvas.drawText(str2, (getWidth() * 0.25f) - (measureText2 / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint2);
-        canvas.drawText(str, (getWidth() * 0.7f) - (measureText / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint);
+    public final void getBox(WritableByteChannel writableByteChannel) {
+        switch (this.f) {
+            case 1:
+                writableByteChannel.write(e());
+                ByteBuffer allocate = ByteBuffer.allocate(8);
+                l1i.f(0, allocate);
+                l1i.e(0, allocate);
+                allocate.putInt(this.b.size());
+                writableByteChannel.write((ByteBuffer) allocate.rewind());
+                d(writableByteChannel);
+                return;
+            default:
+                super.getBox(writableByteChannel);
+                return;
+        }
     }
 
     @Override
-    public final void updateColors() {
-        this.a.setColor(yle.v0(null, yle.A6, false));
-        this.b.setColor(yle.v0(null, yle.B6, false));
-        invalidate();
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final long getSize() {
+        int i;
+        switch (this.f) {
+            case 1:
+                long b = b();
+                long j = 8 + b;
+                if (b + 16 >= 4294967296L) {
+                    i = 16;
+                } else {
+                    i = 8;
+                }
+                return j + i;
+            default:
+                return super.getSize();
+        }
     }
 }

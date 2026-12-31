@@ -1,43 +1,146 @@
 package defpackage;
 
-import com.google.android.gms.tasks.CancellationTokenSource;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.atomic.AtomicBoolean;
-public abstract class wr6 {
-    public static volatile ks3 a;
-    public static volatile ks3 b;
-    public static final lc c = new lc((byte) 1);
+import android.graphics.Matrix;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class wr6 extends TLObject {
+    public Matrix B;
+    public boolean C;
+    public float a;
+    public float b;
+    public float d;
+    public int i;
+    public int j;
+    public int k;
+    public boolean l;
+    public float m;
+    public float o;
+    public Matrix r;
+    public int s;
+    public int t;
+    public boolean u;
+    public float v;
+    public int z;
+    public float c = 1.0f;
+    public float e = 1.0f;
+    public float f = 1.0f;
 
-    public static ks3 a() {
-        if (b == null) {
-            synchronized (wr6.class) {
-                if (b == null) {
-                    b = new ks3("mapIO", true);
-                }
-            }
-        }
-        return b;
+    public final wr6 clone() {
+        wr6 wr6Var = new wr6();
+        wr6Var.a = this.a;
+        wr6Var.b = this.b;
+        wr6Var.c = this.c;
+        wr6Var.d = this.d;
+        wr6Var.e = this.e;
+        wr6Var.f = this.f;
+        wr6Var.i = this.i;
+        wr6Var.j = this.j;
+        wr6Var.k = this.k;
+        wr6Var.l = this.l;
+        wr6Var.m = this.m;
+        wr6Var.o = this.o;
+        wr6Var.r = this.r;
+        wr6Var.s = this.s;
+        wr6Var.t = this.t;
+        wr6Var.u = this.u;
+        wr6Var.v = this.v;
+        wr6Var.z = this.z;
+        wr6Var.C = this.C;
+        wr6Var.B = this.B;
+        return wr6Var;
     }
 
-    public static ks3 b() {
-        if (a == null) {
-            synchronized (wr6.class) {
-                if (a == null) {
-                    a = new ks3("mapNetwork", true);
-                }
+    public final boolean b() {
+        Matrix matrix = this.r;
+        if (matrix == null || matrix.isIdentity()) {
+            Matrix matrix2 = this.B;
+            if ((matrix2 == null || matrix2.isIdentity()) && this.e == 1.0f && this.f == 1.0f && this.c == 1.0f && this.d == 0.0f && this.i == 0 && this.j == 0 && this.k == 0 && !this.l && this.m == 0.0f && this.o == 0.0f && this.s == 0 && this.t == 0 && !this.u && this.v == 0.0f) {
+                return true;
             }
+            return false;
         }
-        return a;
+        return false;
     }
 
-    public static Task c(Task task, Task task2) {
-        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource(cancellationTokenSource.getToken());
-        fw2 fw2Var = new fw2(taskCompletionSource, new AtomicBoolean(false), cancellationTokenSource, (byte) 1);
-        lc lcVar = c;
-        task.continueWithTask(lcVar, fw2Var);
-        task2.continueWithTask(lcVar, fw2Var);
-        return taskCompletionSource.getTask();
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.a = inputSerializedData.readFloat(z);
+        this.b = inputSerializedData.readFloat(z);
+        this.c = inputSerializedData.readFloat(z);
+        this.d = inputSerializedData.readFloat(z);
+        this.e = inputSerializedData.readFloat(z);
+        this.f = inputSerializedData.readFloat(z);
+        this.i = inputSerializedData.readInt32(z);
+        this.j = inputSerializedData.readInt32(z);
+        this.k = inputSerializedData.readInt32(z);
+        this.l = inputSerializedData.readBool(z);
+        this.m = inputSerializedData.readFloat(z);
+        this.o = inputSerializedData.readFloat(z);
+        float[] fArr = new float[9];
+        for (int i = 0; i < 9; i++) {
+            fArr[i] = inputSerializedData.readFloat(z);
+        }
+        Matrix matrix = new Matrix();
+        this.r = matrix;
+        matrix.setValues(fArr);
+        this.s = inputSerializedData.readInt32(z);
+        this.t = inputSerializedData.readInt32(z);
+        this.u = inputSerializedData.readBool(z);
+        this.v = inputSerializedData.readFloat(z);
+        if (inputSerializedData.readInt32(z) == 178403937) {
+            for (int i2 = 0; i2 < 9; i2++) {
+                fArr[i2] = inputSerializedData.readFloat(z);
+            }
+            Matrix matrix2 = new Matrix();
+            this.B = matrix2;
+            matrix2.setValues(fArr);
+        }
+        this.C = inputSerializedData.readBool(z);
+        this.z = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1151577037);
+        outputSerializedData.writeFloat(this.a);
+        outputSerializedData.writeFloat(this.b);
+        outputSerializedData.writeFloat(this.c);
+        outputSerializedData.writeFloat(this.d);
+        outputSerializedData.writeFloat(this.e);
+        outputSerializedData.writeFloat(this.f);
+        outputSerializedData.writeInt32(this.i);
+        outputSerializedData.writeInt32(this.j);
+        outputSerializedData.writeInt32(this.k);
+        outputSerializedData.writeBool(this.l);
+        outputSerializedData.writeFloat(this.m);
+        outputSerializedData.writeFloat(this.o);
+        float[] fArr = new float[9];
+        Matrix matrix = this.r;
+        if (matrix != null) {
+            matrix.getValues(fArr);
+        } else {
+            for (int i = 0; i < 9; i++) {
+                fArr[i] = 0.0f;
+            }
+        }
+        for (int i2 = 0; i2 < 9; i2++) {
+            outputSerializedData.writeFloat(fArr[i2]);
+        }
+        outputSerializedData.writeInt32(this.s);
+        outputSerializedData.writeInt32(this.t);
+        outputSerializedData.writeBool(this.u);
+        outputSerializedData.writeFloat(this.v);
+        if (this.B == null) {
+            outputSerializedData.writeInt32(1450380236);
+        } else {
+            outputSerializedData.writeInt32(178403937);
+            this.B.getValues(fArr);
+            for (int i3 = 0; i3 < 9; i3++) {
+                outputSerializedData.writeFloat(fArr[i3]);
+            }
+        }
+        outputSerializedData.writeBool(this.C);
+        outputSerializedData.writeInt32(this.z);
     }
 }

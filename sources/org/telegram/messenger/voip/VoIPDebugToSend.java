@@ -17,7 +17,6 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 public class VoIPDebugToSend {
     private final int currentAccount;
     private final HashMap<Long, Data> pending = new HashMap<>();
@@ -26,23 +25,23 @@ public class VoIPDebugToSend {
         this.currentAccount = i;
     }
 
-    public void lambda$done$0(kbe kbeVar, g6c g6cVar) {
-        if (g6cVar == null) {
+    public void lambda$done$0(lke lkeVar, k1c k1cVar) {
+        if (k1cVar == null) {
             return;
         }
         ?? tLMethod = new TLMethod();
-        tLMethod.peer = kbeVar.peer;
-        tLMethod.file = g6cVar;
+        tLMethod.peer = lkeVar.peer;
+        tLMethod.file = k1cVar;
         ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLMethod, null);
     }
 
-    public void lambda$done$1(File file, kbe kbeVar) {
-        pg4.I(this.currentAccount).i0(new yn9(this, kbeVar, (byte) 28), file.getAbsolutePath());
+    public void lambda$done$1(File file, lke lkeVar) {
+        le4.I(this.currentAccount).i0(new li9(this, lkeVar, (byte) 28), file.getAbsolutePath());
     }
 
-    public void lambda$done$2(Data data, File file, kbe kbeVar) {
+    public void lambda$done$2(Data data, File file, lke lkeVar) {
         File file2 = new File(data.logPath);
-        Typeface typeface = nm.a;
+        Typeface typeface = pm.a;
         try {
             BufferedInputStream bufferedInputStream = new BufferedInputStream(new FileInputStream(file2));
             GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(new BufferedOutputStream(new FileOutputStream(file)));
@@ -54,27 +53,27 @@ public class VoIPDebugToSend {
                 } else {
                     gZIPOutputStream.close();
                     bufferedInputStream.close();
-                    nm.h3(new def(this, file, kbeVar, (byte) 6));
+                    pm.h3(new gmf(this, file, lkeVar, (byte) 6));
                     return;
                 }
             }
         } catch (FileNotFoundException e) {
-            ug4.g(e, true);
+            qe4.g(e, true);
         } catch (IOException e2) {
-            ug4.g(e2, true);
+            qe4.g(e2, true);
         }
     }
 
-    public void lambda$done$3(final Data data, final kbe kbeVar, TLObject tLObject, TLRPC.TL_error tL_error) {
-        if (z21.a) {
-            ug4.b("Sent debug logs, response = " + tLObject);
+    public void lambda$done$3(final Data data, final lke lkeVar, TLObject tLObject, jxb jxbVar) {
+        if (n21.a) {
+            qe4.b("Sent debug logs, response = " + tLObject);
         }
-        if (mob.d(psb.boolFalse, tLObject) && !TextUtils.isEmpty(data.logPath)) {
-            final File file = new File(h50.k(new StringBuilder(), data.logPath, ".gzip"));
+        if (loa.d(flb.boolFalse, tLObject) && !TextUtils.isEmpty(data.logPath)) {
+            final File file = new File(c50.k(new StringBuilder(), data.logPath, ".gzip"));
             Utilities.g.b(new Runnable() {
                 @Override
                 public final void run() {
-                    VoIPDebugToSend.this.lambda$done$2(data, file, kbeVar);
+                    VoIPDebugToSend.this.lambda$done$2(data, file, lkeVar);
                 }
             });
         }
@@ -93,8 +92,8 @@ public class VoIPDebugToSend {
             tLObject2.id = remove.callId;
             ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLMethod, new RequestDelegate() {
                 @Override
-                public final void run(TLObject tLObject3, TLRPC.TL_error tL_error) {
-                    VoIPDebugToSend.this.lambda$done$3(remove, tLMethod, tLObject3, tL_error);
+                public final void run(TLObject tLObject3, jxb jxbVar) {
+                    VoIPDebugToSend.this.lambda$done$3(remove, tLMethod, tLObject3, jxbVar);
                 }
             });
         }
@@ -103,7 +102,7 @@ public class VoIPDebugToSend {
     public void push(long j, long j2, Instance.FinalState finalState, String str) {
         if (TextUtils.isEmpty(finalState.debugLog)) {
             try {
-                finalState.debugLog = VoIPService.getStringFromFile(ulf.e(String.valueOf(j)));
+                finalState.debugLog = VoIPService.getStringFromFile(pei.e(String.valueOf(j)));
             } catch (Exception e) {
                 e.printStackTrace();
             }

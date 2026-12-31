@@ -1,17 +1,19 @@
 package defpackage;
-public final class w7h implements s08 {
-    public static final w7h a = new Object();
-
-    static {
-        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
+public abstract class w7h {
+    public static final Object a(ux2 ux2Var, Object obj, Object obj2, vu4 vu4Var, hx2 hx2Var) {
+        Object c = hrg.c(ux2Var, obj2);
+        try {
+            mta mtaVar = new mta(hx2Var, ux2Var);
+            pef.a(2, vu4Var);
+            Object invoke = vu4Var.invoke(obj, mtaVar);
+            hrg.a(ux2Var, c);
+            if (invoke == dy2.a) {
+                hx2Var.getClass();
+            }
+            return invoke;
+        } catch (Throwable th) {
+            hrg.a(ux2Var, c);
+            throw th;
         }
-        throw new ClassCastException();
     }
 }

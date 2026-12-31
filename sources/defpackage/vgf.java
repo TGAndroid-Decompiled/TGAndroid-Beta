@@ -1,49 +1,38 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class vgf implements wgf, qs2, tki {
+import java.util.Iterator;
+public abstract class vgf implements Iterator {
     public final byte a;
 
-    public vgf(byte b) {
-        this.a = b;
-    }
-
-    public static final CharSequence a(Object obj) {
-        Objects.requireNonNull(obj);
-        if (obj instanceof CharSequence) {
-            return (CharSequence) obj;
-        }
-        return obj.toString();
-    }
-
     @Override
-    public final Object q0(vn2 vn2Var) {
+    public final void remove() {
         switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
             case 1:
-                return new Object();
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            case 4:
+                throw new UnsupportedOperationException();
+            case 5:
+                throw new UnsupportedOperationException();
+            case 6:
+                throw new UnsupportedOperationException();
+            case 7:
+                throw new UnsupportedOperationException();
+            case 8:
+                throw new UnsupportedOperationException();
+            case 9:
+                throw new UnsupportedOperationException();
+            case 10:
+                throw new UnsupportedOperationException();
+            case 11:
+                throw new UnsupportedOperationException();
             default:
-                kk2 kk2Var = (kk2) vn2Var.b(kk2.class);
-                return new ll2((byte) 0);
+                throw new UnsupportedOperationException();
         }
-    }
-
-    @Override
-    public final void E0() {
-    }
-
-    @Override
-    public final void onFirstFrameRendered() {
-    }
-
-    @Override
-    public final void p0() {
-    }
-
-    @Override
-    public final void A0(ygf ygfVar) {
-    }
-
-    @Override
-    public final void e(ahf ahfVar) {
     }
 }

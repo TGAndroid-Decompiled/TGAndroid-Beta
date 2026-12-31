@@ -1,32 +1,48 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.graphics.drawable.BitmapDrawable;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class q9d extends TLObject {
-    public ArrayList<bxb> chats;
-    public ArrayList<ukc> missing_peers;
-    public ArrayList<k2d> users;
+import org.telegram.tgnet.TLRPC;
+public abstract class q9d extends TLObject {
+    public int dc_id;
+    public int flags;
+    public boolean has_video;
+    public boolean personal;
+    public TLRPC.FileLocation photo_big;
+    public long photo_id;
+    public TLRPC.FileLocation photo_small;
+    public BitmapDrawable strippedBitmap;
+    public byte[] stripped_thumb;
 
-    @Override
-    public final String getName() {
-        return "chatlists.chatlistUpdates";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.missing_peers = Vector.deserialize(inputSerializedData, new r67((byte) 26), z);
-        this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
-        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1816295539);
-        Vector.serialize(outputSerializedData, this.missing_peers);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+    public static q9d TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        switch (i) {
+            case -2100168954:
+                tLObject = new TLObject();
+                break;
+            case -1727196013:
+                tLObject = new TLRPC.TL_userProfilePhoto_old();
+                break;
+            case -865771401:
+                tLObject = new TLRPC.TL_userProfilePhoto_layer127();
+                break;
+            case -715532088:
+                tLObject = new TLRPC.TL_userProfilePhoto_layer97();
+                break;
+            case -321430132:
+                tLObject = new TLRPC.TL_userProfilePhoto_layer115();
+                break;
+            case 1326562017:
+                tLObject = new TLObject();
+                break;
+            case 1775479590:
+                tLObject = new TLRPC.TL_userProfilePhoto_layer126();
+                break;
+            default:
+                tLObject = null;
+                break;
+        }
+        return (q9d) TLObject.TLdeserialize("UserProfilePhoto", tLObject, inputSerializedData, i, z);
     }
 }

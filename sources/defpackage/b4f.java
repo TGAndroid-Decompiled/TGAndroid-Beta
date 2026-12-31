@@ -1,3 +1,11 @@
 package defpackage;
-public final class b4f extends Exception {
+
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class b4f extends FrameLayout {
+    public TextView a;
+
+    public void setMessageText(String str) {
+        this.a.setText(str);
+    }
 }

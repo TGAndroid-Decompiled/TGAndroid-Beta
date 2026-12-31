@@ -1,17 +1,28 @@
 package defpackage;
-public final class wdh implements s08 {
-    public static final wdh a = new Object();
 
-    static {
-        zkg.l(zkg.i(kqg.class, new cpg(1)));
+import java.lang.ref.WeakReference;
+public final class wdh extends WeakReference {
+    public final int a;
+
+    public wdh(Exception exc) {
+        super(exc, null);
+        this.a = System.identityHashCode(exc);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj != null && obj.getClass() == wdh.class) {
+            if (this == obj) {
+                return true;
+            }
+            wdh wdhVar = (wdh) obj;
+            if (this.a == wdhVar.a && get() == wdhVar.get()) {
+                return true;
+            }
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a;
     }
 }

@@ -1,22 +1,35 @@
 package defpackage;
-public final class hva {
-    public static final hva a;
-    public static final hva b;
-    public static final hva[] c;
+public final class hva implements Runnable {
+    public final byte a;
+    public final zxa b;
+    public final q05 c;
 
-    static {
-        ?? r0 = new Enum("ICON", 0);
-        a = r0;
-        ?? r1 = new Enum("TEXT", 1);
-        b = r1;
-        c = new hva[]{r0, r1};
+    public hva(zxa zxaVar, q05 q05Var, byte b) {
+        this.a = b;
+        this.b = zxaVar;
+        this.c = q05Var;
     }
 
-    public static hva valueOf(String str) {
-        return (hva) Enum.valueOf(hva.class, str);
-    }
-
-    public static hva[] values() {
-        return (hva[]) c.clone();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        q05 q05Var = this.c;
+        zxa zxaVar = this.b;
+        switch (b) {
+            case 0:
+                if (q05Var != null) {
+                    q05Var.dismiss();
+                    zxaVar.P0 = true;
+                }
+                zxaVar.dismiss();
+                return;
+            default:
+                if (q05Var != null) {
+                    q05Var.dismiss();
+                    zxaVar.P0 = true;
+                }
+                zxaVar.dismiss();
+                return;
+        }
     }
 }

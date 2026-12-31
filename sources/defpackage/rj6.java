@@ -1,86 +1,102 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLMethod;
+import android.os.Bundle;
 import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class rj6 implements sbf, re {
-    public final byte a;
-    public final kk6 b;
+public final class rj6 implements Runnable {
+    public final byte a = 1;
+    public final vj6 b;
+    public final jxb c;
+    public final Bundle d;
+    public final TLObject e;
 
-    public rj6(kk6 kk6Var, byte b) {
-        this.a = b;
-        this.b = kk6Var;
+    public rj6(vj6 vj6Var, jxb jxbVar, Bundle bundle, TLObject tLObject) {
+        this.b = vj6Var;
+        this.c = jxbVar;
+        this.d = bundle;
+        this.e = tLObject;
     }
 
     @Override
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        kk6 kk6Var = this.b;
-        v6f v6fVar = (v6f) obj;
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        int i = v6fVar.d;
-        if (i != 1 && v6fVar.c != kk6Var.f) {
-            if (i == 2) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(kk6Var.getParentActivity());
-                alertDialog$Builder.a.V = fj6.M0(2131752637, null);
-                alertDialog$Builder.a.X = fj6.M0(2131752638, null);
-                alertDialog$Builder.j(fj6.M0(2131745852, null), new rj6(kk6Var, (byte) 3));
-                alertDialog$Builder.g(fj6.M0(2131752532, null), null);
-                kk6Var.showDialog(alertDialog$Builder.a);
-            }
-        } else if (kk6Var.x != null && v6fVar.c != kk6Var.f) {
-            kk6Var.x = null;
-            kk6Var.a.j3.O(true);
-        } else {
-            lk6 lk6Var = new lk6(8);
-            k3c k3cVar = kk6Var.x;
-            if (k3cVar != null) {
-                ?? tLObject = new TLObject();
-                tLObject.address = kk6Var.y;
-                k3c k3cVar2 = kk6Var.x;
-                tLObject.geo_point = k3cVar2;
-                lk6Var.L0 = tLObject;
-                k3cVar = k3cVar2;
-            }
-            lk6Var.P0 = new jx3(kk6Var, lk6Var, (byte) 26);
-            if (k3cVar == null && !TextUtils.isEmpty(kk6Var.y)) {
-                ze zeVar = new ze(3, null, kk6Var.getParentActivity());
-                zeVar.m0 = false;
-                zeVar.r(200L);
-                Utilities.g.b(new pj6(kk6Var, lk6Var, zeVar));
-                return;
-            }
-            kk6Var.presentFragment(lk6Var);
-        }
-    }
-
-    @Override
-    public final void u(ze zeVar, int i) {
+    public final void run() {
+        String str;
         byte b = this.a;
-        kk6 kk6Var = this.b;
+        TLObject tLObject = this.e;
+        Bundle bundle = this.d;
+        jxb jxbVar = this.c;
+        vj6 vj6Var = this.b;
         switch (b) {
-            case 1:
-                kk6Var.j0();
-                return;
-            case 2:
-                kk6Var.finishFragment();
-                return;
-            default:
-                kk6Var.b.b(true);
-                l2d c2 = kk6Var.getMessagesController().c2(kk6Var.getUserConfig().e());
-                TLMethod<?> tLMethod = new TLMethod<>();
-                if (c2 != null) {
-                    c2.business_location = null;
-                    c2.flags2 &= -3;
+            case 0:
+                tl6 tl6Var = vj6Var.e0;
+                vj6Var.Q = false;
+                vj6Var.w.invalidate();
+                if (tLObject != null) {
+                    vj6Var.W = bundle;
+                    ahd ahdVar = (ahd) tLObject;
+                    vj6Var.a0 = ahdVar;
+                    tl6Var.F1(bundle, ahdVar, true);
+                    return;
+                } else if (jxbVar != null && (str = jxbVar.text) != null) {
+                    if (str.contains("PHONE_NUMBER_INVALID")) {
+                        tl6Var.P1(rf6.M0(2131745599, null), rf6.M0(2131748821, null));
+                        return;
+                    } else if (!jxbVar.text.contains("PHONE_CODE_EMPTY") && !jxbVar.text.contains("PHONE_CODE_INVALID")) {
+                        if (jxbVar.text.contains("PHONE_CODE_EXPIRED")) {
+                            vj6Var.c(true);
+                            tl6Var.a2(0, true, null, true);
+                            tl6Var.P1(rf6.M0(2131745599, null), rf6.M0(2131751944, null));
+                            return;
+                        } else if (jxbVar.text.startsWith("FLOOD_WAIT")) {
+                            tl6Var.P1(rf6.M0(2131745599, null), rf6.M0(2131750605, null));
+                            return;
+                        } else if (jxbVar.code != -1000) {
+                            String M0 = rf6.M0(2131745599, null);
+                            tl6Var.P1(M0, rf6.M0(2131751028, null) + "\n" + jxbVar.text);
+                            return;
+                        } else {
+                            return;
+                        }
+                    } else {
+                        tl6Var.P1(rf6.M0(2131745599, null), rf6.M0(2131748825, null));
+                        return;
+                    }
+                } else {
+                    return;
                 }
-                kk6Var.getConnectionsManager().sendRequest(tLMethod, new yj6(kk6Var, (byte) 1));
+            default:
+                tl6 tl6Var2 = vj6Var.e0;
+                vj6Var.V = false;
+                if (jxbVar == null) {
+                    tl6Var2.F1(bundle, (ahd) tLObject, true);
+                } else {
+                    String str2 = jxbVar.text;
+                    if (str2 != null) {
+                        if (str2.contains("PHONE_NUMBER_INVALID")) {
+                            tl6Var2.P1(rf6.M0(2131745599, null), rf6.M0(2131748821, null));
+                        } else if (!jxbVar.text.contains("PHONE_CODE_EMPTY") && !jxbVar.text.contains("PHONE_CODE_INVALID")) {
+                            if (jxbVar.text.contains("PHONE_CODE_EXPIRED")) {
+                                vj6Var.c(true);
+                                tl6Var2.a2(0, true, null, true);
+                                tl6Var2.P1(rf6.M0(2131745599, null), rf6.M0(2131751944, null));
+                            } else if (jxbVar.text.startsWith("FLOOD_WAIT")) {
+                                tl6Var2.P1(rf6.M0(2131745599, null), rf6.M0(2131750605, null));
+                            } else if (jxbVar.code != -1000) {
+                                String M02 = rf6.M0(2131745599, null);
+                                tl6Var2.P1(M02, rf6.M0(2131751028, null) + "\n" + jxbVar.text);
+                            }
+                        } else {
+                            tl6Var2.P1(rf6.M0(2131745599, null), rf6.M0(2131748825, null));
+                        }
+                    }
+                }
+                tl6Var2.O1(false, true);
                 return;
         }
+    }
+
+    public rj6(vj6 vj6Var, TLObject tLObject, Bundle bundle, jxb jxbVar) {
+        this.b = vj6Var;
+        this.e = tLObject;
+        this.d = bundle;
+        this.c = jxbVar;
     }
 }

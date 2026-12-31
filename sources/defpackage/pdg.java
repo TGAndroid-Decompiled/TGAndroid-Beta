@@ -1,5 +1,4 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface pdg extends IInterface {
+public interface pdg {
+    Object a();
 }

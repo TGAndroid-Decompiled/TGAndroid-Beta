@@ -1,60 +1,48 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
-public final class dkf extends d4 {
-    public int f;
-    public int h;
-    public String n;
-    public final long[] r;
+import android.os.Looper;
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicLong;
+public abstract class dkf {
+    public static final ExecutorService a;
 
-    public dkf(String str) {
-        super(str);
-        this.n = "";
-        this.r = new long[3];
+    static {
+        ae3 ae3Var = new ae3(new AtomicLong(1L), (byte) 1);
+        ThreadPoolExecutor.DiscardPolicy discardPolicy = new ThreadPoolExecutor.DiscardPolicy();
+        ExecutorService unconfigurableExecutorService = Executors.unconfigurableExecutorService(new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue(), ae3Var, discardPolicy));
+        Runtime.getRuntime().addShutdownHook(new Thread(new x64(unconfigurableExecutorService, (byte) 1), "Crashlytics Shutdown Hook for awaitEvenIfOnMainThread task continuation executor"));
+        a = unconfigurableExecutorService;
     }
 
-    @Override
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        writableByteChannel.write(e());
-        ByteBuffer allocate = ByteBuffer.allocate(78);
-        allocate.position(6);
-        fth.d(1, allocate);
-        fth.d(0, allocate);
-        fth.d(0, allocate);
-        long[] jArr = this.r;
-        allocate.putInt((int) jArr[0]);
-        allocate.putInt((int) jArr[1]);
-        allocate.putInt((int) jArr[2]);
-        fth.d(this.f, allocate);
-        fth.d(this.h, allocate);
-        fth.b(allocate, 72.0d);
-        fth.b(allocate, 72.0d);
-        allocate.putInt(0);
-        fth.d(1, allocate);
-        allocate.put((byte) (i5i.b(this.n) & 255));
-        allocate.put(i5i.a(this.n));
-        int b = i5i.b(this.n);
-        while (b < 31) {
-            b++;
-            allocate.put((byte) 0);
-        }
-        fth.d(24, allocate);
-        fth.d(65535, allocate);
-        writableByteChannel.write((ByteBuffer) allocate.rewind());
-        d(writableByteChannel);
-    }
-
-    @Override
-    public final long getSize() {
-        int i;
-        long b = b();
-        long j = 78 + b;
-        if (b + 86 >= 4294967296L) {
-            i = 16;
+    public static void a(Task task) {
+        CountDownLatch countDownLatch = new CountDownLatch(1);
+        task.continueWith(a, new i9b(countDownLatch, (byte) 26));
+        Looper mainLooper = Looper.getMainLooper();
+        Looper myLooper = Looper.myLooper();
+        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+        if (mainLooper == myLooper) {
+            countDownLatch.await(3000L, timeUnit);
         } else {
-            i = 8;
+            countDownLatch.await(4000L, timeUnit);
         }
-        return j + i;
+        if (task.isSuccessful()) {
+            task.getResult();
+        } else if (!task.isCanceled()) {
+            if (task.isComplete()) {
+                qba.p(task.getException());
+                return;
+            }
+            throw new TimeoutException();
+        } else {
+            throw new CancellationException("Task is already canceled");
+        }
     }
 }

@@ -1,17 +1,18 @@
 package defpackage;
-public final class lrg implements s08 {
-    public static final lrg a = new Object();
+public abstract class lrg {
+    public static final Object a = new Object();
+    public static int b;
+    public static boolean c;
 
-    static {
-        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
+    public static void a() {
+        synchronized (a) {
+            if (c) {
+                return;
+            }
+            c = true;
+            Thread thread = new Thread(new doa((byte) 26), "widget-engine-memory");
+            thread.setDaemon(true);
+            thread.start();
         }
-        throw new ClassCastException();
     }
 }

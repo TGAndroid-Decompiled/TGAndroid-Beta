@@ -1,74 +1,50 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
-import android.graphics.Point;
-import android.graphics.Rect;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.view.View;
-public abstract class vwa extends uwa {
-    public Activity a0;
-    public final Rect b0;
-    public int c0;
-    public boolean d0;
+public final class vwa extends View {
+    public final Paint a;
+    public final un b;
+    public final un c;
+    public float d;
+    public float e;
 
-    public vwa(Context context, Activity activity) {
-        super(context, null);
-        this.b0 = new Rect();
-        setActivity(activity);
+    public vwa(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        jva jvaVar = new jva(this, (byte) 5);
+        t43 t43Var = t43.h;
+        this.b = new un(jvaVar, 420L, t43Var, 0);
+        this.c = new un(new jva(this, (byte) 5), 420L, t43Var, 0);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
     }
 
     @Override
-    public int J() {
-        View rootView = getRootView();
-        Rect rect = this.b0;
-        getWindowVisibleDisplayFrame(rect);
-        int i = 0;
-        if (this.d0) {
-            int height = rootView.getHeight();
-            if (rect.top != 0) {
-                i = nm.m;
-            }
-            return ((height - i) - nm.s1(rootView)) - (rect.bottom - rect.top);
-        }
-        int height2 = (this.a0.getWindow().getDecorView().getHeight() - nm.s1(rootView)) - rootView.getBottom();
-        if (height2 <= Math.max(nm.M(10.0f), nm.m)) {
-            return 0;
-        }
-        return height2;
-    }
-
-    @Override
-    public void K() {
-        boolean z;
-        if (this.n == null && this.r.isEmpty()) {
-            return;
-        }
-        this.c0 = J();
-        Point point = nm.q;
-        if (point.x > point.y) {
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z = false;
+        float f = this.b.f(false, this.d);
+        if (this.d > 0.0f) {
             z = true;
-        } else {
-            z = false;
         }
-        post(new f18(this, z, (byte) 14));
-    }
-
-    @Override
-    public int getKeyboardHeight() {
-        return this.c0;
-    }
-
-    @Override
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        K();
-    }
-
-    public void setActivity(Activity activity) {
-        this.a0 = activity;
-    }
-
-    public void setWithoutWindow(boolean z) {
-        this.d0 = z;
+        float e = this.c.e(z);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float f2 = this.e;
+        RectF rectF = pm.P;
+        rectF.set(width - f2, height - f2, width + f2, height + f2);
+        int q1 = ave.q1(0.25f, -1);
+        Paint paint = this.a;
+        paint.setColor(q1);
+        canvas.drawArc(rectF, 135.0f, 270.0f, false, paint);
+        if (e > 0.0f) {
+            paint.setColor(ave.q1(e, -1));
+            canvas.drawArc(rectF, 135.0f, f * 270.0f, false, paint);
+        }
     }
 }

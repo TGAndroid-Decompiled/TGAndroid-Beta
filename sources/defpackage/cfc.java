@@ -2,24 +2,37 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class cfc extends aec {
-    public long game_id;
+import org.telegram.tgnet.json.TLJsonBuilder;
+import org.telegram.tgnet.json.TLJsonParser;
+public final class cfc extends fec {
+    @Override
+    public final void deserializeFromJson(TLJsonParser tLJsonParser) {
+        this.offset = tLJsonParser.readInt32("offset", 0);
+        this.length = tLJsonParser.readInt32("length", 0);
+    }
 
     @Override
     public final String getName() {
-        return "messageActionGameScore";
+        return "messageEntityTonAddress";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.game_id = inputSerializedData.readInt64(z);
-        this.score = inputSerializedData.readInt32(z);
+        this.offset = inputSerializedData.readInt32(z);
+        this.length = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToJson(TLJsonBuilder tLJsonBuilder) {
+        tLJsonBuilder.writeString("_", "messageEntityTonAddress");
+        tLJsonBuilder.writeInt32("offset", this.offset);
+        tLJsonBuilder.writeInt32("length", this.length);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1834538890);
-        outputSerializedData.writeInt64(this.game_id);
-        outputSerializedData.writeInt32(this.score);
+        outputSerializedData.writeInt32(-39075891);
+        outputSerializedData.writeInt32(this.offset);
+        outputSerializedData.writeInt32(this.length);
     }
 }

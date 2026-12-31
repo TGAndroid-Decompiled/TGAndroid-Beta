@@ -1,42 +1,44 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
-public final class kn9 {
-    private volatile AtomicReferenceArray<Object> array;
+import android.content.Context;
+import android.view.View;
+public final class kn9 extends zef {
+    public static final int b = 0;
 
-    public kn9(int i) {
-        this.array = new AtomicReferenceArray<>(i);
+    static {
+        zef.h(new zef());
     }
 
-    public final int a() {
-        return this.array.length();
+    @Override
+    public final void b(android.view.View r1, defpackage.aff r2, boolean r3, defpackage.kgf r4, defpackage.pgf r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kn9.b(android.view.View, aff, boolean, kgf, pgf):void");
     }
 
-    public final Object b(int i) {
-        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
-        if (i < atomicReferenceArray.length()) {
-            return atomicReferenceArray.get(i);
+    @Override
+    public final boolean c(aff affVar, aff affVar2) {
+        if (affVar.d == affVar2.d) {
+            return true;
         }
-        return null;
+        return false;
     }
 
-    public final void c(int i, oz2 oz2Var) {
-        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
-        int length = atomicReferenceArray.length();
-        if (i < length) {
-            atomicReferenceArray.set(i, oz2Var);
-            return;
+    @Override
+    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+        ln9 ln9Var = new ln9(context, wueVar);
+        ln9Var.setBackground(new wk9(ave.u0(ave.X5, wueVar)));
+        return ln9Var;
+    }
+
+    @Override
+    public final boolean e(aff affVar, aff affVar2) {
+        if (affVar.d == affVar2.d) {
+            return true;
         }
-        int i2 = i + 1;
-        int i3 = length << 1;
-        if (i2 < i3) {
-            i2 = i3;
-        }
-        AtomicReferenceArray<Object> atomicReferenceArray2 = new AtomicReferenceArray<>(i2);
-        for (int i4 = 0; i4 < length; i4++) {
-            atomicReferenceArray2.set(i4, atomicReferenceArray.get(i4));
-        }
-        atomicReferenceArray2.set(i, oz2Var);
-        this.array = atomicReferenceArray2;
+        return false;
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

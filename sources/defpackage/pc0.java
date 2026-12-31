@@ -1,41 +1,90 @@
 package defpackage;
 public final class pc0 {
-    public final long a;
+    public final String a;
     public final long b;
-    public final long c;
+    public final int c;
 
-    public pc0(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
+    public pc0(String str, long j, int i) {
+        this.a = str;
+        this.b = j;
+        this.c = i;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof pc0) {
-            pc0 pc0Var = (pc0) obj;
-            if (this.a == pc0Var.a && this.b == pc0Var.b && this.c == pc0Var.c) {
-                return true;
+        if (obj != this) {
+            if (obj instanceof pc0) {
+                pc0 pc0Var = (pc0) obj;
+                String str = pc0Var.a;
+                String str2 = this.a;
+                if (str2 == null) {
+                    if (str != null) {
+                        return false;
+                    }
+                } else if (!str2.equals(str)) {
+                    return false;
+                }
+                if (this.b == pc0Var.b) {
+                    int i = pc0Var.c;
+                    int i2 = this.c;
+                    if (i2 == 0) {
+                        if (i == 0) {
+                            return true;
+                        }
+                        return false;
+                    } else if (qp8.c(i2, i)) {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                }
+                return false;
             }
+            return false;
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        long j3 = this.c;
-        return ((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ ((int) ((j3 >>> 32) ^ j3));
+        int hashCode;
+        int i = 0;
+        String str = this.a;
+        if (str == null) {
+            hashCode = 0;
+        } else {
+            hashCode = str.hashCode();
+        }
+        long j = this.b;
+        int i2 = (((hashCode ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003;
+        int i3 = this.c;
+        if (i3 != 0) {
+            i = qp8.F(i3);
+        }
+        return i2 ^ i;
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("StartupTime{epochMillis=");
+        String str;
+        StringBuilder sb = new StringBuilder("TokenResult{token=");
         sb.append(this.a);
-        sb.append(", elapsedRealtime=");
+        sb.append(", tokenExpirationTimestamp=");
         sb.append(this.b);
-        sb.append(", uptimeMillis=");
-        return zt6.r(sb, this.c, "}");
+        sb.append(", responseCode=");
+        int i = this.c;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    str = "null";
+                } else {
+                    str = "AUTH_ERROR";
+                }
+            } else {
+                str = "BAD_CONFIG";
+            }
+        } else {
+            str = "OK";
+        }
+        sb.append(str);
+        sb.append("}");
+        return sb.toString();
     }
 }

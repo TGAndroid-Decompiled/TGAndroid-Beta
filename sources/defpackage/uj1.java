@@ -1,65 +1,53 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-public final class uj1 implements TextWatcher {
-    public final byte a;
-    public final vj1 b;
+import android.view.View;
+import java.io.Serializable;
+public final class uj1 implements te, wjf, jna {
+    public final gk1 a;
 
-    public uj1(vj1 vj1Var, byte b) {
-        this.a = b;
-        this.b = vj1Var;
+    public uj1(gk1 gk1Var) {
+        this.a = gk1Var;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        tj1 tj1Var;
-        boolean z;
-        switch (this.a) {
-            case 0:
-                vj1 vj1Var = this.b;
-                jva jvaVar = vj1Var.a;
-                if (jvaVar != null && vj1Var.l0 == 0 && (tj1Var = vj1Var.c) != null) {
-                    if (tj1Var.a.length() > 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    jvaVar.a(z, true);
+    public final int b() {
+        return this.a.U0;
+    }
+
+    @Override
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        gk1 gk1Var = this.a;
+        mj1 mj1Var = gk1Var.v1;
+        int i = gk1Var.r0;
+        long j = gk1Var.s0;
+        int i2 = ((aff) obj).d;
+        if (i2 == 1) {
+            if (gk1Var.u0 < gg7.w1(i).r4.l2.f()) {
+                if (gk1Var.t0 != null) {
+                    t4b t4bVar = gk1Var.p0;
+                    z76 z76Var = new z76(30, gk1Var.r0, gk1Var.q0, gk1Var.getContext(), t4bVar);
+                    z76Var.o1(j);
+                    z76Var.m1(gk1Var.t0, true);
+                    gg7.w1(i).I0().G(j, gk1Var.t0, new x0(gk1Var, z76Var, (byte) 18));
                     return;
                 }
                 return;
-            default:
-                return;
+            }
+            gk1Var.m1 = !gk1Var.m1;
+            pm.r(mj1Var);
+            pm.i3(mj1Var, 1000L);
+            gk1Var.a1.j3.O(true);
+        } else if (i2 == 4) {
+            gk1Var.p0.presentFragment(new mh1(j));
         }
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                vj1 vj1Var = this.b;
-                vj1Var.k0(vj1Var.x.getText().toString());
-                return;
-        }
-    }
-
-    private final void a(Editable editable) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    public final void q(bf bfVar, int i) {
+        this.a.p0.presentFragment(new nef(6, null));
     }
 }

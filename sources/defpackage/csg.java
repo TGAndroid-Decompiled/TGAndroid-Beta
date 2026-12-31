@@ -1,98 +1,140 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import org.telegram.messenger.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public abstract class csg {
-    public static boolean a;
+import j$.lang.Iterable$CC;
+import j$.util.Collection;
+import j$.util.Spliterator;
+import j$.util.Spliterators;
+import j$.util.stream.Stream;
+import java.io.Serializable;
+import java.util.AbstractCollection;
+import java.util.Arrays;
+import java.util.Spliterator;
+import java.util.function.Consumer;
+import java.util.function.IntFunction;
+import java.util.function.Predicate;
+import java.util.stream.Stream;
+public abstract class csg extends AbstractCollection implements Serializable, Collection {
+    public static final Object[] a = new Object[0];
 
-    public static boolean a(int i, k2d k2dVar) {
-        String p;
-        if (k2dVar != null && (p = faf.p(k2dVar)) != null) {
-            try {
-                Matcher matcher = Pattern.compile("t\\.me/([a-zA-Z0-9]+)/?").matcher((String) mk7.w1(i).r4.r3.g);
-                if (matcher.find()) {
-                    if (p.equalsIgnoreCase(matcher.group(1))) {
-                        return true;
-                    }
+    @Override
+    public final boolean add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean addAll(java.util.Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    public abstract int c(Object[] objArr);
+
+    @Override
+    public final void clear() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void forEach(Consumer consumer) {
+        Iterable$CC.$default$forEach(this, consumer);
+    }
+
+    public int g() {
+        throw new UnsupportedOperationException();
+    }
+
+    public int h() {
+        throw new UnsupportedOperationException();
+    }
+
+    public abstract tsg k();
+
+    public abstract boolean l();
+
+    public Object[] m() {
+        return null;
+    }
+
+    @Override
+    public final Stream parallelStream() {
+        return Stream.Wrapper.convert(parallelStream());
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean removeAll(java.util.Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean removeIf(Predicate predicate) {
+        return Collection.CC.$default$removeIf(this, predicate);
+    }
+
+    @Override
+    public final boolean retainAll(java.util.Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final Spliterator spliterator() {
+        return Spliterator.Wrapper.convert(spliterator());
+    }
+
+    @Override
+    public final java.util.stream.Stream stream() {
+        return Stream.Wrapper.convert(stream());
+    }
+
+    @Override
+    public final Object[] toArray(Object[] objArr) {
+        objArr.getClass();
+        int size = size();
+        int length = objArr.length;
+        if (length < size) {
+            Object[] m = m();
+            if (m == null) {
+                if (length != 0) {
+                    objArr = Arrays.copyOf(objArr, 0);
                 }
-            } catch (Exception e) {
-                ug4.g(e, true);
-                return false;
-            }
-        }
-        return false;
-    }
-
-    public static void b(int i) {
-        ule uleVar;
-        if (!a && t9f.w0 == i) {
-            Context context = LaunchActivity.N1;
-            if (context == null) {
-                context = a.b;
-            }
-            if (context == null) {
-                return;
-            }
-            e T = LaunchActivity.T();
-            if (T != null) {
-                uleVar = T.getResourceProvider();
+                objArr = Arrays.copyOf(objArr, size);
             } else {
-                uleVar = null;
+                return Arrays.copyOfRange(m, h(), g(), objArr.getClass());
             }
-            c(i, uleVar, context);
+        } else if (length > size) {
+            objArr[size] = null;
         }
+        c(objArr);
+        return objArr;
     }
 
-    public static void c(int i, ule uleVar, Context context) {
-        if (a) {
-            return;
-        }
-        dz0 h = y69.h(1, uleVar, context, false);
-        qm7 qm7Var = new qm7(i, context, r5, (byte) 1);
-        LinearLayout j = y69.j(context, 1);
-        j.setPadding(nm.M(16.0f), nm.M(20.0f), nm.M(16.0f), nm.M(8.0f));
-        j.setClipChildren(false);
-        j.setClipToPadding(false);
-        ?? imageView = new ImageView(context);
-        imageView.f(2131624106, nm.M(115.0f), nm.M(115.0f), null);
-        imageView.d();
-        j.addView((View) imageView, euh.t(115, 115, 17, 0, 0, 0, 9));
-        TextView textView = new TextView(context);
-        nu8.w(textView, 1, 20.0f);
-        nu8.y(textView, yle.A6, uleVar, null, 2131754691);
-        textView.setGravity(17);
-        j.addView(textView, euh.t(-1, -2, 17, 0, 0, 0, 23));
-        ya4 ya4Var = new ya4(1, uleVar, context);
-        ya4Var.a(2131232083, fj6.M0(2131754702, null), fj6.M0(2131754703, null));
-        j.addView(ya4Var, euh.t(-1, -2, 17, 0, 0, 0, 0));
-        ya4 ya4Var2 = new ya4(1, uleVar, context);
-        ya4Var2.a(2131231873, fj6.M0(2131754700, null), fj6.M0(2131754701, null));
-        j.addView(ya4Var2, euh.t(-1, -2, 17, 0, 0, 0, 0));
-        ya4 ya4Var3 = new ya4(1, uleVar, context);
-        ya4Var3.a(2131231816, fj6.M0(2131754698, null), nm.S2(fj6.a0(null, null, 2131754699, fj6.f0(mk7.w1(i).r4.q3.f())), -1, 0, new b1(qm7Var, (byte) 2), null));
-        j.addView(ya4Var3, euh.t(-1, -2, 17, 0, 0, 0, 0));
-        w61 w61Var = new w61(uleVar, context, true);
-        w61Var.i(fj6.M0(2131754693, null), false, true);
-        w61Var.setOnClickListener(new j1(qm7Var, (byte) 1));
-        j.addView(w61Var, euh.t(-1, 48, 7, 0, 13, 0, 4));
-        w61 w61Var2 = new w61(uleVar, context, false);
-        w61Var2.i(fj6.M0(2131754692, null), false, true);
-        w61Var2.setOnClickListener(new g5(r5, (byte) 0));
-        j.addView(w61Var2, euh.t(-1, 48, 7, 0, 0, 0, 0));
-        h.Q = j;
-        dz0[] dz0VarArr = {h};
-        h.U0 = false;
-        h.D();
-        a = true;
-        dz0VarArr[0].show();
-        dz0VarArr[0].setOnDismissListener(new h5((byte) 0));
+    @Override
+    public final j$.util.stream.Stream parallelStream() {
+        return Collection.CC.$default$parallelStream(this);
+    }
+
+    @Override
+    public final j$.util.Spliterator spliterator() {
+        return Spliterators.spliterator(this, 1296);
+    }
+
+    @Override
+    public final j$.util.stream.Stream stream() {
+        return Collection.CC.$default$stream(this);
+    }
+
+    @Override
+    public final Object[] toArray() {
+        return toArray(a);
+    }
+
+    @Override
+    public final Object[] toArray(IntFunction intFunction) {
+        Object[] array;
+        array = toArray((Object[]) intFunction.apply(0));
+        return array;
     }
 }

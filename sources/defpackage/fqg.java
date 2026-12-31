@@ -1,5 +1,4 @@
 package defpackage;
-public abstract class fqg {
-    public static final int[] a = new int[0];
-    public static final byte[] b = new byte[0];
+public interface fqg {
+    byte[] c(int i, int i2, byte[] bArr);
 }

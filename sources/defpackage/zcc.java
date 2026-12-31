@@ -1,14 +1,25 @@
 package defpackage;
 
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class zcc extends wcc {
+import org.telegram.tgnet.Vector;
+public final class zcc extends gac {
+    public ArrayList<suc> types;
+
     @Override
     public final String getName() {
-        return "joinChatBotResultQueued";
+        return "messageActionSecureValuesSent";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.types = Vector.deserializeEnum(inputSerializedData, new nkb((byte) 25), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1734105024);
+        outputSerializedData.writeInt32(-648257196);
+        Vector.serializeEnum(outputSerializedData, this.types);
     }
 }

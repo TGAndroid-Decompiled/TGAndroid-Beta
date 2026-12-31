@@ -1,229 +1,115 @@
 package defpackage;
 
-import android.graphics.Matrix;
+import android.app.Activity;
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import java.util.ArrayList;
-public final class qcf extends rcf {
-    public final Matrix a;
-    public final ArrayList b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public final Matrix j;
-    public String k;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class qcf extends View {
+    public final a79 a;
+    public final wo b;
+    public final Paint c;
+    public final Paint d;
+    public final a61 e;
+    public boolean f;
+    public final un h;
 
-    public qcf(qcf qcfVar, bu buVar) {
-        scf scfVar;
-        this.a = new Matrix();
-        this.b = new ArrayList();
-        this.c = 0.0f;
-        this.d = 0.0f;
-        this.e = 0.0f;
-        this.f = 1.0f;
-        this.g = 1.0f;
-        this.h = 0.0f;
-        this.i = 0.0f;
-        Matrix matrix = new Matrix();
-        this.j = matrix;
-        this.k = null;
-        this.c = qcfVar.c;
-        this.d = qcfVar.d;
-        this.e = qcfVar.e;
-        this.f = qcfVar.f;
-        this.g = qcfVar.g;
-        this.h = qcfVar.h;
-        this.i = qcfVar.i;
-        String str = qcfVar.k;
-        this.k = str;
-        if (str != null) {
-            buVar.put(str, this);
+    public qcf(Activity activity) {
+        super(activity);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        this.e = new a61(this);
+        t43 t43Var = t43.h;
+        this.h = new un(this, 0L, 240L, t43Var);
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(pm.O(2.66f));
+        paint.setShadowLayer(pm.O(3.0f), 0.0f, pm.M(1.66f), 805306368);
+        paint2.setColor(855638016);
+        a79 a79Var = new a79(2131624059, pm.M(48.0f), pm.M(48.0f), true, null);
+        this.a = a79Var;
+        a79Var.N(this);
+        a79Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
+        a79Var.h = true;
+        a79Var.L(0);
+        a79Var.F(true);
+        a79Var.start();
+        wo woVar = new wo(true, true, false);
+        this.b = woVar;
+        woVar.n(0.3f, 250L, t43Var);
+        woVar.N = pm.q.x;
+        woVar.w(pm.M(14.0f));
+        woVar.u(-1);
+        woVar.s(pm.O(1.33f), pm.M(1.0f), 1073741824);
+        woVar.t(rf6.M0(2131743358, null), true, true);
+        woVar.b = 17;
+    }
+
+    public final void a(boolean z, boolean z2) {
+        int i;
+        this.e.c(z);
+        if (!z && !z2) {
+            i = 2131743358;
+        } else {
+            i = 2131743357;
         }
-        matrix.set(qcfVar.j);
-        ArrayList arrayList = qcfVar.b;
-        for (int i = 0; i < arrayList.size(); i++) {
-            Object obj = arrayList.get(i);
-            if (obj instanceof qcf) {
-                this.b.add(new qcf((qcf) obj, buVar));
-            } else {
-                if (obj instanceof pcf) {
-                    pcf pcfVar = (pcf) obj;
-                    ?? scfVar2 = new scf(pcfVar);
-                    scfVar2.e = 0.0f;
-                    scfVar2.g = 1.0f;
-                    scfVar2.h = 1.0f;
-                    scfVar2.i = 0.0f;
-                    scfVar2.j = 1.0f;
-                    scfVar2.k = 0.0f;
-                    scfVar2.l = Paint.Cap.BUTT;
-                    scfVar2.m = Paint.Join.MITER;
-                    scfVar2.n = 4.0f;
-                    scfVar2.d = pcfVar.d;
-                    scfVar2.e = pcfVar.e;
-                    scfVar2.g = pcfVar.g;
-                    scfVar2.f = pcfVar.f;
-                    scfVar2.c = pcfVar.c;
-                    scfVar2.h = pcfVar.h;
-                    scfVar2.i = pcfVar.i;
-                    scfVar2.j = pcfVar.j;
-                    scfVar2.k = pcfVar.k;
-                    scfVar2.l = pcfVar.l;
-                    scfVar2.m = pcfVar.m;
-                    scfVar2.n = pcfVar.n;
-                    scfVar = scfVar2;
-                } else if (obj instanceof ocf) {
-                    scfVar = new scf((ocf) obj);
-                } else {
-                    rfe.b("Unknown object in the tree!");
-                    throw null;
-                }
-                this.b.add(scfVar);
-                Object obj2 = scfVar.b;
-                if (obj2 != null) {
-                    buVar.put(obj2, scfVar);
-                }
+        boolean z3 = true;
+        this.b.t(rf6.M0(i, null), true, true);
+        int i2 = 0;
+        if (!z || z2) {
+            z3 = false;
+        }
+        this.f = z3;
+        a79 a79Var = this.a;
+        if (z3) {
+            if (a79Var.e0 > 34) {
+                a79Var.J(0, false, false);
             }
+            a79Var.L(33);
+            a79Var.start();
+        } else {
+            if (z2) {
+                i2 = 66;
+            }
+            a79Var.L(i2);
+            a79Var.start();
         }
+        invalidate();
     }
 
     @Override
-    public final boolean a() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                return false;
-            }
-            if (((rcf) arrayList.get(i)).a()) {
-                return true;
-            }
-            i++;
-        }
+    public final void dispatchDraw(Canvas canvas) {
+        float M = pm.M(30.0f);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float e = (this.h.e(this.f) * pm.M(3.0f)) + M;
+        canvas.drawCircle(width, height, e, this.d);
+        canvas.drawCircle(width, height, e, this.c);
+        float M2 = pm.M(48.0f) / 2.0f;
+        a79 a79Var = this.a;
+        a79Var.setBounds((int) (width - M2), (int) (height - M2), (int) (width + M2), (int) (M2 + height));
+        a79Var.draw(canvas);
+        int width2 = getWidth();
+        int height2 = getHeight();
+        wo woVar = this.b;
+        woVar.setBounds(0, (int) (height + M + pm.M(7.0f)), width2, height2);
+        woVar.draw(canvas);
     }
 
     @Override
-    public final boolean b(int[] iArr) {
-        int i = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                z |= ((rcf) arrayList.get(i)).b(iArr);
-                i++;
-            } else {
-                return z;
-            }
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(i, pm.M(120.0f));
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.b && !super.verifyDrawable(drawable)) {
+            return false;
         }
-    }
-
-    public final void c() {
-        Matrix matrix = this.j;
-        matrix.reset();
-        matrix.postTranslate(-this.d, -this.e);
-        matrix.postScale(this.f, this.g);
-        matrix.postRotate(this.c, 0.0f, 0.0f);
-        matrix.postTranslate(this.h + this.d, this.i + this.e);
-    }
-
-    public String getGroupName() {
-        return this.k;
-    }
-
-    public Matrix getLocalMatrix() {
-        return this.j;
-    }
-
-    public float getPivotX() {
-        return this.d;
-    }
-
-    public float getPivotY() {
-        return this.e;
-    }
-
-    public float getRotation() {
-        return this.c;
-    }
-
-    public float getScaleX() {
-        return this.f;
-    }
-
-    public float getScaleY() {
-        return this.g;
-    }
-
-    public float getTranslateX() {
-        return this.h;
-    }
-
-    public float getTranslateY() {
-        return this.i;
-    }
-
-    public void setPivotX(float f) {
-        if (f != this.d) {
-            this.d = f;
-            c();
-        }
-    }
-
-    public void setPivotY(float f) {
-        if (f != this.e) {
-            this.e = f;
-            c();
-        }
-    }
-
-    public void setRotation(float f) {
-        if (f != this.c) {
-            this.c = f;
-            c();
-        }
-    }
-
-    public void setScaleX(float f) {
-        if (f != this.f) {
-            this.f = f;
-            c();
-        }
-    }
-
-    public void setScaleY(float f) {
-        if (f != this.g) {
-            this.g = f;
-            c();
-        }
-    }
-
-    public void setTranslateX(float f) {
-        if (f != this.h) {
-            this.h = f;
-            c();
-        }
-    }
-
-    public void setTranslateY(float f) {
-        if (f != this.i) {
-            this.i = f;
-            c();
-        }
-    }
-
-    public qcf() {
-        this.a = new Matrix();
-        this.b = new ArrayList();
-        this.c = 0.0f;
-        this.d = 0.0f;
-        this.e = 0.0f;
-        this.f = 1.0f;
-        this.g = 1.0f;
-        this.h = 0.0f;
-        this.i = 0.0f;
-        this.j = new Matrix();
-        this.k = null;
+        return true;
     }
 }

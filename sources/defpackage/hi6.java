@@ -1,12 +1,19 @@
 package defpackage;
-public final class hi6 {
-    public final String[] a;
-    public final Runnable b;
-    public final Runnable c;
 
-    public hi6(String[] strArr, Runnable runnable, Runnable runnable2) {
-        this.a = strArr;
-        this.b = runnable;
-        this.c = runnable2;
+import java.util.logging.Logger;
+public abstract class hi6 {
+    public static hi6 a(Class cls) {
+        if (System.getProperty("java.vm.name").equalsIgnoreCase("Dalvik")) {
+            String simpleName = cls.getSimpleName();
+            nl nlVar = new nl((byte) 0);
+            nlVar.b = simpleName;
+            return nlVar;
+        }
+        String simpleName2 = cls.getSimpleName();
+        nl nlVar2 = new nl((byte) 1);
+        nlVar2.b = Logger.getLogger(simpleName2);
+        return nlVar2;
     }
+
+    public abstract void b(String str);
 }

@@ -1,87 +1,73 @@
 package defpackage;
-public final class ck1 {
-    public final int a;
-    public final int b;
-    public final float[] c;
-    public final boolean d;
-    public final boolean e;
 
-    public ck1(int i, int i2, float[] fArr) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5 = false;
-        if (i > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        wyh.e("Input channel count must be positive.", z);
-        if (i2 > 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        wyh.e("Output channel count must be positive.", z2);
-        if (fArr.length == i * i2) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        wyh.e("Coefficient array length is invalid.", z3);
-        this.a = i;
-        this.b = i2;
-        for (int i3 = 0; i3 < fArr.length; i3++) {
-            if (fArr[i3] < 0.0f) {
-                ej6.j(sh4.p(i3, "Coefficient at index ", " is negative."));
-                throw null;
-            }
-        }
-        this.c = fArr;
-        boolean z6 = true;
-        boolean z7 = true;
-        boolean z8 = true;
-        for (int i4 = 0; i4 < i; i4++) {
-            for (int i5 = 0; i5 < i2; i5++) {
-                float f = this.c[(this.b * i4) + i5];
-                if (i4 == i5) {
-                    z4 = true;
-                } else {
-                    z4 = false;
-                }
-                if (f != 1.0f && z4) {
-                    z8 = false;
-                }
-                if (f != 0.0f) {
-                    z6 = false;
-                    if (!z4) {
-                        z7 = false;
-                    }
-                }
-            }
-        }
-        this.d = z6;
-        if (this.a == this.b && z7 && z8) {
-            z5 = true;
-        }
-        this.e = z5;
+import android.app.Activity;
+import android.view.View;
+import java.util.ArrayList;
+public final class ck1 extends mrf {
+    public final Activity a;
+    public final int b;
+    public final int c;
+    public final wue d;
+    public final ArrayList e = new ArrayList();
+    public final dk1 f;
+
+    public ck1(dk1 dk1Var, Activity activity, int i, long j, int i2, wue wueVar) {
+        this.f = dk1Var;
+        this.a = activity;
+        this.b = i;
+        this.c = i2;
+        this.d = wueVar;
+        i();
     }
 
-    public static ck1 a(int i, int i2) {
-        float[] fArr;
-        if (i == i2) {
-            fArr = new float[i2 * i2];
-            for (int i3 = 0; i3 < i2; i3++) {
-                fArr[(i2 * i3) + i3] = 1.0f;
+    @Override
+    public final void b(View view, int i, int i2) {
+        this.f.b.K(view);
+    }
+
+    @Override
+    public final View d(int i) {
+        return new bk1(this.f, this.a, i, this.b, this.c, new ze(this, i, (byte) 14), this.d);
+    }
+
+    @Override
+    public final int e() {
+        return this.e.size();
+    }
+
+    @Override
+    public final CharSequence g(int i) {
+        int h = h(i);
+        if (h != 0) {
+            if (h != 1) {
+                return "";
             }
-        } else if (i == 1 && i2 == 2) {
-            fArr = new float[]{1.0f, 1.0f};
-        } else if (i == 2 && i2 == 1) {
-            fArr = new float[]{0.5f, 0.5f};
-        } else {
-            throw new UnsupportedOperationException("Default channel mixing coefficients for " + i + "->" + i2 + " are not yet implemented.");
+            return rf6.M0(2131747953, null);
         }
-        return new ck1(i, i2, fArr);
+        return rf6.M0(2131747954, null);
+    }
+
+    @Override
+    public final int h(int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.e;
+            if (i < arrayList.size()) {
+                return ((aff) arrayList.get(i)).A;
+            }
+            return 1;
+        }
+        return 1;
+    }
+
+    public final void i() {
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        dk1 dk1Var = this.f;
+        if (!dk1Var.r.isEmpty()) {
+            arrayList.add(aff.F(1));
+        }
+        if (!dk1Var.s.isEmpty()) {
+            arrayList.add(aff.F(0));
+        }
     }
 }

@@ -1,30 +1,32 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class p9c extends m9c {
+import org.telegram.tgnet.TLRPC;
+public final class p9c extends TLObject {
+    public static final int a = 0;
+    public TLRPC.Document glyphs;
+    public TLRPC.Document index;
+    public TLRPC.Document style;
+
+    @Override
+    public final String getName() {
+        return "mapIndex";
+    }
+
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z) & (-449);
-        this.reply_to_msg_id = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.top_msg_id = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.reply_to_peer_id = g8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.quote_text = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.quote_entities = Vector.deserialize(inputSerializedData, new r67((byte) 28), z);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.quote_offset = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.monoforum_peer_id = g8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+        this.index = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.style = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.glyphs = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1567563288);
+        this.index.serializeToStream(outputSerializedData);
+        this.style.serializeToStream(outputSerializedData);
+        this.glyphs.serializeToStream(outputSerializedData);
     }
 }

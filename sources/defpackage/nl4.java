@@ -1,65 +1,55 @@
 package defpackage;
+public final class nl4 extends ajb implements vu4 {
+    public final byte a;
+    public byte b;
+    public Object c;
+    public final Object d;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.HashSet;
-public final class nl4 extends View implements rle {
-    public final uo a;
-    public in0 b;
-    public String c;
-
-    public nl4(Activity activity) {
-        super(activity);
-        uo uoVar = new uo(true, false, false);
-        this.a = uoVar;
-        uoVar.u(-1);
-        uoVar.b = 17;
-        uoVar.x(nm.o());
-        uoVar.w(nm.M(14.0f));
-        uoVar.setCallback(this);
+    public nl4(Object obj, Object obj2, hx2 hx2Var, byte b) {
+        super(2, hx2Var);
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        uo uoVar = this.a;
-        int O = (int) (nm.O(30.0f) + uoVar.c());
-        int width = (getWidth() - O) / 2;
-        int i = O + width;
-        in0 in0Var = this.b;
-        if (in0Var != null) {
-            in0Var.setBounds(width, 0, i, getHeight());
-            this.b.draw(canvas);
-        }
-        uoVar.draw(canvas);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.a.setBounds(0, 0, i, i2);
-    }
-
-    @Override
-    public final void updateColors() {
-        in0 in0Var = this.b;
-        if (in0Var != null) {
-            in0Var.updateColors();
-            invalidate();
+    public final hx2 create(Object obj, hx2 hx2Var) {
+        byte b = this.a;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                return new nl4((ol4) this.c, (pea) obj2, hx2Var, (byte) 0);
+            case 1:
+                return new nl4((lma) this.c, (gda) obj2, hx2Var, (byte) 1);
+            default:
+                return new nl4((r7g) obj2, hx2Var);
         }
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (!super.verifyDrawable(drawable) && drawable != this.a) {
-            return false;
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        fgf fgfVar = fgf.a;
+        cy2 cy2Var = (cy2) obj;
+        hx2 hx2Var = (hx2) obj2;
+        switch (b) {
+            case 0:
+                return ((nl4) create(cy2Var, hx2Var)).invokeSuspend(fgfVar);
+            case 1:
+                return ((nl4) create(cy2Var, hx2Var)).invokeSuspend(fgfVar);
+            default:
+                return ((nl4) create(cy2Var, hx2Var)).invokeSuspend(fgfVar);
         }
-        return true;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final java.lang.Object invokeSuspend(java.lang.Object r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nl4.invokeSuspend(java.lang.Object):java.lang.Object");
+    }
+
+    public nl4(r7g r7gVar, hx2 hx2Var) {
+        super(2, hx2Var);
+        this.a = (byte) 2;
+        this.d = r7gVar;
     }
 }

@@ -1,28 +1,19 @@
 package defpackage;
-
-import android.media.MediaCodec;
-import android.os.Build;
-public final class e63 {
-    public byte[] a;
-    public byte[] b;
-    public byte c;
-    public int[] d;
-    public int[] e;
-    public int f;
-    public int g;
-    public int h;
-    public final MediaCodec.CryptoInfo i;
-    public final d63 j;
-
-    public e63() {
-        d63 d63Var;
-        MediaCodec.CryptoInfo cryptoInfo = new MediaCodec.CryptoInfo();
-        this.i = cryptoInfo;
-        if (Build.VERSION.SDK_INT >= 24) {
-            d63Var = new d63(cryptoInfo);
-        } else {
-            d63Var = null;
-        }
-        this.j = d63Var;
-    }
+public final class e63 implements rl4 {
+    public v9 a;
+    public v9 b;
+    public v19 c;
+    public v19 d;
+    public v9 e;
+    public v19 f;
+    public v9 g;
+    public v19 h;
+    public v9 i;
+    public v19 j;
+    public v19 k;
+    public v19 l;
+    public v19 m;
+    public v19 n;
+    public v19 o;
+    public v19 p;
 }

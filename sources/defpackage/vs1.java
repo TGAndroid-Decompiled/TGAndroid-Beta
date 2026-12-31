@@ -1,76 +1,63 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.widget.TextView;
-public final class vs1 extends jw1 {
-    public qw9 e;
-    public int f;
-    public final boolean h;
-    public final yv1 n;
+import java.util.ArrayList;
+public final class vs1 implements Runnable {
+    public final byte a;
+    public final boolean b;
+    public final int c;
+    public final Object d;
+    public final Object e;
 
-    public vs1(yv1 yv1Var, Context context, boolean z) {
-        super(context);
-        this.n = yv1Var;
-        this.h = z;
+    public vs1(cw6 cw6Var, int i, boolean z, yjf yjfVar) {
+        this.a = (byte) 8;
+        this.d = cw6Var;
+        this.c = i;
+        this.b = z;
+        this.e = yjfVar;
     }
 
     @Override
-    public final void d() {
-        int i;
-        try {
-            int themedColor = this.n.getThemedColor(yle.gf);
-            if (this.e != null) {
-                Drawable background = getBackground();
-                Drawable drawable = this.e;
-                if (background == drawable) {
-                    if (themedColor != this.f) {
-                        yle.G1(drawable, 436207615 & themedColor, true);
-                    }
-                    if (getImageView() != null && (themedColor != this.f || getImageView().getColorFilter() == null)) {
-                        getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
-                    }
-                    this.f = themedColor;
-                    if (getTextView() == null && getTextView().getCurrentTextColor() != themedColor) {
-                        getTextView().setTextColor(themedColor);
-                        return;
-                    }
-                }
-            }
-            if (this.h) {
-                i = nm.M(4.0f);
-            } else {
-                i = 0;
-            }
-            int i2 = i;
-            qw9 U = yle.U(nm.M(19.0f), themedColor & 436207615, i2, nm.M(3.0f), 0, nm.M(3.0f));
-            this.e = U;
-            setBackground(U);
-            if (getImageView() != null) {
-                getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
-            }
-            this.f = themedColor;
-            if (getTextView() == null) {
-            }
-        } catch (Exception e) {
-            ug4.g(e, true);
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vs1.run():void");
     }
 
-    @Override
-    public final void setEditButton(boolean z) {
-        int i;
-        super.setEditButton(z);
-        if (this.h) {
-            TextView textView = getTextView();
-            if (z) {
-                i = nm.M(116.0f);
-            } else {
-                i = Integer.MAX_VALUE;
-            }
-            textView.setMaxWidth(i);
-        }
+    public vs1(e17 e17Var, boolean z, ArrayList arrayList, int i) {
+        this.a = (byte) 0;
+        this.d = e17Var;
+        this.b = z;
+        this.e = arrayList;
+        this.c = i;
+    }
+
+    public vs1(qqa qqaVar, boolean z, int i, hc2 hc2Var) {
+        this.a = (byte) 10;
+        this.d = qqaVar;
+        this.b = z;
+        this.c = i;
+        this.e = hc2Var;
+    }
+
+    public vs1(Object obj, int i, Object obj2, boolean z, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = i;
+        this.e = obj2;
+        this.b = z;
+    }
+
+    public vs1(Object obj, Object obj2, int i, boolean z, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.c = i;
+        this.b = z;
+    }
+
+    public vs1(Object obj, Object obj2, boolean z, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.b = z;
+        this.c = i;
     }
 }

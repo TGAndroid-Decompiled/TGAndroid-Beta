@@ -1,75 +1,88 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.app.Activity;
-import android.graphics.RectF;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class c19 extends AnimatorListenerAdapter {
-    public final byte a;
+import java.io.IOException;
+public final class c19 implements ax9 {
+    public final int a;
     public final boolean b;
-    public final ProfileActivity c;
+    public final e19 c;
 
-    public c19(ProfileActivity profileActivity, boolean z, byte b) {
-        this.a = b;
-        this.c = profileActivity;
+    public c19(e19 e19Var, int i, boolean z) {
+        this.c = e19Var;
+        this.a = i;
         this.b = z;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 1:
-                this.c.j0 = null;
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
+    public final int a() {
+        if (this.b) {
+            return 4;
         }
+        return 0;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        qi5 qi5Var;
-        byte b = this.a;
-        boolean z = this.b;
-        ProfileActivity profileActivity = this.c;
-        switch (b) {
-            case 0:
-                RectF rectF = ProfileActivity.o7;
-                profileActivity.D4(z);
-                profileActivity.b0.setClickable(true);
-                if (z) {
-                    nva nvaVar = profileActivity.X0;
-                    if (nvaVar.J.getWidth() != 0 && !nvaVar.e.isFocused()) {
-                        nvaVar.e.requestFocus();
-                        nm.J3(nvaVar.e);
-                    }
+    public final void c() {
+        int i = this.a;
+        e19 e19Var = this.c;
+        e19Var.P[i].C();
+        f17 f17Var = e19Var.y;
+        int e = e19Var.d.e(e19Var.Z);
+        IOException iOException = (IOException) f17Var.d;
+        if (iOException == null) {
+            yd6 yd6Var = (yd6) f17Var.c;
+            if (yd6Var != null) {
+                if (e == Integer.MIN_VALUE) {
+                    e = yd6Var.a;
                 }
-                profileActivity.k3(true);
-                profileActivity.Z1 = null;
-                profileActivity.fragmentView.invalidate();
-                if (z) {
-                    profileActivity.g5 = true;
-                    profileActivity.G3();
-                    Activity parentActivity = profileActivity.getParentActivity();
-                    i = ((e) profileActivity).classGuid;
-                    nm.a3(parentActivity, i);
-                    profileActivity.S.setPreventMoving(false);
-                    return;
+                IOException iOException2 = yd6Var.e;
+                if (iOException2 != null && yd6Var.f > e) {
+                    throw iOException2;
                 }
                 return;
-            default:
-                if (profileActivity.j0 != null && (qi5Var = profileActivity.k0) != null) {
-                    if (!z) {
-                        qi5Var.setVisibility(4);
-                    }
-                    profileActivity.j0 = null;
-                    return;
-                }
-                return;
+            }
+            return;
         }
+        throw iOException;
+    }
+
+    @Override
+    public final boolean j() {
+        e19 e19Var = this.c;
+        if (!e19Var.D() && e19Var.P[this.a].A(e19Var.m0)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int n(long j) {
+        e19 e19Var = this.c;
+        if (e19Var.D()) {
+            return 0;
+        }
+        int i = this.a;
+        e19Var.x(i);
+        yw9 yw9Var = e19Var.P[i];
+        int x = yw9Var.x(j, e19Var.m0);
+        yw9Var.L(x);
+        if (x == 0) {
+            e19Var.y(i);
+        }
+        return x;
+    }
+
+    @Override
+    public final int p(oj3 oj3Var, ia3 ia3Var, int i) {
+        e19 e19Var = this.c;
+        if (e19Var.D()) {
+            return -3;
+        }
+        int i2 = this.a;
+        e19Var.x(i2);
+        int F = e19Var.P[i2].F(oj3Var, ia3Var, i, e19Var.m0);
+        if (F == -3) {
+            e19Var.y(i2);
+        }
+        return F;
     }
 }

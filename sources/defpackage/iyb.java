@@ -2,27 +2,35 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class iyb extends yxb {
+public final class iyb extends gyb {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = (inputSerializedData.readInt32(z) & (-4184321)) | 8192;
+        int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.can_set_username = TLObject.hasFlag(readInt32, 128);
+        this.my = TLObject.hasFlag(readInt32, 2);
+        this.closed = TLObject.hasFlag(this.flags, 4);
+        this.pinned = TLObject.hasFlag(this.flags, 8);
+        this.isShort = TLObject.hasFlag(this.flags, 32);
+        this.hidden = TLObject.hasFlag(this.flags, 64);
+        this.title_missing = TLObject.hasFlag(this.flags, 128);
         this.id = inputSerializedData.readInt32(z);
-        this.about = inputSerializedData.readString(z);
-        this.participants = tyb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.chat_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.date = inputSerializedData.readInt32(z);
+        this.peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.title = inputSerializedData.readString(z);
+        this.icon_color = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.icon_emoji_id = inputSerializedData.readInt64(z);
         }
-        this.notify_settings = zkc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.exported_invite = o2c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.bot_info = Vector.deserialize(inputSerializedData, new nfe((byte) 2), z);
-        }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            this.pinned_msg_id = inputSerializedData.readInt32(z);
+        this.top_message = inputSerializedData.readInt32(z);
+        this.read_inbox_max_id = inputSerializedData.readInt32(z);
+        this.read_outbox_max_id = inputSerializedData.readInt32(z);
+        this.unread_count = inputSerializedData.readInt32(z);
+        this.unread_mentions_count = inputSerializedData.readInt32(z);
+        this.unread_reactions_count = inputSerializedData.readInt32(z);
+        this.from_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.notify_settings = knc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.draft = svb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
     }
 }

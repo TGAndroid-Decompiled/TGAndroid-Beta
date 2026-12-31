@@ -1,27 +1,62 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnum;
 import org.telegram.tgnet.TLObject;
-public enum d4d implements TLEnum {
-    videoMessageShapeCircle(-350921608),
-    videoMessageShapeHeart(-613324265),
-    videoMessageShapeHexagon(1065266307),
-    videoMessageShapeSquircle(-405400550);
-    
-    private final int constructor;
+public final class d4d extends a2d {
+    public long chat_instance;
+    public byte[] data;
+    private int flags;
+    public fxb message;
+    public int msg_id;
+    public bnc peer;
+    public long query_id;
+    public long user_id;
 
-    d4d(int i) {
-        this.constructor = i;
+    @Override
+    public final String getName() {
+        return "updateEphemeralBotCallbackQuery";
     }
 
     @Override
-    public final boolean is(TLObject tLObject) {
-        return mob.d(this, tLObject);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.query_id = inputSerializedData.readInt64(z);
+        this.user_id = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.msg_id = inputSerializedData.readInt32(z);
+        this.data = inputSerializedData.readByteArray(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.chat_instance = inputSerializedData.readInt64(z);
+        }
+        this.message = fxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(this.constructor);
+        boolean z;
+        outputSerializedData.writeInt32(2081454550);
+        int i = this.flags;
+        if (this.peer != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.query_id);
+        outputSerializedData.writeInt64(this.user_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.peer.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeByteArray(this.data);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt64(this.chat_instance);
+        }
+        this.message.serializeToStream(outputSerializedData);
     }
 }

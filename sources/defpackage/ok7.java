@@ -1,21 +1,69 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class ok7 extends u6f {
-    public static final int b = 0;
+import java.util.concurrent.Delayed;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+public final class ok7 extends byh implements ScheduledFuture, ib6, Future {
+    public final o2 b;
+    public final ScheduledFuture c;
 
-    static {
-        u6f.h(new u6f());
+    public ok7(o2 o2Var, ScheduledFuture scheduledFuture) {
+        this.b = o2Var;
+        this.c = scheduledFuture;
     }
 
     @Override
-    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
-        ((pk7) view).a((kfb) v6fVar.H);
+    public final void b(Runnable runnable, Executor executor) {
+        this.b.b(runnable, executor);
     }
 
     @Override
-    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
-        return new pk7(context, uleVar);
+    public final boolean cancel(boolean z) {
+        boolean e = e(z);
+        if (e) {
+            this.c.cancel(z);
+        }
+        return e;
+    }
+
+    @Override
+    public final int compareTo(Delayed delayed) {
+        return this.c.compareTo(delayed);
+    }
+
+    @Override
+    public final Object d() {
+        return this.b;
+    }
+
+    public final boolean e(boolean z) {
+        return this.b.cancel(z);
+    }
+
+    @Override
+    public final Object get() {
+        return this.b.get();
+    }
+
+    @Override
+    public final long getDelay(TimeUnit timeUnit) {
+        return this.c.getDelay(timeUnit);
+    }
+
+    @Override
+    public final boolean isCancelled() {
+        return this.b.isCancelled();
+    }
+
+    @Override
+    public final boolean isDone() {
+        return this.b.isDone();
+    }
+
+    @Override
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.b.get(j, timeUnit);
     }
 }

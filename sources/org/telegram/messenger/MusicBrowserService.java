@@ -12,15 +12,15 @@ public class MusicBrowserService extends MediaBrowserService {
     public final void onCreate() {
         super.onCreate();
         a.v();
-        setSessionToken((MediaSession.Token) ((q47) zhe.a(this).b.b).c.b);
+        setSessionToken((MediaSession.Token) ((s07) bre.a(this).b.b).c.b);
     }
 
     @Override
     public final MediaBrowserService.BrowserRoot onGetRoot(String str, int i, Bundle bundle) {
         if (str != null) {
             if (1000 != i && Process.myUid() != i) {
-                HashSet hashSet = f58.a;
-                if (i != 1000 && i != Process.myUid() && !f58.a.contains(str)) {
+                HashSet hashSet = v08.a;
+                if (i != 1000 && i != Process.myUid() && !v08.a.contains(str)) {
                     PackageManager packageManager = getPackageManager();
                     try {
                         if (packageManager.checkPermission("android.permission.MEDIA_CONTENT_CONTROL", str) != 0) {
@@ -33,11 +33,11 @@ public class MusicBrowserService extends MediaBrowserService {
                     }
                 }
             }
-            zhe.a(this).getClass();
-            if (zhe.b()) {
+            bre.a(this).getClass();
+            if (bre.b()) {
                 return null;
             }
-            zhe.a(this).getClass();
+            bre.a(this).getClass();
             Bundle bundle2 = new Bundle();
             bundle2.putBoolean("android.media.browse.CONTENT_STYLE_SUPPORTED", true);
             bundle2.putInt("android.media.browse.CONTENT_STYLE_BROWSABLE_HINT", 2);
@@ -49,15 +49,15 @@ public class MusicBrowserService extends MediaBrowserService {
 
     @Override
     public final void onLoadChildren(String str, MediaBrowserService.Result result) {
-        zhe a = zhe.a(this);
+        bre a = bre.a(this);
         a.getClass();
-        if (zhe.b()) {
-            Toast.makeText(getApplicationContext(), fj6.M0(2131751033, null), 1).show();
+        if (bre.b()) {
+            Toast.makeText(getApplicationContext(), rf6.M0(2131751033, null), 1).show();
             stopSelf();
             result.detach();
             return;
         }
         result.detach();
-        a.c(str, new b96(result, (byte) 23));
+        a.c(str, new q56(result, (byte) 25));
     }
 }

@@ -1,42 +1,93 @@
 package defpackage;
+public final class h37 extends zye {
+    public final zye e;
+    public final nr5 f;
+    public final nr5 g;
 
-import android.widget.SeekBar;
-public final class h37 implements SeekBar.OnSeekBarChangeListener {
-    public final i37 a;
-
-    public h37(i37 i37Var) {
-        this.a = i37Var;
+    public h37(zye zyeVar, nr5 nr5Var, nr5 nr5Var2) {
+        this.e = zyeVar;
+        this.f = nr5Var;
+        this.g = nr5Var2;
     }
 
     @Override
-    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
-        boolean z2;
+    public final int a(boolean z) {
+        return this.e.a(z);
+    }
+
+    @Override
+    public final int b(Object obj) {
+        Object obj2;
+        boolean z = obj instanceof String;
+        zye zyeVar = this.e;
+        if (z && (obj2 = ((vd9) this.g).n.get(obj)) != null) {
+            return zyeVar.b(obj2);
+        }
+        return zyeVar.b(obj);
+    }
+
+    @Override
+    public final int c(boolean z) {
+        return this.e.c(z);
+    }
+
+    @Override
+    public final int e(int i, int i2, boolean z) {
+        return this.e.e(i, i2, z);
+    }
+
+    @Override
+    public final wye f(int i, wye wyeVar, boolean z) {
+        String str;
+        String str2;
+        this.e.f(i, wyeVar, z);
         if (z) {
-            v37 v37Var = (v37) seekBar.getTag();
-            a37 a37Var = (a37) this.a.P.get(v37Var.c);
-            if (a37Var != null) {
-                if (i == 0) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                a37Var.u(z2);
+            Object obj = wyeVar.a;
+            nr5 nr5Var = this.g;
+            if (obj != null && (str2 = (String) nr5Var.get(obj)) != null) {
+                wyeVar.a = str2;
             }
-            v37Var.j(i);
+            Object obj2 = wyeVar.b;
+            if (obj2 != null && (str = (String) nr5Var.get(obj2)) != null) {
+                wyeVar.b = str;
+            }
         }
+        return wyeVar;
     }
 
     @Override
-    public final void onStartTrackingTouch(SeekBar seekBar) {
-        i37 i37Var = this.a;
-        if (i37Var.Q != null) {
-            i37Var.L.removeMessages(2);
-        }
-        i37Var.Q = (v37) seekBar.getTag();
+    public final int h() {
+        return this.e.h();
     }
 
     @Override
-    public final void onStopTrackingTouch(SeekBar seekBar) {
-        this.a.L.sendEmptyMessageDelayed(2, 500L);
+    public final int k(int i, int i2, boolean z) {
+        return this.e.k(i, i2, z);
+    }
+
+    @Override
+    public final Object l(int i) {
+        Object l = this.e.l(i);
+        String str = (String) this.g.get(l);
+        if (str == null) {
+            return l;
+        }
+        return str;
+    }
+
+    @Override
+    public final yye m(int i, yye yyeVar, long j) {
+        String str;
+        this.e.m(i, yyeVar, j);
+        Object obj = yyeVar.a;
+        if (obj != null && (str = (String) this.f.get(obj)) != null) {
+            yyeVar.a = str;
+        }
+        return yyeVar;
+    }
+
+    @Override
+    public final int o() {
+        return this.e.o();
     }
 }

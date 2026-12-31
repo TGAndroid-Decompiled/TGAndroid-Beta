@@ -1,50 +1,40 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class ira implements Runnable {
-    public final byte a;
-    public final jra b;
-    public final String c;
+import java.nio.ByteBuffer;
+public interface ira {
+    void a(int i, ByteBuffer byteBuffer);
 
-    public ira(jra jraVar, String str, byte b) {
-        this.a = b;
-        this.b = jraVar;
-        this.c = str;
-    }
+    Object b();
 
-    @Override
-    public final void run() {
-        long j;
-        switch (this.a) {
-            case 0:
-                jra jraVar = this.b;
-                String str = this.c;
-                jraVar.getClass();
-                nm.h3(new ira(jraVar, str, (byte) 1));
-                return;
-            default:
-                jra jraVar2 = this.b;
-                String str2 = this.c;
-                ArrayList arrayList = null;
-                jraVar2.f = null;
-                if (!qe2.T(jraVar2.n) && jraVar2.s.W0 != null) {
-                    arrayList = new ArrayList(jraVar2.s.W0.participants.participants);
-                }
-                jraVar2.r = 2;
-                if (arrayList != null) {
-                    Utilities.g.b(new uka(jraVar2, str2, arrayList, (byte) 5));
-                } else {
-                    jraVar2.r = 1;
-                }
-                q5a q5aVar = jraVar2.e;
-                if (qe2.T(jraVar2.n)) {
-                    j = jraVar2.n.id;
-                } else {
-                    j = 0;
-                }
-                q5aVar.g(str2, false, false, true, false, j, false, 2, 1);
-                return;
-        }
-    }
+    void c(int i, ByteBuffer byteBuffer);
+
+    void d(int i, int i2);
+
+    void e(int i, int i2);
+
+    int f(int i, int i2, int i3);
+
+    void flush();
+
+    void g();
+
+    Object h();
+
+    void i(int i);
+
+    boolean j();
+
+    void k(long j, int i, long j2);
+
+    Object l();
+
+    void m(int i, int i2, int i3, int i4, int i5);
+
+    void n(int i);
+
+    int o();
+
+    void p(int i);
+
+    int q(int i, int i2);
 }

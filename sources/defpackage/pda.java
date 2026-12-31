@@ -1,26 +1,18 @@
 package defpackage;
+public final class pda extends ix2 {
+    public Object a;
+    public final qda b;
+    public int c;
 
-import org.telegram.tgnet.tl.TL_stories;
-public final class pda {
-    public final byte a;
-    public final ruc b;
-    public final TL_stories.StoryReaction c;
-
-    public pda(ruc rucVar) {
-        this.a = (byte) 1;
-        this.b = rucVar;
-        this.c = null;
+    public pda(qda qdaVar, ix2 ix2Var) {
+        super(ix2Var);
+        this.b = qdaVar;
     }
 
-    public pda(int i) {
-        this.a = i;
-        this.b = null;
-        this.c = null;
-    }
-
-    public pda(TL_stories.StoryReaction storyReaction) {
-        this.a = (byte) 1;
-        this.b = null;
-        this.c = storyReaction;
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= Integer.MIN_VALUE;
+        return this.b.a(this);
     }
 }

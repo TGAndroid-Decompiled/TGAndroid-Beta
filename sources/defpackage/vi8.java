@@ -1,11 +1,27 @@
 package defpackage;
-public final class vi8 implements tdf, ri8, ti8 {
-    public final cj8 a;
+
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class vi8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final wi8 b;
+
+    public vi8(wi8 wi8Var, byte b) {
+        this.a = b;
+        this.b = wi8Var;
+    }
 
     @Override
-    public final void a(mk4 mk4Var) {
-        cj8 cj8Var = this.a;
-        cj8Var.p0 = mk4Var;
-        mk4Var.c(cj8Var);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        wi8 wi8Var = this.b;
+        switch (b) {
+            case 0:
+                wi8Var.a.n.setVisibility(8);
+                return;
+            default:
+                wi8Var.a.h.setVisibility(8);
+                return;
+        }
     }
 }

@@ -1,43 +1,45 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class jo8 extends AnimatorListenerAdapter {
+import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.PopupNotificationActivity;
+public final class jo8 implements ViewTreeObserver.OnPreDrawListener {
     public final byte a;
-    public final ko8 b;
+    public final PopupNotificationActivity b;
 
-    public jo8(ko8 ko8Var, byte b) {
+    public jo8(PopupNotificationActivity popupNotificationActivity, byte b) {
         this.a = b;
-        this.b = ko8Var;
+        this.b = popupNotificationActivity;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final boolean onPreDraw() {
         byte b = this.a;
-        ko8 ko8Var = this.b;
+        PopupNotificationActivity popupNotificationActivity = this.b;
         switch (b) {
             case 0:
-                ko8Var.h = false;
-                ko8Var.a = ko8Var.c;
-                ko8Var.invalidate();
-                int i = ko8Var.N;
-                if (i >= 0) {
-                    ko8Var.b(i);
-                    ko8Var.N = -1;
-                    return;
+                FrameLayout frameLayout = popupNotificationActivity.f;
+                if (frameLayout != null) {
+                    frameLayout.getViewTreeObserver().removeOnPreDrawListener(this);
                 }
-                return;
+                int E = qp8.E(48.0f, a.getCurrentActionBarHeight(), 2);
+                FrameLayout frameLayout2 = popupNotificationActivity.f;
+                frameLayout2.setPadding(frameLayout2.getPaddingLeft(), E, popupNotificationActivity.f.getPaddingRight(), E);
+                return true;
             default:
-                ko8Var.n = false;
-                ko8Var.h = false;
-                ko8Var.invalidate();
-                int i2 = ko8Var.N;
-                if (i2 >= 0) {
-                    ko8Var.b(i2);
-                    ko8Var.N = -1;
+                popupNotificationActivity.n.getViewTreeObserver().removeOnPreDrawListener(this);
+                if (!popupNotificationActivity.c() && !popupNotificationActivity.b0) {
+                    ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) popupNotificationActivity.n.getLayoutParams();
+                    marginLayoutParams.topMargin = a.getCurrentActionBarHeight();
+                    marginLayoutParams.bottomMargin = pm.M(48.0f);
+                    marginLayoutParams.width = -1;
+                    marginLayoutParams.height = -1;
+                    popupNotificationActivity.n.setLayoutParams(marginLayoutParams);
+                    popupNotificationActivity.a(0);
                 }
-                ko8Var.a();
-                return;
+                return true;
         }
     }
 }

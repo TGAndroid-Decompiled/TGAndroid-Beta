@@ -1,14 +1,14 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import java.nio.channels.WritableByteChannel;
 public interface vz0 {
-    Context getContext();
+    void getBox(WritableByteChannel writableByteChannel);
 
-    RectF getRect();
+    zv2 getParent();
 
-    void setDrawingFromOverlay(boolean z);
+    long getSize();
 
-    float y(Canvas canvas, RectF rectF, float f, RectF rectF2, float f2);
+    String getType();
+
+    void setParent(zv2 zv2Var);
 }

@@ -1,8 +1,17 @@
 package defpackage;
-public abstract class zfh {
-    public static final int a = 0;
+public final class zfh implements lw7 {
+    public static final zfh a = new Object();
 
     static {
-        egh eghVar = egh.c;
+        emg.o(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, new tkg(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

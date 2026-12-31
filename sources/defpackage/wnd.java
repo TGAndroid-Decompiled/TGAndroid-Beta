@@ -1,38 +1,12 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class wnd extends TLMethod {
-    public long hash;
-
+import org.telegram.tgnet.Vector;
+public final class wnd extends rnd {
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1041683259) {
-            if (i != -67704655) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.ringtones = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (a7d) TLObject.TLdeserialize("account.SavedRingtones", tLObject, inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "account.getSavedRingtones";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-510647672);
-        outputSerializedData.writeInt64(this.hash);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.messages = Vector.deserialize(inputSerializedData, new nkb((byte) 11), z);
+        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
     }
 }

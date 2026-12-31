@@ -1,65 +1,29 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.CheckBoxSquare;
-public final class qie extends FrameLayout {
-    public TextView a;
-    public CheckBoxSquare b;
-    public boolean c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class qie extends TLMethod {
+    public long giveaway_id;
+    public h4c peer;
+    public h7c purpose;
 
-    public final void a(String str, boolean z, boolean z2) {
-        this.a.setText(str);
-        this.b.a(z, false);
-        this.c = z2;
-        setWillNotDraw(!z2);
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return g8d.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.b.invalidate();
+    public final String getName() {
+        return "payments.launchPrepaidGiveaway";
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (this.c) {
-            if (fj6.a0) {
-                M = 0.0f;
-            } else {
-                M = nm.M(20.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (fj6.a0) {
-                i = nm.M(20.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, yle.h0);
-        }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.CheckBox");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.b.h);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(50.0f) + (this.c ? 1 : 0), 1073741824));
-    }
-
-    public void setChecked(boolean z) {
-        this.b.a(z, true);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1609928480);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.giveaway_id);
+        this.purpose.serializeToStream(outputSerializedData);
     }
 }

@@ -1,35 +1,36 @@
 package defpackage;
-public final class d9a {
-    public static final d9a c = new d9a(0, 0);
-    public final long a;
-    public final long b;
 
-    public d9a(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+import java.util.ArrayList;
+public final class d9a implements Runnable {
+    public final byte a;
+    public final hba b;
+    public final e5d c;
+    public final long d;
+
+    public d9a(hba hbaVar, e5d e5dVar, long j, byte b) {
+        this.a = b;
+        this.b = hbaVar;
+        this.c = e5dVar;
+        this.d = j;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        long j = this.d;
+        e5d e5dVar = this.c;
+        hba hbaVar = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(Integer.valueOf(e5dVar.message.id));
+                hbaVar.getMessagesStorage().k2(-j, arrayList, true, -1, 0, false, null);
+                return;
+            default:
+                ArrayList arrayList2 = new ArrayList();
+                arrayList2.add(Integer.valueOf(e5dVar.message.id));
+                hbaVar.getMessagesStorage().k2(-j, arrayList2, true, -1, 0, false, null);
+                return;
         }
-        if (obj != null && d9a.class == obj.getClass()) {
-            d9a d9aVar = (d9a) obj;
-            if (this.a == d9aVar.a && this.b == d9aVar.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (((int) this.a) * 31) + ((int) this.b);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[timeUs=");
-        sb.append(this.a);
-        sb.append(", position=");
-        return zt6.r(sb, this.b, "]");
     }
 }

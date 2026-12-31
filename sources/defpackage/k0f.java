@@ -1,61 +1,60 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class k0f {
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public final int a;
-    public final a0f b;
-    public final boolean c;
-    public final int[] d;
-    public final boolean[] e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+public final class k0f extends hc2 {
+    private final Path Ye;
+    public final Paint Ze;
+    public final int af;
+    public final int bf;
+    public final int cf;
+    public final l0f df;
 
-    static {
-        String str = lbf.a;
-        f = "0";
-        g = "1";
-        h = "3";
-        i = "4";
+    public k0f(l0f l0fVar, Context context, int i, wue wueVar, int i2, int i3, int i4) {
+        super(context, i, false, null, wueVar);
+        this.df = l0fVar;
+        this.af = i2;
+        this.bf = i3;
+        this.cf = i4;
+        this.Ye = new Path();
+        this.Ze = new Paint(1);
     }
 
-    public k0f(a0f a0fVar, boolean z, int[] iArr, boolean[] zArr) {
-        boolean z2;
-        int i2 = a0fVar.a;
-        this.a = i2;
-        boolean z3 = false;
-        if (i2 == iArr.length && i2 == zArr.length) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        wyh.f(z2);
-        this.b = a0fVar;
-        if (z && i2 > 1) {
-            z3 = true;
-        }
-        this.c = z3;
-        this.d = (int[]) iArr.clone();
-        this.e = (boolean[]) zArr.clone();
+    @Override
+    public final void l1(Canvas canvas) {
+        this.Y4 = 0;
+        this.Z4 = this.W4.size() - 1;
+        super.l1(canvas);
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && k0f.class == obj.getClass()) {
-                k0f k0fVar = (k0f) obj;
-                if (this.c == k0fVar.c && this.b.equals(k0fVar.b) && Arrays.equals(this.d, k0fVar.d) && Arrays.equals(this.e, k0fVar.e)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        int l2 = l2(this.af);
+        float d2 = d2(l2);
+        float c2 = c2(l2);
+        RectF rectF = pm.P;
+        rectF.set(getPollButtonsLeft(), d2, getPollButtonsRight(), c2);
+        this.Ye.rewind();
+        this.Ye.addRoundRect(rectF, pm.M(8.0f), pm.M(8.0f), Path.Direction.CW);
+        Paint paint = this.Ze;
+        paint.setColor(0);
+        paint.setShadowLayer(pm.M(2.0f), 0.0f, pm.M(0.66f), ave.q1(this.df.y * 0.2f, -16777216));
+        canvas.drawRoundRect(rectF, pm.M(8.0f), pm.M(8.0f), paint);
+        canvas.clipPath(this.Ye);
+        f1(canvas);
+        canvas.restore();
     }
 
-    public final int hashCode() {
-        int hashCode = Arrays.hashCode(this.d);
-        return Arrays.hashCode(this.e) + ((hashCode + (((this.b.hashCode() * 31) + (this.c ? 1 : 0)) * 31)) * 31);
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(this.bf, this.cf);
+    }
+
+    @Override
+    public final void setPressed(boolean z) {
     }
 }

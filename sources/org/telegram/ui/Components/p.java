@@ -47,7 +47,7 @@ public final class p implements TextWatcher {
             editTextBoldCursorArr[i2].setSelection(editable.length());
         }
         qVar.w[qVar.W].a(color);
-        qVar.a.c(color, qVar.W, true);
+        qVar.a.v(color, qVar.W, true);
         qVar.r = false;
     }
 

@@ -1,65 +1,86 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLMethod;
-public final class zu0 {
-    public final int a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class zu0 implements te {
+    public final byte a = 1;
     public final long b;
-    public int c;
-    public boolean d;
-    public long f;
-    public boolean h;
-    public boolean i;
-    public String j;
-    public final ArrayList e = new ArrayList();
-    public int g = 1;
+    public final int c;
+    public final long d;
+    public final Object e;
+    public final Object f;
 
-    public zu0(int i, long j) {
-        this.h = false;
-        this.i = false;
-        this.j = null;
-        this.a = i;
+    public zu0(long j, yjf yjfVar, int i, long j2, az7 az7Var) {
         this.b = j;
-        if (System.currentTimeMillis() - this.f > 900000) {
-            this.c = 0;
-            this.d = false;
-            this.i = false;
-            this.f = 0L;
-            this.j = null;
-            this.h = false;
-            a();
+        this.e = yjfVar;
+        this.c = i;
+        this.d = j2;
+        this.f = az7Var;
+    }
+
+    @Override
+    public final void q(bf bfVar, int i) {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        switch (b) {
+            case 0:
+                boolean[] zArr = (boolean[]) obj2;
+                wu0 wu0Var = (wu0) obj;
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    ?? tLMethod = new TLMethod();
+                    tLMethod.enabled = false;
+                    int i2 = this.c;
+                    tLMethod.bot = gg7.w1(i2).s1(this.b);
+                    tLMethod.peer = gg7.w1(i2).n1(this.d);
+                    ConnectionsManager.getInstance(i2).sendRequest(tLMethod, new ym(zArr, wu0Var, (byte) 7));
+                    return;
+                }
+                return;
+            default:
+                final yjf yjfVar = (yjf) obj2;
+                final az7 az7Var = (az7) obj;
+                final e T = LaunchActivity.T();
+                if (T != null) {
+                    final TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
+                    final long j = this.b;
+                    final int i3 = this.c;
+                    final long j2 = this.d;
+                    def defVar = new def() {
+                        @Override
+                        public final void f(t0c t0cVar) {
+                            yjf yjfVar2 = yjfVar;
+                            int i4 = i3;
+                            long j3 = j2;
+                            e eVar = e.this;
+                            t00 t00Var = new t00(yjfVar2, i4, j3, eVar, az7Var, (byte) 4);
+                            int currentAccount = eVar.getCurrentAccount();
+                            boolean[] zArr2 = q65.a;
+                            if (zArr2[currentAccount]) {
+                                return;
+                            }
+                            zArr2[currentAccount] = true;
+                            q65.b(eVar, j, t0cVar, twoStepVerificationActivity, null, t00Var);
+                        }
+                    };
+                    twoStepVerificationActivity.c0 = (byte) 1;
+                    twoStepVerificationActivity.e0 = defVar;
+                    twoStepVerificationActivity.E0(new i65(T, twoStepVerificationActivity, (byte) 1));
+                    return;
+                }
+                return;
         }
     }
 
-    public final void a() {
-        boolean z;
-        if (!this.h && !this.i && !this.d) {
-            this.f = System.currentTimeMillis();
-            boolean z2 = true;
-            this.h = true;
-            ?? tLMethod = new TLMethod();
-            int i = this.a;
-            tLMethod.peer = mk7.w1(i).n1(this.b);
-            tLMethod.limit = 20;
-            int i2 = this.g;
-            if (i2 == 3) {
-                z = true;
-            } else {
-                z = false;
-            }
-            tLMethod.order_by_date = z;
-            if (i2 != 2) {
-                z2 = false;
-            }
-            tLMethod.order_by_revenue = z2;
-            if (!TextUtils.isEmpty(this.j)) {
-                tLMethod.offset = this.j;
-            } else {
-                tLMethod.offset = "";
-            }
-            ConnectionsManager.getInstance(i).sendRequest(tLMethod, new fg(this, (byte) 7));
-        }
+    public zu0(boolean[] zArr, int i, long j, long j2, wu0 wu0Var) {
+        this.e = zArr;
+        this.c = i;
+        this.b = j;
+        this.d = j2;
+        this.f = wu0Var;
     }
 }

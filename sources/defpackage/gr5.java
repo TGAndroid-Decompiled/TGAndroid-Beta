@@ -1,22 +1,20 @@
 package defpackage;
-public final class gr5 {
-    public static final gr5 a;
-    public static final gr5 b;
-    public static final gr5[] c;
 
-    static {
-        ?? r0 = new Enum("BACK", 0);
-        a = r0;
-        ?? r1 = new Enum("MENU", 1);
-        b = r1;
-        c = new gr5[]{r0, r1};
-    }
+import org.telegram.tgnet.TLRPC;
+public interface gr5 {
+    boolean A();
 
-    public static gr5 valueOf(String str) {
-        return (gr5) Enum.valueOf(gr5.class, str);
-    }
+    void D(k1c k1cVar, k1c k1cVar2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, dbd dbdVar);
 
-    public static gr5[] values() {
-        return (gr5[]) c.clone();
-    }
+    void M(float f);
+
+    void V(boolean z, boolean z2);
+
+    void b0();
+
+    boolean e();
+
+    li8 getCloseIntoObject();
+
+    String getInitialSearchString();
 }

@@ -1,27 +1,25 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class wvb extends mub {
-    public TLRPC.ChannelParticipant new_participant;
-    public TLRPC.ChannelParticipant prev_participant;
-
-    @Override
-    public final String getName() {
-        return "channelAdminLogEventActionParticipantToggleAdmin";
-    }
-
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class wvb extends tvb {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.prev_participant = TLRPC.ChannelParticipant.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.new_participant = TLRPC.ChannelParticipant.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-714643696);
-        this.prev_participant.serializeToStream(outputSerializedData);
-        this.new_participant.serializeToStream(outputSerializedData);
+        int readInt32 = inputSerializedData.readInt32(z) & (-1921);
+        this.flags = readInt32;
+        this.no_webpage = TLObject.hasFlag(readInt32, 2);
+        this.invert_media = TLObject.hasFlag(this.flags, 64);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.reply_to = l5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.message = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.entities = Vector.deserialize(inputSerializedData, new u27((byte) 28), z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.media = v2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.date = inputSerializedData.readInt32(z);
     }
 }

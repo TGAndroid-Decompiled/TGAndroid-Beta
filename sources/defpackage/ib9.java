@@ -1,20 +1,10 @@
 package defpackage;
 
-import java.util.HashSet;
-public final class ib9 {
-    public int a;
-    public String b;
-    public int c;
-    public int d;
-    public dc7 e;
-    public int f;
-    public boolean g;
-    public final HashSet h = new HashSet();
+import android.view.View;
+public interface ib9 {
+    boolean mo11e(float f, float f2, int i, View view);
 
-    public final int a() {
-        if (this.g) {
-            return this.h.size();
-        }
-        return this.f;
-    }
+    void g();
+
+    void h(float f);
 }

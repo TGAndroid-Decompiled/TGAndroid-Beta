@@ -1,41 +1,74 @@
 package defpackage;
 
-import android.os.Bundle;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.play.core.integrity.IntegrityTokenResponse;
-public final class cm6 implements OnSuccessListener {
-    public final byte a = 0;
-    public final kp6 b;
-    public final String c;
-    public final l8d d;
-    public final Bundle e;
-    public final boolean f;
+import android.content.SharedPreferences;
+import java.util.function.LongSupplier;
+public abstract class cm6 extends ls2 {
+    public final LongSupplier d;
+    public final long e;
+    public final long f;
+    public final int g;
+    public volatile boolean h;
+    public volatile long i;
 
-    public cm6(kp6 kp6Var, Bundle bundle, l8d l8dVar, String str, boolean z) {
-        this.b = kp6Var;
-        this.e = bundle;
-        this.d = l8dVar;
-        this.c = str;
-        this.f = z;
+    public cm6(String str, LongSupplier longSupplier, long j, long j2, int i) {
+        super(str);
+        this.d = longSupplier;
+        this.e = j;
+        this.f = j2;
+        this.g = i;
     }
 
     @Override
-    public final void onSuccess(Object obj) {
-        switch (this.a) {
-            case 0:
-                this.b.J1(this.e, this.d, this.c, this.f, (IntegrityTokenResponse) obj);
+    public final boolean b(SharedPreferences.Editor editor, u8c u8cVar) {
+        if (u8cVar instanceof y8c) {
+            double d = ((y8c) u8cVar).value;
+            if (d == Math.rint(d) && d >= -9.223372036854776E18d && d < 9.223372036854776E18d) {
+                long max = Math.max(this.e, Math.min(this.f, (long) d));
+                if (max != f()) {
+                    this.i = max;
+                    this.h = true;
+                    editor.putLong(e(), max);
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.g == 2 && this.h) {
+            long j = this.i;
+            this.h = false;
+            editor.remove(e());
+            if (j != f()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            if (sharedPreferences.contains(e())) {
+                this.i = Math.max(this.e, Math.min(this.f, sharedPreferences.getLong(e(), 0L)));
+                this.h = true;
                 return;
-            default:
-                this.b.K1(this.c, this.d, this.e, this.f, (p2a) obj);
-                return;
+            }
+            this.h = false;
+        } catch (ClassCastException e) {
+            qe4.g(e, true);
+            this.h = false;
         }
     }
 
-    public cm6(kp6 kp6Var, String str, l8d l8dVar, Bundle bundle, boolean z) {
-        this.b = kp6Var;
-        this.c = str;
-        this.d = l8dVar;
-        this.e = bundle;
-        this.f = z;
+    public final long f() {
+        if (this.h) {
+            return this.i;
+        }
+        return Math.max(this.e, Math.min(this.f, this.d.getAsLong()));
     }
 }

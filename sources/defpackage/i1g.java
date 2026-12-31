@@ -1,42 +1,37 @@
 package defpackage;
 
-import android.graphics.BlendMode;
-import android.graphics.Paint;
-public abstract class i1g {
-    public static final BlendMode[] a;
+import org.telegram.ui.Wallet.WalletEngine2;
+public final class i1g implements Runnable {
+    public final byte a = 0;
+    public final WalletEngine2 b;
+    public final yjf c;
+    public final String d;
 
-    static {
-        BlendMode blendMode;
-        BlendMode blendMode2;
-        BlendMode blendMode3;
-        BlendMode blendMode4;
-        BlendMode blendMode5;
-        BlendMode blendMode6;
-        BlendMode blendMode7;
-        BlendMode blendMode8;
-        BlendMode blendMode9;
-        blendMode = BlendMode.SRC_OVER;
-        blendMode2 = BlendMode.SRC_IN;
-        blendMode3 = BlendMode.DST_IN;
-        blendMode4 = BlendMode.PLUS;
-        blendMode5 = BlendMode.SCREEN;
-        blendMode6 = BlendMode.OVERLAY;
-        blendMode7 = BlendMode.COLOR_DODGE;
-        blendMode8 = BlendMode.COLOR_BURN;
-        blendMode9 = BlendMode.SOFT_LIGHT;
-        a = new BlendMode[]{blendMode, blendMode2, BlendMode.SRC_OUT, BlendMode.SRC_ATOP, BlendMode.DST_OVER, blendMode3, BlendMode.DST_OUT, BlendMode.DST_ATOP, blendMode4, BlendMode.SRC, BlendMode.XOR, BlendMode.MULTIPLY, blendMode5, blendMode6, BlendMode.DARKEN, BlendMode.LIGHTEN, blendMode7, blendMode8, BlendMode.HARD_LIGHT, blendMode9, BlendMode.DIFFERENCE, BlendMode.EXCLUSION, BlendMode.HUE, BlendMode.SATURATION, BlendMode.COLOR, BlendMode.LUMINOSITY};
+    public i1g(WalletEngine2 walletEngine2, yjf yjfVar, String str) {
+        this.b = walletEngine2;
+        this.c = yjfVar;
+        this.d = str;
     }
 
-    public static void a(int i, Paint paint) {
-        BlendMode blendMode;
-        if (i > 0) {
-            BlendMode[] blendModeArr = a;
-            if (i < blendModeArr.length) {
-                blendMode = blendModeArr[i];
-                paint.setBlendMode(blendMode);
-            }
+    @Override
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        yjf yjfVar = this.c;
+        WalletEngine2 walletEngine2 = this.b;
+        switch (b) {
+            case 0:
+                walletEngine2.lambda$getTransactionByHash$42(str, yjfVar);
+                return;
+            default:
+                walletEngine2.lambda$previewSignMessage$10(yjfVar, str);
+                return;
         }
-        blendMode = null;
-        paint.setBlendMode(blendMode);
+    }
+
+    public i1g(WalletEngine2 walletEngine2, String str, yjf yjfVar) {
+        this.b = walletEngine2;
+        this.d = str;
+        this.c = yjfVar;
     }
 }

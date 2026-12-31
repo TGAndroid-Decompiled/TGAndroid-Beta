@@ -1,20 +1,28 @@
 package defpackage;
+public final class sx7 implements ub1 {
+    public final gs4 a;
+    public final tx7 b;
 
-import android.app.Notification;
-import android.os.Build;
-import android.support.v4.media.session.MediaSessionCompat$Token;
-public final class sx7 extends ay7 {
-    public int[] e;
-    public MediaSessionCompat$Token f;
+    public sx7(tx7 tx7Var, gs4 gs4Var) {
+        this.b = tx7Var;
+        this.a = gs4Var;
+    }
 
     @Override
-    public final void b(i51 i51Var) {
-        int i = Build.VERSION.SDK_INT;
-        Notification.Builder builder = (Notification.Builder) i51Var.c;
-        if (i >= 34) {
-            hx7.d(builder, hx7.b(ix7.a(hx7.a(), null, 0, null, Boolean.FALSE), this.e, this.f));
-        } else {
-            hx7.d(builder, hx7.b(hx7.a(), this.e, this.f));
+    public final void cancel() {
+        tx7 tx7Var = this.b;
+        wt wtVar = tx7Var.b;
+        gs4 gs4Var = this.a;
+        wtVar.remove(gs4Var);
+        if (lv5.a(tx7Var.c, gs4Var)) {
+            gs4Var.a();
+            tx7Var.c = null;
         }
+        gs4Var.b.remove(this);
+        fu4 fu4Var = gs4Var.c;
+        if (fu4Var != null) {
+            fu4Var.invoke();
+        }
+        gs4Var.c = null;
     }
 }

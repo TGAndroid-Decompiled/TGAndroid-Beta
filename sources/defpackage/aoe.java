@@ -1,48 +1,43 @@
 package defpackage;
 
-import android.graphics.Point;
-public final class aoe extends uug {
-    public final byte a;
-    public final ax7 b;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class aoe extends TLMethod {
+    private int flags;
+    public boolean force;
+    public ArrayList<w7c> id = new ArrayList<>();
+    public ArrayList<String> addresses = new ArrayList<>();
 
-    public aoe(ax7 ax7Var, byte b) {
-        this.a = b;
-        this.b = ax7Var;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-1836156075 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.addresses = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (ivd) TLObject.TLdeserialize("wallet.userAddresses", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void a() {
-        switch (this.a) {
-            case 1:
-                ((jlf) this.b).w.invalidate();
-                return;
-            default:
-                return;
-        }
+    public final String getName() {
+        return "wallet.getUserAddresses";
     }
 
     @Override
-    public final void b(int i, int i2) {
-        boolean z;
-        switch (this.a) {
-            case 0:
-                Point point = nm.q;
-                boolean z2 = false;
-                if (point.x <= point.y) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (i <= i2) {
-                    z2 = true;
-                }
-                if (z == z2) {
-                    ((ooe) this.b).C0.invalidate();
-                    return;
-                }
-                return;
-            default:
-                return;
-        }
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1383456733);
+        int flag = TLObject.setFlag(this.flags, 1, this.force);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        Vector.serialize(outputSerializedData, this.id);
+        Vector.serializeString(outputSerializedData, this.addresses);
     }
 }

@@ -1,27 +1,21 @@
 package defpackage;
-public final class hz9 {
-    public final int a;
-    public final long b;
-    public final long c;
-    public final char d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
 
-    public hz9(int i, long j, long j2, long j3, boolean z, boolean z2, boolean z3) {
-        this.a = i;
-        this.b = j;
-        this.c = j2;
-        this.d = (int) j3;
-        this.e = z;
-        this.f = z2;
-        this.g = z3;
-    }
-
-    public final boolean a() {
-        if (this.a == 3 && !this.f) {
-            return true;
+import android.app.Activity;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import org.telegram.messenger.GoogleVoiceClientService;
+public abstract class hz9 extends Activity {
+    @Override
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Intent intent = new Intent(this, GoogleVoiceClientService.class);
+        intent.putExtra("SearchActionVerificationClientExtraIntent", getIntent());
+        if (Build.VERSION.SDK_INT >= 26) {
+            startForegroundService(intent);
+        } else {
+            startService(intent);
         }
-        return false;
+        finish();
     }
 }

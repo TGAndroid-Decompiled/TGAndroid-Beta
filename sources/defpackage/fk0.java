@@ -1,27 +1,13 @@
 package defpackage;
 public final class fk0 {
-    public int a;
-    public int b;
-    public String c;
+    public static final fk0 d = new fk0(-9223372036854775807L, -3, -1);
+    public final int a;
+    public final long b;
+    public final long c;
 
-    public static g1 a() {
-        ?? obj = new Object();
-        obj.b = 0;
-        obj.c = "";
-        return obj;
-    }
-
-    public final String toString() {
-        ihg ihgVar;
-        int i = this.a;
-        int i2 = xmg.a;
-        qog qogVar = ihg.c;
-        Integer valueOf = Integer.valueOf(i);
-        if (!qogVar.containsKey(valueOf)) {
-            ihgVar = ihg.RESPONSE_CODE_UNSPECIFIED;
-        } else {
-            ihgVar = (ihg) qogVar.get(valueOf);
-        }
-        return zt6.p("Response Code: ", ihgVar.toString(), ", Debug Message: ", this.c);
+    public fk0(long j, int i, long j2) {
+        this.a = i;
+        this.b = j;
+        this.c = j2;
     }
 }

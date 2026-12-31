@@ -1,48 +1,29 @@
 package defpackage;
-public final class bmg implements gog {
-    public final short a;
+public final class bmg extends qp2 {
+    public final byte f;
+    public final sp2 h;
 
-    public bmg(int i) {
-        this.a = i;
+    public bmg(sp2 sp2Var, byte b) {
+        super(sp2Var, (char) 0);
+        this.f = b;
+        this.h = sp2Var;
     }
 
     @Override
-    public final Class annotationType() {
-        return gog.class;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof gog) {
-                gog gogVar = (gog) obj;
-                if (this.a == gogVar.zza() && aog.a.equals(gogVar.zzb())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final Object b(int i) {
+        byte b = this.f;
+        sp2 sp2Var = this.h;
+        switch (b) {
+            case 0:
+                Object[] objArr = sp2Var.d;
+                objArr.getClass();
+                return objArr[i];
+            case 1:
+                return new ang(sp2Var, i);
+            default:
+                Object[] objArr2 = sp2Var.e;
+                objArr2.getClass();
+                return objArr2[i];
         }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (aog.a.hashCode() ^ 2041407134);
-    }
-
-    @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + aog.a + ')';
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override
-    public final aog zzb() {
-        return aog.a;
     }
 }

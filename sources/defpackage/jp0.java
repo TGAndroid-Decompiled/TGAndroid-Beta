@@ -1,115 +1,91 @@
 package defpackage;
 
-import java.text.Collator;
-import java.util.Comparator;
-public final class jp0 implements Comparator {
-    public final byte a;
-    public final Collator b;
+import android.view.View;
+public final class jp0 implements qk, eqa, u82, g54 {
+    public final rp0 a;
 
-    public jp0(Collator collator, byte b) {
-        this.a = b;
-        this.b = collator;
+    public jp0(rp0 rp0Var) {
+        this.a = rp0Var;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
+    public final void B(int i, int i2, boolean z) {
+        rp0 rp0Var = this.a;
+        rp0Var.g2 = i * 1000;
+        rp0Var.b1(false, true);
+    }
+
+    @Override
+    public final void m(int i) {
         String str;
-        String m;
-        byte b = this.a;
-        Collator collator = this.b;
-        switch (b) {
-            case 0:
-                return collator.compare((String) obj, (String) obj2);
-            case 1:
-                String str2 = (String) obj;
-                String str3 = (String) obj2;
-                char charAt = str2.charAt(0);
-                char charAt2 = str3.charAt(0);
-                if (charAt == '#') {
-                    return 1;
-                }
-                if (charAt2 == '#') {
-                    return -1;
-                }
-                return collator.compare(str2, str3);
-            case 2:
-                gx2 gx2Var = (gx2) obj;
-                gx2 gx2Var2 = (gx2) obj2;
-                String str4 = gx2Var.i;
-                if (str4.length() == 0) {
-                    str4 = gx2Var.j;
-                }
-                String str5 = gx2Var2.i;
-                if (str5.length() == 0) {
-                    str5 = gx2Var2.j;
-                }
-                return collator.compare(str4, str5);
-            case 3:
-                String str6 = "";
-                if (obj instanceof k2d) {
-                    k2d k2dVar = (k2d) obj;
-                    str = jx2.m(0, k2dVar.first_name, k2dVar.last_name);
-                } else if (!(obj instanceof gx2)) {
-                    str = "";
-                } else {
-                    gx2 gx2Var3 = (gx2) obj;
-                    k2d k2dVar2 = gx2Var3.m;
-                    if (k2dVar2 != null) {
-                        str = jx2.m(0, k2dVar2.first_name, k2dVar2.last_name);
-                    } else {
-                        str = jx2.m(0, gx2Var3.i, gx2Var3.j);
-                    }
-                }
-                if (obj2 instanceof k2d) {
-                    k2d k2dVar3 = (k2d) obj2;
-                    str6 = jx2.m(0, k2dVar3.first_name, k2dVar3.last_name);
-                } else if (obj2 instanceof gx2) {
-                    gx2 gx2Var4 = (gx2) obj2;
-                    k2d k2dVar4 = gx2Var4.m;
-                    if (k2dVar4 != null) {
-                        m = jx2.m(0, k2dVar4.first_name, k2dVar4.last_name);
-                    } else {
-                        m = jx2.m(0, gx2Var4.i, gx2Var4.j);
-                    }
-                    str6 = m;
-                }
-                return collator.compare(str, str6);
-            case 4:
-                String str7 = (String) obj;
-                String str8 = (String) obj2;
-                char charAt3 = str7.charAt(0);
-                char charAt4 = str8.charAt(0);
-                if (charAt3 == '#') {
-                    return 1;
-                }
-                if (charAt4 == '#') {
-                    return -1;
-                }
-                return collator.compare(str7, str8);
-            case 5:
-                String str9 = (String) obj;
-                String str10 = (String) obj2;
-                char charAt5 = str9.charAt(0);
-                char charAt6 = str10.charAt(0);
-                if (charAt5 == '#') {
-                    return 1;
-                }
-                if (charAt6 == '#') {
-                    return -1;
-                }
-                return collator.compare(str9, str10);
-            default:
-                String str11 = (String) obj;
-                String str12 = (String) obj2;
-                char charAt7 = str11.charAt(0);
-                char charAt8 = str12.charAt(0);
-                if (charAt7 == '#') {
-                    return 1;
-                }
-                if (charAt8 == '#') {
-                    return -1;
-                }
-                return collator.compare(str11, str12);
+        int i2;
+        String M0;
+        String str2;
+        String G;
+        rp0 rp0Var = this.a;
+        int i3 = rp0Var.b2;
+        int i4 = gp0.w;
+        if (i3 == 2) {
+            rp0Var.h2 = i;
+        } else {
+            rp0Var.i2 = i;
         }
+        rp0Var.k2.a.c(rp0Var.W0(), true);
+        if (rp0Var.b2 == 3) {
+            rp0Var.b1(true, true);
+        } else {
+            rp0Var.b1(false, false);
+        }
+        eo0 eo0Var = rp0Var.a2;
+        int W0 = rp0Var.W0();
+        for (int i5 = 0; i5 < eo0Var.f.getChildCount(); i5++) {
+            View childAt = eo0Var.f.getChildAt(i5);
+            if (childAt instanceof whb) {
+                xo xoVar = ((whb) childAt).r;
+                if (W0 <= 0) {
+                    G = "";
+                } else {
+                    G = rf6.G(W0, "BoostingBoostsCountTitle", Integer.valueOf(W0));
+                }
+                xoVar.a();
+                xoVar.c(G, true, true);
+            }
+            if (childAt instanceof v82) {
+                v82 v82Var = (v82) childAt;
+                int F = eo0Var.F(v82Var.getChat());
+                boolean V = gd2.V(v82Var.x);
+                if (v82Var.y) {
+                    if (F >= 1) {
+                        if (V) {
+                            str2 = "Subscribers";
+                        } else {
+                            str2 = "Members";
+                        }
+                        M0 = rf6.G(F, str2, new Object[0]);
+                    } else {
+                        if (V) {
+                            i2 = 2131751313;
+                        } else {
+                            i2 = 2131754872;
+                        }
+                        M0 = rf6.M0(i2, null);
+                    }
+                    v82Var.setSubtitle(M0);
+                } else {
+                    if (V) {
+                        str = "BoostingChannelWillReceiveBoost";
+                    } else {
+                        str = "BoostingGroupWillReceiveBoost";
+                    }
+                    v82Var.setSubtitle(rf6.G(W0, str, new Object[0]));
+                }
+            }
+        }
+        eo0Var.g(8);
+        eo0Var.m(eo0Var.e.size() - 12, 12);
+    }
+
+    @Override
+    public final void p() {
     }
 }

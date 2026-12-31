@@ -1,42 +1,43 @@
 package defpackage;
 
+import android.os.Bundle;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 public final class r99 implements Runnable {
     public final byte a = 1;
-    public final String b;
-    public final ubf c;
-    public final e d;
+    public final long b;
+    public final e c;
 
-    public r99(String str, ubf ubfVar, e eVar) {
-        this.b = str;
-        this.c = ubfVar;
-        this.d = eVar;
+    public r99(long j, e eVar) {
+        this.b = j;
+        this.c = eVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        e eVar = this.d;
-        ubf ubfVar = this.c;
-        String str = this.b;
+        e eVar = this.c;
+        long j = this.b;
         switch (b) {
             case 0:
-                t99.p(eVar, 0, new r99(str, ubfVar, eVar));
+                eVar.presentFragment(t4b.l0(true, eVar.getMessagesController().O0(Long.valueOf(-j))));
                 return;
             default:
-                if (str != null) {
-                    ubfVar.a(str);
-                    return;
+                Bundle bundle = new Bundle();
+                if (j >= 0) {
+                    bundle.putLong("user_id", j);
                 } else {
-                    v41.b0(eVar).N(fj6.M0(2131745390, null), fj6.M0(2131751028, null)).j();
-                    return;
+                    bundle.putLong("chat_id", -j);
                 }
+                bundle.putBoolean("my_profile", true);
+                bundle.putBoolean("open_gifts", true);
+                eVar.presentFragment(new ProfileActivity(bundle, null));
+                return;
         }
     }
 
-    public r99(e eVar, String str, ubf ubfVar) {
-        this.d = eVar;
-        this.b = str;
-        this.c = ubfVar;
+    public r99(e eVar, long j) {
+        this.c = eVar;
+        this.b = j;
     }
 }

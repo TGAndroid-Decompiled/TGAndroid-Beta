@@ -1,37 +1,33 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class c0c extends TLObject {
-    public static final int a = 0;
-    public String currency;
-    public String decimalSeparator;
-    public boolean dropZeros;
-    public int exp;
-    public double rate;
-    public boolean spaceBetween;
-    public String symbol;
-    public boolean symbolLeft;
-    public String thousandsSeparator;
-    public String title;
-    public String translatedTitle;
+public abstract class c0c extends TLObject {
+    public long access_hash;
+    public long channel_id;
 
-    @Override
-    public final String getName() {
-        return "currencyRate";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.currency = inputSerializedData.readString(z);
-        this.rate = inputSerializedData.readDouble(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(819557436);
-        outputSerializedData.writeString(this.currency);
-        outputSerializedData.writeDouble(this.rate);
+    public static c0c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        switch (i) {
+            case -1343524562:
+                tLObject = new TLObject();
+                break;
+            case -292807034:
+                tLObject = new TLObject();
+                break;
+            case -212145112:
+                tLObject = new TLObject();
+                break;
+            case 707290417:
+                tLObject = new TLObject();
+                break;
+            case 1536380829:
+                tLObject = new TLObject();
+                break;
+            default:
+                tLObject = null;
+                break;
+        }
+        return (c0c) TLObject.TLdeserialize("InputChannel", tLObject, inputSerializedData, i, z);
     }
 }

@@ -1,14 +1,14 @@
 package defpackage;
 
 import org.telegram.tgnet.OutputSerializedData;
-public final class w6d extends u6d {
+public final class w6d extends a2d {
     @Override
     public final String getName() {
-        return "account.savedMusicIdsNotModified";
+        return "updateSavedGifs";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1338514798);
+        outputSerializedData.writeInt32(-1821035490);
     }
 }

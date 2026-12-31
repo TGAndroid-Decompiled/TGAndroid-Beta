@@ -1,29 +1,26 @@
 package defpackage;
+public final class x6f {
+    public fyb a;
+    public ox9 b;
+    public final b7f c;
 
-import android.net.Uri;
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
-public final class x6f extends URLSpan {
-    public final oke a;
-
-    public x6f(String str, oke okeVar) {
-        super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = okeVar;
+    public x6f(b7f b7fVar) {
+        this.c = b7fVar;
     }
 
-    @Override
-    public final void onClick(View view) {
-        f21.r(view.getContext(), Uri.parse(getURL()), true, true);
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        oke okeVar = this.a;
-        if (okeVar != null) {
-            okeVar.a(textPaint);
+    public final long a() {
+        ox9 ox9Var = this.b;
+        if (ox9Var != null) {
+            return ox9Var.a;
         }
-        textPaint.setUnderlineText(true);
+        fyb fybVar = this.a;
+        if (fybVar == null) {
+            return 0L;
+        }
+        int i = b7f.u0;
+        if (this.c.c) {
+            return nth.n(fybVar.from_id);
+        }
+        return fybVar.id;
     }
 }

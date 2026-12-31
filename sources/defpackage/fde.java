@@ -5,49 +5,27 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class fde extends TLMethod {
-    private int flags;
-    public boolean hidden;
-    public boolean next;
-    public String state;
+    public int flags;
+    public h4c peer;
+    public int top_msg_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != 291044926) {
-            if (i != 1862033025) {
-                tLObject = null;
-            } else {
-                tLObject = new jkd();
-            }
-        } else {
-            tLObject = new TLObject();
-        }
-        return (ikd) TLObject.TLdeserialize("stories.AllStories", tLObject, inputSerializedData, i, z);
+        return wkd.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "stories.getAllStories";
+        return "messages.readMentions";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-290400731);
-        int flag = TLObject.setFlag(this.flags, 2, this.next);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 4, this.hidden);
-        this.flags = flag2;
-        if (this.state != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag3 = TLObject.setFlag(flag2, 1, z);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
+        outputSerializedData.writeInt32(921026381);
+        outputSerializedData.writeInt32(this.flags);
+        this.peer.serializeToStream(outputSerializedData);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.state);
+            outputSerializedData.writeInt32(this.top_msg_id);
         }
     }
 }

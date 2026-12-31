@@ -1,51 +1,100 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.ProfileActivity;
-public final class o09 implements jf2 {
-    public final bxb a;
-    public final mf2 b;
-    public final ProfileActivity c;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import java.io.File;
+import java.io.IOException;
+public abstract class o09 {
+    public static final zh9 a = new Object();
+    public static final Object b = new Object();
+    public static rfi c = null;
 
-    public o09(ProfileActivity profileActivity, bxb bxbVar, mf2 mf2Var) {
-        this.c = profileActivity;
-        this.a = bxbVar;
-        this.b = mf2Var;
-    }
-
-    @Override
-    public final void a(k2d k2dVar) {
-        int i;
-        ProfileActivity profileActivity = this.c;
-        UndoView undoView = profileActivity.P;
-        long j = -profileActivity.i1;
-        if (profileActivity.I2.megagroup) {
-            i = 10;
-        } else {
-            i = 9;
+    public static long a(Context context) {
+        PackageManager packageManager = context.getApplicationContext().getPackageManager();
+        if (Build.VERSION.SDK_INT >= 33) {
+            return m09.a(packageManager, context).lastUpdateTime;
         }
-        undoView.m(j, k2dVar, i);
+        return packageManager.getPackageInfo(context.getPackageName(), 0).lastUpdateTime;
     }
 
-    @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        bxb bxbVar;
-        ProfileActivity profileActivity = this.c;
-        profileActivity.removeSelfFromStack();
-        k2d b2 = profileActivity.getMessagesController().b2(Long.valueOf(profileActivity.h1));
-        if (b2 != null && (bxbVar = this.a) != null && profileActivity.h1 != 0) {
-            mf2 mf2Var = this.b;
-            if (mf2Var.U && mf2Var.getParentLayout() != null) {
-                for (e eVar : mf2Var.getParentLayout().getFragmentStack()) {
-                    if (eVar instanceof kh1) {
-                        kh1 kh1Var = (kh1) eVar;
-                        kh1Var.h1();
-                        nm.h3(new s28(kh1Var, b2, bxbVar, (byte) 28));
+    public static rfi b() {
+        ?? obj = new Object();
+        c = obj;
+        a.k(obj);
+        return c;
+    }
+
+    public static void c(Context context, boolean z) {
+        boolean z2;
+        boolean z3;
+        n09 a2;
+        int i;
+        if (z || c == null) {
+            synchronized (b) {
+                if (!z) {
+                    if (c != null) {
                         return;
                     }
                 }
+                int i2 = Build.VERSION.SDK_INT;
+                if (i2 >= 28 && i2 != 30) {
+                    File file = new File(new File("/data/misc/profiles/ref/", context.getPackageName()), "primary.prof");
+                    long length = file.length();
+                    int i3 = 0;
+                    if (file.exists() && length > 0) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    File file2 = new File(new File("/data/misc/profiles/cur/0/", context.getPackageName()), "primary.prof");
+                    long length2 = file2.length();
+                    if (file2.exists() && length2 > 0) {
+                        z3 = true;
+                    } else {
+                        z3 = false;
+                    }
+                    try {
+                        long a3 = a(context);
+                        File file3 = new File(context.getFilesDir(), "profileInstalled");
+                        if (file3.exists()) {
+                            try {
+                                a2 = n09.a(file3);
+                            } catch (IOException unused) {
+                                b();
+                                return;
+                            }
+                        } else {
+                            a2 = null;
+                        }
+                        if (a2 != null && a2.c == a3 && (i = a2.b) != 2) {
+                            i3 = i;
+                        } else if (z2) {
+                            i3 = 1;
+                        } else if (z3) {
+                            i3 = 2;
+                        }
+                        if (z && z3 && i3 != 1) {
+                            i3 = 2;
+                        }
+                        if (a2 != null && a2.b == 2 && i3 == 1 && length < a2.d) {
+                            i3 = 3;
+                        }
+                        n09 n09Var = new n09(1, i3, a3, length2);
+                        if (a2 == null || !a2.equals(n09Var)) {
+                            try {
+                                n09Var.b(file3);
+                            } catch (IOException unused2) {
+                            }
+                        }
+                        b();
+                        return;
+                    } catch (PackageManager.NameNotFoundException unused3) {
+                        b();
+                        return;
+                    }
+                }
+                b();
             }
         }
     }

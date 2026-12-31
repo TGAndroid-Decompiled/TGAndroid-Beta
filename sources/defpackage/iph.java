@@ -1,24 +1,22 @@
 package defpackage;
-public enum iph implements zcg {
-    UNKNOWN_FORMAT(0),
-    NV16(1),
-    NV21(2),
-    YV12(3),
-    YUV_420_888(7),
-    JPEG(8),
-    BITMAP(4),
-    CM_SAMPLE_BUFFER_REF(5),
-    UI_IMAGE(6),
-    CV_PIXEL_BUFFER_REF(9);
-    
-    public final byte a;
-
-    iph(int i) {
-        this.a = i;
-    }
+public final class iph implements lw7 {
+    public static final iph a = new Object();
+    public static final hd4 b = new hd4("maxMs", c50.o(emg.i(vvg.class, new qtg(1))));
+    public static final hd4 c = new hd4("minMs", c50.o(emg.i(vvg.class, new qtg(2))));
+    public static final hd4 d = new hd4("avgMs", c50.o(emg.i(vvg.class, new qtg(3))));
+    public static final hd4 e = new hd4("firstQuartileMs", c50.o(emg.i(vvg.class, new qtg(4))));
+    public static final hd4 f = new hd4("medianMs", c50.o(emg.i(vvg.class, new qtg(5))));
+    public static final hd4 g = new hd4("thirdQuartileMs", c50.o(emg.i(vvg.class, new qtg(6))));
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        lgi lgiVar = (lgi) obj;
+        mw7 mw7Var = (mw7) obj2;
+        mw7Var.a(b, lgiVar.a);
+        mw7Var.a(c, lgiVar.b);
+        mw7Var.a(d, lgiVar.c);
+        mw7Var.a(e, lgiVar.d);
+        mw7Var.a(f, lgiVar.e);
+        mw7Var.a(g, lgiVar.f);
     }
 }

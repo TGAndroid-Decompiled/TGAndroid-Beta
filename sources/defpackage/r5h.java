@@ -1,3 +1,4 @@
 package defpackage;
-public final class r5h extends z8f {
+public abstract class r5h {
+    public static final int a = 0;
 }

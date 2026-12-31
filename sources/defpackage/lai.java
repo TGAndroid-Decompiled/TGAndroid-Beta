@@ -1,31 +1,17 @@
 package defpackage;
+public final class lai implements lw7 {
+    public static final lai a = new Object();
 
-import android.content.Context;
-public final class lai implements t9i {
-    public final h96 a;
-    public final c9i b;
-
-    public lai(Context context, c9i c9iVar) {
-        this.b = c9iVar;
-        k71 k71Var = k71.e;
-        h4f.b(context);
-        f4f c = h4f.a().c(k71Var);
-        if (k71.d.contains(new w64("json"))) {
-            new h96(new e4i(c, (byte) 4));
-        }
-        this.a = new h96(new e4i(c, (byte) 5));
+    static {
+        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
     @Override
-    public final void a(cz czVar) {
-        rb0 rb0Var;
-        this.b.getClass();
-        g4f g4fVar = (g4f) this.a.get();
-        if (czVar.b) {
-            rb0Var = rb0.a(czVar.k());
-        } else {
-            rb0Var = new rb0(null, czVar.k(), ww8.b, null);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
         }
-        g4fVar.a(rb0Var, new cze((byte) 10));
+        throw new ClassCastException();
     }
 }

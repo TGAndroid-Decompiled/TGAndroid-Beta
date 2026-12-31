@@ -1,22 +1,17 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
 public abstract class ogd extends TLObject {
-    public int date;
-    public d2c file;
-
-    public static ogd a(InputSerializedData inputSerializedData, int i, boolean z) {
-        pgd pgdVar;
-        if (i != -1802240206) {
-            if (i != 1443858741) {
-                pgdVar = null;
-            } else {
-                pgdVar = new pgd((byte) 1);
-            }
-        } else {
-            pgdVar = new pgd((byte) 0);
-        }
-        return (ogd) TLObject.TLdeserialize("messages.SentEncryptedMessage", pgdVar, inputSerializedData, i, z);
-    }
+    public String beginning;
+    public String email_pattern;
+    public boolean google_signin_allowed;
+    public int length;
+    public int next_phone_login_date;
+    public byte[] nonce;
+    public String pattern;
+    public String prefix;
+    public int reset_available_period;
+    public int reset_pending_date;
+    public String url;
+    public boolean verifiedFirebase;
 }

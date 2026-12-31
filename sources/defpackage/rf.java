@@ -1,17 +1,17 @@
 package defpackage;
 
-import android.view.View;
+import android.app.ApplicationExitInfo;
+import android.system.OsConstants;
+import j$.util.Objects;
 import j$.util.function.Predicate$CC;
-import java.util.Map;
+import java.io.File;
 import java.util.function.Predicate;
 import org.telegram.tgnet.TLObject;
 public final class rf implements Predicate {
     public final byte a;
-    public final long b;
 
-    public rf(byte b, long j) {
+    public rf(byte b) {
         this.a = b;
-        this.b = j;
     }
 
     public final Predicate and(Predicate predicate) {
@@ -31,35 +31,48 @@ public final class rf implements Predicate {
 
     @Override
     public final boolean test(Object obj) {
-        byte b = this.a;
-        long j = this.b;
-        switch (b) {
+        boolean z;
+        boolean z2;
+        switch (this.a) {
             case 0:
-                TLObject tLObject = (TLObject) obj;
-                if (tLObject instanceof k2d) {
-                    if (((k2d) tLObject).id != j) {
-                        return true;
-                    }
-                } else if (tLObject instanceof bxb) {
-                    return true ^ qe2.N((bxb) tLObject);
-                }
-                return false;
+                return !z77.q3(((z77) obj).k);
             case 1:
-                if (((k2d) obj).id == j) {
-                    return true;
-                }
-                return false;
+                return Objects.nonNull((TLObject) obj);
             case 2:
-                if (((k2d) obj).id == j) {
-                    return true;
+                if (((String) obj) == null) {
+                    return false;
                 }
-                return false;
+                return true;
+            case 3:
+                if (((Integer) obj).intValue() == 0) {
+                    return false;
+                }
+                return true;
+            case 4:
+                return ((File) obj).exists();
+            case 5:
+                return !((fwc) obj).auction;
+            case 6:
+                if (((ApplicationExitInfo) obj).getReason() != 6) {
+                    return false;
+                }
+                return true;
             default:
-                Map.Entry entry = (Map.Entry) obj;
-                if (!((View) entry.getKey()).isAttachedToWindow() || !((View) entry.getKey()).isShown() || ((View) entry.getKey()).getWindowVisibility() != 0 || j - ((Long) entry.getValue()).longValue() > 300) {
-                    return true;
+                ApplicationExitInfo applicationExitInfo = (ApplicationExitInfo) obj;
+                if (applicationExitInfo.getReason() == 3 && applicationExitInfo.getDescription() != null && applicationExitInfo.getDescription().contains("OOM")) {
+                    z = true;
+                } else {
+                    z = false;
                 }
-                return false;
+                if (applicationExitInfo.getReason() == 2 && applicationExitInfo.getStatus() == OsConstants.SIGKILL) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                if (!z && !z2) {
+                    return false;
+                }
+                return true;
         }
     }
 }

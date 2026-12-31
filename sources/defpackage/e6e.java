@@ -5,23 +5,24 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class e6e extends TLMethod {
-    public g8c peer;
-    public i5c theme;
+    private int flags;
+    public boolean for_you;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        return zod.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.setChatTheme";
+        return "feed.getSponsoredMessages";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(135398089);
-        this.peer.serializeToStream(outputSerializedData);
-        this.theme.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-2018568492);
+        int flag = TLObject.setFlag(this.flags, 1, this.for_you);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
     }
 }

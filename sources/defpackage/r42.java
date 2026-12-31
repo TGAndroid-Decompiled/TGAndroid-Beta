@@ -1,24 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class r42 extends yb6 {
-    public final y32 r;
+import android.location.Location;
+public final class r42 implements au2 {
+    public final byte a;
+    public final x42 b;
 
-    public r42(y32 y32Var, Context context) {
-        super(context);
-        this.r = y32Var;
+    public r42(x42 x42Var, byte b) {
+        this.a = b;
+        this.b = x42Var;
     }
 
     @Override
-    public final int k(int i, View view) {
-        int k = super.k(i, view);
-        c52 c52Var = (c52) this.r.V;
-        return y69.f(56.0f, c52Var.N.getPaddingTop() - c52Var.d.W.c, k);
-    }
-
-    @Override
-    public final int m(int i) {
-        return super.m(i) << 1;
+    public final void accept(Object obj) {
+        byte b = this.a;
+        x42 x42Var = this.b;
+        switch (b) {
+            case 0:
+                x42Var.h0((p55) obj);
+                return;
+            default:
+                x42Var.o0((Location) obj);
+                return;
+        }
     }
 }

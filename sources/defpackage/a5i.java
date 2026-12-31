@@ -1,13 +1,5 @@
 package defpackage;
-public abstract class a5i {
-    public static byte a(long j) {
-        boolean z;
-        if ((j >> 8) == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        wyh.d(j, "out of range: %s", z);
-        return (byte) j;
-    }
+
+import java.util.RandomAccess;
+public abstract class a5i extends xrh implements h9i, RandomAccess {
 }

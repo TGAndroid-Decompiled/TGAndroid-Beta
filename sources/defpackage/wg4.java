@@ -1,34 +1,33 @@
 package defpackage;
 
-import java.io.FileOutputStream;
-import java.nio.ByteBuffer;
-import java.nio.channels.FileChannel;
-import java.nio.channels.WritableByteChannel;
-public final class wg4 implements WritableByteChannel {
-    public final FileOutputStream a;
-    public final FileChannel b;
+import android.content.DialogInterface;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class wg4 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final EditTextBoldCursor b;
 
-    public wg4(FileOutputStream fileOutputStream) {
-        this.a = fileOutputStream;
-        this.b = fileOutputStream.getChannel();
-    }
-
-    public final void a(long j) {
-        this.b.position(j);
+    public wg4(EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.b = editTextBoldCursor;
     }
 
     @Override
-    public final void close() {
-        this.a.close();
-    }
-
-    @Override
-    public final boolean isOpen() {
-        return this.b.isOpen();
-    }
-
-    @Override
-    public final int write(ByteBuffer byteBuffer) {
-        return this.b.write(byteBuffer);
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        switch (b) {
+            case 0:
+                pm.x1(editTextBoldCursor);
+                return;
+            case 1:
+                pm.x1(editTextBoldCursor);
+                return;
+            case 2:
+                pm.x1(editTextBoldCursor);
+                return;
+            default:
+                pm.x1(editTextBoldCursor);
+                return;
+        }
     }
 }

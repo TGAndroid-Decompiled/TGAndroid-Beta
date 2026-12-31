@@ -2,22 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class fwb extends mub {
-    public boolean new_value;
+public final class fwb extends dwb {
+    public String phone_code_hash;
+    public String phone_number;
 
     @Override
     public final String getName() {
-        return "channelAdminLogEventActionToggleAutotranslation";
+        return "emailVerifyPurposeLoginSetup";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.new_value = inputSerializedData.readBool(z);
+        this.phone_number = inputSerializedData.readString(z);
+        this.phone_code_hash = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-988285058);
-        outputSerializedData.writeBool(this.new_value);
+        outputSerializedData.writeInt32(1128644211);
+        outputSerializedData.writeString(this.phone_number);
+        outputSerializedData.writeString(this.phone_code_hash);
     }
 }

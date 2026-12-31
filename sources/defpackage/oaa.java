@@ -1,104 +1,138 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.SparseIntArray;
+import android.text.style.CharacterStyle;
+import android.view.KeyEvent;
+import java.io.Serializable;
 import java.util.ArrayList;
-public final class oaa extends taa {
-    public final int o3;
-    public final qba p3;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class oaa implements Runnable {
+    public final byte a;
+    public final boolean b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
 
-    public oaa(qba qbaVar, Context context, int i) {
-        super(qbaVar, context);
-        this.p3 = qbaVar;
-        this.o3 = i;
+    public oaa(w34 w34Var, fr4 fr4Var, TLObject tLObject, rzc rzcVar, TLRPC.Document document, boolean z) {
+        this.a = (byte) 8;
+        this.c = w34Var;
+        this.e = fr4Var;
+        this.d = tLObject;
+        this.f = rzcVar;
+        this.h = document;
+        this.b = z;
+    }
+
+    private final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oaa.a():void");
     }
 
     @Override
-    public final void p0(int i) {
-        int i2;
-        qba qbaVar = this.p3;
-        iaa iaaVar = qbaVar.j0;
-        if (i == 0) {
-            qbaVar.B1 = false;
-            if (qbaVar.a != -1 && iaaVar.getVisibility() == 0 && iaaVar.getTranslationY() > (-nm.M(51.0f))) {
-                if (iaaVar.getTranslationY() > (-nm.M(16.0f))) {
-                    i2 = 0;
-                } else {
-                    i2 = 1;
-                }
-                qbaVar.t(i2, 0);
-            }
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oaa.run():void");
     }
 
-    @Override
-    public final void q0(int i) {
-        int i2;
-        j44 j44Var;
-        int min;
-        int i3;
-        int i4;
-        qba qbaVar = this.p3;
-        qbaVar.f();
-        boolean z = false;
-        if (!qbaVar.B1) {
-            int H0 = qbaVar.v0.H0();
-            ArrayList arrayList = qbaVar.H0;
-            SparseIntArray sparseIntArray = qbaVar.A0;
-            if (H0 != -1) {
-                int i5 = 40;
-                if (arrayList.size() <= 40 || qbaVar.G0) {
-                    i5 = arrayList.size() + (qbaVar.R0 ? 1 : 0);
-                }
-                if (H0 > i5 && H0 > qbaVar.M0.size()) {
-                    int i6 = 0;
-                    while (true) {
-                        if (i6 >= sparseIntArray.size()) {
-                            break;
-                        }
-                        int keyAt = sparseIntArray.keyAt(i6);
-                        int valueAt = sparseIntArray.valueAt(i6);
-                        if (valueAt >= 0) {
-                            j44Var = (j44) qbaVar.Q0.get(valueAt);
-                        } else {
-                            j44Var = null;
-                        }
-                        if (j44Var != null) {
-                            boolean z2 = j44Var.h;
-                            ArrayList arrayList2 = j44Var.c;
-                            if (z2) {
-                                min = arrayList2.size();
-                            } else {
-                                min = Math.min(24, arrayList2.size());
-                            }
-                            if (H0 > keyAt && H0 <= keyAt + 1 + min) {
-                                r24 r24Var = qbaVar.h0;
-                                if (r24Var.y != null) {
-                                    i3 = 1;
-                                } else {
-                                    i3 = 0;
-                                }
-                                if (r24Var.H != null && r24Var.e0) {
-                                    i4 = 1;
-                                } else {
-                                    i4 = 0;
-                                }
-                                r24Var.j(i4 + i3 + valueAt, true);
-                            }
-                        }
-                        i6++;
-                    }
-                } else {
-                    qbaVar.h0.j(0, true);
-                }
-            }
-        }
-        qbaVar.B();
-        jaa jaaVar = qbaVar.i0;
-        if (qbaVar.l0.computeVerticalScrollOffset() != 0 || (i2 = this.o3) == 0 || i2 == 12 || i2 == 10 || i2 == 1 || i2 == 11 || i2 == 6) {
-            z = true;
-        }
-        nm.Y3(jaaVar, z, 1.0f, true, true);
-        qbaVar.k();
+    public oaa(qf1 qf1Var, w3e w3eVar, TLObject tLObject, sad sadVar, boolean z, jxb jxbVar) {
+        this.a = (byte) 5;
+        this.c = qf1Var;
+        this.e = w3eVar;
+        this.d = tLObject;
+        this.f = sadVar;
+        this.b = z;
+        this.h = jxbVar;
+    }
+
+    public oaa(wu1 wu1Var, bf bfVar, boolean[] zArr, boolean z, z77 z77Var, edd eddVar) {
+        this.a = (byte) 4;
+        this.f = wu1Var;
+        this.c = bfVar;
+        this.d = zArr;
+        this.b = z;
+        this.e = z77Var;
+        this.h = eddVar;
+    }
+
+    public oaa(wu1 wu1Var, hc2 hc2Var, boolean z, String str, s8d[] s8dVarArr, CharacterStyle characterStyle) {
+        this.a = (byte) 3;
+        this.f = wu1Var;
+        this.c = hc2Var;
+        this.b = z;
+        this.h = str;
+        this.d = s8dVarArr;
+        this.e = characterStyle;
+    }
+
+    public oaa(uv2 uv2Var, boolean z, ArrayList arrayList, HashMap hashMap, HashMap hashMap2, ArrayList arrayList2) {
+        this.a = (byte) 6;
+        this.c = uv2Var;
+        this.b = z;
+        this.d = arrayList;
+        this.e = hashMap;
+        this.f = hashMap2;
+        this.h = arrayList2;
+    }
+
+    public oaa(r13 r13Var, TLObject tLObject, k61 k61Var, boolean z, HashSet hashSet, jxb jxbVar) {
+        this.a = (byte) 7;
+        this.c = r13Var;
+        this.d = tLObject;
+        this.e = k61Var;
+        this.b = z;
+        this.f = hashSet;
+        this.h = jxbVar;
+    }
+
+    public oaa(byte b, Object obj, Object obj2, Object obj3, Object obj4, Object obj5, boolean z) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.f = obj4;
+        this.b = z;
+        this.h = obj5;
+    }
+
+    public oaa(sca scaVar, aa6 aa6Var, boolean z, String str, s8d[] s8dVarArr, CharacterStyle characterStyle) {
+        this.a = (byte) 13;
+        this.c = scaVar;
+        this.d = aa6Var;
+        this.b = z;
+        this.h = str;
+        this.e = s8dVarArr;
+        this.f = characterStyle;
+    }
+
+    public oaa(KeyEvent.Callback callback, jxb jxbVar, Object obj, Object obj2, boolean z, TLObject tLObject, byte b) {
+        this.a = b;
+        this.c = callback;
+        this.e = jxbVar;
+        this.f = obj;
+        this.h = obj2;
+        this.b = z;
+        this.d = tLObject;
+    }
+
+    public oaa(Object obj, Object obj2, Object obj3, Object obj4, Serializable serializable, boolean z, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.f = obj4;
+        this.h = serializable;
+        this.b = z;
+    }
+
+    public oaa(String str, String str2, boolean z, HashSet hashSet, c8 c8Var, wue wueVar) {
+        this.a = (byte) 12;
+        this.h = str;
+        this.c = str2;
+        this.b = z;
+        this.d = hashSet;
+        this.e = c8Var;
+        this.f = wueVar;
     }
 }

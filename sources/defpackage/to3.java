@@ -1,86 +1,108 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.ViewGroup;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public class to3 extends bh9 {
-    public final Context c;
-    public final int d;
-    public final boolean e;
-    public final boolean f;
-    public final ule h;
+import org.telegram.ui.Dictation.DictationAsr;
+public final class to3 implements View.OnClickListener {
+    public final byte a = 1;
+    public final boolean b;
+    public final int c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
 
-    public to3(int i, ule uleVar, Context context, boolean z, boolean z2) {
-        this.e = z;
-        this.c = context;
-        this.d = i;
-        this.f = z2;
-        this.h = uleVar;
+    public to3(k61 k61Var, boolean z, int i, x71 x71Var, Runnable runnable, Context context, wue wueVar) {
+        this.d = k61Var;
+        this.b = z;
+        this.c = i;
+        this.e = x71Var;
+        this.f = runnable;
+        this.h = context;
+        this.n = wueVar;
     }
 
     @Override
-    public final boolean D(ci9 ci9Var) {
-        return true;
-    }
-
-    @Override
-    public final int b() {
-        return zz6.e0(this.d).m1.size();
-    }
-
-    @Override
-    public void t(ci9 ci9Var, int i) {
-        bxb bxbVar;
-        String str;
-        um5 um5Var = (um5) ci9Var.a;
-        int i2 = this.d;
-        mvc mvcVar = (mvc) zz6.e0(i2).m1.get(i);
-        new TLObject();
-        ukc ukcVar = mvcVar.peer;
-        long j = ukcVar.user_id;
-        k2d k2dVar = null;
-        if (j != 0) {
-            k2dVar = mk7.w1(i2).b2(Long.valueOf(mvcVar.peer.user_id));
-            bxbVar = null;
-        } else {
-            long j2 = ukcVar.channel_id;
-            if (j2 != 0) {
-                j = -j2;
-                bxbVar = mk7.w1(i2).O0(Long.valueOf(mvcVar.peer.channel_id));
-            } else {
-                long j3 = ukcVar.chat_id;
-                if (j3 != 0) {
-                    j = -j3;
-                    bxbVar = mk7.w1(i2).O0(Long.valueOf(mvcVar.peer.chat_id));
-                } else {
-                    j = 0;
-                    bxbVar = null;
+    public final void onClick(View view) {
+        boolean z;
+        byte b = this.a;
+        boolean z2 = false;
+        Object obj = this.n;
+        Object obj2 = this.h;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        boolean z3 = this.b;
+        Object obj5 = this.d;
+        switch (b) {
+            case 0:
+                xo3 xo3Var = (xo3) obj5;
+                String str = (String) obj3;
+                String[] strArr = (String[]) obj2;
+                d05 d05Var = (d05) obj;
+                xo3Var.getClass();
+                ArrayList arrayList = new ArrayList();
+                ArrayList arrayList2 = new ArrayList();
+                String M0 = DictationAsr.M0((io3) obj4, str);
+                int length = strArr.length;
+                int i = 0;
+                while (i < length) {
+                    String str2 = strArr[i];
+                    Context context = xo3Var.h;
+                    String S = xo3.S(str2);
+                    if (z3 && str2.equals(M0)) {
+                        z = true;
+                    } else {
+                        z = z2;
+                    }
+                    arrayList.add(new m7(context, S, null, this.c, z));
+                    arrayList2.add(new ov2(xo3Var, str, str2, (byte) 10));
+                    i++;
+                    z2 = false;
                 }
-            }
+                d05Var.h(arrayList, arrayList2);
+                return;
+            default:
+                k61 k61Var = (k61) obj5;
+                x71 x71Var = (x71) obj4;
+                Runnable runnable = (Runnable) obj3;
+                Context context2 = (Context) obj2;
+                wue wueVar = (wue) obj;
+                k61Var.setLoading(true);
+                int i2 = this.c;
+                if (z3) {
+                    nyd nydVar = new nyd();
+                    nydVar.key = y4c.inputPrivacyKeyStatusTimestamp;
+                    nydVar.rules.add(new TLObject());
+                    ConnectionsManager.getInstance(i2).sendRequest(nydVar, new ub5(k61Var, x71Var, runnable, (byte) 16));
+                    return;
+                }
+                ?? tLMethod = new TLMethod();
+                qyb qybVar = uv2.r(i2).b0;
+                tLMethod.settings = qybVar;
+                qyb qybVar2 = qybVar;
+                if (qybVar == null) {
+                    ?? tLObject = new TLObject();
+                    tLMethod.settings = tLObject;
+                    qybVar2 = tLObject;
+                }
+                qybVar2.hide_read_marks = false;
+                ConnectionsManager.getInstance(i2).sendRequest(tLMethod, new zo0(context2, wueVar, k61Var, x71Var, runnable, (byte) 8));
+                return;
         }
-        um5Var.setTag(Long.valueOf(j));
-        if (k2dVar != null) {
-            str = faf.k(k2dVar, true);
-        } else if (bxbVar != null) {
-            if (bxbVar.monoforum) {
-                str = lt4.i(i2, bxbVar, false);
-            } else {
-                str = bxbVar.title;
-            }
-        } else {
-            str = "";
-        }
-        um5Var.a(j, true, str);
     }
 
-    @Override
-    public final ci9 x(ViewGroup viewGroup, int i) {
-        um5 um5Var = new um5(this.h, this.c, this.e);
-        if (this.f && !um5Var.y) {
-            um5Var.y = true;
-            ex7.f(um5Var.h).h(um5Var, ex7.o3, new fn3(um5Var, (byte) 18));
-        }
-        um5Var.setLayoutParams(new oh9(nm.M(80.0f), nm.M(86.0f)));
-        return new ci9(um5Var);
+    public to3(xo3 xo3Var, io3 io3Var, String str, String[] strArr, int i, boolean z, d05 d05Var) {
+        this.d = xo3Var;
+        this.e = io3Var;
+        this.f = str;
+        this.h = strArr;
+        this.c = i;
+        this.b = z;
+        this.n = d05Var;
     }
 }

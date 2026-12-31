@@ -1,55 +1,26 @@
 package defpackage;
-public final class y16 extends x1 {
-    public final x16 a = new rq6();
-    public final StringBuilder b = new StringBuilder();
-    public final int c;
 
-    public y16(int i) {
-        this.c = i;
+import android.content.Context;
+public final class y16 extends fz3 {
+    public final j26 C1;
+
+    public y16(j26 j26Var, Context context, k16 k16Var) {
+        super(k16Var, context, false, false);
+        this.C1 = j26Var;
     }
 
     @Override
-    public final void a(CharSequence charSequence) {
-        StringBuilder sb = this.b;
-        sb.append(charSequence);
-        sb.append('\n');
-    }
-
-    @Override
-    public final void d() {
-        this.a.g = this.b.toString();
-    }
-
-    @Override
-    public final im0 e() {
-        return this.a;
-    }
-
-    @Override
-    public final lm2 h(ct3 ct3Var) {
-        int i;
-        int i2 = ct3Var.e;
-        String str = ct3Var.a;
-        int length = str.length();
-        if (ct3Var.g < 4) {
-            int i3 = i2;
-            while (true) {
-                if (i3 < length) {
-                    if ('$' != str.charAt(i3)) {
-                        i = i3 - i2;
-                        break;
-                    }
-                    i3++;
-                } else {
-                    i = length - i2;
-                    break;
-                }
+    public final boolean z0(Integer num) {
+        if (num.intValue() == 6) {
+            hd1 hd1Var = this.C1.E1;
+            if (hd1Var != null && hd1Var.c()) {
+                return true;
             }
-            int i4 = this.c;
-            if (i == i4 && cyh.b(' ', str, i2 + i4, length) == length) {
-                return new lm2(-1, -1, true);
-            }
+            return false;
+        } else if (num.intValue() == 2) {
+            return true;
+        } else {
+            return false;
         }
-        return lm2.a(ct3Var.b);
     }
 }

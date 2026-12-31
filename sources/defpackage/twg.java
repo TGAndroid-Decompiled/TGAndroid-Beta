@@ -1,17 +1,45 @@
 package defpackage;
-public final class twg implements s08 {
-    public static final twg a = new Object();
+
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+public abstract class twg {
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
 
     static {
-        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)));
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length >= 0) {
+                if ((0 - 0) + length <= Integer.MAX_VALUE) {
+                    return;
+                }
+                throw jyg.a();
+            }
+            throw new IOException("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+        } catch (jyg e) {
+            throw new IllegalArgumentException(e);
+        }
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
+    public static kwg a(Object obj, Object obj2) {
+        kwg kwgVar = (kwg) ((ymg) obj);
+        iwg iwgVar = (iwg) kwgVar.a(5);
+        iwgVar.a(kwgVar);
+        ymg ymgVar = (ymg) obj2;
+        if (iwgVar.a.getClass().isInstance(ymgVar)) {
+            iwgVar.a((kwg) ymgVar);
+            return iwgVar.c();
         }
-        throw new ClassCastException();
+        qf6.j("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
+    }
+
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 }

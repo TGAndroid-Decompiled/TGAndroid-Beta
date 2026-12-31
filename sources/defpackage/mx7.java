@@ -1,75 +1,106 @@
 package defpackage;
 
-import android.app.Notification;
+import android.util.Log;
 import java.util.ArrayList;
-public final class mx7 extends ay7 {
-    public final byte e;
-    public Object f;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+public final class mx7 extends n26 implements hu4 {
+    public final byte b;
+    public final tx7 c;
 
-    public mx7(byte b) {
-        this.e = b;
+    public mx7(tx7 tx7Var, byte b) {
+        super(1);
+        this.b = b;
+        this.c = tx7Var;
+    }
+
+    @Override
+    public final Object invoke(Object obj) {
+        Object obj2;
+        byte b = this.b;
+        fgf fgfVar = fgf.a;
+        tx7 tx7Var = this.c;
+        Object obj3 = null;
         switch (b) {
-            case 1:
-                this.f = new ArrayList();
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void b(i51 i51Var) {
-        switch (this.e) {
             case 0:
-                Notification.BigTextStyle bigText = new Notification.BigTextStyle((Notification.Builder) i51Var.c).setBigContentTitle(this.b).bigText((CharSequence) this.f);
-                if (this.d) {
-                    bigText.setSummaryText(this.c);
-                    return;
+                ((af0) obj).getClass();
+                wt wtVar = tx7Var.b;
+                ListIterator listIterator = wtVar.listIterator(wtVar.c);
+                while (true) {
+                    if (listIterator.hasPrevious()) {
+                        Object previous = listIterator.previous();
+                        if (((gs4) previous).a) {
+                            obj3 = previous;
+                        }
+                    }
                 }
-                return;
+                gs4 gs4Var = (gs4) obj3;
+                tx7Var.c = gs4Var;
+                if (gs4Var != null) {
+                    os4 os4Var = gs4Var.d;
+                    if (os4.K(3)) {
+                        Log.d("FragmentManager", "handleOnBackStarted. PREDICTIVE_BACK = true fragment manager " + os4Var);
+                    }
+                    os4Var.x();
+                    os4Var.y(new ns4(os4Var), false);
+                }
+                return fgfVar;
             default:
-                Notification.InboxStyle bigContentTitle = new Notification.InboxStyle((Notification.Builder) i51Var.c).setBigContentTitle(this.b);
-                if (this.d) {
-                    bigContentTitle.setSummaryText(this.c);
+                af0 af0Var = (af0) obj;
+                af0Var.getClass();
+                gs4 gs4Var2 = tx7Var.c;
+                if (gs4Var2 == null) {
+                    wt wtVar2 = tx7Var.b;
+                    ListIterator listIterator2 = wtVar2.listIterator(wtVar2.c);
+                    while (true) {
+                        if (listIterator2.hasPrevious()) {
+                            obj2 = listIterator2.previous();
+                            if (((gs4) obj2).a) {
+                            }
+                        } else {
+                            obj2 = null;
+                        }
+                    }
+                    gs4Var2 = (gs4) obj2;
                 }
-                ArrayList arrayList = (ArrayList) this.f;
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    bigContentTitle.addLine((CharSequence) obj);
+                if (gs4Var2 != null) {
+                    os4 os4Var2 = gs4Var2.d;
+                    if (os4.K(2)) {
+                        Log.v("FragmentManager", "handleOnBackProgressed. PREDICTIVE_BACK = true fragment manager " + os4Var2);
+                    }
+                    if (os4Var2.h != null) {
+                        Iterator it = os4Var2.f(0, 1, new ArrayList(Collections.singletonList(os4Var2.h))).iterator();
+                        while (it.hasNext()) {
+                            xd3 xd3Var = (xd3) it.next();
+                            xd3Var.getClass();
+                            if (os4.K(2)) {
+                                Log.v("FragmentManager", "SpecialEffectsController: Processing Progress " + af0Var.c);
+                            }
+                            ArrayList arrayList = xd3Var.c;
+                            ArrayList arrayList2 = new ArrayList();
+                            int size = arrayList.size();
+                            int i = 0;
+                            while (i < size) {
+                                Object obj4 = arrayList.get(i);
+                                i++;
+                                ((ura) obj4).getClass();
+                                fm2.d(null, arrayList2);
+                            }
+                            List k = zl2.k(zl2.m(arrayList2));
+                            int size2 = k.size();
+                            for (int i2 = 0; i2 < size2; i2++) {
+                                ((tra) k.get(i2)).b(af0Var, xd3Var.a);
+                            }
+                        }
+                        Iterator it2 = os4Var2.n.iterator();
+                        if (it2.hasNext()) {
+                            throw zo6.l(it2);
+                        }
+                    }
                 }
-                return;
+                return fgfVar;
         }
-    }
-
-    @Override
-    public final String c() {
-        switch (this.e) {
-            case 0:
-                return "androidx.core.app.NotificationCompat$BigTextStyle";
-            default:
-                return "androidx.core.app.NotificationCompat$InboxStyle";
-        }
-    }
-
-    public final void d(String str) {
-        if (str != null) {
-            ((ArrayList) this.f).add(rx7.c(str));
-        }
-    }
-
-    public final void e(String str) {
-        this.f = rx7.c(str);
-    }
-
-    public final void f(String str) {
-        this.b = rx7.c(str);
-    }
-
-    public final void g(String str) {
-        this.c = rx7.c(str);
-        this.d = true;
     }
 }

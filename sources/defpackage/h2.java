@@ -6,7 +6,7 @@ public final class h2 {
     public final RuntimeException b;
 
     static {
-        if (t2.d) {
+        if (u2.f) {
             d = null;
             c = null;
             return;

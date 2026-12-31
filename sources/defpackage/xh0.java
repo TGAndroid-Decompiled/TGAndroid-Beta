@@ -1,150 +1,233 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.DataSettingsActivity;
-import org.telegram.ui.FiltersSetupActivity;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.NotificationsCustomSettingsActivity;
-import org.telegram.ui.NotificationsSettingsActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ProxyListActivity;
-import org.telegram.ui.StickersActivity;
-import org.telegram.ui.ThemeActivity;
-import org.telegram.ui.WallpapersListActivity;
-public final class xh0 implements Runnable {
-    public final byte a;
-    public final e b;
+import android.os.Build;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
+public final class xh0 {
+    public final j35 a;
+    public final g45 b;
+    public final en0 c;
+    public final en0 d;
+    public final en0 e;
+    public final h45 f;
+    public final en0 g;
+    public final y25 h;
+    public final k45 i;
+    public final k45 j;
+    public Runnable k;
+    public final b45 l;
+    public boolean m;
+    public FrameLayout n;
+    public ViewGroup o;
+    public hm5 p;
 
-    public xh0(e eVar, byte b) {
-        this.a = b;
-        this.b = eVar;
+    public xh0(j35 j35Var, g35 g35Var) {
+        this.a = j35Var;
+        j35Var.a = new uf0(this, (byte) 2);
+        g45 g45Var = new g45();
+        this.b = g45Var;
+        g45Var.a(g35Var.h());
+        j35Var.G.add(new h35(g45Var, g35Var));
+        this.d = new en0(g45Var, g45Var, g45Var);
+        if (Build.VERSION.SDK_INT >= 31) {
+            y25 y25Var = new y25();
+            this.h = y25Var;
+            k45 k45Var = new k45(g45Var);
+            k45Var.f = g45Var;
+            k45Var.h = y25Var.d(2);
+            this.i = k45Var;
+            k45 k45Var2 = new k45(g45Var);
+            this.j = k45Var2;
+            k45Var2.f = g45Var;
+            k45Var2.h = y25Var.d(3);
+            en0 en0Var = new en0(k45Var, k45Var2, g45Var);
+            this.c = en0Var;
+            en0Var.j = j35Var;
+            en0Var.k = true;
+            h45 h45Var = new h45(k45Var, k45Var2);
+            this.f = h45Var;
+            en0 en0Var2 = new en0(k45Var2, k45Var2, g45Var);
+            this.g = en0Var2;
+            en0Var2.j = j35Var;
+            en0 en0Var3 = new en0(h45Var, k45Var2, g45Var);
+            this.e = en0Var3;
+            en0Var3.j = j35Var;
+            en0Var3.k = true;
+            this.l = y25Var.d(1);
+            return;
+        }
+        this.l = i45.a;
+        this.h = null;
+        this.i = null;
+        this.j = null;
+        en0 en0Var4 = new en0(g45Var, g45Var, g45Var);
+        this.c = en0Var4;
+        en0Var4.j = j35Var;
+        this.f = null;
+        this.e = en0Var4;
+        this.g = en0Var4;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                eVar.closeOpenMenuOverlay(true);
-                return;
-            case 1:
-                float f = ChatActivityEnterView.s9;
-                if (eVar != 0) {
-                    new dv8(eVar, 11, false).show();
-                    return;
-                } else if (eVar.getContext() instanceof LaunchActivity) {
-                    ((LaunchActivity) eVar.getContext()).u0(new PremiumPreviewFragment(0, null));
-                    return;
-                } else {
-                    return;
-                }
-            case 2:
-                eVar.presentFragment(new StickersActivity(0, null));
-                return;
-            case 3:
-                eVar.presentFragment(new wrf());
-                return;
-            case 4:
-                ?? obj = new Object();
-                obj.a = true;
-                eVar.showAsSheet(new PremiumPreviewFragment(0, "effect"), obj);
-                return;
-            case 5:
-                ThemeActivity themeActivity = new ThemeActivity(0);
-                themeActivity.b1 = true;
-                eVar.presentFragment(themeActivity);
-                return;
-            case 6:
-                if (eVar instanceof PremiumPreviewFragment) {
-                    PremiumPreviewFragment premiumPreviewFragment = (PremiumPreviewFragment) eVar;
-                    premiumPreviewFragment.t0 = true;
-                    premiumPreviewFragment.getMediaDataController().V0(false);
-                    premiumPreviewFragment.a.E0(0);
-                } else {
-                    PremiumPreviewFragment premiumPreviewFragment2 = new PremiumPreviewFragment(0, null);
-                    premiumPreviewFragment2.t0 = true;
-                    if (eVar != 0) {
-                        eVar.presentFragment(premiumPreviewFragment2);
-                    } else {
-                        e T = LaunchActivity.T();
-                        if (T != null) {
-                            T.presentFragment(premiumPreviewFragment2);
-                        }
-                    }
-                }
-                if (eVar != 0 && (eVar.getParentActivity() instanceof LaunchActivity)) {
-                    try {
-                        eVar.getFragmentView().performHapticFeedback(3, 2);
-                    } catch (Exception unused) {
-                    }
-                    ((LaunchActivity) eVar.getParentActivity()).z0.c(false);
-                    return;
-                }
-                return;
-            case 7:
-                eVar.presentFragment(new DataSettingsActivity());
-                return;
-            case 8:
-                eVar.presentFragment(new DataSettingsActivity());
-                return;
-            case 9:
-                eVar.presentFragment(new DataSettingsActivity());
-                return;
-            case 10:
-                eVar.presentFragment(new DataSettingsActivity());
-                return;
-            case 11:
-                eVar.presentFragment(new NotificationsCustomSettingsActivity(0, new ArrayList(), null, true));
-                return;
-            case 12:
-                eVar.presentFragment(new ProxyListActivity());
-                return;
-            case 13:
-                eVar.presentFragment(new DataSettingsActivity());
-                return;
-            case 14:
-                eVar.presentFragment(new DataSettingsActivity());
-                return;
-            case 15:
-                eVar.presentFragment(new DataSettingsActivity());
-                return;
-            case 16:
-                eVar.presentFragment(new DataSettingsActivity());
-                return;
-            case 17:
-                eVar.presentFragment(new FiltersSetupActivity());
-                return;
-            case 18:
-                eVar.presentFragment(new DataSettingsActivity());
-                return;
-            case 19:
-            case 20:
-            case 25:
-            default:
-                mob.t(0, eVar);
-                return;
-            case 21:
-                eVar.presentFragment(new WallpapersListActivity(0));
-                return;
-            case 22:
-                eVar.presentFragment(new WallpapersListActivity(1));
-                return;
-            case 23:
-                eVar.presentFragment(new NotificationsCustomSettingsActivity(2, new ArrayList(), null, true));
-                return;
-            case 24:
-                eVar.presentFragment(new WallpapersListActivity(0));
-                return;
-            case 26:
-            case 27:
-                mob.t(3, eVar);
-                return;
-            case 28:
-                eVar.presentFragment(new NotificationsSettingsActivity());
-                return;
+    public static p35 a(j35 j35Var, b45 b45Var, g45 g45Var, View view) {
+        p35 p35Var = new p35(b45Var);
+        q35 q35Var = new q35(pm.M(32.0f));
+        q35 q35Var2 = new q35(pm.M(56.0f));
+        q35 q35Var3 = new q35(pm.M(48.0f));
+        if (p35Var.y != 1) {
+            p35Var.y = 1;
+            p35Var.w = true;
+            p35Var.x = true;
+            p35Var.invalidateSelf();
+        }
+        p35Var.K = g45Var;
+        p35Var.w = true;
+        p35Var.updateColors();
+        p35Var.invalidateSelf();
+        p35Var.M = (short) 160;
+        g45 g45Var2 = p35Var.K;
+        if (g45Var2 != null) {
+            p35Var.L = ave.q1(0.627451f, g45Var2.b);
+        }
+        p35Var.w = true;
+        p35Var.invalidateSelf();
+        p35Var.H = q35Var;
+        p35Var.w = true;
+        p35Var.invalidateSelf();
+        p35Var.I = q35Var2;
+        p35Var.w = true;
+        p35Var.invalidateSelf();
+        p35Var.O = (short) 210;
+        g45 g45Var3 = p35Var.K;
+        if (g45Var3 != null) {
+            p35Var.N = ave.q1(0.8235294f, g45Var3.b);
+        }
+        p35Var.x = true;
+        p35Var.invalidateSelf();
+        p35Var.J = q35Var3;
+        p35Var.x = true;
+        p35Var.invalidateSelf();
+        j35Var.c.add(new i35(view, p35Var));
+        return p35Var;
+    }
+
+    public static p35 c(j35 j35Var, b45 b45Var, g45 g45Var, View view, int i, int i2, int i3) {
+        p35 p35Var = new p35(b45Var);
+        if (p35Var.y != 4) {
+            p35Var.y = 4;
+            p35Var.w = true;
+            p35Var.x = true;
+            p35Var.invalidateSelf();
+        }
+        p35Var.K = g45Var;
+        p35Var.w = true;
+        p35Var.updateColors();
+        p35Var.invalidateSelf();
+        p35Var.M = (short) 160;
+        g45 g45Var2 = p35Var.K;
+        if (g45Var2 != null) {
+            p35Var.L = ave.q1(0.627451f, g45Var2.b);
+        }
+        p35Var.w = true;
+        p35Var.invalidateSelf();
+        p35Var.H = new q35(i);
+        p35Var.w = true;
+        p35Var.invalidateSelf();
+        p35Var.I = new q35(i2);
+        p35Var.w = true;
+        p35Var.invalidateSelf();
+        p35Var.O = (short) 210;
+        g45 g45Var3 = p35Var.K;
+        if (g45Var3 != null) {
+            p35Var.N = ave.q1(0.8235294f, g45Var3.b);
+        }
+        p35Var.x = true;
+        p35Var.invalidateSelf();
+        p35Var.J = new q35(i3);
+        p35Var.x = true;
+        p35Var.invalidateSelf();
+        j35Var.c.add(new i35(view, p35Var));
+        return p35Var;
+    }
+
+    public static int g(int i) {
+        return Math.max(pm.M(8.0f), pm.M(48.0f) - i);
+    }
+
+    public static int h(int i) {
+        int currentActionBarHeight = a.getCurrentActionBarHeight();
+        return pm.M(7.0f) + ((i + currentActionBarHeight) - ((currentActionBarHeight - pm.M(46.0f)) / 2));
+    }
+
+    public static void i(ViewGroup viewGroup, int i, int i2, int i3, int i4) {
+        int i5 = -g(i);
+        int i6 = -g(i2);
+        pm.A3(viewGroup, 0, i5, 0, i6);
+        viewGroup.setPadding(0, (i + i3) - i5, 0, (i2 + i4) - i6);
+    }
+
+    public final p35 b(View view) {
+        return a(this.a, this.l, this.b, view);
+    }
+
+    public final p35 d(View view) {
+        return c(this.a, this.l, this.b, view, pm.M(28.0f), pm.M(40.0f), pm.M(30.0f));
+    }
+
+    public final k45 e() {
+        if (j35.f().a) {
+            return this.j;
+        }
+        return null;
+    }
+
+    public final k45 f() {
+        if (j35.f().a) {
+            return this.i;
+        }
+        return null;
+    }
+
+    public final void j(FrameLayout frameLayout, rb9 rb9Var, View view, wue wueVar) {
+        this.n = frameLayout;
+        this.o = rb9Var;
+        rb9Var.setCaptureSectionsDecoratorAllowed(true);
+        this.p = new wh0(rb9Var, frameLayout, (byte) 1);
+        this.a.b(rb9Var);
+        rb9Var.setClipToPadding(false);
+        l(frameLayout, view, wueVar);
+    }
+
+    public final void k(FrameLayout frameLayout, View view, wue wueVar) {
+        this.n = frameLayout;
+        this.o = null;
+        l(frameLayout, view, wueVar);
+    }
+
+    public final void l(FrameLayout frameLayout, View view, wue wueVar) {
+        if (view != null) {
+            pm.F2(view);
+            frameLayout.addView(view, g2i.e(-1, -2, 48));
+            boolean z = view instanceof poa;
+            en0 en0Var = this.c;
+            if (z) {
+                poa poaVar = (poa) view;
+                poaVar.setExtraHeight(pm.M(6.0f));
+                hn0 m = u3h.m(wueVar);
+                poaVar.d0 = en0Var;
+                poaVar.e0 = m;
+                poaVar.C();
+                poaVar.E0 = this.e;
+                poaVar.F0 = this.f;
+            } else if (view instanceof a) {
+                a aVar = (a) view;
+                aVar.setAddToContainer(false);
+                aVar.setCenterTitleAndGlass(true);
+                aVar.setExtraHeight(pm.M(6.0f));
+                aVar.X0 = true;
+                aVar.U(en0Var, u3h.m(wueVar), false);
+            }
         }
     }
 }

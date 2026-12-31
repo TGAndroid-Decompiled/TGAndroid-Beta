@@ -1,24 +1,39 @@
 package defpackage;
-public enum ose extends wue {
-    public ose() {
-        super("ScriptDataLessthanSign", 16);
+
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+public class ose extends MetricAffectingSpan {
+    public final TextPaint a;
+    public final String b;
+
+    public ose(TextPaint textPaint, String str) {
+        this.a = textPaint;
+        this.b = str;
     }
 
     @Override
-    public final void c(gse gseVar, yl1 yl1Var) {
-        char d = yl1Var.d();
-        if (d != '!') {
-            if (d != '/') {
-                gseVar.h("<");
-                yl1Var.q();
-                gseVar.c = wue.f;
-                return;
-            }
-            gseVar.e();
-            gseVar.c = wue.K;
-            return;
+    public final void updateDrawState(TextPaint textPaint) {
+        TextPaint textPaint2 = this.a;
+        if (textPaint2 != null) {
+            textPaint.setColor(textPaint2.getColor());
+            textPaint.setTypeface(textPaint2.getTypeface());
+            textPaint.setFlags(textPaint2.getFlags());
+            textPaint.setTextSize(textPaint2.getTextSize());
+            textPaint.baselineShift = textPaint2.baselineShift;
+            textPaint.bgColor = textPaint2.bgColor;
         }
-        gseVar.h("<!");
-        gseVar.c = wue.M;
+    }
+
+    @Override
+    public final void updateMeasureState(TextPaint textPaint) {
+        TextPaint textPaint2 = this.a;
+        if (textPaint2 != null) {
+            textPaint.setColor(textPaint2.getColor());
+            textPaint.setTypeface(textPaint2.getTypeface());
+            textPaint.setFlags(textPaint2.getFlags());
+            textPaint.setTextSize(textPaint2.getTextSize());
+            textPaint.baselineShift = textPaint2.baselineShift;
+            textPaint.bgColor = textPaint2.bgColor;
+        }
     }
 }

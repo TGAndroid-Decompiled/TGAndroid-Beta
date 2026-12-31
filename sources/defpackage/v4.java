@@ -1,412 +1,371 @@
 package defpackage;
 
-import android.graphics.Rect;
+import android.app.ActivityManager;
+import android.app.Application;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ShortcutInfo;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.media.AudioDeviceInfo;
+import android.media.AudioManager;
+import android.media.AudioProfile;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
 import android.os.Build;
 import android.os.Bundle;
-import android.text.SpannableString;
-import android.text.TextUtils;
+import android.os.Process;
+import android.provider.Settings;
+import android.telephony.TelephonyManager;
 import android.view.accessibility.AccessibilityNodeInfo;
+import android.window.OnBackInvokedDispatcher;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
-public final class v4 {
-    public static int c;
-    public final AccessibilityNodeInfo a;
-    public int b = -1;
-
-    public v4(AccessibilityNodeInfo accessibilityNodeInfo) {
-        this.a = accessibilityNodeInfo;
-    }
-
-    public static String e(int i) {
-        if (i != 1) {
-            if (i != 2) {
-                switch (i) {
-                    case 4:
-                        return "ACTION_SELECT";
-                    case 8:
-                        return "ACTION_CLEAR_SELECTION";
-                    case 16:
-                        return "ACTION_CLICK";
-                    case 32:
-                        return "ACTION_LONG_CLICK";
-                    case 64:
-                        return "ACTION_ACCESSIBILITY_FOCUS";
-                    case 128:
-                        return "ACTION_CLEAR_ACCESSIBILITY_FOCUS";
-                    case 256:
-                        return "ACTION_NEXT_AT_MOVEMENT_GRANULARITY";
-                    case 512:
-                        return "ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY";
-                    case 1024:
-                        return "ACTION_NEXT_HTML_ELEMENT";
-                    case 2048:
-                        return "ACTION_PREVIOUS_HTML_ELEMENT";
-                    case 4096:
-                        return "ACTION_SCROLL_FORWARD";
-                    case 8192:
-                        return "ACTION_SCROLL_BACKWARD";
-                    case 16384:
-                        return "ACTION_COPY";
-                    case 32768:
-                        return "ACTION_PASTE";
-                    case 65536:
-                        return "ACTION_CUT";
-                    case 131072:
-                        return "ACTION_SET_SELECTION";
-                    case 262144:
-                        return "ACTION_EXPAND";
-                    case 524288:
-                        return "ACTION_COLLAPSE";
-                    case 2097152:
-                        return "ACTION_SET_TEXT";
-                    case 16908354:
-                        return "ACTION_MOVE_WINDOW";
-                    case 16908382:
-                        return "ACTION_SCROLL_IN_DIRECTION";
-                    default:
-                        switch (i) {
-                            case 16908342:
-                                return "ACTION_SHOW_ON_SCREEN";
-                            case 16908343:
-                                return "ACTION_SCROLL_TO_POSITION";
-                            case 16908344:
-                                return "ACTION_SCROLL_UP";
-                            case 16908345:
-                                return "ACTION_SCROLL_LEFT";
-                            case 16908346:
-                                return "ACTION_SCROLL_DOWN";
-                            case 16908347:
-                                return "ACTION_SCROLL_RIGHT";
-                            case 16908348:
-                                return "ACTION_CONTEXT_CLICK";
-                            case 16908349:
-                                return "ACTION_SET_PROGRESS";
-                            default:
-                                switch (i) {
-                                    case 16908356:
-                                        return "ACTION_SHOW_TOOLTIP";
-                                    case 16908357:
-                                        return "ACTION_HIDE_TOOLTIP";
-                                    case 16908358:
-                                        return "ACTION_PAGE_UP";
-                                    case 16908359:
-                                        return "ACTION_PAGE_DOWN";
-                                    case 16908360:
-                                        return "ACTION_PAGE_LEFT";
-                                    case 16908361:
-                                        return "ACTION_PAGE_RIGHT";
-                                    case 16908362:
-                                        return "ACTION_PRESS_AND_HOLD";
-                                    default:
-                                        switch (i) {
-                                            case 16908372:
-                                                return "ACTION_IME_ENTER";
-                                            case 16908373:
-                                                return "ACTION_DRAG_START";
-                                            case 16908374:
-                                                return "ACTION_DRAG_DROP";
-                                            case 16908375:
-                                                return "ACTION_DRAG_CANCEL";
-                                            default:
-                                                return "ACTION_UNKNOWN";
-                                        }
-                                }
-                        }
+import java.util.Map;
+import java.util.Set;
+import org.telegram.tgnet.TLObject;
+public abstract class v4 {
+    public static void a(l6c l6cVar, ArrayList arrayList, boolean z, int i) {
+        boolean z2;
+        int size = arrayList.size();
+        k6c k6cVar = null;
+        boolean z3 = false;
+        k6c k6cVar2 = null;
+        k6c k6cVar3 = null;
+        int i2 = 0;
+        int i3 = 0;
+        int i4 = 0;
+        while (i4 < size) {
+            Object obj = arrayList.get(i4);
+            i4++;
+            k6c k6cVar4 = (k6c) obj;
+            if ((k6cVar4.flags & 1) != 0) {
+                i2++;
+                if (k6cVar4.subscription_id == i) {
+                    k6cVar3 = k6cVar4;
                 }
             }
-            return "ACTION_CLEAR_FOCUS";
+            if (k6cVar4.number_readable) {
+                i3++;
+            }
+            if (k6cVar4.number_matches && (k6cVar2 == null || k6cVar4 == k6cVar3)) {
+                k6cVar2 = k6cVar4;
+            }
         }
-        return "ACTION_FOCUS";
-    }
-
-    public final void a(int i) {
-        this.a.addAction(i);
-    }
-
-    public final void b(s4 s4Var) {
-        this.a.addAction((AccessibilityNodeInfo.AccessibilityAction) s4Var.a);
-    }
-
-    public final ArrayList c(String str) {
-        AccessibilityNodeInfo accessibilityNodeInfo = this.a;
-        ArrayList<Integer> integerArrayList = accessibilityNodeInfo.getExtras().getIntegerArrayList(str);
-        if (integerArrayList == null) {
-            ArrayList<Integer> arrayList = new ArrayList<>();
-            accessibilityNodeInfo.getExtras().putIntegerArrayList(str, arrayList);
-            return arrayList;
+        if (!z) {
+            l6cVar.status = bwc.simMatchStatusNoPermission;
+            if (i > 0) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            if (k6cVar3 != null) {
+                l6cVar.matched_subscription_id = k6cVar3.subscription_id;
+                l6cVar.flags |= 2;
+            } else if (!z2) {
+                if (arrayList.size() == 1 && i2 == 1) {
+                    l6cVar.matched_subscription_id = ((k6c) arrayList.get(0)).subscription_id;
+                    l6cVar.flags |= 2;
+                } else if (arrayList.size() > 1) {
+                    l6cVar.ambiguous = true;
+                }
+            }
+        } else if (k6cVar2 != null) {
+            l6cVar.status = bwc.simMatchStatusMatched;
+            l6cVar.matched_subscription_id = k6cVar2.subscription_id;
+            l6cVar.flags |= 2;
+        } else if (i3 == arrayList.size()) {
+            l6cVar.status = bwc.simMatchStatusNumberMismatch;
+            if (k6cVar3 != null) {
+                l6cVar.matched_subscription_id = k6cVar3.subscription_id;
+                l6cVar.flags |= 2;
+            }
+        } else {
+            l6cVar.status = bwc.simMatchStatusNoNumberOnSim;
+            if (k6cVar3 != null && !k6cVar3.number_readable) {
+                l6cVar.matched_subscription_id = k6cVar3.subscription_id;
+                l6cVar.flags |= 2;
+            } else if (i <= 0) {
+                int size2 = arrayList.size();
+                int i5 = 0;
+                int i6 = 0;
+                while (i6 < size2) {
+                    Object obj2 = arrayList.get(i6);
+                    i6++;
+                    k6c k6cVar5 = (k6c) obj2;
+                    if (!k6cVar5.number_readable) {
+                        i5++;
+                        k6cVar = k6cVar5;
+                    }
+                }
+                if (i5 == 1 && (k6cVar.flags & 1) != 0) {
+                    l6cVar.matched_subscription_id = k6cVar.subscription_id;
+                    l6cVar.flags |= 2;
+                    return;
+                }
+                if (i5 > 1) {
+                    z3 = true;
+                }
+                l6cVar.ambiguous = z3;
+            }
         }
-        return integerArrayList;
     }
 
-    public final ArrayList d() {
-        List<AccessibilityNodeInfo.AccessibilityAction> actionList = this.a.getActionList();
+    public static Paint b(Bitmap bitmap) {
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
+        if (Build.VERSION.SDK_INT >= 33) {
+            bitmapShader.setFilterMode(2);
+        }
+        Paint paint = new Paint(1);
+        paint.setShader(bitmapShader);
+        paint.setFilterBitmap(true);
+        return paint;
+    }
+
+    public static void c(Canvas canvas, mo6 mo6Var, int i, Paint paint) {
+        canvas.drawVertices(Canvas.VertexMode.TRIANGLES, i << 3, (float[]) mo6Var.c, 0, (float[]) mo6Var.d, 0, (int[]) mo6Var.f, 0, (short[]) mo6Var.e, 0, i * 6, paint);
+    }
+
+    public static ArrayList d(Context context) {
+        ActivityManager activityManager;
+        List<ActivityManager.RunningAppProcessInfo> list;
+        context.getClass();
+        int i = context.getApplicationInfo().uid;
+        String str = context.getApplicationInfo().processName;
+        Object systemService = context.getSystemService("activity");
+        if (systemService instanceof ActivityManager) {
+            activityManager = (ActivityManager) systemService;
+        } else {
+            activityManager = null;
+        }
+        if (activityManager == null || (list = activityManager.getRunningAppProcesses()) == null) {
+            list = f44.a;
+        }
         ArrayList arrayList = new ArrayList();
-        int size = actionList.size();
-        for (int i = 0; i < size; i++) {
-            arrayList.add(new s4(actionList.get(i), 0, null, null, null));
+        for (Object obj : list) {
+            if (obj != null) {
+                arrayList.add(obj);
+            }
         }
-        return arrayList;
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i2 = 0;
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj2 = arrayList.get(i3);
+            i3++;
+            if (((ActivityManager.RunningAppProcessInfo) obj2).uid == i) {
+                arrayList2.add(obj2);
+            }
+        }
+        ArrayList arrayList3 = new ArrayList(bm2.c(arrayList2, 10));
+        int size2 = arrayList2.size();
+        while (i2 < size2) {
+            Object obj3 = arrayList2.get(i2);
+            i2++;
+            ActivityManager.RunningAppProcessInfo runningAppProcessInfo = (ActivityManager.RunningAppProcessInfo) obj3;
+            String str2 = runningAppProcessInfo.processName;
+            str2.getClass();
+            arrayList3.add(new pt8(runningAppProcessInfo.pid, runningAppProcessInfo.importance, str2, lv5.a(runningAppProcessInfo.processName, str)));
+        }
+        return arrayList3;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && (obj instanceof v4)) {
-            v4 v4Var = (v4) obj;
-            AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
-            AccessibilityNodeInfo accessibilityNodeInfo2 = this.a;
-            if (accessibilityNodeInfo2 == null) {
-                if (accessibilityNodeInfo != null) {
-                    return false;
+    public static l10 e(AudioManager audioManager, i10 i10Var, vr5 vr5Var, List list) {
+        List directProfilesForAttributes = audioManager.getDirectProfilesForAttributes(i10Var.b());
+        HashMap hashMap = new HashMap();
+        hashMap.put(2, new HashSet(h1i.a(12)));
+        for (int i = 0; i < directProfilesForAttributes.size(); i++) {
+            AudioProfile audioProfile = (AudioProfile) directProfilesForAttributes.get(i);
+            if (audioProfile.getEncapsulationType() != 1) {
+                int format = audioProfile.getFormat();
+                if (pjf.P(format) || l10.h.containsKey(Integer.valueOf(format))) {
+                    if (hashMap.containsKey(Integer.valueOf(format))) {
+                        Set set = (Set) hashMap.get(Integer.valueOf(format));
+                        set.getClass();
+                        set.addAll(h1i.a(audioProfile.getChannelMasks()));
+                    } else {
+                        hashMap.put(Integer.valueOf(format), new HashSet(h1i.a(audioProfile.getChannelMasks())));
+                    }
                 }
-            } else if (!accessibilityNodeInfo2.equals(accessibilityNodeInfo)) {
-                return false;
             }
-            if (this.b == v4Var.b) {
-                return true;
+        }
+        tr5 p = vr5.p();
+        for (Map.Entry entry : hashMap.entrySet()) {
+            p.c(new k10(((Integer) entry.getKey()).intValue(), (Set) entry.getValue()));
+        }
+        return new l10(p.g(), vr5Var, list);
+    }
+
+    public static AudioDeviceInfo f(AudioManager audioManager, i10 i10Var) {
+        audioManager.getClass();
+        List audioDevicesForAttributes = audioManager.getAudioDevicesForAttributes(i10Var.b());
+        if (audioDevicesForAttributes.isEmpty()) {
+            return null;
+        }
+        return (AudioDeviceInfo) audioDevicesForAttributes.get(0);
+    }
+
+    public static pt8 g(Context context) {
+        Object obj;
+        String k;
+        context.getClass();
+        int myPid = Process.myPid();
+        ArrayList d = d(context);
+        int size = d.size();
+        int i = 0;
+        while (true) {
+            if (i < size) {
+                obj = d.get(i);
+                i++;
+                if (((pt8) obj).b == myPid) {
+                    break;
+                }
+            } else {
+                obj = null;
+                break;
             }
-            return false;
+        }
+        pt8 pt8Var = (pt8) obj;
+        if (pt8Var == null) {
+            int i2 = Build.VERSION.SDK_INT;
+            if (i2 > 33) {
+                k = Process.myProcessName();
+                k.getClass();
+            } else if ((i2 < 28 || (k = Application.getProcessName()) == null) && (k = up.k()) == null) {
+                k = "";
+            }
+            return new pt8(myPid, 0, k, false);
+        }
+        return pt8Var;
+    }
+
+    public static Object h(Bundle bundle) {
+        return bundle.getParcelable("RESULT_DATA", Intent.class);
+    }
+
+    public static String i(AccessibilityNodeInfo accessibilityNodeInfo) {
+        return accessibilityNodeInfo.getUniqueId();
+    }
+
+    public static boolean j(Context context) {
+        if (context.checkSelfPermission(l()) == 0) {
+            return true;
         }
         return false;
     }
 
-    public final boolean f(int i) {
-        Bundle extras = this.a.getExtras();
-        if (extras == null || (extras.getInt("androidx.view.accessibility.AccessibilityNodeInfoCompat.BOOLEAN_PROPERTY_KEY", 0) & i) != i) {
-            return false;
+    public static boolean k(AccessibilityNodeInfo accessibilityNodeInfo) {
+        return accessibilityNodeInfo.isTextSelectable();
+    }
+
+    public static String l() {
+        if (Build.VERSION.SDK_INT >= 29) {
+            return "android.permission.READ_PHONE_NUMBERS";
         }
-        return true;
+        return "android.permission.READ_PHONE_STATE";
     }
 
-    public final CharSequence g() {
-        boolean isEmpty = c("androidx.view.accessibility.AccessibilityNodeInfoCompat.SPANS_START_KEY").isEmpty();
-        AccessibilityNodeInfo accessibilityNodeInfo = this.a;
-        if (!isEmpty) {
-            ArrayList c2 = c("androidx.view.accessibility.AccessibilityNodeInfoCompat.SPANS_START_KEY");
-            ArrayList c3 = c("androidx.view.accessibility.AccessibilityNodeInfoCompat.SPANS_END_KEY");
-            ArrayList c4 = c("androidx.view.accessibility.AccessibilityNodeInfoCompat.SPANS_FLAGS_KEY");
-            ArrayList c5 = c("androidx.view.accessibility.AccessibilityNodeInfoCompat.SPANS_ID_KEY");
-            SpannableString spannableString = new SpannableString(TextUtils.substring(accessibilityNodeInfo.getText(), 0, accessibilityNodeInfo.getText().length()));
-            for (int i = 0; i < c2.size(); i++) {
-                spannableString.setSpan(new p4(((Integer) c5.get(i)).intValue(), this, accessibilityNodeInfo.getExtras().getInt("androidx.view.accessibility.AccessibilityNodeInfoCompat.SPANS_ACTION_ID_KEY")), ((Integer) c2.get(i)).intValue(), ((Integer) c3.get(i)).intValue(), ((Integer) c4.get(i)).intValue());
-            }
-            return spannableString;
-        }
-        return accessibilityNodeInfo.getText();
+    public static defpackage.t41 m(int r22, android.content.Context r23, java.lang.String r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v4.m(int, android.content.Context, java.lang.String):t41");
     }
 
-    public final void h(Rect rect) {
-        this.a.setBoundsInParent(rect);
-    }
-
-    public final int hashCode() {
-        AccessibilityNodeInfo accessibilityNodeInfo = this.a;
-        if (accessibilityNodeInfo == null) {
-            return 0;
-        }
-        return accessibilityNodeInfo.hashCode();
-    }
-
-    public final void i(String str) {
-        this.a.setClassName(str);
-    }
-
-    public final void j(String str) {
-        this.a.setContentDescription(str);
-    }
-
-    public final void k(boolean z) {
-        int i = Build.VERSION.SDK_INT;
-        AccessibilityNodeInfo accessibilityNodeInfo = this.a;
-        if (i >= 28) {
-            accessibilityNodeInfo.setHeading(z);
-            return;
-        }
-        Bundle extras = accessibilityNodeInfo.getExtras();
-        if (extras != null) {
-            int i2 = 0;
-            int i3 = extras.getInt("androidx.view.accessibility.AccessibilityNodeInfoCompat.BOOLEAN_PROPERTY_KEY", 0) & (-3);
-            if (z) {
-                i2 = 2;
-            }
-            extras.putInt("androidx.view.accessibility.AccessibilityNodeInfoCompat.BOOLEAN_PROPERTY_KEY", i3 | i2);
-        }
-    }
-
-    public final void l(CharSequence charSequence) {
-        int i = Build.VERSION.SDK_INT;
-        AccessibilityNodeInfo accessibilityNodeInfo = this.a;
-        if (i >= 26) {
-            accessibilityNodeInfo.setHintText(charSequence);
-        } else {
-            accessibilityNodeInfo.getExtras().putCharSequence("androidx.view.accessibility.AccessibilityNodeInfoCompat.HINT_TEXT_KEY", charSequence);
-        }
-    }
-
-    public final void m(CharSequence charSequence) {
-        int i = Build.VERSION.SDK_INT;
-        AccessibilityNodeInfo accessibilityNodeInfo = this.a;
-        if (i >= 28) {
-            accessibilityNodeInfo.setPaneTitle(charSequence);
-        } else {
-            accessibilityNodeInfo.getExtras().putCharSequence("androidx.view.accessibility.AccessibilityNodeInfoCompat.PANE_TITLE_KEY", charSequence);
-        }
-    }
-
-    public final void n(boolean z) {
-        int i = Build.VERSION.SDK_INT;
-        AccessibilityNodeInfo accessibilityNodeInfo = this.a;
-        if (i >= 28) {
-            accessibilityNodeInfo.setScreenReaderFocusable(z);
-            return;
-        }
-        Bundle extras = accessibilityNodeInfo.getExtras();
-        if (extras != null) {
-            extras.putInt("androidx.view.accessibility.AccessibilityNodeInfoCompat.BOOLEAN_PROPERTY_KEY", (extras.getInt("androidx.view.accessibility.AccessibilityNodeInfoCompat.BOOLEAN_PROPERTY_KEY", 0) & (-2)) | (z ? 1 : 0));
-        }
-    }
-
-    public final void o(CharSequence charSequence) {
-        this.a.setText(charSequence);
-    }
-
-    public final void p(boolean z) {
-        this.a.setVisibleToUser(z);
-    }
-
-    public final String toString() {
-        CharSequence charSequence;
-        CharSequence charSequence2;
-        String string;
-        CharSequence charSequence3;
+    public static i6c n(Context context) {
+        Network network;
+        NetworkCapabilities networkCapabilities;
         boolean z;
-        boolean f;
-        boolean f2;
+        ?? tLObject = new TLObject();
+        String str = null;
+        boolean z2 = true;
+        try {
+            ConnectivityManager connectivityManager = (ConnectivityManager) context.getSystemService("connectivity");
+            if (connectivityManager != null) {
+                network = connectivityManager.getActiveNetwork();
+            } else {
+                network = null;
+            }
+            if (network != null) {
+                networkCapabilities = connectivityManager.getNetworkCapabilities(network);
+            } else {
+                networkCapabilities = null;
+            }
+            if (networkCapabilities != null) {
+                if (!networkCapabilities.hasTransport(1) && !networkCapabilities.hasTransport(3)) {
+                    z = false;
+                } else {
+                    z = true;
+                }
+                tLObject.wifi = z;
+                tLObject.cellular = networkCapabilities.hasTransport(0);
+                tLObject.vpn = networkCapabilities.hasTransport(4);
+            }
+        } catch (Throwable unused) {
+        }
+        try {
+            if (Settings.Global.getInt(context.getContentResolver(), "airplane_mode_on", 0) == 0) {
+                z2 = false;
+            }
+            tLObject.airplane = z2;
+        } catch (Throwable unused2) {
+        }
+        try {
+            TelephonyManager telephonyManager = (TelephonyManager) context.getSystemService("phone");
+            if (telephonyManager != null && !tLObject.airplane) {
+                tLObject.roaming = telephonyManager.isNetworkRoaming();
+                String networkOperator = telephonyManager.getNetworkOperator();
+                if (networkOperator != null && networkOperator.matches("[0-9]{5,6}")) {
+                    str = networkOperator;
+                }
+                tLObject.network_mcc_mnc = str;
+            }
+        } catch (Throwable unused3) {
+        }
+        return tLObject;
+    }
+
+    public static iq o(htf htfVar, zsf zsfVar) {
+        OnBackInvokedDispatcher findOnBackInvokedDispatcher = htfVar.findOnBackInvokedDispatcher();
+        if (findOnBackInvokedDispatcher == null) {
+            return null;
+        }
+        iq iqVar = new iq(zsfVar, (byte) 6);
+        findOnBackInvokedDispatcher.registerOnBackInvokedCallback(0, iqVar);
+        return iqVar;
+    }
+
+    public static void p(ShortcutInfo.Builder builder) {
+        builder.setExcludedFromSurfaces(0);
+    }
+
+    public static String q(String str) {
+        if (str == null) {
+            return "";
+        }
         StringBuilder sb = new StringBuilder();
-        sb.append(super.toString());
-        Rect rect = new Rect();
-        AccessibilityNodeInfo accessibilityNodeInfo = this.a;
-        accessibilityNodeInfo.getBoundsInParent(rect);
-        sb.append("; boundsInParent: " + rect);
-        accessibilityNodeInfo.getBoundsInScreen(rect);
-        sb.append("; boundsInScreen: " + rect);
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 34) {
-            u4.k(accessibilityNodeInfo, rect);
-        } else {
-            Rect rect2 = (Rect) accessibilityNodeInfo.getExtras().getParcelable("androidx.view.accessibility.AccessibilityNodeInfoCompat.BOUNDS_IN_WINDOW_KEY");
-            if (rect2 != null) {
-                rect.set(rect2.left, rect2.top, rect2.right, rect2.bottom);
+        int i = 0;
+        for (int i2 = 0; i2 < str.length(); i2++) {
+            char charAt = str.charAt(i2);
+            if (charAt >= '0' && charAt <= '9') {
+                sb.append(charAt);
             }
         }
-        sb.append("; boundsInWindow: " + rect);
-        sb.append("; packageName: ");
-        sb.append(accessibilityNodeInfo.getPackageName());
-        sb.append("; className: ");
-        sb.append(accessibilityNodeInfo.getClassName());
-        sb.append("; text: ");
-        sb.append(g());
-        sb.append("; error: ");
-        sb.append(accessibilityNodeInfo.getError());
-        sb.append("; maxTextLength: ");
-        sb.append(accessibilityNodeInfo.getMaxTextLength());
-        sb.append("; stateDescription: ");
-        if (i >= 30) {
-            charSequence = tta.m(accessibilityNodeInfo);
-        } else {
-            charSequence = accessibilityNodeInfo.getExtras().getCharSequence("androidx.view.accessibility.AccessibilityNodeInfoCompat.STATE_DESCRIPTION_KEY");
+        while (i < sb.length() && sb.charAt(i) == '0') {
+            i++;
         }
-        sb.append(charSequence);
-        sb.append("; contentDescription: ");
-        sb.append(accessibilityNodeInfo.getContentDescription());
-        sb.append("; tooltipText: ");
-        if (i >= 28) {
-            charSequence2 = accessibilityNodeInfo.getTooltipText();
-        } else {
-            charSequence2 = accessibilityNodeInfo.getExtras().getCharSequence("androidx.view.accessibility.AccessibilityNodeInfoCompat.TOOLTIP_TEXT_KEY");
+        return sb.substring(i);
+    }
+
+    public static void r(htf htfVar, iq iqVar) {
+        OnBackInvokedDispatcher findOnBackInvokedDispatcher = htfVar.findOnBackInvokedDispatcher();
+        if (findOnBackInvokedDispatcher != null) {
+            findOnBackInvokedDispatcher.unregisterOnBackInvokedCallback(iqVar);
         }
-        sb.append(charSequence2);
-        sb.append("; viewIdResName: ");
-        sb.append(accessibilityNodeInfo.getViewIdResourceName());
-        sb.append("; uniqueId: ");
-        if (i >= 33) {
-            string = t4.i(accessibilityNodeInfo);
-        } else {
-            string = accessibilityNodeInfo.getExtras().getString("androidx.view.accessibility.AccessibilityNodeInfoCompat.UNIQUE_ID_KEY");
-        }
-        sb.append(string);
-        sb.append("; checkable: ");
-        sb.append(accessibilityNodeInfo.isCheckable());
-        sb.append("; checked: ");
-        sb.append(accessibilityNodeInfo.isChecked());
-        sb.append("; fieldRequired: ");
-        sb.append(accessibilityNodeInfo.getExtras().getBoolean("androidx.view.accessibility.AccessibilityNodeInfoCompat.IS_REQUIRED_KEY"));
-        sb.append("; focusable: ");
-        sb.append(accessibilityNodeInfo.isFocusable());
-        sb.append("; focused: ");
-        sb.append(accessibilityNodeInfo.isFocused());
-        sb.append("; selected: ");
-        sb.append(accessibilityNodeInfo.isSelected());
-        sb.append("; clickable: ");
-        sb.append(accessibilityNodeInfo.isClickable());
-        sb.append("; longClickable: ");
-        sb.append(accessibilityNodeInfo.isLongClickable());
-        sb.append("; contextClickable: ");
-        sb.append(accessibilityNodeInfo.isContextClickable());
-        sb.append("; enabled: ");
-        sb.append(accessibilityNodeInfo.isEnabled());
-        sb.append("; password: ");
-        sb.append(accessibilityNodeInfo.isPassword());
-        sb.append("; scrollable: " + accessibilityNodeInfo.isScrollable());
-        sb.append("; containerTitle: ");
-        if (i >= 34) {
-            charSequence3 = u4.l(accessibilityNodeInfo);
-        } else {
-            charSequence3 = accessibilityNodeInfo.getExtras().getCharSequence("androidx.view.accessibility.AccessibilityNodeInfoCompat.CONTAINER_TITLE_KEY");
-        }
-        sb.append(charSequence3);
-        sb.append("; granularScrollingSupported: ");
-        sb.append(f(67108864));
-        sb.append("; importantForAccessibility: ");
-        if (i >= 24) {
-            z = accessibilityNodeInfo.isImportantForAccessibility();
-        } else {
-            z = true;
-        }
-        sb.append(z);
-        sb.append("; visible: ");
-        sb.append(accessibilityNodeInfo.isVisibleToUser());
-        sb.append("; isTextSelectable: ");
-        if (i >= 33) {
-            f = t4.k(accessibilityNodeInfo);
-        } else {
-            f = f(8388608);
-        }
-        sb.append(f);
-        sb.append("; accessibilityDataSensitive: ");
-        if (i >= 34) {
-            f2 = u4.p(accessibilityNodeInfo);
-        } else {
-            f2 = f(64);
-        }
-        sb.append(f2);
-        sb.append("; [");
-        ArrayList d = d();
-        for (int i2 = 0; i2 < d.size(); i2++) {
-            s4 s4Var = (s4) d.get(i2);
-            int a = s4Var.a();
-            Object obj = s4Var.a;
-            String e = e(a);
-            if (e.equals("ACTION_UNKNOWN") && ((AccessibilityNodeInfo.AccessibilityAction) obj).getLabel() != null) {
-                e = ((AccessibilityNodeInfo.AccessibilityAction) obj).getLabel().toString();
-            }
-            sb.append(e);
-            if (i2 != d.size() - 1) {
-                sb.append(", ");
-            }
-        }
-        sb.append("]");
-        return sb.toString();
     }
 }

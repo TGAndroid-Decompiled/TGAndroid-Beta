@@ -1,15 +1,20 @@
 package defpackage;
-public final class zv8 {
-    public final byte a;
-    public final int b;
-    public final String c;
-    public final String d;
-    public int e;
 
-    public zv8(int i, int i2, String str, String str2) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = str2;
+import android.content.Context;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
+public final class zv8 extends poa {
+    public final ProfileActivity T0;
+
+    public zv8(ProfileActivity profileActivity, Context context, wue wueVar) {
+        super(context, wueVar);
+        this.T0 = profileActivity;
+    }
+
+    @Override
+    public final void Q(int i, float f, float f2, la4 la4Var) {
+        super.Q(i, f, f2, la4Var);
+        RectF rectF = ProfileActivity.o7;
+        this.T0.p4();
     }
 }

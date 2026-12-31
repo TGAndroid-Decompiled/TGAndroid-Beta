@@ -1,48 +1,24 @@
 package defpackage;
+public final class fp4 implements uo4 {
+    public final byte a = 1;
+    public final Object b;
+    public final Object c;
+    public final ajb d;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.view.View;
-public final class fp4 extends View {
-    public final byte a;
-    public final jp4 b;
-
-    public fp4(jp4 jp4Var, Activity activity, byte b) {
-        super(activity);
-        this.a = b;
-        this.b = jp4Var;
+    public fp4(uo4 uo4Var, ux2 ux2Var) {
+        this.b = ux2Var;
+        this.c = hrg.b(ux2Var);
+        this.d = new gj1(uo4Var, null, (byte) 8);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        byte b = this.a;
-        jp4 jp4Var = this.b;
-        switch (b) {
-            case 0:
-                jp4Var.q.reset();
-                jp4Var.b(canvas, true);
-                return;
-            default:
-                Matrix matrix = jp4Var.q;
-                matrix.reset();
-                matrix.postTranslate(-getX(), (-getY()) + nm.m);
-                matrix.postScale(1.0f / getScaleX(), 1.0f / getScaleY(), getPivotX(), getPivotY());
-                jp4Var.b(canvas, false);
-                return;
-        }
+    public final java.lang.Object c(java.lang.Object r12, defpackage.hx2 r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fp4.c(java.lang.Object, hx2):java.lang.Object");
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, i2);
-                this.b.g();
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
+    public fp4(zc9 zc9Var, uo4 uo4Var, i83 i83Var) {
+        this.b = zc9Var;
+        this.c = uo4Var;
+        this.d = i83Var;
     }
 }

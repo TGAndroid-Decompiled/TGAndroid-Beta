@@ -1,47 +1,143 @@
 package defpackage;
+public final class eu1 extends t11 {
+    public final byte d;
+    public final bh0 e;
+    public final Object f;
 
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLRPC;
-public final class eu1 extends zm8 {
-    public final dc7 a;
-    public final bw6 b;
-    public final fu1 c;
-
-    public eu1(fu1 fu1Var, dc7 dc7Var, bw6 bw6Var) {
-        this.c = fu1Var;
-        this.a = dc7Var;
-        this.b = bw6Var;
+    public eu1(Object obj, bh0 bh0Var, byte b) {
+        this.d = b;
+        this.f = obj;
+        this.e = bh0Var;
     }
 
     @Override
-    public final void L(int i, ydf ydfVar, boolean z, int i2, int i3, boolean z2) {
-        lu1 lu1Var = this.c.a;
-        dc7 dc7Var = this.a;
-        dc7Var.q = true;
-        bw6 bw6Var = this.b;
-        if (bw6Var.h == null && !bw6Var.b) {
-            ?? tLMethod = new TLMethod();
-            w8c w8cVar = new w8c((byte) 0);
-            tLMethod.id = w8cVar;
-            TLRPC.Photo photo = dc7Var.k.action.photo;
-            w8cVar.id = photo.id;
-            w8cVar.access_hash = photo.access_hash;
-            w8cVar.file_reference = photo.file_reference;
-            lu1Var.U.getConnectionsManager().sendRequest(tLMethod, new wm(this, dc7Var, (byte) 17));
-            return;
+    public final void c(boolean z) {
+        byte b = this.d;
+        Object obj = this.f;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    pm.i3(new tp1(((iu1) obj).a, (byte) 9), 250L);
+                    return;
+                }
+                return;
+            case 1:
+                if (!z) {
+                    pm.i3(new tp1(((iu1) obj).a, (byte) 9), 250L);
+                    return;
+                }
+                return;
+            case 2:
+                if (!z) {
+                    pm.i3(new tp1(((iu1) obj).a, (byte) 9), 250L);
+                    return;
+                }
+                return;
+            case 3:
+                if (!z) {
+                    pm.i3(new tp1(((iu1) obj).a, (byte) 9), 250L);
+                    return;
+                }
+                return;
+            case 4:
+                if (!z) {
+                    pm.i3(new tp1(((iu1) obj).a, (byte) 9), 250L);
+                    return;
+                }
+                return;
+            case 5:
+                if (!z) {
+                    pm.i3(new tp1(((iu1) obj).a, (byte) 9), 250L);
+                    return;
+                }
+                return;
+            case 6:
+                if (!z) {
+                    pm.i3(new tp1(((iu1) obj).a, (byte) 9), 250L);
+                    return;
+                }
+                return;
+            default:
+                if (!z) {
+                    pm.i3(new xi1(this, (wl1) this.e, (byte) 22), 250L);
+                    return;
+                }
+                return;
         }
-        yv1 yv1Var = lu1Var.U;
-        du1 du1Var = new du1(dc7Var, (byte) 0);
-        lr5 parentLayout = yv1Var.getParentLayout();
-        int currentAccount = yv1Var.getCurrentAccount();
-        qu5 qu5Var = new qu5(0, true, true);
-        qu5Var.a = yv1Var;
-        qu5Var.s(bw6Var);
-        qu5Var.b = new no(currentAccount, du1Var, parentLayout, qu5Var);
     }
 
     @Override
-    public final gn8 M(dc7 dc7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return this.c.a.U.pb.M(this.a, fileLocation, i, z, false);
+    public final void d() {
+        byte b = this.d;
+        bh0 bh0Var = this.e;
+        Object obj = this.f;
+        switch (b) {
+            case 0:
+                wu1 wu1Var = ((iu1) obj).a;
+                hc2 hc2Var = (hc2) bh0Var;
+                wu1Var.Gc = hc2Var.getMessageObject().j1();
+                wu1Var.Hc = 2;
+                wu1Var.Ic = null;
+                hc2Var.invalidate();
+                return;
+            case 1:
+                wu1 wu1Var2 = ((iu1) obj).a;
+                hc2 hc2Var2 = (hc2) bh0Var;
+                wu1Var2.Gc = hc2Var2.getMessageObject().j1();
+                wu1Var2.Hc = 2;
+                wu1Var2.Ic = null;
+                hc2Var2.invalidate();
+                return;
+            case 2:
+                wu1 wu1Var3 = ((iu1) obj).a;
+                hc2 hc2Var3 = (hc2) bh0Var;
+                wu1Var3.Gc = hc2Var3.getMessageObject().j1();
+                wu1Var3.Hc = 2;
+                wu1Var3.Ic = null;
+                hc2Var3.invalidate();
+                return;
+            case 3:
+                wu1 wu1Var4 = ((iu1) obj).a;
+                hc2 hc2Var4 = (hc2) bh0Var;
+                wu1Var4.Gc = hc2Var4.getMessageObject().j1();
+                wu1Var4.Hc = 2;
+                wu1Var4.Ic = null;
+                hc2Var4.invalidate();
+                return;
+            case 4:
+                wu1 wu1Var5 = ((iu1) obj).a;
+                hc2 hc2Var5 = (hc2) bh0Var;
+                wu1Var5.Gc = hc2Var5.getMessageObject().j1();
+                wu1Var5.Hc = 2;
+                wu1Var5.Ic = null;
+                hc2Var5.invalidate();
+                return;
+            case 5:
+                wu1 wu1Var6 = ((iu1) obj).a;
+                hc2 hc2Var6 = (hc2) bh0Var;
+                wu1Var6.Gc = hc2Var6.getMessageObject().j1();
+                wu1Var6.Hc = 2;
+                wu1Var6.Ic = null;
+                hc2Var6.invalidate();
+                return;
+            case 6:
+                wu1 wu1Var7 = ((iu1) obj).a;
+                hc2 hc2Var7 = (hc2) bh0Var;
+                wu1Var7.Gc = hc2Var7.getMessageObject().j1();
+                wu1Var7.Hc = 2;
+                wu1Var7.Ic = null;
+                hc2Var7.invalidate();
+                return;
+            default:
+                nt1 nt1Var = ((ht1) obj).a;
+                wl1 wl1Var = (wl1) bh0Var;
+                nt1Var.U.Gc = wl1Var.getMessageObject().j1();
+                wu1 wu1Var8 = nt1Var.U;
+                wu1Var8.Hc = 4;
+                wu1Var8.Ic = null;
+                wl1Var.getMessageObject().r = true;
+                wl1Var.invalidate();
+                return;
+        }
     }
 }

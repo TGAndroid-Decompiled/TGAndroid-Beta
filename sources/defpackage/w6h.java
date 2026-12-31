@@ -1,67 +1,25 @@
 package defpackage;
-public final class w6h extends ith {
-    private static final w6h zzf;
-    private static volatile x1i zzg;
-    private int zzc;
-    private String zzd = "";
-    private String zze = "";
 
-    static {
-        w6h w6hVar = new w6h();
-        zzf = w6hVar;
-        ith.g(w6h.class, w6hVar);
-    }
+import android.content.Context;
+public final class w6h extends m23 {
+    public final xj7 b;
 
-    public static v6h k() {
-        return (v6h) ((eth) zzf.d(5));
+    public w6h(xj7 xj7Var) {
+        super((byte) 4);
+        this.b = xj7Var;
     }
 
     @Override
-    public final Object d(int i) {
-        x1i x1iVar;
-        switch (j8h.a[i - 1]) {
-            case 1:
-                return new w6h();
-            case 2:
-                return new eth(zzf);
-            case 3:
-                return new n2i(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzc", "zzd", "zze"});
-            case 4:
-                return zzf;
-            case 5:
-                x1i x1iVar2 = zzg;
-                if (x1iVar2 == null) {
-                    synchronized (w6h.class) {
-                        x1i x1iVar3 = zzg;
-                        x1iVar = x1iVar3;
-                        if (x1iVar3 == null) {
-                            ?? obj = new Object();
-                            zzg = obj;
-                            x1iVar = obj;
-                        }
-                    }
-                    return x1iVar;
-                }
-                return x1iVar2;
-            case 6:
-                return (byte) 1;
-            case 7:
-                break;
-            default:
-                i3g.b();
-                break;
+    public final Object a(Object obj) {
+        epg w41Var;
+        wp5 wp5Var = (wp5) obj;
+        Context b = this.b.b();
+        b55.b.getClass();
+        if (u55.a(b) >= 204700000) {
+            w41Var = new txf(b, wp5Var);
+        } else {
+            w41Var = new w41(b, wp5Var);
         }
-        return null;
-    }
-
-    public final void j(String str) {
-        str.getClass();
-        this.zzc |= 1;
-        this.zzd = str;
-    }
-
-    public final void m(String str) {
-        this.zzc |= 2;
-        this.zze = str;
+        return new tph(wp5Var, w41Var, tii.c());
     }
 }

@@ -1,14 +1,25 @@
 package defpackage;
 
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class g5c extends e5c {
+import org.telegram.tgnet.Vector;
+public final class g5c extends z4c {
+    public ArrayList<Long> chats = new ArrayList<>();
+
     @Override
     public final String getName() {
-        return "inputChatPhotoEmpty";
+        return "inputPrivacyValueDisallowChatParticipants";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.chats = Vector.deserializeLong(inputSerializedData, z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(480546647);
+        outputSerializedData.writeInt32(-380694650);
+        Vector.serializeLong(outputSerializedData, this.chats);
     }
 }

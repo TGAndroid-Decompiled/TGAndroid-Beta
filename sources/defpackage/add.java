@@ -1,28 +1,15 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLObject;
 public final class add extends zcd {
-    public int hash;
-    public ArrayList<lsb> reactions;
-
-    @Override
-    public final String getName() {
-        return "messages.availableReactions";
-    }
-
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.hash = inputSerializedData.readInt32(z);
-        this.reactions = Vector.deserialize(inputSerializedData, new u9d((byte) 19), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1989032621);
-        outputSerializedData.writeInt32(this.hash);
-        Vector.serialize(outputSerializedData, this.reactions);
+        this.flags = inputSerializedData.readInt32(z);
+        this.peer = ubi.b(inputSerializedData.readInt64(z));
+        this.id = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.storyItem = e0d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 }

@@ -1,30 +1,135 @@
 package defpackage;
-public abstract class ngg {
-    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
 
-    public static String a(int i, byte[] bArr) {
-        int i2;
-        int length = bArr.length;
-        int i3 = length << 1;
-        if (i > 0) {
-            i2 = length / i;
-        } else {
-            i2 = 0;
+import android.os.DeadObjectException;
+import android.os.RemoteException;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class ngg extends wfg {
+    public final TaskCompletionSource b;
+    public final byte c;
+    public final Object d;
+
+    public ngg(jb6 jb6Var, TaskCompletionSource taskCompletionSource) {
+        this(4, taskCompletionSource);
+        this.c = (byte) 1;
+        this.d = jb6Var;
+    }
+
+    @Override
+    public final void a(Status status) {
+        this.b.trySetException(new pp(status));
+    }
+
+    @Override
+    public final void b(RuntimeException runtimeException) {
+        this.b.trySetException(runtimeException);
+    }
+
+    @Override
+    public final void c(k49 k49Var, boolean z) {
+        byte b = this.c;
+    }
+
+    @Override
+    public final void d(ofg ofgVar) {
+        try {
+            k(ofgVar);
+        } catch (DeadObjectException e) {
+            a(sgg.e(e));
+            throw e;
+        } catch (RemoteException e2) {
+            a(sgg.e(e2));
+        } catch (RuntimeException e3) {
+            this.b.trySetException(e3);
         }
-        char[] cArr = new char[i3 + i2];
-        int i4 = 0;
-        for (int i5 = 0; i5 < length; i5++) {
-            if (i > 0 && i5 % i == 0 && i4 > 0) {
-                cArr[i4] = '-';
-                i4++;
-            }
-            int i6 = i4 + 1;
-            byte b = bArr[i5];
-            char[] cArr2 = a;
-            cArr[i4] = cArr2[(b & 240) >>> 4];
-            i4 += 2;
-            cArr[i6] = cArr2[b & 15];
+    }
+
+    @Override
+    public final sa4[] f(ofg ofgVar) {
+        byte b = this.c;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                return ((agg) obj).a.b;
+            default:
+                agg aggVar = (agg) ofgVar.f.get((jb6) obj);
+                if (aggVar == null) {
+                    return null;
+                }
+                return aggVar.a.b;
         }
-        return new String(cArr);
+    }
+
+    @Override
+    public final boolean g(ofg ofgVar) {
+        byte b = this.c;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                return ((agg) obj).a.c;
+            default:
+                agg aggVar = (agg) ofgVar.f.get((jb6) obj);
+                if (aggVar != null && aggVar.a.c) {
+                    return true;
+                }
+                return false;
+        }
+    }
+
+    @Override
+    public final int h(ofg ofgVar) {
+        byte b = this.c;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                return ((agg) obj).a.d;
+            default:
+                agg aggVar = (agg) ofgVar.f.get((jb6) obj);
+                if (aggVar != null) {
+                    return aggVar.a.d;
+                }
+                return -1;
+        }
+    }
+
+    public final void k(ofg ofgVar) {
+        switch (this.c) {
+            case 0:
+                agg aggVar = (agg) this.d;
+                bgg bggVar = aggVar.a;
+                bggVar.e.a.accept(ofgVar.b, this.b);
+                jb6 jb6Var = bggVar.a.b;
+                if (jb6Var != null) {
+                    ofgVar.f.put(jb6Var, aggVar);
+                    return;
+                }
+                return;
+            default:
+                agg aggVar2 = (agg) ofgVar.f.remove((jb6) this.d);
+                if (aggVar2 != null) {
+                    ((td9) aggVar2.b.c).b.accept(ofgVar.b, this.b);
+                    aggVar2.a.a.b = null;
+                    return;
+                }
+                this.b.trySetResult(Boolean.FALSE);
+                return;
+        }
+    }
+
+    public ngg(int i, TaskCompletionSource taskCompletionSource) {
+        super(i);
+        this.b = taskCompletionSource;
+    }
+
+    public ngg(agg aggVar, TaskCompletionSource taskCompletionSource) {
+        this(3, taskCompletionSource);
+        this.c = (byte) 0;
+        this.d = aggVar;
+    }
+
+    private final void i(k49 k49Var, boolean z) {
+    }
+
+    private final void j(k49 k49Var, boolean z) {
     }
 }

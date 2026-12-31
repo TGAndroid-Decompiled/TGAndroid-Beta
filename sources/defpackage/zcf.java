@@ -1,12 +1,25 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class zcf {
-    public String a;
-    public int b = 4096;
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public HashMap f;
+import org.telegram.tgnet.TLRPC;
+public final class zcf implements i7b {
+    public final edf a;
+
+    public zcf(edf edfVar) {
+        this.a = edfVar;
+    }
+
+    @Override
+    public final boolean b() {
+        return this.a.b.a();
+    }
+
+    @Override
+    public final void d(TLRPC.Document document, String str, Object obj, v77 v77Var, boolean z, boolean z2, int i, int i2) {
+        this.a.b.f(i, obj, document, z2);
+    }
+
+    @Override
+    public final boolean e() {
+        return this.a.b.c();
+    }
 }

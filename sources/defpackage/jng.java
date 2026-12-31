@@ -1,8 +1,4 @@
 package defpackage;
 public abstract class jng {
-    public static final int a = 0;
-
-    static {
-        jng.class.getClassLoader();
-    }
+    public static final fk7 a = new fk7((byte) 21);
 }

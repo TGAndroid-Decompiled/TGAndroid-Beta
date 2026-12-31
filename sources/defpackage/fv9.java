@@ -1,44 +1,59 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_iv;
-public final class fv9 extends u6f {
-    public static final int b = 0;
+import android.os.SystemClock;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+public final class fv9 implements VideoSink {
+    public volatile tj8 a;
+    public volatile gvf b;
+    public volatile int c;
+    public volatile int d;
+    public volatile long e;
+    public final jj9 f = new jj9(this, (byte) 17);
+    public final iv9 h;
 
-    static {
-        u6f.h(new u6f());
+    public fv9(iv9 iv9Var) {
+        this.h = iv9Var;
     }
 
-    @Override
-    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
-        TL_iv.RichText richText;
-        gv9 gv9Var = (gv9) view;
-        nm0 nm0Var = (nm0) v6fVar.H;
-        ev9 ev9Var = (ev9) v6fVar.I;
-        wp9 wp9Var = gv9Var.r;
-        gv9Var.a = nm0Var;
-        gv9Var.s = ev9Var;
-        gv9Var.f(nm.M(16.0f), nm.M(1.0f), nm.M(16.0f), nm.M(8.0f));
-        gv9Var.c(nm0Var);
-        if (ev9Var != null) {
-            richText = (TL_iv.RichText) ((mr9) ev9Var).a.x3.get(Long.valueOf(nm0Var.t));
+    public final boolean a(long j) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (this.e < j) {
+            if (elapsedRealtime - j >= 700) {
+                return false;
+            }
+            return true;
+        } else if (elapsedRealtime - this.e >= 5000) {
+            return false;
         } else {
-            richText = null;
-        }
-        if (!String.valueOf(wp9Var.getText()).equals(dw9.l(richText))) {
-            wp9Var.setTextSilently(oz3.m(dw9.r(richText, null, true), wp9Var.getPaint().getFontMetricsInt(), false, null, 0));
-            wp9Var.f();
+            return true;
         }
     }
 
     @Override
-    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
-        return new gv9(context, uleVar);
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
+    public final void onFrame(VideoFrame videoFrame) {
+        boolean z;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (elapsedRealtime - this.e > 5000) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.e = elapsedRealtime;
+        int rotatedWidth = videoFrame.getRotatedWidth();
+        int rotatedHeight = videoFrame.getRotatedHeight();
+        if (rotatedWidth != this.c || rotatedHeight != this.d || z) {
+            this.c = rotatedWidth;
+            this.d = rotatedHeight;
+            pm.h3(this.f);
+        }
+        tj8 tj8Var = this.a;
+        gvf gvfVar = this.b;
+        if (tj8Var != null) {
+            tj8Var.onFrame(videoFrame);
+        }
+        if (gvfVar != null) {
+            gvfVar.onFrame(videoFrame);
+        }
     }
 }

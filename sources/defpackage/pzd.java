@@ -2,29 +2,36 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class pzd extends TLMethod {
-    public long chat_id;
-    public boolean is_admin;
-    public sbc user_id;
+    public dwb purpose;
+    public awb verification;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+        TLObject tLObject;
+        if (i != -507835039) {
+            if (i != 731303195) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (ced) TLObject.TLdeserialize("account.EmailVerified", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.editChatAdmin";
+        return "account.verifyEmail";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1470377534);
-        outputSerializedData.writeInt64(this.chat_id);
-        this.user_id.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.is_admin);
+        outputSerializedData.writeInt32(53322959);
+        this.purpose.serializeToStream(outputSerializedData);
+        this.verification.serializeToStream(outputSerializedData);
     }
 }

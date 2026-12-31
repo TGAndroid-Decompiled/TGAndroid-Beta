@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class ai9 {
+public final class ai9 extends lm6 {
 }

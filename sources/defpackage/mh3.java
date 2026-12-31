@@ -1,109 +1,42 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.List;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Future;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-public final class mh3 implements ScheduledExecutorService, AutoCloseable {
-    public final ExecutorService a;
-    public final ScheduledExecutorService b;
+import android.app.Dialog;
+import android.view.View;
+public final class mh3 extends cyh {
+    public final byte a = 1;
+    public final mr4 b;
 
-    public mh3(ExecutorService executorService, ScheduledExecutorService scheduledExecutorService) {
-        this.a = executorService;
-        this.b = scheduledExecutorService;
+    public mh3(nh3 nh3Var, mh3 mh3Var) {
+        this.b = nh3Var;
     }
 
     @Override
-    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
-        return this.a.awaitTermination(j, timeUnit);
+    public final View b(int i) {
+        byte b = this.a;
+        mr4 mr4Var = this.b;
+        switch (b) {
+            case 0:
+                Dialog dialog = ((nh3) mr4Var).z0;
+                if (dialog != null) {
+                    return dialog.findViewById(i);
+                }
+                return null;
+            default:
+                throw new IllegalStateException("Fragment " + mr4Var + " does not have a view");
+        }
     }
 
     @Override
-    public final void close() {
-        a3.c(this);
+    public final boolean c() {
+        switch (this.a) {
+            case 0:
+                return ((nh3) this.b).D0;
+            default:
+                return false;
+        }
     }
 
-    @Override
-    public final void execute(Runnable runnable) {
-        this.a.execute(runnable);
-    }
-
-    @Override
-    public final List invokeAll(Collection collection) {
-        return this.a.invokeAll(collection);
-    }
-
-    @Override
-    public final Object invokeAny(Collection collection) {
-        return this.a.invokeAny(collection);
-    }
-
-    @Override
-    public final boolean isShutdown() {
-        return this.a.isShutdown();
-    }
-
-    @Override
-    public final boolean isTerminated() {
-        return this.a.isTerminated();
-    }
-
-    @Override
-    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
-        return new oh3(new fp1(this, runnable, j, timeUnit, (byte) 1));
-    }
-
-    @Override
-    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        return new oh3(new jh3(this, runnable, j, j2, timeUnit, (byte) 0));
-    }
-
-    @Override
-    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        return new oh3(new jh3(this, runnable, j, j2, timeUnit, (byte) 1));
-    }
-
-    @Override
-    public final void shutdown() {
-        throw new UnsupportedOperationException("Shutting down is not allowed.");
-    }
-
-    @Override
-    public final List shutdownNow() {
-        throw new UnsupportedOperationException("Shutting down is not allowed.");
-    }
-
-    @Override
-    public final Future submit(Callable callable) {
-        return this.a.submit(callable);
-    }
-
-    @Override
-    public final List invokeAll(Collection collection, long j, TimeUnit timeUnit) {
-        return this.a.invokeAll(collection, j, timeUnit);
-    }
-
-    @Override
-    public final Object invokeAny(Collection collection, long j, TimeUnit timeUnit) {
-        return this.a.invokeAny(collection, j, timeUnit);
-    }
-
-    @Override
-    public final Future submit(Runnable runnable, Object obj) {
-        return this.a.submit(runnable, obj);
-    }
-
-    @Override
-    public final Future submit(Runnable runnable) {
-        return this.a.submit(runnable);
-    }
-
-    @Override
-    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
-        return new oh3(new fp1(this, callable, j, timeUnit, (byte) 2));
+    public mh3(mr4 mr4Var) {
+        this.b = mr4Var;
     }
 }

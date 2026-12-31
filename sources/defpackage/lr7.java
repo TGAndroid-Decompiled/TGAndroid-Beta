@@ -1,67 +1,44 @@
 package defpackage;
-public final class lr7 {
-    public int[] a;
-    public int b;
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof lr7) {
-            lr7 lr7Var = (lr7) obj;
-            int i = lr7Var.b;
-            int i2 = this.b;
-            if (i == i2) {
-                int[] iArr = this.a;
-                int[] iArr2 = lr7Var.a;
-                jy5 a = qzh.a(0, i2);
-                int i3 = a.a;
-                int i4 = a.b;
-                if (i3 <= i4) {
-                    while (iArr[i3] == iArr2[i3]) {
-                        if (i3 != i4) {
-                            i3++;
-                        } else {
-                            return true;
-                        }
-                    }
-                    return false;
-                }
-                return true;
-            }
-        }
-        return false;
+import java.util.HashSet;
+public final class lr7 implements yjf {
+    public final byte a;
+    public final pr7 b;
+
+    public lr7(pr7 pr7Var, byte b) {
+        this.a = b;
+        this.b = pr7Var;
     }
 
-    public final int hashCode() {
-        int[] iArr = this.a;
-        int i = this.b;
-        int i2 = 0;
-        for (int i3 = 0; i3 < i; i3++) {
-            i2 += iArr[i3] * 31;
-        }
-        return i2;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[");
-        int[] iArr = this.a;
-        int i = this.b;
-        int i2 = 0;
-        while (true) {
-            if (i2 < i) {
-                int i3 = iArr[i2];
-                if (i2 == -1) {
-                    sb.append((CharSequence) "...");
-                    break;
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        pr7 pr7Var = this.b;
+        switch (b) {
+            case 0:
+                pr7Var.m0((HashSet) obj);
+                return;
+            case 1:
+                pr7Var.s0((String) obj);
+                return;
+            case 2:
+                int parseInt = Integer.parseInt((String) obj);
+                HashSet hashSet = pr7Var.s;
+                if (!hashSet.remove(Integer.valueOf(parseInt))) {
+                    hashSet.add(Integer.valueOf(parseInt));
                 }
-                if (i2 != 0) {
-                    sb.append((CharSequence) ", ");
-                }
-                sb.append(i3);
-                i2++;
-            } else {
-                sb.append((CharSequence) "]");
-                break;
-            }
+                pr7Var.k0();
+                return;
+            case 3:
+                pr7Var.n0((String) obj);
+                return;
+            case 4:
+                pr7Var.o0((String) obj);
+                return;
+            default:
+                pr7Var.f = true;
+                pr7Var.L = ((Integer) obj).intValue();
+                return;
         }
-        return sb.toString();
     }
 }

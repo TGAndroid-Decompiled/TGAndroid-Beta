@@ -1,13 +1,15 @@
 package defpackage;
 
-import android.text.Spannable;
-import java.lang.ref.WeakReference;
-import java.util.HashMap;
-public final class fm2 {
-    public final WeakReference a;
-    public final HashMap b = new HashMap();
-
-    public fm2(Spannable spannable) {
-        this.a = new WeakReference(spannable);
+import java.util.AbstractCollection;
+import java.util.Collection;
+public abstract class fm2 extends em2 {
+    public static void d(Iterable iterable, AbstractCollection abstractCollection) {
+        if (iterable instanceof Collection) {
+            abstractCollection.addAll((Collection) iterable);
+            return;
+        }
+        for (Object obj : iterable) {
+            abstractCollection.add(obj);
+        }
     }
 }

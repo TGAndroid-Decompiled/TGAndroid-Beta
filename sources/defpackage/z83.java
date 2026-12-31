@@ -1,37 +1,35 @@
 package defpackage;
-
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-public final class z83 extends lqb implements lx4 {
-    public Iterator a;
-    public vsa b;
+public final class z83 extends ajb implements vu4 {
+    public ad9 a;
+    public byte b;
     public Object c;
-    public byte d;
-    public Object e;
-    public final List f;
-    public final ArrayList h;
+    public final ad9 d;
+    public final a93 e;
+    public final Object f;
+    public final boolean h;
 
-    public z83(List list, ArrayList arrayList, wy2 wy2Var) {
-        super(2, wy2Var);
-        this.f = list;
-        this.h = arrayList;
+    public z83(ad9 ad9Var, a93 a93Var, Object obj, boolean z, hx2 hx2Var) {
+        super(2, hx2Var);
+        this.d = ad9Var;
+        this.e = a93Var;
+        this.f = obj;
+        this.h = z;
     }
 
     @Override
-    public final wy2 create(Object obj, wy2 wy2Var) {
-        z83 z83Var = new z83(this.f, this.h, wy2Var);
-        z83Var.e = obj;
+    public final hx2 create(Object obj, hx2 hx2Var) {
+        z83 z83Var = new z83(this.d, this.e, this.f, this.h, hx2Var);
+        z83Var.c = obj;
         return z83Var;
     }
 
     @Override
     public final Object invoke(Object obj, Object obj2) {
-        return ((z83) create(obj, (wy2) obj2)).invokeSuspend(a8f.a);
+        return ((z83) create((gg4) obj, (hx2) obj2)).invokeSuspend(fgf.a);
     }
 
     @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r12) {
+    public final java.lang.Object invokeSuspend(java.lang.Object r9) {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.z83.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

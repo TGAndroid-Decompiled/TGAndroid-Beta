@@ -1,246 +1,314 @@
 package defpackage;
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.util.Property;
+import android.util.SparseIntArray;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class sh3 implements xbf, rg9, wm7 {
-    public final byte a;
-    public final yh3 b;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+public final class sh3 extends FrameLayout {
+    public int a;
+    public boolean b;
+    public boolean c;
+    public int d;
+    public int e;
+    public VelocityTracker f;
+    public boolean h;
+    public final uh3 n;
 
-    public sh3(yh3 yh3Var, byte b) {
-        this.a = b;
-        this.b = yh3Var;
+    public sh3(uh3 uh3Var, Context context) {
+        super(context);
+        this.n = uh3Var;
+    }
+
+    public final boolean a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sh3.a():boolean");
+    }
+
+    public final boolean b(MotionEvent motionEvent, boolean z) {
+        int i;
+        a aVar;
+        uh3 uh3Var = this.n;
+        th3[] th3VarArr = uh3Var.f;
+        ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = uh3Var.e;
+        SparseIntArray sparseIntArray = scrollSlidingTextTabStrip.S;
+        int i2 = scrollSlidingTextTabStrip.n;
+        if (z) {
+            i = 1;
+        } else {
+            i = -1;
+        }
+        int i3 = sparseIntArray.get(i2 + i, -1);
+        if (i3 < 0) {
+            return false;
+        }
+        getParent().requestDisallowInterceptTouchEvent(true);
+        this.c = false;
+        this.b = true;
+        this.d = (int) motionEvent.getX();
+        aVar = ((e) uh3Var).actionBar;
+        aVar.setEnabled(false);
+        uh3Var.e.setEnabled(false);
+        th3 th3Var = th3VarArr[1];
+        th3Var.f = i3;
+        th3Var.setVisibility(0);
+        uh3Var.r = z;
+        uh3Var.y0(true);
+        if (z) {
+            th3VarArr[1].setTranslationX(th3VarArr[0].getMeasuredWidth());
+            return true;
+        }
+        th3VarArr[1].setTranslationX(-th3VarArr[0].getMeasuredWidth());
+        return true;
     }
 
     @Override
-    public final void b(int r18, org.telegram.tgnet.TLObject r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sh3.b(int, org.telegram.tgnet.TLObject):void");
+    public final void dispatchDraw(Canvas canvas) {
+        fo5 fo5Var;
+        fo5 fo5Var2;
+        a aVar;
+        a aVar2;
+        super.dispatchDraw(canvas);
+        uh3 uh3Var = this.n;
+        fo5Var = ((e) uh3Var).parentLayout;
+        if (fo5Var != null) {
+            fo5Var2 = ((e) uh3Var).parentLayout;
+            aVar = ((e) uh3Var).actionBar;
+            int measuredHeight = aVar.getMeasuredHeight();
+            aVar2 = ((e) uh3Var).actionBar;
+            ((ActionBarLayout) fo5Var2).o(canvas, 255, measuredHeight + ((int) aVar2.getTranslationY()));
+        }
     }
 
     @Override
-    public final void e(float f, float f2, int i, View view) {
+    public final void onDraw(Canvas canvas) {
+        a aVar;
+        a aVar2;
+        uh3 uh3Var = this.n;
+        Paint paint = uh3Var.d;
+        paint.setColor(ave.v0(null, ave.X5, false));
+        aVar = ((e) uh3Var).actionBar;
+        aVar2 = ((e) uh3Var).actionBar;
+        canvas.drawRect(0.0f, aVar2.getTranslationY() + aVar.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight(), paint);
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (!a() && !this.n.e.L && !onTouchEvent(motionEvent)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        a aVar;
+        a aVar2;
+        a aVar3;
+        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        uh3 uh3Var = this.n;
+        th3[] th3VarArr = uh3Var.f;
+        aVar = ((e) uh3Var).actionBar;
+        measureChildWithMargins(aVar, i, 0, i2, 0);
+        aVar2 = ((e) uh3Var).actionBar;
+        int measuredHeight = aVar2.getMeasuredHeight();
+        this.h = true;
+        for (int i3 = 0; i3 < th3VarArr.length; i3++) {
+            th3 th3Var = th3VarArr[i3];
+            if (th3Var != null) {
+                rb9 rb9Var = th3Var.d;
+                if (rb9Var != null) {
+                    th3VarArr[i3].d.setPadding(0, measuredHeight - ((ViewGroup.MarginLayoutParams) rb9Var.getLayoutParams()).topMargin, 0, 0);
+                }
+                u98 u98Var = th3VarArr[i3].e;
+                if (u98Var != null) {
+                    u98Var.setPadding(0, measuredHeight, 0, 0);
+                }
+            }
+        }
+        jl3 jl3Var = uh3Var.a;
+        jl3Var.t4 = measuredHeight;
+        jl3Var.j3(true);
+        this.h = false;
+        int childCount = getChildCount();
+        for (int i4 = 0; i4 < childCount; i4++) {
+            View childAt = getChildAt(i4);
+            if (childAt != null && childAt.getVisibility() != 8) {
+                aVar3 = ((e) uh3Var).actionBar;
+                if (childAt != aVar3) {
+                    measureChildWithMargins(childAt, i, 0, i2, 0);
+                }
+            }
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        fo5 fo5Var;
+        float f;
+        float f2;
+        a aVar;
         boolean z;
-        boolean[] zArr;
-        yh3 yh3Var = this.b;
-        v6f G = yh3Var.R1.G(i - 1);
-        if (G != null) {
-            xh3 xh3Var = yh3Var.e2;
-            xh3 xh3Var2 = yh3Var.d2;
-            xh3 xh3Var3 = yh3Var.c2;
-            xh3 xh3Var4 = yh3Var.f2;
-            TLRPC.TL_chatBannedRights tL_chatBannedRights = yh3Var.q2;
-            int i2 = G.d;
-            if (i2 == 103) {
-                boolean z2 = !yh3Var.j2;
-                yh3Var.j2 = z2;
-                ((sie) view).setChecked(z2);
-                return;
+        float measuredWidth;
+        th3 th3Var;
+        th3 th3Var2;
+        int measuredWidth2;
+        th3 th3Var3;
+        th3 th3Var4;
+        boolean z2;
+        boolean z3;
+        int i;
+        uh3 uh3Var = this.n;
+        th3[] th3VarArr = uh3Var.f;
+        fo5Var = ((e) uh3Var).parentLayout;
+        boolean z4 = false;
+        if (((ActionBarLayout) fo5Var).i() || a()) {
+            return false;
+        }
+        if (motionEvent != null) {
+            VelocityTracker velocityTracker = this.f;
+            if (velocityTracker == null) {
+                velocityTracker = VelocityTracker.obtain();
+                this.f = velocityTracker;
             }
-            int i3 = G.a;
-            if (i3 == 37) {
-                int i4 = i2 >>> 24;
-                int i5 = 16777215 & i2;
-                if (i4 == 0) {
-                    xh3Var3.g(i5);
-                } else if (i4 == 1) {
-                    xh3Var2.g(i5);
-                    yh3Var.X0();
-                } else if (i2 == 3) {
-                    xh3Var.g(i5);
-                    yh3Var.X0();
-                } else if (i4 == 2) {
-                    xh3Var4.g(i5);
-                }
-            } else if (i3 != 36 && i3 != 35) {
-                if (i3 == 39) {
-                    if (G.u) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(yh3Var.getContext());
-                        String M0 = fj6.M0(2131743134, null);
-                        ze zeVar = alertDialog$Builder.a;
-                        zeVar.V = M0;
-                        zeVar.X = fj6.M0(2131743133, null);
-                        alertDialog$Builder.j(fj6.M0(2131747363, null), null);
-                        zeVar.show();
-                        return;
-                    }
-                    if (i2 == 2) {
-                        tL_chatBannedRights.invite_users = !tL_chatBannedRights.invite_users;
-                        yh3Var.Y0();
-                    } else if (i2 == 3) {
-                        tL_chatBannedRights.pin_messages = !tL_chatBannedRights.pin_messages;
-                        yh3Var.Y0();
-                    } else if (i2 == 4) {
-                        tL_chatBannedRights.change_info = !tL_chatBannedRights.change_info;
-                        yh3Var.Y0();
-                    } else if (i2 == 5) {
-                        tL_chatBannedRights.manage_topics = !tL_chatBannedRights.manage_topics;
-                        yh3Var.Y0();
-                    } else if (i2 == 0) {
-                        tL_chatBannedRights.send_plain = !tL_chatBannedRights.send_plain;
-                        yh3Var.Y0();
-                    }
-                    yh3Var.R1.O(true);
-                } else if (i3 == 40) {
-                    yh3Var.s2 = !yh3Var.s2;
-                    yh3Var.O0();
-                    yh3Var.R1.O(true);
-                    yh3Var.z0();
-                } else if (i2 == 100) {
-                    yh3Var.v2 = false;
-                    boolean z3 = !yh3Var.w2;
-                    yh3Var.w2 = z3;
-                    yh3Var.x2 = z3;
-                    yh3Var.O0();
-                    yh3Var.R1.O(true);
-                    yh3Var.z0();
-                    yh3Var.X0();
-                } else if (i3 == 38) {
-                    boolean z4 = yh3Var.a2;
-                    yh3Var.a2 = !z4;
-                    if (!z4) {
-                        zArr = yh3Var.h2;
-                    } else {
-                        zArr = yh3Var.g2;
-                    }
-                    if (xh3Var4.g != 0) {
-                        xh3Var4.e = zArr;
-                        xh3Var4.h();
-                        xh3Var4.i();
-                    }
-                    yh3Var.R1.O(true);
-                    yh3Var.Y0();
-                }
-            } else if (i2 == 0) {
-                xh3Var3.f();
-            } else if (i2 == 1) {
-                xh3Var2.f();
-                yh3Var.X0();
-            } else if (i2 == 3) {
-                xh3Var.f();
-                yh3Var.X0();
-            } else if (i2 == 2) {
-                xh3Var4.f();
-            } else if (i3 == 35) {
-                if (G.u) {
-                    AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(yh3Var.getContext());
-                    String M02 = fj6.M0(2131743134, null);
-                    ze zeVar2 = alertDialog$Builder2.a;
-                    zeVar2.V = M02;
-                    zeVar2.X = fj6.M0(2131743133, null);
-                    alertDialog$Builder2.j(fj6.M0(2131747363, null), null);
-                    zeVar2.show();
-                    return;
-                }
-                if (i2 == 6) {
-                    z = true;
-                    tL_chatBannedRights.send_photos = !tL_chatBannedRights.send_photos;
-                    yh3Var.Y0();
+            velocityTracker.addMovement(motionEvent);
+        }
+        if (motionEvent != null && motionEvent.getAction() == 0 && !this.b && !this.c) {
+            this.a = motionEvent.getPointerId(0);
+            this.c = true;
+            this.d = (int) motionEvent.getX();
+            this.e = (int) motionEvent.getY();
+            this.f.clear();
+        } else if (motionEvent != null && motionEvent.getAction() == 2 && motionEvent.getPointerId(0) == this.a) {
+            int x = (int) (motionEvent.getX() - this.d);
+            int abs = Math.abs(((int) motionEvent.getY()) - this.e);
+            if (this.b && (!uh3Var.r ? x < 0 : x > 0)) {
+                if (x < 0) {
+                    z3 = true;
                 } else {
-                    z = true;
-                    if (i2 == 7) {
-                        tL_chatBannedRights.send_videos = !tL_chatBannedRights.send_videos;
-                        yh3Var.Y0();
-                    } else if (i2 == 9) {
-                        tL_chatBannedRights.send_audios = !tL_chatBannedRights.send_audios;
-                        yh3Var.Y0();
-                    } else if (i2 == 8) {
-                        tL_chatBannedRights.send_docs = !tL_chatBannedRights.send_docs;
-                        yh3Var.Y0();
-                    } else if (i2 == 11) {
-                        tL_chatBannedRights.send_roundvideos = !tL_chatBannedRights.send_roundvideos;
-                        yh3Var.Y0();
-                    } else if (i2 == 10) {
-                        tL_chatBannedRights.send_voices = !tL_chatBannedRights.send_voices;
-                        yh3Var.Y0();
-                    } else if (i2 == 15) {
-                        tL_chatBannedRights.send_reactions = !tL_chatBannedRights.send_reactions;
-                        yh3Var.Y0();
+                    z3 = false;
+                }
+                if (!b(motionEvent, z3)) {
+                    this.c = true;
+                    this.b = false;
+                    th3VarArr[0].setTranslationX(0.0f);
+                    th3 th3Var5 = th3VarArr[1];
+                    if (uh3Var.r) {
+                        i = th3VarArr[0].getMeasuredWidth();
                     } else {
-                        if (i2 == 12) {
-                            boolean z5 = !tL_chatBannedRights.send_stickers;
-                            tL_chatBannedRights.send_inline = z5;
-                            tL_chatBannedRights.send_gifs = z5;
-                            tL_chatBannedRights.send_games = z5;
-                            tL_chatBannedRights.send_stickers = z5;
-                            yh3Var.Y0();
-                        } else if (i2 == 14) {
-                            if (!tL_chatBannedRights.send_plain && !yh3Var.p2.send_plain) {
-                                tL_chatBannedRights.embed_links = !tL_chatBannedRights.embed_links;
-                                yh3Var.Y0();
-                            } else {
-                                int i6 = 0;
-                                while (true) {
-                                    if (i6 >= yh3Var.R1.H.size()) {
-                                        break;
-                                    }
-                                    v6f G2 = yh3Var.R1.G(i6);
-                                    if (G2.a == 39 && G2.d == 0) {
-                                        ci9 N = yh3Var.m1.N(i6 + 1);
-                                        if (N != null) {
-                                            View view2 = N.a;
-                                            float f3 = -yh3Var.z2;
-                                            yh3Var.z2 = f3;
-                                            nm.F3(f3, view2, null);
-                                        }
-                                    } else {
-                                        i6++;
-                                    }
-                                }
-                                oy0.APP_ERROR.a();
-                                return;
-                            }
-                        } else if (i2 == 13) {
-                            z = true;
-                            tL_chatBannedRights.send_polls = !tL_chatBannedRights.send_polls;
-                            yh3Var.Y0();
-                        } else {
-                            z = true;
-                            if (i2 == 101) {
-                                yh3Var.w2 = !yh3Var.w2;
-                                yh3Var.X0();
-                            } else if (i2 == 102) {
-                                yh3Var.x2 = !yh3Var.x2;
-                                yh3Var.T0();
-                            }
-                        }
-                        z = true;
+                        i = -th3VarArr[0].getMeasuredWidth();
+                    }
+                    th3Var5.setTranslationX(i);
+                    uh3Var.e.j(0.0f, th3VarArr[1].f);
+                }
+            }
+            if (this.c && !this.b) {
+                if (Math.abs(x) >= pm.d1(true, 0.3f) && Math.abs(x) > abs) {
+                    if (x < 0) {
+                        z4 = true;
+                    }
+                    b(motionEvent, z4);
+                }
+            } else if (this.b) {
+                th3VarArr[0].setTranslationX(x);
+                if (uh3Var.r) {
+                    th3VarArr[1].setTranslationX(th3VarArr[0].getMeasuredWidth() + x);
+                } else {
+                    th3VarArr[1].setTranslationX(x - th3VarArr[0].getMeasuredWidth());
+                }
+                uh3Var.e.j(Math.abs(x) / th3VarArr[0].getMeasuredWidth(), th3VarArr[1].f);
+            }
+        } else if (motionEvent == null || (motionEvent.getPointerId(0) == this.a && (motionEvent.getAction() == 3 || motionEvent.getAction() == 1 || motionEvent.getAction() == 6))) {
+            this.f.computeCurrentVelocity(1000, uh3Var.w);
+            if (motionEvent != null && motionEvent.getAction() != 3) {
+                f = this.f.getXVelocity();
+                f2 = this.f.getYVelocity();
+                if (!this.b && Math.abs(f) >= 3000.0f && Math.abs(f) > Math.abs(f2)) {
+                    if (f < 0.0f) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    b(motionEvent, z2);
+                }
+            } else {
+                f = 0.0f;
+                f2 = 0.0f;
+            }
+            if (this.b) {
+                float x2 = th3VarArr[0].getX();
+                uh3Var.h = new AnimatorSet();
+                if (Math.abs(x2) < th3VarArr[0].getMeasuredWidth() / 3.0f && (Math.abs(f) < 3500.0f || Math.abs(f) < Math.abs(f2))) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                uh3Var.s = z;
+                Property property = View.TRANSLATION_X;
+                if (z) {
+                    measuredWidth = Math.abs(x2);
+                    boolean z5 = uh3Var.r;
+                    AnimatorSet animatorSet = uh3Var.h;
+                    if (z5) {
+                        animatorSet.playTogether(ObjectAnimator.ofFloat(th3VarArr[0], property, 0.0f), ObjectAnimator.ofFloat(th3VarArr[1], property, th3Var4.getMeasuredWidth()));
+                    } else {
+                        animatorSet.playTogether(ObjectAnimator.ofFloat(th3VarArr[0], property, 0.0f), ObjectAnimator.ofFloat(th3VarArr[1], property, -th3Var3.getMeasuredWidth()));
+                    }
+                } else {
+                    measuredWidth = th3VarArr[0].getMeasuredWidth() - Math.abs(x2);
+                    boolean z6 = uh3Var.r;
+                    AnimatorSet animatorSet2 = uh3Var.h;
+                    if (z6) {
+                        animatorSet2.playTogether(ObjectAnimator.ofFloat(th3VarArr[0], property, -th3Var2.getMeasuredWidth()), ObjectAnimator.ofFloat(th3VarArr[1], property, 0.0f));
+                    } else {
+                        animatorSet2.playTogether(ObjectAnimator.ofFloat(th3VarArr[0], property, th3Var.getMeasuredWidth()), ObjectAnimator.ofFloat(th3VarArr[1], property, 0.0f));
                     }
                 }
-                yh3Var.R1.O(z);
+                uh3Var.h.setInterpolator(uh3.y);
+                int measuredWidth3 = getMeasuredWidth();
+                float f3 = measuredWidth3 / 2;
+                float J = (pm.J(Math.min(1.0f, (measuredWidth * 1.0f) / measuredWidth3)) * f3) + f3;
+                float abs2 = Math.abs(f);
+                if (abs2 > 0.0f) {
+                    measuredWidth2 = Math.round(Math.abs(J / abs2) * 1000.0f) << 2;
+                } else {
+                    measuredWidth2 = (int) (((measuredWidth / getMeasuredWidth()) + 1.0f) * 100.0f);
+                }
+                uh3Var.h.setDuration(Math.max(150, Math.min(measuredWidth2, 600)));
+                uh3Var.h.addListener(new qf2(this, (byte) 9));
+                uh3Var.h.start();
+                uh3Var.n = true;
+                this.b = false;
+            } else {
+                this.c = false;
+                aVar = ((e) uh3Var).actionBar;
+                aVar.setEnabled(true);
+                uh3Var.e.setEnabled(true);
+            }
+            VelocityTracker velocityTracker2 = this.f;
+            if (velocityTracker2 != null) {
+                velocityTracker2.recycle();
+                this.f = null;
             }
         }
+        return this.b;
     }
 
     @Override
-    public final void run(long j) {
-        byte b = this.a;
-        yh3 yh3Var = this.b;
-        switch (b) {
-            case 5:
-                e R = LaunchActivity.R();
-                if (R != null) {
-                    R.presentFragment(yv1.ra(j));
-                }
-                yh3Var.dismiss();
-                return;
-            default:
-                e R2 = LaunchActivity.R();
-                if (R2 != null) {
-                    R2.presentFragment(yv1.ra(j));
-                }
-                yh3Var.dismiss();
-                return;
+    public final void requestLayout() {
+        if (this.h) {
+            return;
         }
-    }
-
-    @Override
-    public final boolean z(View view) {
-        return false;
-    }
-
-    @Override
-    public final void r(View view, float f, float f2) {
+        super.requestLayout();
     }
 }

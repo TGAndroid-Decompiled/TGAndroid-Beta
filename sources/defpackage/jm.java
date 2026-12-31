@@ -1,60 +1,33 @@
 package defpackage;
 
-import android.text.Selection;
-import android.text.Spannable;
-import android.text.method.LinkMovementMethod;
-import android.view.MotionEvent;
-import android.widget.TextView;
-public final class jm extends LinkMovementMethod {
-    public final byte a;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+public final class jm extends ClickableSpan {
+    public final boolean a;
+    public final int b;
+    public final wue c;
+    public final Runnable d;
 
-    public jm(byte b) {
-        this.a = b;
+    public jm(boolean z, int i, wue wueVar, Runnable runnable) {
+        this.a = z;
+        this.b = i;
+        this.c = wueVar;
+        this.d = runnable;
     }
 
     @Override
-    public final boolean onTouchEvent(TextView textView, Spannable spannable, MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                try {
-                    boolean onTouchEvent = super.onTouchEvent(textView, spannable, motionEvent);
-                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                        Selection.removeSelection(spannable);
-                    }
-                    return onTouchEvent;
-                } catch (Exception e) {
-                    ug4.g(e, true);
-                    return false;
-                }
-            case 1:
-                try {
-                    boolean onTouchEvent2 = super.onTouchEvent(textView, spannable, motionEvent);
-                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                        Selection.removeSelection(spannable);
-                    }
-                    return onTouchEvent2;
-                } catch (Exception e2) {
-                    ug4.g(e2, true);
-                    return false;
-                }
-            case 2:
-                try {
-                    return super.onTouchEvent(textView, spannable, motionEvent);
-                } catch (Exception e3) {
-                    ug4.g(e3, true);
-                    return false;
-                }
-            default:
-                try {
-                    boolean onTouchEvent3 = super.onTouchEvent(textView, spannable, motionEvent);
-                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                        Selection.removeSelection(spannable);
-                    }
-                    return onTouchEvent3;
-                } catch (Exception e4) {
-                    ug4.g(e4, true);
-                    return false;
-                }
+    public final void onClick(View view) {
+        this.d.run();
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        textPaint.setUnderlineText(false);
+        if (this.a) {
+            textPaint.setTypeface(pm.o());
         }
+        textPaint.setColor(ave.u0(this.b, this.c));
     }
 }

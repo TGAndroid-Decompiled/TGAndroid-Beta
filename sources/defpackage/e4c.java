@@ -3,35 +3,28 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class e4c extends TLObject {
-    public String start_param;
-    public String text;
-
-    public static e4c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (1008755359 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (e4c) TLObject.TLdeserialize("inlineBotSwitchPM", tLObject, inputSerializedData, i, z);
-    }
+public final class e4c extends d4c {
+    private int flags;
 
     @Override
     public final String getName() {
-        return "inlineBotSwitchPM";
+        return "inputPaymentCredentials";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.text = inputSerializedData.readString(z);
-        this.start_param = inputSerializedData.readString(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.save = TLObject.hasFlag(readInt32, 1);
+        this.data = nub.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1008755359);
-        outputSerializedData.writeString(this.text);
-        outputSerializedData.writeString(this.start_param);
+        outputSerializedData.writeInt32(873977640);
+        int flag = TLObject.setFlag(this.flags, 1, this.save);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.data.serializeToStream(outputSerializedData);
     }
 }

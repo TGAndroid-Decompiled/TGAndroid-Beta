@@ -1,76 +1,69 @@
 package defpackage;
 
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.math.RoundingMode;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class m3a {
-    public long a;
-    public boolean b;
-    public int c;
-    public dc7 d;
-    public int e;
-    public long f;
-    public long g;
-    public long h;
-    public boolean i;
-    public int j;
-    public int k;
+public final class m3a extends k3a {
+    public final c27 j;
+    public final c27 k;
+    public final long l;
 
-    public static m3a a(int i, TLRPC.Message message) {
-        ?? obj = new Object();
-        obj.a = dc7.Y1(t9f.h(i).e(), message);
-        obj.b = false;
-        obj.c = message.id;
-        obj.d = new dc7(i, message, null, null, null, null, null, false, false, 0L, false, false, true, 0);
-        return obj;
+    public m3a(n79 n79Var, long j, long j2, long j3, long j4, long j5, ArrayList arrayList, long j6, c27 c27Var, c27 c27Var2, long j7, long j8) {
+        super(n79Var, j, j2, j3, j5, arrayList, j6, j7, j8);
+        this.j = c27Var;
+        this.k = c27Var2;
+        this.l = j4;
     }
 
-    public static m3a b(int i, roc rocVar, ArrayList arrayList) {
-        TLRPC.Message message;
-        ?? obj = new Object();
-        obj.a = gj3.n(rocVar.peer);
-        obj.b = rocVar.pinned;
-        obj.c = rocVar.top_message;
-        obj.f = rocVar.unread_count;
-        obj.g = rocVar.read_inbox_max_id;
-        obj.h = rocVar.read_outbox_max_id;
-        int i2 = 0;
-        while (true) {
-            if (i2 < arrayList.size()) {
-                message = (TLRPC.Message) arrayList.get(i2);
-                if (obj.c == message.id) {
-                    break;
-                }
-                i2++;
-            } else {
-                message = null;
-                break;
-            }
-        }
-        TLRPC.Message message2 = message;
-        if (message2 != null) {
-            obj.d = new dc7(i, message2, null, null, null, null, null, false, false, 0L, false, false, true, 0);
-        }
-        return obj;
+    @Override
+    public final p3a a() {
+        return new m3a(this.a, this.b, 0L, this.d, this.l, this.e, this.f, this.i, this.j, this.k, this.g, this.h);
     }
 
-    public final int c() {
-        TLRPC.Message message;
-        dc7 dc7Var = this.d;
-        if (dc7Var != null && (message = dc7Var.k) != null) {
-            if ((message.flags & 32768) != 0) {
-                return message.edit_date;
-            }
-            return message.date;
+    @Override
+    public final n79 b(ig9 ig9Var) {
+        c27 c27Var = this.j;
+        if (c27Var != null) {
+            qq4 qq4Var = ig9Var.a;
+            return new n79(0L, -1L, c27Var.x(qq4Var.k, 0L, 0L, qq4Var.a));
         }
-        return this.j;
+        return this.a;
     }
 
-    public final boolean d() {
-        TLRPC.Message message;
-        dc7 dc7Var = this.d;
-        if (dc7Var != null && (message = dc7Var.k) != null && (message.action instanceof qfc)) {
-            return true;
+    @Override
+    public final long e(long j) {
+        ArrayList arrayList = this.f;
+        if (arrayList != null) {
+            return arrayList.size();
         }
-        return false;
+        long j2 = this.l;
+        if (j2 != -1) {
+            return (j2 - this.d) + 1;
+        }
+        if (j == -9223372036854775807L) {
+            return -1L;
+        }
+        BigInteger multiply = BigInteger.valueOf(j).multiply(BigInteger.valueOf(this.b));
+        BigInteger multiply2 = BigInteger.valueOf(this.e).multiply(BigInteger.valueOf(1000000L));
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        int i = nj0.a;
+        return new BigDecimal(multiply).divide(new BigDecimal(multiply2), 0, roundingMode).toBigIntegerExact().longValue();
+    }
+
+    @Override
+    public final n79 i(gg9 gg9Var, long j) {
+        long j2;
+        ArrayList arrayList = this.f;
+        long j3 = j - this.d;
+        if (arrayList != null) {
+            j2 = ((n3a) arrayList.get((int) j3)).a;
+        } else {
+            j2 = j3 * this.e;
+        }
+        long j4 = j2;
+        qq4 qq4Var = gg9Var.a;
+        String str = qq4Var.a;
+        return new n79(0L, -1L, this.k.x(qq4Var.k, j, j4, str));
     }
 }

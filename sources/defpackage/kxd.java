@@ -3,25 +3,26 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 public final class kxd extends TLMethod {
-    public ArrayList<s6c> folder_peers;
+    public ArrayList<String> order;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "folders.editPeerFolders";
+        return "account.reorderUsernames";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1749536939);
-        Vector.serialize(outputSerializedData, this.folder_peers);
+        outputSerializedData.writeInt32(-279966037);
+        Vector.serializeString(outputSerializedData, this.order);
     }
 }

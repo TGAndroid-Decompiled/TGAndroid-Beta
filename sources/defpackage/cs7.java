@@ -1,18 +1,22 @@
 package defpackage;
-public final class cs7 {
-    public final fv5 a;
-    public final int[] b;
+public final class cs7 extends vh6 implements ps5 {
+    @Override
+    public final boolean i() {
+        return false;
+    }
 
-    public cs7(gj9 gj9Var, int[] iArr, byte b) {
-        switch (b) {
-            case 1:
-                this.a = fv5.q(gj9Var);
-                this.b = iArr;
-                return;
-            default:
-                this.a = fv5.q(gj9Var);
-                this.b = iArr;
-                return;
-        }
+    @Override
+    public final boolean isActive() {
+        return true;
+    }
+
+    @Override
+    public final String toString() {
+        return super.toString();
+    }
+
+    @Override
+    public final cs7 b() {
+        return this;
     }
 }

@@ -1,44 +1,31 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class zzc extends rvc {
-    public long channel_id;
-    private int flags;
-    public int folder_id;
-    public int max_id;
-    public int pts;
-    public int still_unread_count;
-
-    @Override
-    public final String getName() {
-        return "updateReadChannelInbox";
-    }
-
+import org.telegram.tgnet.Vector;
+public final class zzc extends yzc {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
+        int readInt32 = inputSerializedData.readInt32(z) & (-3937);
         this.flags = readInt32;
-        if (TLObject.hasFlag(readInt32, 1)) {
-            this.folder_id = inputSerializedData.readInt32(z);
-        }
-        this.channel_id = inputSerializedData.readInt64(z);
-        this.max_id = inputSerializedData.readInt32(z);
-        this.still_unread_count = inputSerializedData.readInt32(z);
-        this.pts = inputSerializedData.readInt32(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1842450928);
-        outputSerializedData.writeInt32(this.flags);
+        this.archived = TLObject.hasFlag(readInt32, 2);
+        this.official = TLObject.hasFlag(this.flags, 4);
+        this.masks = TLObject.hasFlag(this.flags, 8);
+        this.emojis = TLObject.hasFlag(this.flags, 128);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.folder_id);
+            this.installed_date = inputSerializedData.readInt32(z);
         }
-        outputSerializedData.writeInt64(this.channel_id);
-        outputSerializedData.writeInt32(this.max_id);
-        outputSerializedData.writeInt32(this.still_unread_count);
-        outputSerializedData.writeInt32(this.pts);
+        this.id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
+        this.title = inputSerializedData.readString(z);
+        this.short_name = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.thumbs = Vector.deserialize(inputSerializedData, new une((byte) 8), z);
+            this.thumb_dc_id = inputSerializedData.readInt32(z);
+            this.thumb_version = inputSerializedData.readInt32(z);
+        }
+        this.count = inputSerializedData.readInt32(z);
+        this.hash = inputSerializedData.readInt32(z);
+        soe.a(this);
     }
 }

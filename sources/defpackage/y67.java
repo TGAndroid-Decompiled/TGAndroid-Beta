@@ -1,201 +1,318 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import j$.util.Objects;
-public final class y67 implements i47 {
-    public final vq5 a;
-    public final int b;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.Rect;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public final class y67 extends FrameLayout implements ss7, tue {
+    public int H;
+    public int I;
+    public int J;
+    public CharSequence K;
+    public int L;
+    public SpannableStringBuilder M;
+    public int N;
+    public boolean O;
+    public ValueAnimator P;
+    public float Q;
+    public Rect R;
+    public Rect S;
+    public final int a;
+    public q6c b;
+    public final Rect c;
+    public en d;
+    public boolean e;
+    public final ge6 f;
+    public final TextPaint h;
+    public final CharSequence n;
+    public StaticLayout r;
+    public final String s;
+    public SpannableStringBuilder w;
+    public StaticLayout x;
+    public int y;
 
-    public y67(vq5 vq5Var, int i) {
-        this.a = vq5Var;
-        this.b = i;
-    }
-
-    @Override
-    public final void a(int i, hja hjaVar) {
-        Bundle bundle = Bundle.EMPTY;
-        Bundle a = hjaVar.a();
-        uq5 uq5Var = (uq5) this.a;
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            drh.a(obtain, a);
-            drh.a(obtain, bundle);
-            uq5Var.a.transact(3005, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final void b(int i) {
-        uq5 uq5Var = (uq5) this.a;
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            uq5Var.a.transact(3011, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final void c(int i, int i2, int i3) {
-        uq5 uq5Var = (uq5) this.a;
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            obtain.writeInt(i2);
-            obtain.writeInt(i3);
-            uq5Var.a.transact(3018, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final void d(int i, t96 t96Var) {
-        Bundle bundle = new Bundle();
-        bundle.putInt(t96.d, t96Var.a);
-        bundle.putLong(t96.e, t96Var.b);
-        bundle.putBundle(t96.g, t96Var.c.a());
-        bundle.putInt(t96.f, 4);
-        uq5 uq5Var = (uq5) this.a;
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            drh.a(obtain, bundle);
-            uq5Var.a.transact(3003, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final void e() {
-        z0i.a(this.a);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && obj.getClass() == y67.class) {
-            return Objects.equals(this.a.asBinder(), ((y67) obj).a.asBinder());
-        }
-        return false;
-    }
-
-    @Override
-    public final void f(int i, dq8 dq8Var) {
-        Bundle b = dq8Var.b();
-        uq5 uq5Var = (uq5) this.a;
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            drh.a(obtain, b);
-            uq5Var.a.transact(3009, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a.asBinder());
-    }
-
-    @Override
-    public final void i(int i, gka gkaVar) {
-        Bundle bundle = new Bundle();
-        bundle.putInt(gka.e, gkaVar.a);
-        bundle.putBundle(gka.f, gkaVar.b);
-        bundle.putLong(gka.g, gkaVar.c);
-        tja tjaVar = gkaVar.d;
-        if (tjaVar != null) {
-            bundle.putBundle(gka.h, tjaVar.a());
-        }
-        uq5 uq5Var = (uq5) this.a;
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            drh.a(obtain, bundle);
-            uq5Var.a.transact(3002, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final void n(int i, oq8 oq8Var, dq8 dq8Var, boolean z, boolean z2) {
-        boolean z3;
-        ?? r3;
-        Parcel obtain;
-        boolean z4 = false;
-        int i2 = this.b;
-        if (i2 != 0) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        wyh.q(z3);
-        if (!z && dq8Var.a(17)) {
-            r3 = 0;
-        } else {
-            r3 = 1;
-        }
-        if (z2 || !dq8Var.a(30)) {
-            z4 = true;
-        }
-        vq5 vq5Var = this.a;
-        if (i2 >= 2) {
-            Bundle f = oq8Var.e(dq8Var, z, z2).f(i2);
-            Bundle bundle = new Bundle();
-            bundle.putBoolean(nq8.a, r3);
-            bundle.putBoolean(nq8.b, z4);
-            uq5 uq5Var = (uq5) vq5Var;
-            obtain = Parcel.obtain();
-            try {
-                obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-                obtain.writeInt(i);
-                drh.a(obtain, f);
-                drh.a(obtain, bundle);
-                uq5Var.a.transact(3013, obtain, null, 1);
-                return;
-            } finally {
+    public y67(int i, int i2, wue wueVar, Context context, ArrayList arrayList) {
+        super(context);
+        String M0;
+        String str;
+        TLRPC.Document document;
+        dpd o0;
+        rzc rzcVar;
+        ArrayList<TLRPC.Document> arrayList2;
+        String G;
+        this.c = new Rect();
+        this.e = false;
+        this.N = -1;
+        this.O = true;
+        this.Q = 0.0f;
+        this.a = i;
+        int i3 = ave.c6;
+        rq9 W = ave.W(ave.u0(i3, wueVar), 0, 16);
+        xve M = bwe.M(i3);
+        setBackground(W);
+        bwe.j(this, W, null, M, wueVar);
+        TextPaint textPaint = new TextPaint(1);
+        this.h = textPaint;
+        textPaint.setTextSize(pm.M(13.0f));
+        textPaint.setColor(ave.u0(ave.y8, wueVar));
+        if (arrayList.size() > 1) {
+            if (i2 == 0) {
+                G = rf6.G(arrayList.size(), "MessageContainsEmojiPacks", new Object[0]);
+            } else {
+                G = rf6.G(arrayList.size(), "MessageContainsReactionsPacks", new Object[0]);
             }
+            SpannableStringBuilder X2 = pm.X2(G);
+            this.n = X2;
+            xef[] xefVarArr = (xef[]) X2.getSpans(0, X2.length(), xef.class);
+            for (int i4 = 0; xefVarArr != null && i4 < xefVarArr.length; i4++) {
+                int spanStart = X2.getSpanStart(xefVarArr[i4]);
+                int spanEnd = X2.getSpanEnd(xefVarArr[i4]);
+                X2.removeSpan(xefVarArr[i4]);
+                X2.setSpan(new ul2(this), spanStart, spanEnd, 33);
+            }
+        } else if (arrayList.size() == 1) {
+            if (i2 == 0) {
+                M0 = rf6.M0(2131748203, null);
+            } else if (i2 == 3) {
+                M0 = rf6.M0(2131748199, null);
+            } else {
+                M0 = rf6.M0(2131748198, null);
+            }
+            String[] split = M0.split("%s");
+            if (split.length <= 1) {
+                this.n = M0;
+                return;
+            }
+            q6c q6cVar = (q6c) arrayList.get(0);
+            this.b = q6cVar;
+            if (q6cVar != null && (o0 = cw6.e0(i).o0(this.b, false)) != null && (rzcVar = o0.set) != null) {
+                str = rzcVar.title;
+                int i5 = 0;
+                while (true) {
+                    ArrayList<TLRPC.Document> arrayList3 = o0.documents;
+                    if (arrayList3 == null || i5 >= arrayList3.size()) {
+                        break;
+                    } else if (o0.documents.get(i5).id == o0.set.thumb_document_id) {
+                        document = o0.documents.get(i5);
+                        break;
+                    } else {
+                        i5++;
+                    }
+                }
+                document = null;
+                if (document == null && (arrayList2 = o0.documents) != null && arrayList2.size() > 0) {
+                    document = o0.documents.get(0);
+                }
+            } else {
+                str = null;
+                document = null;
+            }
+            if (str != null && document != null) {
+                SpannableString spannableString = new SpannableString(z77.V(document));
+                spannableString.setSpan(new w67(this, document, this.h.getFontMetricsInt()), 0, spannableString.length(), 33);
+                en l = en.l(i, 0, document);
+                this.d = l;
+                bwe.x(this, l, ave.h6, wueVar, PorterDuff.Mode.SRC_IN);
+                this.d.b(this);
+                SpannableString spannableString2 = new SpannableString(str);
+                spannableString2.setSpan(new ul2(this), 0, spannableString2.length(), 33);
+                this.n = new SpannableStringBuilder().append((CharSequence) split[0]).append((CharSequence) spannableString).append(' ').append((CharSequence) spannableString2).append((CharSequence) split[1]);
+                this.Q = 1.0f;
+                this.b = null;
+                return;
+            }
+            this.n = split[0];
+            this.s = split[1];
+            ge6 ge6Var = new ge6(wueVar);
+            this.f = ge6Var;
+            ge6Var.l = ave.A8;
+            ge6Var.m = ave.c6;
+            ge6Var.j(4.0f);
+        } else if (i2 == 4) {
+            this.n = pm.S2(rf6.M0(2131744283, null), ave.Rc, 2, null, wueVar);
         }
-        Bundle f2 = oq8Var.e(dq8Var, z, true).f(i2);
-        uq5 uq5Var2 = (uq5) vq5Var;
-        obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            drh.a(obtain, f2);
-            obtain.writeInt(r3);
-            uq5Var2.a.transact(3007, obtain, null, 1);
-        } finally {
+    }
+
+    public final int a(int i, boolean z) {
+        int i2;
+        float f;
+        float f2;
+        int i3 = 0;
+        if (i <= 0) {
+            return 0;
+        }
+        CharSequence charSequence = this.K;
+        TextPaint textPaint = this.h;
+        CharSequence charSequence2 = this.n;
+        if (charSequence2 != charSequence || this.J != i) {
+            if (charSequence2 != null) {
+                StaticLayout staticLayout = new StaticLayout(charSequence2, 0, charSequence2.length(), textPaint, Math.max(i, 0), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                this.r = staticLayout;
+                ge6 ge6Var = this.f;
+                if (ge6Var != null && this.S == null) {
+                    int lineCount = staticLayout.getLineCount() - 1;
+                    this.y = pm.M(2.0f) + ((int) this.r.getPrimaryHorizontal(charSequence2.length()));
+                    this.H = this.r.getLineTop(lineCount);
+                    this.I = r3 - this.H;
+                    float min = Math.min(pm.M(100.0f), this.r.getWidth() - this.y);
+                    Rect rect = this.R;
+                    if (rect == null) {
+                        rect = new Rect();
+                        this.R = rect;
+                    }
+                    int i4 = this.y;
+                    rect.set(i4, this.H, (int) (i4 + min), r3);
+                    ge6Var.setBounds(this.R);
+                    this.e = true;
+                }
+            } else {
+                this.r = null;
+                this.e = false;
+            }
+            this.K = charSequence2;
+            this.J = i;
+        }
+        SpannableStringBuilder spannableStringBuilder = this.w;
+        if (spannableStringBuilder != this.M || this.L != i) {
+            if (spannableStringBuilder != null) {
+                SpannableStringBuilder spannableStringBuilder2 = this.w;
+                i2 = i;
+                this.x = new StaticLayout(spannableStringBuilder2, 0, spannableStringBuilder2.length(), textPaint, i2, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            } else {
+                i2 = i;
+                this.x = null;
+            }
+            this.M = this.w;
+            this.L = i2;
+        }
+        StaticLayout staticLayout2 = this.r;
+        if (staticLayout2 != null) {
+            i3 = staticLayout2.getHeight();
+        }
+        StaticLayout staticLayout3 = this.x;
+        if (staticLayout3 != null) {
+            float height = staticLayout3.getHeight() - this.I;
+            if (z) {
+                f2 = 1.0f;
+            } else {
+                f2 = this.Q;
+            }
+            f = height * f2;
+        } else {
+            f = 0.0f;
+        }
+        return i3 + ((int) f);
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ave.y8));
+    }
+
+    @Override
+    public final void didReceivedNotification(int r8, int r9, java.lang.Object... r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y67.didReceivedNotification(int, int, java.lang.Object[]):void");
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        en enVar = this.d;
+        if (enVar != null) {
+            enVar.b(this);
+        }
+        ws7.f(this.a).b(this, ws7.D0);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        en enVar = this.d;
+        if (enVar != null) {
+            enVar.o(this);
+        }
+        ws7.f(this.a).n(this, ws7.D0);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Rect rect;
+        super.onDraw(canvas);
+        if (this.r != null) {
+            canvas.save();
+            canvas.translate(getPaddingLeft(), getPaddingTop());
+            TextPaint textPaint = this.h;
+            textPaint.setAlpha(255);
+            this.r.draw(canvas);
+            ge6 ge6Var = this.f;
+            if (ge6Var != null && this.e) {
+                ge6Var.setAlpha((int) ((1.0f - this.Q) * 255.0f));
+                Rect rect2 = this.R;
+                if (rect2 != null && (rect = this.S) != null) {
+                    float f = this.Q;
+                    Rect rect3 = pm.Q;
+                    pm.a2(rect2, rect, f, rect3);
+                    ge6Var.setBounds(rect3);
+                }
+                ge6Var.draw(canvas);
+                invalidate();
+            }
+            if (this.x != null) {
+                canvas.save();
+                canvas.translate(0.0f, this.H);
+                textPaint.setAlpha((int) (this.Q * 255.0f));
+                this.x.draw(canvas);
+                canvas.restore();
+            }
+            en enVar = this.d;
+            if (enVar != null) {
+                enVar.setAlpha((int) (this.Q * 255.0f));
+                this.d.setBounds(this.c);
+                this.d.draw(canvas);
+            }
+            canvas.restore();
         }
     }
 
     @Override
-    public final void o(int i, dka dkaVar, boolean z, boolean z2, int i2) {
-        Bundle b = dkaVar.a(z, z2).b(i2);
-        uq5 uq5Var = (uq5) this.a;
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            drh.a(obtain, b);
-            uq5Var.a.transact(3008, obtain, null, 1);
-        } finally {
-            obtain.recycle();
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        setPadding(pm.M(13.0f), pm.M(8.0f), pm.M(13.0f), pm.M(8.0f));
+        int size = View.MeasureSpec.getSize(i);
+        if (this.O && (i3 = this.N) > 0) {
+            size = Math.min(size, i3);
+        }
+        this.N = size;
+        int paddingLeft = (size - getPaddingLeft()) - getPaddingRight();
+        if (paddingLeft < 0) {
+            paddingLeft = 0;
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + a(paddingLeft, false), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        TextPaint textPaint = this.h;
+        if (textPaint != null) {
+            try {
+                int alpha = textPaint.getAlpha();
+                textPaint.setColor(ave.v0(null, ave.y8, false));
+                textPaint.setAlpha(alpha);
+                invalidate();
+            } catch (Exception e) {
+                qe4.g(e, true);
+            }
         }
     }
 }

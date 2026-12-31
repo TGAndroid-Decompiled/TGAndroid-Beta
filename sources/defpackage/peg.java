@@ -1,3 +1,5 @@
 package defpackage;
-public final class peg extends Exception {
+
+import android.os.IInterface;
+public interface peg extends IInterface {
 }

@@ -2,40 +2,28 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class c7e extends TLMethod {
-    public h0c filter;
-    private int flags;
-    public int id;
+    public int from_version;
+    public String lang_code;
+    public String lang_pack;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+        return j9c.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.updateDialogFilter";
+        return "langpack.getDifference";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(450142282);
-        int i = this.flags;
-        if (this.filter != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt32(this.id);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.filter.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(-845657435);
+        outputSerializedData.writeString(this.lang_pack);
+        outputSerializedData.writeString(this.lang_code);
+        outputSerializedData.writeInt32(this.from_version);
     }
 }

@@ -1,107 +1,151 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.Locale;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-public final class jz9 extends e {
-    public static final int[] d = {750000, 1000000, 1200000, 2000000};
-    public final byte a;
-    public ch9 b;
-    public bh9 c;
+import android.app.IntentService;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.content.Intent;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.util.Log;
+public abstract class jz9 extends IntentService {
+    public final boolean a;
+    public final short b;
+    public final Intent c;
+    public final Intent d;
+    public iz9 e;
+    public iz9 f;
 
-    public jz9(Bundle bundle, byte b) {
-        super(bundle);
-        this.a = b;
+    public jz9() {
+        super("SearchActionVerificationClientService");
+        this.c = new Intent("com.google.android.googlequicksearchbox.SEARCH_ACTION_VERIFICATION_SERVICE").setPackage("com.google.android.googlequicksearchbox");
+        this.d = new Intent("com.google.android.apps.assistant.go.verification.VERIFICATION_SERVICE").setPackage("com.google.android.apps.assistant");
+        this.a = !"user".equals(Build.TYPE);
+        this.b = (short) 1000;
     }
 
-    public static String h0(int i) {
-        if (i % 1000000 == 0) {
-            return (i / 1000000) + " Mbps";
-        } else if (i > 1000000) {
-            return String.format(Locale.US, "%.1f Mbps", Float.valueOf(i / 1000000.0f));
+    public final boolean a(String str) {
+        ApplicationInfo applicationInfo;
+        try {
+            PackageInfo packageInfo = getPackageManager().getPackageInfo(str, 0);
+            if (packageInfo != null && (applicationInfo = packageInfo.applicationInfo) != null) {
+                if (applicationInfo.enabled) {
+                    return true;
+                }
+            }
+            return false;
+        } catch (PackageManager.NameNotFoundException e) {
+            Log.w("SAVerificationClientS", "Couldn't find package name ".concat(str), e);
+            return false;
+        }
+    }
+
+    public final boolean b(java.lang.String r11, android.content.Intent r12, defpackage.iz9 r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jz9.b(java.lang.String, android.content.Intent, iz9):boolean");
+    }
+
+    @Override
+    public final void onCreate() {
+        if (this.a) {
+            Log.d("SAVerificationClientS", "onCreate");
+        }
+        super.onCreate();
+        this.e = new iz9(this);
+        if (a("com.google.android.googlequicksearchbox") && (!"user".equals(Build.TYPE) || v8i.a(this, "com.google.android.googlequicksearchbox"))) {
+            bindService(this.c, this.e, 1);
+        }
+        this.f = new iz9(this);
+        if (a("com.google.android.apps.assistant") && (!"user".equals(Build.TYPE) || v8i.a(this, "com.google.android.apps.assistant"))) {
+            bindService(this.d, this.f, 1);
+        }
+        if (Build.VERSION.SDK_INT >= 26) {
+            ol.g();
+            NotificationChannel notificationChannel = new NotificationChannel("Assistant_verifier", getApplicationContext().getResources().getString(2131230720), 2);
+            notificationChannel.enableVibration(false);
+            notificationChannel.enableLights(false);
+            notificationChannel.setShowBadge(false);
+            ((NotificationManager) getApplicationContext().getSystemService(NotificationManager.class)).createNotificationChannel(notificationChannel);
+            jt7 jt7Var = new jt7(getApplicationContext(), "Assistant_verifier");
+            jt7Var.q = "Assistant_verifier";
+            jt7Var.e = jt7.c(getApplicationContext().getResources().getString(2131230721));
+            jt7Var.F.icon = 17301545;
+            jt7Var.j = -2;
+            jt7Var.x = 1;
+            startForeground(10000, jt7Var.b());
+        }
+    }
+
+    @Override
+    public final void onDestroy() {
+        if (this.a) {
+            Log.d("SAVerificationClientS", "onDestroy");
+        }
+        super.onDestroy();
+        if (this.e.a()) {
+            unbindService(this.e);
+        }
+        if (this.f.a()) {
+            unbindService(this.f);
+        }
+        if (Build.VERSION.SDK_INT >= 26) {
+            stopForeground(true);
+        }
+    }
+
+    @Override
+    public final void onHandleIntent(Intent intent) {
+        boolean z;
+        boolean z2 = this.a;
+        if (intent == null) {
+            if (z2) {
+                Log.d("SAVerificationClientS", "Unable to verify null intent");
+                return;
+            }
+            return;
+        }
+        long nanoTime = System.nanoTime();
+        while (true) {
+            boolean a = a("com.google.android.googlequicksearchbox");
+            boolean z3 = true;
+            if (a && !this.e.a()) {
+                z = false;
+            } else {
+                z = true;
+            }
+            if (z2) {
+                Log.d("SAVerificationClientS", "GSA app com.google.android.googlequicksearchbox installed: " + a + " connected " + this.e.a());
+            }
+            boolean a2 = a("com.google.android.apps.assistant");
+            if (a2 && !this.f.a()) {
+                z3 = false;
+            }
+            if (z2) {
+                Log.d("SAVerificationClientS", "AssistantGo app com.google.android.apps.assistant installed: " + a2 + " connected " + this.f.a());
+            }
+            if ((!z || !z3) && System.nanoTime() - nanoTime < this.b * 1000000) {
+                try {
+                    Thread.sleep(50L);
+                } catch (InterruptedException e) {
+                    if (z2) {
+                        String valueOf = String.valueOf(e);
+                        StringBuilder sb = new StringBuilder(valueOf.length() + 33);
+                        sb.append("Unexpected InterruptedException: ");
+                        sb.append(valueOf);
+                        Log.d("SAVerificationClientS", sb.toString());
+                    }
+                }
+            }
+        }
+        if (b("com.google.android.googlequicksearchbox", intent, this.e)) {
+            Log.i("SAVerificationClientS", "Verified the intent with GSA.");
+            return;
+        }
+        Log.i("SAVerificationClientS", "Unable to verify the intent with GSA.");
+        if (b("com.google.android.apps.assistant", intent, this.f)) {
+            Log.i("SAVerificationClientS", "Verified the intent with Assistant Go.");
         } else {
-            return (i / 1000) + " kbps";
+            Log.i("SAVerificationClientS", "Unable to verify the intent with Assistant Go.");
         }
-    }
-
-    @Override
-    public final View createView(Context context) {
-        switch (this.a) {
-            case 0:
-                setHasOwnBackground(true);
-                this.simpleActionBar.setBackButtonImage(2131231249);
-                this.simpleActionBar.setTitle(fj6.M0(2131745513, null));
-                this.simpleActionBar.setActionBarMenuOnItemClick(new sv8(this, (byte) 13));
-                FrameLayout frameLayout = new FrameLayout(context);
-                this.fragmentView = frameLayout;
-                ch9 ch9Var = new ch9(context, null);
-                this.b = ch9Var;
-                ch9Var.z1();
-                this.b.setSectionsDrawBackground(true);
-                this.b.setLayoutManager(new xb6());
-                this.b.setVerticalScrollBarEnabled(false);
-                ch9 ch9Var2 = this.b;
-                t40 t40Var = new t40(context, (byte) 1);
-                this.c = t40Var;
-                ch9Var2.setAdapter(t40Var);
-                this.b.setOnItemClickListener(new c99(this, (byte) 5));
-                frameLayout.addView(this.b, euh.c(-1.0f, -1));
-                return this.fragmentView;
-            default:
-                setHasOwnBackground(true);
-                this.simpleActionBar.setBackButtonImage(2131231249);
-                this.simpleActionBar.setTitle(fj6.M0(2131753872, null));
-                this.simpleActionBar.setActionBarMenuOnItemClick(new s8(this, (byte) 4));
-                FrameLayout frameLayout2 = new FrameLayout(context);
-                this.fragmentView = frameLayout2;
-                ch9 ch9Var3 = new ch9(context, null);
-                this.b = ch9Var3;
-                ch9Var3.setSectionsDrawBackground(true);
-                this.b.z1();
-                this.b.setLayoutManager(new xb6());
-                this.b.setVerticalScrollBarEnabled(false);
-                ch9 ch9Var4 = this.b;
-                t40 t40Var2 = new t40(context, (byte) 0);
-                this.c = t40Var2;
-                ch9Var4.setAdapter(t40Var2);
-                this.b.setOnItemClickListener(new t(this, (byte) 6));
-                frameLayout2.addView(this.b, euh.c(-1.0f, -1));
-                return this.fragmentView;
-        }
-    }
-
-    @Override
-    public final ch9 getListViewForSimpleGlass() {
-        switch (this.a) {
-            case 0:
-                return this.b;
-            default:
-                return this.b;
-        }
-    }
-
-    public final void i0(int i, CharSequence[] charSequenceArr, yu9 yu9Var) {
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = fj6.M0(i, null);
-        ze zeVar = alertDialog$Builder.a;
-        zeVar.V = M0;
-        alertDialog$Builder.e(charSequenceArr, new zi(this, yu9Var, (byte) 10));
-        showDialog(zeVar);
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        byte b = this.a;
-        return true;
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        byte b = this.a;
-        return true;
     }
 }

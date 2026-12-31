@@ -1,22 +1,18 @@
 package defpackage;
 
-import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-public abstract class shd extends TLObject {
-    public long bot_id;
-    public boolean can_save_credentials;
-    public String description;
-    public long form_id;
-    public lcc invoice;
-    public d0c native_params;
-    public String native_provider;
-    public boolean password_missing;
-    public z4d photo;
-    public long provider_id;
-    public skc saved_info;
-    public String title;
-    public String url;
-    public ArrayList<rkc> additional_methods = new ArrayList<>();
-    public ArrayList<tkc> saved_credentials = new ArrayList<>();
-    public ArrayList<k2d> users = new ArrayList<>();
+import org.telegram.tgnet.Vector;
+public final class shd extends qhd {
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z) & (-3);
+        this.title = toe.a(inputSerializedData.readString(z));
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.emoticon = inputSerializedData.readString(z);
+        }
+        this.peers = Vector.deserialize(inputSerializedData, new u27((byte) 26), z);
+        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
+    }
 }

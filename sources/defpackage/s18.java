@@ -1,78 +1,268 @@
 package defpackage;
 
-import java.security.cert.CertificateParsingException;
-import java.security.cert.X509Certificate;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import java.util.List;
-import java.util.Locale;
-import java.util.regex.Pattern;
-import javax.net.ssl.HostnameVerifier;
-import javax.net.ssl.SSLException;
-import javax.net.ssl.SSLSession;
-public final class s18 implements HostnameVerifier {
-    public static final s18 a = new Object();
-    public static final Pattern b = Pattern.compile("([0-9a-fA-F]*:[0-9a-fA-F:.]*)|([\\d.]+)");
+public final class s18 extends LinearLayout {
+    public final d79[] a;
+    public r18 b;
+    public final Paint c;
+    public final int d;
+    public boolean e;
+    public int f;
+    public int h;
+    public float n;
+    public ValueAnimator r;
 
-    public static List a(X509Certificate x509Certificate, int i) {
-        Integer num;
-        String str;
-        ArrayList arrayList = new ArrayList();
-        try {
-            Collection<List<?>> subjectAlternativeNames = x509Certificate.getSubjectAlternativeNames();
-            if (subjectAlternativeNames == null) {
-                return Collections.EMPTY_LIST;
-            }
-            for (List<?> list : subjectAlternativeNames) {
-                if (list != null && list.size() >= 2 && (num = (Integer) list.get(0)) != null && num.intValue() == i && (str = (String) list.get(1)) != null) {
-                    arrayList.add(str);
+    public s18(Context context, boolean z) {
+        super(context);
+        Object[] objArr;
+        Object[] objArr2;
+        float f;
+        float f2;
+        List list = c21.a;
+        this.a = new d79[list.size() + 2];
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.f = 1;
+        this.h = -1;
+        this.n = 0.0f;
+        setOrientation(0);
+        setGravity(16);
+        setWillNotDraw(false);
+        setClipToPadding(false);
+        paint.setColor(822083583);
+        this.d = list.size() - (!z ? 1 : 0);
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            List list2 = c21.a;
+            if (i < list2.size() + 2) {
+                d79[] d79VarArr = this.a;
+                if (i == 0) {
+                    objArr = 1;
+                } else {
+                    objArr = null;
                 }
-            }
-            return arrayList;
-        } catch (CertificateParsingException unused) {
-            return Collections.EMPTY_LIST;
-        }
-    }
+                if (i == list2.size() + 1) {
+                    objArr2 = 1;
+                } else {
+                    objArr2 = null;
+                }
+                ImageView imageView = new ImageView(getContext());
+                if (objArr != null) {
+                    f = 0.0f;
+                } else {
+                    f = 8.0f;
+                }
+                int M = pm.M(f);
+                int M2 = pm.M(8.0f);
+                if (objArr2 != null) {
+                    f2 = 0.0f;
+                } else {
+                    f2 = 8.0f;
+                }
+                imageView.setPadding(M, M2, pm.M(f2), pm.M(8.0f));
+                imageView.setLayoutParams(g2i.l(1.0f, 0, 40));
+                imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+                d79VarArr[i2] = imageView;
+                if (i == 0) {
+                    this.a[i2].setOnClickListener(new View.OnClickListener(this) {
+                        public final s18 b;
 
-    public static boolean b(java.lang.String r18, java.security.cert.X509Certificate r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.s18.b(java.lang.String, java.security.cert.X509Certificate):boolean");
-    }
+                        {
+                            this.b = this;
+                        }
 
-    public static boolean c(String str, String str2) {
-        if (str != null && str.length() != 0 && !str.startsWith(".") && !str.endsWith("..") && str2 != null && str2.length() != 0 && !str2.startsWith(".") && !str2.endsWith("..")) {
-            if (!str.endsWith(".")) {
-                str = str.concat(".");
-            }
-            if (!str2.endsWith(".")) {
-                str2 = str2.concat(".");
-            }
-            String lowerCase = str2.toLowerCase(Locale.US);
-            if (!lowerCase.contains("*")) {
-                return str.equals(lowerCase);
-            }
-            if (lowerCase.startsWith("*.") && lowerCase.indexOf(42, 1) == -1 && str.length() >= lowerCase.length() && !"*.".equals(lowerCase)) {
-                String substring = lowerCase.substring(1);
-                if (str.endsWith(substring)) {
-                    int length = str.length() - substring.length();
-                    if (length <= 0 || str.lastIndexOf(46, length - 1) == -1) {
-                        return true;
+                        @Override
+                        public final void onClick(View view) {
+                            byte b = r2;
+                            s18 s18Var = this.b;
+                            switch (b) {
+                                case 0:
+                                    s18Var.b.a();
+                                    return;
+                                default:
+                                    s18Var.b.z();
+                                    return;
+                            }
+                        }
+                    });
+                } else if (i > 0 && i <= list2.size()) {
+                    c21 c21Var = (c21) list2.get(i - 1);
+                    if (z || !(c21Var instanceof w11)) {
+                        this.a[i2].f(c21Var.d(), 28, 28, null);
+                        this.a[i2].setOnClickListener(new ag(this, i2, c21Var, (byte) 11));
+                    } else {
+                        i++;
                     }
-                    return false;
+                } else if (i == list2.size() + 1) {
+                    this.a[i2].setImageResource(2131232057);
+                    this.a[i2].setOnClickListener(new View.OnClickListener(this) {
+                        public final s18 b;
+
+                        {
+                            this.b = this;
+                        }
+
+                        @Override
+                        public final void onClick(View view) {
+                            byte b = r2;
+                            s18 s18Var = this.b;
+                            switch (b) {
+                                case 0:
+                                    s18Var.b.a();
+                                    return;
+                                default:
+                                    s18Var.b.z();
+                                    return;
+                            }
+                        }
+                    });
                 }
-                return false;
+                addView(this.a[i2]);
+                i2++;
+                i++;
+            } else {
+                return;
             }
-            return false;
         }
-        return false;
+    }
+
+    public final void a(int i) {
+        if (i >= 0) {
+            d79[] d79VarArr = this.a;
+            if (i < d79VarArr.length) {
+                if (this.r == null || this.h != i) {
+                    d79 d79Var = d79VarArr[i];
+                    if (d79Var != null) {
+                        Drawable drawable = d79Var.getDrawable();
+                        if (drawable instanceof a79) {
+                            a79 a79Var = (a79) drawable;
+                            a79Var.I(0);
+                            a79Var.start();
+                        }
+                    }
+                    ValueAnimator valueAnimator = this.r;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                    }
+                    if (this.f != i) {
+                        if (this.e) {
+                            this.e = false;
+                            pm.Q3(d79VarArr[this.d + 1], 2131232057);
+                        }
+                        this.h = i;
+                        this.n = 0.0f;
+                        ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(250L);
+                        this.r = duration;
+                        duration.setInterpolator(t43.f);
+                        this.r.addUpdateListener(new c76(this, (byte) 12));
+                        this.r.addListener(new eu7(this, (byte) 3));
+                        this.r.start();
+                    }
+                }
+            }
+        }
+    }
+
+    public final void b(int i) {
+        a(i);
+        this.b.w().i(i - 1, true);
     }
 
     @Override
-    public final boolean verify(String str, SSLSession sSLSession) {
-        try {
-            return b(str, (X509Certificate) sSLSession.getPeerCertificates()[0]);
-        } catch (SSLException unused) {
-            return false;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2 || motionEvent.getAction() == 1) {
+            float x = motionEvent.getX();
+            motionEvent.getY();
+            for (int i = 1; i < getChildCount() - 1; i++) {
+                View childAt = getChildAt(i);
+                if (x >= childAt.getLeft() && x <= childAt.getRight()) {
+                    if (this.r != null) {
+                        if (this.h != i) {
+                            a(i);
+                            post(new fe(childAt, (byte) 3));
+                            return true;
+                        }
+                    } else if (this.f != i) {
+                        a(i);
+                        post(new fe(childAt, (byte) 3));
+                        return true;
+                    }
+                }
+            }
         }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        d79 d79Var;
+        float f;
+        float f2;
+        float f3;
+        super.onDraw(canvas);
+        int i = this.f;
+        d79[] d79VarArr = this.a;
+        d79 d79Var2 = d79VarArr[i];
+        int i2 = this.h;
+        if (i2 != -1) {
+            d79Var = d79VarArr[i2];
+        } else {
+            d79Var = null;
+        }
+        float f4 = 0.0f;
+        if (d79Var != null) {
+            f = this.n;
+        } else {
+            f = 0.0f;
+        }
+        float f5 = 1.0f;
+        if (f > 0.25f && f < 0.75f) {
+            f5 = (f <= 0.25f || f >= 0.5f) ? of4.z(0.75f, f, 0.25f, 1.0f) : (0.5f - f) / 0.25f;
+        }
+        float M = (pm.M(3.0f) * f5) + (Math.min((d79Var2.getWidth() - d79Var2.getPaddingLeft()) - d79Var2.getPaddingRight(), (d79Var2.getHeight() - d79Var2.getPaddingTop()) - d79Var2.getPaddingBottom()) / 2.0f) + pm.M(3.0f);
+        float width = (d79Var2.getWidth() / 2.0f) + d79Var2.getX();
+        int i3 = this.f;
+        int i4 = this.d;
+        if (i3 == i4 + 1) {
+            f2 = pm.M(4.0f);
+        } else {
+            f2 = 0.0f;
+        }
+        float f6 = f2 + width;
+        if (d79Var != null) {
+            f3 = (d79Var.getWidth() / 2.0f) + d79Var.getX();
+        } else {
+            f3 = 0.0f;
+        }
+        int i5 = this.h;
+        if (i5 != -1 && i5 == i4 + 1) {
+            f4 = pm.M(4.0f);
+        }
+        canvas.drawCircle(pm.V1(f6, f3 + f4, f), (d79Var2.getHeight() / 2.0f) + d79Var2.getY(), M, this.c);
+    }
+
+    public void setDelegate(r18 r18Var) {
+        this.b = r18Var;
+    }
+
+    public void setSelectedIndex(int i) {
+        this.f = i;
+        if (this.e) {
+            this.e = false;
+            pm.Q3(this.a[this.d + 1], 2131232057);
+        }
+        invalidate();
     }
 }

@@ -1,3 +1,6 @@
 package defpackage;
-public final class i67 extends j67 {
+public interface i67 {
+    void d(p57 p57Var, boolean z);
+
+    boolean l0(p57 p57Var);
 }

@@ -1,48 +1,39 @@
 package defpackage;
+public final class kdg implements odg {
+    public static final Object c = new Object();
+    public volatile ldg a;
+    public volatile Object b;
 
-import java.util.Map;
-import java.util.Set;
-public abstract class kdg implements qkg {
-    public transient ibg a;
-    public transient e3 b;
-
-    public final Map a() {
-        e3 e3Var = this.b;
-        if (e3Var == null) {
-            mdg mdgVar = (mdg) this;
-            e3 e3Var2 = new e3(mdgVar, mdgVar.c, (byte) 2);
-            this.b = e3Var2;
-            return e3Var2;
+    public static kdg b(ldg ldgVar) {
+        if (ldgVar instanceof kdg) {
+            return (kdg) ldgVar;
         }
-        return e3Var;
+        ?? obj = new Object();
+        obj.b = c;
+        obj.a = ldgVar;
+        return obj;
     }
 
-    public final Set b() {
-        ibg ibgVar = this.a;
-        if (ibgVar == null) {
-            mdg mdgVar = (mdg) this;
-            ibg ibgVar2 = new ibg(mdgVar, mdgVar.c);
-            this.a = ibgVar2;
-            return ibgVar2;
+    @Override
+    public final Object a() {
+        Object obj;
+        Object obj2 = this.b;
+        Object obj3 = c;
+        if (obj2 == obj3) {
+            synchronized (this) {
+                obj = this.b;
+                if (obj == obj3) {
+                    obj = this.a.a();
+                    Object obj4 = this.b;
+                    if (obj4 != obj3 && obj4 != obj) {
+                        throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
+                    }
+                    this.b = obj;
+                    this.a = null;
+                }
+            }
+            return obj;
         }
-        return ibgVar;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof qkg)) {
-            return false;
-        }
-        return a().equals(((kdg) ((qkg) obj)).a());
-    }
-
-    public final int hashCode() {
-        return ((ir2) ((e3) a()).d).hashCode();
-    }
-
-    public final String toString() {
-        return ((ir2) ((e3) a()).d).toString();
+        return obj2;
     }
 }

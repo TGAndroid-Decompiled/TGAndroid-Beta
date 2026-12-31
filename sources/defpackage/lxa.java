@@ -1,219 +1,78 @@
 package defpackage;
 
-import java.util.AbstractMap;
-import java.util.AbstractSet;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.SortedMap;
-import java.util.TreeMap;
-public final class lxa extends AbstractMap {
-    public static final int f = 0;
-    public List a;
-    public Map b;
-    public boolean c;
-    public volatile xt d;
-    public Map e;
+public final class lxa {
+    public final vxa a;
+    public qxa b;
+    public qxa c;
+    public qxa d;
+    public hxa h;
+    public hxa i;
+    public hxa j;
+    public hxa k;
+    public nxc l;
+    public long m;
+    public bwa r;
+    public bwa s;
+    public float t;
+    public boolean u;
+    public boolean v;
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final ArrayList g = new ArrayList();
+    public float n = 0.0f;
+    public boolean o = false;
+    public boolean p = false;
+    public boolean q = false;
 
-    public static lxa g() {
-        ?? abstractMap = new AbstractMap();
-        abstractMap.a = Collections.EMPTY_LIST;
-        Map map = Collections.EMPTY_MAP;
-        abstractMap.b = map;
-        abstractMap.e = map;
-        return abstractMap;
+    public lxa(vxa vxaVar) {
+        this.a = vxaVar;
+        vxaVar.c.addOnAttachStateChangeListener(new ie(this, (byte) 20));
     }
 
-    public final int b(Comparable comparable) {
-        int i;
-        int size = this.a.size();
-        int i2 = size - 1;
-        if (i2 >= 0) {
-            int compareTo = comparable.compareTo(((mxa) this.a.get(i2)).a);
-            if (compareTo > 0) {
-                i = size + 1;
-                return -i;
-            } else if (compareTo == 0) {
-                return i2;
-            }
+    public final void a() {
+        this.o = false;
+        this.a.c.c();
+        hxa hxaVar = this.h;
+        if (hxaVar != null) {
+            hxaVar.a();
         }
-        int i3 = 0;
-        while (i3 <= i2) {
-            int i4 = (i3 + i2) / 2;
-            int compareTo2 = comparable.compareTo(((mxa) this.a.get(i4)).a);
-            if (compareTo2 < 0) {
-                i2 = i4 - 1;
-            } else if (compareTo2 > 0) {
-                i3 = i4 + 1;
-            } else {
-                return i4;
-            }
+        hxa hxaVar2 = this.i;
+        if (hxaVar2 != null) {
+            hxaVar2.a();
         }
-        i = i3 + 1;
-        return -i;
+        hxa hxaVar3 = this.j;
+        if (hxaVar3 != null) {
+            hxaVar3.a();
+        }
+        hxa hxaVar4 = this.k;
+        if (hxaVar4 != null) {
+            hxaVar4.a();
+        }
+        c();
+    }
+
+    public final void b() {
+        if (this.o && !this.v) {
+            this.v = true;
+            pm.h3(new fxa(this, (byte) 1));
+        }
     }
 
     public final void c() {
-        if (!this.c) {
+        if (this.o) {
             return;
         }
-        i3g.b();
-    }
-
-    @Override
-    public final void clear() {
-        c();
-        if (!this.a.isEmpty()) {
-            this.a.clear();
-        }
-        if (!this.b.isEmpty()) {
-            this.b.clear();
-        }
-    }
-
-    @Override
-    public final boolean containsKey(Object obj) {
-        Comparable comparable = (Comparable) obj;
-        if (b(comparable) < 0 && !this.b.containsKey(comparable)) {
-            return false;
-        }
-        return true;
-    }
-
-    public final Map.Entry d(int i) {
-        return (Map.Entry) this.a.get(i);
-    }
-
-    public final Set e() {
-        if (this.b.isEmpty()) {
-            return Collections.EMPTY_SET;
-        }
-        return this.b.entrySet();
-    }
-
-    @Override
-    public final Set entrySet() {
-        if (this.d == null) {
-            this.d = new xt(this, (byte) 1);
-        }
-        return this.d;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (!(obj instanceof lxa)) {
-                return super.equals(obj);
-            }
-            lxa lxaVar = (lxa) obj;
-            int size = size();
-            if (size == lxaVar.size()) {
-                int size2 = this.a.size();
-                if (size2 != lxaVar.a.size()) {
-                    return ((AbstractSet) entrySet()).equals(lxaVar.entrySet());
-                }
-                for (int i = 0; i < size2; i++) {
-                    if (d(i).equals(lxaVar.d(i))) {
-                    }
-                }
-                if (size2 != size) {
-                    return this.b.equals(lxaVar.b);
-                }
-                return true;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final SortedMap f() {
-        c();
-        if (this.b.isEmpty() && !(this.b instanceof TreeMap)) {
-            TreeMap treeMap = new TreeMap();
-            this.b = treeMap;
-            this.e = treeMap.descendingMap();
-        }
-        return (SortedMap) this.b;
-    }
-
-    @Override
-    public final Object get(Object obj) {
-        Comparable comparable = (Comparable) obj;
-        int b = b(comparable);
-        if (b >= 0) {
-            return ((mxa) this.a.get(b)).b;
-        }
-        return this.b.get(comparable);
-    }
-
-    @Override
-    public final Object put(Comparable comparable, Object obj) {
-        c();
-        int b = b(comparable);
-        if (b >= 0) {
-            return ((mxa) this.a.get(b)).setValue(obj);
-        }
-        c();
-        if (this.a.isEmpty() && !(this.a instanceof ArrayList)) {
-            this.a = new ArrayList(16);
-        }
-        int i = -(b + 1);
-        if (i >= 16) {
-            return f().put(comparable, obj);
-        }
-        if (this.a.size() == 16) {
-            mxa mxaVar = (mxa) this.a.remove(15);
-            f().put(mxaVar.a, mxaVar.b);
-        }
-        this.a.add(i, new mxa(this, comparable, obj));
-        return null;
-    }
-
-    @Override
-    public final int hashCode() {
-        int size = this.a.size();
+        ArrayList arrayList = this.e;
+        int size = arrayList.size();
         int i = 0;
-        for (int i2 = 0; i2 < size; i2++) {
-            i += ((mxa) this.a.get(i2)).hashCode();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((jxa) obj).a();
         }
-        if (this.b.size() > 0) {
-            return this.b.hashCode() + i;
-        }
-        return i;
-    }
-
-    public final Object i(int i) {
-        c();
-        Object obj = ((mxa) this.a.remove(i)).b;
-        if (!this.b.isEmpty()) {
-            Iterator it = f().entrySet().iterator();
-            List list = this.a;
-            Map.Entry entry = (Map.Entry) it.next();
-            list.add(new mxa(this, (Comparable) entry.getKey(), entry.getValue()));
-            it.remove();
-        }
-        return obj;
-    }
-
-    @Override
-    public final Object remove(Object obj) {
-        c();
-        Comparable comparable = (Comparable) obj;
-        int b = b(comparable);
-        if (b >= 0) {
-            return i(b);
-        }
-        if (this.b.isEmpty()) {
-            return null;
-        }
-        return this.b.remove(comparable);
-    }
-
-    @Override
-    public final int size() {
-        return this.b.size() + this.a.size();
+        arrayList.clear();
+        this.f.clear();
+        this.g.clear();
     }
 }

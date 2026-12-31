@@ -1,161 +1,193 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public class br6 extends FrameLayout {
-    public final bwa a;
-    public final bwa b;
-    public final ImageView c;
-    public boolean d;
-    public int e;
-    public int f;
-    public final ule h;
+import android.media.MediaCodecInfo;
+import android.os.Build;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+public abstract class br6 {
+    public static final HashMap a = new HashMap();
 
-    public br6(Context context, ule uleVar) {
-        super(context);
-        int i;
-        this.e = 0;
-        this.f = 71;
-        this.h = uleVar;
-        bwa bwaVar = new bwa(context);
-        this.a = bwaVar;
-        ane.W(bwaVar, yle.A6, uleVar);
-        bwaVar.setTextSize(16);
-        if (fj6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        bwaVar.setGravity(i);
-        addView(bwaVar);
-        bwa bwaVar2 = new bwa(context);
-        this.b = bwaVar2;
-        ane.W(bwaVar2, yle.C6, uleVar);
-        bwaVar2.setTextSize(16);
-        bwaVar2.setGravity(fj6.a0 ? 3 : 5);
-        addView(bwaVar2);
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        ane.s(imageView, yle.g6, uleVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView);
-    }
-
-    public final void a(int i, int i2) {
-        bwa bwaVar = this.a;
-        ule uleVar = this.h;
-        ane.W(bwaVar, i2, uleVar);
-        bwaVar.setTag(Integer.valueOf(i2));
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        ImageView imageView = this.c;
-        ane.s(imageView, i, uleVar, mode);
-        imageView.setTag(Integer.valueOf(i));
-    }
-
-    public final void b(int i, int i2, String str, boolean z) {
-        this.a.l(str, false);
-        this.b.setVisibility(4);
-        int M = nm.M(i2);
-        ImageView imageView = this.c;
-        imageView.setPadding(0, M, 0, 0);
-        imageView.setImageResource(i);
-        this.d = z;
-        setWillNotDraw(!z);
-    }
-
-    public int getFullHeight() {
-        return nm.M(56.0f);
-    }
-
-    public bwa getTextView() {
-        return this.a;
-    }
-
-    public bwa getValueTextView() {
-        return this.b;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Paint V0;
-        if (this.d) {
-            int i = this.e;
-            ule uleVar = this.h;
-            if (i != 0) {
-                yle.i0.setColor(yle.u0(i, uleVar));
+    public static void a(String str, ArrayList arrayList) {
+        if ("audio/raw".equals(str)) {
+            if (Build.VERSION.SDK_INT < 26 && Build.DEVICE.equals("R9") && arrayList.size() == 1 && ((sq6) arrayList.get(0)).a.equals("OMX.MTK.AUDIO.DECODER.RAW")) {
+                arrayList.add(sq6.i("OMX.google.raw.decoder", "audio/raw", "audio/raw", null, false, true, false, false));
             }
-            float M = nm.M(this.f);
-            float measuredHeight = getMeasuredHeight() - 1;
-            float measuredWidth = getMeasuredWidth();
-            float measuredHeight2 = getMeasuredHeight() - 1;
-            if (this.e != 0) {
-                V0 = yle.i0;
-            } else {
-                V0 = yle.V0(uleVar);
+            Collections.sort(arrayList, new q01(new qf6((byte) 11), (byte) 7));
+        }
+        if (Build.VERSION.SDK_INT < 32 && arrayList.size() > 1 && "OMX.qti.audio.decoder.flac".equals(((sq6) arrayList.get(0)).a)) {
+            arrayList.add((sq6) arrayList.remove(0));
+        }
+    }
+
+    public static MediaCodecInfo.CodecProfileLevel b(int i, int i2) {
+        MediaCodecInfo.CodecProfileLevel codecProfileLevel = new MediaCodecInfo.CodecProfileLevel();
+        codecProfileLevel.profile = i;
+        codecProfileLevel.level = i2;
+        return codecProfileLevel;
+    }
+
+    public static String c(qq4 qq4Var) {
+        yk2 e;
+        boolean z;
+        String str = qq4Var.t;
+        if ("audio/eac3-joc".equals(str)) {
+            if (!Objects.equals(Build.MANUFACTURER, "Google")) {
+                return "audio/eac3";
             }
-            canvas.drawLine(M, measuredHeight, measuredWidth, measuredHeight2, V0);
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int M;
-        int measuredWidth;
-        int i6 = i4 - i2;
-        int i7 = i3 - i;
-        bwa bwaVar = this.b;
-        int textHeight = (i6 - bwaVar.getTextHeight()) / 2;
-        if (fj6.a0) {
-            i5 = nm.M(24.0f);
+            return null;
+        } else if (!"audio/vnd.dts.hd".equals(str) && !"audio/vnd.dts.uhd;profile=p2".equals(str)) {
+            if ("video/dolby-vision".equals(str) && (e = zk2.e(qq4Var)) != null && (z = e.c)) {
+                a7i.q(z);
+                int i = e.a;
+                if (i != 16 && i != 256) {
+                    if (i == 512) {
+                        return "video/avc";
+                    }
+                    if (i == 1024) {
+                        jm2 jm2Var = qq4Var.L;
+                        if (jm2Var == null || jm2Var.c != 6 || jm2Var.b != 1) {
+                            return "video/av01";
+                        }
+                        return null;
+                    }
+                } else {
+                    return "video/hevc";
+                }
+            }
+            if ("video/mv-hevc".equals(str)) {
+                return "video/hevc";
+            }
+            return null;
         } else {
-            i5 = 0;
+            return "audio/vnd.dts";
         }
-        bwaVar.layout(i5, textHeight, bwaVar.getMeasuredWidth() + i5, bwaVar.getMeasuredHeight() + textHeight);
-        bwa bwaVar2 = this.a;
-        int textHeight2 = (i6 - bwaVar2.getTextHeight()) / 2;
-        if (!fj6.a0) {
-            M = nm.M(this.f);
+    }
+
+    public static String d(MediaCodecInfo mediaCodecInfo, String str, String str2) {
+        String[] supportedTypes;
+        for (String str3 : mediaCodecInfo.getSupportedTypes()) {
+            if (str3.equalsIgnoreCase(str2)) {
+                return str3;
+            }
+        }
+        if (str2.equals("video/dolby-vision")) {
+            if ("OMX.MS.HEVCDV.Decoder".equals(str)) {
+                return "video/hevcdv";
+            }
+            if ("OMX.RTK.video.decoder".equals(str) || "OMX.realtek.video.decoder.tunneled".equals(str)) {
+                return "video/dv_hevc";
+            }
+            return null;
+        } else if (str2.equals("video/mv-hevc")) {
+            if ("c2.qti.mvhevc.decoder".equals(str) || "c2.qti.mvhevc.decoder.secure".equals(str)) {
+                return "video/x-mvhevc";
+            }
+            return null;
+        } else if (str2.equals("audio/alac") && "OMX.lge.alac.decoder".equals(str)) {
+            return "audio/x-lg-alac";
         } else {
-            M = nm.M(24.0f);
+            if (str2.equals("audio/flac") && "OMX.lge.flac.decoder".equals(str)) {
+                return "audio/x-lg-flac";
+            }
+            if (str2.equals("audio/ac3") && "OMX.lge.ac3.decoder".equals(str)) {
+                return "audio/lg-ac3";
+            }
+            return null;
         }
-        bwaVar2.layout(M, textHeight2, bwaVar2.getMeasuredWidth() + M, bwaVar2.getMeasuredHeight() + textHeight2);
-        int M2 = nm.M(9.0f);
-        boolean z2 = fj6.a0;
-        ImageView imageView = this.c;
-        if (!z2) {
-            measuredWidth = nm.M(21.0f);
+    }
+
+    public static synchronized List e(String str, boolean z, boolean z2) {
+        synchronized (br6.class) {
+            xq6 xq6Var = new xq6(str, z, z2);
+            HashMap hashMap = a;
+            List list = (List) hashMap.get(xq6Var);
+            if (list != null) {
+                return list;
+            }
+            ArrayList f = f(xq6Var, new t41(z, z2, str.equals("video/mv-hevc")));
+            if (z && f.isEmpty() && Build.VERSION.SDK_INT == 23) {
+                f = f(xq6Var, new yj2((byte) 23));
+                if (!f.isEmpty()) {
+                    log.g("MediaCodecUtil", "MediaCodecList API didn't list secure decoder for: " + str + ". Assuming: " + ((sq6) f.get(0)).a);
+                }
+            }
+            a(str, f);
+            vr5 q = vr5.q(f);
+            hashMap.put(xq6Var, q);
+            return q;
+        }
+    }
+
+    public static java.util.ArrayList f(defpackage.xq6 r20, defpackage.zq6 r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.br6.f(xq6, zq6):java.util.ArrayList");
+    }
+
+    public static wd9 g(qq4 qq4Var, boolean z, boolean z2) {
+        Iterable e;
+        List e2 = e(qq4Var.t, z, z2);
+        String c = c(qq4Var);
+        if (c == null) {
+            mp4 mp4Var = vr5.b;
+            e = wd9.e;
         } else {
-            measuredWidth = (i7 - imageView.getMeasuredWidth()) - nm.M(21.0f);
+            e = e(c, z, z2);
         }
-        imageView.layout(measuredWidth, M2, imageView.getMeasuredWidth() + measuredWidth, imageView.getMeasuredHeight() + M2);
+        tr5 p = vr5.p();
+        p.d(e2);
+        p.d(e);
+        return p.g();
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int M = nm.M(48.0f);
-        this.b.measure(nu8.g(24.0f, size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(nm.M(20.0f), 1073741824));
-        this.a.measure(nu8.g(this.f + 24, size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(nm.M(20.0f), 1073741824));
-        this.c.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE));
-        setMeasuredDimension(size, getFullHeight() + (this.d ? 1 : 0));
+    public static boolean h(MediaCodecInfo mediaCodecInfo, String str, boolean z, String str2) {
+        if (!mediaCodecInfo.isEncoder()) {
+            if (z || !str.endsWith(".secure")) {
+                int i = Build.VERSION.SDK_INT;
+                if (i < 24 && (("OMX.SEC.aac.dec".equals(str) || "OMX.Exynos.AAC.Decoder".equals(str)) && "samsung".equals(Build.MANUFACTURER))) {
+                    String str3 = Build.DEVICE;
+                    if (str3.startsWith("zeroflte") || str3.startsWith("zerolte") || str3.startsWith("zenlte") || "SC-05G".equals(str3) || "marinelteatt".equals(str3) || "404SC".equals(str3) || "SC-04G".equals(str3) || "SCV31".equals(str3)) {
+                        return false;
+                    }
+                }
+                if (i != 23 || !"audio/eac3-joc".equals(str2) || !"OMX.MTK.AUDIO.DECODER.DSPAC3".equals(str)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return false;
     }
 
-    public void setDividerColor(int i) {
-        this.e = i;
+    public static boolean i(MediaCodecInfo mediaCodecInfo, String str) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            return mediaCodecInfo.isHardwareAccelerated();
+        }
+        return !j(mediaCodecInfo, str);
     }
 
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
-    }
-
-    public void setTextLeft(int i) {
-        this.f = i;
-        requestLayout();
+    public static boolean j(MediaCodecInfo mediaCodecInfo, String str) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            return mediaCodecInfo.isSoftwareOnly();
+        }
+        if (!rj7.i(str)) {
+            String c = r1h.c(mediaCodecInfo.getName());
+            if (!c.startsWith("arc.")) {
+                if (!c.startsWith("omx.google.") && !c.startsWith("omx.ffmpeg.")) {
+                    if ((!c.startsWith("omx.sec.") || !c.contains(".sw.")) && !c.equals("omx.qcom.video.decoder.hevcswvdec") && !c.startsWith("c2.android.") && !c.startsWith("c2.google.")) {
+                        if (c.startsWith("omx.") || c.startsWith("c2.")) {
+                            return false;
+                        }
+                        return true;
+                    }
+                    return true;
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
     }
 }

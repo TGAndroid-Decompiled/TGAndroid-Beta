@@ -1,72 +1,28 @@
 package defpackage;
+public final class q42 implements qk {
+    public final byte a;
+    public final x42 b;
+    public final mgc c;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.MotionEvent;
-public final class q42 extends ch9 {
-    public final byte i3;
-    public final Paint j3;
-    public final c52 k3;
-
-    public q42(c52 c52Var, Context context, ule uleVar, byte b) {
-        super(context, uleVar);
-        this.i3 = b;
-        switch (b) {
-            case 1:
-                this.k3 = c52Var;
-                super(context, uleVar);
-                this.j3 = new Paint();
-                return;
-            default:
-                this.k3 = c52Var;
-                this.j3 = new Paint();
-                return;
-        }
+    public q42(x42 x42Var, mgc mgcVar, byte b) {
+        this.a = b;
+        this.b = x42Var;
+        this.c = mgcVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        byte b = this.i3;
-        Paint paint = this.j3;
-        float f = 2.1474836E9f;
-        c52 c52Var = this.k3;
+    public final void B(int i, int i2, boolean z) {
+        byte b = this.a;
+        x42 x42Var = this.b;
         switch (b) {
             case 0:
-                if (c52Var.M == 2 && getChildCount() > 0) {
-                    for (int i = 0; i < getChildCount(); i++) {
-                        if (getChildAt(i).getY() < f) {
-                            f = getChildAt(i).getY();
-                        }
-                    }
-                    paint.setColor(yle.v0(null, yle.b5, false));
-                }
-                super.dispatchDraw(canvas);
+                x42Var.I0.c(this.c, x42Var.J0, z, i, 0L);
+                x42Var.d.V(true);
                 return;
             default:
-                if (c52Var.M == 1 && getChildCount() > 0) {
-                    for (int i2 = 0; i2 < getChildCount(); i2++) {
-                        if (getChildAt(i2).getY() < f) {
-                            f = getChildAt(i2).getY();
-                        }
-                    }
-                    paint.setColor(yle.v0(null, yle.b5, false));
-                }
-                super.dispatchDraw(canvas);
+                x42Var.I0.c(this.c, x42Var.J0, z, i, 0L);
+                x42Var.d.V(true);
                 return;
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.i3) {
-            case 0:
-                if (this.k3.M != 0) {
-                    return false;
-                }
-                return super.onTouchEvent(motionEvent);
-            default:
-                return super.onTouchEvent(motionEvent);
         }
     }
 }

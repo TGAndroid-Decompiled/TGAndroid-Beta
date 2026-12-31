@@ -1,77 +1,47 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class g2a extends j2a implements Iterator {
-    public h2a a;
-    public h2a b;
-    public final byte c;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class g2a extends FrameLayout {
+    private final Path a;
+    public final i2a b;
 
-    public g2a(h2a h2aVar, h2a h2aVar2, byte b) {
-        this.c = b;
-        this.a = h2aVar2;
-        this.b = h2aVar;
+    public g2a(i2a i2aVar, Activity activity) {
+        super(activity);
+        this.b = i2aVar;
+        this.a = new Path();
     }
 
     @Override
-    public final void a(h2a h2aVar) {
-        h2a h2aVar2;
-        h2a h2aVar3 = this.a;
-        h2a h2aVar4 = null;
-        if (h2aVar3 == h2aVar && h2aVar == this.b) {
-            this.b = null;
-            this.a = null;
-            h2aVar3 = null;
-        }
-        h2a h2aVar5 = h2aVar3;
-        if (h2aVar3 == h2aVar) {
-            switch (this.c) {
-                case 0:
-                    h2aVar2 = h2aVar3.d;
-                    break;
-                default:
-                    h2aVar2 = h2aVar3.c;
-                    break;
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        i2a i2aVar = this.b;
+        RectF rectF = i2aVar.V;
+        if (view != i2aVar.R && view != i2aVar.y) {
+            if (view == i2aVar.T) {
+                canvas.save();
+                if (i2aVar.X == null) {
+                    this.a.rewind();
+                    this.a.addCircle(rectF.centerX() + i2aVar.R.getX(), rectF.centerY() + i2aVar.R.getY(), rectF.width() / 2.0f, Path.Direction.CW);
+                    canvas.clipPath(this.a);
+                }
+                canvas.clipRect(0.0f, pm.V1(i2aVar.Y, 0.0f, i2aVar.s), getWidth(), pm.V1(i2aVar.Z, getHeight(), i2aVar.s));
+                canvas.translate(-i2aVar.T.getX(), -i2aVar.T.getY());
+                canvas.translate(i2aVar.R.getX() + rectF.left, i2aVar.R.getY() + rectF.top);
+                canvas.scale(rectF.width() / i2aVar.T.getMeasuredWidth(), rectF.height() / i2aVar.T.getMeasuredHeight(), i2aVar.T.getX(), i2aVar.T.getY());
+                boolean drawChild = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild;
             }
-            h2aVar5 = h2aVar2;
-            this.a = h2aVar5;
+            return super.drawChild(canvas, view, j);
         }
-        h2a h2aVar6 = this.b;
-        if (h2aVar6 == h2aVar) {
-            if (h2aVar6 != h2aVar5 && h2aVar5 != null) {
-                h2aVar4 = b(h2aVar6);
-            }
-            this.b = h2aVar4;
-        }
-    }
-
-    public final h2a b(h2a h2aVar) {
-        switch (this.c) {
-            case 0:
-                return h2aVar.c;
-            default:
-                return h2aVar.d;
-        }
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.b != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        h2a h2aVar;
-        h2a h2aVar2 = this.b;
-        h2a h2aVar3 = this.a;
-        if (h2aVar2 != h2aVar3 && h2aVar3 != null) {
-            h2aVar = b(h2aVar2);
-        } else {
-            h2aVar = null;
-        }
-        this.b = h2aVar;
-        return h2aVar2;
+        canvas.save();
+        canvas.clipRect(0.0f, pm.V1(i2aVar.Y, 0.0f, i2aVar.s), getWidth(), pm.V1(i2aVar.Z, getHeight(), i2aVar.s));
+        boolean drawChild2 = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild2;
     }
 }

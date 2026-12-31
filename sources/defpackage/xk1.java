@@ -1,126 +1,58 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.text.style.RelativeSizeSpan;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.Locale;
-public final class xk1 extends LinearLayout {
-    public final LinearLayout a;
-    public final LinearLayout[] b;
-    public final mn[] c;
-    public final TextView[] d;
-    public final TextView e;
-    public final DecimalFormat f;
+import java.util.Arrays;
+public class xk1 extends cl1 {
+    public final byte a = 1;
+    public final Object b;
 
-    public xk1(Context context, ule uleVar) {
-        super(context);
-        this.b = new LinearLayout[2];
-        this.c = new mn[2];
-        this.d = new TextView[2];
-        setOrientation(1);
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.a = linearLayout;
-        linearLayout.setOrientation(1);
-        addView(linearLayout, euh.k(22.0f, 9.0f, 22.0f, 0.0f, -1, -2));
-        for (int i = 0; i < 2; i++) {
-            this.b[i] = new LinearLayout(context);
-            this.b[i].setOrientation(0);
-            this.a.addView(this.b[i], euh.p(-1, -2, 1.0f, 119));
-            this.c[i] = new mn(context);
-            this.c[i].setTypeface(nm.o());
-            this.c[i].setTextSize(1, 16.0f);
-            ane.X(this.c[i], yle.A6, uleVar);
-            this.b[i].addView(this.c[i], euh.t(-2, -2, 80, 0, 0, 5, 0));
-            this.d[i] = new mn(context);
-            this.d[i].setTextSize(1, 11.5f);
-            ane.X(this.d[i], yle.s6, uleVar);
-            this.b[i].addView(this.d[i], euh.r(-2, -2, 80));
-        }
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTextSize(1, 13.0f);
-        ane.X(textView, yle.s6, uleVar);
-        addView(textView, euh.t(-1, -2, 55, 22, 5, 22, 9));
-        DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
-        decimalFormatSymbols.setDecimalSeparator('.');
-        DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);
-        this.f = decimalFormat;
-        decimalFormat.setMinimumFractionDigits(2);
-        decimalFormat.setMaximumFractionDigits(12);
-        decimalFormat.setGroupingUsed(false);
+    public xk1(String str) {
+        char[] charArray = str.toString().toCharArray();
+        this.b = charArray;
+        Arrays.sort(charArray);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public final boolean b(char c) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                if (Arrays.binarySearch((char[]) obj, c) >= 0) {
+                    return true;
+                }
+                return false;
+            default:
+                return !((cl1) obj).b(c);
+        }
     }
 
-    public void set(wk1 wk1Var) {
-        String str;
-        long j;
-        int i;
-        int indexOf;
-        this.e.setText(wk1Var.c);
-        int i2 = 0;
-        while (i2 < 2) {
-            if (i2 == 0) {
-                str = wk1Var.b;
-                j = wk1Var.e;
-            } else {
-                str = wk1Var.h;
-                j = wk1Var.j;
-            }
-            LinearLayout[] linearLayoutArr = this.b;
-            if (i2 == 0 && !wk1Var.a) {
-                linearLayoutArr[i2].setVisibility(8);
-            } else if (i2 == 1 && !wk1Var.g) {
-                linearLayoutArr[i2].setVisibility(8);
-            } else {
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(sh4.q(str, " "));
-                boolean equalsIgnoreCase = "TON".equalsIgnoreCase(str);
-                TextView[] textViewArr = this.c;
-                if (equalsIgnoreCase) {
-                    String format = this.f.format(wk1Var.d / 1.0E9d);
-                    int indexOf2 = format.indexOf(46);
-                    i = i2;
-                    if (indexOf2 >= 0) {
-                        spannableStringBuilder.append((CharSequence) fj6.E((long) Math.floor(wk1Var.d / 1.0E9d), ' '));
-                        spannableStringBuilder.append((CharSequence) format.substring(indexOf2));
-                    } else {
-                        spannableStringBuilder.append((CharSequence) format);
-                    }
-                    spannableStringBuilder = zk1.L(spannableStringBuilder, textViewArr[i].getPaint(), 1.05f, 0.0f, true);
-                } else {
-                    i = i2;
-                    if ("XTR".equalsIgnoreCase(str)) {
-                        if (i == 0) {
-                            spannableStringBuilder.append((CharSequence) fj6.E(wk1Var.d, ' '));
-                        } else {
-                            spannableStringBuilder.append((CharSequence) l9b.P0(wk1Var.i, 0.8f, ' '));
-                        }
-                        spannableStringBuilder = l9b.j1(false, spannableStringBuilder, 0.7f, null);
-                    } else {
-                        spannableStringBuilder.append((CharSequence) Long.toString(wk1Var.d));
-                    }
-                }
-                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder);
-                if ("TON".equalsIgnoreCase(str) && (indexOf = TextUtils.indexOf(spannableStringBuilder2, ".")) >= 0) {
-                    spannableStringBuilder2.setSpan(new RelativeSizeSpan(0.8125f), indexOf, spannableStringBuilder2.length(), 33);
-                }
-                linearLayoutArr[i].setVisibility(0);
-                textViewArr[i].setText(spannableStringBuilder2);
-                TextView textView = this.d[i];
-                textView.setText("≈" + ck0.h().e(j, wk1Var.f));
-                i2 = i + 1;
-            }
-            i = i2;
-            i2 = i + 1;
+    @Override
+    public final cl1 c() {
+        switch (this.a) {
+            case 1:
+                return (cl1) this.b;
+            default:
+                return super.c();
         }
+    }
+
+    public final String toString() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                StringBuilder sb = new StringBuilder("CharMatcher.anyOf(\"");
+                for (char c : (char[]) obj) {
+                    sb.append(cl1.d(c));
+                }
+                sb.append("\")");
+                return sb.toString();
+            default:
+                return ((cl1) obj) + ".negate()";
+        }
+    }
+
+    public xk1(cl1 cl1Var) {
+        this.b = cl1Var;
     }
 }

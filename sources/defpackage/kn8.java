@@ -1,54 +1,48 @@
 package defpackage;
+public final class kn8 implements Runnable {
+    public final byte a;
+    public final sn8 b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class kn8 extends ch9 {
-    public final Drawable i3;
-    public final Paint j3;
-    public final RectF k3;
-
-    public kn8(Context context) {
-        super(context, null);
-        Paint paint = new Paint(1);
-        this.j3 = paint;
-        this.k3 = new RectF();
-        setWillNotDraw(false);
-        setClipToPadding(false);
-        setTranslationY(-nm.M(10.0f));
-        jn8 jn8Var = new jn8(this);
-        setItemAnimator(jn8Var);
-        jn8Var.C = false;
-        jn8Var.m = false;
-        setPadding(nm.M(12.0f), nm.M(12.0f), nm.M(12.0f), nm.M(6.0f));
-        paint.setColor(2130706432);
-        this.i3 = context.getResources().getDrawable(2131232560).mutate();
+    public kn8(sn8 sn8Var, boolean z) {
+        this.a = (byte) 0;
+        this.b = sn8Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int childCount = getChildCount();
-        if (childCount > 0) {
-            int measuredWidth = getMeasuredWidth() - nm.M(87.0f);
-            Drawable drawable = this.i3;
-            drawable.setBounds(measuredWidth, 0, drawable.getIntrinsicWidth() + measuredWidth, nm.M(6.0f));
-            drawable.draw(canvas);
-            int i = Integer.MIN_VALUE;
-            int i2 = Integer.MAX_VALUE;
-            for (int i3 = 0; i3 < childCount; i3++) {
-                View childAt = getChildAt(i3);
-                i2 = (int) Math.min(i2, Math.floor(childAt.getX()));
-                i = (int) Math.max(i, Math.ceil(childAt.getX() + childAt.getMeasuredWidth()));
-            }
-            if (i2 != Integer.MAX_VALUE && i != Integer.MIN_VALUE) {
-                RectF rectF = this.k3;
-                rectF.set(i2 - nm.M(6.0f), nm.M(6.0f), nm.M(6.0f) + i, nm.M(103.0f));
-                canvas.drawRoundRect(rectF, nm.M(8.0f), nm.M(8.0f), this.j3);
-            }
+    public final void run() {
+        byte b = this.a;
+        sn8 sn8Var = this.b;
+        switch (b) {
+            case 0:
+                pm.h3(new kn8(sn8Var, (byte) 3));
+                hc2 hc2Var = sn8Var.P;
+                if (hc2Var != null) {
+                    hc2Var.setVisibility(0);
+                    hc2 hc2Var2 = sn8Var.P;
+                    hc2Var2.j6 = null;
+                    hc2Var2.invalidate();
+                }
+                xt1 xt1Var = sn8Var.i0;
+                if (xt1Var != null) {
+                    pm.h3(xt1Var);
+                    sn8Var.i0 = null;
+                    return;
+                }
+                return;
+            case 1:
+                sn8Var.b(false);
+                return;
+            case 2:
+                sn8Var.b(false);
+                return;
+            default:
+                sn8Var.c();
+                return;
         }
+    }
+
+    public kn8(sn8 sn8Var, byte b) {
+        this.a = b;
+        this.b = sn8Var;
     }
 }

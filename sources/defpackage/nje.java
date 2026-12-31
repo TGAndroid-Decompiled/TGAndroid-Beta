@@ -1,33 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class nje extends by3 {
-    public final pje l2;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class nje extends TLMethod {
+    public int msg_id;
 
-    public nje(pje pjeVar, Context context) {
-        super(context);
-        this.l2 = pjeVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return g8d.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        n74 n74Var = this.l2.M;
-        if (n74Var != null && n74Var.getVisibility() == 0) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        return false;
+    public final String getName() {
+        return "phone.declineConferenceCallInvite";
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.l2.m();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.l2.m();
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1011325297);
+        outputSerializedData.writeInt32(this.msg_id);
     }
 }

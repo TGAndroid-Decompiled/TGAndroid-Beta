@@ -2,38 +2,20 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class wpd extends TLMethod {
-    private int flags;
-    public w4c intro;
-
+public final class wpd extends upd {
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+    public final String getName() {
+        return "messages.widgetPublicDataNotModified";
     }
 
     @Override
-    public final String getName() {
-        return "account.updateBusinessIntro";
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.period = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-1508585420);
-        int i = this.flags;
-        if (this.intro != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.intro.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(-1189515689);
+        outputSerializedData.writeInt32(this.period);
     }
 }

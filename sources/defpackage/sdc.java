@@ -2,27 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class sdc extends mdc {
-    public long channel_id;
-    public int msg_id;
+public final class sdc extends gac {
+    public elb birthday;
 
     @Override
     public final String getName() {
-        return "mediaAreaChannelPost";
+        return "messageActionSuggestBirthday";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.coordinates = ndc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.channel_id = inputSerializedData.readInt64(z);
-        this.msg_id = inputSerializedData.readInt32(z);
+        this.birthday = elb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1996756655);
-        this.coordinates.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.channel_id);
-        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeInt32(747579941);
+        this.birthday.serializeToStream(outputSerializedData);
     }
 }

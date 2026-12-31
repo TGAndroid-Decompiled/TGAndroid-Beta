@@ -5,27 +5,35 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class y0e extends TLMethod {
-    public String lang_code;
+    public boolean auto_code_entry;
+    public String first_name;
+    private int flags;
+    public String last_name;
+    public boolean no_joined_notifications;
+    public String phone_code_hash;
+    public String phone_number;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        y1c y1cVar;
-        if (1556570557 != i) {
-            y1cVar = null;
-        } else {
-            y1cVar = new y1c();
-        }
-        return (y1c) TLObject.TLdeserialize("emojiKeywordsDifference", y1cVar, inputSerializedData, i, z);
+        return egd.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getEmojiKeywords";
+        return "auth.signUp";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(899735650);
-        outputSerializedData.writeString(this.lang_code);
+        outputSerializedData.writeInt32(-1429752041);
+        int flag = TLObject.setFlag(this.flags, 1, this.no_joined_notifications);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.auto_code_entry);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeString(this.phone_number);
+        outputSerializedData.writeString(this.phone_code_hash);
+        outputSerializedData.writeString(this.first_name);
+        outputSerializedData.writeString(this.last_name);
     }
 }

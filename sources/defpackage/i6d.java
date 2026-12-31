@@ -1,26 +1,26 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class i6d extends TLObject {
-    public ArrayList<mkc> passkeys;
+public final class i6d extends a2d {
+    public long channel_id;
+    public int max_id;
 
     @Override
     public final String getName() {
-        return "account.passkeys";
+        return "updateReadChannelOutbox";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.passkeys = Vector.deserialize(inputSerializedData, new wxc((byte) 15), z);
+        this.channel_id = inputSerializedData.readInt64(z);
+        this.max_id = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-119494116);
-        Vector.serialize(outputSerializedData, this.passkeys);
+        outputSerializedData.writeInt32(-1218471511);
+        outputSerializedData.writeInt64(this.channel_id);
+        outputSerializedData.writeInt32(this.max_id);
     }
 }

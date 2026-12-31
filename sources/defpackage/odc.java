@@ -1,38 +1,22 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public class odc extends ndc {
+import org.telegram.tgnet.TLRPC;
+public final class odc extends hdc {
     @Override
-    public final String getName() {
-        return "mediaAreaCoordinates";
-    }
-
-    @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.x = inputSerializedData.readDouble(z);
-        this.y = inputSerializedData.readDouble(z);
-        this.w = inputSerializedData.readDouble(z);
-        this.h = inputSerializedData.readDouble(z);
-        this.rotation = inputSerializedData.readDouble(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.radius = inputSerializedData.readDouble(z);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z) & (-1048353);
+        this.flags = readInt32;
+        this.name_hidden = TLObject.hasFlag(readInt32, 1);
+        this.saved = TLObject.hasFlag(this.flags, 4);
+        this.converted = TLObject.hasFlag(this.flags, 8);
+        this.gift = fwc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.message = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-808853502);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeDouble(this.x);
-        outputSerializedData.writeDouble(this.y);
-        outputSerializedData.writeDouble(this.w);
-        outputSerializedData.writeDouble(this.h);
-        outputSerializedData.writeDouble(this.rotation);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeDouble(this.radius);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.convert_stars = inputSerializedData.readInt64(z);
         }
     }
 }

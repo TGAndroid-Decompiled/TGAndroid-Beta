@@ -1,43 +1,38 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class s8i {
-    public final String a;
-    public final String b;
-    public final boolean c;
-
-    public s8i(String str, String str2, boolean z) {
-        ryh.f(str);
-        this.a = str;
-        ryh.f(str2);
-        this.b = str2;
-        this.c = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+public abstract class s8i {
+    public static qx9 a(Bundle bundle, Bundle bundle2) {
+        if (bundle == null) {
+            if (bundle2 == null) {
+                return new qx9();
+            }
+            HashMap hashMap = new HashMap();
+            for (String str : bundle2.keySet()) {
+                str.getClass();
+                hashMap.put(str, bundle2.get(str));
+            }
+            return new qx9(hashMap);
         }
-        if (!(obj instanceof s8i)) {
-            return false;
+        ClassLoader classLoader = qx9.class.getClassLoader();
+        classLoader.getClass();
+        bundle.setClassLoader(classLoader);
+        ArrayList parcelableArrayList = bundle.getParcelableArrayList("keys");
+        ArrayList parcelableArrayList2 = bundle.getParcelableArrayList("values");
+        if (parcelableArrayList != null && parcelableArrayList2 != null && parcelableArrayList.size() == parcelableArrayList2.size()) {
+            LinkedHashMap linkedHashMap = new LinkedHashMap();
+            int size = parcelableArrayList.size();
+            for (int i = 0; i < size; i++) {
+                Object obj = parcelableArrayList.get(i);
+                obj.getClass();
+                linkedHashMap.put((String) obj, parcelableArrayList2.get(i));
+            }
+            return new qx9(linkedHashMap);
         }
-        s8i s8iVar = (s8i) obj;
-        if (kxh.a(this.a, s8iVar.a) && kxh.a(this.b, s8iVar.b) && kxh.a(null, null) && this.c == s8iVar.c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, 4225, Boolean.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        String str = this.a;
-        if (str != null) {
-            return str;
-        }
-        ryh.h(null);
-        throw null;
+        une.b("Invalid bundle passed as restored state");
+        return null;
     }
 }

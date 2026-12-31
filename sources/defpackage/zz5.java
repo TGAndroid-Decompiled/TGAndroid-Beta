@@ -1,64 +1,31 @@
 package defpackage;
+public final class zz5 implements Runnable {
+    public final byte a;
+    public final a06 b;
+    public final boolean c;
+    public final boolean d;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class zz5 extends FrameLayout implements rle {
-    public final ImageView a;
-    public final TextView b;
-    public final TextView c;
-    public int d;
-    public int e;
-    public final c06 f;
-
-    public zz5(c06 c06Var, Context context) {
-        super(context);
-        this.f = c06Var;
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setBackground(yle.J(46, yle.v0(null, yle.L7, false), yle.v0(null, yle.S7, false)));
-        imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        imageView.setImageResource(2131231619);
-        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        addView(imageView, euh.d(46, 46.0f, 19, 13.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        eu2.t(textView, 1, 16.0f);
-        ane.X(textView, yle.A6, null);
-        addView(textView, euh.d(-1, -2.0f, 51, 72.0f, 9.0f, 0.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        textView2.setTextSize(1, 14.0f);
-        ane.X(textView2, yle.s6, null);
-        addView(textView2, euh.d(-1, -2.0f, 51, 72.0f, 32.0f, 0.0f, 0.0f));
+    public zz5(a06 a06Var, boolean z, boolean z2, byte b) {
+        this.a = b;
+        this.b = a06Var;
+        this.c = z;
+        this.d = z2;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(58.0f), 1073741824));
-    }
-
-    @Override
-    public final void updateColors() {
-        int v0 = yle.v0(null, yle.L7, false);
-        int v02 = yle.v0(null, yle.S7, false);
-        ImageView imageView = this.a;
-        if (imageView != null) {
-            if (v0 != this.d || v02 != this.e) {
-                this.d = v0;
-                this.e = v02;
-                imageView.setBackground(yle.J(46, v0, v02));
-                invalidate();
-            }
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.d;
+        boolean z2 = this.c;
+        a06 a06Var = this.b;
+        switch (b) {
+            case 0:
+                pm.h3(new zz5(a06Var, z2, z, (byte) 1));
+                return;
+            default:
+                a06Var.setJoinRequest(z2);
+                a06Var.setJoinToSend(z);
+                return;
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

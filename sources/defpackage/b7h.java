@@ -1,18 +1,17 @@
 package defpackage;
-public enum b7h implements wth {
-    REASON_UNKNOWN(0),
-    REASON_MISSING(1),
-    REASON_UPGRADE(2),
-    REASON_INVALID(3);
-    
-    public final byte a;
+public final class b7h implements lw7 {
+    public static final b7h a = new Object();
 
-    b7h(int i) {
-        this.a = i;
+    static {
+        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
     @Override
-    public final String toString() {
-        return "<" + b7h.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

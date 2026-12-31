@@ -1,25 +1,17 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.graphics.Path;
-import android.os.Build;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class m6 extends ViewOutlineProvider {
-    private final Path a = new Path();
+import org.telegram.ui.ActionBar.ActionBarLayout;
+public final class m6 extends a44 {
+    public final ActionBarLayout a;
+
+    public m6(ActionBarLayout actionBarLayout) {
+        super(null);
+        this.a = actionBarLayout;
+    }
 
     @Override
-    public final void getOutline(View view, Outline outline) {
-        float M = nm.M(29.0f);
-        float M2 = nm.M(12.0f);
-        this.a.rewind();
-        this.a.addRoundRect(0.0f, 0.0f, view.getWidth(), view.getHeight(), new float[]{M, M, M, M, M2, M2, M2, M2}, Path.Direction.CW);
-        int i = Build.VERSION.SDK_INT;
-        Path path = this.a;
-        if (i >= 30) {
-            outline.setPath(path);
-        } else {
-            outline.setConvexPath(path);
-        }
+    public final void updateSheetsVisibility() {
+        super.updateSheetsVisibility();
+        this.a.invalidate();
     }
 }

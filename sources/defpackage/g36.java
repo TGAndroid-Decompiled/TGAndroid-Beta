@@ -1,55 +1,52 @@
 package defpackage;
 
-import android.app.Activity;
-import android.os.Bundle;
-public final class g36 extends yv1 {
-    public boolean je;
-    public final boolean ke;
-    public final long le;
-    public final h36 me;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import org.telegram.messenger.a;
+import ru.noties.jlatexmath.JLatexMathAndroid;
+import ru.noties.jlatexmath.JLatexMathDrawable;
+public final class g36 {
+    public static volatile boolean e = false;
+    public final Bitmap a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    public g36(h36 h36Var, Bundle bundle, boolean z, long j) {
-        super(bundle);
-        this.me = h36Var;
-        this.ke = z;
-        this.le = j;
-        this.je = false;
+    public g36(Bitmap bitmap, int i, int i2, int i3) {
+        this.a = bitmap;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
     }
 
-    public final void ce(long j, bxb bxbVar) {
-        boolean z;
-        if (!nm.G1(getParentActivity())) {
-            return;
-        }
-        Activity parentActivity = getParentActivity();
-        int i = this.currentAccount;
-        long j2 = -j;
-        k2d f = getUserConfig().f();
-        if (bxbVar.admin_rights != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        phe.c(parentActivity, i, j2, f, null, z, bxbVar.creator, this.me.K0);
-    }
-
-    @Override
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        if (!this.je && this.ke) {
-            this.je = true;
-            mk7 messagesController = getMessagesController();
-            long j = this.le;
-            bxb O0 = messagesController.O0(Long.valueOf(j));
-            if (qe2.h(O0)) {
-                o41 K = v41.b0(this).K(2131623990, fj6.M0(2131748713, null), fj6.M0(2131748712, null), new og2(this, j, O0, (byte) 27));
-                K.s = false;
-                K.k(true);
-                return;
+    public static g36 a(String str, float f, boolean z) {
+        if (str != null && !str.isEmpty()) {
+            try {
+                if (!e) {
+                    synchronized (g36.class) {
+                        if (!e) {
+                            JLatexMathAndroid.init(a.b);
+                            e = true;
+                        }
+                    }
+                }
+                JLatexMathDrawable build = JLatexMathDrawable.builder(str).textSize(f).build();
+                int intrinsicWidth = build.getIntrinsicWidth();
+                int intrinsicHeight = build.getIntrinsicHeight();
+                if (intrinsicWidth > 0 && intrinsicHeight > 0) {
+                    Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, intrinsicHeight, Bitmap.Config.ALPHA_8);
+                    int i = 0;
+                    build.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
+                    build.draw(new Canvas(createBitmap));
+                    if (z) {
+                        i = build.icon().getIconDepth();
+                    }
+                    return new g36(createBitmap, intrinsicWidth, intrinsicHeight, i);
+                }
+            } catch (Throwable th) {
+                qe4.g(th, true);
             }
-            o41 Q = v41.b0(this).Q(2131623990, 36, fj6.M0(2131748713, null));
-            Q.s = false;
-            Q.k(true);
         }
+        return null;
     }
 }

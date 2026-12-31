@@ -1,157 +1,78 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.net.ConnectivityManager;
-import android.net.NetworkInfo;
-import android.os.PowerManager;
-import android.util.Log;
-import com.google.firebase.messaging.FirebaseMessaging;
-import java.io.IOException;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-import org.telegram.utils.twidget.z;
+import android.content.Context;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
 public final class it0 implements Runnable {
-    public final byte a;
-    public final long b;
-    public final Object c;
-    public final Object d;
+    public final byte a = 2;
+    public final Object b;
+    public final long c;
+    public final int d;
     public final Object e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
+    public final Object r;
 
-    public it0(FirebaseMessaging firebaseMessaging, long j) {
-        this.a = (byte) 1;
-        this.e = new ThreadPoolExecutor(0, 1, 30L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new f08("firebase-iid-executor"));
-        this.d = firebaseMessaging;
-        this.b = j;
-        PowerManager.WakeLock newWakeLock = ((PowerManager) firebaseMessaging.b.getSystemService("power")).newWakeLock(1, "fiid-sync");
-        this.c = newWakeLock;
-        newWakeLock.setReferenceCounted(false);
-    }
-
-    public final boolean a() {
-        NetworkInfo networkInfo;
-        ConnectivityManager connectivityManager = (ConnectivityManager) ((FirebaseMessaging) this.d).b.getSystemService("connectivity");
-        if (connectivityManager != null) {
-            networkInfo = connectivityManager.getActiveNetworkInfo();
-        } else {
-            networkInfo = null;
-        }
-        if (networkInfo != null && networkInfo.isConnected()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean b() {
-        try {
-            if (((FirebaseMessaging) this.d).a() == null) {
-                Log.e("FirebaseMessaging", "Token retrieval failed: null");
-                return false;
-            } else if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "Token successfully retrieved");
-                return true;
-            } else {
-                return true;
-            }
-        } catch (IOException e) {
-            String message = e.getMessage();
-            if (!"SERVICE_NOT_AVAILABLE".equals(message) && !"INTERNAL_SERVER_ERROR".equals(message) && !"InternalServerError".equals(message)) {
-                if (e.getMessage() == null) {
-                    Log.w("FirebaseMessaging", "Token retrieval failed without exception message. Will retry token retrieval");
-                    return false;
-                }
-                throw e;
-            }
-            Log.w("FirebaseMessaging", "Token retrieval failed: " + e.getMessage() + ". Will retry token retrieval");
-            return false;
-        } catch (SecurityException unused) {
-            Log.w("FirebaseMessaging", "Token retrieval failed with SecurityException. Will retry token retrieval");
-            return false;
-        }
+    public it0(int i, jxb jxbVar, xt0 xt0Var, t0c t0cVar, TwoStepVerificationActivity twoStepVerificationActivity, t00 t00Var, e eVar, long j) {
+        this.d = i;
+        this.b = jxbVar;
+        this.e = xt0Var;
+        this.f = t0cVar;
+        this.h = twoStepVerificationActivity;
+        this.n = t00Var;
+        this.r = eVar;
+        this.c = j;
     }
 
     @Override
     public final void run() {
-        String str;
-        switch (this.a) {
-            case 0:
-                kt0 kt0Var = (kt0) this.e;
-                if (kt0Var.y == ((AnimatorSet) this.c)) {
-                    lt0 lt0Var = kt0Var.d;
-                    f2g f2gVar = lt0Var.w;
-                    if (f2gVar != null && !f2gVar.e()) {
-                        z zVar = lt0Var.w.e;
-                        if (zVar == null) {
-                            str = null;
-                        } else {
-                            str = zVar.U;
-                        }
-                        if (str == null && System.currentTimeMillis() - this.b < 250) {
-                            nm.i3(this, 16L);
-                            return;
-                        }
-                    }
-                    ((qz6) this.d).run();
-                    return;
-                }
-                return;
-            default:
-                PowerManager.WakeLock wakeLock = (PowerManager.WakeLock) this.c;
-                zia r = zia.r();
-                FirebaseMessaging firebaseMessaging = (FirebaseMessaging) this.d;
-                if (r.x(firebaseMessaging.b)) {
-                    wakeLock.acquire();
-                }
-                try {
-                    try {
-                        synchronized (firebaseMessaging) {
-                            firebaseMessaging.k = true;
-                        }
-                        if (!firebaseMessaging.i.e()) {
-                            firebaseMessaging.f(false);
-                            if (!zia.r().x(firebaseMessaging.b)) {
-                                return;
-                            }
-                        } else if (zia.r().u(firebaseMessaging.b) && !a()) {
-                            drb drbVar = new drb();
-                            drbVar.c = this;
-                            drbVar.a();
-                            if (!zia.r().x(firebaseMessaging.b)) {
-                                return;
-                            }
-                        } else {
-                            if (b()) {
-                                firebaseMessaging.f(false);
-                            } else {
-                                firebaseMessaging.i(this.b);
-                            }
-                            if (!zia.r().x(firebaseMessaging.b)) {
-                                return;
-                            }
-                        }
-                    } catch (IOException e) {
-                        Log.e("FirebaseMessaging", "Topic sync or token retrieval failed on hard failure exceptions: " + e.getMessage() + ". Won't retry the operation.");
-                        firebaseMessaging.f(false);
-                        if (!zia.r().x(firebaseMessaging.b)) {
-                            return;
-                        }
-                    }
-                    wakeLock.release();
-                    return;
-                } catch (Throwable th) {
-                    if (zia.r().x(firebaseMessaging.b)) {
-                        wakeLock.release();
-                    }
-                    throw th;
-                }
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.it0.run():void");
     }
 
-    public it0(kt0 kt0Var, AnimatorSet animatorSet, long j, qz6 qz6Var) {
-        this.a = (byte) 0;
-        this.e = kt0Var;
-        this.c = animatorSet;
-        this.b = j;
-        this.d = qz6Var;
+    public it0(pe peVar, int i, String str, k1c k1cVar, f1c f1cVar, byte[] bArr, byte[] bArr2, long j) {
+        this.b = peVar;
+        this.d = i;
+        this.e = str;
+        this.f = k1cVar;
+        this.h = f1cVar;
+        this.n = bArr;
+        this.r = bArr2;
+        this.c = j;
+    }
+
+    public it0(jxb jxbVar, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, e eVar, long j, xt0 xt0Var, t00 t00Var, int i) {
+        this.e = jxbVar;
+        this.b = tLObject;
+        this.f = twoStepVerificationActivity;
+        this.h = eVar;
+        this.c = j;
+        this.n = xt0Var;
+        this.r = t00Var;
+        this.d = i;
+    }
+
+    public it0(TLObject tLObject, int i, bf bfVar, Context context, long j, wue wueVar, hv0 hv0Var, p pVar) {
+        this.b = tLObject;
+        this.d = i;
+        this.e = bfVar;
+        this.f = context;
+        this.c = j;
+        this.h = wueVar;
+        this.n = hv0Var;
+        this.r = pVar;
+    }
+
+    public it0(LaunchActivity launchActivity, TLObject tLObject, int i, String str, String str2, s8d s8dVar, String str3, long j) {
+        this.e = launchActivity;
+        this.b = tLObject;
+        this.d = i;
+        this.f = str;
+        this.h = str2;
+        this.n = s8dVar;
+        this.r = str3;
+        this.c = j;
     }
 }

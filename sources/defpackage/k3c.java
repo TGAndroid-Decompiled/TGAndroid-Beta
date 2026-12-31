@@ -1,33 +1,29 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public abstract class k3c extends TLObject {
-    public double _long;
-    public long access_hash;
-    public int accuracy_radius;
-    public double lat;
+import org.telegram.tgnet.OutputSerializedData;
+public final class k3c extends v2c {
+    public byte[] client_seed;
+    public String game_hash;
+    public long ton_amount;
 
-    public static k3c TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        switch (i) {
-            case -1297942941:
-                tLObject = new TLObject();
-                break;
-            case 43446532:
-                tLObject = new TLObject();
-                break;
-            case 286776671:
-                tLObject = new TLObject();
-                break;
-            case 541710092:
-                tLObject = new TLRPC.TL_geoPoint_layer81();
-                break;
-            default:
-                tLObject = null;
-                break;
-        }
-        return (k3c) TLObject.TLdeserialize("GeoPoint", tLObject, inputSerializedData, i, z);
+    @Override
+    public final String getName() {
+        return "inputMediaStakeDice";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.game_hash = inputSerializedData.readString(z);
+        this.ton_amount = inputSerializedData.readInt64(z);
+        this.client_seed = inputSerializedData.readByteArray(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-207018934);
+        outputSerializedData.writeString(this.game_hash);
+        outputSerializedData.writeInt64(this.ton_amount);
+        outputSerializedData.writeByteArray(this.client_seed);
     }
 }

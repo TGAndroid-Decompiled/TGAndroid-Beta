@@ -1,55 +1,22 @@
 package defpackage;
 
-import android.text.TextWatcher;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import java.util.regex.Pattern;
-public final class oo2 implements TextWatcher {
-    public final byte a;
-    public final Object b;
-    public Object c;
-    public final ViewGroup d;
+import android.view.View;
+import java.io.Serializable;
+public final class oo2 implements wjf, lx7 {
+    public final ro2 a;
 
-    public oo2(po2 po2Var) {
-        this.a = (byte) 0;
-        this.d = po2Var;
-        this.b = Pattern.compile("^[0-9a-fA-F]*$");
+    @Override
+    public final qbg V0(View view, qbg qbgVar) {
+        this.a.e0(qbgVar.a.f(519).d);
+        return qbg.b;
     }
 
     @Override
-    public final void afterTextChanged(android.text.Editable r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.oo2.afterTextChanged(android.text.Editable):void");
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
-            case 0:
-                this.c = charSequence.toString();
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    public oo2(ImageView imageView, ay6 ay6Var, cm3 cm3Var) {
-        this.a = (byte) 1;
-        this.b = imageView;
-        this.c = ay6Var;
-        this.d = cm3Var;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.f0((aff) obj);
     }
 }

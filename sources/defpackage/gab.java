@@ -1,8 +1,6 @@
 package defpackage;
-public abstract class gab {
-    public final int a;
-
-    public gab(int i) {
-        this.a = i;
-    }
+public final class gab {
+    public String a;
+    public int[] b;
+    public boolean c;
 }

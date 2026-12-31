@@ -1,58 +1,26 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnum;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLParseException;
-public enum nsb implements TLEnum {
-    baseThemeArctic(1527845466),
-    baseThemeClassic(-1012849566),
-    baseThemeDay(-69724536),
-    baseThemeNight(-1212997976),
-    baseThemeTinted(1834973166);
-    
-    private final int constructor;
+public final class nsb extends msb {
+    public final byte a;
 
-    nsb(int i) {
-        this.constructor = i;
+    public nsb(byte b) {
+        this.a = b;
     }
 
-    public static nsb a(InputSerializedData inputSerializedData, int i, boolean z) {
-        nsb nsbVar;
-        switch (i) {
-            case -1212997976:
-                nsbVar = baseThemeNight;
-                break;
-            case -1012849566:
-                nsbVar = baseThemeClassic;
-                break;
-            case -69724536:
-                nsbVar = baseThemeDay;
-                break;
-            case 1527845466:
-                nsbVar = baseThemeArctic;
-                break;
-            case 1834973166:
-                nsbVar = baseThemeTinted;
-                break;
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        switch (this.a) {
+            case 0:
+                this.user_id = inputSerializedData.readInt32(z);
+                this.inviter_id = inputSerializedData.readInt32(z);
+                this.date = inputSerializedData.readInt32(z);
+                return;
             default:
-                nsbVar = null;
-                break;
+                this.user_id = inputSerializedData.readInt64(z);
+                this.inviter_id = inputSerializedData.readInt64(z);
+                this.date = inputSerializedData.readInt32(z);
+                return;
         }
-        if (nsbVar == null) {
-            TLParseException.doThrowOrLog(inputSerializedData, "BaseTheme", i, z);
-        }
-        return nsbVar;
-    }
-
-    @Override
-    public final boolean is(TLObject tLObject) {
-        return mob.d(this, tLObject);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(this.constructor);
     }
 }

@@ -1,175 +1,240 @@
 package defpackage;
 
-import android.app.Activity;
-import android.net.Uri;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 import android.os.Build;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.io.File;
-import org.telegram.messenger.Utilities;
-public final class vt3 extends ImageView {
-    public int a;
-    public FrameLayout b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public yj2 f;
-    public dkb h;
-    public ut3 n;
-    public fib r;
-    public st3 s;
-    public Uri w;
-    public boolean x;
-    public boolean y;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ListAdapter;
+import android.widget.ListView;
+import java.lang.reflect.InvocationTargetException;
+public class vt3 extends ListView {
+    public final Rect a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public tt3 h;
+    public boolean n;
+    public final boolean r;
+    public boolean s;
+    public hb6 w;
+    public bt3 x;
 
-    public final void a() {
-        dkb dkbVar = this.h;
+    public vt3(Context context, boolean z) {
+        super(context, null, 2130968772);
+        this.a = new Rect();
+        this.b = 0;
+        this.c = 0;
+        this.d = 0;
+        this.e = 0;
+        this.r = z;
+        setCacheColorHint(0);
+    }
+
+    public final int a(int i, int i2) {
+        int i3;
+        int listPaddingTop = getListPaddingTop();
+        int listPaddingBottom = getListPaddingBottom();
+        int dividerHeight = getDividerHeight();
+        Drawable divider = getDivider();
+        ListAdapter adapter = getAdapter();
+        int i4 = listPaddingTop + listPaddingBottom;
+        if (adapter == null) {
+            return i4;
+        }
+        dividerHeight = (dividerHeight <= 0 || divider == null) ? 0 : 0;
+        int count = adapter.getCount();
+        int i5 = 0;
+        View view = null;
+        for (int i6 = 0; i6 < count; i6++) {
+            int itemViewType = adapter.getItemViewType(i6);
+            if (itemViewType != i5) {
+                view = null;
+                i5 = itemViewType;
+            }
+            view = adapter.getView(i6, view, this);
+            ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
+            if (layoutParams == null) {
+                layoutParams = generateDefaultLayoutParams();
+                view.setLayoutParams(layoutParams);
+            }
+            int i7 = layoutParams.height;
+            if (i7 > 0) {
+                i3 = View.MeasureSpec.makeMeasureSpec(i7, 1073741824);
+            } else {
+                i3 = 0;
+            }
+            view.measure(i, i3);
+            view.forceLayout();
+            if (i6 > 0) {
+                i4 += dividerHeight;
+            }
+            i4 += view.getMeasuredHeight();
+            if (i4 >= i2) {
+                return i2;
+            }
+        }
+        return i4;
+    }
+
+    public final boolean b(int r18, android.view.MotionEvent r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vt3.b(int, android.view.MotionEvent):boolean");
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        Drawable selector;
+        Rect rect = this.a;
+        if (!rect.isEmpty() && (selector = getSelector()) != null) {
+            selector.setBounds(rect);
+            selector.draw(canvas);
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final void drawableStateChanged() {
+        if (this.x == null) {
+            super.drawableStateChanged();
+            tt3 tt3Var = this.h;
+            if (tt3Var != null) {
+                tt3Var.b = true;
+            }
+            Drawable selector = getSelector();
+            if (selector != null && this.s && isPressed()) {
+                selector.setState(getDrawableState());
+            }
+        }
+    }
+
+    @Override
+    public final boolean hasFocus() {
+        if (!this.r && !super.hasFocus()) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean hasWindowFocus() {
+        if (!this.r && !super.hasWindowFocus()) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean isFocused() {
+        if (!this.r && !super.isFocused()) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean isInTouchMode() {
+        if ((this.r && this.n) || super.isInTouchMode()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        this.x = null;
+        super.onDetachedFromWindow();
+    }
+
+    @Override
+    public boolean onHoverEvent(MotionEvent motionEvent) {
         int i = Build.VERSION.SDK_INT;
-        if ((i <= 28 || z21.b) && getContext().checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") != 0) {
-            Activity X = nm.X(getContext());
-            if (X != null) {
-                X.requestPermissions(new String[]{"android.permission.WRITE_EXTERNAL_STORAGE"}, 113);
-            }
-        } else if (!this.c && this.r != null) {
-            if (this.w != null) {
-                if (i >= 30) {
-                    getContext().getContentResolver().delete(this.w, null);
-                    this.w = null;
-                } else if (i < 29) {
+        if (i < 26) {
+            return super.onHoverEvent(motionEvent);
+        }
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 10 && this.x == null) {
+            bt3 bt3Var = new bt3(this, (byte) 1);
+            this.x = bt3Var;
+            post(bt3Var);
+        }
+        boolean onHoverEvent = super.onHoverEvent(motionEvent);
+        if (actionMasked != 9 && actionMasked != 7) {
+            setSelection(-1);
+            return onHoverEvent;
+        }
+        int pointToPosition = pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY());
+        if (pointToPosition != -1 && pointToPosition != getSelectedItemPosition()) {
+            View childAt = getChildAt(pointToPosition - getFirstVisiblePosition());
+            if (childAt.isEnabled()) {
+                requestFocus();
+                if (i >= 30 && rt3.d) {
                     try {
-                        new File(this.w.toString()).delete();
-                    } catch (Exception e) {
-                        ug4.g(e, true);
+                        rt3.a.invoke(this, Integer.valueOf(pointToPosition), childAt, Boolean.FALSE, -1, -1);
+                        rt3.b.invoke(this, Integer.valueOf(pointToPosition));
+                        rt3.c.invoke(this, Integer.valueOf(pointToPosition));
+                    } catch (IllegalAccessException e) {
+                        e.printStackTrace();
+                    } catch (InvocationTargetException e2) {
+                        e2.printStackTrace();
                     }
-                    this.w = null;
+                } else {
+                    setSelectionFromTop(pointToPosition, childAt.getTop() - getTop());
                 }
             }
-            this.c = true;
-            ut3 ut3Var = this.n;
-            if (ut3Var != null) {
-                ut3Var.a();
-                this.n = null;
-            }
-            st3 st3Var = this.s;
-            if (st3Var != null) {
-                st3Var.a(true);
-                this.s = null;
-            }
-            if (dkbVar != null) {
-                this.e = true;
-                dkbVar.a(new pt3(this, (byte) 0));
-            }
-            d();
-            if (dkbVar == null) {
-                b();
+            Drawable selector = getSelector();
+            if (selector != null && this.s && isPressed()) {
+                selector.setState(getDrawableState());
             }
         }
+        return onHoverEvent;
     }
 
-    public final void b() {
-        fib fibVar;
-        if (this.e && (fibVar = this.r) != null) {
-            this.e = false;
-            if (fibVar.D()) {
-                this.d = true;
-                ut3 ut3Var = new ut3(getContext());
-                this.n = ut3Var;
-                ut3Var.setOnCancelListener(new pt3(this, (byte) 1));
-                this.b.addView(this.n);
-                File t0 = nm.t0(false);
-                this.s = new st3(this.a, this.r, t0, new qt3(this, t0, (byte) 0), new rt3(this, (byte) 0), new pt3(this, (byte) 2));
-            } else {
-                this.d = false;
-                File r0 = nm.r0("png", false);
-                if (r0 == null) {
-                    this.n.b(2131624012, 3500, fj6.N0("UnknownError"));
-                    this.c = false;
-                    d();
-                    return;
-                }
-                Utilities.i.b(new qt3(this, r0, (byte) 1));
-            }
-            d();
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            this.f = pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY());
         }
+        bt3 bt3Var = this.x;
+        if (bt3Var != null) {
+            vt3 vt3Var = (vt3) bt3Var.b;
+            vt3Var.x = null;
+            vt3Var.removeCallbacks(bt3Var);
+        }
+        return super.onTouchEvent(motionEvent);
     }
 
-    public final void c(String str) {
-        ut3 ut3Var = this.n;
-        if (ut3Var != null) {
-            ut3Var.a();
-            this.n = null;
-        }
-        ut3 ut3Var2 = new ut3(getContext());
-        this.n = ut3Var2;
-        ut3Var2.b(2131624012, 3500, str);
-        this.b.addView(this.n);
+    public void setListSelectionHidden(boolean z) {
+        this.n = z;
     }
 
-    public final void d() {
-        boolean z;
-        boolean z2;
-        float f;
-        boolean z3;
-        boolean z4 = this.x;
-        boolean z5 = this.c;
-        boolean z6 = false;
-        if (z5 && !this.d) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z4 != z) {
-            if (z5 && !this.d) {
-                z3 = true;
-            } else {
-                z3 = false;
+    @Override
+    public void setSelector(Drawable drawable) {
+        tt3 tt3Var = null;
+        if (drawable != 0) {
+            ?? drawable2 = new Drawable();
+            Drawable drawable3 = drawable2.a;
+            if (drawable3 != null) {
+                drawable3.setCallback(null);
             }
-            this.x = z3;
-            if (z3) {
-                nm.R3(this, this.f);
-            } else {
-                nm.Q3(this, 2131231751);
-            }
+            drawable2.a = drawable;
+            drawable.setCallback(drawable2);
+            drawable2.b = true;
+            tt3Var = drawable2;
         }
-        boolean z7 = this.y;
-        if (this.c && this.d) {
-            z2 = true;
-        } else {
-            z2 = false;
+        this.h = tt3Var;
+        super.setSelector(tt3Var);
+        Rect rect = new Rect();
+        if (drawable != 0) {
+            drawable.getPadding(rect);
         }
-        if (z7 != z2) {
-            clearAnimation();
-            ViewPropertyAnimator animate = animate();
-            if (this.c && this.d) {
-                z6 = true;
-            }
-            this.y = z6;
-            if (z6) {
-                f = 0.4f;
-            } else {
-                f = 1.0f;
-            }
-            animate.alpha(f).start();
-        }
-    }
-
-    public void setEntry(fib fibVar) {
-        this.w = null;
-        this.r = fibVar;
-        st3 st3Var = this.s;
-        if (st3Var != null) {
-            st3Var.a(true);
-            this.s = null;
-        }
-        ut3 ut3Var = this.n;
-        if (ut3Var != null) {
-            ut3Var.a();
-            this.n = null;
-        }
-        if (fibVar == null) {
-            this.c = false;
-            d();
-        }
+        this.b = rect.left;
+        this.c = rect.top;
+        this.d = rect.right;
+        this.e = rect.bottom;
     }
 }

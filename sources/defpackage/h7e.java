@@ -6,27 +6,25 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 public final class h7e extends TLMethod {
-    public String file_name;
-    public long import_id;
-    public TLRPC.InputMedia media;
-    public g8c peer;
+    public byte[] g_b;
+    public long key_fingerprint;
+    public e1c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.MessageMedia.TLdeserialize(inputSerializedData, i, z);
+        return TLRPC.EncryptedChat.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.uploadImportedMedia";
+        return "messages.acceptEncryption";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(713433234);
+        outputSerializedData.writeInt32(1035731989);
         this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.import_id);
-        outputSerializedData.writeString(this.file_name);
-        this.media.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByteArray(this.g_b);
+        outputSerializedData.writeInt64(this.key_fingerprint);
     }
 }

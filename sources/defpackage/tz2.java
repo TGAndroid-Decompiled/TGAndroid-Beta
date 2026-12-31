@@ -1,4 +1,3 @@
 package defpackage;
-public interface tz2 {
-    tz2 getCallerFrame();
+public abstract class tz2 {
 }

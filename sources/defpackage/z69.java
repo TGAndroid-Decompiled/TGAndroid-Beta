@@ -1,106 +1,181 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.RandomAccess;
-public final class z69 extends t3 implements RandomAccess {
-    public static final z69 d = new z69(new Object[0], 0, false);
-    public Object[] b;
-    public int c;
+import android.graphics.Bitmap;
+import android.text.TextUtils;
+import java.io.IOException;
+import java.io.RandomAccessFile;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.RLottieNative;
+public class z69 extends a79 {
+    public volatile RLottieNative W0;
+    public boolean X0;
+    public boolean Y0;
+    public volatile boolean Z0;
+    public boolean a1;
+    public final int b1;
+    public int c1;
 
-    public z69(Object[] objArr, int i, boolean z) {
-        this.a = z;
-        this.b = objArr;
-        this.c = i;
+    public z69(String str, int i, int i2) {
+        super(i, i2);
+        String str2;
+        this.b1 = -1;
+        this.N = (byte) 1;
+        if ("🎲".equals(str)) {
+            str2 = pm.z2(null, 2131623999);
+            this.b1 = 60;
+        } else if ("🎯".equals(str)) {
+            str2 = pm.z2(null, 2131623996);
+        } else {
+            str2 = null;
+        }
+        getPaint().setFlags(2);
+        if (TextUtils.isEmpty(str2)) {
+            return;
+        }
+        this.o0 = RLottieNative.b(str2, this.e, null, null);
     }
 
     @Override
-    public final void add(int i, Object obj) {
-        int i2;
-        c();
-        if (i >= 0 && i <= (i2 = this.c)) {
-            Object[] objArr = this.b;
-            if (i2 < objArr.length) {
-                System.arraycopy(objArr, i, objArr, i + 1, i2 - i);
-            } else {
-                Object[] objArr2 = new Object[y69.g(i2, 3, 2, 1)];
-                System.arraycopy(objArr, 0, objArr2, 0, i);
-                System.arraycopy(this.b, i, objArr2, i + 1, this.c - i);
-                this.b = objArr2;
+    public void d() {
+        byte b = this.N;
+        if (b == 1) {
+            int i = this.e0 + 1;
+            int i2 = this.b1;
+            if (i2 == -1) {
+                i2 = this.e[0];
             }
-            this.b[i] = obj;
-            this.c++;
-            ((AbstractList) this).modCount++;
+            if (i < i2) {
+                this.e0 = i;
+                return;
+            }
+            this.e0 = 0;
+            this.R = false;
+            if (this.W0 != null) {
+                this.N = (byte) 2;
+            }
+            if (this.H) {
+                this.y = null;
+                this.H = false;
+            }
+        } else if (b == 2) {
+            int i3 = this.e0 + 1;
+            if (i3 < this.c1) {
+                this.e0 = i3;
+                return;
+            }
+            this.R = true;
+            this.Q++;
+        }
+    }
+
+    @Override
+    public int e() {
+        if (this.n0) {
+            return 3;
+        }
+        if (this.o0 == null || (this.N == 2 && this.W0 == null)) {
+            return 2;
+        }
+        return 1;
+    }
+
+    @Override
+    public void l() {
+        if (this.Z) {
+            i();
+            if (this.T == null && this.o0 != null) {
+                z(true);
+            }
+        }
+        if (this.o0 == null && this.W0 == null && this.D0 == null) {
+            A();
             return;
         }
-        ej6.h(this.c, mob.m(i, "Index:", ", Size:"));
+        this.X = true;
+        if (!r()) {
+            stop();
+        }
+        if (this.m0) {
+            E();
+        }
     }
 
-    public final void g(int i) {
-        if (i >= 0 && i < this.c) {
+    @Override
+    public final boolean s() {
+        return this.a1;
+    }
+
+    @Override
+    public final boolean v() {
+        return false;
+    }
+
+    @Override
+    public int x(Bitmap bitmap, boolean z) {
+        RLottieNative rLottieNative;
+        byte b = this.N;
+        if (b == 1) {
+            rLottieNative = this.o0;
+        } else if (b == 2) {
+            rLottieNative = this.W0;
+            if (this.Z0) {
+                this.e0 = this.c1 - 1;
+            }
+        } else {
+            rLottieNative = this.o0;
+        }
+        if (rLottieNative.c(this.e0, bitmap, z) < 0) {
+            return 2;
+        }
+        return 1;
+    }
+
+    @Override
+    public void y(boolean z) {
+        this.m0 = false;
+        this.n0 = true;
+        i();
+        g();
+        if (!this.a1 && !this.X0) {
+            if (this.T == null && !this.z0) {
+                z(z);
+                zl0 zl0Var = this.D0;
+                if (zl0Var != null) {
+                    RandomAccessFile randomAccessFile = zl0Var.s;
+                    if (randomAccessFile != null) {
+                        try {
+                            randomAccessFile.close();
+                        } catch (IOException e) {
+                            e.printStackTrace();
+                        }
+                        zl0Var.s = null;
+                    }
+                    zl0Var.r = true;
+                    this.D0 = null;
+                }
+                A();
+                return;
+            }
+            this.Z = true;
             return;
         }
-        ej6.h(this.c, mob.m(i, "Index:", ", Size:"));
+        this.Y0 = true;
     }
 
     @Override
-    public final Object get(int i) {
-        g(i);
-        return this.b[i];
-    }
-
-    public final z69 h(int i) {
-        if (i >= this.c) {
-            return new z69(Arrays.copyOf(this.b, i), this.c, true);
+    public final void z(boolean z) {
+        RLottieNative rLottieNative = this.o0;
+        RLottieNative rLottieNative2 = this.W0;
+        this.o0 = null;
+        this.W0 = null;
+        if (rLottieNative == null && rLottieNative2 == null) {
+            return;
         }
-        s98.d();
-        return null;
-    }
-
-    @Override
-    public final Object remove(int i) {
-        int i2;
-        c();
-        g(i);
-        Object[] objArr = this.b;
-        Object obj = objArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(objArr, i + 1, objArr, i, (i2 - i) - 1);
+        e49 e49Var = new e49(rLottieNative, rLottieNative2, (byte) 14);
+        if (z) {
+            vq3.a(e49Var);
+        } else {
+            Utilities.e.b(e49Var);
         }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return obj;
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        c();
-        g(i);
-        Object[] objArr = this.b;
-        Object obj2 = objArr[i];
-        objArr[i] = obj;
-        ((AbstractList) this).modCount++;
-        return obj2;
-    }
-
-    @Override
-    public final int size() {
-        return this.c;
-    }
-
-    @Override
-    public final boolean add(Object obj) {
-        c();
-        int i = this.c;
-        Object[] objArr = this.b;
-        if (i == objArr.length) {
-            objArr = Arrays.copyOf(objArr, ((i * 3) / 2) + 1);
-            this.b = objArr;
-        }
-        int i2 = this.c;
-        this.c = i2 + 1;
-        objArr[i2] = obj;
-        ((AbstractList) this).modCount++;
-        return true;
     }
 }

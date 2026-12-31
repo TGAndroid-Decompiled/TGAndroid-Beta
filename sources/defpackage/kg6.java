@@ -1,29 +1,100 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class kg6 extends u6f {
-    public static final int b = 0;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+public final class kg6 implements RequestDelegate {
+    public final byte a;
+    public final ug6 b;
 
-    static {
-        u6f.h(new u6f());
+    public kg6(ug6 ug6Var, byte b) {
+        this.a = b;
+        this.b = ug6Var;
     }
 
     @Override
-    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
-        ((lg6) view).set((ng6) v6fVar.H);
-    }
-
-    @Override
-    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
-        return new lg6(context);
-    }
-
-    @Override
-    public final boolean e(v6f v6fVar, v6f v6fVar2) {
-        if (v6fVar.H == v6fVar2.H) {
-            return true;
+    public final void run(final TLObject tLObject, final jxb jxbVar) {
+        byte b = this.a;
+        final ug6 ug6Var = this.b;
+        switch (b) {
+            case 0:
+                ug6Var.getClass();
+                pm.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        flb flbVar = flb.boolFalse;
+                        TLObject tLObject2 = tLObject;
+                        jxb jxbVar2 = jxbVar;
+                        ug6 ug6Var2 = ug6Var;
+                        switch (b2) {
+                            case 0:
+                                ug6Var2.b.b(false);
+                                if (jxbVar2 != null) {
+                                    j41.c0(jxbVar2);
+                                    return;
+                                } else if (loa.d(flbVar, tLObject2)) {
+                                    loa.v(null, 2131743292, j41.b0(ug6Var2), null);
+                                    return;
+                                } else {
+                                    ug6Var2.finishFragment();
+                                    return;
+                                }
+                            default:
+                                if (jxbVar2 != null) {
+                                    ug6Var2.b.b(false);
+                                    j41.c0(jxbVar2);
+                                    return;
+                                } else if (loa.d(flbVar, tLObject2)) {
+                                    ug6Var2.b.b(false);
+                                    loa.v(null, 2131743292, j41.b0(ug6Var2), null);
+                                    return;
+                                } else {
+                                    ug6Var2.finishFragment();
+                                    return;
+                                }
+                        }
+                    }
+                });
+                return;
+            default:
+                pm.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        flb flbVar = flb.boolFalse;
+                        TLObject tLObject2 = tLObject;
+                        jxb jxbVar2 = jxbVar;
+                        ug6 ug6Var2 = ug6Var;
+                        switch (b2) {
+                            case 0:
+                                ug6Var2.b.b(false);
+                                if (jxbVar2 != null) {
+                                    j41.c0(jxbVar2);
+                                    return;
+                                } else if (loa.d(flbVar, tLObject2)) {
+                                    loa.v(null, 2131743292, j41.b0(ug6Var2), null);
+                                    return;
+                                } else {
+                                    ug6Var2.finishFragment();
+                                    return;
+                                }
+                            default:
+                                if (jxbVar2 != null) {
+                                    ug6Var2.b.b(false);
+                                    j41.c0(jxbVar2);
+                                    return;
+                                } else if (loa.d(flbVar, tLObject2)) {
+                                    ug6Var2.b.b(false);
+                                    loa.v(null, 2131743292, j41.b0(ug6Var2), null);
+                                    return;
+                                } else {
+                                    ug6Var2.finishFragment();
+                                    return;
+                                }
+                        }
+                    }
+                });
+                return;
         }
-        return false;
     }
 }

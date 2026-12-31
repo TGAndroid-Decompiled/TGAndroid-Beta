@@ -1,15 +1,10 @@
 package defpackage;
+
+import java.util.logging.Logger;
 public abstract class nph {
-    public final byte a = 1;
+    public static final int a = 0;
 
-    public abstract Object d();
-
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return d().toString();
-            default:
-                return super.toString();
-        }
+    static {
+        Logger.getLogger(nph.class.getName());
     }
 }

@@ -1,21 +1,27 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public final class s9c extends k9c {
-    @Override
-    public final String getName() {
-        return "inputReplyToMonoForum";
-    }
+import org.telegram.tgnet.TLObject;
+public abstract class s9c extends TLObject {
+    public int flags;
+    public double h;
+    public double radius;
+    public double rotation;
+    public double w;
+    public double x;
+    public double y;
 
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.monoforum_peer_id = g8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1775660101);
-        this.monoforum_peer_id.serializeToStream(outputSerializedData);
+    public static s9c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -808853502) {
+            if (i != 64088654) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (s9c) TLObject.TLdeserialize("MediaAreaCoordinates", tLObject, inputSerializedData, i, z);
     }
 }

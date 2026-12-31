@@ -1,14 +1,14 @@
 package defpackage;
-public final class r70 implements s08 {
+public final class r70 implements lw7 {
     public static final r70 a = new Object();
-    public static final lf4 b = lf4.c("networkType");
-    public static final lf4 c = lf4.c("mobileSubtype");
+    public static final hd4 b = hd4.c("files");
+    public static final hd4 c = hd4.c("orgId");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ht7 ht7Var = (ht7) obj;
-        t08 t08Var = (t08) obj2;
-        t08Var.a(b, ((hc0) ht7Var).a);
-        t08Var.a(c, ((hc0) ht7Var).b);
+        mz2 mz2Var = (mz2) obj;
+        mw7 mw7Var = (mw7) obj2;
+        mw7Var.a(b, ((fa0) mz2Var).a);
+        mw7Var.a(c, ((fa0) mz2Var).b);
     }
 }

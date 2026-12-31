@@ -1,35 +1,47 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-public final class sj3 extends bn {
-    public final byte e;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.FragmentContextView;
+public final class sj3 extends FragmentContextView {
+    public final byte a1;
+    public final jl3 b1;
 
-    public sj3(Drawable drawable, int i, int i2, byte b) {
-        super(i, i2, drawable);
-        this.e = b;
+    public sj3(jl3 jl3Var, Context context, jl3 jl3Var2, byte b) {
+        super(context, jl3Var2, true);
+        this.a1 = b;
+        switch (b) {
+            case 1:
+                this.b1 = jl3Var;
+                super(context, jl3Var2, false);
+                return;
+            default:
+                this.b1 = jl3Var;
+                return;
+        }
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        switch (this.e) {
+    public final void setVisibility(int i) {
+        byte b = this.a1;
+        boolean z = false;
+        jl3 jl3Var = this.b1;
+        switch (b) {
             case 0:
-                canvas.save();
-                canvas.translate(nm.M(-2.0f), nm.M(1.0f));
-                super.draw(canvas);
-                canvas.restore();
-                return;
-            case 1:
-                canvas.save();
-                canvas.translate(nm.M(-2.0f), nm.M(1.0f));
-                super.draw(canvas);
-                canvas.restore();
+                ml3 ml3Var = jl3Var.O1;
+                FrameLayout frameLayout = jl3Var.L1;
+                if (i == 0) {
+                    z = true;
+                }
+                ml3Var.j(frameLayout, z, true);
                 return;
             default:
-                canvas.save();
-                canvas.translate(0.0f, nm.M(1.0f));
-                super.draw(canvas);
-                canvas.restore();
+                ml3 ml3Var2 = jl3Var.O1;
+                FrameLayout frameLayout2 = jl3Var.N1;
+                if (i == 0) {
+                    z = true;
+                }
+                ml3Var2.j(frameLayout2, z, true);
                 return;
         }
     }

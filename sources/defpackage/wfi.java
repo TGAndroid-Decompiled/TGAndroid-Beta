@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class wfi {
+public final class wfi extends zri {
 }

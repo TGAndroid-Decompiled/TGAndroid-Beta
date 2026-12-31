@@ -1,16 +1,17 @@
 package defpackage;
+public final class yxh implements lw7 {
+    public static final yxh a = new Object();
 
-import java.util.Arrays;
-public final class yxh extends rsh {
-    public final byte[] c;
-
-    public yxh(byte[] bArr) {
-        super(Arrays.copyOfRange(bArr, 0, 25));
-        this.c = bArr;
+    static {
+        emg.o(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, new rwg(1)), 2)), 3)));
     }
 
     @Override
-    public final byte[] T() {
-        return this.c;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

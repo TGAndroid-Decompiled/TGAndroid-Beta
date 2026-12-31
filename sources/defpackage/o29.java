@@ -1,109 +1,80 @@
 package defpackage;
-
-import j$.time.LocalDate;
-import j$.time.Period;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
 public final class o29 {
-    public final int a;
-    public boolean b;
-    public q29 c;
-    public final boolean[] g;
-    public boolean i;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public final ArrayList h = new ArrayList();
-    public final ArrayList j = new ArrayList();
+    public final byte a;
+    public final yze b;
+    public final h48 c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public long g;
+    public long h;
+    public long i;
 
-    public o29(int i, int i2) {
-        boolean[] zArr = new boolean[2];
-        this.g = zArr;
-        this.a = i2;
-        if (i2 <= 0) {
-            zArr[0] = true;
-        } else {
-            ArrayList arrayList = new ArrayList();
-            HashSet hashSet = new HashSet();
-            String valueOf = String.valueOf(i2);
-            for (int i3 = 0; i3 < valueOf.length(); i3++) {
-                int charAt = valueOf.charAt(i3) - '0';
-                if (charAt >= 0 && charAt <= 9) {
-                    arrayList.add(Integer.valueOf(charAt));
-                    hashSet.add(Integer.valueOf(charAt));
-                }
-            }
-            ?? tLObject = new TLObject();
-            String[] strArr = r29.s;
-            tLObject.short_name = "FestiveFontEmoji";
-            zz6.e0(i).n0(tLObject, 0, false, false, new wy6(this, hashSet, arrayList, (byte) 8));
-        }
-        String str = r29.s[Utilities.b.nextInt(3)];
-        ?? tLObject2 = new TLObject();
-        tLObject2.short_name = "EmojiAnimations";
-        zz6.e0(i).n0(tLObject2, 0, false, false, new ca5(this, str, (byte) 26));
-    }
-
-    public static o29 c(int i, l2d l2dVar, o29 o29Var) {
-        int i2;
-        osb osbVar;
-        if (tuh.e(2) && ml0.e(l2dVar)) {
-            if (l2dVar != null && (osbVar = l2dVar.birthday) != null && (osbVar.flags & 1) != 0) {
-                i2 = Period.between(LocalDate.of(osbVar.year, osbVar.month, osbVar.day), LocalDate.now()).getYears();
-            } else {
-                i2 = 0;
-            }
-            if (o29Var != null) {
-                if (o29Var.a == i2) {
-                    return o29Var;
-                }
-                o29Var.b(false);
-            }
-            return new o29(i, i2);
-        } else if (o29Var != null) {
-            o29Var.b(false);
-            return null;
-        } else {
-            return null;
-        }
-    }
-
-    public final void a() {
-        if (!this.b && this.f.size() >= this.e.size()) {
-            boolean[] zArr = this.g;
-            int i = 0;
-            if (zArr[0] && zArr[1]) {
-                this.b = true;
-                ArrayList arrayList = this.h;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((Runnable) obj).run();
-                }
-                arrayList.clear();
-            }
-        }
-    }
-
-    public final void b(boolean z) {
-        if (!z && !this.j.isEmpty()) {
-            this.i = true;
-            return;
-        }
-        this.h.clear();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.e;
-            if (i < arrayList.size()) {
-                ((q29) arrayList.get(i)).J();
-                i++;
-            } else {
-                arrayList.clear();
+    public o29(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new yze(0L);
+                this.g = -9223372036854775807L;
+                this.h = -9223372036854775807L;
+                this.i = -9223372036854775807L;
+                this.c = new h48();
                 return;
+            default:
+                this.b = new yze(0L);
+                this.g = -9223372036854775807L;
+                this.h = -9223372036854775807L;
+                this.i = -9223372036854775807L;
+                this.c = new h48();
+                return;
+        }
+    }
+
+    public static int b(int i, byte[] bArr) {
+        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
+    }
+
+    public static long c(h48 h48Var) {
+        int i = h48Var.b;
+        if (h48Var.a() >= 9) {
+            byte[] bArr = new byte[9];
+            h48Var.k(0, 9, bArr);
+            h48Var.N(i);
+            byte b = bArr[0];
+            if ((b & 196) == 68) {
+                byte b2 = bArr[2];
+                if ((b2 & 4) == 4) {
+                    byte b3 = bArr[4];
+                    if ((b3 & 4) == 4 && (bArr[5] & 1) == 1 && (bArr[8] & 3) == 3) {
+                        long j = b;
+                        long j2 = b2;
+                        return (((56 & j) >> 3) << 30) | ((j & 3) << 28) | ((bArr[1] & 255) << 20) | (((j2 & 248) >> 3) << 15) | ((j2 & 3) << 13) | ((bArr[3] & 255) << 5) | ((b3 & 248) >> 3);
+                    }
+                    return -9223372036854775807L;
+                }
+                return -9223372036854775807L;
             }
+            return -9223372036854775807L;
+        }
+        return -9223372036854775807L;
+    }
+
+    public final void a(ec3 ec3Var) {
+        byte b = this.a;
+        h48 h48Var = this.c;
+        switch (b) {
+            case 0:
+                byte[] bArr = pjf.b;
+                h48Var.L(bArr.length, bArr);
+                this.d = true;
+                ec3Var.f = 0;
+                return;
+            default:
+                byte[] bArr2 = pjf.b;
+                h48Var.L(bArr2.length, bArr2);
+                this.d = true;
+                ec3Var.f = 0;
+                return;
         }
     }
 }

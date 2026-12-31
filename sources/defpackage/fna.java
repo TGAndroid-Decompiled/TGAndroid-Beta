@@ -1,115 +1,82 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Random;
 public final class fna {
-    public mk9 a;
-    public gk9 b;
-    public Paint c;
-    public Paint d;
-    public Paint e;
-    public Paint f;
-    public Paint g;
-    public vma h;
-    public float i;
-    public float j;
-    public ena k;
-    public bna l;
-    public ArrayList m;
-    public ArrayList n;
-    public Matrix o;
-    public float[] p;
+    public final Random a;
+    public final int[] b;
+    public final int[] c;
 
-    public static float a(float f, float f2, float f3, float f4, float f5, float f6) {
-        float f7 = f5 - f3;
-        float f8 = f6 - f4;
-        float max = Math.max(Math.min((((f2 - f4) * f8) + ((f - f3) * f7)) / ((f8 * f8) + (f7 * f7)), 1.0f), 0.0f);
-        float f9 = ((f7 * max) + f3) - f;
-        float f10 = ((max * f8) + f4) - f2;
-        return (float) Math.sqrt((f10 * f10) + (f9 * f9));
-    }
-
-    public final void b(Canvas canvas, owa owaVar, ena enaVar) {
-        Paint paint;
-        Paint paint2;
-        float width = (enaVar.d / owaVar.a) * canvas.getWidth();
-        float height = (enaVar.e / owaVar.b) * canvas.getHeight();
-        float M = nm.M(5.0f);
-        boolean z = enaVar.a;
-        if (z) {
-            paint = this.d;
-        } else {
-            paint = this.f;
+    public fna(int[] iArr, Random random) {
+        this.b = iArr;
+        this.a = random;
+        this.c = new int[iArr.length];
+        for (int i = 0; i < iArr.length; i++) {
+            this.c[iArr[i]] = i;
         }
-        canvas.drawCircle(width, height, M, paint);
-        float width2 = (enaVar.d / owaVar.a) * canvas.getWidth();
-        float height2 = (enaVar.e / owaVar.b) * canvas.getHeight();
-        float M2 = nm.M(5.0f);
-        if (z) {
-            paint2 = this.e;
-        } else {
-            paint2 = this.g;
-        }
-        canvas.drawCircle(width2, height2, M2, paint2);
     }
 
-    public final void c(float f, float f2, boolean z) {
-        float[] fArr = this.p;
-        fArr[0] = f;
-        fArr[1] = f2;
-        d(z);
+    public final fna a() {
+        return new fna(new Random(this.a.nextLong()));
     }
 
-    public final void d(boolean z) {
-        int i;
-        float[] fArr = this.p;
-        vma vmaVar = this.h;
-        if (vmaVar != null) {
-            float f = vmaVar.h;
-            if (f != 0.0f) {
-                float f2 = fArr[0] - vmaVar.b;
-                fArr[0] = f2;
-                fArr[1] = fArr[1] - vmaVar.c;
-                if (z) {
-                    i = -1;
-                } else {
-                    i = 1;
-                }
-                double d = f * i;
-                float cos = (float) ((Math.cos(d) * f2) - (Math.sin(d) * fArr[1]));
-                double sin = Math.sin(d) * fArr[0];
-                vma vmaVar2 = this.h;
-                fArr[0] = cos + vmaVar2.b;
-                fArr[1] = ((float) nu8.d(d, fArr[1], sin)) + vmaVar2.c;
+    public final fna b(int i, int i2) {
+        int[] iArr;
+        Random random;
+        int[] iArr2 = new int[i2];
+        int[] iArr3 = new int[i2];
+        int i3 = 0;
+        while (true) {
+            iArr = this.b;
+            random = this.a;
+            if (i3 >= i2) {
+                break;
             }
+            iArr2[i3] = random.nextInt(iArr.length + 1);
+            int i4 = i3 + 1;
+            int nextInt = random.nextInt(i4);
+            iArr3[i3] = iArr3[nextInt];
+            iArr3[nextInt] = i3 + i;
+            i3 = i4;
         }
-    }
-
-    public final void e() {
-        vma vmaVar;
-        mk9 mk9Var = this.a;
-        if (mk9Var != null && mk9Var.getPainting() != null && (vmaVar = this.h) != null) {
-            vmaVar.f = mk9Var.getCurrentWeight();
-            a88 painting = mk9Var.getPainting();
-            vma vmaVar2 = this.h;
-            int currentColor = mk9Var.getCurrentColor();
-            if (vmaVar2 != null) {
-                if (painting.r != null) {
-                    painting.f.f(new nb5(painting, vmaVar2, currentColor, (byte) 24));
-                }
+        Arrays.sort(iArr2);
+        int[] iArr4 = new int[iArr.length + i2];
+        int i5 = 0;
+        int i6 = 0;
+        for (int i7 = 0; i7 < iArr.length + i2; i7++) {
+            if (i5 < i2 && i6 == iArr2[i5]) {
+                iArr4[i7] = iArr3[i5];
+                i5++;
             } else {
-                painting.getClass();
+                int i8 = i6 + 1;
+                int i9 = iArr[i6];
+                iArr4[i7] = i9;
+                if (i9 >= i) {
+                    iArr4[i7] = i9 + i2;
+                }
+                i6 = i8;
             }
-            this.m.clear();
-            this.n.clear();
-            this.h = null;
-            lk9 lk9Var = mk9Var.a;
-            if (lk9Var != null) {
-                lk9Var.G();
-            }
-            mk9Var.e.z = true;
         }
+        return new fna(iArr4, new Random(random.nextLong()));
+    }
+
+    public final int c() {
+        return this.b.length;
+    }
+
+    public final int d(int i) {
+        int i2 = this.c[i] - 1;
+        if (i2 < 0) {
+            return -1;
+        }
+        return this.b[i2];
+    }
+
+    public fna() {
+        this(new Random());
+    }
+
+    public fna(Random random) {
+        this(new int[0], random);
     }
 }

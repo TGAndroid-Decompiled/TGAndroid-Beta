@@ -1,24 +1,26 @@
 package defpackage;
-public final class u0g extends c6 {
-    public final w0g a;
 
-    public u0g(w0g w0gVar) {
-        this.a = w0gVar;
-    }
+import android.opengl.EGL14;
+import android.opengl.EGLSurface;
+import android.view.Surface;
+public final class u0g {
+    public final v0g a;
+    public final Surface b;
+    public volatile boolean d;
+    public volatile t0g e;
+    public int f;
+    public int g;
+    public boolean i;
+    public boolean j;
+    public volatile boolean c = true;
+    public EGLSurface h = EGL14.EGL_NO_SURFACE;
+    public int k = -1;
+    public float l = -1.0f;
 
-    @Override
-    public final void b(int i) {
-        w0g w0gVar = this.a;
-        dc7 dc7Var = w0gVar.n;
-        if (i == -1) {
-            w0gVar.finishFragment();
-        } else if (i == 1) {
-            if (dc7Var != null) {
-                dc7Var.k.with_my_score = false;
-                w0gVar.showDialog(noa.C0(w0gVar.getParentActivity(), dc7Var, null, false, w0gVar.h));
-            }
-        } else if (i == 2) {
-            w0g.i0(w0gVar.d, dc7Var, w0gVar.getParentActivity(), w0gVar.r, w0gVar.e);
-        }
+    public u0g(v0g v0gVar, Surface surface, int i) {
+        this.a = v0gVar;
+        this.b = surface;
+        this.g = i;
+        this.f = i;
     }
 }

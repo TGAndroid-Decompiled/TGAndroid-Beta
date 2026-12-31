@@ -1,15 +1,17 @@
 package defpackage;
+public final class vsg implements lw7 {
+    public static final vsg a = new Object();
 
-import android.view.View;
-import android.view.ViewParent;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-import android.widget.TextView;
-public abstract class vsg {
-    public static void a(EditorInfo editorInfo, InputConnection inputConnection, TextView textView) {
-        if (inputConnection != null && editorInfo.hintText == null) {
-            for (ViewParent parent = textView.getParent(); parent instanceof View; parent = parent.getParent()) {
-            }
+    static {
+        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

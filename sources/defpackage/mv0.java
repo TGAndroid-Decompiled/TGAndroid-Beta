@@ -1,74 +1,52 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ShapeDrawable;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public abstract class mv0 {
-    public static void a(Activity activity, int i, long j, long j2, TL_bots.BotVerifierSettings botVerifierSettings, hv0 hv0Var) {
-        String str;
-        k2d k2dVar;
-        int i2;
-        int i3 = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
-        if (i3 >= 0) {
-            k2d b2 = mk7.w1(i).b2(Long.valueOf(j2));
-            str = faf.l(b2);
-            k2dVar = b2;
-        } else {
-            bxb O0 = mk7.w1(i).O0(Long.valueOf(-j2));
-            if (O0 == null) {
-                str = "";
-                k2dVar = O0;
-            } else {
-                str = O0.title;
-                k2dVar = O0;
-            }
+import org.json.JSONObject;
+public final class mv0 implements Runnable {
+    public final byte a;
+    public final String[] b;
+    public final int c;
+    public final sw0 d;
+    public final uw0 e;
+
+    public mv0(String[] strArr, int i, sw0 sw0Var, uw0 uw0Var, byte b) {
+        this.a = b;
+        this.b = strArr;
+        this.c = i;
+        this.d = sw0Var;
+        this.e = uw0Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        uw0 uw0Var = this.e;
+        sw0 sw0Var = this.d;
+        int i = this.c;
+        String[] strArr = this.b;
+        switch (b) {
+            case 0:
+                if (strArr[0] != null) {
+                    try {
+                        JSONObject jSONObject = new JSONObject();
+                        jSONObject.put("status", strArr[0]);
+                        ww0.t(i, sw0Var, uw0Var, "phone_requested", jSONObject);
+                        return;
+                    } catch (Exception e) {
+                        qe4.g(e, true);
+                        return;
+                    }
+                }
+                return;
+            default:
+                try {
+                    JSONObject jSONObject2 = new JSONObject();
+                    jSONObject2.put("status", strArr[0]);
+                    ww0.t(i, sw0Var, uw0Var, "write_access_requested", jSONObject2);
+                    return;
+                } catch (Exception e2) {
+                    qe4.g(e2, true);
+                    return;
+                }
         }
-        FrameLayout frameLayout = new FrameLayout(activity);
-        FrameLayout frameLayout2 = new FrameLayout(activity);
-        int M = nm.M(28.0f);
-        int M2 = nm.M(28.0f);
-        int i4 = yle.Li;
-        ShapeDrawable a0 = yle.a0(M, M2, yle.v0(null, i4, false));
-        wme M3 = ane.M(i4);
-        frameLayout2.setBackground(a0);
-        ane.j(frameLayout2, a0, M3, null, null);
-        cg0 cg0Var = new cg0(activity);
-        cg0Var.setRoundRadius(nm.M(28.0f));
-        sd0 sd0Var = new sd0((ule) null);
-        sd0Var.n(k2dVar);
-        cg0Var.g(k2dVar, sd0Var);
-        frameLayout2.addView(cg0Var, euh.e(28, 28, 51));
-        cg0 cg0Var2 = new cg0(activity);
-        cg0Var2.setEmojiColorFilter(new PorterDuffColorFilter(yle.v0(null, yle.t9, false), PorterDuff.Mode.SRC_IN));
-        cg0Var2.setAnimatedEmojiDrawable(cn.m(i, botVerifierSettings.icon, null, 3));
-        frameLayout2.addView(cg0Var2, euh.d(20, 20.0f, 19, 34.0f, 0.0f, 0.0f, 0.0f));
-        bwa bwaVar = new bwa(activity);
-        ane.W(bwaVar, yle.d5, null);
-        bwaVar.setTextSize(13);
-        bwaVar.setEllipsizeByGradient(true);
-        bwaVar.l(str, false);
-        bwaVar.setWidthWrapContent(true);
-        frameLayout2.addView(bwaVar, euh.d(-2, -2.0f, 19, 57.0f, 0.0f, 10.0f, 0.0f));
-        frameLayout.addView(frameLayout2, euh.d(-2, -2.0f, 17, 16.0f, 0.0f, 16.0f, 0.0f));
-        boolean[] zArr = new boolean[1];
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-        String M0 = fj6.M0(2131752940, null);
-        ze zeVar = alertDialog$Builder.a;
-        zeVar.V = M0;
-        if (i3 >= 0) {
-            i2 = 2131752941;
-        } else {
-            i2 = 2131752942;
-        }
-        zeVar.X = fj6.M0(i2, null);
-        alertDialog$Builder.n(frameLayout);
-        alertDialog$Builder.g(fj6.M0(2131752532, null), null);
-        alertDialog$Builder.j(fj6.M0(2131745852, null), new kv0(zArr, i, j, j2, hv0Var));
-        alertDialog$Builder.c(-1);
-        alertDialog$Builder.o();
     }
 }

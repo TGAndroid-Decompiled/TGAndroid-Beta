@@ -1,26 +1,15 @@
 package defpackage;
-public final class u67 implements c77 {
-    public final byte a;
-    public final c77 b;
+public final class u67 {
+    public final vu4 a;
+    public final cq2 b;
+    public final i3b c;
+    public final ux2 d;
 
-    public u67(c77 c77Var, byte b) {
-        this.a = b;
-        this.b = c77Var;
-    }
-
-    @Override
-    public final Object o(l57 l57Var, j47 j47Var, int i) {
-        byte b = this.a;
-        c77 c77Var = this.b;
-        switch (b) {
-            case 0:
-                if (l57Var == null) {
-                    f77.e(null, j47Var, i, c77Var, new oi(j47Var, i, (byte) 14));
-                    throw null;
-                }
-                throw new ClassCastException();
-            default:
-                return f77.e(l57Var, j47Var, i, c77Var, new tg(l57Var, j47Var, i, (byte) 9));
-        }
+    public u67(vu4 vu4Var, cq2 cq2Var, i3b i3bVar, ux2 ux2Var) {
+        ux2Var.getClass();
+        this.a = vu4Var;
+        this.b = cq2Var;
+        this.c = i3bVar;
+        this.d = ux2Var;
     }
 }

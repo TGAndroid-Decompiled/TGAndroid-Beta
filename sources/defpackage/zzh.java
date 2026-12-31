@@ -1,51 +1,35 @@
 package defpackage;
-public abstract class zzh {
-    public static void a(al9 al9Var, ule uleVar) {
-        boolean o;
-        if (uleVar != null) {
-            o = uleVar.a();
-        } else {
-            o = yle.I.o();
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class zzh extends e4 {
+    public static final Parcelable.Creator<zzh> CREATOR = new avh((byte) 14);
+    public final int a;
+    public final float b;
+    public final int c;
+
+    public zzh(int i, int i2, float f, int i3) {
+        if (i == 1) {
+            this.a = i2;
+            this.b = f;
+            this.c = i3;
+            return;
         }
-        al9Var.p(yle.u0(yle.xi, uleVar), o);
+        qf6.j("Unknown language.");
+        throw null;
     }
 
-    public static int b(nm0 nm0Var) {
-        int i = 0;
-        if (nm0Var == null) {
-            return 0;
-        }
-        int c = c(nm0Var);
-        int max = Math.max(0, nm0Var.c);
-        if (max > 0) {
-            i = nm.M(oq1.i(max, 1, 24, 28));
-        }
-        return c + i;
-    }
-
-    public static int c(nm0 nm0Var) {
-        int size;
-        if (nm0Var == null) {
-            size = 0;
-        } else {
-            size = nm0Var.k.size();
-        }
-        if (size <= 0) {
-            return 0;
-        }
-        return nm.M(((size - 1) << 4) + 12);
-    }
-
-    public static int d(nm0 nm0Var) {
-        int size;
-        if (nm0Var == null) {
-            size = 0;
-        } else {
-            size = nm0Var.k.size();
-        }
-        if (size <= 0) {
-            return 0;
-        }
-        return nm.M(((size - 1) << 4) + 8);
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.q(parcel, 2, 4);
+        parcel.writeInt(1);
+        o8i.q(parcel, 3, 4);
+        parcel.writeInt(this.a);
+        o8i.q(parcel, 4, 4);
+        parcel.writeFloat(this.b);
+        o8i.q(parcel, 5, 4);
+        parcel.writeInt(this.c);
+        o8i.s(parcel, r);
     }
 }

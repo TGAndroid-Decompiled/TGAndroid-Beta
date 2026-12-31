@@ -1,53 +1,33 @@
 package defpackage;
 
-import android.graphics.PointF;
-import java.nio.ByteBuffer;
-public interface pk4 {
-    ByteBuffer M();
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.concurrent.atomic.AtomicReference;
+public final class pk4 implements hf0 {
+    public static final AtomicReference a = new AtomicReference();
 
-    boolean Z0();
-
-    float getBlurAngle();
-
-    float getBlurExcludeBlurSize();
-
-    PointF getBlurExcludePoint();
-
-    float getBlurExcludeSize();
-
-    int getBlurType();
-
-    float getContrastValue();
-
-    float getEnhanceValue();
-
-    float getExposureValue();
-
-    float getFadeValue();
-
-    float getGrainValue();
-
-    float getHighlightsValue();
-
-    float getSaturationValue();
-
-    float getShadowsValue();
-
-    float getSharpenValue();
-
-    float getSoftenSkinValue();
-
-    int getTintHighlightsColor();
-
-    float getTintHighlightsIntensityValue();
-
-    int getTintShadowsColor();
-
-    float getTintShadowsIntensityValue();
-
-    float getVignetteValue();
-
-    float getWarmthValue();
-
-    boolean h1();
+    @Override
+    public final void a(boolean z) {
+        synchronized (rk4.k) {
+            ArrayList arrayList = new ArrayList(rk4.l.values());
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                rk4 rk4Var = (rk4) obj;
+                if (rk4Var.e.get()) {
+                    Log.d("FirebaseApp", "Notifying background state change listeners.");
+                    Iterator it = rk4Var.i.iterator();
+                    while (it.hasNext()) {
+                        rk4 rk4Var2 = ((ok4) it.next()).a;
+                        if (!z) {
+                            ((jc3) rk4Var2.h.get()).c();
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

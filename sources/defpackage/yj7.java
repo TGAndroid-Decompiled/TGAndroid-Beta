@@ -1,6 +1,16 @@
 package defpackage;
+public final class yj7 extends Exception {
+    public final byte a;
 
-import org.telegram.tgnet.TLRPC;
-public interface yj7 {
-    boolean b(TLRPC.TL_error tL_error);
+    public yj7(String str, Throwable th) {
+        super(str, th);
+        z6i.g(str, "Provided message must not be empty.");
+        this.a = (byte) 13;
+    }
+
+    public yj7(String str, int i) {
+        super(str);
+        z6i.g(str, "Provided message must not be empty.");
+        this.a = i;
+    }
 }

@@ -1,29 +1,25 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
 public final class bqc extends ypc {
-    public byte[] file_hash;
-    public String text;
-    public jqc type;
+    public ArrayList<Long> chats;
 
     @Override
     public final String getName() {
-        return "secureValueErrorFile";
+        return "privacyValueAllowChatParticipants";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.type = jqc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.file_hash = inputSerializedData.readByteArray(z);
-        this.text = inputSerializedData.readString(z);
+        this.chats = Vector.deserializeLong(inputSerializedData, z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2054162547);
-        this.type.serializeToStream(outputSerializedData);
-        outputSerializedData.writeByteArray(this.file_hash);
-        outputSerializedData.writeString(this.text);
+        outputSerializedData.writeInt32(1796427406);
+        Vector.serializeLong(outputSerializedData, this.chats);
     }
 }

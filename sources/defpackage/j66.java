@@ -1,29 +1,12 @@
 package defpackage;
 
-import org.telegram.ui.LanguageSelectActivity;
-public final class j66 implements Runnable {
-    public final byte a;
-    public final LanguageSelectActivity b;
+import j$.util.concurrent.ConcurrentHashMap;
+public final class j66 {
+    public static final k5 b = new k5("LibraryVersion", "");
+    public static final j66 c = new j66();
+    public final ConcurrentHashMap a = new ConcurrentHashMap();
 
-    public j66(LanguageSelectActivity languageSelectActivity, byte b) {
-        this.a = b;
-        this.b = languageSelectActivity;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        LanguageSelectActivity languageSelectActivity = this.b;
-        switch (b) {
-            case 0:
-                languageSelectActivity.o0();
-                return;
-            case 1:
-                languageSelectActivity.a.f();
-                return;
-            default:
-                languageSelectActivity.k0();
-                return;
-        }
+    public final java.lang.String a(java.lang.String r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.j66.a(java.lang.String):java.lang.String");
     }
 }

@@ -5,23 +5,46 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class l8e extends TLMethod {
-    public int msg_id;
-    public g8c peer;
+    private int flags;
+    public int max_date;
+    public int max_id;
+    public int min_date;
+    public h4c parent_peer;
+    public h4c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return phd.TLdeserialize(inputSerializedData, i, z);
+        return wkd.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "payments.getGiveawayInfo";
+        return "messages.deleteSavedHistory";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-198994907);
+        boolean z;
+        outputSerializedData.writeInt32(1304758367);
+        int i = this.flags;
+        if (this.parent_peer != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.parent_peer.serializeToStream(outputSerializedData);
+        }
         this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeInt32(this.max_id);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeInt32(this.min_date);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeInt32(this.max_date);
+        }
     }
 }

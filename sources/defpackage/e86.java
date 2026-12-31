@@ -1,74 +1,132 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.Bundle;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.LaunchActivity;
-public final class e86 implements wm7 {
-    public final LaunchActivity a;
-    public final int b;
-    public final an3 c;
-    public final boolean d;
-    public final ArrayList e;
-    public final Uri f;
-    public final ze h;
-
-    public e86(LaunchActivity launchActivity, int i, an3 an3Var, boolean z, ArrayList arrayList, Uri uri, ze zeVar) {
-        this.a = launchActivity;
-        this.b = i;
-        this.c = an3Var;
-        this.d = z;
-        this.e = arrayList;
-        this.f = uri;
-        this.h = zeVar;
+public final class e86 extends hh0 {
+    @Override
+    public final c86 h(kl1 kl1Var) {
+        return new c86(kl1Var, false, null);
     }
 
     @Override
-    public final void run(long j) {
+    public final void k(android.graphics.Canvas r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e86.k(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void n(Canvas canvas) {
         boolean z;
-        ze zeVar = this.h;
-        String str = LaunchActivity.I1;
-        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        LaunchActivity launchActivity = this.a;
-        boolean z2 = false;
-        if (i != 0) {
-            Bundle m = eu2.m("scrollToTopOnResume", true);
-            if (!nm.S1()) {
-                ex7.f(this.b).k(ex7.s, new Object[0]);
+        ArrayList arrayList;
+        int i;
+        float f;
+        ArrayList arrayList2;
+        int i2;
+        float f2;
+        float f3;
+        getMeasuredHeight();
+        getMeasuredHeight();
+        ArrayList arrayList3 = this.d;
+        int size = arrayList3.size();
+        if (this.l0 != null) {
+            int i3 = 0;
+            while (i3 < size) {
+                c86 c86Var = (c86) arrayList3.get(i3);
+                boolean z2 = c86Var.n;
+                float[] fArr = c86Var.l;
+                Paint paint = c86Var.b;
+                float f4 = 0.0f;
+                if (!z2 && c86Var.o == 0.0f) {
+                    arrayList = arrayList3;
+                    i = size;
+                } else {
+                    c86Var.e.reset();
+                    int length = this.l0.b.length;
+                    long[] jArr = c86Var.a.a;
+                    c86Var.f.reset();
+                    int i4 = 0;
+                    int i5 = 0;
+                    while (true) {
+                        z = hh0.E1;
+                        if (i4 >= length) {
+                            break;
+                        }
+                        float f5 = f4;
+                        long[] jArr2 = jArr;
+                        long j = jArr2[i4];
+                        if (j < 0) {
+                            arrayList2 = arrayList3;
+                            i2 = size;
+                            f = f5;
+                        } else {
+                            f = f5;
+                            ll1 ll1Var = this.l0;
+                            arrayList2 = arrayList3;
+                            float f6 = ll1Var.b[i4] * this.G0;
+                            if (hh0.F1) {
+                                f3 = this.n0;
+                                f2 = this.o0;
+                                i2 = size;
+                            } else {
+                                i2 = size;
+                                float f7 = (float) ll1Var.e;
+                                f2 = (float) ll1Var.f;
+                                f3 = f7;
+                            }
+                            float f8 = (1.0f - ((((float) j) - f2) / (f3 - f2))) * this.F0;
+                            if (z) {
+                                int i6 = i5 + 1;
+                                if (i5 == 0) {
+                                    fArr[i5] = f6;
+                                    i5 += 2;
+                                    fArr[i6] = f8;
+                                } else {
+                                    fArr[i5] = f6;
+                                    fArr[i6] = f8;
+                                    int i7 = i5 + 3;
+                                    fArr[i5 + 2] = f6;
+                                    i5 += 4;
+                                    fArr[i7] = f8;
+                                }
+                            } else {
+                                Path path = c86Var.e;
+                                if (i4 == 0) {
+                                    path.moveTo(f6, f8);
+                                } else {
+                                    path.lineTo(f6, f8);
+                                }
+                            }
+                        }
+                        i4++;
+                        jArr = jArr2;
+                        f4 = f;
+                        arrayList3 = arrayList2;
+                        size = i2;
+                    }
+                    arrayList = arrayList3;
+                    i = size;
+                    float f9 = f4;
+                    c86Var.j = i5;
+                    if (c86Var.n || c86Var.o != f9) {
+                        paint.setAlpha((int) (c86Var.o * 255.0f));
+                        if (z) {
+                            canvas.drawLines(fArr, 0, c86Var.j, paint);
+                        } else {
+                            canvas.drawPath(c86Var.e, paint);
+                        }
+                    }
+                }
+                i3++;
+                arrayList3 = arrayList;
+                size = i;
             }
-            if (gj3.D(j)) {
-                m.putLong("user_id", j);
-            } else {
-                m.putLong("chat_id", -j);
-            }
-            yv1 yv1Var = new yv1(m);
-            yv1Var.X9 = true;
-            lr5 O = launchActivity.O();
-            an3 an3Var = this.c;
-            if (an3Var == null && !this.d) {
-                z = false;
-            } else {
-                z = true;
-            }
-            if (an3Var == null) {
-                z2 = true;
-            }
-            ((ActionBarLayout) O).U(yv1Var, z, z2);
-        } else {
-            ArrayList arrayList = this.e;
-            launchActivity.a0 = arrayList;
-            if (arrayList == null) {
-                arrayList = new ArrayList();
-                launchActivity.a0 = arrayList;
-            }
-            arrayList.add(0, this.f);
-            launchActivity.k0(true);
         }
-        try {
-            zeVar.dismiss();
-        } catch (Exception e) {
-            ug4.g(e, true);
-        }
+    }
+
+    @Override
+    public final void t() {
+        this.T0 = true;
+        super.t();
     }
 }

@@ -1,185 +1,140 @@
 package defpackage;
 
-import android.util.SparseArray;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.util.LinkedHashMap;
+import android.net.Uri;
+import android.os.SystemClock;
+import java.util.HashMap;
+import java.util.Iterator;
 public final class nc3 {
-    public int b;
-    public long h;
-    public long j;
-    public boolean k;
-    public final SparseArray a = new SparseArray();
-    public m40 c = m40.e;
-    public int d = -1;
-    public lc3[] e = new lc3[0];
-    public long f = -9223372036854775807L;
-    public long g = -1;
-    public long i = Long.MAX_VALUE;
+    public final bl5 a;
+    public final HashMap b;
+    public final boolean c;
+    public final oc3 d;
 
-    public final int a(m40 m40Var, long j) {
-        c();
-        c();
-        m40 m40Var2 = this.c;
-        if (m40Var.a == m40Var2.a && dug.a(m40Var) && dug.a(m40Var2)) {
-            long s = lbf.s(m40Var.a, j - this.f);
-            int i = this.b;
-            this.b = i + 1;
-            this.a.append(i, new mc3(this, m40Var, ck1.a(m40Var.b, this.c.b), s));
-            LinkedHashMap linkedHashMap = nb3.a;
-            synchronized (nb3.class) {
-            }
-            return i;
+    public nc3(oc3 oc3Var, bl5 bl5Var, boolean z) {
+        this.d = oc3Var;
+        this.a = bl5Var;
+        HashMap hashMap = new HashMap();
+        vgf n = bl5Var.a().n();
+        while (n.hasNext()) {
+            String str = (String) n.next();
+            Uri uri = (Uri) bl5Var.b.get(str);
+            uri.getClass();
+            hashMap.put(uri, new mc3(this.d, uri, str));
         }
-        m40 m40Var3 = this.c;
-        throw new p40("Can not add source. MixerFormat=" + m40Var3, m40Var);
+        this.b = hashMap;
+        this.c = z;
     }
 
-    public final lc3 b(long j) {
-        ByteBuffer order = ByteBuffer.allocateDirect(this.d * this.c.d).order(ByteOrder.nativeOrder());
-        order.mark();
-        return new lc3(order, j, j + this.d);
-    }
-
-    public final void c() {
-        wyh.p("Audio mixer is not configured.", !this.c.equals(m40.e));
-    }
-
-    public final void d(m40 m40Var) {
-        wyh.p("Audio mixer already configured.", this.c.equals(m40.e));
-        if (dug.a(m40Var)) {
-            this.c = m40Var;
-            this.d = (500 * m40Var.a) / 1000;
-            this.f = 0L;
-            LinkedHashMap linkedHashMap = nb3.a;
-            synchronized (nb3.class) {
-            }
-            this.e = new lc3[]{b(0L), b(this.d)};
-            this.g = Math.min(this.i, this.h + this.d);
-            return;
-        }
-        throw new p40("Can not mix to this AudioFormat.", m40Var);
-    }
-
-    public final ByteBuffer e() {
-        c();
-        if (f()) {
-            return q40.a;
-        }
-        long j = this.i;
-        if (this.a.size() == 0) {
-            j = Math.min(j, this.j);
-        }
-        for (int i = 0; i < this.a.size(); i++) {
-            j = Math.min(j, ((mc3) this.a.valueAt(i)).a);
-        }
-        if (j <= this.h) {
-            return q40.a;
-        }
-        lc3 lc3Var = this.e[0];
-        long min = Math.min(j, lc3Var.b);
-        ByteBuffer duplicate = ((ByteBuffer) lc3Var.c).duplicate();
-        duplicate.position(((int) (this.h - lc3Var.a)) * this.c.d).limit(((int) (min - lc3Var.a)) * this.c.d);
-        ByteBuffer order = duplicate.slice().order(ByteOrder.nativeOrder());
-        if (min == lc3Var.b) {
-            lc3[] lc3VarArr = this.e;
-            lc3 lc3Var2 = lc3VarArr[1];
-            lc3VarArr[0] = lc3Var2;
-            lc3VarArr[1] = b(lc3Var2.b);
-        }
-        this.h = min;
-        this.g = Math.min(this.i, min + this.d);
-        order.remaining();
-        LinkedHashMap linkedHashMap = nb3.a;
-        synchronized (nb3.class) {
-        }
-        if (!this.k && f()) {
-            nb3.c();
-            this.k = true;
-        }
-        return order;
-    }
-
-    public final boolean f() {
-        c();
-        long j = this.h;
-        if (j < this.i) {
-            if (j < this.j || this.a.size() != 0) {
-                return false;
-            }
+    public final boolean a(long j, Uri uri, String str) {
+        Uri uri2;
+        HashMap hashMap = this.b;
+        a7i.q(hashMap.containsKey(uri));
+        mc3 mc3Var = (mc3) hashMap.get(uri);
+        mc3Var.getClass();
+        mc3Var.r = SystemClock.elapsedRealtime() + j;
+        oc3 oc3Var = this.d;
+        fk5 fk5Var = oc3Var.y;
+        if (((fk5Var == null || !fk5Var.k || str != null) && f(str, false)) || ((uri2 = oc3Var.L) != null && !uri.equals(uri2))) {
             return true;
         }
-        return true;
+        vr5 vr5Var = oc3Var.H;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        for (int i = 0; i < vr5Var.size(); i++) {
+            Uri b = ((bl5) vr5Var.get(i)).b();
+            nc3 nc3Var = (nc3) oc3Var.d.get(b);
+            nc3Var.getClass();
+            if (!nc3Var.c(elapsedRealtime, b)) {
+                oc3Var.L = b;
+                nc3Var.d(b, oc3Var.d(b));
+                return true;
+            }
+        }
+        return false;
     }
 
-    public final void g(int i, ByteBuffer byteBuffer) {
-        boolean z;
-        boolean z2;
-        long j;
-        c();
-        if (byteBuffer.hasRemaining()) {
-            SparseArray sparseArray = this.a;
-            String str = lbf.a;
-            if (sparseArray.indexOfKey(i) >= 0) {
-                z = true;
-            } else {
-                z = false;
+    public final qk5 b(Uri uri) {
+        HashMap hashMap = this.b;
+        a7i.q(hashMap.containsKey(uri));
+        mc3 mc3Var = (mc3) hashMap.get(uri);
+        mc3Var.getClass();
+        return mc3Var.e;
+    }
+
+    public final boolean c(long j, Uri uri) {
+        HashMap hashMap = this.b;
+        a7i.q(hashMap.containsKey(uri));
+        mc3 mc3Var = (mc3) hashMap.get(uri);
+        mc3Var.getClass();
+        if (j <= mc3Var.r) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void d(Uri uri, Uri uri2) {
+        HashMap hashMap = this.b;
+        a7i.q(hashMap.containsKey(uri));
+        mc3 mc3Var = (mc3) hashMap.get(uri);
+        mc3Var.getClass();
+        mc3Var.c(uri2);
+    }
+
+    public final void e(Uri uri, boolean z) {
+        Uri uri2;
+        HashMap hashMap = this.b;
+        a7i.q(hashMap.containsKey(uri));
+        mc3 mc3Var = (mc3) hashMap.get(uri);
+        mc3Var.getClass();
+        if (z) {
+            uri2 = mc3Var.a();
+        } else {
+            uri2 = mc3Var.a;
+        }
+        mc3Var.c(uri2);
+    }
+
+    public final boolean f(String str, boolean z) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        bl5 bl5Var = this.a;
+        HashMap hashMap = this.b;
+        if (str != null) {
+            for (mc3 mc3Var : hashMap.values()) {
+                if (mc3Var.b.contains(str)) {
+                    mc3Var.r = 0L;
+                }
             }
-            wyh.p("Source not found.", z);
-            mc3 mc3Var = (mc3) sparseArray.get(i);
-            if (mc3Var.a < this.g) {
-                long min = Math.min(mc3Var.a + (byteBuffer.remaining() / mc3Var.b.d), this.g);
-                if (mc3Var.c.d) {
-                    mc3Var.a(min, byteBuffer);
-                    return;
-                }
-                long j2 = mc3Var.a;
-                long j3 = this.h;
-                if (j2 < j3) {
-                    mc3Var.a(Math.min(min, j3), byteBuffer);
-                    if (mc3Var.a == min) {
-                        return;
+        } else {
+            Iterator it = hashMap.values().iterator();
+            while (true) {
+                if (it.hasNext()) {
+                    mc3 mc3Var2 = (mc3) it.next();
+                    if (!mc3Var2.b.contains(bl5Var.d) && elapsedRealtime > mc3Var2.r) {
+                        str = (String) mc3Var2.b.iterator().next();
+                        break;
                     }
-                }
-                lc3[] lc3VarArr = this.e;
-                int length = lc3VarArr.length;
-                int i2 = 0;
-                while (i2 < length) {
-                    lc3 lc3Var = lc3VarArr[i2];
-                    long j4 = mc3Var.a;
-                    if (j4 >= lc3Var.b) {
-                        j = min;
-                    } else {
-                        int i3 = ((int) (j4 - lc3Var.a)) * this.c.d;
-                        ByteBuffer byteBuffer2 = (ByteBuffer) lc3Var.c;
-                        byteBuffer2.position(byteBuffer2.position() + i3);
-                        long min2 = Math.min(min, lc3Var.b);
-                        ByteBuffer byteBuffer3 = (ByteBuffer) lc3Var.c;
-                        m40 m40Var = this.c;
-                        if (min2 >= mc3Var.a) {
-                            z2 = true;
-                        } else {
-                            z2 = false;
-                        }
-                        wyh.f(z2);
-                        m40 m40Var2 = mc3Var.b;
-                        ck1 ck1Var = mc3Var.c;
-                        mc3Var.d.getClass();
-                        j = min;
-                        dug.c(byteBuffer, m40Var2, byteBuffer3, m40Var, ck1Var, (int) (min2 - mc3Var.a), true);
-                        mc3Var.a = min2;
-                        ((ByteBuffer) lc3Var.c).reset();
-                        if (mc3Var.a == j) {
-                            break;
-                        }
-                    }
-                    i2++;
-                    min = j;
-                }
-                LinkedHashMap linkedHashMap = nb3.a;
-                synchronized (nb3.class) {
+                } else {
+                    str = null;
+                    break;
                 }
             }
         }
+        if (str == null) {
+            return false;
+        }
+        Uri b = bl5Var.b();
+        a7i.q(bl5Var.b.containsKey(str));
+        bl5Var.d = str;
+        Uri b2 = bl5Var.b();
+        oc3 oc3Var = this.d;
+        if (b.equals(oc3Var.L)) {
+            oc3Var.h(b2, z);
+        }
+        mc3 mc3Var3 = (mc3) hashMap.get(b);
+        mc3Var3.getClass();
+        mc3 mc3Var4 = (mc3) hashMap.get(b2);
+        mc3Var4.getClass();
+        mc3Var4.x = mc3Var3.x;
+        mc3Var3.x = false;
+        return true;
     }
 }

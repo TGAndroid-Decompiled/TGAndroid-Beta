@@ -1,30 +1,18 @@
 package defpackage;
-public final class io6 implements Runnable {
-    public final byte a;
-    public final po6 b;
-    public final int c;
 
-    public io6(po6 po6Var, int i, byte b) {
-        this.a = b;
-        this.b = po6Var;
-        this.c = i;
-    }
+import java.util.concurrent.CountDownLatch;
+public final class io6 {
+    public int a;
+    public int b;
+    public long c;
+    public volatile String g;
+    public boolean e = true;
+    public final CountDownLatch f = new CountDownLatch(1);
+    public int d = 32768;
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        po6 po6Var = this.b;
-        switch (b) {
-            case 0:
-                nm.h3(new io6(po6Var, i, (byte) 1));
-                return;
-            case 1:
-                po6Var.A(i);
-                return;
-            default:
-                po6Var.f.f[i].E(1.0f);
-                return;
-        }
+    public io6(int i) {
+        this.b = i;
+        this.a = i;
+        this.c = i << 15;
     }
 }

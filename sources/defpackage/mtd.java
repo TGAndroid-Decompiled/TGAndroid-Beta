@@ -1,64 +1,43 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
-public final class mtd extends TLMethod {
-    public ArrayList<sbc> admins = new ArrayList<>();
-    public y4c channel;
-    public pwb events_filter;
-    public int flags;
-    public int limit;
-    public long max_id;
-    public long min_id;
-    public String q;
-
+public class mtd extends ltd {
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-309659827 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.events = new ArrayList<>();
-            tLObject2.chats = new ArrayList<>();
-            tLObject2.users = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (d9d) TLObject.TLdeserialize("channels.adminLogResults", tLObject, inputSerializedData, i, z);
+    public final String getName() {
+        return "stories.storyViewsList";
     }
 
     @Override
-    public final String getName() {
-        return "channels.getAdminLog";
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.count = inputSerializedData.readInt32(z);
+        this.views_count = inputSerializedData.readInt32(z);
+        this.forwards_count = inputSerializedData.readInt32(z);
+        this.reactions_count = inputSerializedData.readInt32(z);
+        this.views = Vector.deserialize(inputSerializedData, new ctd((byte) 4), z);
+        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.next_offset = inputSerializedData.readString(z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(870184064);
-        int i = this.flags;
-        if (this.events_filter != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.q);
+        outputSerializedData.writeInt32(1507299269);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt32(this.count);
+        outputSerializedData.writeInt32(this.views_count);
+        outputSerializedData.writeInt32(this.forwards_count);
+        outputSerializedData.writeInt32(this.reactions_count);
+        Vector.serialize(outputSerializedData, this.views);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.events_filter.serializeToStream(outputSerializedData);
+            outputSerializedData.writeString(this.next_offset);
         }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            Vector.serialize(outputSerializedData, this.admins);
-        }
-        outputSerializedData.writeInt64(this.max_id);
-        outputSerializedData.writeInt64(this.min_id);
-        outputSerializedData.writeInt32(this.limit);
     }
 }

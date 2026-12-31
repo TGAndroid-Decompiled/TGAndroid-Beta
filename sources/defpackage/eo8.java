@@ -1,4 +1,3 @@
 package defpackage;
-public interface eo8 {
-    void b(float[] fArr);
+public abstract class eo8 extends z8i {
 }

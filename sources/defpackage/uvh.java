@@ -1,48 +1,17 @@
 package defpackage;
-public final class uvh extends a8h {
-    private static final uvh zzb;
-    private int zzd;
-    private aph zze;
-    private long zzf;
+public final class uvh implements lw7 {
+    public static final uvh a = new Object();
 
     static {
-        ?? a8hVar = new a8h();
-        zzb = a8hVar;
-        a8h.k(uvh.class, a8hVar);
-    }
-
-    public static void n(uvh uvhVar, aph aphVar) {
-        uvhVar.zze = aphVar;
-        uvhVar.zzd |= 1;
-    }
-
-    public static void o(uvh uvhVar, long j) {
-        uvhVar.zzd |= 2;
-        uvhVar.zzf = j;
-    }
-
-    public static jvh p() {
-        return (jvh) zzb.f();
+        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)));
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new c6h(zzb);
-                }
-                return new a8h();
-            }
-            return new qgh(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

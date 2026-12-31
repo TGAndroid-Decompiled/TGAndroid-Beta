@@ -1,8 +1,4 @@
 package defpackage;
-
-import android.app.Notification;
-public abstract class dy7 {
-    public static Notification.Action.Builder a(Notification.Action.Builder builder, boolean z) {
-        return builder.setAllowGeneratedReplies(z);
-    }
+public interface dy7 {
+    void c(tw3 tw3Var, long j, qq4 qq4Var, boolean z);
 }

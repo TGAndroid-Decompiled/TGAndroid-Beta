@@ -1,27 +1,40 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class xbe extends TLMethod {
-    public ArrayList<v8c> id;
+    private int flags;
+    public long hash;
+    public h4c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserializeLong(inputSerializedData, i, z);
+        return rod.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "photos.deletePhotos";
+        return "messages.getSavedReactionTags";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2016444625);
-        Vector.serialize(outputSerializedData, this.id);
+        boolean z;
+        outputSerializedData.writeInt32(909631579);
+        int i = this.flags;
+        if (this.peer != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.peer.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeInt64(this.hash);
     }
 }

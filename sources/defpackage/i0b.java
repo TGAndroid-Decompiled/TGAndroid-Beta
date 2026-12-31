@@ -1,31 +1,26 @@
 package defpackage;
-public abstract class i0b {
-    public static final int a = 0;
+public final class i0b implements Runnable {
+    public final byte a;
+    public final j0b b;
+    public final long c;
 
-    static {
-        Object bo9Var;
-        Object bo9Var2;
-        Exception exc = new Exception();
-        String simpleName = f5g.class.getSimpleName();
-        StackTraceElement stackTraceElement = exc.getStackTrace()[0];
-        new StackTraceElement("_COROUTINE.".concat(simpleName), "_", stackTraceElement.getFileName(), stackTraceElement.getLineNumber());
-        try {
-            bo9Var = oh0.class.getCanonicalName();
-        } catch (Throwable th) {
-            bo9Var = new bo9(th);
+    public i0b(j0b j0bVar, long j, byte b) {
+        this.a = b;
+        this.b = j0bVar;
+        this.c = j;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        j0b j0bVar = this.b;
+        switch (b) {
+            case 0:
+                j0bVar.q.c0(j0bVar.b, j0bVar.c, this.c, true, true, j0bVar.n);
+                return;
+            default:
+                j0bVar.q.c0(j0bVar.b, j0bVar.c, this.c, true, true, j0bVar.n);
+                return;
         }
-        if (co9.a(bo9Var) != null) {
-            bo9Var = "kotlin.coroutines.jvm.internal.BaseContinuationImpl";
-        }
-        String str = (String) bo9Var;
-        try {
-            bo9Var2 = i0b.class.getCanonicalName();
-        } catch (Throwable th2) {
-            bo9Var2 = new bo9(th2);
-        }
-        if (co9.a(bo9Var2) != null) {
-            bo9Var2 = "kotlinx.coroutines.internal.StackTraceRecoveryKt";
-        }
-        String str2 = (String) bo9Var2;
     }
 }

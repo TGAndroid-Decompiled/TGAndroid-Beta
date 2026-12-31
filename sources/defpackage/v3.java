@@ -1,11 +1,24 @@
 package defpackage;
-public final class v3 {
-    public static final v3 b = new v3(new i2("Failure occurred while trying to finish a future.", (byte) 1));
-    public final Throwable a;
 
-    public v3(Throwable th) {
-        boolean z = b4.d;
-        th.getClass();
-        this.a = th;
+import java.util.concurrent.CancellationException;
+public final class v3 {
+    public static final v3 c;
+    public static final v3 d;
+    public final boolean a;
+    public final CancellationException b;
+
+    static {
+        if (d4.d) {
+            d = null;
+            c = null;
+            return;
+        }
+        d = new v3(false, null);
+        c = new v3(true, null);
+    }
+
+    public v3(boolean z, CancellationException cancellationException) {
+        this.a = z;
+        this.b = cancellationException;
     }
 }

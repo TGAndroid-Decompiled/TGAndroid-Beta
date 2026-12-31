@@ -1,27 +1,104 @@
 package defpackage;
 
-import java.util.TimerTask;
-public final class oo6 extends TimerTask {
-    public final byte a;
-    public final po6 b;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+public abstract class oo6 {
+    public static final ExecutorService a = Executors.newFixedThreadPool(4);
 
-    public oo6(po6 po6Var, byte b) {
-        this.a = b;
-        this.b = po6Var;
-    }
-
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                nm.h3(new yy5(this, (byte) 24));
-                return;
-            default:
-                if (this.b.a0 != null) {
-                    nm.h3(new yy5(this, (byte) 25));
-                    return;
+    public static Bitmap a(jye jyeVar, double d, double d2, int i, int i2) {
+        final jye jyeVar2 = jyeVar;
+        Bitmap createBitmap = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        canvas.drawColor(jyeVar2.d());
+        float pow = (float) Math.pow(2.0d, 0.0d);
+        int i3 = jyeVar2.d;
+        double sin = Math.sin(Math.toRadians(Math.max(-85.0511d, Math.min(85.0511d, d))));
+        double d3 = i3 * pow;
+        double d4 = 32768.0d * d3;
+        double d5 = i;
+        double d6 = (d5 / 2.0d) - (((d2 + 180.0d) / 360.0d) * d4);
+        double d7 = i2;
+        double log = (d7 / 2.0d) - ((0.5d - (Math.log((sin + 1.0d) / (1.0d - sin)) / 12.566370614359172d)) * d4);
+        int floor = (int) Math.floor((-d6) / d3);
+        int floor2 = (int) Math.floor((d5 - d6) / d3);
+        int max = Math.max(0, (int) Math.floor((-log) / d3));
+        int min = Math.min(32767, (int) Math.floor((d7 - log) / d3));
+        ArrayList arrayList = new ArrayList();
+        HashSet hashSet = new HashSet();
+        for (final int i4 = max; i4 <= min; i4++) {
+            int i5 = floor;
+            while (i5 <= floor2) {
+                int i6 = max;
+                final int i7 = ((i5 % 32768) + 32768) % 32768;
+                int i8 = i5;
+                double d8 = d6;
+                if (hashSet.add(Long.valueOf(((i7 >> 1) << 32) | (i4 >> 1)))) {
+                    arrayList.add(a.submit(new Callable() {
+                        @Override
+                        public final Object call() {
+                            jye jyeVar3 = jye.this;
+                            hye hyeVar = new hye(jyeVar3, r2, i7, i4);
+                            jyeVar3.h(hyeVar.e, hyeVar.f, hyeVar.g);
+                            return null;
+                        }
+                    }));
                 }
-                return;
+                i5 = i8 + 1;
+                max = i6;
+                d6 = d8;
+            }
         }
+        int i9 = max;
+        double d9 = d6;
+        int size = arrayList.size();
+        int i10 = 0;
+        while (i10 < size) {
+            Object obj = arrayList.get(i10);
+            i10++;
+            try {
+                ((Future) obj).get();
+            } catch (Exception e) {
+                throw new IOException(e);
+            }
+        }
+        int[] iArr = {floor >> 1, i9 >> 1, floor2 >> 1, min >> 1};
+        int i11 = i9;
+        while (i11 <= min) {
+            int i12 = floor;
+            while (i12 <= floor2) {
+                canvas.save();
+                canvas.translate((float) ((i12 * d3) + d9), (float) ((i11 * d3) + log));
+                canvas.scale(pow, pow);
+                long nanoTime = System.nanoTime();
+                hye hyeVar = new hye(jyeVar2, 15, ((i12 % 32768) + 32768) % 32768, i11);
+                int i13 = min;
+                hyeVar.j = jyeVar2.h(hyeVar.e, hyeVar.f, hyeVar.g);
+                long nanoTime2 = System.nanoTime();
+                canvas.save();
+                canvas.clipRect(0, 0, i3, i3);
+                Canvas canvas2 = canvas;
+                jyeVar2.b(canvas2, hyeVar, nanoTime, nanoTime2, iArr);
+                canvas2.restore();
+                canvas2.restore();
+                i12++;
+                jyeVar2 = jyeVar;
+                canvas = canvas2;
+                floor2 = floor2;
+                min = i13;
+                pow = pow;
+            }
+            i11++;
+            jyeVar2 = jyeVar;
+            min = min;
+            pow = pow;
+        }
+        return createBitmap;
     }
 }

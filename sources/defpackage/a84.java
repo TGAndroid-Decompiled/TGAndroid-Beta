@@ -1,48 +1,22 @@
 package defpackage;
+public final class a84 implements p37 {
+    public final Object a;
+    public final sp6 b;
+    public zye c;
 
-import java.util.UUID;
-public final class a84 implements zu3 {
-    public final yu3 a;
-
-    public a84(yu3 yu3Var) {
-        this.a = yu3Var;
+    public a84(Object obj, sp6 sp6Var) {
+        this.a = obj;
+        this.b = sp6Var;
+        this.c = sp6Var.o;
     }
 
     @Override
-    public final UUID a() {
-        return i71.b;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final int e() {
-        return 1;
-    }
-
-    @Override
-    public final boolean f(String str) {
-        return false;
-    }
-
-    @Override
-    public final yu3 g() {
+    public final Object a() {
         return this.a;
     }
 
     @Override
-    public final qw4 h() {
-        return null;
-    }
-
-    @Override
-    public final void c(cv3 cv3Var) {
-    }
-
-    @Override
-    public final void d(cv3 cv3Var) {
+    public final zye b() {
+        return this.c;
     }
 }

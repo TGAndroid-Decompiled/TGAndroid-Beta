@@ -1,124 +1,18 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class d5h implements ListIterator {
-    public final byte a;
-    public ListIterator b;
-
-    public d5h(ymi ymiVar, int i) {
-        this.a = (byte) 2;
-        this.b = ymiVar.a.listIterator(i);
-    }
-
-    @Override
-    public final void add(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                String str = (String) obj;
-                throw new UnsupportedOperationException();
-            default:
-                String str2 = (String) obj;
-                throw new UnsupportedOperationException();
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Parcelable;
+public abstract class d5h {
+    public static Object a(Bundle bundle) {
+        if (Build.VERSION.SDK_INT >= 34) {
+            return v4.h(bundle);
         }
-    }
-
-    @Override
-    public final boolean hasNext() {
-        switch (this.a) {
-            case 0:
-                return this.b.hasNext();
-            case 1:
-                return this.b.hasNext();
-            default:
-                return this.b.hasNext();
+        Parcelable parcelable = bundle.getParcelable("RESULT_DATA");
+        if (Intent.class.isInstance(parcelable)) {
+            return parcelable;
         }
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        switch (this.a) {
-            case 0:
-                return this.b.hasPrevious();
-            case 1:
-                return this.b.hasPrevious();
-            default:
-                return this.b.hasPrevious();
-        }
-    }
-
-    @Override
-    public final Object next() {
-        switch (this.a) {
-            case 0:
-                return (String) this.b.next();
-            case 1:
-                return (String) this.b.next();
-            default:
-                return (String) this.b.next();
-        }
-    }
-
-    @Override
-    public final int nextIndex() {
-        switch (this.a) {
-            case 0:
-                return this.b.nextIndex();
-            case 1:
-                return this.b.nextIndex();
-            default:
-                return this.b.nextIndex();
-        }
-    }
-
-    @Override
-    public final Object previous() {
-        switch (this.a) {
-            case 0:
-                return (String) this.b.previous();
-            case 1:
-                return (String) this.b.previous();
-            default:
-                return (String) this.b.previous();
-        }
-    }
-
-    @Override
-    public final int previousIndex() {
-        switch (this.a) {
-            case 0:
-                return this.b.previousIndex();
-            case 1:
-                return this.b.previousIndex();
-            default:
-                return this.b.previousIndex();
-        }
-    }
-
-    @Override
-    public final void remove() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override
-    public final void set(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                String str = (String) obj;
-                throw new UnsupportedOperationException();
-            default:
-                String str2 = (String) obj;
-                throw new UnsupportedOperationException();
-        }
+        return null;
     }
 }

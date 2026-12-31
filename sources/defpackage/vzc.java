@@ -1,25 +1,12 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.Vector;
-public final class vzc extends rvc {
-    public ArrayList<tnc> quick_replies;
-
-    @Override
-    public final String getName() {
-        return "updateQuickReplies";
-    }
-
+public final class vzc extends uzc {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.quick_replies = Vector.deserialize(inputSerializedData, new wxc((byte) 4), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-112784718);
-        Vector.serialize(outputSerializedData, this.quick_replies);
+        this.set = rzc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.packs = Vector.deserialize(inputSerializedData, new zgc((byte) 16), z);
+        this.documents = Vector.deserialize(inputSerializedData, new une((byte) 9), z);
     }
 }

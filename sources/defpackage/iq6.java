@@ -1,186 +1,139 @@
 package defpackage;
 
-import java.io.BufferedInputStream;
-import java.io.FilterInputStream;
-import java.io.IOException;
-public final class iq6 extends FilterInputStream {
-    public final byte a;
+import android.content.Context;
+import android.util.SparseArray;
+public final class iq6 extends tla {
+    public final jq6 n2;
 
-    public iq6(BufferedInputStream bufferedInputStream, byte b) {
-        super(bufferedInputStream);
-        this.a = b;
+    public iq6(jq6 jq6Var, Context context, long j, nla nlaVar, lqb lqbVar, t8d t8dVar, int i, jq6 jq6Var2, bn3 bn3Var, wue wueVar, en0 en0Var) {
+        super(context, j, nlaVar, 0, null, lqbVar, t8dVar, i, 0, jq6Var2, bn3Var, 0, wueVar, en0Var);
+        this.n2 = jq6Var;
     }
 
-    public static int a(int i) {
-        if (i >= 48 && i <= 57) {
-            return i - 48;
+    @Override
+    public final boolean I() {
+        jq6 jq6Var = this.n2;
+        if (!jq6Var.k0() && jq6Var.a != 3) {
+            return false;
         }
-        if (i >= 65 && i <= 70) {
-            return i - 55;
-        }
-        if (i >= 97 && i <= 102) {
-            return i - 87;
-        }
-        return 0;
+        return true;
     }
 
-    public final void b(int i, byte[] bArr) {
-        int i2 = 0;
-        while (i2 < i) {
-            int read = read(bArr, i2, i - i2);
-            if (read > 0) {
-                i2 += read;
-            } else {
-                throw new fy5(i2);
-            }
-        }
-    }
-
-    public final i0g d() {
+    @Override
+    public final void Q0(SparseArray sparseArray) {
         boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        byte[] bArr;
-        byte[] bArr2 = new byte[8];
-        try {
-            b(2, bArr2);
-            byte b = bArr2[0];
-            if ((b & 128) != 0) {
+        int size = sparseArray.size();
+        jq6 jq6Var = this.n2;
+        jq6Var.w = sparseArray;
+        k61 k61Var = jq6Var.R;
+        if (k61Var != null) {
+            if (size > 0) {
                 z = true;
             } else {
                 z = false;
             }
-            if ((b & 64) != 0) {
-                z2 = true;
-            } else {
-                z2 = false;
+            k61Var.setEnabled(z);
+            jq6Var.R.c(size, true);
+            if (jq6Var.V.getClosestTab() == 8) {
+                jq6Var.R.i(rf6.G(size, "ArchiveStories", new Object[0]), true, true);
             }
-            if ((b & 32) != 0) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            if ((b & 16) != 0) {
-                z4 = true;
-            } else {
-                z4 = false;
-            }
-            int i = b & 15;
-            byte b2 = bArr2[1];
-            if ((b2 & 128) != 0) {
-                z5 = true;
-            } else {
-                z5 = false;
-            }
-            long j = b2 & Byte.MAX_VALUE;
-            if (j == 126) {
-                b(2, bArr2);
-                j = ((bArr2[0] & 255) << 8) | (bArr2[1] & 255);
-            } else if (j == 127) {
-                b(8, bArr2);
-                byte b3 = bArr2[0];
-                if ((b3 & 128) == 0) {
-                    j = ((b3 & 255) << 56) | ((bArr2[1] & 255) << 48) | ((bArr2[2] & 255) << 40) | ((bArr2[3] & 255) << 32) | ((bArr2[4] & 255) << 24) | ((bArr2[5] & 255) << 16) | ((bArr2[6] & 255) << 8) | (bArr2[7] & 255);
-                } else {
-                    throw new f0g(21, "The payload length of a frame is invalid.");
-                }
-            }
-            byte[] bArr3 = null;
-            if (z5) {
-                bArr = new byte[4];
-                b(4, bArr);
-            } else {
-                bArr = null;
-            }
-            if (2147483647L >= j) {
-                if (j != 0) {
-                    int i2 = (int) j;
-                    try {
-                        byte[] bArr4 = new byte[i2];
-                        b(i2, bArr4);
-                        if (z5 && bArr != null && bArr.length >= 4) {
-                            for (int i3 = 0; i3 < i2; i3++) {
-                                bArr4[i3] = (byte) (bArr4[i3] ^ bArr[i3 % 4]);
-                            }
-                        }
-                        bArr3 = bArr4;
-                    } catch (OutOfMemoryError e) {
-                        try {
-                            skip(j);
-                        } catch (IOException unused) {
-                        }
-                        throw new f0g(23, "OutOfMemoryError occurred during a trial to allocate a memory area for a frame's payload: " + e.getMessage(), e);
-                    }
-                }
-                ?? obj = new Object();
-                obj.a = z;
-                obj.b = z2;
-                obj.c = z3;
-                obj.d = z4;
-                obj.e = i;
-                obj.f = z5;
-                obj.c(bArr3);
-                return obj;
-            }
-            try {
-                skip(j);
-            } catch (IOException unused2) {
-            }
-            throw new f0g(22, "The payload length of a frame exceeds the maximum array size in Java.");
-        } catch (fy5 e2) {
-            if (e2.b == 0) {
-                throw new f0g(48, "No more WebSocket frame from the server.");
-            }
-            throw e2;
         }
     }
 
     @Override
-    public final int read() {
-        switch (this.a) {
-            case 0:
-                int read = ((FilterInputStream) this).in.read();
-                if (read == 61) {
-                    int read2 = ((FilterInputStream) this).in.read();
-                    int read3 = ((FilterInputStream) this).in.read();
-                    if (read2 == -1 || read3 == -1) {
-                        return -1;
-                    }
-                    if (read2 == 13 && read3 == 10) {
-                        return read();
-                    }
-                    if (read2 != 10 && read3 != 10) {
-                        return a(read3) | (a(read2) << 4);
-                    }
-                    return read3;
+    public final void Y0(boolean z) {
+        jq6 jq6Var = this.n2;
+        pm.C2(jq6Var.getParentActivity(), jq6.f0(jq6Var));
+    }
+
+    @Override
+    public final void Z0() {
+        super.Z0();
+        this.n2.m0();
+    }
+
+    @Override
+    public final void a1(float f) {
+        int i;
+        jq6 jq6Var = this.n2;
+        if (jq6Var.a != 1) {
+            return;
+        }
+        if (Math.round(f - 8.0f) > 0) {
+            i = 1;
+        } else {
+            i = 0;
+        }
+        jn6 jn6Var = jq6Var.N;
+        if (jn6Var != null && jq6Var.P != i) {
+            jq6Var.P = i;
+            jn6Var.r(jq6Var.O[i], true);
+        }
+        jq6Var.n0(true);
+    }
+
+    @Override
+    public final int getInitialTab() {
+        return this.n2.W;
+    }
+
+    @Override
+    public final String getStoriesHashtag() {
+        return this.n2.h;
+    }
+
+    @Override
+    public final String getStoriesHashtagUsername() {
+        return this.n2.n;
+    }
+
+    @Override
+    public final boolean l0() {
+        jq6 jq6Var = this.n2;
+        if (jq6Var.a == 0 && jq6Var.e == jq6Var.getUserConfig().e() && jq6Var.f == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean m0() {
+        return this.n2.k0();
+    }
+
+    @Override
+    public final boolean o0() {
+        if (this.n2.a == 2) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean q() {
+        return !this.n2.k0();
+    }
+
+    @Override
+    public final void s1(boolean z) {
+        if (this.r1 != z) {
+            super.s1(z);
+            jq6 jq6Var = this.n2;
+            if (jq6Var.k0()) {
+                if (z) {
+                    y1(null);
                 }
-                return read;
-            default:
-                return super.read();
+                this.C1 = z;
+            }
+            zn0 zn0Var = jq6Var.S;
+            if (zn0Var != null) {
+                zn0Var.a(z, true);
+            }
         }
     }
 
     @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        switch (this.a) {
-            case 0:
-                int i3 = 0;
-                for (int i4 = 0; i4 < i2; i4++) {
-                    int read = read();
-                    if (read == -1) {
-                        if (i3 == 0) {
-                            return -1;
-                        }
-                        return i3;
-                    }
-                    bArr[i + i4] = (byte) read;
-                    i3++;
-                }
-                return i3;
-            default:
-                return super.read(bArr, i, i2);
-        }
+    public final boolean z0() {
+        return this.n2.k0();
     }
 }

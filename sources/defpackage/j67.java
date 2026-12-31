@@ -1,45 +1,20 @@
 package defpackage;
 
-import android.text.TextUtils;
-import j$.util.Objects;
-public class j67 {
-    public final String a;
-    public final int b;
-    public final int c;
+import android.content.Context;
+public interface j67 {
+    boolean b(chb chbVar);
 
-    public j67(String str, int i, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-    }
+    boolean c();
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof j67)) {
-            return false;
-        }
-        j67 j67Var = (j67) obj;
-        int i = j67Var.c;
-        String str = j67Var.a;
-        int i2 = j67Var.b;
-        int i3 = this.c;
-        String str2 = this.a;
-        int i4 = this.b;
-        if (i4 >= 0 && i2 >= 0) {
-            if (TextUtils.equals(str2, str) && i4 == i2 && i3 == i) {
-                return true;
-            }
-            return false;
-        } else if (TextUtils.equals(str2, str) && i3 == i) {
-            return true;
-        } else {
-            return false;
-        }
-    }
+    void d(p57 p57Var, boolean z);
 
-    public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.c));
-    }
+    boolean g(t57 t57Var);
+
+    void h(i67 i67Var);
+
+    boolean i(t57 t57Var);
+
+    void j();
+
+    void k(Context context, p57 p57Var);
 }

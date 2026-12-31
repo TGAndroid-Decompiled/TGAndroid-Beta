@@ -1,60 +1,48 @@
 package defpackage;
 
-import java.text.SimpleDateFormat;
-import java.util.Locale;
-public abstract class qvg {
-    public static final StringBuilder a;
+import java.util.Iterator;
+import java.util.Map;
+public final class qvg extends mtg {
+    public final transient xkg c;
+    public final transient Object[] d;
+    public final transient int e;
 
-    static {
-        Locale locale = Locale.ROOT;
-        new SimpleDateFormat("MM-dd HH:mm:ss.SSS", locale);
-        new SimpleDateFormat("MM-dd HH:mm:ss", locale);
-        a = new StringBuilder(33);
+    public qvg(xkg xkgVar, Object[] objArr, int i) {
+        this.c = xkgVar;
+        this.d = objArr;
+        this.e = i;
     }
 
-    public static void a(long j, StringBuilder sb) {
-        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        if (i == 0) {
-            sb.append("0s");
-            return;
-        }
-        sb.ensureCapacity(sb.length() + 27);
-        boolean z = false;
-        if (i < 0) {
-            sb.append("-");
-            if (j != Long.MIN_VALUE) {
-                j = -j;
-            } else {
-                j = Long.MAX_VALUE;
-                z = true;
+    @Override
+    public final int c(Object[] objArr) {
+        return k().c(objArr);
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.c.get(key))) {
+                return true;
             }
         }
-        if (j >= 86400000) {
-            sb.append(j / 86400000);
-            sb.append("d");
-            j %= 86400000;
-        }
-        if (true == z) {
-            j = 25975808;
-        }
-        if (j >= 3600000) {
-            sb.append(j / 3600000);
-            sb.append("h");
-            j %= 3600000;
-        }
-        if (j >= 60000) {
-            sb.append(j / 60000);
-            sb.append("m");
-            j %= 60000;
-        }
-        if (j >= 1000) {
-            sb.append(j / 1000);
-            sb.append("s");
-            j %= 1000;
-        }
-        if (j > 0) {
-            sb.append(j);
-            sb.append("ms");
-        }
+        return false;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return k().listIterator(0);
+    }
+
+    @Override
+    public final tsg n() {
+        return new jvg(this);
+    }
+
+    @Override
+    public final int size() {
+        return this.e;
     }
 }

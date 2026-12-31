@@ -1,32 +1,29 @@
 package defpackage;
+public final class y77 {
+    public final int a;
+    public final int b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final String f;
 
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.VideoTrack;
-public final class y77 implements NativeLifecycleLock.NativePointerCallable {
-    public final byte a;
-    public final MediaStream b;
-    public final long c;
-    public final VideoTrack d;
-
-    public y77(MediaStream mediaStream, long j, VideoTrack videoTrack, byte b) {
-        this.a = b;
-        this.b = mediaStream;
-        this.c = j;
-        this.d = videoTrack;
+    public y77(int i, int i2, boolean z, boolean z2, boolean z3, String str) {
+        boolean z4;
+        this.a = i;
+        this.b = i2;
+        this.c = z;
+        this.d = z2;
+        if (z && z3) {
+            z4 = true;
+        } else {
+            z4 = false;
+        }
+        this.e = z4;
+        this.f = str;
     }
 
-    @Override
-    public final Object call(long j) {
-        Boolean lambda$addTrack$2;
-        Boolean lambda$addPreservedTrack$4;
-        switch (this.a) {
-            case 0:
-                lambda$addTrack$2 = this.b.lambda$addTrack$2(this.c, this.d, j);
-                return lambda$addTrack$2;
-            default:
-                lambda$addPreservedTrack$4 = this.b.lambda$addPreservedTrack$4(this.c, this.d, j);
-                return lambda$addPreservedTrack$4;
-        }
+    public y77(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 }

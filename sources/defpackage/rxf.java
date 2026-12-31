@@ -1,8 +1,12 @@
 package defpackage;
-public interface rxf {
-    boolean a(td3 td3Var, long j);
+public final class rxf {
+    public final qxf a;
 
-    void b(long j);
+    public rxf(qxf qxfVar) {
+        this.a = qxfVar;
+    }
 
-    void c(int i, long j);
+    public final String toString() {
+        return "WaiterEB(" + this.a + ')';
+    }
 }

@@ -1,158 +1,65 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import j$.util.DesugarCollections;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
-public final class lu2 extends bu2 {
-    public final byte d;
-    public final Object e;
-    public final int f;
-    public volatile Object g;
+import android.app.Activity;
+import android.content.Context;
+import android.view.View;
+import org.telegram.ui.PrivacyControlActivity;
+public final class lu2 extends rre {
+    public final byte e0 = 0;
+    public final Object f0;
 
-    public lu2(String str, Set set, int i, byte b) {
-        super(str);
-        this.d = b;
+    public lu2(nu2 nu2Var, Context context, wue wueVar) {
+        super(context, wueVar);
+        this.f0 = nu2Var;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        byte b = this.e0;
+        Object obj = this.f0;
         switch (b) {
-            case 1:
-                super(str);
-                Set unmodifiableSet = DesugarCollections.unmodifiableSet(new HashSet(set));
-                this.e = unmodifiableSet;
-                this.f = i;
-                this.g = unmodifiableSet;
+            case 0:
+                super.onLayout(z, i, i2, i3, i4);
+                int M = pm.M(21.0f);
+                nu2 nu2Var = (nu2) obj;
+                int measuredHeight = (getMeasuredHeight() - nu2Var.Y.getMeasuredHeight()) / 2;
+                wf0 wf0Var = nu2Var.Y;
+                wf0Var.layout(M, measuredHeight, wf0Var.getMeasuredWidth() + M, nu2Var.Y.getMeasuredHeight() + measuredHeight);
                 return;
             default:
-                Set unmodifiableSet2 = DesugarCollections.unmodifiableSet(new HashSet(set));
-                this.e = unmodifiableSet2;
-                this.f = i;
-                this.g = unmodifiableSet2;
+                super.onLayout(z, i, i2, i3, i4);
+                int M2 = pm.M(21.0f);
+                int measuredHeight2 = getMeasuredHeight();
+                PrivacyControlActivity privacyControlActivity = ((ts8) obj).d;
+                int measuredHeight3 = (measuredHeight2 - privacyControlActivity.A0.getMeasuredHeight()) / 2;
+                wf0 wf0Var2 = privacyControlActivity.A0;
+                wf0Var2.layout(M2, measuredHeight3, wf0Var2.getMeasuredWidth() + M2, privacyControlActivity.A0.getMeasuredHeight() + measuredHeight3);
                 return;
         }
     }
 
     @Override
-    public final boolean b(SharedPreferences.Editor editor, pcc pccVar) {
-        String str;
-        switch (this.d) {
+    public final void onMeasure(int i, int i2) {
+        byte b = this.e0;
+        Object obj = this.f0;
+        switch (b) {
             case 0:
-                if (pccVar instanceof qcc) {
-                    qcc qccVar = (qcc) pccVar;
-                    HashSet hashSet = new HashSet();
-                    int size = qccVar.value.size();
-                    for (int i = 0; i < size; i++) {
-                        pcc pccVar2 = qccVar.value.get(i);
-                        if (pccVar2 instanceof tcc) {
-                            double d = ((tcc) pccVar2).value;
-                            if (d == Math.rint(d) && Math.abs(d) < 9.223372036854776E18d) {
-                                hashSet.add(Long.valueOf((long) d));
-                            }
-                        } else if (pccVar2 instanceof vcc) {
-                            String str2 = ((vcc) pccVar2).value;
-                            Long l = null;
-                            if (str2 != null) {
-                                try {
-                                    l = Long.valueOf(Long.parseLong(str2));
-                                } catch (NumberFormatException unused) {
-                                }
-                            }
-                            if (l != null) {
-                                hashSet.add(l);
-                            }
-                        }
-                    }
-                    if (!hashSet.equals((Set) this.g)) {
-                        this.g = DesugarCollections.unmodifiableSet(hashSet);
-                        HashSet hashSet2 = new HashSet();
-                        Iterator it = hashSet.iterator();
-                        while (it.hasNext()) {
-                            hashSet2.add(Long.toString(((Long) it.next()).longValue()));
-                        }
-                        editor.putStringSet(e(), hashSet2);
-                        return true;
-                    }
-                }
-                return false;
-            case 1:
-                if (pccVar instanceof qcc) {
-                    qcc qccVar2 = (qcc) pccVar;
-                    HashSet hashSet3 = new HashSet();
-                    int size2 = qccVar2.value.size();
-                    for (int i2 = 0; i2 < size2; i2++) {
-                        pcc pccVar3 = qccVar2.value.get(i2);
-                        if ((pccVar3 instanceof vcc) && (str = ((vcc) pccVar3).value) != null) {
-                            hashSet3.add(str);
-                        }
-                    }
-                    if (!hashSet3.equals((Set) this.g)) {
-                        this.g = DesugarCollections.unmodifiableSet(hashSet3);
-                        editor.putStringSet(e(), new HashSet<>(hashSet3));
-                        return true;
-                    }
-                }
-                return false;
+                super.onMeasure(i, i2);
+                nu2 nu2Var = (nu2) obj;
+                nu2Var.Y.measure(View.MeasureSpec.makeMeasureSpec(pm.M(30.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(pm.M(30.0f), 1073741824));
+                nu2Var.Y.setRoundRadius(pm.M(30.0f));
+                return;
             default:
-                if (pccVar instanceof vcc) {
-                    String str3 = ((vcc) pccVar).value;
-                    if (!TextUtils.equals(str3, (String) this.g)) {
-                        this.g = str3;
-                        editor.putString(e(), str3);
-                        return true;
-                    }
-                }
-                return false;
+                super.onMeasure(i, i2);
+                PrivacyControlActivity privacyControlActivity = ((ts8) obj).d;
+                privacyControlActivity.A0.measure(View.MeasureSpec.makeMeasureSpec(pm.M(30.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(pm.M(30.0f), 1073741824));
+                privacyControlActivity.A0.setRoundRadius(pm.M(30.0f));
+                return;
         }
     }
 
-    @Override
-    public final boolean c(SharedPreferences.Editor editor) {
-        switch (this.d) {
-            case 0:
-                if (this.f != 2 || ((Set) this.g).equals((Set) this.e)) {
-                    return false;
-                }
-                this.g = (Set) this.e;
-                editor.remove(e());
-                return true;
-            case 1:
-                if (this.f != 2 || ((Set) this.g).equals((Set) this.e)) {
-                    return false;
-                }
-                this.g = (Set) this.e;
-                editor.remove(e());
-                return true;
-            default:
-                if (this.f != 2 || TextUtils.equals((String) this.g, (String) this.e)) {
-                    return false;
-                }
-                this.g = (String) this.e;
-                editor.remove(e());
-                return true;
-        }
-    }
-
-    @Override
-    public final void d(android.content.SharedPreferences r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lu2.d(android.content.SharedPreferences):void");
-    }
-
-    public final String toString() {
-        switch (this.d) {
-            case 0:
-                return this.a + "=" + ((Set) this.g);
-            case 1:
-                return this.a + "=" + ((Set) this.g);
-            default:
-                return this.a + "=" + ((String) this.g);
-        }
-    }
-
-    public lu2(int i, String str, String str2) {
-        super(str);
-        this.d = (byte) 2;
-        this.e = str2;
-        this.f = i;
-        this.g = str2;
+    public lu2(ts8 ts8Var, Activity activity) {
+        super(activity);
+        this.f0 = ts8Var;
     }
 }

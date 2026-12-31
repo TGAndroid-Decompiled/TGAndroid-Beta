@@ -1,3 +1,3 @@
 package defpackage;
-public interface rkf {
+public final class rkf extends vkf {
 }

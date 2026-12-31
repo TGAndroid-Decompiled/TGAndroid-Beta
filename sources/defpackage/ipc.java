@@ -2,22 +2,18 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-public abstract class ipc extends TLObject {
-    public static ipc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -534283678) {
-            if (i != 1679398724) {
-                if (i != 2097791614) {
-                    tLObject = null;
-                } else {
-                    tLObject = new TLObject();
-                }
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            tLObject = new TLObject();
-        }
-        return (ipc) TLObject.TLdeserialize("SecureFile", tLObject, inputSerializedData, i, z);
+import org.telegram.tgnet.Vector;
+public final class ipc extends hpc {
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt64(z);
+        int readInt32 = inputSerializedData.readInt32(z) & (-8177);
+        this.flags = readInt32;
+        this.closed = TLObject.hasFlag(readInt32, 1);
+        this.public_voters = TLObject.hasFlag(this.flags, 2);
+        this.multiple_choice = TLObject.hasFlag(this.flags, 4);
+        this.quiz = TLObject.hasFlag(this.flags, 8);
+        this.question = toe.a(inputSerializedData.readString(z));
+        this.answers = Vector.deserialize(inputSerializedData, new v8f((byte) 7), z);
     }
 }

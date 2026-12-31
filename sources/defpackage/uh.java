@@ -1,201 +1,203 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Components.Switch;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.m;
-public final class uh implements View.OnClickListener {
+import android.util.Log;
+import android.view.WindowManager;
+import android.window.OnBackInvokedDispatcher;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import java.util.Calendar;
+import java.util.ConcurrentModificationException;
+import org.telegram.messenger.SmsReceiver;
+public final class uh implements rv7, te, tv7, lf3, qx4, OnSuccessListener, OnFailureListener {
     public final byte a;
-    public final Object b;
-    public final long c;
-    public final Object d;
 
-    public uh(Object obj, Object obj2, long j, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = obj2;
-        this.c = j;
+    public static OnBackInvokedDispatcher a(Object obj) {
+        return (OnBackInvokedDispatcher) obj;
+    }
+
+    public static void c() {
+        throw new ConcurrentModificationException();
+    }
+
+    public static void d(WindowManager.LayoutParams layoutParams, int i) {
+        layoutParams.layoutInDisplayCutoutMode = i;
     }
 
     @Override
-    public final void onClick(View view) {
-        Activity X;
-        byte b = this.a;
-        long j = this.c;
-        Object obj = this.d;
-        Object obj2 = this.b;
-        switch (b) {
+    public final String b(int i) {
+        int i2;
+        switch (this.a) {
             case 0:
-                ((ze[]) obj2)[0].dismiss();
-                ((sh3) obj).run(-j);
-                return;
+                return rf6.G(i + 1, "Minutes", new Object[0]);
             case 1:
-                ((ze[]) obj2)[0].dismiss();
-                ((sh3) obj).run(-j);
-                return;
+                return rf6.M0(2131747440, null);
             case 2:
-                final bb2 bb2Var = (bb2) obj2;
-                final boolean[] zArr = (boolean[]) obj;
-                if (!zArr[0]) {
-                    final ze zeVar = new ze(3, null, bb2Var.getParentActivity());
-                    zeVar.r(400L);
-                    zArr[0] = true;
-                    final boolean z = !bb2Var.R.d();
-                    if (bb2Var.R.getCheckBox().J == null) {
-                        bb2Var.R.setChecked(z);
-                    }
-                    li1 I0 = bb2Var.getMessagesController().I0();
-                    final long j2 = this.c;
-                    I0.a(j2, new ubf() {
-                        @Override
-                        public final void a(Object obj3) {
-                            int i;
-                            ujd ujdVar = (ujd) obj3;
-                            bb2 bb2Var2 = bb2.this;
-                            bxb bxbVar = bb2Var2.B0;
-                            int i2 = bxbVar.level;
-                            int i3 = ujdVar.level;
-                            if (i2 != i3) {
-                                bxbVar.level = i3;
-                                bb2Var2.getMessagesController().f4(bb2Var2.B0, false);
-                            }
-                            Switch checkBox = bb2Var2.R.getCheckBox();
-                            if (ujdVar.level < bb2Var2.getMessagesController().r4.m2.f()) {
-                                i = 2131232544;
-                            } else {
-                                i = 0;
-                            }
-                            checkBox.setIcon(i);
-                            boolean z2 = z;
-                            boolean[] zArr2 = zArr;
-                            ze zeVar2 = zeVar;
-                            if (z2 && ujdVar.level < bb2Var2.getMessagesController().r4.m2.f()) {
-                                bb2Var2.R.setChecked(false);
-                                zArr2[0] = false;
-                                li1 I02 = bb2Var2.getMessagesController().I0();
-                                long j3 = j2;
-                                I02.b(j3, ujdVar, new k3f(bb2Var2, zeVar2, ujdVar, j3, (byte) 1));
-                                return;
-                            }
-                            ?? tLMethod = new TLMethod();
-                            bb2Var2.getMessagesController();
-                            tLMethod.channel = mk7.k1(bb2Var2.B0);
-                            tLMethod.enabled = z2;
-                            bb2Var2.R.setChecked(z2);
-                            zArr2[0] = false;
-                            zeVar2.dismiss();
-                            bb2Var2.getConnectionsManager().sendRequest(tLMethod, new la1(bb2Var2, z2, (byte) 2), 64);
-                        }
-                    });
-                    return;
+                if (i == 0) {
+                    return rf6.M0(2131748137, null);
                 }
-                return;
+                Calendar calendar = Calendar.getInstance();
+                int i3 = calendar.get(1);
+                calendar.add(6, i);
+                long timeInMillis = calendar.getTimeInMillis();
+                if (calendar.get(1) == i3) {
+                    return rf6.D0().z0().format(timeInMillis) + ", " + rf6.D0().v0().format(timeInMillis);
+                }
+                return rf6.D0().x0().format(timeInMillis);
             case 3:
-                an3 an3Var = (an3) obj2;
-                boolean hasUnread = ((yi3) obj).getHasUnread();
-                long j3 = this.c;
-                if (hasUnread) {
-                    an3Var.G4(j3);
-                } else {
-                    an3Var.getMessagesController().v3(j3, null, 0L);
-                }
-                an3Var.finishPreviewFragment();
-                return;
+                return String.format("%02d", Integer.valueOf(i));
             case 4:
-                l06 l06Var = (l06) obj2;
-                Context context = (Context) obj;
-                sp6 sp6Var = l06Var.Y1;
-                if ((l06Var.f2 != null || !sp6Var.i()) && (X = nm.X(context)) != null) {
-                    if (l06Var.f2 != null) {
-                        ArrayList arrayList = new ArrayList();
-                        for (int i = 0; i < sp6Var.m(); i++) {
-                            arrayList.add(Long.valueOf(sp6Var.j(i)));
-                        }
-                        iy3 iy3Var = (iy3) l06Var.f2.b;
-                        ArrayList arrayList2 = iy3Var.e;
-                        arrayList2.clear();
-                        arrayList2.addAll(arrayList);
-                        iy3Var.m0();
-                        hy3 hy3Var = iy3Var.f;
-                        if (hy3Var != null) {
-                            hy3Var.a();
-                        }
-                        l06Var.dismiss();
-                        return;
-                    }
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(X);
-                    String G = fj6.G(sp6Var.m(), "AddManyMembersAlertTitle", new Object[0]);
-                    ze zeVar2 = alertDialog$Builder.a;
-                    zeVar2.V = G;
-                    StringBuilder sb = new StringBuilder();
-                    for (int i2 = 0; i2 < sp6Var.m(); i2++) {
-                        k2d b2 = mk7.w1(l06Var.a).b2(Long.valueOf(sp6Var.j(i2)));
-                        if (b2 != null) {
-                            if (sb.length() > 0) {
-                                sb.append(", ");
-                            }
-                            sb.append("**");
-                            sb.append(jx2.m(0, b2.first_name, b2.last_name));
-                            sb.append("**");
-                        }
-                    }
-                    bxb O0 = mk7.w1(l06Var.a).O0(Long.valueOf(j));
-                    if (sp6Var.m() > 5) {
-                        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(nm.X2(fj6.G(sp6Var.m(), "AddManyMembersAlertNamesText", O0.title)));
-                        String format = String.format("%d", Integer.valueOf(sp6Var.m()));
-                        int indexOf = TextUtils.indexOf(spannableStringBuilder, format);
-                        if (indexOf >= 0) {
-                            spannableStringBuilder.setSpan(new s6f(nm.o()), indexOf, format.length() + indexOf, 33);
-                        }
-                        zeVar2.X = spannableStringBuilder;
-                    } else {
-                        zeVar2.X = nm.X2(fj6.a0("AddMembersAlertNamesText", null, 2131754392, sb, O0.title));
-                    }
-                    alertDialog$Builder.j(fj6.M0(2131754479, null), new t15(l06Var, (byte) 18));
-                    alertDialog$Builder.g(fj6.M0(2131752532, null), null);
-                    alertDialog$Builder.o();
-                    return;
-                }
-                return;
+                return String.format("%02d", Integer.valueOf(i));
             case 5:
-                m mVar = (m) obj2;
-                long longValue = ((Long) ((TextView) obj).getTag()).longValue();
-                Long l = mVar.L0;
-                if (l != null && longValue == l.longValue()) {
-                    mVar.q0 = true;
-                    mVar.f[0].setText("");
-                    mVar.q0 = false;
-                    mVar.L0 = 0L;
-                    mVar.Z0();
-                } else {
-                    mVar.f[0].setText(fj6.D0().q(this.c, false, true, true, mVar.G0.invoice.currency));
+                if (i == 0) {
+                    return rf6.M0(2131748137, null);
                 }
-                EditTextBoldCursor editTextBoldCursor = mVar.f[0];
-                editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                Calendar calendar2 = Calendar.getInstance();
+                int i4 = calendar2.get(1);
+                calendar2.add(6, i);
+                long timeInMillis2 = calendar2.getTimeInMillis();
+                if (calendar2.get(1) == i4) {
+                    if (i < 7) {
+                        return rf6.D0().z0().format(timeInMillis2) + ", " + rf6.D0().v0().format(timeInMillis2);
+                    }
+                    return rf6.D0().v0().format(timeInMillis2);
+                }
+                return rf6.D0().x0().format(timeInMillis2);
+            case 6:
+                return String.format("%02d", Integer.valueOf(i));
+            case 7:
+                return String.format("%02d", Integer.valueOf(i));
+            case 8:
+                boolean z = rf6.c0;
+                int i5 = 12;
+                if (z) {
+                    i2 = 24;
+                } else {
+                    i2 = 12;
+                }
+                int i6 = i % i2;
+                if (i % 12 != 0 || z) {
+                    i5 = i6;
+                }
+                String format = String.format("%02d", Integer.valueOf(i5));
+                if (i >= 24) {
+                    return rf6.a0(null, null, 2131752690, format);
+                }
+                return format;
+            case 9:
+                return String.format("%02d", Integer.valueOf(i));
+            case 10:
+            default:
+                return String.format("%02d", Integer.valueOf(i));
+            case 11:
+                if (i == 0) {
+                    return rf6.M0(2131744884, null);
+                }
+                if (i >= 1 && i < 16) {
+                    return rf6.c0(i);
+                }
+                if (i == 16) {
+                    return rf6.c0(30);
+                }
+                if (i == 17) {
+                    return rf6.c0(60);
+                }
+                if (i == 18) {
+                    return rf6.c0(3600);
+                }
+                if (i == 19) {
+                    return rf6.c0(86400);
+                }
+                if (i == 20) {
+                    return rf6.c0(604800);
+                }
+                return "";
+            case 12:
+                return String.valueOf(i);
+            case 13:
+                switch (i) {
+                    case 0:
+                        return rf6.M0(2131748728, null);
+                    case 1:
+                        return rf6.M0(2131750752, null);
+                    case 2:
+                        return rf6.M0(2131748289, null);
+                    case 3:
+                        return rf6.M0(2131754126, null);
+                    case 4:
+                        return rf6.M0(2131748268, null);
+                    case 5:
+                        return rf6.M0(2131748706, null);
+                    case 6:
+                        return rf6.M0(2131748708, null);
+                    case 7:
+                        return rf6.M0(2131753849, null);
+                    case 8:
+                        return rf6.M0(2131745088, null);
+                    case 9:
+                        return rf6.M0(2131747362, null);
+                    case 10:
+                        return rf6.M0(2131747367, null);
+                    default:
+                        return rf6.M0(2131751528, null);
+                }
+            case 14:
+                return String.format("%02d", Integer.valueOf(i));
+            case 15:
+                return String.valueOf(i);
+            case 16:
+                return String.format("%02d", Integer.valueOf(i));
+        }
+    }
+
+    @Override
+    public final void g(x19 x19Var) {
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", "AnalyticsConnector now available.", null);
+        }
+        x19Var.get().getClass();
+        throw new ClassCastException();
+    }
+
+    @Override
+    public final Object k(Object obj) {
+        Integer num = (Integer) obj;
+        switch (this.a) {
+            case 23:
+                return "%s";
+            default:
+                return "%" + (num.intValue() + 1) + "$s";
+        }
+    }
+
+    @Override
+    public final void onFailure(Exception exc) {
+        SmsReceiver.a(exc);
+    }
+
+    @Override
+    public final void onSuccess(Object obj) {
+        Void r1 = (Void) obj;
+        boolean z = n21.a;
+        qe4.b("sms listener registered");
+    }
+
+    @Override
+    public final void q(bf bfVar, int i) {
+        switch (this.a) {
+            case 10:
+                bfVar.dismiss();
                 return;
             default:
-                v4b v4bVar = (v4b) obj2;
-                String str = (String) obj;
-                e R = LaunchActivity.R();
-                if (R != 0) {
-                    ?? obj3 = new Object();
-                    obj3.a = true;
-                    hn9 hn9Var = new hn9(v4bVar.R1, str, this.c, v4bVar.K0);
-                    hn9Var.f = new i1b(v4bVar, (byte) 1);
-                    R.showAsSheet(hn9Var, obj3);
-                    return;
-                }
+                bfVar.dismiss();
                 return;
         }
+    }
+
+    public uh(byte b) {
+        this.a = b;
+    }
+
+    @Override
+    public final void f(vv7 vv7Var, int i) {
     }
 }

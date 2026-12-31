@@ -1,62 +1,27 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.RandomAccess;
-public final class fz4 extends AbstractList implements RandomAccess {
-    public final py4[] a;
-    public final nk4 b;
+import android.graphics.drawable.ColorDrawable;
+import android.view.View;
+public final class fz4 extends ad3 {
+    public final ColorDrawable F;
 
-    public fz4(py4[] py4VarArr, nk4 nk4Var) {
-        this.a = py4VarArr;
-        this.b = nk4Var;
+    public fz4(nz4 nz4Var) {
+        this.F = new ColorDrawable(nz4Var.z1);
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) >= 0) {
-            return true;
+    public final boolean r(rc9 rc9Var, n59 n59Var, int i, int i2, int i3, int i4) {
+        View view = rc9Var.a;
+        if (view instanceof lz4) {
+            view.setBackground(this.F);
+            view.setTranslationZ(Math.abs(i4 - i2) / pm.M(44.0f));
         }
-        return false;
+        return super.r(rc9Var, n59Var, i, i2, i3, i4);
     }
 
     @Override
-    public final Object get(int i) {
-        return this.b.I1(this.a[i]);
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        py4 py4Var;
-        if (obj instanceof bw6) {
-            py4Var = this.b.a2((bw6) obj);
-        } else {
-            py4Var = null;
-        }
-        if (py4Var != null) {
-            b23 b23Var = py4.k;
-            py4[] py4VarArr = this.a;
-            int binarySearch = Arrays.binarySearch(py4VarArr, py4Var, b23Var);
-            if (binarySearch >= 0 && py4VarArr[binarySearch] == py4Var) {
-                return binarySearch;
-            }
-            for (int i = 0; i < py4VarArr.length; i++) {
-                if (py4VarArr[i].a == py4Var.a) {
-                    return i;
-                }
-            }
-            return -1;
-        }
-        return -1;
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        return indexOf(obj);
-    }
-
-    @Override
-    public final int size() {
-        return this.a.length;
+    public final void x(rc9 rc9Var) {
+        rc9Var.a.setTranslationZ(0.0f);
+        rc9Var.a.setBackground(null);
     }
 }

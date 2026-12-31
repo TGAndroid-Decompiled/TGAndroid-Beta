@@ -1,123 +1,47 @@
 package defpackage;
 
-import android.util.Log;
-import com.google.android.gms.cast.MediaError;
-import com.google.android.gms.cast.MediaInfo;
-public final class fj2 extends rj9 {
-    public final sj9 a;
-    public final bka b;
-    public final df1 c;
-    public lj2 d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
+import android.app.Activity;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class fj2 extends FrameLayout {
+    public final View a;
+    public final TextView b;
 
-    public fj2(df1 df1Var, bka bkaVar, sj9 sj9Var) {
-        this.c = df1Var;
-        this.b = bkaVar;
-        this.a = sj9Var;
+    public fj2(Activity activity) {
+        super(activity);
+        View view = new View(activity);
+        this.a = view;
+        int M = pm.M(4.0f);
+        int i = ave.xi;
+        int v0 = ave.v0(null, i, false);
+        int i2 = ave.zi;
+        int v02 = ave.v0(null, i2, false);
+        Drawable h0 = ave.h0(M, M, M, M, v0, v02, v02);
+        xve M2 = bwe.M(i);
+        xve M3 = bwe.M(i2);
+        view.setBackground(h0);
+        bwe.j(view, h0, M2, M3, null);
+        addView(view, g2i.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+        TextView textView = new TextView(activity);
+        this.b = textView;
+        textView.setLines(1);
+        textView.setSingleLine(true);
+        textView.setGravity(1);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity(17);
+        of4.x(textView, ave.Bi, null, 1, 14.0f);
+        addView(textView, g2i.e(-2, -2, 17));
     }
 
     @Override
-    public final void a() {
-        Log.d("CAST_CLIENT", "onAdBreakStatusUpdated " + this.c.a());
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(80.0f), 1073741824));
     }
 
-    @Override
-    public final void b(MediaError mediaError) {
-        int i;
-        StringBuilder sb = new StringBuilder("onMediaError ");
-        sb.append(this.c.a());
-        sb.append(" ");
-        Integer num = mediaError.c;
-        sb.append(num);
-        sb.append(" ");
-        sb.append(mediaError.b);
-        Log.d("CAST_CLIENT", sb.toString());
-        if (num != null) {
-            i = num.intValue();
-        } else {
-            i = -1;
-        }
-        this.e = i;
-    }
-
-    @Override
-    public final void c() {
-        Log.d("CAST_CLIENT", "onMetadataUpdated " + this.c.a());
-    }
-
-    @Override
-    public final void d() {
-        Log.d("CAST_CLIENT", "onPreloadStatusUpdated " + this.c.a());
-    }
-
-    @Override
-    public final void e() {
-        Log.d("CAST_CLIENT", "onQueueStatusUpdated " + this.c.a());
-    }
-
-    @Override
-    public final void f() {
-        Log.d("CAST_CLIENT", "onSendingRemoteMediaRequest " + this.c.a());
-    }
-
-    @Override
-    public final void g() {
-        Log.d("CAST_CLIENT", "onStatusUpdated " + this.c.a());
-        int b = this.a.b();
-        if (b != this.f) {
-            Log.d("CAST_CLIENT", "idleReason " + b);
-            this.f = b;
-            if (b == 2) {
-                this.b.b(true);
-            } else if (b == 4) {
-                int i = this.e;
-                if (i == 104) {
-                    q(true);
-                } else if (i == 102) {
-                    q(false);
-                }
-            }
-        }
-    }
-
-    public final void p() {
-        kj2 kj2Var;
-        this.e = -1;
-        if (this.d == null) {
-            this.d = null;
-            return;
-        }
-        String h = ij2.h();
-        if (this.g < this.d.a.size()) {
-            kj2Var = this.d.b(this.g);
-        } else {
-            kj2Var = ij2.l;
-        }
-        z07 z07Var = new z07(new MediaInfo(ij2.i(h, kj2Var.d).concat("?index=" + this.g + "&attempt=" + this.h), 1, kj2Var.a, kj2Var.b, -1L, null, null, null, null, null, null, null, -1L, null, null, null, null), null, Boolean.TRUE, -1L, 1.0d, null, null, null, null, null, null, 0L);
-        ryh.e("Must be called from the main thread.");
-        sj9 sj9Var = this.a;
-        if (!sj9Var.w()) {
-            sj9.t();
-        } else {
-            sj9.x(new rfg(sj9Var, z07Var, (byte) 1));
-        }
-    }
-
-    public final void q(boolean z) {
-        if (z) {
-            this.g++;
-        } else {
-            int i = this.h + 1;
-            this.h = i;
-            if (i > 3) {
-                this.h = 0;
-                this.g++;
-            }
-        }
-        Log.e("CAST_CLIENT", "next attempt " + this.e + " " + this.g + " " + this.h);
-        p();
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

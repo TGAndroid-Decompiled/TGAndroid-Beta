@@ -1,17 +1,12 @@
 package defpackage;
-public final class mhh implements s08 {
-    public static final mhh a = new Object();
+public final class mhh {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-    static {
-        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public mhh(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 }

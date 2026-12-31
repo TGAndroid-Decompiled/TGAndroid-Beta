@@ -1,34 +1,101 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class fk5 extends bh9 {
-    public final Context c;
-    public final ik5 d;
+import android.net.Uri;
+import android.os.Handler;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+public final class fk5 {
+    public final id1 a;
+    public final b93 b;
+    public final fb3 c;
+    public final vr5 d;
+    public final vr5 e;
+    public final vr5 f;
+    public final vr5 g;
+    public final HashSet h;
+    public final HashSet i;
+    public final zjb j;
+    public boolean k;
+    public String l;
+    public vr5 m;
 
-    public fk5(ik5 ik5Var, Context context) {
-        this.d = ik5Var;
-        this.c = context;
+    public fk5(tq9 tq9Var, oc3 oc3Var, b93 b93Var, fb3 fb3Var) {
+        this.a = new id1(new dz4(tq9Var, (byte) 15));
+        this.b = b93Var;
+        this.c = fb3Var;
+        vr5 c = oc3Var.c(0);
+        c.getClass();
+        this.d = c;
+        vr5 c2 = oc3Var.c(1);
+        c2.getClass();
+        this.e = c2;
+        vr5 c3 = oc3Var.c(2);
+        c3.getClass();
+        this.f = c3;
+        vr5 c4 = oc3Var.c(3);
+        c4.getClass();
+        this.g = c4;
+        a7i.q(!c.isEmpty());
+        bl5 bl5Var = (bl5) c.get(0);
+        bl5Var.getClass();
+        this.h = new HashSet(bl5Var.a());
+        this.i = new HashSet();
+        this.j = new zjb(new Handler(pjf.B(), null));
+        this.l = ((bl5) c.get(0)).d;
     }
 
-    @Override
-    public final void A(ci9 ci9Var) {
-        View view = ci9Var.a;
-        if (view instanceof fr6) {
-            ((fr6) view).a();
+    public static Uri.Builder b(Uri uri, b5b b5bVar) {
+        Uri.Builder clearQuery = uri.buildUpon().clearQuery();
+        String str = b5bVar.a;
+        if (str != null) {
+            clearQuery.authority(str);
+        }
+        TreeMap treeMap = new TreeMap();
+        for (String str2 : uri.getQueryParameterNames()) {
+            String queryParameter = uri.getQueryParameter(str2);
+            queryParameter.getClass();
+            treeMap.put(str2, queryParameter);
+        }
+        treeMap.putAll(b5bVar.b);
+        for (Map.Entry entry : treeMap.entrySet()) {
+            clearQuery.appendQueryParameter((String) entry.getKey(), (String) entry.getValue());
+        }
+        return clearQuery;
+    }
+
+    public static void d(a5b a5bVar, List list, tr5 tr5Var, tr5 tr5Var2) {
+        Uri build;
+        b5b b5bVar = a5bVar.c;
+        zr5 zr5Var = b5bVar.d;
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            bl5 bl5Var = (bl5) it.next();
+            Uri uri = (Uri) bl5Var.b.get(a5bVar.a);
+            String str = bl5Var.a.b;
+            uri.getClass();
+            if (zr5Var.containsKey(str)) {
+                build = (Uri) zr5Var.get(str);
+                build.getClass();
+            } else {
+                build = b(uri, b5bVar).build();
+            }
+            if (build != null) {
+                tr5Var.c(build);
+                tr5Var2.c(uri);
+            }
         }
     }
 
-    @Override
-    public final boolean D(ci9 ci9Var) {
-        View view = ci9Var.a;
-        if (!(view instanceof fr6) || !this.d.Y1.contains(Long.valueOf(((fr6) view).getUserId()))) {
-            int i = ci9Var.f;
-            if (i == 0 || i == 1) {
+    public final boolean a(long j) {
+        if (this.k && this.m != null) {
+            String str = this.l;
+            e(j);
+            if (!this.l.equals(str)) {
+                this.i.add(str);
+                this.j.g(new b85(this, str, (byte) 13), j);
                 return true;
             }
             return false;
@@ -36,161 +103,68 @@ public final class fk5 extends bh9 {
         return false;
     }
 
-    @Override
-    public final int b() {
-        return this.d.k2;
-    }
-
-    @Override
-    public final int d(int i) {
-        ik5 ik5Var = this.d;
-        if (i < ik5Var.d2 || i >= ik5Var.e2) {
-            if (i < ik5Var.g2 || i >= ik5Var.h2) {
-                if (i == ik5Var.b2) {
-                    return 1;
-                }
-                if (i != ik5Var.i2 && i != ik5Var.f2) {
-                    if (i == 0) {
-                        return 3;
-                    }
-                    if (i == ik5Var.c2) {
-                        return 4;
-                    }
-                    if (i == ik5Var.j2) {
-                        return 5;
-                    }
-                    return 0;
-                }
-                return 2;
-            }
-            return 0;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void t(ci9 ci9Var, int i) {
-        TLObject tLObject;
-        int i2;
-        long j;
-        ik5 ik5Var = this.d;
-        ArrayList arrayList = ik5Var.Q1;
-        int i3 = ci9Var.f;
-        View view = ci9Var.a;
-        boolean z = false;
-        if (i3 != 0) {
-            if (i3 != 1) {
-                if (i3 == 2) {
-                    kd5 kd5Var = (kd5) view;
-                    if (i == ik5Var.i2) {
-                        kd5Var.setText(fj6.M0(2131752265, null));
-                        return;
-                    } else if (i == ik5Var.f2) {
-                        if (ik5Var.a2) {
-                            kd5Var.setText(fj6.M0(2131742136, null));
-                            return;
-                        } else {
-                            kd5Var.setText(fj6.M0(2131749098, null));
-                            return;
-                        }
-                    } else {
-                        return;
-                    }
-                }
-                return;
-            }
-            br6 br6Var = (br6) view;
-            if (i == ik5Var.b2) {
-                if ((!ik5Var.V1 || ik5Var.W1) && ik5Var.i2 == -1 && !arrayList.isEmpty()) {
-                    z = true;
-                }
-                br6Var.b(2131232218, 7, fj6.M0(2131742800, null), z);
-                return;
-            }
-            return;
-        }
-        fr6 fr6Var = (fr6) view;
-        fr6Var.setTag(Integer.valueOf(i));
-        int i4 = ik5Var.d2;
-        if (i >= i4 && i < ik5Var.e2) {
-            tLObject = (TLObject) arrayList.get(i - i4);
+    public final void c(long j) {
+        boolean z;
+        Uri uri;
+        String str = this.l;
+        oc3 oc3Var = (oc3) this.b.a;
+        int i = (j > (-9223372036854775807L) ? 1 : (j == (-9223372036854775807L) ? 0 : -1));
+        if (i == 0 && oc3Var.M == null) {
+            z = true;
         } else {
-            int i5 = ik5Var.g2;
-            if (i >= i5 && i < ik5Var.h2) {
-                tLObject = (TLObject) ik5Var.R1.get(i - i5);
+            z = false;
+        }
+        for (nc3 nc3Var : oc3Var.d.values()) {
+            if (i != 0) {
+                uri = nc3Var.a.b();
             } else {
-                tLObject = null;
+                uri = null;
             }
-        }
-        if (i < ik5Var.d2 || i >= (i2 = ik5Var.e2)) {
-            i2 = ik5Var.h2;
-        }
-        if (tLObject instanceof zzb) {
-            j = ((zzb) tLObject).user_id;
-        } else if (tLObject instanceof k2d) {
-            j = ((k2d) tLObject).id;
-        } else if (tLObject instanceof TLRPC.ChannelParticipant) {
-            j = dc7.G1(((TLRPC.ChannelParticipant) tLObject).peer);
-        } else {
-            j = ((TLRPC.ChatParticipant) tLObject).user_id;
-        }
-        k2d b2 = mk7.w1(ik5Var.a).b2(Long.valueOf(j));
-        if (b2 != null) {
-            fr6Var.setCustomImageVisible(ik5Var.Y1.contains(Long.valueOf(b2.id)));
-            if (i != i2 - 1) {
-                z = true;
+            if (uri == null) {
+                nc3Var.f(str, z);
+            } else {
+                nc3Var.a(j, uri, str);
             }
-            fr6Var.c(b2, null, null, z);
         }
     }
 
-    @Override
-    public final ci9 x(ViewGroup viewGroup, int i) {
-        fr6 fr6Var;
-        if (i != 0) {
-            Context context = this.c;
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        if (i != 5) {
-                            fr6Var = new View(context);
-                        } else {
-                            ?? lp4Var = new lp4(context, null);
-                            lp4Var.setViewType(6);
-                            lp4Var.setIsSingleCell(true);
-                            lp4Var.e(yle.Og, yle.Ah, yle.Sg);
-                            fr6Var = lp4Var;
-                        }
-                    } else {
-                        ?? view = new View(context);
-                        view.setLayoutParams(new oh9(-1, nm.M(56.0f)));
-                        fr6Var = view;
-                    }
-                } else {
-                    ?? kd5Var = new kd5(context, null);
-                    ane.h(yle.Sg, null, kd5Var);
-                    kd5Var.setTextColor(yle.zh);
-                    fr6Var = kd5Var;
-                }
-            } else {
-                ?? br6Var = new br6(context, null);
-                int i2 = yle.Yg;
-                br6Var.a(i2, i2);
-                br6Var.setDividerColor(yle.Pg);
-                fr6Var = br6Var;
+    public final void e(long j) {
+        String str = this.l;
+        mp4 listIterator = this.m.listIterator(0);
+        while (true) {
+            if (!listIterator.hasNext()) {
+                break;
             }
-        } else {
-            fr6 fr6Var2 = new fr6(6, 2, null, this.c, false);
-            fr6Var2.setCustomRightImage(2131232207);
-            fr6Var2.setNameColor(yle.v0(null, yle.Wg, false));
-            int v0 = yle.v0(null, yle.Ug, false);
-            int v02 = yle.v0(null, yle.Yg, false);
-            fr6Var2.S = true;
-            fr6Var2.L = v0;
-            fr6Var2.M = v02;
-            fr6Var2.setDividerColor(yle.Pg);
-            fr6Var = fr6Var2;
+            String str2 = (String) listIterator.next();
+            if (j == -9223372036854775807L || !str2.equals(str)) {
+                if (this.h.contains(str2) && !this.i.contains(str2)) {
+                    this.l = str2;
+                    break;
+                }
+            }
         }
-        return new ci9(fr6Var);
+        if (!this.l.equals(str)) {
+            c(j);
+        }
+    }
+
+    public final void f() {
+        id1 id1Var = this.a;
+        f17 f17Var = (f17) id1Var.j;
+        if (f17Var != null) {
+            f17Var.f0(null);
+            id1Var.j = null;
+        }
+        zjb zjbVar = (zjb) id1Var.i;
+        if (zjbVar != null) {
+            zjbVar.h();
+            id1Var.i = null;
+        }
+        id1Var.f = null;
+        id1Var.h = null;
+        id1Var.g = null;
+        id1Var.b = false;
+        this.j.h();
+        this.k = false;
     }
 }

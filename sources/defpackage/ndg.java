@@ -1,76 +1,30 @@
 package defpackage;
 
-import java.util.Map;
-public final class ndg extends n3 {
-    public final Object b;
-    public int c;
-    public final ir2 d;
-
-    public ndg(ir2 ir2Var, int i) {
-        super((byte) 2, false);
-        this.d = ir2Var;
-        Object[] objArr = ir2Var.d;
-        objArr.getClass();
-        this.b = objArr[i];
-        this.c = i;
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public abstract class ndg extends Binder implements IInterface {
+    public ndg(String str) {
+        attachInterface(this, str);
     }
 
-    public final void a() {
-        int i = this.c;
-        Object obj = this.b;
-        ir2 ir2Var = this.d;
-        if (i != -1 && i < ir2Var.size()) {
-            int i2 = this.c;
-            Object[] objArr = ir2Var.d;
-            objArr.getClass();
-            if (x8i.a(obj, objArr[i2])) {
-                return;
+    public abstract boolean a(int i, Parcel parcel, Parcel parcel2, int i2);
+
+    @Override
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i > 16777215) {
+            if (super.onTransact(i, parcel, parcel2, i2)) {
+                return true;
             }
+        } else {
+            parcel.enforceInterface(getInterfaceDescriptor());
         }
-        Object obj2 = ir2.x;
-        this.c = ir2Var.s(obj);
+        return a(i, parcel, parcel2, i2);
     }
 
     @Override
-    public final Object getKey() {
-        return this.b;
-    }
-
-    @Override
-    public final Object getValue() {
-        ir2 ir2Var = this.d;
-        Map m = ir2Var.m();
-        if (m != null) {
-            return m.get(this.b);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            return null;
-        }
-        Object[] objArr = ir2Var.e;
-        objArr.getClass();
-        return objArr[i];
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        ir2 ir2Var = this.d;
-        Map m = ir2Var.m();
-        Object obj2 = this.b;
-        if (m != null) {
-            return m.put(obj2, obj);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            ir2Var.put(obj2, obj);
-            return null;
-        }
-        Object[] objArr = ir2Var.e;
-        objArr.getClass();
-        Object obj3 = objArr[i];
-        objArr[i] = obj;
-        return obj3;
+    public final IBinder asBinder() {
+        return this;
     }
 }

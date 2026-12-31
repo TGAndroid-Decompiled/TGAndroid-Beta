@@ -1,48 +1,39 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.Components.FragmentContextView;
-public final class ns1 extends FragmentContextView {
-    public final byte a1;
-    public final yv1 b1;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+public final class ns1 implements b99 {
+    public final wu1 a;
 
-    public ns1(yv1 yv1Var, Context context, yv1 yv1Var2, ule uleVar, byte b) {
-        super(context, yv1Var2, null, true, uleVar);
-        this.a1 = b;
-        switch (b) {
-            case 1:
-                this.b1 = yv1Var;
-                super(context, yv1Var2, null, false, uleVar);
-                return;
-            default:
-                this.b1 = yv1Var;
-                return;
-        }
+    public ns1(wu1 wu1Var) {
+        this.a = wu1Var;
     }
 
     @Override
-    public final void setVisibility(int i) {
-        byte b = this.a1;
-        boolean z = false;
-        yv1 yv1Var = this.b1;
-        switch (b) {
-            case 0:
-                b12 b12Var = yv1Var.f1;
-                FrameLayout frameLayout = yv1Var.t2;
-                if (i == 0) {
-                    z = true;
-                }
-                b12Var.j(frameLayout, z, true);
-                return;
-            default:
-                b12 b12Var2 = yv1Var.f1;
-                FrameLayout frameLayout2 = yv1Var.r2;
-                if (i == 0) {
-                    z = true;
-                }
-                b12Var2.j(frameLayout2, z, true);
-                return;
-        }
+    public final boolean C0() {
+        return false;
+    }
+
+    @Override
+    public final boolean O1() {
+        return false;
+    }
+
+    @Override
+    public final void o0(android.view.View r23, defpackage.p99 r24, boolean r25, boolean r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ns1.o0(android.view.View, p99, boolean, boolean):void");
+    }
+
+    @Override
+    public final boolean p0() {
+        return true;
+    }
+
+    @Override
+    public final void p1() {
+    }
+
+    @Override
+    public final void o1(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

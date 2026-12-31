@@ -1,42 +1,58 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class av1 implements vm7 {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import android.content.Context;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class av1 extends FrameLayout {
+    public final wue a;
+    public zu1 b;
+    public my2 c;
+    public boolean d;
 
-    public av1(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public av1(Context context, wue wueVar) {
+        super(context);
+        this.a = wueVar;
+    }
+
+    public final void a(int i, boolean z) {
+        if (this.c == null) {
+            my2 my2Var = new my2(getContext(), this.a);
+            this.c = my2Var;
+            my2Var.setReverse(this.d);
+            addView(this.c, g2i.e(-1, 28, 48));
+        }
+        this.c.a.c(i, z);
+    }
+
+    public final void b(boolean z, boolean z2) {
+        super.setEnabled(z);
+        this.b.e(z, z2);
+    }
+
+    public final void c(boolean z, boolean z2) {
+        zu1 zu1Var = this.b;
+        if (zu1Var.d == null) {
+            if (!z) {
+                return;
+            }
+            mi2 mi2Var = new mi2(pm.M(18.0f), pm.M(1.7f), -9079435);
+            zu1Var.e = mi2Var;
+            mi2Var.f = 90.0f;
+            ImageView imageView = new ImageView(zu1Var.getContext());
+            zu1Var.d = imageView;
+            imageView.setBackground(zu1Var.e);
+            zu1Var.d.setVisibility(8);
+            zu1Var.addView(zu1Var.d, g2i.e(46, 46, 17));
+        }
+        zn0 zn0Var = zu1Var.a;
+        if (!zn0Var.f && zn0Var.e == 0.0f) {
+            zu1Var.e.c = -1L;
+        }
+        zn0Var.a(z, z2);
     }
 
     @Override
-    public final void a(int i) {
-        u41 u41Var;
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.Document document = (TLRPC.Document) obj;
-                yv1 yv1Var = ((kv1) obj2).a;
-                if (i > 0 && yv1Var.getParentActivity() != null && yv1Var.fragmentView != null) {
-                    v41 b0 = v41.b0(yv1Var);
-                    if (dc7.X3(document)) {
-                        u41Var = u41.K;
-                    } else {
-                        u41Var = u41.M;
-                    }
-                    b0.m(u41Var, i, 0, 0, yv1Var.Na).j();
-                    return;
-                }
-                return;
-            default:
-                ((int[]) obj2)[0] = i;
-                ((ce2) obj).run();
-                return;
-        }
+    public void setEnabled(boolean z) {
+        b(z, false);
     }
 }

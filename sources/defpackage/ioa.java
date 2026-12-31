@@ -1,12 +1,10 @@
 package defpackage;
+public final class ioa {
+    public final long a;
+    public final g6c b;
 
-import org.telegram.tgnet.TLObject;
-public final class ioa extends q5a {
-    @Override
-    public final boolean d(TLObject tLObject) {
-        if ((tLObject instanceof bxb) && !qe2.B((bxb) tLObject)) {
-            return false;
-        }
-        return true;
+    public ioa(long j, g6c g6cVar) {
+        this.a = j;
+        this.b = g6cVar;
     }
 }

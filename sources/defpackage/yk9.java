@@ -1,109 +1,112 @@
 package defpackage;
 
-import android.content.Context;
-import android.opengl.GLES20;
-import java.io.IOException;
-import java.util.ArrayDeque;
-public final class yk9 extends ei0 {
-    public final fg0 h;
-    public final ype[] i;
-    public int j;
+import android.graphics.ColorFilter;
+import android.graphics.Outline;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class yk9 extends Drawable implements Drawable.Callback {
+    public final Drawable a;
+    public final Paint b;
+    private final Path c;
+    public final RectF d;
+    public final Outline e;
+    public boolean f;
+    public final boolean h;
+    public boolean n;
 
-    public yk9(Context context, boolean z) {
-        super(2, z);
-        try {
-            fg0 fg0Var = new fg0(context, 2131624343, 2131624038);
-            this.h = fg0Var;
-            float[] g = agg.g();
-            fg0Var.h("uTexTransformationMatrix", g);
-            fg0Var.h("uTransformationMatrix", g);
-            fg0Var.h("uRgbMatrix", g);
-            fg0Var.f("aFramePosition", agg.r());
-            this.i = new ype[2];
-        } catch (IOException | p55 e) {
-            throw hef.a(e, -9223372036854775807L);
-        }
+    public yk9(Drawable drawable) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new Path();
+        this.d = new RectF();
+        this.e = new Outline();
+        this.f = true;
+        this.a = drawable;
+        drawable.setCallback(this);
+        paint.setColor(0);
+        this.h = true;
+        a(ave.I.o());
     }
 
-    @Override
-    public final void c(g55 g55Var, n55 n55Var, long j) {
-        boolean z;
-        n55 n55Var2;
-        if (this.j < 2) {
-            z = true;
+    public final void a(boolean z) {
+        float f;
+        this.n = z;
+        float M = pm.M(12.0f);
+        float M2 = pm.M(4.0f);
+        if (z) {
+            f = 0.3f;
         } else {
-            z = false;
+            f = 0.1f;
         }
-        wyh.q(z);
-        super.c(g55Var, n55Var, j);
-        int i = this.j;
-        this.j = i + 1;
-        ArrayDeque arrayDeque = this.a.b;
-        if (arrayDeque.isEmpty()) {
-            n55Var2 = null;
-        } else {
-            n55Var2 = (n55) arrayDeque.getLast();
-        }
-        n55Var2.getClass();
-        this.i[i] = new ype(n55Var2, j);
+        this.b.setShadowLayer(M, 0.0f, M2, ave.q1(f, -16777216));
     }
 
     @Override
-    public final void flush() {
-        this.j = 0;
-        super.flush();
+    public final void draw(android.graphics.Canvas r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yk9.draw(android.graphics.Canvas):void");
     }
 
     @Override
-    public final void h(int i, long j) {
-        fg0 fg0Var = this.h;
-        try {
-            GLES20.glUseProgram(fg0Var.a);
-            agg.d();
-            fg0Var.j(i, 0, "uTexSampler");
-            fg0Var.b();
-            GLES20.glDrawArrays(5, 0, 4);
-        } catch (p55 e) {
-            throw hef.a(e, -9223372036854775807L);
-        }
-    }
-
-    public final void j(long j) {
-        int i = this.j;
-        if (i >= 2) {
-            ype[] ypeVarArr = this.i;
-            ype ypeVar = ypeVarArr[1];
-            if (j >= ypeVar.b) {
-                ype ypeVar2 = ypeVarArr[0];
-                ypeVarArr[0] = ypeVar;
-                this.j = i - 1;
-                super.d(ypeVar2.a);
-            }
-        }
-    }
-
-    public final void k() {
-        for (int i = 0; i < this.j; i++) {
-            super.d(this.i[i].a);
-        }
-        this.j = 0;
+    public final int getOpacity() {
+        return -3;
     }
 
     @Override
-    public final void release() {
-        try {
-            this.a.b();
-            try {
-                this.h.c();
-            } catch (p55 e) {
-                throw new hef(e);
-            }
-        } catch (p55 e2) {
-            throw new hef(e2);
-        }
+    public final void invalidateDrawable(Drawable drawable) {
+        invalidateSelf();
     }
 
     @Override
-    public final void d(n55 n55Var) {
+    public final boolean isStateful() {
+        return this.a.isStateful();
+    }
+
+    @Override
+    public final void jumpToCurrentState() {
+        this.a.jumpToCurrentState();
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        this.a.setBounds(rect);
+        this.f = true;
+    }
+
+    @Override
+    public final boolean onStateChange(int[] iArr) {
+        return this.a.setState(iArr);
+    }
+
+    @Override
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        scheduleSelf(runnable, j);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+    }
+
+    @Override
+    public final void setHotspot(float f, float f2) {
+        this.a.setHotspot(f, f2);
+    }
+
+    @Override
+    public final void setHotspotBounds(int i, int i2, int i3, int i4) {
+        this.a.setHotspotBounds(i, i2, i3, i4);
+    }
+
+    @Override
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        unscheduleSelf(runnable);
     }
 }

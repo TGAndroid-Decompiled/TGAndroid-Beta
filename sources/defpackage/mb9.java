@@ -1,128 +1,198 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import org.telegram.messenger.ImageReceiver;
-public final class mb9 implements ValueAnimator.AnimatorUpdateListener {
-    public final pb9 a;
-    public final pd2 b;
-    public final ImageReceiver c;
-    public final long d;
-    public zm0 e;
-    public zm0 f;
-    public Paint g;
-    public final StaticLayout h;
-    public float i;
-    public float j;
-    public ValueAnimator k;
-    public float l;
-    public boolean m;
-    public ValueAnimator n;
-    public float o;
-    public boolean p;
+import android.util.SparseIntArray;
+import android.view.View;
+import j$.util.Objects;
+import java.util.ArrayList;
+public abstract class mb9 extends za9 {
+    public SparseIntArray c;
+    public SparseIntArray d;
+    public SparseIntArray e;
+    public int f;
+    public int h;
+    public final ArrayList n = new ArrayList();
 
-    public mb9(pb9 pb9Var, long j) {
-        ImageReceiver imageReceiver;
-        String str;
-        String str2;
-        sd0 sd0Var = new sd0((ule) null);
-        int i = t9f.w0;
-        this.l = 1.0f;
-        this.m = true;
-        this.o = 0.0f;
-        this.p = false;
-        ImageReceiver imageReceiver2 = new ImageReceiver(pb9Var.a);
-        this.c = imageReceiver2;
-        this.a = pb9Var;
-        pd2 pd2Var = pb9Var.H;
-        this.b = pd2Var;
-        this.d = j;
-        sd0Var.p = 1.0f;
-        if (gj3.D(j)) {
-            k2d b2 = mk7.w1(i).b2(Long.valueOf(j));
-            sd0Var.p(b2);
-            if (faf.D(b2)) {
-                str2 = fj6.M0(2131745430, null);
-                sd0Var.f(1);
-                sd0Var.p = 0.75f;
-                imageReceiver = imageReceiver2;
-                imageReceiver.X(null, null, null, null, sd0Var, 0L, null, b2, 0);
-                imageReceiver.o0(nm.M(21.0f));
-                imageReceiver.g0(0.0f, 0.0f, nm.M(42.0f), nm.M(42.0f));
-                Paint j2 = pd2Var.j2("paintChatActionText");
-                if (str2 == null && j2 != null) {
-                    int M = nm.M(48.0f);
-                    TextPaint textPaint = new TextPaint(j2);
-                    CharSequence ellipsize = TextUtils.ellipsize(str2, textPaint, nm.q.x - M, TextUtils.TruncateAt.END);
-                    this.h = new StaticLayout(ellipsize, textPaint, (int) Math.ceil(textPaint.measureText(ellipsize, 0, ellipsize.length())), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                    return;
-                }
-            }
-            imageReceiver = imageReceiver2;
-            str = b2 != null ? jx2.m(0, b2.first_name, b2.last_name) : "";
-            imageReceiver.S(b2, sd0Var, null);
-        } else {
-            imageReceiver = imageReceiver2;
-            bxb O0 = mk7.w1(i).O0(Long.valueOf(-j));
-            str = O0 != null ? O0.title : "";
-            sd0Var.o(O0);
-            imageReceiver.S(O0, sd0Var, null);
-        }
-        str2 = str;
-        imageReceiver.o0(nm.M(21.0f));
-        imageReceiver.g0(0.0f, 0.0f, nm.M(42.0f), nm.M(42.0f));
-        Paint j22 = pd2Var.j2("paintChatActionText");
-        if (str2 == null) {
-        }
-    }
-
-    public static float b(float f, float f2, float f3, float f4) {
-        float f5 = f2 / 2.0f;
-        float f6 = f - f5;
-        float f7 = f + f5;
-        float f8 = f4 - f3;
-        if (f2 > f8) {
-            float f9 = (f3 + f4) / 2.0f;
-            float f10 = f2 - f8;
-            float max = Math.max(0.0f, f3 - f6);
-            float max2 = Math.max(0.0f, f7 - f4);
-            float f11 = max + max2;
-            if (f11 < 0.1f) {
-                return f9;
-            }
-            return h50.B(f10, 2.0f, (max - max2) / f11, f9);
-        } else if (f6 < f3) {
-            return f3 + f5;
-        } else {
-            if (f7 > f4) {
-                return f4 - f5;
-            }
-            return f;
-        }
-    }
-
-    public final void a(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.save();
-        canvas.translate(f - f3, f2 - f3);
-        canvas.scale(f3 / nm.M(21.0f), f3 / nm.M(21.0f));
-        ImageReceiver imageReceiver = this.c;
-        imageReceiver.setAlpha(((this.l * 0.25f) + 0.75f) * f4);
-        imageReceiver.g(canvas);
-        canvas.restore();
+    public mb9() {
+        L();
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        if (valueAnimator == this.n) {
-            this.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        } else if (valueAnimator == this.k) {
-            this.l = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+    public final boolean D(rc9 rc9Var) {
+        int b = rc9Var.b();
+        return V(S(b), Q(b), rc9Var);
+    }
+
+    public final void L() {
+        SparseIntArray sparseIntArray = this.d;
+        if (sparseIntArray == null) {
+            this.d = new SparseIntArray();
+            this.c = new SparseIntArray();
+            this.e = new SparseIntArray();
+        } else {
+            sparseIntArray.clear();
+            this.c.clear();
+            this.e.clear();
         }
-        this.a.invalidateSelf();
+        this.h = -1;
+        this.f = -1;
+    }
+
+    public abstract int M(int i);
+
+    public int N(int i, int i2) {
+        return Objects.hash(Integer.valueOf((-49612) * i), O(i, i2));
+    }
+
+    public Object O(int i, int i2) {
+        return null;
+    }
+
+    public int P(int i, int i2) {
+        if (i == 0) {
+            return 1;
+        }
+        if (i == 2) {
+            return 2;
+        }
+        return 0;
+    }
+
+    public final int Q(int i) {
+        int i2 = this.c.get(i, Integer.MAX_VALUE);
+        if (i2 != Integer.MAX_VALUE) {
+            return i2;
+        }
+        int i3 = this.f;
+        if (i3 < 0) {
+            i3 = R();
+            this.f = i3;
+        }
+        int i4 = 0;
+        int i5 = 0;
+        while (i4 < i3) {
+            int U = U(i4) + i5;
+            if (i >= i5 && i < U) {
+                int i6 = i - i5;
+                this.c.put(i, i6);
+                return i6;
+            }
+            i4++;
+            i5 = U;
+        }
+        return -1;
+    }
+
+    public int R() {
+        return 3;
+    }
+
+    public final int S(int i) {
+        int i2 = this.d.get(i, Integer.MAX_VALUE);
+        if (i2 != Integer.MAX_VALUE) {
+            return i2;
+        }
+        int i3 = this.f;
+        if (i3 < 0) {
+            i3 = R();
+            this.f = i3;
+        }
+        int i4 = 0;
+        int i5 = 0;
+        while (i4 < i3) {
+            int U = U(i4) + i5;
+            if (i >= i5 && i < U) {
+                this.d.put(i, i4);
+                return i4;
+            }
+            i4++;
+            i5 = U;
+        }
+        return -1;
+    }
+
+    public View T(int i, View view) {
+        return null;
+    }
+
+    public final int U(int i) {
+        int i2 = this.e.get(i, Integer.MAX_VALUE);
+        if (i2 != Integer.MAX_VALUE) {
+            return i2;
+        }
+        int M = M(i);
+        this.e.put(i, M);
+        return M;
+    }
+
+    public boolean V(int i, int i2, rc9 rc9Var) {
+        int i3 = rc9Var.f;
+        if (i3 == 1 || i3 == 4) {
+            return true;
+        }
+        return false;
+    }
+
+    public abstract void W(int i, int i2, rc9 rc9Var);
+
+    public final void X(boolean z) {
+        ArrayList arrayList = this.n;
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        L();
+        arrayList.clear();
+        int i = this.f;
+        if (i < 0) {
+            i = R();
+            this.f = i;
+        }
+        for (int i2 = 0; i2 < i; i2++) {
+            int U = U(i2);
+            for (int i3 = 0; i3 < U; i3++) {
+                arrayList.add(Integer.valueOf(N(i2, i3)));
+            }
+        }
+        if (z) {
+            f48.a(new p52(this, arrayList2, (byte) 4), true).c(this);
+        } else {
+            super.f();
+        }
+    }
+
+    @Override
+    public final int b() {
+        int i = this.h;
+        if (i >= 0) {
+            return i;
+        }
+        int i2 = 0;
+        this.h = 0;
+        int i3 = this.f;
+        if (i3 < 0) {
+            i3 = R();
+            this.f = i3;
+        }
+        while (true) {
+            int i4 = this.h;
+            if (i2 < i3) {
+                this.h = U(i2) + i4;
+                i2++;
+            } else {
+                return i4;
+            }
+        }
+    }
+
+    @Override
+    public final int d(int i) {
+        return P(S(i), Q(i));
+    }
+
+    @Override
+    public void f() {
+        X(false);
+    }
+
+    @Override
+    public final void t(rc9 rc9Var, int i) {
+        W(S(i), Q(i), rc9Var);
     }
 }

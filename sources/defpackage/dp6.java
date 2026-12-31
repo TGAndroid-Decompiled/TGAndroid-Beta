@@ -1,15 +1,13 @@
 package defpackage;
-public final class dp6 implements pbf {
-    public final byte a;
-    public final ax7 b;
 
-    public dp6(ax7 ax7Var, byte b) {
-        this.a = b;
-        this.b = ax7Var;
-    }
+import java.util.ArrayList;
+public final class dp6 {
+    public final sl5 a;
+    public final int b;
+    public final ArrayList c = new ArrayList();
 
-    @Override
-    public final void a(java.lang.Object r18, java.lang.Object r19, java.lang.Object r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dp6.a(java.lang.Object, java.lang.Object, java.lang.Object):void");
+    public dp6(sl5 sl5Var, int i) {
+        this.a = sl5Var;
+        this.b = i;
     }
 }

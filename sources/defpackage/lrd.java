@@ -1,32 +1,32 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class lrd extends TLMethod {
-    public String first_name;
-    private int flags;
-    public String last_name;
-    public boolean no_joined_notifications;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return c8d.a(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class lrd extends TLObject {
+    public ArrayList<lxc> next_prices;
+    public ArrayList<lxc> prices;
+    public ArrayList<hwc> sample_attributes;
 
     @Override
     public final String getName() {
-        return "auth.firebasePnvSignUp";
+        return "payments.starGiftUpgradePreview";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.sample_attributes = Vector.deserialize(inputSerializedData, new une((byte) 18), z);
+        this.prices = Vector.deserialize(inputSerializedData, new ppd((byte) 14), z);
+        this.next_prices = Vector.deserialize(inputSerializedData, new ppd((byte) 14), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2017422166);
-        int flag = TLObject.setFlag(this.flags, 1, this.no_joined_notifications);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeString(this.first_name);
-        outputSerializedData.writeString(this.last_name);
+        outputSerializedData.writeInt32(1038213101);
+        Vector.serialize(outputSerializedData, this.sample_attributes);
+        Vector.serialize(outputSerializedData, this.prices);
+        Vector.serialize(outputSerializedData, this.next_prices);
     }
 }

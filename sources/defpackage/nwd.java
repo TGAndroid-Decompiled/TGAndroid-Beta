@@ -1,35 +1,25 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class nwd extends TLMethod {
-    private int flags;
-    public ArrayList<g8c> id;
-    public int limit;
-    public boolean my_stories_from;
+    public long hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+        return owb.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "contacts.setBlocked";
+        return "account.getDefaultBackgroundEmojis";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1798939530);
-        int flag = TLObject.setFlag(this.flags, 1, this.my_stories_from);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        Vector.serialize(outputSerializedData, this.id);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(-1509246514);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

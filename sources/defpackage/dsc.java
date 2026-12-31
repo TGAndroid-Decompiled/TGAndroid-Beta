@@ -1,30 +1,22 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public abstract class dsc extends TLObject {
-    public static dsc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        switch (i) {
-            case -822614104:
-                tLObject = new TLObject();
-                break;
-            case -607231095:
-                tLObject = new TLObject();
-                break;
-            case -259174037:
-                tLObject = new TLObject();
-                break;
-            case 910391095:
-                tLObject = new TLObject();
-                break;
-            case 2029777832:
-                tLObject = new TLObject();
-                break;
-            default:
-                tLObject = null;
-                break;
-        }
-        return (dsc) TLObject.TLdeserialize("StarGiftAttributeRarity", tLObject, inputSerializedData, i, z);
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
+public final class dsc extends urc {
+    @Override
+    public final String getName() {
+        return "textConcat";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.texts = Vector.deserialize(inputSerializedData, new gp9((byte) 0), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2120376535);
+        Vector.serialize(outputSerializedData, this.texts);
     }
 }

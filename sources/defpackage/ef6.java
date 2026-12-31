@@ -1,56 +1,29 @@
 package defpackage;
+public final class ef6 implements Runnable {
+    public final byte a;
+    public final vv5 b;
+    public final nf6 c;
 
-import java.util.AbstractList;
-import java.util.ListIterator;
-public final class ef6 extends e1f implements ListIterator {
-    public final byte b;
-    public final AbstractList c;
-
-    public ef6(AbstractList abstractList, ListIterator listIterator, byte b) {
-        super(listIterator);
-        this.b = b;
-        this.c = abstractList;
+    public ef6(vv5 vv5Var, nf6 nf6Var, byte b) {
+        this.a = b;
+        this.b = vv5Var;
+        this.c = nf6Var;
     }
 
     @Override
-    public final Object a(Object obj) {
-        byte b = this.b;
-        AbstractList abstractList = this.c;
+    public final void run() {
+        byte b = this.a;
+        nf6 nf6Var = this.c;
+        vv5 vv5Var = this.b;
         switch (b) {
             case 0:
-                return ((ff6) abstractList).b.apply(obj);
+                vv5Var.run();
+                nf6Var.a();
+                return;
             default:
-                return ((gf6) abstractList).b.apply(obj);
+                vv5Var.run();
+                nf6Var.a();
+                return;
         }
-    }
-
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        return ((ListIterator) this.a).hasPrevious();
-    }
-
-    @Override
-    public final int nextIndex() {
-        return ((ListIterator) this.a).nextIndex();
-    }
-
-    @Override
-    public final Object previous() {
-        return a(((ListIterator) this.a).previous());
-    }
-
-    @Override
-    public final int previousIndex() {
-        return ((ListIterator) this.a).previousIndex();
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
     }
 }

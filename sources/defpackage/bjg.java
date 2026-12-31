@@ -1,39 +1,53 @@
 package defpackage;
 
-import java.util.concurrent.TimeUnit;
+import android.content.Context;
+import android.os.Build;
+import android.os.UserManager;
 public abstract class bjg {
-    public static final int[] a;
+    public static volatile UserManager a;
+    public static volatile boolean b;
 
     static {
-        int[] iArr = new int[TimeUnit.values().length];
-        a = iArr;
-        try {
-            iArr[TimeUnit.NANOSECONDS.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+        boolean z;
+        if (Build.VERSION.SDK_INT >= 24) {
+            z = true;
+        } else {
+            z = false;
         }
-        try {
-            a[TimeUnit.MICROSECONDS.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
+        b = !z;
+    }
+
+    public static boolean a(Context context) {
+        if (Build.VERSION.SDK_INT >= 24) {
+            boolean z = b;
+            if (!z) {
+                UserManager userManager = a;
+                if (userManager == null) {
+                    synchronized (bjg.class) {
+                        userManager = a;
+                        if (userManager == null) {
+                            UserManager userManager2 = (UserManager) context.getSystemService(UserManager.class);
+                            a = userManager2;
+                            if (userManager2 == null) {
+                                b = true;
+                                z = true;
+                            } else {
+                                userManager = userManager2;
+                            }
+                        }
+                    }
+                }
+                z = userManager.isUserUnlocked();
+                b = z;
+                if (z) {
+                    a = null;
+                }
+            }
+            if (!z) {
+                return true;
+            }
+            return false;
         }
-        try {
-            a[TimeUnit.MILLISECONDS.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            a[TimeUnit.SECONDS.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[TimeUnit.MINUTES.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[TimeUnit.HOURS.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[TimeUnit.DAYS.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
+        return false;
     }
 }

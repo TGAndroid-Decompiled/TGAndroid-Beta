@@ -1,347 +1,922 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import java.io.PrintWriter;
-import java.io.StringWriter;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
-import java.util.concurrent.Future;
-import java.util.concurrent.locks.ReentrantLock;
-public final class n7g implements t7g {
-    public boolean H;
-    public lp5 I;
-    public boolean J;
-    public boolean K;
-    public final bi4 L;
-    public final bu M;
-    public final sy5 N;
-    public final v7g a;
-    public final ReentrantLock b;
-    public final Context c;
-    public final w75 d;
-    public wu2 e;
-    public int f;
-    public int n;
-    public gua w;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.app.Activity;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.SurfaceTexture;
+import android.media.AudioManager;
+import android.net.Uri;
+import android.os.AsyncTask;
+import android.text.TextUtils;
+import android.view.TextureView;
+import android.view.View;
+import android.view.ViewGroup;
+import android.webkit.JavascriptInterface;
+import android.webkit.WebSettings;
+import android.widget.ImageView;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.telegram.messenger.a;
+import org.telegram.ui.Components.RadialProgressView;
+public final class n7g extends ViewGroup implements znf, AudioManager.OnAudioFocusChangeListener {
+    public String H;
+    public String I;
+    public String J;
+    public String K;
+    public boolean L;
+    public final boolean M;
+    public boolean N;
+    public boolean O;
+    public long P;
+    public boolean Q;
+    public float R;
+    public int S;
+    public boolean T;
+    public final Paint U;
+    public AsyncTask V;
+    public boolean W;
+    public final bof a;
+    public boolean a0;
+    public final m88 b;
+    public boolean b0;
+    public final kh8 c;
+    public boolean c0;
+    public final TextureView d;
+    public boolean d0;
+    public final ImageView e;
+    public final RadialProgressView e0;
+    public final ViewGroup f;
+    public final ImageView f0;
+    public final ImageView g0;
+    public Bitmap h;
+    public final ImageView h0;
+    public AnimatorSet i0;
+    public final j7g j0;
+    public int k0;
+    public int l0;
+    public final g7g m0;
+    public TextureView n;
+    public final nv5 n0;
+    public final g7g o0;
+    public byte r;
+    public boolean s;
+    public final k7g w;
     public boolean x;
-    public boolean y;
-    public boolean h = false;
-    public final Bundle r = new Bundle();
-    public final HashSet s = new HashSet();
-    public final ArrayList O = new ArrayList();
+    public String y;
+    public static final Pattern p0 = Pattern.compile("(?:youtube(?:-nocookie)?\\.com/(?:[^/\\n\\s]+/\\S+/|(?:v|e(?:mbed)?)/|\\S*?[?&]v=)|youtu\\.be/)([a-zA-Z0-9_-]{11})");
+    public static final Pattern q0 = Pattern.compile("https?://(?:(?:www|(player))\\.)?vimeo(pro)?\\.com/(?!(?:channels|album)/[^/?#]+/?(?:$|[?#])|[^/]+/review/|ondemand/)(?:.*?/)?(?:(?:play_redirect_hls|moogaloop\\.swf)\\?clip_id=)?(?:videos?/)?([0-9]+)(?:/[\\da-f]+)?/?(?:[?&].*)?(?:[#].*)?$");
+    public static final Pattern r0 = Pattern.compile("(?:coub:|https?://(?:coub\\.com/(?:view|embed|coubs)/|c-cdn\\.coub\\.com/fb-player\\.swf\\?.*\\bcoub(?:ID|id)=))([\\da-z]+)");
+    public static final Pattern s0 = Pattern.compile("^https?://(?:www\\.)?aparat\\.com/(?:v/|video/video/embed/videohash/)([a-zA-Z0-9]+)");
+    public static final Pattern t0 = Pattern.compile("https?://clips\\.twitch\\.tv/(?:[^/]+/)*([^/?#&]+)");
+    public static final Pattern u0 = Pattern.compile("https?://(?:(?:www\\.)?twitch\\.tv/|player\\.twitch\\.tv/\\?.*?\\bchannel=)([^/#?]+)");
+    public static final Pattern v0 = Pattern.compile("fileList\\s*=\\s*JSON\\.parse\\('([^']+)'\\)");
+    public static final Pattern w0 = Pattern.compile("clipInfo\\s*=\\s*(\\{[^']+\\});");
+    public static final Pattern x0 = Pattern.compile("\"sts\"\\s*:\\s*(\\d+)");
+    public static final Pattern y0 = Pattern.compile("\"assets\":.+?\"js\":\\s*(\"[^\"]+\")");
+    public static final Pattern z0 = Pattern.compile("\\.sig\\|\\|([a-zA-Z0-9$]+)\\(");
+    public static final Pattern A0 = Pattern.compile("[\"']signature[\"']\\s*,\\s*([a-zA-Z0-9$]+)\\(");
+    public static final Pattern B0 = Pattern.compile("var\\s");
+    public static final Pattern C0 = Pattern.compile("return(?:\\s+|$)");
+    public static final Pattern D0 = Pattern.compile("[()]");
+    public static final Pattern E0 = Pattern.compile(".*?-([a-zA-Z0-9_-]+)(?:/watch_as3|/html5player(?:-new)?|(?:/[a-z]{2}_[A-Z]{2})?/base)?\\.([a-z]+)$");
 
-    public n7g(v7g v7gVar, bi4 bi4Var, bu buVar, w75 w75Var, sy5 sy5Var, ReentrantLock reentrantLock, Context context) {
-        this.a = v7gVar;
-        this.L = bi4Var;
-        this.M = buVar;
-        this.d = w75Var;
-        this.N = sy5Var;
-        this.b = reentrantLock;
-        this.c = context;
-    }
+    public n7g(Activity activity, boolean z, k7g k7gVar) {
+        super(activity);
+        this.M = true;
+        Paint paint = new Paint();
+        this.U = paint;
+        this.m0 = new g7g(this, (byte) 0);
+        this.n0 = new nv5(this, (byte) 7);
+        this.o0 = new g7g(this, (byte) 1);
+        setWillNotDraw(false);
+        this.w = k7gVar;
+        paint.setColor(-16777216);
+        kh8 kh8Var = new kh8((byte) 1, activity, this);
+        this.c = kh8Var;
+        addView(kh8Var, g2i.e(-1, -1, 17));
+        m88 m88Var = new m88(activity, activity);
+        this.b = m88Var;
+        final gpf gpfVar = new gpf(this, (byte) 8);
+        m88Var.addJavascriptInterface(new Object(gpfVar) {
+            public final gpf a;
 
-    @Override
-    public final void M(int i) {
-        g(new wu2(8, null, null));
-    }
+            {
+                this.a = gpfVar;
+            }
 
-    public final void a() {
-        if (this.n == 0) {
-            if (!this.y || this.H) {
-                ArrayList arrayList = new ArrayList();
-                this.h = true;
-                v7g v7gVar = this.a;
-                bu buVar = v7gVar.f;
-                this.n = buVar.c;
-                Iterator it = ((zt) buVar.keySet()).iterator();
-                while (it.hasNext()) {
-                    kp kpVar = (kp) it.next();
-                    if (v7gVar.i.containsKey(kpVar)) {
-                        if (k()) {
-                            b();
-                        }
-                    } else {
-                        arrayList.add((q75) buVar.get(kpVar));
+            @JavascriptInterface
+            public void returnResultToJava(String str) {
+                n7g n7gVar = (n7g) this.a.b;
+                AsyncTask asyncTask = n7gVar.V;
+                if (asyncTask != null && !asyncTask.isCancelled()) {
+                    AsyncTask asyncTask2 = n7gVar.V;
+                    if (asyncTask2 instanceof m7g) {
+                        m7g m7gVar = (m7g) asyncTask2;
+                        int i = m7g.f;
+                        String[] strArr = m7gVar.c;
+                        String str2 = strArr[0];
+                        String str3 = m7gVar.d;
+                        strArr[0] = str2.replace(str3, "/signature/" + str);
+                        m7gVar.b.countDown();
                     }
                 }
-                if (!arrayList.isEmpty()) {
-                    this.O.add(w7g.a.submit(new k7g(this, arrayList, (byte) 1)));
+            }
+        }, "JavaScriptInterface");
+        WebSettings settings = m88Var.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDefaultTextEncodingName("utf-8");
+        ViewGroup h = k7gVar.h();
+        this.f = h;
+        TextureView textureView = new TextureView(activity);
+        this.d = textureView;
+        textureView.setPivotX(0.0f);
+        textureView.setPivotY(0.0f);
+        if (h != null) {
+            h.addView(textureView);
+            ImageView imageView = new ImageView(activity);
+            this.e = imageView;
+            imageView.setBackgroundColor(-65536);
+            imageView.setPivotX(0.0f);
+            imageView.setPivotY(0.0f);
+            imageView.setVisibility(4);
+            h.addView(imageView);
+        } else {
+            kh8Var.addView(textureView, g2i.e(-1, -1, 17));
+        }
+        bof bofVar = new bof();
+        this.a = bofVar;
+        bofVar.N = this;
+        bofVar.z0(textureView);
+        j7g j7gVar = new j7g(this, activity);
+        this.j0 = j7gVar;
+        if (h != null) {
+            h.addView(j7gVar);
+        } else {
+            addView(j7gVar, g2i.c(-1.0f, -1));
+        }
+        RadialProgressView radialProgressView = new RadialProgressView(activity, null);
+        this.e0 = radialProgressView;
+        radialProgressView.setProgressColor(-1);
+        addView(radialProgressView, g2i.e(48, 48, 17));
+        ImageView imageView2 = new ImageView(activity);
+        this.f0 = imageView2;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView2.setScaleType(scaleType);
+        j7gVar.addView(imageView2, g2i.d(56, 56.0f, 85, 0.0f, 0.0f, 0.0f, 5.0f));
+        imageView2.setOnClickListener(new View.OnClickListener(this) {
+            public final n7g b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                n7g n7gVar = this.b;
+                switch (b) {
+                    case 0:
+                        if (n7gVar.x && !n7gVar.W && !n7gVar.d0 && n7gVar.Q) {
+                            n7gVar.a0 = !n7gVar.a0;
+                            n7gVar.l(true);
+                            return;
+                        }
+                        return;
+                    case 1:
+                        bof bofVar2 = n7gVar.a;
+                        if (n7gVar.x && n7gVar.y != null) {
+                            if (bofVar2.d == null) {
+                                n7gVar.i();
+                            }
+                            if (bofVar2.c0()) {
+                                bofVar2.f0();
+                            } else {
+                                n7gVar.c0 = false;
+                                bofVar2.g0();
+                            }
+                            n7gVar.n();
+                            return;
+                        }
+                        return;
+                    default:
+                        ViewGroup viewGroup = n7gVar.f;
+                        boolean z2 = n7gVar.M;
+                        k7g k7gVar2 = n7gVar.w;
+                        j7g j7gVar2 = n7gVar.j0;
+                        kh8 kh8Var2 = n7gVar.c;
+                        TextureView textureView2 = n7gVar.d;
+                        if (textureView2 != null && k7gVar2.i() && !n7gVar.W && !n7gVar.d0 && n7gVar.Q) {
+                            n7gVar.d0 = true;
+                            if (!n7gVar.b0) {
+                                n7gVar.a0 = false;
+                                k7gVar2.a(true, n7gVar.o0, kh8Var2.getAspectRatio(), z2);
+                                return;
+                            }
+                            ViewGroup viewGroup2 = (ViewGroup) kh8Var2.getParent();
+                            if (viewGroup2 != n7gVar) {
+                                if (viewGroup2 != null) {
+                                    viewGroup2.removeView(kh8Var2);
+                                }
+                                n7gVar.addView(kh8Var2, 0, g2i.e(-1, -1, 17));
+                                kh8Var2.measure(View.MeasureSpec.makeMeasureSpec(n7gVar.getMeasuredWidth(), 1073741824), View.MeasureSpec.makeMeasureSpec(n7gVar.getMeasuredHeight() - pm.M(10.0f), 1073741824));
+                            }
+                            Bitmap bitmap = n7gVar.h;
+                            if (bitmap != null) {
+                                bitmap.recycle();
+                                n7gVar.h = null;
+                            }
+                            n7gVar.W = true;
+                            n7gVar.b0 = false;
+                            n7gVar.n();
+                            n7gVar.o();
+                            n7gVar.k();
+                            n7gVar.m();
+                            textureView2.setVisibility(4);
+                            if (viewGroup != null) {
+                                viewGroup.addView(textureView2);
+                            } else {
+                                kh8Var2.addView(textureView2);
+                            }
+                            ViewGroup viewGroup3 = (ViewGroup) j7gVar2.getParent();
+                            if (viewGroup3 != n7gVar) {
+                                if (viewGroup3 != null) {
+                                    viewGroup3.removeView(j7gVar2);
+                                }
+                                if (viewGroup != null) {
+                                    viewGroup.addView(j7gVar2);
+                                } else {
+                                    n7gVar.addView(j7gVar2, 1);
+                                }
+                            }
+                            j7gVar2.d(false, false);
+                            k7gVar2.a(false, null, kh8Var2.getAspectRatio(), z2);
+                            return;
+                        }
+                        return;
                 }
             }
+        });
+        ImageView imageView3 = new ImageView(activity);
+        this.g0 = imageView3;
+        imageView3.setScaleType(scaleType);
+        j7gVar.addView(imageView3, g2i.e(48, 48, 17));
+        imageView3.setOnClickListener(new View.OnClickListener(this) {
+            public final n7g b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                n7g n7gVar = this.b;
+                switch (b) {
+                    case 0:
+                        if (n7gVar.x && !n7gVar.W && !n7gVar.d0 && n7gVar.Q) {
+                            n7gVar.a0 = !n7gVar.a0;
+                            n7gVar.l(true);
+                            return;
+                        }
+                        return;
+                    case 1:
+                        bof bofVar2 = n7gVar.a;
+                        if (n7gVar.x && n7gVar.y != null) {
+                            if (bofVar2.d == null) {
+                                n7gVar.i();
+                            }
+                            if (bofVar2.c0()) {
+                                bofVar2.f0();
+                            } else {
+                                n7gVar.c0 = false;
+                                bofVar2.g0();
+                            }
+                            n7gVar.n();
+                            return;
+                        }
+                        return;
+                    default:
+                        ViewGroup viewGroup = n7gVar.f;
+                        boolean z2 = n7gVar.M;
+                        k7g k7gVar2 = n7gVar.w;
+                        j7g j7gVar2 = n7gVar.j0;
+                        kh8 kh8Var2 = n7gVar.c;
+                        TextureView textureView2 = n7gVar.d;
+                        if (textureView2 != null && k7gVar2.i() && !n7gVar.W && !n7gVar.d0 && n7gVar.Q) {
+                            n7gVar.d0 = true;
+                            if (!n7gVar.b0) {
+                                n7gVar.a0 = false;
+                                k7gVar2.a(true, n7gVar.o0, kh8Var2.getAspectRatio(), z2);
+                                return;
+                            }
+                            ViewGroup viewGroup2 = (ViewGroup) kh8Var2.getParent();
+                            if (viewGroup2 != n7gVar) {
+                                if (viewGroup2 != null) {
+                                    viewGroup2.removeView(kh8Var2);
+                                }
+                                n7gVar.addView(kh8Var2, 0, g2i.e(-1, -1, 17));
+                                kh8Var2.measure(View.MeasureSpec.makeMeasureSpec(n7gVar.getMeasuredWidth(), 1073741824), View.MeasureSpec.makeMeasureSpec(n7gVar.getMeasuredHeight() - pm.M(10.0f), 1073741824));
+                            }
+                            Bitmap bitmap = n7gVar.h;
+                            if (bitmap != null) {
+                                bitmap.recycle();
+                                n7gVar.h = null;
+                            }
+                            n7gVar.W = true;
+                            n7gVar.b0 = false;
+                            n7gVar.n();
+                            n7gVar.o();
+                            n7gVar.k();
+                            n7gVar.m();
+                            textureView2.setVisibility(4);
+                            if (viewGroup != null) {
+                                viewGroup.addView(textureView2);
+                            } else {
+                                kh8Var2.addView(textureView2);
+                            }
+                            ViewGroup viewGroup3 = (ViewGroup) j7gVar2.getParent();
+                            if (viewGroup3 != n7gVar) {
+                                if (viewGroup3 != null) {
+                                    viewGroup3.removeView(j7gVar2);
+                                }
+                                if (viewGroup != null) {
+                                    viewGroup.addView(j7gVar2);
+                                } else {
+                                    n7gVar.addView(j7gVar2, 1);
+                                }
+                            }
+                            j7gVar2.d(false, false);
+                            k7gVar2.a(false, null, kh8Var2.getAspectRatio(), z2);
+                            return;
+                        }
+                        return;
+                }
+            }
+        });
+        if (z) {
+            ImageView imageView4 = new ImageView(activity);
+            this.h0 = imageView4;
+            imageView4.setScaleType(scaleType);
+            j7gVar.addView(imageView4, g2i.e(56, 48, 53));
+            imageView4.setOnClickListener(new View.OnClickListener(this) {
+                public final n7g b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void onClick(View view) {
+                    byte b = r2;
+                    n7g n7gVar = this.b;
+                    switch (b) {
+                        case 0:
+                            if (n7gVar.x && !n7gVar.W && !n7gVar.d0 && n7gVar.Q) {
+                                n7gVar.a0 = !n7gVar.a0;
+                                n7gVar.l(true);
+                                return;
+                            }
+                            return;
+                        case 1:
+                            bof bofVar2 = n7gVar.a;
+                            if (n7gVar.x && n7gVar.y != null) {
+                                if (bofVar2.d == null) {
+                                    n7gVar.i();
+                                }
+                                if (bofVar2.c0()) {
+                                    bofVar2.f0();
+                                } else {
+                                    n7gVar.c0 = false;
+                                    bofVar2.g0();
+                                }
+                                n7gVar.n();
+                                return;
+                            }
+                            return;
+                        default:
+                            ViewGroup viewGroup = n7gVar.f;
+                            boolean z2 = n7gVar.M;
+                            k7g k7gVar2 = n7gVar.w;
+                            j7g j7gVar2 = n7gVar.j0;
+                            kh8 kh8Var2 = n7gVar.c;
+                            TextureView textureView2 = n7gVar.d;
+                            if (textureView2 != null && k7gVar2.i() && !n7gVar.W && !n7gVar.d0 && n7gVar.Q) {
+                                n7gVar.d0 = true;
+                                if (!n7gVar.b0) {
+                                    n7gVar.a0 = false;
+                                    k7gVar2.a(true, n7gVar.o0, kh8Var2.getAspectRatio(), z2);
+                                    return;
+                                }
+                                ViewGroup viewGroup2 = (ViewGroup) kh8Var2.getParent();
+                                if (viewGroup2 != n7gVar) {
+                                    if (viewGroup2 != null) {
+                                        viewGroup2.removeView(kh8Var2);
+                                    }
+                                    n7gVar.addView(kh8Var2, 0, g2i.e(-1, -1, 17));
+                                    kh8Var2.measure(View.MeasureSpec.makeMeasureSpec(n7gVar.getMeasuredWidth(), 1073741824), View.MeasureSpec.makeMeasureSpec(n7gVar.getMeasuredHeight() - pm.M(10.0f), 1073741824));
+                                }
+                                Bitmap bitmap = n7gVar.h;
+                                if (bitmap != null) {
+                                    bitmap.recycle();
+                                    n7gVar.h = null;
+                                }
+                                n7gVar.W = true;
+                                n7gVar.b0 = false;
+                                n7gVar.n();
+                                n7gVar.o();
+                                n7gVar.k();
+                                n7gVar.m();
+                                textureView2.setVisibility(4);
+                                if (viewGroup != null) {
+                                    viewGroup.addView(textureView2);
+                                } else {
+                                    kh8Var2.addView(textureView2);
+                                }
+                                ViewGroup viewGroup3 = (ViewGroup) j7gVar2.getParent();
+                                if (viewGroup3 != n7gVar) {
+                                    if (viewGroup3 != null) {
+                                        viewGroup3.removeView(j7gVar2);
+                                    }
+                                    if (viewGroup != null) {
+                                        viewGroup.addView(j7gVar2);
+                                    } else {
+                                        n7gVar.addView(j7gVar2, 1);
+                                    }
+                                }
+                                j7gVar2.d(false, false);
+                                k7gVar2.a(false, null, kh8Var2.getAspectRatio(), z2);
+                                return;
+                            }
+                            return;
+                    }
+                }
+            });
         }
+        n();
+        k();
+        m();
+        o();
+    }
+
+    public static boolean a(java.lang.String r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n7g.a(java.lang.String):boolean");
+    }
+
+    public static java.lang.String c(android.os.AsyncTask r9, java.lang.String r10, java.util.HashMap r11, boolean r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n7g.c(android.os.AsyncTask, java.lang.String, java.util.HashMap, boolean):java.lang.String");
+    }
+
+    public static String d(String str) {
+        String str2;
+        if (!TextUtils.isEmpty(str)) {
+            try {
+                Matcher matcher = r0.matcher(str);
+                if (matcher.find()) {
+                    str2 = matcher.group(1);
+                } else {
+                    str2 = null;
+                }
+                if (str2 != null) {
+                    return str2;
+                }
+            } catch (Exception e) {
+                qe4.g(e, true);
+                return null;
+            }
+        }
+        return null;
+    }
+
+    public static String e(String str) {
+        if (str == null) {
+            return null;
+        }
+        Matcher matcher = p0.matcher(str);
+        if (!matcher.find()) {
+            return null;
+        }
+        return matcher.group(1);
+    }
+
+    private View getControlView() {
+        return this.j0;
+    }
+
+    private View getProgressView() {
+        return this.e0;
     }
 
     public final void b() {
-        v7g v7gVar = this.a;
-        v7gVar.a.lock();
-        try {
-            v7gVar.o.e();
-            v7gVar.m = new h7g(v7gVar);
-            v7gVar.m.q0();
-            v7gVar.b.signalAll();
-            v7gVar.a.unlock();
-            w7g.a.execute(new oca(this, (byte) 25));
-            gua guaVar = this.w;
-            if (guaVar != null) {
-                if (this.J) {
-                    lp5 lp5Var = this.I;
-                    ryh.h(lp5Var);
-                    boolean z = this.K;
-                    try {
-                        v8g v8gVar = (v8g) guaVar.k();
-                        Integer num = guaVar.I;
-                        ryh.h(num);
-                        int intValue = num.intValue();
-                        Parcel c = v8gVar.c();
-                        i8g.c(c, lp5Var);
-                        c.writeInt(intValue);
-                        c.writeInt(z ? 1 : 0);
-                        v8gVar.d(c, 9);
-                    } catch (RemoteException unused) {
-                        Log.w("SignInClientImpl", "Remote service probably died when saveDefaultAccount is called");
+        this.a.l0();
+        AsyncTask asyncTask = this.V;
+        if (asyncTask != null) {
+            asyncTask.cancel(true);
+            this.V = null;
+        }
+        this.b.stopLoading();
+    }
+
+    public final boolean f() {
+        if (!this.b0 && !this.d0) {
+            return false;
+        }
+        return true;
+    }
+
+    public final boolean g(java.lang.String r28, org.telegram.tgnet.TLRPC.Photo r29, java.lang.Object r30, java.lang.String r31, boolean r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n7g.g(java.lang.String, org.telegram.tgnet.TLRPC$Photo, java.lang.Object, java.lang.String, boolean):boolean");
+    }
+
+    public View getAspectRatioView() {
+        return this.c;
+    }
+
+    public View getControlsView() {
+        return this.j0;
+    }
+
+    public ImageView getTextureImageView() {
+        return this.e;
+    }
+
+    public TextureView getTextureView() {
+        return this.d;
+    }
+
+    public String getYoutubeId() {
+        return this.K;
+    }
+
+    public final void h() {
+        j7g j7gVar = this.j0;
+        if (j7gVar.getParent() != this) {
+            j7gVar.setVisibility(8);
+        }
+        this.w.e();
+    }
+
+    public final void i() {
+        String str = this.y;
+        if (str != null) {
+            String str2 = this.I;
+            bof bofVar = this.a;
+            if (str2 != null) {
+                bofVar.k0(Uri.parse(str), this.H, Uri.parse(this.I), this.J);
+            } else {
+                bofVar.i0(Uri.parse(str), this.H);
+            }
+            bofVar.t0(this.s);
+            int i = (bofVar.U() > (-9223372036854775807L) ? 1 : (bofVar.U() == (-9223372036854775807L) ? 0 : -1));
+            j7g j7gVar = this.j0;
+            if (i != 0) {
+                j7gVar.b((int) (bofVar.U() / 1000));
+            } else {
+                j7gVar.b(0);
+            }
+            k();
+            o();
+            m();
+            j7gVar.invalidate();
+            int i2 = this.S;
+            if (i2 != -1) {
+                bofVar.p0(i2 * 1000, false);
+            }
+        }
+    }
+
+    public final void j(boolean z, boolean z2) {
+        float f = 0.0f;
+        RadialProgressView radialProgressView = this.e0;
+        if (z2) {
+            AnimatorSet animatorSet = this.i0;
+            if (animatorSet != null) {
+                animatorSet.cancel();
+            }
+            AnimatorSet animatorSet2 = new AnimatorSet();
+            this.i0 = animatorSet2;
+            if (z) {
+                f = 1.0f;
+            }
+            animatorSet2.playTogether(ObjectAnimator.ofFloat(radialProgressView, "alpha", f));
+            this.i0.setDuration(150L);
+            this.i0.addListener(new jsf(this, (byte) 15));
+            this.i0.start();
+            return;
+        }
+        if (z) {
+            f = 1.0f;
+        }
+        radialProgressView.setAlpha(f);
+    }
+
+    public final void k() {
+        e84 e84Var = this.a.d;
+        ImageView imageView = this.f0;
+        if (e84Var != null && !this.b0) {
+            imageView.setVisibility(0);
+            if (!this.a0) {
+                imageView.setImageResource(2131231282);
+                imageView.setLayoutParams(g2i.d(56, 56.0f, 85, 0.0f, 0.0f, 0.0f, 5.0f));
+                return;
+            }
+            imageView.setImageResource(2131231459);
+            imageView.setLayoutParams(g2i.d(56, 56.0f, 85, 0.0f, 0.0f, 0.0f, 1.0f));
+            return;
+        }
+        imageView.setVisibility(8);
+    }
+
+    public final void l(boolean z) {
+        ViewGroup viewGroup;
+        TextureView textureView = this.d;
+        if (textureView == null) {
+            return;
+        }
+        k();
+        ViewGroup viewGroup2 = this.f;
+        kh8 kh8Var = this.c;
+        if (viewGroup2 == null) {
+            this.W = true;
+            if (!this.a0) {
+                if (viewGroup2 != null) {
+                    viewGroup2.addView(textureView);
+                } else {
+                    kh8Var.addView(textureView);
+                }
+            }
+            boolean z2 = this.a0;
+            j7g j7gVar = this.j0;
+            if (z2) {
+                ViewGroup viewGroup3 = (ViewGroup) j7gVar.getParent();
+                if (viewGroup3 != null) {
+                    viewGroup3.removeView(j7gVar);
+                }
+            } else {
+                ViewGroup viewGroup4 = (ViewGroup) j7gVar.getParent();
+                if (viewGroup4 != this) {
+                    if (viewGroup4 != null) {
+                        viewGroup4.removeView(j7gVar);
+                    }
+                    if (viewGroup2 != null) {
+                        viewGroup2.addView(j7gVar);
+                    } else {
+                        addView(j7gVar, 1);
                     }
                 }
-                h(false);
             }
-            for (kp kpVar : v7gVar.i.keySet()) {
-                q75 q75Var = (q75) v7gVar.f.get(kpVar);
-                ryh.h(q75Var);
-                q75Var.c();
+            TextureView b = this.w.b(this.j0, this.a0, kh8Var.getAspectRatio(), kh8Var.getVideoRotation(), z);
+            this.n = b;
+            b.setVisibility(4);
+            if (this.a0 && this.n != null && (viewGroup = (ViewGroup) textureView.getParent()) != null) {
+                viewGroup.removeView(textureView);
             }
-            Bundle bundle = this.r;
-            if (true == bundle.isEmpty()) {
-                bundle = null;
-            }
-            v7gVar.p.V(bundle);
-        } catch (Throwable th) {
-            v7gVar.a.unlock();
-            throw th;
+            int i = j7g.M;
+            j7gVar.a();
+            return;
         }
-    }
-
-    public final void c(defpackage.wu2 r3, defpackage.mp r4, boolean r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.n7g.c(wu2, mp, boolean):void");
-    }
-
-    @Override
-    public final ji0 e(ji0 ji0Var) {
-        throw new IllegalStateException("GoogleApiClient is not connected yet.");
-    }
-
-    public final void f() {
-        this.y = false;
-        v7g v7gVar = this.a;
-        v7gVar.o.J = Collections.EMPTY_SET;
-        Iterator it = this.s.iterator();
-        while (it.hasNext()) {
-            kp kpVar = (kp) it.next();
-            HashMap hashMap = v7gVar.i;
-            if (!hashMap.containsKey(kpVar)) {
-                hashMap.put(kpVar, new wu2(17, null, null));
+        if (this.a0) {
+            ViewGroup viewGroup5 = (ViewGroup) kh8Var.getParent();
+            if (viewGroup5 != null) {
+                viewGroup5.removeView(kh8Var);
             }
-        }
-    }
-
-    public final void g(wu2 wu2Var) {
-        ArrayList arrayList = this.O;
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            ((Future) arrayList.get(i)).cancel(true);
-        }
-        arrayList.clear();
-        h(!wu2Var.b());
-        v7g v7gVar = this.a;
-        v7gVar.h();
-        v7gVar.p.h(wu2Var);
-    }
-
-    public final void h(boolean z) {
-        gua guaVar = this.w;
-        if (guaVar != null) {
-            if (guaVar.q() && z) {
-                try {
-                    v8g v8gVar = (v8g) guaVar.k();
-                    Integer num = guaVar.I;
-                    ryh.h(num);
-                    int intValue = num.intValue();
-                    Parcel c = v8gVar.c();
-                    c.writeInt(intValue);
-                    v8gVar.d(c, 7);
-                } catch (RemoteException unused) {
-                    Log.w("SignInClientImpl", "Remote service probably died when clearAccountFromSessionStore is called");
+        } else {
+            ViewGroup viewGroup6 = (ViewGroup) kh8Var.getParent();
+            if (viewGroup6 != this) {
+                if (viewGroup6 != null) {
+                    viewGroup6.removeView(kh8Var);
                 }
+                addView(kh8Var, 0);
             }
-            guaVar.c();
-            ryh.h(this.L);
-            this.I = null;
+        }
+        this.w.b(this.j0, this.a0, kh8Var.getAspectRatio(), kh8Var.getVideoRotation(), z);
+    }
+
+    public final void m() {
+        int i;
+        int i2;
+        ImageView imageView = this.h0;
+        if (imageView == null) {
+            return;
+        }
+        if (this.b0) {
+            i = 2131231283;
+        } else {
+            i = 2131231460;
+        }
+        imageView.setImageResource(i);
+        if (this.a.d != null) {
+            i2 = 0;
+        } else {
+            i2 = 8;
+        }
+        imageView.setVisibility(i2);
+        if (this.b0) {
+            imageView.setLayoutParams(g2i.e(40, 40, 53));
+        } else {
+            imageView.setLayoutParams(g2i.e(56, 50, 53));
         }
     }
 
-    @Override
-    public final void i(Bundle bundle) {
-        if (j(1)) {
-            if (bundle != null) {
-                this.r.putAll(bundle);
-            }
-            if (k()) {
-                b();
-            }
-        }
-    }
-
-    public final boolean j(int i) {
-        String str;
-        if (this.h != i) {
-            q7g q7gVar = this.a.o;
-            q7gVar.getClass();
-            StringWriter stringWriter = new StringWriter();
-            PrintWriter printWriter = new PrintWriter(stringWriter);
-            printWriter.append((CharSequence) "").append((CharSequence) "mContext=").println(q7gVar.f);
-            printWriter.append((CharSequence) "").append((CharSequence) "mResuming=").print(q7gVar.r);
-            printWriter.append((CharSequence) " mWorkQueue.size()=").print(q7gVar.n.size());
-            printWriter.append((CharSequence) " mUnconsumedApiCalls.size()=").println(((Set) q7gVar.Q.b).size());
-            d8g d8gVar = q7gVar.d;
-            if (d8gVar != null) {
-                d8gVar.c("", null, printWriter, null);
-            }
-            Log.w("GACConnecting", stringWriter.toString());
-            Log.w("GACConnecting", "Unexpected callback in ".concat(toString()));
-            int i2 = this.n;
-            StringBuilder sb = new StringBuilder(String.valueOf(i2).length() + 22);
-            sb.append("mRemainingConnections=");
-            sb.append(i2);
-            Log.w("GACConnecting", sb.toString());
-            String str2 = "STEP_SERVICE_BINDINGS_AND_SIGN_IN";
-            if (!this.h) {
-                str = "STEP_SERVICE_BINDINGS_AND_SIGN_IN";
-            } else {
-                str = "STEP_GETTING_REMOTE_SERVICE";
-            }
-            if (i != 0) {
-                str2 = "STEP_GETTING_REMOTE_SERVICE";
-            }
-            StringBuilder sb2 = new StringBuilder(str2.length() + str.length() + 70);
-            sb2.append("GoogleApiClient connecting is in step ");
-            sb2.append(str);
-            sb2.append(" but received callback for step ");
-            sb2.append(str2);
-            Log.e("GACConnecting", sb2.toString(), new Exception());
-            g(new wu2(8, null, null));
-            return false;
-        }
-        return true;
-    }
-
-    public final boolean k() {
-        v7g v7gVar = this.a;
-        int i = this.n - 1;
-        this.n = i;
-        if (i > 0) {
-            return false;
-        }
-        if (i < 0) {
-            q7g q7gVar = v7gVar.o;
-            q7gVar.getClass();
-            StringWriter stringWriter = new StringWriter();
-            PrintWriter printWriter = new PrintWriter(stringWriter);
-            printWriter.append((CharSequence) "").append((CharSequence) "mContext=").println(q7gVar.f);
-            printWriter.append((CharSequence) "").append((CharSequence) "mResuming=").print(q7gVar.r);
-            printWriter.append((CharSequence) " mWorkQueue.size()=").print(q7gVar.n.size());
-            printWriter.append((CharSequence) " mUnconsumedApiCalls.size()=").println(((Set) q7gVar.Q.b).size());
-            d8g d8gVar = q7gVar.d;
-            if (d8gVar != null) {
-                d8gVar.c("", null, printWriter, null);
-            }
-            Log.w("GACConnecting", stringWriter.toString());
-            Log.wtf("GACConnecting", "GoogleApiClient received too many callbacks for the given step. Clients may be in an unexpected state; GoogleApiClient will now disconnect.", new Exception());
-            g(new wu2(8, null, null));
-            return false;
-        }
-        wu2 wu2Var = this.e;
-        if (wu2Var != null) {
-            v7gVar.n = this.f;
-            g(wu2Var);
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean k0() {
-        ArrayList arrayList = this.O;
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            ((Future) arrayList.get(i)).cancel(true);
-        }
-        arrayList.clear();
-        h(true);
-        this.a.h();
-        return true;
-    }
-
-    @Override
-    public final void p0(wu2 wu2Var, mp mpVar, boolean z) {
-        if (j(1)) {
-            c(wu2Var, mpVar, z);
-            if (k()) {
-                b();
-            }
-        }
-    }
-
-    @Override
-    public final void q0() {
-        v7g v7gVar = this.a;
-        HashMap hashMap = v7gVar.i;
-        bu buVar = v7gVar.f;
-        hashMap.clear();
-        this.y = false;
-        this.e = null;
-        this.h = false;
-        this.x = true;
-        this.H = false;
-        this.J = false;
-        HashMap hashMap2 = new HashMap();
-        bu buVar2 = this.M;
-        Iterator it = ((zt) buVar2.keySet()).iterator();
-        while (it.hasNext()) {
-            mp mpVar = (mp) it.next();
-            q75 q75Var = (q75) buVar.get(mpVar.b);
-            ryh.h(q75Var);
-            boolean booleanValue = ((Boolean) buVar2.get(mpVar)).booleanValue();
-            if (q75Var.w()) {
-                this.y = true;
-                if (booleanValue) {
-                    this.s.add(mpVar.b);
+    public final void n() {
+        int i;
+        int i2;
+        int i3;
+        j7g j7gVar = this.j0;
+        int i4 = j7g.M;
+        j7gVar.a();
+        pm.r(this.m0);
+        if (!this.a.c0()) {
+            boolean z = this.c0;
+            ImageView imageView = this.g0;
+            boolean z2 = this.b0;
+            if (z) {
+                if (z2) {
+                    i3 = 2131231261;
                 } else {
-                    this.x = false;
+                    i3 = 2131231260;
                 }
+                imageView.setImageResource(i3);
+                return;
             }
-            hashMap2.put(q75Var, new i7g(this, mpVar, booleanValue));
+            if (z2) {
+                i2 = 2131231465;
+            } else {
+                i2 = 2131231463;
+            }
+            imageView.setImageResource(i2);
+            return;
         }
-        if (this.y) {
-            bi4 bi4Var = this.L;
-            ryh.h(bi4Var);
-            sy5 sy5Var = this.N;
-            ryh.h(sy5Var);
-            q7g q7gVar = v7gVar.o;
-            bi4Var.h = Integer.valueOf(System.identityHashCode(q7gVar));
-            m7g m7gVar = new m7g(this);
-            this.w = (gua) sy5Var.a(this.c, q7gVar.h, bi4Var, (iua) bi4Var.f, m7gVar, m7gVar);
+        ImageView imageView2 = this.g0;
+        if (this.b0) {
+            i = 2131231462;
+        } else {
+            i = 2131231461;
         }
-        this.n = buVar.c;
-        this.O.add(w7g.a.submit(new k7g(this, hashMap2, (byte) 0)));
+        imageView2.setImageResource(i);
+        pm.i3(this.m0, 500L);
+        if (!this.N) {
+            this.N = true;
+            ((AudioManager) a.b.getSystemService("audio")).requestAudioFocus(this, 3, 1);
+        }
     }
 
     @Override
-    public final void d() {
+    public final void onAudioFocusChange(int i) {
+        pm.h3(new y9f(this, i, (byte) 11));
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - pm.M(10.0f), this.U);
+    }
+
+    @Override
+    public final void onError(bof bofVar, Exception exc) {
+        qe4.g(exc, true);
+        h();
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5 = i3 - i;
+        kh8 kh8Var = this.c;
+        int measuredWidth = (i5 - kh8Var.getMeasuredWidth()) / 2;
+        int i6 = i4 - i2;
+        int M = ((i6 - pm.M(10.0f)) - kh8Var.getMeasuredHeight()) / 2;
+        kh8Var.layout(measuredWidth, M, kh8Var.getMeasuredWidth() + measuredWidth, kh8Var.getMeasuredHeight() + M);
+        j7g j7gVar = this.j0;
+        if (j7gVar.getParent() == this) {
+            j7gVar.layout(0, 0, j7gVar.getMeasuredWidth(), j7gVar.getMeasuredHeight());
+        }
+        RadialProgressView radialProgressView = this.e0;
+        int measuredWidth2 = (i5 - radialProgressView.getMeasuredWidth()) / 2;
+        int measuredHeight = (i6 - radialProgressView.getMeasuredHeight()) / 2;
+        radialProgressView.layout(measuredWidth2, measuredHeight, radialProgressView.getMeasuredWidth() + measuredWidth2, radialProgressView.getMeasuredHeight() + measuredHeight);
+        j7gVar.a.g0(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - pm.M(10.0f));
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        this.c.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2 - pm.M(10.0f), 1073741824));
+        j7g j7gVar = this.j0;
+        if (j7gVar.getParent() == this) {
+            j7gVar.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
+        }
+        this.e0.measure(View.MeasureSpec.makeMeasureSpec(pm.M(44.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(pm.M(44.0f), 1073741824));
+        setMeasuredDimension(size, size2);
+    }
+
+    @Override
+    public final void onRenderedFirstFrame() {
+        this.Q = true;
+        this.P = System.currentTimeMillis();
+        this.j0.invalidate();
+    }
+
+    @Override
+    public final void onStateChanged(boolean z, int i) {
+        j7g j7gVar = this.j0;
+        bof bofVar = this.a;
+        if (i != 2) {
+            if (bofVar.U() != -9223372036854775807L) {
+                j7gVar.b((int) (bofVar.U() / 1000));
+            } else {
+                j7gVar.b(0);
+            }
+        }
+        k7g k7gVar = this.w;
+        if (i != 4 && i != 1 && bofVar.c0()) {
+            k7gVar.g(this, true);
+        } else {
+            k7gVar.g(this, false);
+        }
+        if (bofVar.c0() && i != 4) {
+            n();
+        } else if (i == 4) {
+            this.c0 = true;
+            bofVar.f0();
+            bofVar.p0(0L, false);
+            n();
+            j7gVar.d(true, true);
+        }
+    }
+
+    @Override
+    public final boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
+        if (this.W) {
+            this.W = false;
+            if (this.a0 || this.b0) {
+                if (this.b0) {
+                    this.r = (byte) 1;
+                }
+                this.n.setSurfaceTexture(surfaceTexture);
+                this.n.setSurfaceTextureListener(this.n0);
+                this.n.setVisibility(0);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        if (this.r == 2) {
+            ImageView imageView = this.e;
+            if (imageView != null) {
+                imageView.setVisibility(4);
+                imageView.setImageDrawable(null);
+                Bitmap bitmap = this.h;
+                if (bitmap != null) {
+                    bitmap.recycle();
+                    this.h = null;
+                }
+            }
+            this.d0 = false;
+            int i = this.k0;
+            int i2 = this.l0;
+            this.c.getVideoRotation();
+            this.w.f(this.j0, false, i, i2, this.M);
+            this.r = (byte) 0;
+        }
+    }
+
+    @Override
+    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
+        float f2;
+        kh8 kh8Var = this.c;
+        if (kh8Var != null) {
+            float f3 = i * f;
+            this.k0 = (int) f3;
+            this.l0 = i2;
+            if (i2 == 0) {
+                f2 = 1.0f;
+            } else {
+                f2 = f3 / i2;
+            }
+            kh8Var.a(f2, 0);
+            if (this.a0) {
+                this.w.d(f2);
+            }
+        }
+    }
+
+    @Override
+    public final void onRenderedFirstFrame(cl clVar) {
+    }
+
+    public final void o() {
+    }
+
+    @Override
+    public final void onSeekFinished(cl clVar) {
+    }
+
+    @Override
+    public final void onSeekStarted(cl clVar) {
     }
 }

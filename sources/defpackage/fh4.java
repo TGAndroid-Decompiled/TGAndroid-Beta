@@ -1,25 +1,24 @@
 package defpackage;
+public final class fh4 implements Runnable {
+    public final byte a;
+    public final yh4 b;
 
-import java.io.File;
-import java.util.concurrent.atomic.AtomicBoolean;
-public class fh4 implements nl2 {
-    public final File a;
-    public final sia b;
-    public final AtomicBoolean c;
-
-    public fh4(File file, sia siaVar) {
-        siaVar.getClass();
-        this.a = file;
-        this.b = siaVar;
-        this.c = new AtomicBoolean(false);
-    }
-
-    public static java.lang.Object a(defpackage.fh4 r7, defpackage.xy2 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fh4.a(fh4, xy2):java.lang.Object");
+    public fh4(yh4 yh4Var, byte b) {
+        this.a = b;
+        this.b = yh4Var;
     }
 
     @Override
-    public final void close() {
-        this.c.set(true);
+    public final void run() {
+        byte b = this.a;
+        yh4 yh4Var = this.b;
+        switch (b) {
+            case 0:
+                yh4Var.w0();
+                return;
+            default:
+                yh4Var.v0();
+                return;
+        }
     }
 }

@@ -1,49 +1,22 @@
 package defpackage;
-public final class af4 {
-    public long a;
-    public int b;
-    public final long c;
-    public final long d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final we4 j;
-    public final String k;
-    public int l;
 
-    public af4(long j, int i, long j2, int i2, int i3, int i4, int i5, we4 we4Var, String str) {
-        this.c = j;
-        this.e = i;
-        this.d = j2;
-        this.f = i2;
-        this.g = i3;
-        this.h = i4;
-        this.i = i5;
-        this.j = we4Var;
-        this.k = str;
+import java.io.FileInputStream;
+public final class af4 extends ix2 {
+    public Object a;
+    public FileInputStream b;
+    public Object c;
+    public final bf4 d;
+    public int e;
+
+    public af4(bf4 bf4Var, ix2 ix2Var) {
+        super(ix2Var);
+        this.d = bf4Var;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.e);
-        sb.append(" ");
-        sb.append(this.f);
-        sb.append("/");
-        sb.append(this.g);
-        sb.append("ms ");
-        sb.append(this.h);
-        sb.append("/");
-        sb.append(this.i);
-        sb.append("‰ ");
-        sb.append(this.k);
-        sb.append(" ");
-        Object obj = this.j;
-        if (obj == null) {
-            obj = "-#0 -";
-        }
-        sb.append(obj);
-        return sb.toString();
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return bf4.a(this.d, this);
     }
 }

@@ -1,65 +1,147 @@
 package defpackage;
 
-import android.util.Range;
-public final class sef {
-    public long a;
-    public long b;
-    public double c;
-    public Range d;
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.Typeface;
+import android.net.Uri;
+import android.util.Log;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.lang.reflect.Array;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.nio.ByteBuffer;
+import java.nio.MappedByteBuffer;
+import java.nio.channels.FileChannel;
+import java.util.List;
+public final class sef extends wdi {
+    public static final Class a;
+    public static final Constructor b;
+    public static final Method c;
+    public static final Method d;
 
-    public sef() {
-        Range range = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d));
-        this.d = range;
-        this.c = ((Double) range.getUpper()).doubleValue();
-        this.a = -9223372036854775807L;
-        this.b = -9223372036854775807L;
+    static {
+        Class<?> cls;
+        Method method;
+        Method method2;
+        Constructor<?> constructor = null;
+        try {
+            cls = Class.forName("android.graphics.FontFamily");
+            Constructor<?> constructor2 = cls.getConstructor(null);
+            Class<?> cls2 = Integer.TYPE;
+            method2 = cls.getMethod("addFontWeightStyle", ByteBuffer.class, cls2, List.class, cls2, Boolean.TYPE);
+            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
+            constructor = constructor2;
+        } catch (ClassNotFoundException | NoSuchMethodException e) {
+            Log.e("TypefaceCompatApi24Impl", e.getClass().getName(), e);
+            cls = null;
+            method = null;
+            method2 = null;
+        }
+        b = constructor;
+        a = cls;
+        c = method2;
+        d = method;
     }
 
-    public final void a(long j, long j2) {
-        boolean z;
-        double doubleValue;
-        long j3;
-        boolean z2 = false;
-        if (j != -9223372036854775807L) {
-            z = true;
-        } else {
-            z = false;
+    public static boolean f(Object obj, ByteBuffer byteBuffer, int i, int i2, boolean z) {
+        try {
+            return ((Boolean) c.invoke(obj, byteBuffer, Integer.valueOf(i), null, Integer.valueOf(i2), Boolean.valueOf(z))).booleanValue();
+        } catch (IllegalAccessException | InvocationTargetException unused) {
+            return false;
         }
-        wyh.f(z);
-        if (j2 != -9223372036854775807L) {
-            z2 = true;
+    }
+
+    public static Typeface g(Object obj) {
+        try {
+            Object newInstance = Array.newInstance(a, 1);
+            Array.set(newInstance, 0, obj);
+            return (Typeface) d.invoke(null, newInstance);
+        } catch (IllegalAccessException | InvocationTargetException unused) {
+            return null;
         }
-        wyh.f(z2);
-        long j4 = this.a;
-        if (j4 != -9223372036854775807L) {
-            if (this.b != -9223372036854775807L && j != j4) {
-                doubleValue = (j2 - j3) / (j - j4);
-                this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
-                this.a = j;
-                this.b = j2;
+    }
+
+    @Override
+    public final Typeface a(Context context, iq4 iq4Var, Resources resources, int i) {
+        Object obj;
+        jq4[] jq4VarArr;
+        MappedByteBuffer mappedByteBuffer;
+        try {
+            obj = b.newInstance(null);
+        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
+            obj = null;
+        }
+        if (obj != null) {
+            for (jq4 jq4Var : iq4Var.a) {
+                int i2 = jq4Var.f;
+                File c2 = ydi.c(context);
+                if (c2 != null) {
+                    try {
+                        if (ydi.a(c2, resources, i2)) {
+                            try {
+                                FileInputStream fileInputStream = new FileInputStream(c2);
+                                try {
+                                    FileChannel channel = fileInputStream.getChannel();
+                                    mappedByteBuffer = channel.map(FileChannel.MapMode.READ_ONLY, 0L, channel.size());
+                                    fileInputStream.close();
+                                } finally {
+                                    break;
+                                }
+                            } catch (IOException unused2) {
+                                mappedByteBuffer = null;
+                            }
+                            if (mappedByteBuffer != null && f(obj, mappedByteBuffer, jq4Var.e, jq4Var.b, jq4Var.c)) {
+                            }
+                        }
+                    } finally {
+                        c2.delete();
+                    }
+                }
+                mappedByteBuffer = null;
+                if (mappedByteBuffer != null) {
+                }
+            }
+            return g(obj);
+        }
+        return null;
+    }
+
+    @Override
+    public final Typeface b(Context context, mq4[] mq4VarArr, int i) {
+        Object obj;
+        try {
+            obj = b.newInstance(null);
+        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
+            obj = null;
+        }
+        if (obj != null) {
+            int i2 = 0;
+            zoa zoaVar = new zoa(0);
+            int length = mq4VarArr.length;
+            while (true) {
+                if (i2 < length) {
+                    mq4 mq4Var = mq4VarArr[i2];
+                    Uri uri = mq4Var.a;
+                    ByteBuffer byteBuffer = (ByteBuffer) zoaVar.get(uri);
+                    if (byteBuffer == null) {
+                        byteBuffer = ydi.d(context, uri);
+                        zoaVar.put(uri, byteBuffer);
+                    }
+                    if (byteBuffer == null || !f(obj, byteBuffer, mq4Var.b, mq4Var.c, mq4Var.d)) {
+                        break;
+                    }
+                    i2++;
+                } else {
+                    Typeface g = g(obj);
+                    if (g != null) {
+                        return Typeface.create(g, i);
+                    }
+                }
             }
         }
-        doubleValue = ((Double) this.d.getUpper()).doubleValue();
-        this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
-        this.a = j;
-        this.b = j2;
-    }
-
-    public final void b() {
-        this.c = ((Double) this.d.getUpper()).doubleValue();
-        this.a = -9223372036854775807L;
-        this.b = -9223372036854775807L;
-    }
-
-    public final void c(float f) {
-        boolean z;
-        if (f > 0.0f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        wyh.f(z);
-        this.d = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d / f));
-        b();
+        return null;
     }
 }

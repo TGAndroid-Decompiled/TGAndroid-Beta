@@ -1,184 +1,142 @@
 package defpackage;
 
-import android.os.SystemClock;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class m0a extends wg6 {
-    public static final ArrayList c0 = new ArrayList();
-    public static final ArrayList d0 = new ArrayList();
-    public p1a R;
-    public boolean S;
-    public i0a T;
-    public long U;
-    public long V;
-    public long W;
-    public o1a X;
-    public l0a Y;
-    public volatile int Z;
-    public volatile int a0;
-    public yg6 b0;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+public final class m0a extends View {
+    public l0a a;
+    public final un b;
+    public final cn0 c;
+    public p99 d;
+    public boolean e;
+    private final Path f;
+    public final RectF h;
+    public final RectF n;
+    public boolean r;
+    public final n0a s;
 
-    public static void I(o1a o1aVar, Runnable runnable) {
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList3 = c0;
-            if (i >= arrayList3.size()) {
-                break;
+    public m0a(n0a n0aVar, Context context) {
+        super(context);
+        this.s = n0aVar;
+        this.b = new un(this, 0L, 260L, t43.h);
+        this.f = new Path();
+        this.h = new RectF();
+        this.n = new RectF();
+        u8i.a(this);
+        en0 en0Var = n0aVar.w;
+        if (en0Var != null) {
+            cn0 c = en0Var.c(this, null, false);
+            c.q(n0aVar.x);
+            c.v(pm.M(5.0f));
+            c.s = false;
+            an0 an0Var = c.k0;
+            if (an0Var != null) {
+                an0Var.g(false);
             }
-            m0a m0aVar = (m0a) arrayList3.get(i);
-            if (m0aVar.X == o1aVar) {
-                m0aVar.Y = new l0a(m0aVar, o1aVar);
-            }
-            p1a p1aVar = m0aVar.R;
-            if (p1aVar != null) {
-                arrayList.add(p1aVar);
-                arrayList2.add(m0aVar.Y);
-            }
-            i++;
+            qp8.s(c, pm.M(6.0f), 4.0f);
+            this.c = c;
         }
-        ArrayList arrayList4 = new ArrayList(d0);
-        int size = arrayList4.size() + arrayList.size();
-        if (size == 0) {
-            if (runnable != null) {
-                runnable.run();
-                return;
-            }
+    }
+
+    public final void a(boolean z, boolean z2) {
+        if (this.e == z) {
             return;
         }
-        j0a j0aVar = new j0a(new int[]{size}, runnable, (byte) 0);
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            ((p1a) arrayList.get(i2)).l((o1a) arrayList2.get(i2), j0aVar);
-        }
-        for (int i3 = 0; i3 < arrayList4.size(); i3++) {
-            p1a p1aVar2 = (p1a) arrayList4.get(i3);
-            p1aVar2.getClass();
-            if (!p1aVar2.b.post(new i1a(p1aVar2, j0aVar, (byte) 1))) {
-                j0aVar.run();
-            }
-        }
-    }
-
-    public final void J() {
-        long min;
-        if (this.w) {
-            return;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = this.U;
-        if (j == 0) {
-            min = 4000;
-        } else {
-            min = Math.min(j << 1, 60000L);
-        }
-        this.U = min;
-        this.V = min + elapsedRealtime;
-        this.W = elapsedRealtime;
-        n();
-    }
-
-    public final void K() {
-        if (!this.w) {
-            this.S = true;
-            if (this.T == null && !this.I) {
-                long elapsedRealtime = this.V - SystemClock.elapsedRealtime();
-                if (elapsedRealtime > 0) {
-                    ug4.b("[LivePlayer] rejoin in " + elapsedRealtime + " ms");
-                    i0a i0aVar = new i0a(this, (byte) 0);
-                    this.T = i0aVar;
-                    nm.i3(i0aVar, elapsedRealtime);
-                    return;
-                }
-                J();
-            }
-        }
-    }
-
-    public final void L(o1a o1aVar) {
-        l0a l0aVar;
-        if (this.X != o1aVar) {
-            this.X = o1aVar;
-            if (o1aVar != null) {
-                l0aVar = new l0a(this, o1aVar);
+        this.e = z;
+        l0a l0aVar = this.a;
+        if (l0aVar != null) {
+            l0aVar.o = z;
+            un unVar = this.b;
+            if (z2) {
+                l0aVar.h = l0aVar.M;
+                l0aVar.f = l0aVar.N;
+                l0aVar.g = l0aVar.O;
+                unVar.f(true, 0.0f);
             } else {
-                l0aVar = null;
+                unVar.f(true, 1.0f);
             }
-            this.Y = l0aVar;
-            p1a p1aVar = this.R;
-            if (p1aVar != null) {
-                p1aVar.l(l0aVar, null);
+            invalidate();
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (!this.r) {
+            l0a l0aVar = this.a;
+            if (l0aVar != null) {
+                l0aVar.a();
             }
+            this.r = true;
         }
     }
 
     @Override
-    public final void a() {
-        p1a p1aVar = this.R;
-        if (p1aVar != null) {
-            p1aVar.b.post(new su(p1aVar, this.K, (byte) 6));
-        }
-    }
-
-    @Override
-    public final void d() {
-        L(null);
-    }
-
-    @Override
-    public final boolean q() {
-        return true;
-    }
-
-    @Override
-    public final void t() {
-        i0a i0aVar = this.T;
-        if (i0aVar != null) {
-            nm.r(i0aVar);
-            this.T = null;
-        }
-        this.S = false;
-        p1a p1aVar = this.R;
-        if (p1aVar != null) {
-            this.R = null;
-            this.Y = null;
-            d0.add(p1aVar);
-            k0a k0aVar = new k0a(p1aVar, (byte) 0);
-            if (!p1aVar.b.post(new i1a(p1aVar, k0aVar, (byte) 1))) {
-                k0aVar.run();
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        if (this.r) {
+            l0a l0aVar = this.a;
+            if (l0aVar != null) {
+                l0aVar.b();
             }
-        }
-        c0.remove(this);
-    }
-
-    @Override
-    public final void v() {
-        if (this.U != 0 && SystemClock.elapsedRealtime() - this.W >= 60000) {
-            this.U = 0L;
-            this.V = 0L;
+            this.r = false;
         }
     }
 
     @Override
-    public final void w(TLRPC.TL_error tL_error) {
-        nm.h3(new po9(this, tL_error, (byte) 20));
-    }
-
-    @Override
-    public final void x() {
-        K();
-    }
-
-    @Override
-    public final void y(d0c d0cVar, boolean z) {
-        nm.h3(new i0a(this, (byte) 1));
-    }
-
-    @Override
-    public final void z(boolean z) {
-        p1a p1aVar = this.R;
-        if (p1aVar != null) {
-            p1aVar.k(z);
+    public final void onDraw(Canvas canvas) {
+        int i;
+        n0a n0aVar = this.s;
+        Paint paint = n0aVar.y;
+        int width = (getWidth() - this.a.z) / 2;
+        int height = getHeight();
+        l0a l0aVar = this.a;
+        int i2 = l0aVar.A;
+        int i3 = (height - i2) / 2;
+        cn0 cn0Var = this.c;
+        if (cn0Var != null) {
+            Rect rect = pm.Q;
+            rect.set(width, i3, l0aVar.z + width, i2 + i3);
+            RectF rectF = this.n;
+            rectF.set(rect);
+            RectF rectF2 = this.h;
+            if (!rectF.equals(rectF2)) {
+                rectF2.set(rectF);
+                q99.h(rectF2, rectF, this.f);
+            }
+            rect.inset(-pm.M(4.0f), -pm.M(4.0f));
+            rect.right = pm.M(1.0f) + rect.right;
+            cn0Var.setBounds(rect);
+            canvas.save();
+            canvas.clipPath(this.f);
+            cn0Var.draw(canvas);
+            wue wueVar = n0aVar.c;
+            if (wueVar == null ? ave.I.o() : wueVar.a()) {
+                i = 687865855;
+            } else {
+                i = -1;
+            }
+            paint.setColor(i);
+            canvas.drawPath(this.f, paint);
+            canvas.restore();
         }
+        this.a.d(canvas, width, i3, this.b.f(false, 1.0f), 1.0f, false, false, 0.0f);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int M;
+        int M2 = pm.M(8.67f);
+        l0a l0aVar = this.a;
+        if (l0aVar != null) {
+            M = l0aVar.z;
+        } else {
+            M = pm.M(44.33f);
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(M2 + M, 1073741824), i2);
     }
 }

@@ -1,73 +1,28 @@
 package defpackage;
-public abstract class aqh {
-    public static r05 a(String str, String str2) {
-        Exception a;
-        try {
-            x05 x05Var = new x05(new h1((byte) 26), null);
-            if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_ABORT_ERROR")) {
-                a = plh.a(new h1((byte) 0), str2, x05Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_CONSTRAINT_ERROR")) {
-                a = plh.a(new h1((byte) 1), str2, x05Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_DATA_CLONE_ERROR")) {
-                a = plh.a(new h1((byte) 2), str2, x05Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_DATA_ERROR")) {
-                a = plh.a(new h1((byte) 3), str2, x05Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_ENCODING_ERROR")) {
-                a = plh.a(new h1((byte) 4), str2, x05Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_HIERARCHY_REQUEST_ERROR")) {
-                a = plh.a(new h1((byte) 5), str2, x05Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_IN_USE_ATTRIBUTE_ERROR")) {
-                a = plh.a(new h1((byte) 6), str2, x05Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_CHARACTER_ERROR")) {
-                a = plh.a(new h1((byte) 7), str2, x05Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_MODIFICATION_ERROR")) {
-                a = plh.a(new h1((byte) 8), str2, x05Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_NODE_TYPE_ERROR")) {
-                a = plh.a(new h1((byte) 9), str2, x05Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_STATE_ERROR")) {
-                a = plh.a(new h1((byte) 10), str2, x05Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NAMESPACE_ERROR")) {
-                a = plh.a(new h1((byte) 11), str2, x05Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NETWORK_ERROR")) {
-                a = plh.a(new h1((byte) 12), str2, x05Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NO_MODIFICATION_ALLOWED_ERROR")) {
-                a = plh.a(new h1((byte) 13), str2, x05Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_ALLOWED_ERROR")) {
-                a = plh.a(new h1((byte) 14), str2, x05Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_FOUND_ERROR")) {
-                a = plh.a(new h1((byte) 15), str2, x05Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_READABLE_ERROR")) {
-                a = plh.a(new h1((byte) 16), str2, x05Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_SUPPORTED_ERROR")) {
-                a = plh.a(new h1((byte) 17), str2, x05Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_OPERATION_ERROR")) {
-                a = plh.a(new h1((byte) 18), str2, x05Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_OPT_OUT_ERROR")) {
-                a = plh.a(new h1((byte) 19), str2, x05Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_QUOTA_EXCEEDED_ERROR")) {
-                a = plh.a(new h1((byte) 20), str2, x05Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_READ_ONLY_ERROR")) {
-                a = plh.a(new h1((byte) 21), str2, x05Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_SECURITY_ERROR")) {
-                a = plh.a(new h1((byte) 22), str2, x05Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_SYNTAX_ERROR")) {
-                a = plh.a(new h1((byte) 23), str2, x05Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_TIMEOUT_ERROR")) {
-                a = plh.a(new h1((byte) 24), str2, x05Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_TRANSACTION_INACTIVE_ERROR")) {
-                a = plh.a(new h1((byte) 25), str2, x05Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_UNKNOWN_ERROR")) {
-                a = plh.a(new h1((byte) 26), str2, x05Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_VERSION_ERROR")) {
-                a = plh.a(new h1((byte) 27), str2, x05Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_WRONG_DOCUMENT_ERROR")) {
-                a = plh.a(new h1((byte) 28), str2, x05Var);
-            } else {
-                throw new Exception();
-            }
-            return (r05) a;
-        } catch (pw4 unused) {
-            return new q05(str2, str);
-        }
+public enum aqh implements k1i {
+    UNKNOWN_FORMAT(0),
+    CONTACT_INFO(1),
+    EMAIL(2),
+    ISBN(3),
+    PHONE(4),
+    PRODUCT(5),
+    SMS(6),
+    TEXT(7),
+    URL(8),
+    WIFI(9),
+    GEO(10),
+    CALENDAR_EVENT(11),
+    DRIVER_LICENSE(12),
+    BOARDING_PASS(13);
+    
+    public final byte a;
+
+    aqh(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final String toString() {
+        return "<" + aqh.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

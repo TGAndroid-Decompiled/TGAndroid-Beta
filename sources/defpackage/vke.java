@@ -1,42 +1,45 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import android.widget.ViewSwitcher;
-public class vke extends ViewSwitcher {
-    public final void a(CharSequence charSequence, boolean z, boolean z2) {
-        if (z2 || !TextUtils.equals(charSequence, getCurrentView().getText())) {
-            if (z) {
-                getNextView().setText(charSequence);
-                showNext();
-                return;
-            }
-            getCurrentView().setText(charSequence);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class vke extends TLMethod {
+    public c2c call;
+    public int flags;
+    public boolean start;
+    public String title;
+    public boolean video;
+    public boolean video_portrait;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return g8d.a(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "phone.toggleGroupCallRecord";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-248985848);
+        boolean z = true;
+        int flag = TLObject.setFlag(this.flags, 1, this.start);
+        this.flags = flag;
+        if (this.title == null) {
+            z = false;
         }
-    }
-
-    @Override
-    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
-        if (view instanceof TextView) {
-            super.addView(view, i, layoutParams);
-        } else {
-            s98.d();
+        int flag2 = TLObject.setFlag(flag, 2, z);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.call.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.title);
         }
-    }
-
-    @Override
-    public TextView getCurrentView() {
-        return (TextView) super.getCurrentView();
-    }
-
-    @Override
-    public TextView getNextView() {
-        return (TextView) super.getNextView();
-    }
-
-    public void setText(CharSequence charSequence) {
-        a(charSequence, true, false);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeBool(this.video_portrait);
+        }
     }
 }

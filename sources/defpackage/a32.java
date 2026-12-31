@@ -1,36 +1,38 @@
 package defpackage;
 
-import android.view.View;
-import java.io.Serializable;
-public final class a32 implements t22, sbf, tbf {
-    public final g32 a;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class a32 implements Runnable {
+    public final byte a;
+    public final b32 b;
+    public final String c;
+    public final int d;
 
-    public a32(g32 g32Var) {
-        this.a = g32Var;
+    public a32(b32 b32Var, String str, int i, byte b) {
+        this.a = b;
+        this.b = b32Var;
+        this.c = str;
+        this.d = i;
     }
 
     @Override
-    public final Boolean f(v6f v6fVar, View view, Integer num, Float f, Float f2) {
-        this.a.e0(v6fVar, view);
-        return Boolean.TRUE;
-    }
-
-    @Override
-    public final float get() {
-        g32 g32Var = this.a;
-        float bottom = g32Var.O.getBottom();
-        dn3 dn3Var = g32Var.R;
-        if (dn3Var == null) {
-            return bottom;
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                b32 b32Var = this.b;
+                String str = this.c;
+                int i = this.d;
+                b32Var.getClass();
+                pm.h3(new a32(b32Var, str, i, (byte) 1));
+                return;
+            default:
+                b32 b32Var2 = this.b;
+                String str2 = this.c;
+                int i2 = this.d;
+                b32Var2.getClass();
+                int i3 = zhf.w0;
+                Utilities.g.b(new p01(b32Var2, str2, new ArrayList(uv2.r(i3).c0.values()), new ArrayList(uv2.r(i3).i0), i3, i2));
+                return;
         }
-        return Math.max(bottom, nm.V1(bottom, ((dn3Var.getPaddingBottom() + (dn3Var.getPaddingTop() + dn3Var.getTop())) + dn3Var.getMetadata().g.a) - nm.M(14.0f), dn3Var.getMetadata().c.a));
-    }
-
-    @Override
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.e0((v6f) obj, (View) obj2);
     }
 }

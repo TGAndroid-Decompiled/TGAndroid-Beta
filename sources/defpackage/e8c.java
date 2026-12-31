@@ -2,22 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class e8c extends c8c {
-    public d0c payment_token;
+public final class e8c extends d8c {
+    public long access_hash;
+    public long id;
 
     @Override
     public final String getName() {
-        return "inputPaymentCredentialsGooglePay";
+        return "inputWallPaper";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.payment_token = d0c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1966921727);
-        this.payment_token.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-433014407);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeInt64(this.access_hash);
     }
 }

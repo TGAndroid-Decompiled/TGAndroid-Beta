@@ -1,26 +1,35 @@
 package defpackage;
 
 import android.content.Context;
-public final class a22 extends f02 {
-    public final w22 C0;
+import android.view.View;
+public final class a22 extends zef {
+    static {
+        zef.h(new zef());
+    }
 
-    public a22(w22 w22Var, ule uleVar, Context context) {
-        super(2131232725, uleVar, context, false);
-        this.C0 = w22Var;
+    public static aff i(CharSequence charSequence, String str) {
+        aff M = aff.M(a22.class);
+        M.m = str;
+        M.n = charSequence;
+        return M;
     }
 
     @Override
-    public final boolean b() {
+    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+        b22 b22Var = (b22) view;
+        CharSequence charSequence = affVar.m;
+        CharSequence charSequence2 = affVar.n;
+        b22Var.b.setText(charSequence);
+        b22Var.c.setText(charSequence2);
+    }
+
+    @Override
+    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+        return new b22(context, wueVar);
+    }
+
+    @Override
+    public final boolean f() {
         return false;
-    }
-
-    @Override
-    public final boolean c() {
-        return !this.C0.g2;
-    }
-
-    @Override
-    public final int getFillColor() {
-        return yle.u0(yle.M5, this.C0.a);
     }
 }

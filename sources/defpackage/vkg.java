@@ -1,76 +1,93 @@
 package defpackage;
 
-import java.util.List;
-import java.util.Map;
-public abstract class vkg {
-    public static final void a(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            for (Object obj2 : (List) obj) {
-                a(sb, i, str, obj2);
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class vkg extends e4 {
+    public static final Parcelable.Creator<vkg> CREATOR = new pig((byte) 19);
+    public final znh a;
+    public final znh b;
+    public final znh c;
+    public final int d;
+
+    public vkg(znh znhVar, znh znhVar2, znh znhVar3, int i) {
+        this.a = znhVar;
+        this.b = znhVar2;
+        this.c = znhVar3;
+        this.d = i;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof vkg) {
+            vkg vkgVar = (vkg) obj;
+            if (t5i.a(this.a, vkgVar.a) && t5i.a(this.b, vkgVar.b) && t5i.a(this.c, vkgVar.c) && this.d == vkgVar.d) {
+                return true;
             }
-        } else if (obj instanceof Map) {
-            for (Map.Entry entry : ((Map) obj).entrySet()) {
-                a(sb, i, str, entry);
-            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, Integer.valueOf(this.d)});
+    }
+
+    public final String toString() {
+        byte[] p;
+        byte[] p2;
+        byte[] bArr = null;
+        znh znhVar = this.a;
+        if (znhVar == null) {
+            p = null;
         } else {
-            sb.append('\n');
-            int i2 = 0;
-            for (int i3 = 0; i3 < i; i3++) {
-                sb.append(' ');
-            }
-            sb.append(str);
-            if (obj instanceof String) {
-                sb.append(": \"");
-                cjg cjgVar = cjg.c;
-                sb.append(d9i.a(new cjg(((String) obj).getBytes(epg.a))));
-                sb.append('\"');
-            } else if (obj instanceof cjg) {
-                sb.append(": \"");
-                sb.append(d9i.a((cjg) obj));
-                sb.append('\"');
-            } else {
-                if (obj instanceof vog) {
-                    sb.append(" {");
-                    b((vog) obj, sb, i + 2);
-                    sb.append("\n");
-                    while (i2 < i) {
-                        sb.append(' ');
-                        i2++;
-                    }
-                } else if (obj instanceof Map.Entry) {
-                    sb.append(" {");
-                    Map.Entry entry2 = (Map.Entry) obj;
-                    int i4 = i + 2;
-                    a(sb, i4, "key", entry2.getKey());
-                    a(sb, i4, "value", entry2.getValue());
-                    sb.append("\n");
-                    while (i2 < i) {
-                        sb.append(' ');
-                        i2++;
-                    }
-                } else {
-                    sb.append(": ");
-                    sb.append(obj.toString());
-                    return;
-                }
-                sb.append("}");
-            }
+            p = znhVar.p();
         }
+        String b = u2h.b(p);
+        znh znhVar2 = this.b;
+        if (znhVar2 == null) {
+            p2 = null;
+        } else {
+            p2 = znhVar2.p();
+        }
+        String b2 = u2h.b(p2);
+        znh znhVar3 = this.c;
+        if (znhVar3 != null) {
+            bArr = znhVar3.p();
+        }
+        String b3 = u2h.b(bArr);
+        StringBuilder o = loa.o("HmacSecretExtension{coseKeyAgreement=", b, ", saltEnc=", b2, ", saltAuth=");
+        o.append(b3);
+        o.append(", getPinUvAuthProtocol=");
+        return loa.l(o, this.d, "}");
     }
 
-    public static void b(defpackage.vog r17, java.lang.StringBuilder r18, int r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vkg.b(vog, java.lang.StringBuilder, int):void");
-    }
-
-    public static final String c(String str) {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < str.length(); i++) {
-            char charAt = str.charAt(i);
-            if (Character.isUpperCase(charAt)) {
-                sb.append("_");
-            }
-            sb.append(Character.toLowerCase(charAt));
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        byte[] p;
+        byte[] p2;
+        int r = o8i.r(parcel, 20293);
+        byte[] bArr = null;
+        znh znhVar = this.a;
+        if (znhVar == null) {
+            p = null;
+        } else {
+            p = znhVar.p();
         }
-        return sb.toString();
+        o8i.c(parcel, 1, p);
+        znh znhVar2 = this.b;
+        if (znhVar2 == null) {
+            p2 = null;
+        } else {
+            p2 = znhVar2.p();
+        }
+        o8i.c(parcel, 2, p2);
+        znh znhVar3 = this.c;
+        if (znhVar3 != null) {
+            bArr = znhVar3.p();
+        }
+        o8i.c(parcel, 3, bArr);
+        o8i.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        o8i.s(parcel, r);
     }
 }

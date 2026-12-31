@@ -1,120 +1,60 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.view.KeyEvent;
-import android.view.View;
-public final class z7b implements View.OnClickListener {
-    public final byte a = 1;
-    public final int b;
-    public final boolean c;
-    public final ule d;
-    public final long e;
-    public final KeyEvent.Callback f;
-    public final Object h;
-    public final Object n;
-    public final Context r;
-    public final Object s;
+import java.util.HashMap;
+import org.telegram.messenger.support.LongSparseIntArray;
+public final class z7b implements yjf {
+    public final byte a;
+    public final t8b b;
 
-    public z7b(w61 w61Var, int i, itc itcVar, dz0[] dz0VarArr, long j, Activity activity, ule uleVar, boolean z, String str) {
-        this.f = w61Var;
-        this.b = i;
-        this.h = itcVar;
-        this.n = dz0VarArr;
-        this.e = j;
-        this.r = activity;
-        this.d = uleVar;
-        this.c = z;
-        this.s = str;
+    public z7b(t8b t8bVar, byte b) {
+        this.a = b;
+        this.b = t8bVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        int i;
-        String str;
+    public final void a(Object obj) {
         byte b = this.a;
-        Object obj = this.s;
-        boolean z = this.c;
-        Object obj2 = this.n;
-        Object obj3 = this.h;
-        KeyEvent.Callback callback = this.f;
+        t8b t8bVar = this.b;
         switch (b) {
             case 0:
-                w61 w61Var = (w61) callback;
-                itc itcVar = (itc) obj3;
-                dz0[] dz0VarArr = (dz0[]) obj2;
-                Activity activity = (Activity) this.r;
-                String str2 = (String) obj;
-                if (!w61Var.U) {
-                    int i2 = this.b;
-                    h7b v = h7b.v(i2, false);
-                    long j = this.e;
-                    v00 v00Var = new v00(w61Var, itcVar, i2, dz0VarArr, j, (byte) 12);
-                    if (v.f.amount < itcVar.pricing.amount) {
-                        long j2 = itcVar.pricing.amount;
-                        if (z) {
-                            i = 8;
-                        } else if (j < 0) {
-                            i = 2;
-                        } else {
-                            i = 7;
+                l8b l8bVar = (l8b) obj;
+                HashMap hashMap = t8bVar.H;
+                byte b2 = l8bVar.e;
+                int i = l8bVar.f;
+                long j = l8bVar.d;
+                if (b2 == 0 && i > 0) {
+                    HashMap hashMap2 = (HashMap) hashMap.get(Long.valueOf(j));
+                    if (hashMap2 != null) {
+                        hashMap2.remove(Integer.valueOf(i));
+                        if (hashMap2.isEmpty()) {
+                            hashMap.remove(Long.valueOf(j));
+                            return;
                         }
-                        new a9b(activity, this.d, j2, i, str2, v00Var, j).show();
                         return;
                     }
-                    v00Var.run();
                     return;
                 }
+                HashMap hashMap3 = t8bVar.G[b2];
+                if (hashMap3 != null) {
+                    hashMap3.remove(Long.valueOf(j));
+                    return;
+                }
+                return;
+            case 1:
+                t8bVar.f = (LongSparseIntArray) obj;
                 return;
             default:
-                cab cabVar = (cab) callback;
-                dc7 dc7Var = (dc7) obj3;
-                yv1 yv1Var = (yv1) obj2;
-                bxb bxbVar = (bxb) obj;
-                if (!cabVar.M1) {
-                    long value = cabVar.r1.getValue();
-                    if ((cabVar.K1 != null || (dc7Var != null && yv1Var != null)) && cabVar.Q1 == null) {
-                        int i3 = this.b;
-                        if (mk7.w1(i3).B2()) {
-                            csg.b(i3);
-                            return;
-                        }
-                        h7b v2 = h7b.v(i3, false);
-                        sh7 sh7Var = new sh7(cabVar, value, v2, dc7Var, yv1Var, (byte) 21);
-                        if (v2.e && v2.m().amount < value) {
-                            Context context = this.r;
-                            ule uleVar = this.d;
-                            long j3 = this.e;
-                            if (z) {
-                                new a9b(context, uleVar, value, 17, gj3.r(i3, j3), sh7Var, j3).show();
-                                return;
-                            }
-                            if (bxbVar == null) {
-                                str = "";
-                            } else {
-                                str = bxbVar.title;
-                            }
-                            new a9b(context, uleVar, value, 5, str, sh7Var, j3).show();
-                            return;
-                        }
-                        sh7Var.run();
-                        return;
-                    }
+                dtd dtdVar = (dtd) obj;
+                t8bVar.n = false;
+                if (dtdVar != null) {
+                    t8bVar.a0(dtdVar, false, true, false);
+                    t8bVar.S(false);
+                    t8bVar.S(true);
                     return;
                 }
+                t8bVar.p();
+                t8bVar.V();
                 return;
         }
-    }
-
-    public z7b(cab cabVar, dc7 dc7Var, yv1 yv1Var, int i, boolean z, Context context, ule uleVar, long j, bxb bxbVar) {
-        this.f = cabVar;
-        this.h = dc7Var;
-        this.n = yv1Var;
-        this.b = i;
-        this.c = z;
-        this.r = context;
-        this.d = uleVar;
-        this.e = j;
-        this.s = bxbVar;
     }
 }

@@ -2,22 +2,42 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class y9c extends w9c {
-    public String slug;
+import org.telegram.tgnet.TLObject;
+public class y9c extends r9c {
+    public myb address;
+    public int flags;
+    public lyb geo;
 
     @Override
     public final String getName() {
-        return "inputSavedStarGiftSlug";
+        return "mediaAreaGeoPoint";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.slug = inputSerializedData.readString(z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        TLObject tLObject;
+        this.flags = inputSerializedData.readInt32(z);
+        this.coordinates = s9c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.geo = lyb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            int readInt32 = inputSerializedData.readInt32(z);
+            if (-565420653 != readInt32) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+            this.address = (myb) TLObject.TLdeserialize("geoPointAddress", tLObject, inputSerializedData, readInt32, z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(545636920);
-        outputSerializedData.writeString(this.slug);
+        outputSerializedData.writeInt32(-891992787);
+        outputSerializedData.writeInt32(this.flags);
+        this.coordinates.serializeToStream(outputSerializedData);
+        this.geo.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.address.serializeToStream(outputSerializedData);
+        }
     }
 }

@@ -1,45 +1,42 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class e81 extends q91 {
-    public final byte L = 1;
-    public final Object M;
+public final class e81 extends h71 {
+    public final f81 i0;
 
-    public e81(oi3 oi3Var, Context context, e eVar) {
-        super(context, eVar, null, null);
-        this.M = oi3Var;
-    }
-
-    public final void f(boolean z) {
-        t81 t81Var = (t81) this.M;
-        if (z) {
-            fo0 fo0Var = t81Var.W;
-            if (fo0Var != null) {
-                fo0Var.a(true, true);
-            }
-            t81.j0(t81Var).h0();
-            return;
-        }
-        t81.k0(t81Var).M();
+    public e81(f81 f81Var, Context context) {
+        super(context, 11, h71.d0, 0, h71.e0);
+        this.i0 = f81Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.L) {
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((((oi3) this.M).p1 - a.getCurrentActionBarHeight()) - nm.m, 1073741824));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
+    public final void c(int i, boolean z) {
+        h81 h81Var = (h81) this.i0.f;
+        if (!z) {
+            h81Var.b.u1();
+            return;
         }
-    }
-
-    public e81(t81 t81Var, Context context, t81 t81Var2, d65 d65Var, fua fuaVar) {
-        super(context, t81Var2, d65Var, fuaVar);
-        this.M = t81Var;
+        int i2 = -1;
+        if (i == 8) {
+            i = -1;
+        }
+        int i3 = 0;
+        while (true) {
+            if (i3 < h81Var.j0.size()) {
+                c81 c81Var = (c81) h81Var.j0.get(i3);
+                if (c81Var != null && c81Var.a == 11 && c81Var.f == i) {
+                    i2 = i3;
+                    break;
+                }
+                i3++;
+            } else {
+                break;
+            }
+        }
+        if (i2 >= 0) {
+            h81Var.b.l1(new zf(i2, (byte) 3), 0, true);
+        } else {
+            h81Var.b.u1();
+        }
     }
 }

@@ -1,20 +1,42 @@
 package defpackage;
-public final class da9 {
-    public final String a;
-    public final String b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-    public final long f;
-    public final boolean g;
 
-    public da9(String str, String str2, boolean z, boolean z2, boolean z3, long j, boolean z4) {
-        this.a = str;
-        this.b = str2;
-        this.c = z;
-        this.d = z2;
-        this.e = z3;
-        this.f = j;
-        this.g = z4;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+public final class da9 extends zef {
+    public static final int b = 0;
+
+    static {
+        zef.h(new zef());
+    }
+
+    @Override
+    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+        f97 f97Var = (f97) view;
+        f97Var.a((TLObject) affVar.H, affVar.A, true);
+        f97Var.setOnClickListener(affVar.E);
+    }
+
+    @Override
+    public final boolean c(aff affVar, aff affVar2) {
+        if (affVar.C == affVar2.C) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+        f97 f97Var = new f97(context);
+        f97Var.setBackground(ave.L0(false));
+        return f97Var;
+    }
+
+    @Override
+    public final boolean e(aff affVar, aff affVar2) {
+        if (affVar.C == affVar2.C) {
+            return true;
+        }
+        return false;
     }
 }

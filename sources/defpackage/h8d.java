@@ -2,26 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class h8d extends TLObject {
-    public String digital_credential_payload;
-    public String nonce;
-
+public final class h8d extends g8d {
     @Override
     public final String getName() {
-        return "auth.firebasePnvIntent";
+        return "updateShort";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.nonce = inputSerializedData.readString(z);
-        this.digital_credential_payload = inputSerializedData.readString(z);
+        this.update = a2d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.date = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-547700724);
-        outputSerializedData.writeString(this.nonce);
-        outputSerializedData.writeString(this.digital_credential_payload);
+        outputSerializedData.writeInt32(2027216577);
+        this.update.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.date);
     }
 }

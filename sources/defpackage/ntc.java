@@ -1,41 +1,34 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public abstract class ntc extends TLObject {
-    public ukc peer;
+public final class ntc extends TLObject {
+    public static final int a = 0;
+    public int count;
+    public int date;
+    public int max_msg_id;
+    public int min_msg_id;
 
-    public static ntc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        switch (i) {
-            case -1779253276:
-                tLObject = new TLObject();
-                break;
-            case -1269320843:
-                tLObject = new TLObject();
-                break;
-            case -670195363:
-                tLObject = new TLObject();
-                break;
-            case -382740222:
-                tLObject = new TLObject();
-                break;
-            case -110658899:
-                tLObject = new TLObject();
-                break;
-            case 621656824:
-                tLObject = new TLObject();
-                break;
-            case 1617438738:
-                tLObject = new TLObject();
-                break;
-            case 2069236235:
-                tLObject = new TLObject();
-                break;
-            default:
-                tLObject = null;
-                break;
-        }
-        return (ntc) TLObject.TLdeserialize("StarsTransactionPeer", tLObject, inputSerializedData, i, z);
+    @Override
+    public final String getName() {
+        return "searchResultsCalendarPeriod";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.date = inputSerializedData.readInt32(z);
+        this.min_msg_id = inputSerializedData.readInt32(z);
+        this.max_msg_id = inputSerializedData.readInt32(z);
+        this.count = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-911191137);
+        outputSerializedData.writeInt32(this.date);
+        outputSerializedData.writeInt32(this.min_msg_id);
+        outputSerializedData.writeInt32(this.max_msg_id);
+        outputSerializedData.writeInt32(this.count);
     }
 }

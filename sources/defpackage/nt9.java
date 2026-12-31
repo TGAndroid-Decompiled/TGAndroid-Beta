@@ -1,511 +1,397 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.Components.RadialProgress2;
-public final class nt9 implements zt3 {
-    public static ColorMatrixColorFilter Y;
-    public final boolean H;
-    public final float I;
-    public int J;
-    public int K;
-    public int L;
-    public int M;
-    public boolean N;
-    public int O;
-    public int P;
-    public int Q;
-    public final int R;
-    public final int S;
-    public boolean T;
-    public boolean U;
-    public boolean V;
-    public View W;
-    public final tu9 X;
-    public final xu9 a;
-    public final TL_iv.PageBlock b;
-    public final ImageReceiver c;
-    public final ImageReceiver d;
-    public Bitmap e;
-    public RadialProgress2 f;
-    public final TLRPC.Photo h;
-    public final TLRPC.PhotoSize n;
-    public final TLRPC.TL_photoStrippedSize r;
-    public final TLRPC.Document s;
-    public final TLRPC.PhotoSize w;
-    public final TLRPC.TL_photoStrippedSize x;
-    public final boolean y;
+import android.graphics.Path;
+import java.util.Arrays;
+public abstract class nt9 {
+    public static final float[] a = new float[512];
+    public static final float[] b = new float[512];
+    public static final float[][] c = new float[4];
 
-    public nt9(xu9 xu9Var, TL_iv.pageBlockVideo pageblockvideo) {
-        boolean z;
-        float f;
+    static {
+        double d;
+        double d2;
+        double d3;
+        float[][] fArr;
         int i;
-        this.c = new ImageReceiver(null);
-        this.d = new ImageReceiver(null);
-        this.O = -1;
-        this.R = nm.M(48.0f);
-        this.X = new tu9();
-        this.a = xu9Var;
-        this.b = pageblockvideo;
-        this.h = null;
-        this.n = null;
-        this.r = null;
-        TLRPC.Document s = xu9Var.s(pageblockvideo.video_id);
-        this.s = s;
-        boolean Y4 = dc7.Y4(s);
-        this.H = Y4;
-        if (!Y4 && !dc7.G3(s, false)) {
-            z = false;
-        } else {
-            z = true;
-        }
-        this.y = z;
-        if (s != null) {
-            this.w = pg4.y(s.thumbs, 320, false, null, true);
-            this.x = pg4.T(s.thumbs);
-        } else {
-            this.w = null;
-            this.x = null;
-        }
-        if (s != null) {
-            for (int i2 = 0; i2 < this.s.attributes.size(); i2++) {
-                u0c u0cVar = this.s.attributes.get(i2);
-                if ((u0cVar instanceof b1c) && (i = u0cVar.h) > 0) {
-                    f = u0cVar.w / i;
-                    break;
-                }
+        int i2;
+        double[] f;
+        double d4;
+        double d5;
+        int i3 = 512;
+        int i4 = 4;
+        int i5 = 0;
+        while (true) {
+            d = 512.0d;
+            d2 = 6.283185307179586d;
+            if (i5 >= 512) {
+                break;
             }
+            double d6 = (i5 * 6.283185307179586d) / 512.0d;
+            a[i5] = (float) Math.cos(d6);
+            b[i5] = (float) Math.sin(d6);
+            i5++;
         }
-        f = 1.0f;
-        this.I = f;
-        this.S = bu3.q(xu9Var.a).k();
-        ImageReceiver imageReceiver = this.c;
-        imageReceiver.C1 = true;
-        this.d.C1 = true;
-        imageReceiver.k1 = new mt9(this);
-    }
-
-    @Override
-    public final void H(boolean z) {
-        m(this.W, false);
-    }
-
-    @Override
-    public final void T(String str) {
-        RadialProgress2 radialProgress2 = this.f;
-        if (radialProgress2 != null) {
-            radialProgress2.n(true, 1.0f);
-        }
-        if (this.y && (a() || this.V)) {
-            b(true);
-        }
-        m(this.W, true);
-    }
-
-    public final boolean a() {
-        if (this.H) {
-            boolean z = apa.a;
-            return tuh.e(1024);
-        }
-        boolean z2 = apa.a;
-        return tuh.e(2048);
-    }
-
-    public final void b(boolean z) {
-        au5 au5Var;
-        TLRPC.PhotoSize photoSize;
-        ImageReceiver imageReceiver = this.c;
-        au5 au5Var2 = null;
-        xu9 xu9Var = this.a;
-        TLRPC.Photo photo = this.h;
-        if (photo != null && (photoSize = this.n) != null) {
-            TLRPC.TL_photoStrippedSize tL_photoStrippedSize = this.r;
-            if (tL_photoStrippedSize != null) {
-                au5Var2 = au5.i(tL_photoStrippedSize, photo);
-            }
-            au5 au5Var3 = au5Var2;
-            imageReceiver.R = au5.i(photoSize, photo);
-            if (z) {
-                imageReceiver.W(null, null, au5.i(photoSize, photo), null, au5Var3, "b1", null, photoSize.size, null, xu9Var.b, 1);
-                return;
-            } else {
-                imageReceiver.W(null, null, null, null, au5Var3, "b1", null, photoSize.size, null, xu9Var.b, 1);
-                return;
-            }
-        }
-        TLRPC.Document document = this.s;
-        if (document != null) {
-            TLRPC.TL_photoStrippedSize tL_photoStrippedSize2 = this.x;
-            if (tL_photoStrippedSize2 != null) {
-                au5Var = au5.c(tL_photoStrippedSize2, document);
-            } else {
-                au5Var = null;
-            }
-            TLRPC.PhotoSize photoSize2 = this.w;
-            if (photoSize2 != null) {
-                au5Var2 = au5.c(photoSize2, document);
-            }
-            imageReceiver.R = au5.b(document);
-            if (z && this.y && (a() || this.V)) {
-                imageReceiver.x0 = true;
-                imageReceiver.L(1);
-                imageReceiver.W(au5.b(document), "g", au5Var2, null, au5Var, "b1", null, document.size, "mp4", xu9Var.b, 1);
-                return;
-            }
-            imageReceiver.W(null, null, au5Var2, null, au5Var, "b1", null, document.size, "mp4", xu9Var.b, 1);
-        }
-    }
-
-    public final void c(Canvas canvas) {
-        Bitmap m;
-        ImageReceiver imageReceiver = this.c;
-        imageReceiver.g(canvas);
-        if (h()) {
-            tu9 tu9Var = this.X;
-            if (!tu9Var.b()) {
-                ImageReceiver imageReceiver2 = this.d;
-                if ((imageReceiver2.m() == null || imageReceiver.l() == null) && (m = imageReceiver.m()) != null && !m.isRecycled() && (m != this.e || imageReceiver2.m() == null)) {
-                    this.e = m;
-                    imageReceiver2.d0(Utilities.E(m, false));
-                    ColorMatrixColorFilter colorMatrixColorFilter = Y;
-                    if (colorMatrixColorFilter == null) {
-                        ColorMatrix colorMatrix = new ColorMatrix();
-                        nm.p2(colorMatrix, 0.9f);
-                        nm.i(colorMatrix, 0.6f);
-                        ColorMatrixColorFilter colorMatrixColorFilter2 = new ColorMatrixColorFilter(colorMatrix);
-                        Y = colorMatrixColorFilter2;
-                        colorMatrixColorFilter = colorMatrixColorFilter2;
-                    }
-                    imageReceiver2.r1 = colorMatrixColorFilter;
-                }
-                float f = imageReceiver.O0;
-                float f2 = imageReceiver.P0;
-                float f3 = imageReceiver.Q0;
-                float f4 = imageReceiver.R0;
-                if (f3 > 0.0f && f4 > 0.0f) {
-                    canvas.save();
-                    canvas.clipRect(f, f2, f + f3, f2 + f4);
-                    tu9Var.a(canvas);
-                    if (imageReceiver2.m() != null) {
-                        imageReceiver2.g0(f, f2, f3, f4);
-                        imageReceiver2.setAlpha(imageReceiver.l1);
-                        imageReceiver2.g(canvas);
-                    }
-                    xu9 xu9Var = this.a;
-                    View view = xu9Var.Q;
-                    jza jzaVar = null;
-                    if (view != null) {
-                        jza jzaVar2 = xu9Var.R;
-                        if (jzaVar2 != null && jzaVar2.i) {
-                            xu9Var.R = null;
-                        } else {
-                            jzaVar = jzaVar2;
-                        }
-                        if (jzaVar == null) {
-                            jzaVar = jza.e(view);
-                            xu9Var.R = jzaVar;
+        int i6 = 0;
+        while (i6 < i4) {
+            float[][] fArr2 = c;
+            int i7 = 1;
+            double d7 = 1.0d;
+            int i8 = i4;
+            if (i6 != 1) {
+                char c2 = 2;
+                i2 = 0;
+                char c3 = 3;
+                if (i6 != 2) {
+                    if (i6 != 3) {
+                        f = new double[i3];
+                        Arrays.fill(f, 1.0d);
+                    } else {
+                        f = new double[i3];
+                        int i9 = 0;
+                        while (i9 < i3) {
+                            double d8 = (i9 * d2) / d;
+                            f[i9] = Math.pow(Math.pow(Math.abs(Math.sin(d8)), 3.5d) + Math.pow(Math.abs(Math.cos(d8)), 3.5d), -0.2857142857142857d);
+                            i9++;
+                            d2 = d2;
+                            d = 512.0d;
                         }
                     }
-                    if (jzaVar != null) {
-                        canvas.translate(f, f2);
-                        jzaVar.c(canvas, this.W, Math.round(f3), Math.round(f4), imageReceiver.l1, false);
-                    }
-                    canvas.restore();
-                    View view2 = this.W;
-                    if (view2 != null) {
-                        view2.invalidate();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            }
-        }
-        RadialProgress2 radialProgress2 = this.f;
-        if (radialProgress2 != null && this.O != -1) {
-            radialProgress2.draw(canvas);
-        }
-    }
-
-    public final void d(View view) {
-        RadialProgress2 radialProgress2 = this.f;
-        int i = this.R;
-        if (radialProgress2 == null && view != null) {
-            RadialProgress2 radialProgress22 = new RadialProgress2(view, null);
-            this.f = radialProgress22;
-            radialProgress22.d = -1;
-            radialProgress22.setColors(1711276032, 2130706432, -1, -2500135);
-            RadialProgress2 radialProgress23 = this.f;
-            int i2 = this.P;
-            int i3 = this.Q;
-            radialProgress23.o(i2, i3, i2 + i, i + i3);
-        } else if (radialProgress2 != null && view != null) {
-            radialProgress2.l(view);
-            RadialProgress2 radialProgress24 = this.f;
-            int i4 = this.P;
-            int i5 = this.Q;
-            radialProgress24.o(i4, i5, i4 + i, i + i5);
-        }
-    }
-
-    public final boolean e() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nt9.e():boolean");
-    }
-
-    public final CharSequence f() {
-        int i;
-        if (this.y) {
-            i = 2131753886;
-        } else {
-            i = 2131753901;
-        }
-        String M0 = fj6.M0(i, null);
-        if (h() && !this.X.b()) {
-            return TextUtils.concat(M0, ", ", fj6.M0(2131744682, null));
-        }
-        return M0;
-    }
-
-    public final boolean g(float f, float f2) {
-        int i = this.J;
-        if (f >= i && f <= i + this.L) {
-            int i2 = this.K;
-            if (f2 >= i2 && f2 <= i2 + this.M) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final int getObserverTag() {
-        return this.S;
-    }
-
-    public final boolean h() {
-        TL_iv.PageBlock pageBlock = this.b;
-        if (pageBlock instanceof TL_iv.pageBlockPhoto) {
-            return ((TL_iv.pageBlockPhoto) pageBlock).spoiler;
-        }
-        if (pageBlock instanceof TL_iv.pageBlockVideo) {
-            return ((TL_iv.pageBlockVideo) pageBlock).spoiler;
-        }
-        return false;
-    }
-
-    public final boolean i(View view) {
-        if (h()) {
-            tu9 tu9Var = this.X;
-            if (!tu9Var.b && tu9Var.f == null) {
-                ImageReceiver imageReceiver = this.c;
-                float f = imageReceiver.Q0;
-                float f2 = imageReceiver.R0;
-                tu9Var.c(view, (f / 2.0f) + imageReceiver.O0, (f2 / 2.0f) + imageReceiver.P0, f, f2);
-                return true;
-            }
-        }
-        xu9 xu9Var = this.a;
-        id2 id2Var = xu9Var.F;
-        if (id2Var != null) {
-            id2Var.a1(xu9Var.E, this.b);
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void j(long j, long j2) {
-        float f;
-        RadialProgress2 radialProgress2 = this.f;
-        if (radialProgress2 != null) {
-            if (j2 <= 0) {
-                f = 0.0f;
-            } else {
-                f = ((float) j) / ((float) j2);
-            }
-            radialProgress2.n(true, Math.min(1.0f, f));
-        }
-        if (this.O != 1) {
-            m(this.W, true);
-        }
-    }
-
-    public final boolean k(android.view.View r13, android.view.MotionEvent r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nt9.k(android.view.View, android.view.MotionEvent):boolean");
-    }
-
-    public final void l(int i, int i2, int i3, int i4) {
-        boolean z;
-        this.J = i;
-        this.K = i2;
-        this.L = i3;
-        this.M = i4;
-        this.c.g0(i, i2, i3, i4);
-        int i5 = this.R;
-        int h = nu8.h(i3, i5, 2, i);
-        this.P = h;
-        int h2 = nu8.h(i4, i5, 2, i2);
-        this.Q = h2;
-        RadialProgress2 radialProgress2 = this.f;
-        if (radialProgress2 != null) {
-            radialProgress2.o(h, h2, h + i5, i5 + h2);
-        }
-        int i6 = this.a.a;
-        boolean z2 = true;
-        TLRPC.Document document = this.s;
-        if (document == null ? (bu3.q(i6).m() & 1) != 0 : !(this.y && (!a() || !bu3.q(i6).c(4, document.size)))) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.N = z;
-        if (!z && !e()) {
-            z2 = false;
-        }
-        b(z2);
-    }
-
-    public final void m(View view, boolean z) {
-        String str;
-        boolean z2;
-        int i = this.a.a;
-        if (view == null) {
-            view = this.W;
-        }
-        d(view);
-        TLRPC.PhotoSize photoSize = this.n;
-        if (photoSize != null) {
-            str = pg4.t(null, photoSize);
-        } else {
-            TLRPC.Document document = this.s;
-            if (document != null) {
-                str = pg4.t(null, document);
-            } else {
-                str = null;
-            }
-        }
-        if (TextUtils.isEmpty(str)) {
-            this.O = -1;
-            RadialProgress2 radialProgress2 = this.f;
-            if (radialProgress2 != null) {
-                radialProgress2.setIcon(4, false, false);
-                return;
-            }
-            return;
-        }
-        ImageReceiver imageReceiver = this.c;
-        rn l = imageReceiver.l();
-        if (l != null && (l.s() || imageReceiver.E())) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        boolean e = e();
-        boolean z3 = this.H;
-        boolean z4 = this.y;
-        if (!e && (!z4 || !z2)) {
-            bu3.q(i).a(str, null, this);
-            float f = 0.0f;
-            if (!this.N && !this.V && !pg4.I(i).V(str)) {
-                if (z3) {
-                    this.O = 3;
-                    RadialProgress2 radialProgress22 = this.f;
-                    if (radialProgress22 != null) {
-                        radialProgress22.setIcon(0, true, z);
-                    }
+                    d3 = d2;
+                    fArr = fArr2;
+                    i = 1;
                 } else {
-                    this.O = 0;
-                    RadialProgress2 radialProgress23 = this.f;
-                    if (radialProgress23 != null) {
-                        radialProgress23.setIcon(2, true, z);
+                    d3 = d2;
+                    int i10 = 6;
+                    double[] dArr = new double[6];
+                    double[] dArr2 = new double[6];
+                    int i11 = 0;
+                    while (i11 < 6) {
+                        char c4 = c2;
+                        double d9 = (i11 * 1.0471975511965976d) - 1.5707963267948966d;
+                        dArr[i11] = Math.cos(d9);
+                        dArr2[i11] = Math.sin(d9);
+                        i11++;
+                        c2 = c4;
+                        c3 = c3;
+                    }
+                    char c5 = c2;
+                    char c6 = c3;
+                    double[][] dArr3 = new double[6];
+                    int i12 = 0;
+                    while (i12 < i10) {
+                        int i13 = (i12 + 5) % 6;
+                        int i14 = i12 + 1;
+                        int i15 = i14 % 6;
+                        float[][] fArr3 = fArr2;
+                        double hypot = Math.hypot(dArr[i13] - dArr[i12], dArr2[i13] - dArr2[i12]);
+                        double hypot2 = Math.hypot(dArr[i15] - dArr[i12], dArr2[i15] - dArr2[i12]);
+                        double d10 = dArr[i13];
+                        double d11 = dArr[i12];
+                        double d12 = (d10 - d11) / hypot;
+                        double d13 = dArr2[i13];
+                        double d14 = dArr2[i12];
+                        double d15 = (d13 - d14) / hypot;
+                        double d16 = (dArr[i15] - d11) / hypot2;
+                        double d17 = (dArr2[i15] - d14) / hypot2;
+                        double acos = Math.acos(Math.max(-1.0d, Math.min(d7, (d15 * d17) + (d12 * d16)))) / 2.0d;
+                        double tan = 0.3d / Math.tan(acos);
+                        int i16 = i7;
+                        double d18 = d12 + d16;
+                        double[][] dArr4 = dArr3;
+                        double d19 = d15 + d17;
+                        double hypot3 = Math.hypot(d18, d19);
+                        double sin = (((d18 / hypot3) * 0.3d) / Math.sin(acos)) + dArr[i12];
+                        double sin2 = (((d19 / hypot3) * 0.3d) / Math.sin(acos)) + dArr2[i12];
+                        double d20 = dArr[i12];
+                        double d21 = (d12 * tan) + d20;
+                        double d22 = dArr2[i12];
+                        double d23 = (d15 * tan) + d22;
+                        double d24 = (d16 * tan) + d20;
+                        double d25 = (d17 * tan) + d22;
+                        double atan2 = Math.atan2(d23 - sin2, d21 - sin);
+                        int i17 = i10;
+                        double[] dArr5 = dArr;
+                        double atan22 = Math.atan2(d25 - sin2, d24 - sin) - atan2;
+                        while (atan22 > 3.141592653589793d) {
+                            atan22 -= d3;
+                        }
+                        while (atan22 < -3.141592653589793d) {
+                            atan22 += d3;
+                        }
+                        double[] dArr6 = new double[8];
+                        dArr6[0] = d21;
+                        dArr6[i16] = d23;
+                        dArr6[c5] = sin;
+                        dArr6[c6] = sin2;
+                        dArr6[i8] = atan2;
+                        dArr6[5] = atan22 + atan2;
+                        dArr6[i17] = d24;
+                        dArr6[7] = d25;
+                        dArr4[i12] = dArr6;
+                        i10 = i17;
+                        i7 = i16;
+                        i12 = i14;
+                        fArr2 = fArr3;
+                        dArr = dArr5;
+                        dArr3 = dArr4;
+                        d7 = 1.0d;
+                    }
+                    double[][] dArr7 = dArr3;
+                    int i18 = i10;
+                    fArr = fArr2;
+                    i = i7;
+                    double[] dArr8 = new double[2880];
+                    double[] dArr9 = new double[2880];
+                    int i19 = 0;
+                    for (int i20 = 0; i20 < i18; i20++) {
+                        double[] dArr10 = dArr7[(i20 + 5) % i18];
+                        double d26 = dArr10[i18];
+                        double d27 = dArr10[7];
+                        int i21 = 0;
+                        while (true) {
+                            d5 = 240.0d;
+                            if (i21 >= 240) {
+                                break;
+                            }
+                            double d28 = i21 / 240.0d;
+                            double[] dArr11 = dArr7[i20];
+                            dArr8[i19] = ((dArr11[0] - d26) * d28) + d26;
+                            dArr9[i19] = ((dArr11[i] - d27) * d28) + d27;
+                            i21++;
+                            i19++;
+                        }
+                        int i22 = 0;
+                        while (i22 < 240) {
+                            double[] dArr12 = dArr7[i20];
+                            double d29 = dArr12[i8];
+                            double d30 = d5;
+                            double d31 = (((dArr12[5] - d29) * i22) / d30) + d29;
+                            dArr8[i19] = qp8.d(d31, 0.3d, dArr12[c5]);
+                            dArr9[i19] = (Math.sin(d31) * 0.3d) + dArr7[i20][c6];
+                            i22++;
+                            i19++;
+                            d5 = d30;
+                        }
+                    }
+                    f = f(e(d(dArr8, dArr9), 0.04d));
+                }
+            } else {
+                d3 = d2;
+                fArr = fArr2;
+                i = 1;
+                i2 = 0;
+                double[] dArr13 = new double[20000];
+                double[] dArr14 = new double[20000];
+                for (int i23 = 0; i23 < 20000; i23++) {
+                    double d32 = (i23 * d3) / 20000.0d;
+                    double sin3 = Math.sin(d32);
+                    dArr13[i23] = 16.0d * sin3 * sin3 * sin3;
+                    dArr14[i23] = -((((Math.cos(d32) * 13.0d) - (Math.cos(d32 * 2.0d) * 5.0d)) - (Math.cos(3.0d * d32) * 2.0d)) - Math.cos(d32 * 4.0d));
+                }
+                int i24 = 0;
+                double d33 = 0.0d;
+                double d34 = 0.0d;
+                double d35 = 0.0d;
+                while (i24 < 20000) {
+                    int i25 = i24 + 1;
+                    int i26 = i25 % 20000;
+                    double d36 = dArr13[i24];
+                    double d37 = dArr14[i26];
+                    double d38 = dArr13[i26];
+                    double d39 = dArr14[i24];
+                    double d40 = (d36 * d37) - (d38 * d39);
+                    d33 += d40;
+                    d34 += (d36 + d38) * d40;
+                    d35 = ((d39 + d37) * d40) + d35;
+                    i24 = i25;
+                }
+                double d41 = d33 * 0.5d * 6.0d;
+                double d42 = d34 / d41;
+                double d43 = d35 / d41;
+                for (int i27 = 0; i27 < 20000; i27++) {
+                    dArr13[i27] = dArr13[i27] - d42;
+                    dArr14[i27] = dArr14[i27] - d43;
+                }
+                double[] d44 = d(dArr13, dArr14);
+                double d45 = 0.0d;
+                for (int i28 = 0; i28 < 512; i28++) {
+                    d45 = Math.max(d45, d44[i28]);
+                }
+                for (int i29 = 0; i29 < 512; i29++) {
+                    d44[i29] = d44[i29] / d45;
+                }
+                int i30 = 0;
+                for (int i31 = 512; i30 < i31; i31 = 512) {
+                    d44[i30] = (d44[i30] * 0.52d) + 0.48d;
+                    i30++;
+                }
+                f = f(e(d44, 0.12d));
+            }
+            int length = f.length;
+            double d46 = 0.0d;
+            for (int i32 = i2; i32 < length; i32++) {
+                d46 = Math.max(d46, f[i32]);
+            }
+            if (i6 == i) {
+                d4 = 0.96d;
+            } else {
+                d4 = 1.0d;
+            }
+            float[] fArr4 = new float[512];
+            for (int i33 = i2; i33 < 512; i33++) {
+                fArr4[i33] = (float) ((f[i33] / d46) * d4);
+            }
+            fArr[i6] = fArr4;
+            i6++;
+            i3 = 512;
+            i4 = i8;
+            d2 = d3;
+            d = 512.0d;
+        }
+    }
+
+    public static void a(float f, float f2, float f3, float[] fArr, float[] fArr2) {
+        for (int i = 0; i < 512; i++) {
+            float b2 = b(i, fArr) * f3;
+            int i2 = i << 1;
+            fArr2[i2] = (a[i] * b2) + f;
+            fArr2[i2 + 1] = (b2 * b[i]) + f2;
+        }
+    }
+
+    public static float b(int i, float[] fArr) {
+        float f = 0.0f;
+        for (int i2 = 0; i2 < 4; i2++) {
+            float f2 = fArr[i2];
+            if (f2 != 0.0f) {
+                f += f2 * c[i2][i];
+            }
+        }
+        return f * 0.5f;
+    }
+
+    public static void c(Path path, float[] fArr, float f, float f2, float f3) {
+        path.rewind();
+        int length = fArr.length;
+        float f4 = 0.0f;
+        int i = 0;
+        float f5 = 0.0f;
+        while (i <= length) {
+            int i2 = i % length;
+            float[] fArr2 = a;
+            float f6 = fArr2[i2];
+            float f7 = fArr[i2];
+            float y = c50.y(f6, f7, f3, f);
+            float[] fArr3 = b;
+            float y2 = c50.y(fArr3[i2], f7, f3, f2);
+            if (i == 0) {
+                int i3 = length - 1;
+                float f8 = fArr2[i3];
+                float f9 = fArr[i3];
+                path.moveTo((c50.y(f8, f9, f3, f) + y) / 2.0f, (c50.y(fArr3[i3], f9, f3, f2) + y2) / 2.0f);
+            } else {
+                path.quadTo(f4, f5, (f4 + y) / 2.0f, (f5 + y2) / 2.0f);
+            }
+            i++;
+            f5 = y2;
+            f4 = y;
+        }
+        path.close();
+    }
+
+    public static double[] d(double[] dArr, double[] dArr2) {
+        int i;
+        double[] dArr3 = dArr;
+        int length = dArr3.length;
+        double[] dArr4 = new double[512];
+        int i2 = 0;
+        while (i2 < length) {
+            double d = dArr3[i2];
+            double d2 = dArr2[i2];
+            i2++;
+            int i3 = i2 % length;
+            double d3 = dArr3[i3];
+            double d4 = dArr2[i3];
+            double atan2 = Math.atan2(d2, d);
+            double atan22 = Math.atan2(d4, d3) - atan2;
+            if (atan22 > 3.141592653589793d) {
+                atan22 -= 6.283185307179586d;
+            }
+            if (atan22 < -3.141592653589793d) {
+                atan22 += 6.283185307179586d;
+            }
+            int i4 = (atan22 > 0.0d ? 1 : (atan22 == 0.0d ? 0 : -1));
+            double d5 = atan2 + atan22;
+            if (i4 >= 0) {
+                d5 = atan2;
+                atan2 = d5;
+            }
+            double[] dArr5 = dArr4;
+            int ceil = (int) Math.ceil((d5 / 6.283185307179586d) * 512.0d);
+            int floor = (int) Math.floor((atan2 / 6.283185307179586d) * 512.0d);
+            while (ceil <= floor) {
+                double d6 = (ceil * 6.283185307179586d) / 512.0d;
+                double cos = Math.cos(d6);
+                double sin = Math.sin(d6);
+                double d7 = d3 - d;
+                double d8 = d4 - d2;
+                double d9 = (cos * d8) - (sin * d7);
+                if (Math.abs(d9) >= 1.0E-12d) {
+                    double d10 = ((d * sin) - (d2 * cos)) / d9;
+                    if (d10 >= -1.0E-9d && d10 <= 1.000000001d) {
+                        double d11 = (((d10 * d8) + d2) * sin) + (((d7 * d10) + d) * cos);
+                        int i5 = ((ceil % 512) + 512) % 512;
+                        if (d11 > 0.0d) {
+                            i = length;
+                            dArr5[i5] = Math.max(dArr5[i5], d11);
+                            ceil++;
+                            length = i;
+                        }
                     }
                 }
-            } else {
-                this.O = 1;
-                Float s = zt5.z().s(str);
-                if (s != null) {
-                    f = s.floatValue();
-                }
-                RadialProgress2 radialProgress24 = this.f;
-                if (radialProgress24 != null) {
-                    radialProgress24.setIcon(3, true, z);
-                }
+                i = length;
+                ceil++;
+                length = i;
             }
-            RadialProgress2 radialProgress25 = this.f;
-            if (radialProgress25 != null) {
-                radialProgress25.n(false, f);
-            }
-        } else {
-            bu3.q(i).v(this);
-            if (z3 && !z2) {
-                this.O = 3;
-                RadialProgress2 radialProgress26 = this.f;
-                if (radialProgress26 != null) {
-                    radialProgress26.setIcon(0, false, z);
-                }
-            } else if (z4 && !z2 && !a() && !this.V) {
-                this.O = 2;
-                RadialProgress2 radialProgress27 = this.f;
-                if (radialProgress27 != null) {
-                    radialProgress27.setIcon(8, false, z);
-                }
-            } else {
-                this.O = -1;
-                RadialProgress2 radialProgress28 = this.f;
-                if (radialProgress28 != null) {
-                    radialProgress28.setIcon(4, false, z);
-                }
-            }
+            dArr3 = dArr;
+            dArr4 = dArr5;
         }
-        if (view != null) {
-            view.invalidate();
-        }
+        return dArr4;
     }
 
-    @Override
-    public final void n(long j, long j2) {
+    public static double[] e(double[] dArr, double d) {
+        int length = dArr.length;
+        double d2 = 6.283185307179586d / length;
+        int ceil = (int) Math.ceil((d / d2) * 3.0d);
+        if (ceil <= 0) {
+            return dArr;
+        }
+        double[] dArr2 = new double[(ceil << 1) + 1];
+        int i = -ceil;
+        double d3 = 0.0d;
+        for (int i2 = i; i2 <= ceil; i2++) {
+            double d4 = i2 * d2;
+            double exp = Math.exp(((-d4) * d4) / ((2.0d * d) * d));
+            dArr2[i2 + ceil] = exp;
+            d3 += exp;
+        }
+        double[] dArr3 = new double[length];
+        for (int i3 = 0; i3 < length; i3++) {
+            double d5 = 0.0d;
+            for (int i4 = i; i4 <= ceil; i4++) {
+                d5 += dArr[(((i3 + i4) % length) + length) % length] * dArr2[i4 + ceil];
+            }
+            dArr3[i3] = d5 / d3;
+        }
+        return dArr3;
     }
 
-    public nt9(xu9 xu9Var, TL_iv.pageBlockPhoto pageblockphoto) {
-        TLRPC.PhotoSize photoSize;
-        int i;
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.c = imageReceiver;
-        ImageReceiver imageReceiver2 = new ImageReceiver(null);
-        this.d = imageReceiver2;
-        this.O = -1;
-        this.R = nm.M(48.0f);
-        this.X = new tu9();
-        this.a = xu9Var;
-        this.b = pageblockphoto;
-        TLRPC.Photo u = xu9Var.u(pageblockphoto.photo_id);
-        this.h = u;
-        if (u != null) {
-            photoSize = pg4.y(u.sizes, nm.b1(false), false, null, false);
-            this.n = photoSize;
-            this.r = pg4.T(u.sizes);
-        } else {
-            this.n = null;
-            this.r = null;
-            photoSize = null;
+    public static double[] f(double[] dArr) {
+        int length = dArr.length;
+        double[] dArr2 = new double[length];
+        for (int i = 0; i < length; i++) {
+            dArr2[i] = (dArr[i] + dArr[((((length / 2) - i) % length) + length) % length]) / 2.0d;
         }
-        this.s = null;
-        this.w = null;
-        this.x = null;
-        this.y = false;
-        this.H = false;
-        this.I = (photoSize == null || (i = photoSize.h) <= 0) ? 1.0f : photoSize.w / i;
-        this.S = bu3.q(xu9Var.a).k();
-        imageReceiver.C1 = true;
-        imageReceiver2.C1 = true;
+        return dArr2;
     }
 }

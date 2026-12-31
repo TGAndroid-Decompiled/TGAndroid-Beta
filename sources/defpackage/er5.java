@@ -1,40 +1,37 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public interface er5 {
-    boolean a();
+public final class er5 extends ei8 {
+    public final ArrayList a;
+    public final hr5 b;
 
-    void b(boolean z, boolean z2);
+    public er5(hr5 hr5Var, ArrayList arrayList) {
+        this.b = hr5Var;
+        this.a = arrayList;
+    }
 
-    void c(TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
+    @Override
+    public final void L(int i, bmf bmfVar, boolean z, int i2, int i3, boolean z2) {
+        this.b.s((ds6) this.a.get(0));
+    }
 
-    boolean f();
+    @Override
+    public final li8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        gr5 gr5Var = this.b.b;
+        if (gr5Var == null) {
+            return null;
+        }
+        return gr5Var.getCloseIntoObject();
+    }
 
-    float getAlpha();
+    @Override
+    public final boolean T() {
+        return false;
+    }
 
-    float getCheckBoxTranslation();
-
-    float getDeltaBottom();
-
-    int getHeight();
-
-    int getMeasuredHeight();
-
-    dc7 getMessageObject();
-
-    float getPivotX();
-
-    float getScaleX();
-
-    float getScaleY();
-
-    float getSlidingOffsetX();
-
-    float getX();
-
-    float getY();
-
-    boolean k();
-
-    boolean l();
+    @Override
+    public final boolean y() {
+        return false;
+    }
 }

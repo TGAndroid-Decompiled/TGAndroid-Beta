@@ -1,57 +1,24 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public final class uu5 implements we6 {
-    public static final uu5 b = new uu5(null);
-    public static final i96 c = new i96(uu5.class, (byte) 0);
-    public final Object a;
-
-    public uu5(Object obj) {
-        this.a = obj;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class uu5 extends e4 {
+    public static final Parcelable.Creator<uu5> CREATOR = new kdi((byte) 8);
+    public String a;
+    public String b;
+    public int c;
 
     @Override
-    public final void b(Runnable runnable, Executor executor) {
-        wyh.l(executor, "Executor was null.");
-        try {
-            executor.execute(runnable);
-        } catch (Exception e) {
-            Logger a = c.a();
-            Level level = Level.SEVERE;
-            a.log(level, "RuntimeException while executing runnable " + runnable + " with executor " + executor, (Throwable) e);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.l(parcel, 2, this.a);
+        o8i.l(parcel, 3, this.b);
+        int i2 = this.c;
+        if (i2 != 1 && i2 != 2 && i2 != 3) {
+            i2 = 0;
         }
-    }
-
-    @Override
-    public final boolean cancel(boolean z) {
-        return false;
-    }
-
-    @Override
-    public final Object get(long j, TimeUnit timeUnit) {
-        timeUnit.getClass();
-        return this.a;
-    }
-
-    @Override
-    public final boolean isCancelled() {
-        return false;
-    }
-
-    @Override
-    public final boolean isDone() {
-        return true;
-    }
-
-    public final String toString() {
-        return super.toString() + "[status=SUCCESS, result=[" + this.a + "]]";
-    }
-
-    @Override
-    public final Object get() {
-        return this.a;
+        o8i.q(parcel, 4, 4);
+        parcel.writeInt(i2);
+        o8i.s(parcel, r);
     }
 }

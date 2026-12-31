@@ -1,89 +1,128 @@
 package defpackage;
 
-import android.content.Intent;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-public final class ae0 implements ax7 {
-    public final byte a;
-    public final Object b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.Spannable;
+import android.text.style.ReplacementSpan;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+public final class ae0 extends ReplacementSpan {
+    public final Paint a;
+    public final ImageReceiver b;
+    public final nd0 c;
+    public float d;
+    public final int e;
+    public View f;
+    public boolean h;
+    public final ie n;
+    public float r;
+    public int s;
+    public boolean w;
 
-    public ae0(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ae0(float f, int i, View view) {
+        this.h = true;
+        this.n = new ie(this, (byte) 2);
+        this.s = 255;
+        this.w = true;
+        this.e = i;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.b = imageReceiver;
+        imageReceiver.N0 = true;
+        this.c = new nd0((wue) null);
+        imageReceiver.o0(pm.M(f));
+        this.d = f;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setShadowLayer(pm.M(1.0f), 0.0f, pm.M(0.66f), 855638016);
+        d(view);
+    }
+
+    public static void a(CharSequence charSequence, vre vreVar) {
+        if (charSequence != null && (charSequence instanceof Spannable)) {
+            Spannable spannable = (Spannable) charSequence;
+            for (ae0 ae0Var : (ae0[]) spannable.getSpans(0, spannable.length(), ae0.class)) {
+                ae0Var.d(vreVar);
+            }
+        }
+    }
+
+    public final void b(iqb iqbVar) {
+        nd0 nd0Var = this.c;
+        nd0Var.o(iqbVar);
+        this.b.S(iqbVar, nd0Var, null);
+    }
+
+    public final void c(long j) {
+        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        int i2 = this.e;
+        if (i >= 0) {
+            e(gg7.w1(i2).b2(Long.valueOf(j)));
+        } else {
+            b(gg7.w1(i2).O0(Long.valueOf(-j)));
+        }
+    }
+
+    public final void d(View view) {
+        View view2 = this.f;
+        if (view2 != view) {
+            ie ieVar = this.n;
+            ImageReceiver imageReceiver = this.b;
+            if (view2 != null) {
+                view2.removeOnAttachStateChangeListener(ieVar);
+                if (this.f.isAttachedToWindow() && !view.isAttachedToWindow()) {
+                    imageReceiver.J();
+                }
+            }
+            View view3 = this.f;
+            if ((view3 == null || !view3.isAttachedToWindow()) && view != null && view.isAttachedToWindow()) {
+                imageReceiver.H();
+            }
+            this.f = view;
+            imageReceiver.n0(view);
+            if (view != null) {
+                view.addOnAttachStateChangeListener(ieVar);
+            }
+        }
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        boolean z;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                yd0 yd0Var = (yd0) obj;
-                if (yd0Var.g && i == yd0Var.e) {
-                    switch (yd0Var.h) {
-                        case 0:
-                            dxb dxbVar = (dxb) objArr[0];
-                            if (dxbVar != null && dxbVar.id == ((bxb) yd0Var.c).id && (z = yd0Var.g)) {
-                                if (z) {
-                                    yd0Var.g = false;
-                                    yd0Var.b.n(yd0Var.a, yd0Var.e);
-                                }
-                                yd0Var.f.accept(dxbVar);
-                                return;
-                            }
-                            return;
-                        default:
-                            if (((Long) objArr[0]).longValue() == ((k2d) yd0Var.c).id) {
-                                l2d l2dVar = (l2d) objArr[1];
-                                boolean z2 = yd0Var.g;
-                                if (z2) {
-                                    if (z2) {
-                                        yd0Var.g = false;
-                                        yd0Var.b.n(yd0Var.a, yd0Var.e);
-                                    }
-                                    yd0Var.f.accept(l2dVar);
-                                    return;
-                                }
-                                return;
-                            }
-                            return;
-                    }
-                }
-                return;
-            case 1:
-                vm6 vm6Var = (vm6) obj;
-                int intValue = ((Integer) objArr[0]).intValue();
-                ((Integer) objArr[1]).getClass();
-                Intent intent = (Intent) objArr[2];
-                ex7.e().n(this, 315);
-                if (intValue == 200) {
-                    try {
-                        vm6Var.J = (GoogleSignInAccount) nqh.b(intent).getResult(np.class);
-                        vm6Var.h(null);
-                        return;
-                    } catch (np e) {
-                        ug4.g(e, true);
-                        return;
-                    }
-                }
-                return;
-            default:
-                bo6 bo6Var = (bo6) obj;
-                int intValue2 = ((Integer) objArr[0]).intValue();
-                ((Integer) objArr[1]).getClass();
-                Intent intent2 = (Intent) objArr[2];
-                ex7.e().n(this, 315);
-                if (intValue2 == 200) {
-                    try {
-                        bo6Var.H = (GoogleSignInAccount) nqh.b(intent2).getResult(np.class);
-                        bo6Var.h(null);
-                        return;
-                    } catch (np e2) {
-                        ug4.g(e2, true);
-                        return;
-                    }
-                }
-                return;
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float f2 = 1.0f;
+        if (this.h) {
+            int i6 = this.s;
+            int alpha = paint.getAlpha();
+            Paint paint2 = this.a;
+            if (i6 != alpha) {
+                int alpha2 = paint.getAlpha();
+                this.s = alpha2;
+                paint2.setAlpha(alpha2);
+                paint2.setShadowLayer(pm.M(1.0f), 0.0f, pm.M(0.66f), ave.q1(this.s / 255.0f, 855638016));
+            }
+            canvas.drawCircle((pm.M(this.d) / 2.0f) + 0.0f + f, ((i3 + i5) / 2.0f) + this.r, pm.M(this.d) / 2.0f, paint2);
         }
+        float f3 = 0.0f + f;
+        float f4 = (i3 + i5) / 2.0f;
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.g0(f3, (f4 + this.r) - (pm.M(this.d) / 2.0f), pm.M(this.d), pm.M(this.d));
+        if (this.w) {
+            f2 = paint.getAlpha() / 255.0f;
+        }
+        imageReceiver.setAlpha(f2);
+        imageReceiver.g(canvas);
+    }
+
+    public final void e(s8d s8dVar) {
+        nd0 nd0Var = this.c;
+        nd0Var.p(s8dVar);
+        this.b.S(s8dVar, nd0Var, null);
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return pm.M(this.d);
+    }
+
+    public ae0(int i, View view) {
+        this(18.0f, i, view);
     }
 }

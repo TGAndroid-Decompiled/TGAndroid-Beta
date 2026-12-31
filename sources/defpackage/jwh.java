@@ -1,37 +1,27 @@
 package defpackage;
-public final class jwh extends a8h {
-    private static final jwh zzb;
-    private int zzd;
-    private int zze;
 
-    static {
-        ?? a8hVar = new a8h();
-        zzb = a8hVar;
-        a8h.k(jwh.class, a8hVar);
-    }
-
-    public static jwh n() {
-        return zzb;
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new c6h(zzb);
-                }
-                return new a8h();
-            }
-            return new qgh(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", wwg.i});
+import java.io.Serializable;
+public abstract class jwh {
+    public static String a(byte[] bArr) {
+        StringBuilder sb = new StringBuilder(bArr.length << 1);
+        for (int i = 0; i < bArr.length; i++) {
+            sb.append(String.format("%02x", Byte.valueOf(bArr[i])));
         }
-        return (byte) 1;
+        return sb.toString();
+    }
+
+    public static long[] b(Serializable serializable) {
+        if (serializable instanceof int[]) {
+            int[] iArr = (int[]) serializable;
+            long[] jArr = new long[iArr.length];
+            for (int i = 0; i < iArr.length; i++) {
+                jArr[i] = iArr[i];
+            }
+            return jArr;
+        } else if (serializable instanceof long[]) {
+            return (long[]) serializable;
+        } else {
+            return null;
+        }
     }
 }

@@ -1,9 +1,63 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class nw9 {
-    public TLRPC.Document a;
-    public String b;
-    public int c;
-    public boolean d;
+import android.os.Process;
+import java.util.ArrayDeque;
+import java.util.Deque;
+public final class nw9 implements Runnable {
+    public final byte a;
+    public final Runnable b;
+
+    public nw9(Runnable runnable, byte b) {
+        this.a = b;
+        this.b = runnable;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Runnable runnable = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    runnable.run();
+                    return;
+                } catch (Exception e) {
+                    b3i.b("Executor", "Background execution failure.", e);
+                    return;
+                }
+            case 1:
+                runnable.run();
+                return;
+            case 2:
+                Process.setThreadPriority(0);
+                runnable.run();
+                return;
+            case 3:
+                Deque deque = (Deque) zj7.b.get();
+                z6i.h(deque);
+                deque.add(runnable);
+                if (deque.size() <= 1) {
+                    do {
+                        runnable.run();
+                        deque.removeFirst();
+                        runnable = (Runnable) deque.peekFirst();
+                    } while (runnable != null);
+                    return;
+                }
+                return;
+            default:
+                zj7.b.set(new ArrayDeque());
+                runnable.run();
+                return;
+        }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return this.b.toString();
+            default:
+                return super.toString();
+        }
+    }
 }

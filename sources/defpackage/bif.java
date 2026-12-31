@@ -1,36 +1,44 @@
 package defpackage;
 
-import android.util.SparseArray;
-import android.view.View;
-import android.view.ViewGroup;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.WeakHashMap;
-public final class bif {
-    public static final ArrayList d = new ArrayList();
-    public WeakHashMap a;
-    public SparseArray b;
-    public WeakReference c;
+import org.telegram.ui.UserInfoActivity;
+public final class bif implements yjf {
+    public final byte a;
+    public final UserInfoActivity b;
 
-    public final View a(View view) {
-        int size;
-        WeakHashMap weakHashMap = this.a;
-        if (weakHashMap != null && weakHashMap.containsKey(view)) {
-            if (view instanceof ViewGroup) {
-                ViewGroup viewGroup = (ViewGroup) view;
-                for (int childCount = viewGroup.getChildCount() - 1; childCount >= 0; childCount--) {
-                    View a = a(viewGroup.getChildAt(childCount));
-                    if (a != null) {
-                        return a;
-                    }
+    public bif(UserInfoActivity userInfoActivity, byte b) {
+        this.a = b;
+        this.b = userInfoActivity;
+    }
+
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        UserInfoActivity userInfoActivity = this.b;
+        switch (b) {
+            case 0:
+                userInfoActivity.N = (elb) obj;
+                za zaVar = userInfoActivity.y;
+                if (zaVar != null) {
+                    zaVar.j3.O(true);
                 }
-            }
-            ArrayList arrayList = (ArrayList) view.getTag(2131296697);
-            if (arrayList != null && arrayList.size() - 1 >= 0) {
-                arrayList.get(size).getClass();
-                cze.e();
-            }
+                userInfoActivity.m0(true);
+                return;
+            default:
+                iqb iqbVar = (iqb) obj;
+                if (userInfoActivity.O != iqbVar) {
+                    userInfoActivity.O = iqbVar;
+                    if (iqbVar != null) {
+                        os2.v(null, 2131751156, j41.b0(userInfoActivity), 2131623990, 36);
+                    }
+                    userInfoActivity.m0(true);
+                    za zaVar2 = userInfoActivity.y;
+                    if (zaVar2 != null) {
+                        zaVar2.j3.O(true);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        return null;
     }
 }

@@ -1,28 +1,36 @@
 package defpackage;
 
-import android.os.Build;
-import android.text.TextUtils;
-import android.view.View;
+import j$.util.Objects;
+import java.util.ArrayList;
 public abstract class g4i {
-    public static void a(View view, CharSequence charSequence) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            pve.a(view, charSequence);
-            return;
-        }
-        rve rveVar = rve.w;
-        if (rveVar != null && rveVar.a == view) {
-            rve.b(null);
-        }
-        if (TextUtils.isEmpty(charSequence)) {
-            rve rveVar2 = rve.x;
-            if (rveVar2 != null && rveVar2.a == view) {
-                rveVar2.a();
+    public static String a(ArrayList arrayList) {
+        int size = arrayList.size();
+        boolean z = false;
+        String str = null;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            String str2 = ((n8f) obj).a.g.t;
+            if (rj7.m(str2)) {
+                return "video/mp4";
             }
-            view.setOnLongClickListener(null);
-            view.setLongClickable(false);
-            view.setOnHoverListener(null);
-            return;
+            if (rj7.i(str2)) {
+                z = true;
+            } else if (rj7.k(str2)) {
+                if (Objects.equals(str2, "image/heic")) {
+                    str = "image/heif";
+                } else if (Objects.equals(str2, "image/avif")) {
+                    str = "image/avif";
+                }
+            }
         }
-        new rve(view, charSequence);
+        if (z) {
+            return "audio/mp4";
+        }
+        if (str != null) {
+            return str;
+        }
+        return "application/mp4";
     }
 }

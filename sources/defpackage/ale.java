@@ -1,80 +1,40 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
-import java.util.concurrent.CountDownLatch;
-import org.webrtc.Logging;
-import org.webrtc.ThreadUtils;
-import org.webrtc.VideoFrame;
-public final class ale extends okf implements TextureView.SurfaceTextureListener {
-    public ble P;
-    public final Object Q;
-    public boolean R;
-    public boolean S;
-    public int T;
-    public int U;
-    public int V;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class ale extends TLMethod {
+    public w7c bot;
+    public boolean fallback;
+    private int flags;
+    public w4c id;
 
-    public ale(String str) {
-        super(str);
-        this.Q = new Object();
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return jsd.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void g(float f) {
-        boolean z;
-        synchronized (this.Q) {
-            if (f == 0.0f) {
-                z = true;
-            } else {
-                z = false;
-            }
-            this.R = z;
+    public final String getName() {
+        return "photos.updateProfilePhoto";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(166207545);
+        boolean z = true;
+        int flag = TLObject.setFlag(this.flags, 1, this.fallback);
+        this.flags = flag;
+        if (this.bot == null) {
+            z = false;
         }
-        super.g(f);
-    }
-
-    @Override
-    public final void onFrame(VideoFrame videoFrame) {
-        synchronized (this.Q) {
-            if (!this.R) {
-                if (this.T != videoFrame.getRotatedWidth() || this.U != videoFrame.getRotatedHeight() || this.V != videoFrame.getRotation()) {
-                    Logging.d("TextureEglRenderer", this.b + ": " + ("Reporting frame resolution changed to " + videoFrame.getBuffer().getWidth() + "x" + videoFrame.getBuffer().getHeight() + " with rotation " + videoFrame.getRotation()));
-                    ble bleVar = this.P;
-                    if (bleVar != null) {
-                        bleVar.onFrameResolutionChanged(videoFrame.getBuffer().getWidth(), videoFrame.getBuffer().getHeight(), videoFrame.getRotation());
-                    }
-                    this.T = videoFrame.getRotatedWidth();
-                    this.U = videoFrame.getRotatedHeight();
-                    this.V = videoFrame.getRotation();
-                }
-            }
+        int flag2 = TLObject.setFlag(flag, 2, z);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.bot.serializeToStream(outputSerializedData);
         }
-        super.onFrame(videoFrame);
-    }
-
-    @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        ThreadUtils.checkIsOnMainThread();
-        a(surfaceTexture, false);
-    }
-
-    @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        ThreadUtils.checkIsOnMainThread();
-        CountDownLatch countDownLatch = new CountDownLatch(1);
-        f(new ar3(countDownLatch, (byte) 1), false);
-        ThreadUtils.awaitUninterruptibly(countDownLatch);
-        return true;
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        ThreadUtils.checkIsOnMainThread();
-        Logging.d("TextureEglRenderer", this.b + ": " + ("surfaceChanged: size: " + i + "x" + i2));
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        this.id.serializeToStream(outputSerializedData);
     }
 }

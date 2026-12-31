@@ -1,22 +1,26 @@
 package defpackage;
 
-import android.app.Activity;
-import android.window.OnBackInvokedCallback;
-import android.window.OnBackInvokedDispatcher;
-import j$.util.Objects;
+import android.content.res.Configuration;
+import android.os.LocaleList;
 public abstract class hq {
-    public static OnBackInvokedDispatcher a(Activity activity) {
-        return activity.getOnBackInvokedDispatcher();
+    public static void a(Configuration configuration, Configuration configuration2, Configuration configuration3) {
+        LocaleList locales = configuration.getLocales();
+        LocaleList locales2 = configuration2.getLocales();
+        if (!locales.equals(locales2)) {
+            configuration3.setLocales(locales2);
+            configuration3.locale = configuration2.locale;
+        }
     }
 
-    public static OnBackInvokedCallback b(Object obj, nq nqVar) {
-        Objects.requireNonNull(nqVar);
-        gq gqVar = new gq(nqVar, (byte) 0);
-        sh.a(obj).registerOnBackInvokedCallback(1000000, gqVar);
-        return gqVar;
+    public static tf6 b(Configuration configuration) {
+        return tf6.b(configuration.getLocales().toLanguageTags());
     }
 
-    public static void c(Object obj, Object obj2) {
-        sh.a(obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
+    public static void c(tf6 tf6Var) {
+        LocaleList.setDefault(LocaleList.forLanguageTags(tf6Var.a.a()));
+    }
+
+    public static void d(Configuration configuration, tf6 tf6Var) {
+        configuration.setLocales(LocaleList.forLanguageTags(tf6Var.a.a()));
     }
 }

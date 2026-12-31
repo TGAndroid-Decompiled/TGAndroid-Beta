@@ -1,29 +1,19 @@
 package defpackage;
+public final class wjg extends xkg {
+    public final transient Object[] e;
 
-import java.util.AbstractMap;
-public final class wjg extends dgg {
-    public final bkg h;
-
-    public wjg(bkg bkgVar) {
-        super((byte) 0);
-        this.h = bkgVar;
+    public wjg(Object[] objArr) {
+        super((byte) 6);
+        this.e = objArr;
     }
 
     @Override
-    public final Object get(int i) {
-        bkg bkgVar = this.h;
-        bci.a(i, bkgVar.r ? 1 : 0);
-        Object[] objArr = bkgVar.n;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    public final java.lang.Object get(java.lang.Object r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wjg.get(java.lang.Object):java.lang.Object");
     }
 
     @Override
     public final int size() {
-        return this.h.r ? 1 : 0;
+        return 1;
     }
 }

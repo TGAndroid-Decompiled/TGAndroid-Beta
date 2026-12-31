@@ -1,10 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 public final class d5c extends z4c {
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.channel_id = inputSerializedData.readInt32(z);
-        this.access_hash = inputSerializedData.readInt64(z);
+    public final String getName() {
+        return "inputPrivacyValueAllowCloseFriends";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(793067081);
     }
 }

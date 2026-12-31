@@ -1,19 +1,50 @@
 package defpackage;
+public final class z0i implements m7i {
+    public static final z0i b = new z0i((byte) 0);
+    public final byte a;
 
-import android.os.Parcel;
-import android.os.RemoteException;
-public abstract class z0i {
-    public static void a(vq5 vq5Var) {
-        if (vq5Var != null) {
-            try {
-                uq5 uq5Var = (uq5) vq5Var;
-                Parcel obtain = Parcel.obtain();
-                obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-                obtain.writeInt(0);
-                uq5Var.a.transact(3006, obtain, null, 1);
-                obtain.recycle();
-            } catch (RemoteException unused) {
-            }
+    public z0i(byte b2) {
+        this.a = b2;
+    }
+
+    @Override
+    public final boolean zza(Class cls) {
+        switch (this.a) {
+            case 0:
+                return w0i.class.isAssignableFrom(cls);
+            default:
+                return false;
+        }
+    }
+
+    @Override
+    public final bai zzb(Class cls) {
+        String str;
+        String str2;
+        switch (this.a) {
+            case 0:
+                if (!w0i.class.isAssignableFrom(cls)) {
+                    String name = cls.getName();
+                    if (name.length() != 0) {
+                        str2 = "Unsupported message type: ".concat(name);
+                    } else {
+                        str2 = new String("Unsupported message type: ");
+                    }
+                    throw new IllegalArgumentException(str2);
+                }
+                try {
+                    return (bai) w0i.f(cls.asSubclass(w0i.class)).d(3);
+                } catch (Exception e) {
+                    String name2 = cls.getName();
+                    if (name2.length() != 0) {
+                        str = "Unable to get message info for ".concat(name2);
+                    } else {
+                        str = new String("Unable to get message info for ");
+                    }
+                    throw new RuntimeException(str, e);
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
         }
     }
 }

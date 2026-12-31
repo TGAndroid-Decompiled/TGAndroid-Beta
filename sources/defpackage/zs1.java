@@ -1,21 +1,25 @@
 package defpackage;
-public final class zs1 extends t37 {
-    public final yv1 l;
 
-    public zs1(yv1 yv1Var, es1 es1Var, hs1 hs1Var) {
-        super(es1Var, hs1Var);
-        this.l = yv1Var;
+import android.graphics.Bitmap;
+import java.util.ArrayList;
+public final class zs1 extends ei8 {
+    public final Bitmap a;
+    public final ArrayList b;
+    public final wu1 c;
+
+    public zs1(wu1 wu1Var, Bitmap bitmap, ArrayList arrayList) {
+        this.c = wu1Var;
+        this.a = bitmap;
+        this.b = arrayList;
     }
 
     @Override
-    public final void e(int i) {
-        if (this.l.zb) {
-            if (i == 0) {
-                i = 1;
-            } else if (i == 1) {
-                i = 0;
-            }
-        }
-        this.b = i;
+    public final void L(int i, bmf bmfVar, boolean z, int i2, int i3, boolean z2) {
+        this.c.L((ds6) this.b.get(0), bmfVar, z, i2, z2, 0L);
+    }
+
+    @Override
+    public final vq5 k(int i) {
+        return new vq5(this.a, null, 0);
     }
 }

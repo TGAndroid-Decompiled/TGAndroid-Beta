@@ -1,20 +1,23 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class rpb {
-    public final TextView a;
-    public final TextView b;
-    public final ImageView c;
-    public final ImageView d;
-    public final ImageView e;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class rpb extends tnb {
+    public boolean new_value;
 
-    public rpb(View view) {
-        this.a = (TextView) view.findViewById(16908308);
-        this.b = (TextView) view.findViewById(16908309);
-        this.c = (ImageView) view.findViewById(16908295);
-        this.d = (ImageView) view.findViewById(16908296);
-        this.e = (ImageView) view.findViewById(2131296422);
+    @Override
+    public final String getName() {
+        return "channelAdminLogEventActionTogglePreHistoryHidden";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.new_value = inputSerializedData.readBool(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1599903217);
+        outputSerializedData.writeBool(this.new_value);
     }
 }

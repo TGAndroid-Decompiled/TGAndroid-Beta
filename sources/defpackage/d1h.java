@@ -1,24 +1,16 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class d1h extends c4 {
-    public static final Parcelable.Creator<d1h> CREATOR = new pvg((byte) 23);
-    public final int a;
-    public final ArrayList b;
-
-    public d1h(int i, ArrayList arrayList) {
-        this.a = i;
-        this.b = arrayList;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        n0i.p(parcel, 3, this.b);
-        n0i.s(parcel, r);
+import android.os.IBinder;
+import android.os.IInterface;
+public abstract class d1h extends vog implements o6h {
+    public static o6h asInterface(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.flags.IFlagProvider");
+        if (queryLocalInterface instanceof o6h) {
+            return (o6h) queryLocalInterface;
+        }
+        return new xug(iBinder);
     }
 }

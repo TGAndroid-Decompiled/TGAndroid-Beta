@@ -1,27 +1,31 @@
 package defpackage;
-public final class kwe implements Runnable {
+public final class kwe implements yjf {
     public final byte a;
-    public final wwe b;
-    public final long c;
+    public final kxe b;
 
-    public kwe(wwe wweVar, long j, byte b) {
+    public kwe(kxe kxeVar, byte b) {
         this.a = b;
-        this.b = wweVar;
-        this.c = j;
+        this.b = kxeVar;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        long j = this.c;
-        wwe wweVar = this.b;
+        kxe kxeVar = this.b;
         switch (b) {
             case 0:
-                wweVar.c.put(j, 0);
-                wweVar.getNotificationCenter().k(329, Long.valueOf(j), Boolean.FALSE);
+                kxeVar.s1 = ((Float) obj).floatValue();
+                kxeVar.C0.invalidate();
+                kxeVar.f1();
+                return;
+            case 1:
+                kxeVar.a2 = (osd) obj;
+                kxeVar.Z1 = true;
+                kxeVar.v1(true);
+                kxeVar.Y1 = false;
                 return;
             default:
-                wweVar.o(0, j, false);
+                kxeVar.g1((vh1) obj);
                 return;
         }
     }

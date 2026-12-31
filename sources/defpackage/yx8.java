@@ -1,44 +1,84 @@
 package defpackage;
-public final class yx8 extends yya {
-    public final byte a;
-    public final long b;
-    public final long c;
 
-    public yx8(long j, long j2, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = j;
-                this.c = j2;
-                return;
-            default:
-                this.b = j2;
-                this.c = j;
-                return;
-        }
-    }
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class yx8 implements crf {
+    public final fc5 a;
 
-    public static long d(long j, r88 r88Var) {
-        long A = r88Var.A();
-        if ((128 & A) != 0) {
-            return ((((A & 1) << 32) | r88Var.C()) + j) & 8589934591L;
-        }
-        return -9223372036854775807L;
+    public yx8(fc5 fc5Var) {
+        this.a = fc5Var;
     }
 
     @Override
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                StringBuilder sb = new StringBuilder("SCTE-35 PrivateCommand { ptsAdjustment=");
-                sb.append(this.b);
-                sb.append(", identifier= ");
-                return zt6.r(sb, this.c, " }");
-            default:
-                StringBuilder sb2 = new StringBuilder("SCTE-35 TimeSignalCommand { ptsTime=");
-                sb2.append(this.b);
-                sb2.append(", playbackPositionUs= ");
-                return zt6.r(sb2, this.c, " }");
+    public final void a(int i) {
+        boolean z;
+        fc5 fc5Var = this.a;
+        int i2 = fc5Var.s1;
+        int i3 = 0;
+        if (i >= i2) {
+            z = true;
+        } else {
+            z = false;
         }
+        if (i != i2) {
+            fc5Var.s1 = i;
+        }
+        pf7 pf7Var = fc5Var.W0;
+        if (pf7Var != null) {
+            dy8 dy8Var = fc5Var.H0;
+            if (dy8Var != null) {
+                i3 = dy8Var.j();
+            }
+            pf7Var.b(i - i3, z);
+        }
+    }
+
+    @Override
+    public final void b(float f, int i, int i2) {
+        tq5 tq5Var;
+        fc5 fc5Var = this.a;
+        fc5Var.B(f, i);
+        if (i2 == 0) {
+            int k = fc5Var.H0.k(i);
+            fc5Var.getCurrentItemView();
+            int childCount = fc5Var.getChildCount();
+            for (int i3 = 0; i3 < childCount; i3++) {
+                View childAt = fc5Var.getChildAt(i3);
+                if (childAt instanceof wf0) {
+                    dy8 dy8Var = fc5Var.H0;
+                    int k2 = dy8Var.k(dy8Var.d.indexOf(childAt));
+                    ImageReceiver imageReceiver = ((wf0) childAt).getImageReceiver();
+                    boolean z = imageReceiver.x0;
+                    if (k2 >= 0 && k2 < fc5Var.a1.size()) {
+                        if (k2 == k) {
+                            if (!z) {
+                                imageReceiver.x0 = true;
+                                imageReceiver.u0(false);
+                            }
+                            tq5 tq5Var2 = (tq5) fc5Var.a1.get(k2);
+                            if (tq5Var2 != null) {
+                                le4 I = le4.I(fc5Var.P0);
+                                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = tq5Var2.f;
+                                if (tL_fileLocationToBeDeprecated != null) {
+                                    le4.N.b(new ly3(I, tL_fileLocationToBeDeprecated, (byte) 22));
+                                }
+                            }
+                        } else if (z) {
+                            tn l = imageReceiver.l();
+                            if (l != null && (tq5Var = (tq5) fc5Var.a1.get(k2)) != null) {
+                                l.y(tq5Var.j, false, true);
+                            }
+                            imageReceiver.x0 = false;
+                            imageReceiver.v0();
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void c(int i) {
     }
 }

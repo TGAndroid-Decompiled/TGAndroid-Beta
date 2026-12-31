@@ -2,26 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class s2c extends TLObject {
-    public int expires;
-    public String url;
+public final class s2c extends g2c {
+    public y5c stargift;
+    public h4c to_id;
 
     @Override
     public final String getName() {
-        return "exportedContactToken";
+        return "inputInvoiceStarGiftTransfer";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.url = inputSerializedData.readString(z);
-        this.expires = inputSerializedData.readInt32(z);
+        this.stargift = y5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.to_id = h4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1103040667);
-        outputSerializedData.writeString(this.url);
-        outputSerializedData.writeInt32(this.expires);
+        outputSerializedData.writeInt32(1247763417);
+        this.stargift.serializeToStream(outputSerializedData);
+        this.to_id.serializeToStream(outputSerializedData);
     }
 }

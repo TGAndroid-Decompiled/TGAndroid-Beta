@@ -4,28 +4,36 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class v9e extends TLMethod {
-    public long amount;
-    public int duration;
-    public long random_id;
-    public String slug;
+    private int flags;
+    public h4c parent_peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return mid.a(inputSerializedData, i, z);
+        return Vector.TLDeserialize(inputSerializedData, i, z, new zgc((byte) 24));
     }
 
     @Override
     public final String getName() {
-        return "payments.sendStarGiftOnchainOffer";
+        return "messages.getDialogUnreadMarks";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1250062274);
-        outputSerializedData.writeString(this.slug);
-        outputSerializedData.writeInt64(this.amount);
-        outputSerializedData.writeInt32(this.duration);
-        outputSerializedData.writeInt64(this.random_id);
+        boolean z;
+        outputSerializedData.writeInt32(555754018);
+        int i = this.flags;
+        if (this.parent_peer != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.parent_peer.serializeToStream(outputSerializedData);
+        }
     }
 }

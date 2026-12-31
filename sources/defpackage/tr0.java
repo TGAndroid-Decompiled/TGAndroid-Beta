@@ -1,101 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class tr0 extends Drawable {
-    public final long a;
-    public final Drawable b;
-    public final Paint c;
-    private final Path d;
-    public boolean e;
-    public final sn f;
+import java.util.ArrayList;
+public final class tr0 {
+    public final ArrayList a = new ArrayList();
+    public int b;
 
-    public tr0(Context context) {
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Path path = new Path();
-        this.d = path;
-        this.e = false;
-        this.f = new sn(new qz(this, (byte) 26), 420L, i63.h, 0);
-        this.a = System.currentTimeMillis();
-        this.b = h50.e(context, 2131231253);
-        paint.setPathEffect(new CornerPathEffect(nm.M(1.0f)));
-        path.rewind();
-        path.moveTo(-nm.O(1.33f), nm.O(0.16f));
-        path.lineTo(-nm.O(1.33f), -nm.O(3.5f));
-        path.lineTo(nm.O(1.33f), -nm.O(3.5f));
-        path.lineTo(nm.O(1.33f), nm.O(0.16f));
-        path.lineTo(nm.O(3.5f), nm.O(0.16f));
-        path.lineTo(0.0f, nm.O(3.5f));
-        path.lineTo(-nm.O(3.5f), nm.O(0.16f));
-        path.close();
+    public final void a() {
+        this.a.add(new ur0[]{new wr0(4, 2131753020, 0)});
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        Drawable drawable = this.b;
-        drawable.setBounds(bounds);
-        drawable.draw(canvas);
-        float e = this.f.e(this.e);
-        if (e > 0.0f) {
-            canvas.save();
-            canvas.translate(getBounds().centerX(), getBounds().centerY());
-            canvas.translate(-nm.O(8.166f), nm.O(5.0f));
-            float f = (e * 0.5f) + 0.5f;
-            canvas.scale(f, f);
-            int q1 = yle.q1(0.4f, -1);
-            Paint paint = this.c;
-            paint.setColor(q1);
-            canvas.drawPath(this.d, paint);
-            float currentTimeMillis = ((float) ((System.currentTimeMillis() - this.a) % 450)) / 450.0f;
-            float f2 = 0.5f + currentTimeMillis;
-            canvas.save();
-            canvas.clipRect(-nm.M(5.0f), nm.V1(-nm.O(3.5f), nm.O(3.5f), currentTimeMillis), nm.M(5.0f), nm.V1(-nm.O(3.5f), nm.O(3.5f), f2));
-            paint.setColor(yle.q1(1.0f, -1));
-            canvas.drawPath(this.d, paint);
-            canvas.restore();
-            if (f2 > 1.0f) {
-                canvas.save();
-                canvas.clipRect(-nm.M(5.0f), nm.V1(-nm.O(3.5f), nm.O(3.5f), 0.0f), nm.M(5.0f), nm.V1(-nm.O(3.5f), nm.O(3.5f), f2 - 1.0f));
-                paint.setColor(yle.q1(1.0f, -1));
-                canvas.drawPath(this.d, paint);
-                canvas.restore();
+    public final void b(pe peVar) {
+        if (peVar != null) {
+            ur0[][] ur0VarArr = (ur0[][]) peVar.c;
+            int length = ur0VarArr.length;
+            for (int i = 0; i < length; i++) {
+                int length2 = ur0VarArr[i].length;
+                ur0[] ur0VarArr2 = new ur0[length2];
+                for (int i2 = 0; i2 < length2; i2++) {
+                    ur0VarArr2[i2] = ur0VarArr[i][i2];
+                }
+                ArrayList arrayList = this.a;
+                arrayList.add(ur0VarArr2);
+                if ((peVar.b & (1 << i)) != 0 && !arrayList.isEmpty()) {
+                    this.b |= 1 << (arrayList.size() - 1);
+                }
             }
-            canvas.restore();
-            invalidateSelf();
         }
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return this.b.getIntrinsicHeight();
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return this.b.getIntrinsicWidth();
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        this.b.setColorFilter(colorFilter);
+    public final pe c() {
+        ArrayList arrayList = this.a;
+        return new pe((ur0[][]) arrayList.toArray(new ur0[arrayList.size()]), this.b, (byte) 2);
     }
 }

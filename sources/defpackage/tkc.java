@@ -2,27 +2,20 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class tkc extends TLObject {
-    public static final int a = 0;
-    public String id;
-    public String title;
-
+public final class tkc extends wjc {
     @Override
     public final String getName() {
-        return "paymentSavedCredentialsCard";
+        return "pageBlockFooter";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.id = inputSerializedData.readString(z);
-        this.title = inputSerializedData.readString(z);
+        this.text = urc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-842892769);
-        outputSerializedData.writeString(this.id);
-        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeInt32(1216809369);
+        this.text.serializeToStream(outputSerializedData);
     }
 }

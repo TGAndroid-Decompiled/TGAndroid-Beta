@@ -1,43 +1,38 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.AdapterView;
-import androidx.appcompat.widget.SearchView;
-public final class me6 implements AdapterView.OnItemSelectedListener {
+import org.telegram.ui.LocalTranslate.LocalTranslate;
+public final class me6 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final re6 b;
+    public final String c;
 
-    public me6(Object obj, byte b) {
+    public me6(re6 re6Var, String str, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = re6Var;
+        this.c = str;
     }
 
     @Override
-    public final void onItemSelected(AdapterView adapterView, View view, int i, long j) {
-        lv3 lv3Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+    public final void run() {
+        switch (this.a) {
             case 0:
-                if (i != -1 && (lv3Var = ((re6) obj).c) != null) {
-                    lv3Var.setListSelectionHidden(false);
+                re6 re6Var = this.b;
+                String str = this.c;
+                int i = LocalTranslate.a;
+                if (!re6Var.f) {
+                    re6Var.e.b(str);
                     return;
                 }
                 return;
             default:
-                ((SearchView) obj).n(i);
+                re6 re6Var2 = this.b;
+                String str2 = this.c;
+                int i2 = LocalTranslate.a;
+                if (!re6Var2.f) {
+                    re6Var2.e.a(str2);
+                    return;
+                }
                 return;
         }
-    }
-
-    @Override
-    public final void onNothingSelected(AdapterView adapterView) {
-        byte b = this.a;
-    }
-
-    private final void a(AdapterView adapterView) {
-    }
-
-    private final void b(AdapterView adapterView) {
     }
 }

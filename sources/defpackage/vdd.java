@@ -2,26 +2,29 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class vdd extends udd {
+import org.telegram.tgnet.TLObject;
+public final class vdd extends TLObject {
+    public zkb high;
+    public zkb low;
+    public zkb medium;
+
     @Override
     public final String getName() {
-        return "messages.dhConfig";
+        return "account.autoDownloadSettings";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.g = inputSerializedData.readInt32(z);
-        this.p = inputSerializedData.readByteArray(z);
-        this.version = inputSerializedData.readInt32(z);
-        this.random = inputSerializedData.readByteArray(z);
+        this.low = zkb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.medium = zkb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.high = zkb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(740433629);
-        outputSerializedData.writeInt32(this.g);
-        outputSerializedData.writeByteArray(this.p);
-        outputSerializedData.writeInt32(this.version);
-        outputSerializedData.writeByteArray(this.random);
+        outputSerializedData.writeInt32(1674235686);
+        this.low.serializeToStream(outputSerializedData);
+        this.medium.serializeToStream(outputSerializedData);
+        this.high.serializeToStream(outputSerializedData);
     }
 }

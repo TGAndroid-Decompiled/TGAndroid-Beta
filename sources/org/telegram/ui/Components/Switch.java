@@ -13,13 +13,13 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.HashSet;
-public class Switch extends View implements rle {
+public class Switch extends View implements tue {
     public int H;
     public int I;
     public Drawable J;
     public int K;
     public boolean L;
-    public qw9 M;
+    public rq9 M;
     public final int[] N;
     public byte O;
     public boolean P;
@@ -30,12 +30,12 @@ public class Switch extends View implements rle {
     public float U;
     public float V;
     public float W;
-    public final fo0 a;
+    public final zn0 a;
     public Paint a0;
     public final RectF b;
     public Paint b0;
     public float c;
-    public final ule c0;
+    public final wue c0;
     public ObjectAnimator d;
     public int d0;
     public ObjectAnimator e;
@@ -48,24 +48,24 @@ public class Switch extends View implements rle {
     public int x;
     public int y;
 
-    public Switch(Context context, ule uleVar) {
+    public Switch(Context context, wue wueVar) {
         super(context);
-        this.a = new fo0(0, new ag0(this, (byte) 5), i63.h, 380L, true);
+        this.a = new zn0(0, new uf0(this, (byte) 5), t43.h, 380L, true);
         this.w = 1.0f;
-        this.x = yle.l7;
-        this.y = yle.P6;
-        int i = yle.X5;
+        this.x = ave.l7;
+        this.y = ave.P6;
+        int i = ave.X5;
         this.H = i;
         this.I = i;
         this.N = new int[]{16842910, 16842919};
-        this.c0 = uleVar;
+        this.c0 = wueVar;
         this.b = new RectF();
         this.n = new Paint(1);
         Paint paint = new Paint(1);
         this.r = paint;
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(nm.M(2.0f));
+        paint.setStrokeWidth(pm.M(2.0f));
         setHapticFeedbackEnabled(true);
     }
 
@@ -85,7 +85,7 @@ public class Switch extends View implements rle {
                 ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, "progress", f2);
                 this.d = ofFloat;
                 ofFloat.setDuration(200L);
-                this.d.addListener(new zqb(this, (byte) 0));
+                this.d.addListener(new ojb(this, (byte) 0));
                 this.d.start();
             } else {
                 ObjectAnimator objectAnimator = this.d;
@@ -115,7 +115,7 @@ public class Switch extends View implements rle {
                 ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(this, "iconProgress", f3);
                 this.e = ofFloat2;
                 ofFloat2.setDuration(200L);
-                this.e.addListener(new zqb(this, (byte) 1));
+                this.e.addListener(new ojb(this, (byte) 1));
                 this.e.start();
                 return;
             }
@@ -194,7 +194,7 @@ public class Switch extends View implements rle {
                 } else {
                     i2 = this.x;
                 }
-                int u0 = yle.u0(i2, this.c0);
+                int u0 = ave.u0(i2, this.c0);
                 this.K = u0;
                 mutate.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
             }
@@ -262,8 +262,8 @@ public class Switch extends View implements rle {
     @Override
     public final boolean verifyDrawable(Drawable drawable) {
         if (!super.verifyDrawable(drawable)) {
-            qw9 qw9Var = this.M;
-            if (qw9Var == null || drawable != qw9Var) {
+            rq9 rq9Var = this.M;
+            if (rq9Var == null || drawable != rq9Var) {
                 return false;
             }
             return true;
@@ -279,6 +279,6 @@ public class Switch extends View implements rle {
     public final void addColorKeys(HashSet hashSet) {
     }
 
-    public void setOnCheckedChangeListener(arb arbVar) {
+    public void setOnCheckedChangeListener(pjb pjbVar) {
     }
 }

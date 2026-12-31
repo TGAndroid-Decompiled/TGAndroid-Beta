@@ -1,33 +1,37 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnum;
 import org.telegram.tgnet.TLObject;
-public abstract class y4c extends TLObject {
-    public long access_hash;
-    public long channel_id;
+public enum y4c implements TLEnum {
+    inputPrivacyKeyAbout(941870144),
+    inputPrivacyKeyAddedByPhone(-786326563),
+    inputPrivacyKeyBirthday(-698740276),
+    inputPrivacyKeyChatInvite(-1107622874),
+    inputPrivacyKeyForwards(-1529000952),
+    inputPrivacyKeyNoPaidMessages(-1111124044),
+    inputPrivacyKeyPhoneCall(-88417185),
+    inputPrivacyKeyPhoneNumber(55761658),
+    inputPrivacyKeyPhoneP2P(-610373422),
+    inputPrivacyKeyProfilePhoto(1461304012),
+    inputPrivacyKeySavedMusic(1304334886),
+    inputPrivacyKeyStarGiftsAutoSave(-512548031),
+    inputPrivacyKeyStatusTimestamp(1335282456),
+    inputPrivacyKeyVoiceMessages(-1360618136);
+    
+    private final int constructor;
 
-    public static y4c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        switch (i) {
-            case -1343524562:
-                tLObject = new TLObject();
-                break;
-            case -292807034:
-                tLObject = new TLObject();
-                break;
-            case -212145112:
-                tLObject = new TLObject();
-                break;
-            case 707290417:
-                tLObject = new TLObject();
-                break;
-            case 1536380829:
-                tLObject = new TLObject();
-                break;
-            default:
-                tLObject = null;
-                break;
-        }
-        return (y4c) TLObject.TLdeserialize("InputChannel", tLObject, inputSerializedData, i, z);
+    y4c(int i) {
+        this.constructor = i;
+    }
+
+    @Override
+    public final boolean is(TLObject tLObject) {
+        return loa.d(this, tLObject);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

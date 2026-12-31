@@ -1,53 +1,47 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class ksb extends TLObject {
-    public static final int a = 0;
-    public long effect_animation_id;
-    public long effect_sticker_id;
-    public String emoticon;
-    public int flags;
-    public long id;
-    public boolean premium_required;
-    public long static_icon_id;
+public abstract class ksb extends TLObject {
+    public int date;
+    public long inviter_id;
+    public String rank;
+    public long user_id;
 
-    @Override
-    public final String getName() {
-        return "availableEffect";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.premium_required = TLObject.hasFlag(readInt32, 4);
-        this.id = inputSerializedData.readInt64(z);
-        this.emoticon = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.static_icon_id = inputSerializedData.readInt64(z);
+    public static ksb TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject nsbVar;
+        switch (i) {
+            case -1600962725:
+                nsbVar = new nsb((byte) 1);
+                break;
+            case -1070776313:
+                nsbVar = new qsb((byte) 1);
+                break;
+            case -925415106:
+                nsbVar = new qsb((byte) 0);
+                break;
+            case -636267638:
+                nsbVar = new psb((byte) 0);
+                break;
+            case -503814216:
+                nsbVar = new TLObject();
+                break;
+            case -489233354:
+                nsbVar = new nsb((byte) 0);
+                break;
+            case -462696732:
+                nsbVar = new psb((byte) 1);
+                break;
+            case 56677842:
+                nsbVar = new TLObject();
+                break;
+            case 954703838:
+                nsbVar = new TLObject();
+                break;
+            default:
+                nsbVar = null;
+                break;
         }
-        this.effect_sticker_id = inputSerializedData.readInt64(z);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.effect_animation_id = inputSerializedData.readInt64(z);
-        }
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1815879042);
-        int flag = TLObject.setFlag(this.flags, 4, this.premium_required);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.id);
-        outputSerializedData.writeString(this.emoticon);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt64(this.static_icon_id);
-        }
-        outputSerializedData.writeInt64(this.effect_sticker_id);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt64(this.effect_animation_id);
-        }
+        return (ksb) TLObject.TLdeserialize("ChatParticipant", nsbVar, inputSerializedData, i, z);
     }
 }

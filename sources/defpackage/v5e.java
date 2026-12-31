@@ -1,98 +1,42 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class v5e extends TLMethod {
-    public boolean allow_paid_floodskip;
-    public long allow_paid_stars;
-    public boolean background;
-    public boolean clear_draft;
-    public long effect;
-    public int flags;
-    public boolean invert_media;
-    public ArrayList<kac> multi_media = new ArrayList<>();
-    public boolean noforwards;
-    public g8c peer;
-    public h9c quick_reply_shortcut;
-    public k9c reply_to;
-    public int schedule_date;
-    public g8c send_as;
-    public boolean silent;
-    public boolean update_stickersets_order;
+    public byte[] data;
+    private int flags;
+    public int id;
+    public h4c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        return jld.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.sendMultiMedia";
+        return "ephemeral.getCallbackAnswer";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
         boolean z;
-        boolean z2;
-        outputSerializedData.writeInt32(469278068);
-        int flag = TLObject.setFlag(this.flags, 32, this.silent);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 64, this.background);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 128, this.clear_draft);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 16384, this.noforwards);
-        this.flags = flag4;
-        int flag5 = TLObject.setFlag(flag4, 32768, this.update_stickersets_order);
-        this.flags = flag5;
-        int flag6 = TLObject.setFlag(flag5, 65536, this.invert_media);
-        this.flags = flag6;
-        int flag7 = TLObject.setFlag(flag6, 524288, this.allow_paid_floodskip);
-        this.flags = flag7;
-        boolean z3 = false;
-        if (this.reply_to != null) {
+        outputSerializedData.writeInt32(1067738312);
+        int i = this.flags;
+        if (this.data != null) {
             z = true;
         } else {
             z = false;
         }
-        int flag8 = TLObject.setFlag(flag7, 1, z);
-        this.flags = flag8;
-        if (this.send_as != null) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        int flag9 = TLObject.setFlag(flag8, 8192, z2);
-        this.flags = flag9;
-        if (this.quick_reply_shortcut != null) {
-            z3 = true;
-        }
-        int flag10 = TLObject.setFlag(flag9, 131072, z3);
-        this.flags = flag10;
-        outputSerializedData.writeInt32(flag10);
+        int flag = TLObject.setFlag(i, 2, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
         this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.reply_to.serializeToStream(outputSerializedData);
-        }
-        Vector.serialize(outputSerializedData, this.multi_media);
-        if (TLObject.hasFlag(this.flags, 1024)) {
-            outputSerializedData.writeInt32(this.schedule_date);
-        }
-        if (TLObject.hasFlag(this.flags, 8192)) {
-            this.send_as.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 131072)) {
-            this.quick_reply_shortcut.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 262144)) {
-            outputSerializedData.writeInt64(this.effect);
-        }
-        if (TLObject.hasFlag(this.flags, 2097152)) {
-            outputSerializedData.writeInt64(this.allow_paid_stars);
+        outputSerializedData.writeInt32(this.id);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeByteArray(this.data);
         }
     }
 }

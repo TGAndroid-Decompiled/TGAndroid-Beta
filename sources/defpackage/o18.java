@@ -1,103 +1,70 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class o18 {
-    public static final byte[] d = {79, 103, 103, 83, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 28, -43, -59, -9, 1, 19, 79, 112, 117, 115, 72, 101, 97, 100, 1, 2, 56, 1, Byte.MIN_VALUE, -69, 0, 0, 0, 0, 0};
-    public static final byte[] e = {79, 103, 103, 83, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 11, -103, 87, 83, 1, 16, 79, 112, 117, 115, 84, 97, 103, 115, 0, 0, 0, 0, 0, 0, 0, 0};
-    public ByteBuffer a;
-    public int b;
-    public int c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.widget.TextView;
+public final class o18 extends TextView {
+    public boolean a;
+    public Drawable b;
 
-    public o18(ByteBuffer byteBuffer, byte b) {
-        switch (b) {
-            case 2:
-                this.c = 0;
-                this.a = byteBuffer;
-                this.b = byteBuffer.position();
-                return;
-            default:
-                this.a = byteBuffer;
-                this.b = byteBuffer.position();
-                return;
+    public o18(Context context) {
+        super(context);
+        setTextColor(-1);
+        setTextSize(1, 14.0f);
+        setCurrent(false);
+        setEllipsize(TextUtils.TruncateAt.END);
+        setSingleLine();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(0.0f, pm.M(-1.0f));
+        super.onDraw(canvas);
+        canvas.restore();
+        if (this.a) {
+            int E = qp8.E(16.0f, getHeight(), 2);
+            boolean z = rf6.a0;
+            Drawable drawable = this.b;
+            if (z) {
+                drawable.setBounds(pm.M(7.0f), E, pm.M(23.0f), pm.M(16.0f) + E);
+            } else {
+                drawable.setBounds(getWidth() - pm.M(23.0f), E, getWidth() - pm.M(7.0f), pm.M(16.0f) + E);
+            }
+            this.b.draw(canvas);
         }
     }
 
-    public static void d(ByteBuffer byteBuffer, long j, int i, int i2, boolean z) {
-        byte b;
-        byteBuffer.put((byte) 79);
-        byteBuffer.put((byte) 103);
-        byteBuffer.put((byte) 103);
-        byteBuffer.put((byte) 83);
-        byteBuffer.put((byte) 0);
+    public void setCurrent(boolean z) {
+        float f;
+        this.a = z;
         if (z) {
-            b = 2;
-        } else {
-            b = 0;
-        }
-        byteBuffer.put(b);
-        byteBuffer.putLong(j);
-        byteBuffer.putInt(0);
-        byteBuffer.putInt(i);
-        byteBuffer.putInt(0);
-        byteBuffer.put(a5i.a(i2));
-    }
-
-    public final int a(int i) {
-        int a;
-        ByteBuffer byteBuffer = this.a;
-        int i2 = this.b;
-        int i3 = byteBuffer.get((this.c / 8) + i2);
-        if (i3 < 0) {
-            i3 += 256;
-        }
-        int i4 = this.c;
-        int i5 = 8 - (i4 % 8);
-        if (i <= i5) {
-            a = ((i3 << (i4 % 8)) & 255) >> ((i5 - i) + (i4 % 8));
-            this.c = i4 + i;
-        } else {
-            int i6 = i - i5;
-            a = (a(i5) << i6) + a(i6);
-        }
-        byteBuffer.position(i2 + ((int) Math.ceil(this.c / 8.0d)));
-        return a;
-    }
-
-    public final boolean b() {
-        if (a(1) == 1) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void c(int i, int i2) {
-        int i3 = this.b;
-        ByteBuffer byteBuffer = this.a;
-        int i4 = this.c;
-        int i5 = 8 - (i4 % 8);
-        int i6 = 1;
-        if (i2 <= i5) {
-            int i7 = byteBuffer.get((i4 / 8) + i3);
-            if (i7 < 0) {
-                i7 += 256;
+            float f2 = 12.0f;
+            if (rf6.a0) {
+                f = 27.0f;
+            } else {
+                f = 12.0f;
             }
-            int i8 = i7 + (i << (i5 - i2));
-            int i9 = (this.c / 8) + i3;
-            if (i8 > 127) {
-                i8 -= 256;
+            int M = pm.M(f);
+            int M2 = pm.M(6.0f);
+            if (!rf6.a0) {
+                f2 = 27.0f;
             }
-            byteBuffer.put(i9, (byte) i8);
-            this.c += i2;
+            setPadding(M, M2, pm.M(f2), pm.M(6.0f));
+            setBackground(sue.d(0, sue.b(1090519039), pm.M(32.0f)));
         } else {
-            int i10 = i2 - i5;
-            c(i >> i10, i5);
-            c(i & ((1 << i10) - 1), i10);
+            setPadding(pm.M(24.0f), pm.M(14.0f), pm.M(24.0f), pm.M(14.0f));
+            setBackground(sue.d(0, sue.b(-14145495), 0.0f));
         }
-        int i11 = this.c;
-        int i12 = (i11 / 8) + i3;
-        if (i11 % 8 <= 0) {
-            i6 = 0;
+        if (this.a && this.b == null) {
+            Drawable drawable = getContext().getDrawable(2131232553);
+            this.b = drawable;
+            drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
         }
-        byteBuffer.position(i12 + i6);
+        invalidate();
     }
 }

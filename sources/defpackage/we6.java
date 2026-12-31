@@ -1,7 +1,12 @@
 package defpackage;
+public final class we6 {
+    public final String a;
+    public final int b;
+    public final fec c;
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-public interface we6 extends Future {
-    void b(Runnable runnable, Executor executor);
+    public we6(String str, int i, fec fecVar) {
+        this.a = str;
+        this.b = i;
+        this.c = fecVar;
+    }
 }

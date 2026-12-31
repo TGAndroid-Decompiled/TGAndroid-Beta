@@ -1,14 +1,4 @@
 package defpackage;
-public enum ddh {
-    DEFAULT(0),
-    UNMETERED_ONLY(1),
-    UNMETERED_OR_DAILY(2),
-    FAST_IF_RADIO_AWAKE(3),
-    NEVER(4);
-    
-    public final byte a;
-
-    ddh(int i) {
-        this.a = i;
-    }
+public interface ddh {
+    Object zza();
 }

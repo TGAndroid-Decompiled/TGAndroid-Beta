@@ -1,33 +1,36 @@
 package defpackage;
-public class i4a extends b2 implements tz2 {
-    public final wy2 e;
 
-    public i4a(wy2 wy2Var, jz2 jz2Var) {
-        super(jz2Var, true);
-        this.e = wy2Var;
+import android.content.Context;
+import android.view.View;
+public final class i4a extends View {
+    public final byte a;
+    public final Integer b;
+
+    public i4a(Context context, Integer num, byte b) {
+        super(context);
+        this.a = b;
+        this.b = num;
     }
 
     @Override
-    public final boolean A() {
-        return true;
-    }
-
-    @Override
-    public void f(Object obj) {
-        k6f.c(ish.a(this.e), ggh.a(obj));
-    }
-
-    @Override
-    public void g(Object obj) {
-        this.e.resumeWith(ggh.a(obj));
-    }
-
-    @Override
-    public final tz2 getCallerFrame() {
-        wy2 wy2Var = this.e;
-        if (wy2Var instanceof tz2) {
-            return (tz2) wy2Var;
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        Integer num = this.b;
+        switch (b) {
+            case 0:
+                super.onMeasure(i, i2);
+                if (num != null) {
+                    setPivotX(num.intValue());
+                    return;
+                }
+                return;
+            default:
+                super.onMeasure(i, i2);
+                if (num != null) {
+                    setPivotX(num.intValue());
+                    return;
+                }
+                return;
         }
-        return null;
     }
 }

@@ -1,30 +1,50 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ComposeShader;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.Shader;
-public final class xs2 extends ws2 {
-    public final rma d;
+import java.util.concurrent.TimeUnit;
+import java.util.function.LongSupplier;
+public final class xs2 extends is2 {
+    public int d;
+    public ts e;
+    public TimeUnit f;
 
-    public xs2() {
-        super((byte) 0);
-        this.d = new rma(Shader.TileMode.CLAMP);
+    public final ys2 u(oh2 oh2Var) {
+        boolean z;
+        if (this.e == null) {
+            long j = this.d;
+            if (j >= 0 && j <= Long.MAX_VALUE) {
+                z = true;
+            } else {
+                z = false;
+            }
+            r(z, Long.valueOf(j));
+        }
+        if (this.f != null) {
+            String s = s();
+            ts tsVar = this.e;
+            if (tsVar == null) {
+                final long j2 = this.d;
+                tsVar = new LongSupplier(j2) {
+                    public final int a;
+
+                    {
+                        this.a = (int) j2;
+                    }
+
+                    @Override
+                    public final long getAsLong() {
+                        return this.a;
+                    }
+                };
+            }
+            ys2 ys2Var = new ys2(s, tsVar, this.f, this.a);
+            q(oh2Var, ys2Var);
+            return ys2Var;
+        }
+        throw new IllegalStateException("ConfigTime " + s() + " without a unit");
     }
 
-    @Override
-    public final void Z(Canvas canvas, rwf rwfVar) {
-        Paint paint = (Paint) this.a;
-        boolean r = r(rwfVar.c(), rwfVar);
-        Bitmap a = rwfVar.a();
-        rma rmaVar = this.d;
-        boolean c = r | rmaVar.c(a);
-        rmaVar.d.setLocalMatrix(rwfVar.c);
-        if (c || paint.getShader() == null) {
-            paint.setShader(new ComposeShader(rmaVar.d, ((rma) this.b).d, PorterDuff.Mode.SRC_OVER));
-        }
-        c(canvas, rwfVar);
+    public final void v(long j) {
+        this.d = (int) j;
+        this.e = null;
     }
 }

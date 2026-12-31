@@ -1,29 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class dbe extends TLMethod {
-    public y6c call;
-    public ArrayList<sbc> users;
+    public long hash;
+    public int limit;
+    public int offset;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        return ymd.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "phone.inviteToGroupCall";
+        return "messages.getOldFeaturedStickers";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2067345760);
-        this.call.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(2127598753);
+        outputSerializedData.writeInt32(this.offset);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

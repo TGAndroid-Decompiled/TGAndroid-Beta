@@ -1,42 +1,39 @@
 package defpackage;
-
-import java.util.ArrayList;
-public final class e3f implements Runnable {
-    public final byte a;
-    public final x3f b;
-    public final long c;
-
-    public e3f(x3f x3fVar, long j, byte b) {
-        this.a = b;
-        this.b = x3fVar;
-        this.c = j;
+public enum e3f extends s3f {
+    public e3f() {
+        super("AfterDoctypePublicIdentifier", 58);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        x3f x3fVar = this.b;
-        switch (b) {
-            case 0:
-                ex7.f(x3fVar.currentAccount).k(133, Long.valueOf(j));
-                return;
-            default:
-                ArrayList arrayList = (ArrayList) x3fVar.n.X.f(j);
-                if (arrayList != null) {
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        dc7 dc7Var = (dc7) arrayList.get(i);
-                        if (dc7Var != null && dc7Var.k != null) {
-                            arrayList2.add(x3fVar.getMessagesStorage().g0(dc7Var.j1(), dc7.E0(dc7Var.k)));
-                        } else {
-                            arrayList2.add(null);
+    public final void c(c1f c1fVar, fl1 fl1Var) {
+        char d = fl1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '\"') {
+                if (d != '\'') {
+                    n1f n1fVar = s3f.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            c1fVar.m(this);
+                            c1fVar.c = s3f.G0;
+                            return;
                         }
+                        c1fVar.l(this);
+                        c1fVar.j();
+                        c1fVar.c = n1fVar;
+                        return;
                     }
-                    nm.h3(new qz6(x3fVar, arrayList2, arrayList, (byte) 6));
+                    c1fVar.j();
+                    c1fVar.c = n1fVar;
                     return;
                 }
+                c1fVar.m(this);
+                c1fVar.c = s3f.E0;
                 return;
+            }
+            c1fVar.m(this);
+            c1fVar.c = s3f.D0;
+            return;
         }
+        c1fVar.c = s3f.A0;
     }
 }

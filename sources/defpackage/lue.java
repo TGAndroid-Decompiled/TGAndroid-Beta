@@ -1,40 +1,50 @@
 package defpackage;
-public enum lue extends wue {
-    public lue() {
-        super("AfterDoctypeSystemKeyword", 60);
+public final class lue implements yjf {
+    public final byte a;
+    public final boolean b;
+    public final String c;
+
+    public lue(boolean z, String str, byte b) {
+        this.a = b;
+        this.b = z;
+        this.c = str;
     }
 
     @Override
-    public final void c(gse gseVar, yl1 yl1Var) {
-        char d = yl1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    rse rseVar = wue.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            gseVar.m(this);
-                            gseVar.j();
-                            return;
-                        }
-                        gseVar.l(this);
-                        gseVar.j();
-                        gseVar.c = rseVar;
+    public final void a(Object obj) {
+        byte b = this.a;
+        yue yueVar = null;
+        vue vueVar = null;
+        String str = this.c;
+        boolean z = this.b;
+        e4g e4gVar = (e4g) obj;
+        switch (b) {
+            case 0:
+                if (e4gVar != null && z && ave.vm.add(str)) {
+                    zue zueVar = ave.I;
+                    if (zueVar != null) {
+                        yueVar = zueVar.i(false);
+                    }
+                    if (yueVar != null && str.equals(yueVar.o)) {
+                        ave.t1(true);
                         return;
                     }
-                    gseVar.m(this);
-                    gseVar.j();
-                    gseVar.c = rseVar;
                     return;
                 }
-                gseVar.m(this);
-                gseVar.c = wue.E0;
                 return;
-            }
-            gseVar.m(this);
-            gseVar.c = wue.D0;
-            return;
+            default:
+                if (e4gVar != null && z && ave.vm.add(str)) {
+                    zue zueVar2 = ave.I;
+                    if (zueVar2 != null) {
+                        vueVar = zueVar2.m0;
+                    }
+                    if (vueVar != null && str.equals(vueVar.c)) {
+                        ave.t1(true);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        gseVar.c = wue.C0;
     }
 }

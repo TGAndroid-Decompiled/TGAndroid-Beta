@@ -1,8 +1,10 @@
 package defpackage;
 public interface r18 {
-    void M0(long j);
+    void a();
 
-    b9a U();
+    void s(c21 c21Var);
 
-    long i(td3 td3Var);
+    jc8 w();
+
+    void z();
 }

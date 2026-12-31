@@ -5,32 +5,27 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class mfe extends TLMethod {
-    public long amount;
-    private int flags;
-    public boolean withdraw_all;
+    public w7c bot;
+    public h4c peer;
+    public long random_id;
+    public String start_param;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (1050820527 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (bmd) TLObject.TLdeserialize("walletStakingPrepared", tLObject, inputSerializedData, i, z);
+        return g8d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "wallet.unstake";
+        return "messages.startBot";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-194034900);
-        int flag = TLObject.setFlag(this.flags, 1, this.withdraw_all);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.amount);
+        outputSerializedData.writeInt32(-421563528);
+        this.bot.serializeToStream(outputSerializedData);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.random_id);
+        outputSerializedData.writeString(this.start_param);
     }
 }

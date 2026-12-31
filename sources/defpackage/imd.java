@@ -1,41 +1,52 @@
 package defpackage;
 
 import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public abstract class imd {
-    public static ArrayList a(ArrayList arrayList) {
-        TLRPC.MessageMedia messageMedia;
-        ArrayList arrayList2 = new ArrayList(arrayList.size());
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            whc whcVar = (whc) obj;
-            if (whcVar instanceof xhc) {
-                messageMedia = ((xhc) whcVar).media;
-            } else {
-                messageMedia = null;
-            }
-            if (messageMedia != null) {
-                arrayList2.add(messageMedia);
-            }
-        }
-        return arrayList2;
+import org.telegram.tgnet.Vector;
+public final class imd extends fmd {
+    private int flags;
+    public ArrayList<fyb> topics;
+
+    @Override
+    public final String getName() {
+        return "messages.dialogsSlice";
     }
 
-    public static ArrayList b(ArrayList arrayList) {
-        ArrayList arrayList2 = new ArrayList(arrayList.size());
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ?? tLObject = new TLObject();
-            tLObject.media = (TLRPC.MessageMedia) obj;
-            arrayList2.add(tLObject);
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.count = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.topics = Vector.deserialize(inputSerializedData, new mid((byte) 18), z);
         }
-        return arrayList2;
+        this.dialogs = Vector.deserialize(inputSerializedData, new mid((byte) 19), z);
+        this.messages = Vector.deserialize(inputSerializedData, new nkb((byte) 11), z);
+        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-780898236);
+        int i = this.flags;
+        if (this.topics != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.count);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            Vector.serialize(outputSerializedData, this.topics);
+        }
+        Vector.serialize(outputSerializedData, this.dialogs);
+        Vector.serialize(outputSerializedData, this.messages);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

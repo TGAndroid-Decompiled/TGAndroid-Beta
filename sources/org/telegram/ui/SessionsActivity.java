@@ -11,12 +11,11 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.SessionsActivity;
-public class SessionsActivity extends org.telegram.ui.ActionBar.e implements ax7 {
+public class SessionsActivity extends org.telegram.ui.ActionBar.e implements ss7 {
     public int H;
     public int I;
     public int J;
@@ -36,17 +35,17 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements ax7
     public int X;
     public int Y;
     public boolean Z;
-    public n82 a;
+    public st a;
     public boolean a0;
-    public le8 b;
-    public vx8 b0;
-    public h64 c;
+    public u98 b;
+    public vs8 b0;
+    public j44 c;
     public final ArrayList d;
     public final ArrayList e;
     public ArrayList f;
-    public isb h;
+    public ykb h;
     public boolean n;
-    public tka r;
+    public rs1 r;
     public int s;
     private int terminateAllSessionsRow;
     private int ttlRow;
@@ -66,95 +65,95 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements ax7
     @Override
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(yle.qj));
-        hashSet.add(Integer.valueOf(yle.j7));
-        hashSet.add(Integer.valueOf(yle.oj));
-        hashSet.add(Integer.valueOf(yle.u6));
-        hashSet.add(Integer.valueOf(yle.A6));
-        hashSet.add(Integer.valueOf(yle.F6));
-        hashSet.add(Integer.valueOf(yle.v6));
-        hashSet.add(Integer.valueOf(yle.V6));
-        hashSet.add(Integer.valueOf(yle.X6));
-        hashSet.add(Integer.valueOf(yle.c6));
-        hashSet.add(Integer.valueOf(yle.n8));
-        hashSet.add(Integer.valueOf(yle.u8));
-        hashSet.add(Integer.valueOf(yle.p8));
-        hashSet.add(Integer.valueOf(yle.m8));
+        hashSet.add(Integer.valueOf(ave.qj));
+        hashSet.add(Integer.valueOf(ave.j7));
+        hashSet.add(Integer.valueOf(ave.oj));
+        hashSet.add(Integer.valueOf(ave.u6));
+        hashSet.add(Integer.valueOf(ave.A6));
+        hashSet.add(Integer.valueOf(ave.F6));
+        hashSet.add(Integer.valueOf(ave.v6));
+        hashSet.add(Integer.valueOf(ave.V6));
+        hashSet.add(Integer.valueOf(ave.X6));
+        hashSet.add(Integer.valueOf(ave.c6));
+        hashSet.add(Integer.valueOf(ave.n8));
+        hashSet.add(Integer.valueOf(ave.u8));
+        hashSet.add(Integer.valueOf(ave.p8));
+        hashSet.add(Integer.valueOf(ave.m8));
     }
 
     @Override
     public final View createView(Context context) {
         setHasOwnBackground(true);
-        new lp4(context, null).setIsSingleCell(true);
+        new zm4(context, null).setIsSingleCell(true);
         this.simpleActionBar.setBackButtonImage(2131231249);
-        gva gvaVar = this.simpleActionBar;
+        poa poaVar = this.simpleActionBar;
         boolean z = this.w;
         if (!z) {
-            gvaVar.setTitle(fj6.M0(2131751378, null));
+            poaVar.setTitle(rf6.M0(2131751378, null));
         } else {
-            gvaVar.setTitle(fj6.M0(2131742222, null));
+            poaVar.setTitle(rf6.M0(2131742220, null));
         }
-        this.simpleActionBar.setActionBarMenuOnItemClick(new sv8(this, (byte) 17));
-        lr5 lr5Var = this.parentLayout;
-        if (lr5Var != null && ((ActionBarLayout) lr5Var).X0) {
+        this.simpleActionBar.setActionBarMenuOnItemClick(new po8(this, (byte) 19));
+        fo5 fo5Var = this.parentLayout;
+        if (fo5Var != null && ((ActionBarLayout) fo5Var).X0) {
             this.simpleActionBar.setBackButtonImage(2131231250);
         }
-        this.a = new n82(this, context);
+        this.a = new st(this, context);
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
-        h64 h64Var = new h64(context, null);
-        this.c = h64Var;
-        h64Var.b();
-        le8 le8Var = new le8((byte) 5, context, this);
-        this.b = le8Var;
-        le8Var.z1();
-        this.b.setLayoutManager(new lt((byte) 16, 1, false));
+        j44 j44Var = new j44(context, null);
+        this.c = j44Var;
+        j44Var.b();
+        u98 u98Var = new u98((byte) 6, context, this);
+        this.b = u98Var;
+        u98Var.z1();
+        this.b.setLayoutManager(new nt((byte) 16, 1, false));
         this.b.setSectionsDrawBackground(true);
         this.b.setVerticalScrollBarEnabled(false);
         this.b.setEmptyView(this.c);
-        le8 le8Var2 = this.b;
-        le8Var2.a2 = true;
-        le8Var2.b2 = false;
-        frameLayout.addView(le8Var2, euh.c(-1.0f, -1));
-        frameLayout.addView(this.c, euh.e(-1, -1, 17));
+        u98 u98Var2 = this.b;
+        u98Var2.a2 = true;
+        u98Var2.b2 = false;
+        frameLayout.addView(u98Var2, g2i.c(-1.0f, -1));
+        frameLayout.addView(this.c, g2i.e(-1, -1, 17));
         this.b.setAdapter(this.a);
-        re3 re3Var = new re3();
-        re3Var.n(350L);
-        re3Var.o(i63.h);
-        re3Var.C = false;
-        this.b.setItemAnimator(re3Var);
-        this.b.setOnItemClickListener(new c99(this, (byte) 9));
+        ad3 ad3Var = new ad3();
+        ad3Var.n(350L);
+        ad3Var.o(t43.h);
+        ad3Var.C = false;
+        this.b.setItemAnimator(ad3Var);
+        this.b.setOnItemClickListener(new t39(this, (byte) 9));
         if (!z) {
-            tka tkaVar = new tka(this, context);
-            this.r = tkaVar;
-            frameLayout.addView(tkaVar, euh.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
+            rs1 rs1Var = new rs1((byte) 4, context, this);
+            this.r = rs1Var;
+            frameLayout.addView(rs1Var, g2i.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
         }
-        z0();
+        y0();
         return this.fragmentView;
     }
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ex7.w0) {
-            x0(true);
+        if (i == ws7.w0) {
+            w0(true);
         }
     }
 
     @Override
-    public final ch9 getListViewForSimpleGlass() {
+    public final rb9 getListViewForSimpleGlass() {
         return this.b;
     }
 
     @Override
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new cne(this.b, 16, new Class[]{nke.class, bm5.class, gja.class}, (Paint) null, (Drawable[]) null, (bne) null, yle.X5));
-        arrayList.add(new cne(this.c, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (bne) null, yle.b6));
-        int i = yle.j7;
-        arrayList.add(new cne(this.b, 262148, new Class[]{nke.class}, new String[]{"textView"}, (Drawable[]) null, (bne) null, i));
-        arrayList.add(new cne(this.b, 262148, new Class[]{nke.class}, new String[]{"textView"}, (Drawable[]) null, (bne) null, yle.k6));
-        arrayList.add(new cne(this.b, 262144, new Class[]{gja.class}, new String[]{"onlineTextView"}, (Drawable[]) null, (bne) null, yle.C6));
-        arrayList.add(new cne(this.r, 0, new Class[]{UndoView.class}, new String[]{"undoImageView"}, (Drawable[]) null, (bne) null, i));
+        arrayList.add(new dwe(this.b, 16, new Class[]{pte.class, xi5.class, yca.class}, (Paint) null, (Drawable[]) null, (cwe) null, ave.X5));
+        arrayList.add(new dwe(this.c, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (cwe) null, ave.b6));
+        int i = ave.j7;
+        arrayList.add(new dwe(this.b, 262148, new Class[]{pte.class}, new String[]{"textView"}, (Drawable[]) null, (cwe) null, i));
+        arrayList.add(new dwe(this.b, 262148, new Class[]{pte.class}, new String[]{"textView"}, (Drawable[]) null, (cwe) null, ave.k6));
+        arrayList.add(new dwe(this.b, 262144, new Class[]{yca.class}, new String[]{"onlineTextView"}, (Drawable[]) null, (cwe) null, ave.C6));
+        arrayList.add(new dwe(this.r, 0, new Class[]{UndoView.class}, new String[]{"undoImageView"}, (Drawable[]) null, (cwe) null, i));
         return arrayList;
     }
 
@@ -165,44 +164,44 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements ax7
 
     @Override
     public final void onBecomeFullyHidden() {
-        tka tkaVar = this.r;
-        if (tkaVar != null) {
-            tkaVar.d(0, true);
+        rs1 rs1Var = this.r;
+        if (rs1Var != null) {
+            rs1Var.d(true, 0);
         }
     }
 
     @Override
     public final boolean onFragmentCreate() {
         super.onFragmentCreate();
-        z0();
-        x0(false);
+        y0();
+        w0(false);
         if (!this.w) {
-            q51.a(this.currentAccount).c(new mka(this, (byte) 0));
+            e51.a(this.currentAccount).c(new eea(this, (byte) 0));
         }
-        ex7.f(this.currentAccount).b(this, ex7.w0);
+        ws7.f(this.currentAccount).b(this, ws7.w0);
         return true;
     }
 
     @Override
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
-        ex7.f(this.currentAccount).n(this, ex7.w0);
+        ws7.f(this.currentAccount).n(this, ws7.w0);
     }
 
     @Override
     public final void onInsets(int i, int i2, int i3, int i4) {
-        tka tkaVar = this.r;
-        if (tkaVar != null) {
-            tkaVar.setTranslationY(-i4);
+        rs1 rs1Var = this.r;
+        if (rs1Var != null) {
+            rs1Var.setTranslationY(-i4);
         }
     }
 
     @Override
     public final void onPause() {
         super.onPause();
-        tka tkaVar = this.r;
-        if (tkaVar != null) {
-            tkaVar.d(0, true);
+        rs1 rs1Var = this.r;
+        if (rs1Var != null) {
+            rs1Var.d(true, 0);
         }
     }
 
@@ -210,15 +209,15 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements ax7
     public final void onRequestPermissionsResultFragment(int i, String[] strArr, int[] iArr) {
         if (getParentActivity() != null && i == 34) {
             if (iArr.length > 0 && iArr[0] == 0) {
-                cc1.r0(getParentActivity(), 2, new xka(this));
+                nb1.q0(getParentActivity(), 2, new c27(this));
                 return;
             }
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            alertDialog$Builder.a.X = nm.X2(fj6.M0(2131746034, null));
-            alertDialog$Builder.j(fj6.M0(2131746832, null), new rka(this, (byte) 0));
-            alertDialog$Builder.g(fj6.M0(2131751695, null), null);
-            int i2 = yle.F5;
-            alertDialog$Builder.l(2131624137, 72, yle.v0(null, i2, false), null);
+            alertDialog$Builder.a.X = pm.X2(rf6.M0(2131746034, null));
+            alertDialog$Builder.j(rf6.M0(2131746832, null), new jea(this, (byte) 0));
+            alertDialog$Builder.g(rf6.M0(2131751695, null), null);
+            int i2 = ave.F5;
+            alertDialog$Builder.l(2131624137, 72, ave.v0(null, i2, false), null);
             alertDialog$Builder.m(i2, null);
             alertDialog$Builder.o();
         }
@@ -227,9 +226,9 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements ax7
     @Override
     public final void onResume() {
         super.onResume();
-        n82 n82Var = this.a;
-        if (n82Var != null) {
-            n82Var.f();
+        st stVar = this.a;
+        if (stVar != null) {
+            stVar.f();
         }
     }
 
@@ -240,14 +239,14 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements ax7
             this.a0 = true;
             for (int i = 0; i < this.b.getChildCount(); i++) {
                 View childAt = this.b.getChildAt(i);
-                if (childAt instanceof zka) {
-                    ((zka) childAt).b.invalidate();
+                if (childAt instanceof oea) {
+                    ((oea) childAt).b.invalidate();
                 }
             }
         }
     }
 
-    public final int q0() {
+    public final int p0() {
         ArrayList arrayList = this.d;
         if (arrayList.size() == 0 && this.n) {
             return 0;
@@ -255,49 +254,61 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements ax7
         return arrayList.size() + (!this.w ? 1 : 0);
     }
 
-    public final void r0() {
+    public final void q0() {
         if (!this.w) {
-            ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TLMethod<>(), new oka(this, (byte) 2));
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TLMethod<>(), new gea(this, (byte) 2));
             return;
         }
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TLMethod<>(), new oka(this, (byte) 3));
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TLMethod<>(), new gea(this, (byte) 3));
     }
 
-    public final void s0(int i, boolean[] zArr) {
-        isb isbVar;
+    public final void r0(int i, boolean[] zArr) {
+        ykb ykbVar;
         if (getParentActivity() != null) {
-            ze zeVar = new ze(3, null, getParentActivity());
-            zeVar.m0 = false;
-            zeVar.show();
+            bf bfVar = new bf(3, null, getParentActivity());
+            bfVar.m0 = false;
+            bfVar.show();
             int i2 = this.N;
             ArrayList arrayList = this.d;
             if (!this.w) {
                 if (i >= i2 && i < this.O) {
-                    isbVar = (isb) arrayList.get(i - i2);
+                    ykbVar = (ykb) arrayList.get(i - i2);
                 } else {
-                    isbVar = (isb) this.e.get(i - this.J);
+                    ykbVar = (ykb) this.e.get(i - this.J);
                 }
                 ?? tLMethod = new TLMethod();
-                tLMethod.hash = isbVar.hash;
-                ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLMethod, new pc8(this, zeVar, isbVar, (byte) 15));
+                tLMethod.hash = ykbVar.hash;
+                ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLMethod, new z78(this, bfVar, ykbVar, (byte) 15));
                 return;
             }
-            y4d y4dVar = (y4d) arrayList.get(i - i2);
+            ncd ncdVar = (ncd) arrayList.get(i - i2);
             ?? tLMethod2 = new TLMethod();
-            tLMethod2.hash = y4dVar.hash;
-            ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLMethod2, new pc8(this, zeVar, y4dVar, (byte) 16));
+            tLMethod2.hash = ncdVar.hash;
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLMethod2, new z78(this, bfVar, ncdVar, (byte) 16));
             if (zArr[0]) {
-                mk7.w1(this.currentAccount).u(y4dVar.bot_id);
+                gg7.w1(this.currentAccount).u(ncdVar.bot_id);
             }
         }
     }
 
-    public final void t0(int r32) {
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.SessionsActivity.t0(int):void");
+    public final void s0(int r31) {
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.SessionsActivity.s0(int):void");
     }
 
-    public final void u0() {
-        q51.a(this.currentAccount).b();
+    public final void t0() {
+        e51.a(this.currentAccount).b();
+    }
+
+    public final void u0(Boolean bool) {
+        ArrayList arrayList;
+        if (bool != null && bool.booleanValue() && (arrayList = this.f) != null && !arrayList.isEmpty()) {
+            ?? tLMethod = new TLMethod();
+            tLMethod.bot = gg7.w1(this.currentAccount).s1(((hub) this.f.get(0)).bot_id);
+            tLMethod.deleted = true;
+            tLMethod.recipients = new xzb();
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLMethod, new gea(this, (byte) 0));
+        }
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TLMethod<>(), new gea(this, (byte) 1));
     }
 
     @Override
@@ -305,47 +316,35 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements ax7
         return true;
     }
 
-    public final void v0(Boolean bool) {
-        ArrayList arrayList;
-        if (bool != null && bool.booleanValue() && (arrayList = this.f) != null && !arrayList.isEmpty()) {
-            ?? tLMethod = new TLMethod();
-            tLMethod.bot = mk7.w1(this.currentAccount).s1(((xzb) this.f.get(0)).bot_id);
-            tLMethod.deleted = true;
-            tLMethod.recipients = new t4c();
-            ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLMethod, new oka(this, (byte) 0));
-        }
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TLMethod<>(), new oka(this, (byte) 1));
-    }
-
-    public final void w0(TLObject tLObject, TLRPC.TL_error tL_error, boolean z) {
+    public final void v0(TLObject tLObject, jxb jxbVar, boolean z) {
         this.n = false;
-        if (tL_error == null) {
+        if (jxbVar == null) {
             ArrayList arrayList = this.d;
             arrayList.clear();
-            n7d n7dVar = (n7d) tLObject;
-            mk7.w1(this.currentAccount).o4(n7dVar.users, false);
-            arrayList.addAll(n7dVar.authorizations);
-            z0();
+            pfd pfdVar = (pfd) tLObject;
+            gg7.w1(this.currentAccount).o4(pfdVar.users, false);
+            arrayList.addAll(pfdVar.authorizations);
+            y0();
         }
-        n82 n82Var = this.a;
-        if (n82Var != null) {
-            n82Var.f();
+        st stVar = this.a;
+        if (stVar != null) {
+            stVar.f();
         }
-        vx8 vx8Var = this.b0;
-        if (vx8Var != null) {
-            vx8Var.a();
+        vs8 vs8Var = this.b0;
+        if (vs8Var != null) {
+            vs8Var.a();
         }
         int i = this.Y;
         if (i > 0) {
             int i2 = i - 1;
             this.Y = i2;
             if (i2 > 0) {
-                nm.i3(new pka(this, z, (byte) 0), 2500L);
+                pm.i3(new hea(this, z, (byte) 1), 2500L);
             }
         }
     }
 
-    public final void x0(final boolean z) {
+    public final void w0(final boolean z) {
         if (this.n) {
             return;
         }
@@ -353,7 +352,7 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements ax7
             this.n = true;
         }
         if (!this.w) {
-            ConnectionsManager.getInstance(this.currentAccount).bindRequestToGuid(ConnectionsManager.getInstance(this.currentAccount).sendRequest(new cnd((byte) 2), new RequestDelegate(this) {
+            ConnectionsManager.getInstance(this.currentAccount).bindRequestToGuid(ConnectionsManager.getInstance(this.currentAccount).sendRequest(new ewd((byte) 2), new RequestDelegate(this) {
                 public final SessionsActivity b;
 
                 {
@@ -361,67 +360,67 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements ax7
                 }
 
                 @Override
-                public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+                public final void run(final TLObject tLObject, final jxb jxbVar) {
                     switch (r3) {
                         case 0:
                             final SessionsActivity sessionsActivity = this.b;
                             final boolean z2 = z;
-                            nm.h3(new Runnable() {
+                            pm.h3(new Runnable() {
                                 @Override
                                 public final void run() {
                                     byte b = r5;
                                     boolean z3 = z2;
                                     TLObject tLObject2 = tLObject;
-                                    TLRPC.TL_error tL_error2 = tL_error;
+                                    jxb jxbVar2 = jxbVar;
                                     SessionsActivity sessionsActivity2 = sessionsActivity;
                                     switch (b) {
                                         case 0:
                                             ArrayList arrayList = sessionsActivity2.e;
                                             ArrayList arrayList2 = sessionsActivity2.d;
                                             sessionsActivity2.n = false;
-                                            if (tL_error2 == null) {
+                                            if (jxbVar2 == null) {
                                                 arrayList2.clear();
                                                 arrayList.clear();
-                                                s5d s5dVar = (s5d) tLObject2;
-                                                int size = s5dVar.authorizations.size();
+                                                udd uddVar = (udd) tLObject2;
+                                                int size = uddVar.authorizations.size();
                                                 for (int i = 0; i < size; i++) {
-                                                    isb isbVar = s5dVar.authorizations.get(i);
-                                                    if ((isbVar.flags & 1) != 0) {
-                                                        sessionsActivity2.h = isbVar;
-                                                    } else if (isbVar.password_pending) {
-                                                        arrayList.add(isbVar);
+                                                    ykb ykbVar = uddVar.authorizations.get(i);
+                                                    if ((ykbVar.flags & 1) != 0) {
+                                                        sessionsActivity2.h = ykbVar;
+                                                    } else if (ykbVar.password_pending) {
+                                                        arrayList.add(ykbVar);
                                                     } else {
-                                                        arrayList2.add(isbVar);
+                                                        arrayList2.add(ykbVar);
                                                     }
                                                 }
-                                                sessionsActivity2.s = s5dVar.authorization_ttl_days;
-                                                sessionsActivity2.z0();
-                                                vx8 vx8Var = sessionsActivity2.b0;
-                                                if (vx8Var != null) {
-                                                    vx8Var.a();
+                                                sessionsActivity2.s = uddVar.authorization_ttl_days;
+                                                sessionsActivity2.y0();
+                                                vs8 vs8Var = sessionsActivity2.b0;
+                                                if (vs8Var != null) {
+                                                    vs8Var.a();
                                                 }
                                             }
-                                            n82 n82Var = sessionsActivity2.a;
-                                            if (n82Var != null) {
-                                                n82Var.f();
+                                            st stVar = sessionsActivity2.a;
+                                            if (stVar != null) {
+                                                stVar.f();
                                             }
-                                            vx8 vx8Var2 = sessionsActivity2.b0;
-                                            if (vx8Var2 != null) {
-                                                vx8Var2.a();
+                                            vs8 vs8Var2 = sessionsActivity2.b0;
+                                            if (vs8Var2 != null) {
+                                                vs8Var2.a();
                                             }
                                             int i2 = sessionsActivity2.Y;
                                             if (i2 > 0) {
                                                 int i3 = i2 - 1;
                                                 sessionsActivity2.Y = i3;
                                                 if (i3 > 0) {
-                                                    nm.i3(new pka(sessionsActivity2, z3, (byte) 1), 2500L);
+                                                    pm.i3(new hea(sessionsActivity2, z3, (byte) 0), 2500L);
                                                     return;
                                                 }
                                                 return;
                                             }
                                             return;
                                         default:
-                                            sessionsActivity2.w0(tLObject2, tL_error2, z3);
+                                            sessionsActivity2.v0(tLObject2, jxbVar2, z3);
                                             return;
                                     }
                                 }
@@ -430,62 +429,62 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements ax7
                         default:
                             final SessionsActivity sessionsActivity2 = this.b;
                             final boolean z3 = z;
-                            nm.h3(new Runnable() {
+                            pm.h3(new Runnable() {
                                 @Override
                                 public final void run() {
                                     byte b = r5;
                                     boolean z32 = z3;
                                     TLObject tLObject2 = tLObject;
-                                    TLRPC.TL_error tL_error2 = tL_error;
+                                    jxb jxbVar2 = jxbVar;
                                     SessionsActivity sessionsActivity22 = sessionsActivity2;
                                     switch (b) {
                                         case 0:
                                             ArrayList arrayList = sessionsActivity22.e;
                                             ArrayList arrayList2 = sessionsActivity22.d;
                                             sessionsActivity22.n = false;
-                                            if (tL_error2 == null) {
+                                            if (jxbVar2 == null) {
                                                 arrayList2.clear();
                                                 arrayList.clear();
-                                                s5d s5dVar = (s5d) tLObject2;
-                                                int size = s5dVar.authorizations.size();
+                                                udd uddVar = (udd) tLObject2;
+                                                int size = uddVar.authorizations.size();
                                                 for (int i = 0; i < size; i++) {
-                                                    isb isbVar = s5dVar.authorizations.get(i);
-                                                    if ((isbVar.flags & 1) != 0) {
-                                                        sessionsActivity22.h = isbVar;
-                                                    } else if (isbVar.password_pending) {
-                                                        arrayList.add(isbVar);
+                                                    ykb ykbVar = uddVar.authorizations.get(i);
+                                                    if ((ykbVar.flags & 1) != 0) {
+                                                        sessionsActivity22.h = ykbVar;
+                                                    } else if (ykbVar.password_pending) {
+                                                        arrayList.add(ykbVar);
                                                     } else {
-                                                        arrayList2.add(isbVar);
+                                                        arrayList2.add(ykbVar);
                                                     }
                                                 }
-                                                sessionsActivity22.s = s5dVar.authorization_ttl_days;
-                                                sessionsActivity22.z0();
-                                                vx8 vx8Var = sessionsActivity22.b0;
-                                                if (vx8Var != null) {
-                                                    vx8Var.a();
+                                                sessionsActivity22.s = uddVar.authorization_ttl_days;
+                                                sessionsActivity22.y0();
+                                                vs8 vs8Var = sessionsActivity22.b0;
+                                                if (vs8Var != null) {
+                                                    vs8Var.a();
                                                 }
                                             }
-                                            n82 n82Var = sessionsActivity22.a;
-                                            if (n82Var != null) {
-                                                n82Var.f();
+                                            st stVar = sessionsActivity22.a;
+                                            if (stVar != null) {
+                                                stVar.f();
                                             }
-                                            vx8 vx8Var2 = sessionsActivity22.b0;
-                                            if (vx8Var2 != null) {
-                                                vx8Var2.a();
+                                            vs8 vs8Var2 = sessionsActivity22.b0;
+                                            if (vs8Var2 != null) {
+                                                vs8Var2.a();
                                             }
                                             int i2 = sessionsActivity22.Y;
                                             if (i2 > 0) {
                                                 int i3 = i2 - 1;
                                                 sessionsActivity22.Y = i3;
                                                 if (i3 > 0) {
-                                                    nm.i3(new pka(sessionsActivity22, z32, (byte) 1), 2500L);
+                                                    pm.i3(new hea(sessionsActivity22, z32, (byte) 0), 2500L);
                                                     return;
                                                 }
                                                 return;
                                             }
                                             return;
                                         default:
-                                            sessionsActivity22.w0(tLObject2, tL_error2, z32);
+                                            sessionsActivity22.v0(tLObject2, jxbVar2, z32);
                                             return;
                                     }
                                 }
@@ -496,7 +495,7 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements ax7
             }), this.classGuid);
             return;
         }
-        ConnectionsManager.getInstance(this.currentAccount).bindRequestToGuid(ConnectionsManager.getInstance(this.currentAccount).sendRequest(new cnd((byte) 11), new RequestDelegate(this) {
+        ConnectionsManager.getInstance(this.currentAccount).bindRequestToGuid(ConnectionsManager.getInstance(this.currentAccount).sendRequest(new ewd((byte) 11), new RequestDelegate(this) {
             public final SessionsActivity b;
 
             {
@@ -504,67 +503,67 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements ax7
             }
 
             @Override
-            public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+            public final void run(final TLObject tLObject, final jxb jxbVar) {
                 switch (r3) {
                     case 0:
                         final SessionsActivity sessionsActivity = this.b;
                         final boolean z2 = z;
-                        nm.h3(new Runnable() {
+                        pm.h3(new Runnable() {
                             @Override
                             public final void run() {
                                 byte b = r5;
                                 boolean z32 = z2;
                                 TLObject tLObject2 = tLObject;
-                                TLRPC.TL_error tL_error2 = tL_error;
+                                jxb jxbVar2 = jxbVar;
                                 SessionsActivity sessionsActivity22 = sessionsActivity;
                                 switch (b) {
                                     case 0:
                                         ArrayList arrayList = sessionsActivity22.e;
                                         ArrayList arrayList2 = sessionsActivity22.d;
                                         sessionsActivity22.n = false;
-                                        if (tL_error2 == null) {
+                                        if (jxbVar2 == null) {
                                             arrayList2.clear();
                                             arrayList.clear();
-                                            s5d s5dVar = (s5d) tLObject2;
-                                            int size = s5dVar.authorizations.size();
+                                            udd uddVar = (udd) tLObject2;
+                                            int size = uddVar.authorizations.size();
                                             for (int i = 0; i < size; i++) {
-                                                isb isbVar = s5dVar.authorizations.get(i);
-                                                if ((isbVar.flags & 1) != 0) {
-                                                    sessionsActivity22.h = isbVar;
-                                                } else if (isbVar.password_pending) {
-                                                    arrayList.add(isbVar);
+                                                ykb ykbVar = uddVar.authorizations.get(i);
+                                                if ((ykbVar.flags & 1) != 0) {
+                                                    sessionsActivity22.h = ykbVar;
+                                                } else if (ykbVar.password_pending) {
+                                                    arrayList.add(ykbVar);
                                                 } else {
-                                                    arrayList2.add(isbVar);
+                                                    arrayList2.add(ykbVar);
                                                 }
                                             }
-                                            sessionsActivity22.s = s5dVar.authorization_ttl_days;
-                                            sessionsActivity22.z0();
-                                            vx8 vx8Var = sessionsActivity22.b0;
-                                            if (vx8Var != null) {
-                                                vx8Var.a();
+                                            sessionsActivity22.s = uddVar.authorization_ttl_days;
+                                            sessionsActivity22.y0();
+                                            vs8 vs8Var = sessionsActivity22.b0;
+                                            if (vs8Var != null) {
+                                                vs8Var.a();
                                             }
                                         }
-                                        n82 n82Var = sessionsActivity22.a;
-                                        if (n82Var != null) {
-                                            n82Var.f();
+                                        st stVar = sessionsActivity22.a;
+                                        if (stVar != null) {
+                                            stVar.f();
                                         }
-                                        vx8 vx8Var2 = sessionsActivity22.b0;
-                                        if (vx8Var2 != null) {
-                                            vx8Var2.a();
+                                        vs8 vs8Var2 = sessionsActivity22.b0;
+                                        if (vs8Var2 != null) {
+                                            vs8Var2.a();
                                         }
                                         int i2 = sessionsActivity22.Y;
                                         if (i2 > 0) {
                                             int i3 = i2 - 1;
                                             sessionsActivity22.Y = i3;
                                             if (i3 > 0) {
-                                                nm.i3(new pka(sessionsActivity22, z32, (byte) 1), 2500L);
+                                                pm.i3(new hea(sessionsActivity22, z32, (byte) 0), 2500L);
                                                 return;
                                             }
                                             return;
                                         }
                                         return;
                                     default:
-                                        sessionsActivity22.w0(tLObject2, tL_error2, z32);
+                                        sessionsActivity22.v0(tLObject2, jxbVar2, z32);
                                         return;
                                 }
                             }
@@ -573,62 +572,62 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements ax7
                     default:
                         final SessionsActivity sessionsActivity2 = this.b;
                         final boolean z3 = z;
-                        nm.h3(new Runnable() {
+                        pm.h3(new Runnable() {
                             @Override
                             public final void run() {
                                 byte b = r5;
                                 boolean z32 = z3;
                                 TLObject tLObject2 = tLObject;
-                                TLRPC.TL_error tL_error2 = tL_error;
+                                jxb jxbVar2 = jxbVar;
                                 SessionsActivity sessionsActivity22 = sessionsActivity2;
                                 switch (b) {
                                     case 0:
                                         ArrayList arrayList = sessionsActivity22.e;
                                         ArrayList arrayList2 = sessionsActivity22.d;
                                         sessionsActivity22.n = false;
-                                        if (tL_error2 == null) {
+                                        if (jxbVar2 == null) {
                                             arrayList2.clear();
                                             arrayList.clear();
-                                            s5d s5dVar = (s5d) tLObject2;
-                                            int size = s5dVar.authorizations.size();
+                                            udd uddVar = (udd) tLObject2;
+                                            int size = uddVar.authorizations.size();
                                             for (int i = 0; i < size; i++) {
-                                                isb isbVar = s5dVar.authorizations.get(i);
-                                                if ((isbVar.flags & 1) != 0) {
-                                                    sessionsActivity22.h = isbVar;
-                                                } else if (isbVar.password_pending) {
-                                                    arrayList.add(isbVar);
+                                                ykb ykbVar = uddVar.authorizations.get(i);
+                                                if ((ykbVar.flags & 1) != 0) {
+                                                    sessionsActivity22.h = ykbVar;
+                                                } else if (ykbVar.password_pending) {
+                                                    arrayList.add(ykbVar);
                                                 } else {
-                                                    arrayList2.add(isbVar);
+                                                    arrayList2.add(ykbVar);
                                                 }
                                             }
-                                            sessionsActivity22.s = s5dVar.authorization_ttl_days;
-                                            sessionsActivity22.z0();
-                                            vx8 vx8Var = sessionsActivity22.b0;
-                                            if (vx8Var != null) {
-                                                vx8Var.a();
+                                            sessionsActivity22.s = uddVar.authorization_ttl_days;
+                                            sessionsActivity22.y0();
+                                            vs8 vs8Var = sessionsActivity22.b0;
+                                            if (vs8Var != null) {
+                                                vs8Var.a();
                                             }
                                         }
-                                        n82 n82Var = sessionsActivity22.a;
-                                        if (n82Var != null) {
-                                            n82Var.f();
+                                        st stVar = sessionsActivity22.a;
+                                        if (stVar != null) {
+                                            stVar.f();
                                         }
-                                        vx8 vx8Var2 = sessionsActivity22.b0;
-                                        if (vx8Var2 != null) {
-                                            vx8Var2.a();
+                                        vs8 vs8Var2 = sessionsActivity22.b0;
+                                        if (vs8Var2 != null) {
+                                            vs8Var2.a();
                                         }
                                         int i2 = sessionsActivity22.Y;
                                         if (i2 > 0) {
                                             int i3 = i2 - 1;
                                             sessionsActivity22.Y = i3;
                                             if (i3 > 0) {
-                                                nm.i3(new pka(sessionsActivity22, z32, (byte) 1), 2500L);
+                                                pm.i3(new hea(sessionsActivity22, z32, (byte) 0), 2500L);
                                                 return;
                                             }
                                             return;
                                         }
                                         return;
                                     default:
-                                        sessionsActivity22.w0(tLObject2, tL_error2, z32);
+                                        sessionsActivity22.v0(tLObject2, jxbVar2, z32);
                                         return;
                                 }
                             }
@@ -639,11 +638,11 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements ax7
         }), this.classGuid);
     }
 
-    public final void y0() {
+    public final void x0() {
         this.Z = true;
     }
 
-    public final void z0() {
+    public final void y0() {
         this.V = 0;
         this.x = -1;
         this.y = -1;

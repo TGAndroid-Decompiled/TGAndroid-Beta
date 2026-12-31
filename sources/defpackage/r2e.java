@@ -1,27 +1,27 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class r2e extends TLMethod {
-    public int id;
-    public g8c peer;
+    public ArrayList<c0c> id = new ArrayList<>();
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ifd.TLdeserialize(inputSerializedData, i, z);
+        return vld.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getRichMessage";
+        return "channels.getChannels";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1343580623);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.id);
+        outputSerializedData.writeInt32(176122811);
+        Vector.serialize(outputSerializedData, this.id);
     }
 }

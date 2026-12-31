@@ -1,24 +1,24 @@
 package defpackage;
-
-import android.os.Build;
-public final class s90 implements s08 {
+public final class s90 implements lw7 {
     public static final s90 a = new Object();
-    public static final lf4 b = lf4.c("packageName");
-    public static final lf4 c = lf4.c("versionName");
-    public static final lf4 d = lf4.c("appBuildVersion");
-    public static final lf4 e = lf4.c("deviceManufacturer");
-    public static final lf4 f = lf4.c("currentProcessDetails");
-    public static final lf4 g = lf4.c("appProcessDetails");
+    public static final hd4 b = hd4.c("sessionId");
+    public static final hd4 c = hd4.c("firstSessionId");
+    public static final hd4 d = hd4.c("sessionIndex");
+    public static final hd4 e = hd4.c("eventTimestampUs");
+    public static final hd4 f = hd4.c("dataCollectionStatus");
+    public static final hd4 g = hd4.c("firebaseInstallationId");
+    public static final hd4 h = hd4.c("firebaseAuthenticationToken");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        el elVar = (el) obj;
-        t08 t08Var = (t08) obj2;
-        t08Var.a(b, elVar.a);
-        t08Var.a(c, elVar.b);
-        t08Var.a(d, elVar.c);
-        t08Var.a(e, Build.MANUFACTURER);
-        t08Var.a(f, elVar.d);
-        t08Var.a(g, elVar.e);
+        sda sdaVar = (sda) obj;
+        mw7 mw7Var = (mw7) obj2;
+        mw7Var.a(b, sdaVar.a);
+        mw7Var.a(c, sdaVar.b);
+        mw7Var.e(d, sdaVar.c);
+        mw7Var.g(e, sdaVar.d);
+        mw7Var.a(f, sdaVar.e);
+        mw7Var.a(g, sdaVar.f);
+        mw7Var.a(h, sdaVar.g);
     }
 }

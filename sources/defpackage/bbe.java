@@ -7,39 +7,35 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 public final class bbe extends TLMethod {
-    public y6c call;
-    public int limit;
-    public String offset;
-    public ArrayList<g8c> ids = new ArrayList<>();
-    public ArrayList<Integer> sources = new ArrayList<>();
+    public ArrayList<Integer> id;
+    public boolean increment;
+    public h4c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
         TLObject tLObject;
-        if (-193506890 != i) {
+        if (-1228606141 != i) {
             tLObject = null;
         } else {
             ?? tLObject2 = new TLObject();
-            tLObject2.participants = new ArrayList<>();
+            tLObject2.views = new ArrayList<>();
             tLObject2.chats = new ArrayList<>();
             tLObject2.users = new ArrayList<>();
             tLObject = tLObject2;
         }
-        return (mjd) TLObject.TLdeserialize("phone.groupParticipants", tLObject, inputSerializedData, i, z);
+        return (ond) TLObject.TLdeserialize("messages.messageViews", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "phone.getGroupParticipants";
+        return "messages.getMessagesViews";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-984033109);
-        this.call.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.ids);
-        Vector.serializeInt(outputSerializedData, this.sources);
-        outputSerializedData.writeString(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(1468322785);
+        this.peer.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.id);
+        outputSerializedData.writeBool(this.increment);
     }
 }

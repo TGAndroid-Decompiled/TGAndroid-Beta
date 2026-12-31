@@ -1,54 +1,34 @@
 package defpackage;
 
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.SortedSet;
-public final class fla extends ela implements SortedSet {
-    @Override
-    public final Comparator comparator() {
-        return ((SortedSet) this.a).comparator();
+import android.content.Context;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+public final class fla extends hh3 {
+    public final gla e5;
+
+    public fla(gla glaVar, Context context, int i, wue wueVar) {
+        super(null, context, true, i, wueVar);
+        this.e5 = glaVar;
     }
 
     @Override
-    public final Object first() {
-        Iterator it = this.a.iterator();
-        it.getClass();
-        ut8 ut8Var = this.b;
-        ut8Var.getClass();
-        while (it.hasNext()) {
-            Object next = it.next();
-            if (ut8Var.apply(next)) {
-                return next;
+    public final boolean V() {
+        return false;
+    }
+
+    @Override
+    public final boolean getIsPinned() {
+        gla glaVar = this.e5;
+        ArrayList arrayList = glaVar.f;
+        yja yjaVar = glaVar.s;
+        if (yjaVar != null && yjaVar.getAdapter() == glaVar) {
+            glaVar.s.getClass();
+            int U = RecyclerView.U(this);
+            if (U >= 0 && U < arrayList.size()) {
+                return ((ox9) arrayList.get(U)).b;
             }
+            return false;
         }
-        wa5.o();
-        return null;
-    }
-
-    @Override
-    public final SortedSet headSet(Object obj) {
-        return new ela(((SortedSet) this.a).headSet(obj), this.b);
-    }
-
-    @Override
-    public final Object last() {
-        SortedSet sortedSet = (SortedSet) this.a;
-        while (true) {
-            Object last = sortedSet.last();
-            if (this.b.apply(last)) {
-                return last;
-            }
-            sortedSet = sortedSet.headSet(last);
-        }
-    }
-
-    @Override
-    public final SortedSet subSet(Object obj, Object obj2) {
-        return new ela(((SortedSet) this.a).subSet(obj, obj2), this.b);
-    }
-
-    @Override
-    public final SortedSet tailSet(Object obj) {
-        return new ela(((SortedSet) this.a).tailSet(obj), this.b);
+        return false;
     }
 }

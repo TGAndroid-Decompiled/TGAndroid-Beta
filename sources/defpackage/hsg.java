@@ -1,13 +1,79 @@
 package defpackage;
-public abstract class hsg {
-    public boolean a() {
+
+import java.util.ListIterator;
+public final class hsg extends vgf implements ListIterator {
+    public final int b;
+    public int c;
+    public final tsg d;
+
+    public hsg(tsg tsgVar, int i) {
+        super((byte) 9);
+        int size = tsgVar.size();
+        bgi.b(i, size);
+        this.b = size;
+        this.c = i;
+        this.d = tsgVar;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
+        }
         return false;
     }
 
-    public abstract void c();
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
 
-    public abstract void d();
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        c85.o();
+        return null;
+    }
 
-    public void b() {
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        c85.o();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

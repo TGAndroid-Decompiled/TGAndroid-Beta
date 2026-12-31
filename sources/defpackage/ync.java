@@ -2,22 +2,33 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class ync extends xnc {
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ync extends TLObject {
+    public TLRPC.TL_textWithEntities description;
+    public String suggestion;
+    public TLRPC.TL_textWithEntities title;
+    public String url;
+
     @Override
     public final String getName() {
-        return "recentMeUrlChat";
+        return "pendingSuggestion";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.suggestion = inputSerializedData.readString(z);
+        this.title = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.description = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         this.url = inputSerializedData.readString(z);
-        this.chat_id = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1294306862);
+        outputSerializedData.writeInt32(-404214254);
+        outputSerializedData.writeString(this.suggestion);
+        this.title.serializeToStream(outputSerializedData);
+        this.description.serializeToStream(outputSerializedData);
         outputSerializedData.writeString(this.url);
-        outputSerializedData.writeInt64(this.chat_id);
     }
 }

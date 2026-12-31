@@ -1,141 +1,109 @@
 package defpackage;
 
-import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
-public final class f65 extends iqh {
-    public final boolean a;
-    public final Paint b = new Paint();
-    public final Paint c;
-    public final Paint d;
-    public int e;
-    public int f;
-    public final j65 g;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.view.animation.PathInterpolator;
+public final class f65 extends Drawable {
+    public static final PathInterpolator i = new PathInterpolator(0.42f, 0.0f, 0.58f, 1.0f);
+    public final PathInterpolator a;
+    public final GradientDrawable b;
+    public final byte e;
+    public final int[] f;
+    public int g;
+    public final Paint c = new Paint(1);
+    public final Rect d = new Rect();
+    public int h = 255;
 
-    public f65(j65 j65Var, boolean z) {
-        this.g = j65Var;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = new Paint(1);
-        this.e = -1;
-        this.f = -1;
-        this.a = z;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+    public f65(int i2) {
+        GradientDrawable gradientDrawable = new GradientDrawable();
+        this.b = gradientDrawable;
+        this.a = i;
+        this.f = new int[8];
+        this.e = i2;
+        if (i2 != 1) {
+            if (i2 != 2) {
+                if (i2 != 4) {
+                    if (i2 == 8) {
+                        gradientDrawable.setOrientation(GradientDrawable.Orientation.BOTTOM_TOP);
+                    }
+                } else {
+                    gradientDrawable.setOrientation(GradientDrawable.Orientation.RIGHT_LEFT);
+                }
+            } else {
+                gradientDrawable.setOrientation(GradientDrawable.Orientation.TOP_BOTTOM);
+            }
+        } else {
+            gradientDrawable.setOrientation(GradientDrawable.Orientation.LEFT_RIGHT);
+        }
+        b(0);
     }
 
-    @Override
-    public final void b() {
-        this.e = -1;
+    public static void a(PathInterpolator pathInterpolator, int i2, int[] iArr) {
+        int length = iArr.length - 1;
+        int alpha = Color.alpha(i2);
+        for (int i3 = length; i3 >= 0; i3--) {
+            iArr[i3] = en2.p(i2, (int) (pathInterpolator.getInterpolation((length - i3) / length) * alpha));
+        }
     }
 
-    @Override
-    public final void c(Canvas canvas) {
-        boolean z;
-        Paint paint;
-        float f;
-        Paint paint2;
-        float f2;
-        Paint paint3;
-        j65 j65Var;
-        float f3;
-        float f4;
-        j65 j65Var2 = this.g;
-        Rect bounds = j65Var2.getBounds();
-        int width = bounds.width();
-        int height = bounds.height();
-        float f5 = width;
-        int ceil = (int) Math.ceil(f5 / 5.0f);
-        float f6 = height;
-        int ceil2 = (int) Math.ceil(f6 / 5.0f);
-        boolean z2 = this.a;
-        if (z2) {
-            z = j65Var2.w;
-        } else {
-            z = j65Var2.x;
-        }
-        Paint paint4 = this.c;
-        Paint paint5 = this.d;
-        if (!z && this.e == width && this.f == height) {
-            j65Var = j65Var2;
-            paint2 = paint4;
-            f2 = f5;
-            paint3 = paint5;
-        } else {
-            int i = j65Var2.y;
-            if (i != 1 && i != 4) {
-                paint = paint4;
-                f = f5;
-            } else {
-                paint = paint4;
-                f = f6;
-            }
-            if (z2) {
-                k65 k65Var = j65Var2.H;
-                k65Var.getClass();
-                paint2 = paint;
-                f2 = f5;
-                paint3 = paint5;
-                paint2.setShader(j65Var2.l(k65Var, f, 0.0f, -1, 5));
-                k65 k65Var2 = j65Var2.I;
-                k65Var2.getClass();
-                paint3.setShader(j65Var2.l(k65Var2, f, 0.0f, j65Var2.L, 5));
-                j65Var = j65Var2;
-            } else {
-                paint2 = paint;
-                f2 = f5;
-                paint3 = paint5;
-                k65 k65Var3 = j65Var2.J;
-                k65Var3.getClass();
-                j65Var = j65Var2;
-                paint3.setShader(j65Var2.l(k65Var3, f, 0.0f, j65Var2.N, 1));
-            }
-            this.e = width;
-            this.f = height;
-            if (z2) {
-                j65Var.w = false;
-            } else {
-                j65Var.x = false;
-            }
-        }
-        Paint paint6 = this.b;
-        if (!z2) {
-            paint3.setAlpha(paint6.getAlpha());
-            canvas.drawRect(0.0f, 0.0f, f2, f6, paint3);
+    public final void b(int i2) {
+        if (this.g == i2) {
             return;
         }
-        Paint paint7 = paint3;
-        canvas.save();
-        canvas.scale(5.0f, 5.0f);
-        float f7 = ceil;
-        float f8 = ceil2;
-        int saveLayer = canvas.saveLayer(0.0f, 0.0f, f7, f8, paint6);
-        if (z2) {
-            canvas.drawColor((j65Var.L & 16777215) | (-16777216));
-            canvas.save();
-            canvas.scale(0.2f, 0.2f);
-            float f9 = j65Var.d;
-            float f10 = bounds.left + f9;
-            float f11 = j65Var.e;
-            float f12 = bounds.top + f11;
-            canvas.translate(-f10, -f12);
-            j65Var.f.n(f10, f12, bounds.right + f9, f11 + bounds.bottom, canvas);
-            canvas.restore();
-            f3 = f7;
-            f4 = f8;
-            canvas.drawRect(0.0f, 0.0f, f3, f4, paint2);
-        } else {
-            f3 = f7;
-            f4 = f8;
+        this.g = i2;
+        PathInterpolator pathInterpolator = this.a;
+        int[] iArr = this.f;
+        a(pathInterpolator, i2, iArr);
+        this.b.setColors(iArr);
+        this.c.setColor(ave.q1(this.h / 255.0f, this.g));
+    }
+
+    public final void c(int i2, int i3) {
+        Rect rect = this.d;
+        if (rect.left == 0 && rect.top == i2 && rect.right == 0 && rect.bottom == i3) {
+            return;
         }
-        canvas.drawRect(0.0f, 0.0f, f3, f4, paint7);
-        canvas.restoreToCount(saveLayer);
-        canvas.restore();
+        rect.set(0, i2, 0, i3);
+        onBoundsChange(getBounds());
     }
 
     @Override
-    public final void e(float f) {
-        this.b.setAlpha(Math.round(f * 255.0f));
+    public final void draw(android.graphics.Canvas r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f65.draw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final int getAlpha() {
+        return this.h;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        int i2 = rect.left;
+        Rect rect2 = this.d;
+        this.b.setBounds(i2 + rect2.left, rect.top + rect2.top, rect.right - rect2.right, rect.bottom - rect2.bottom);
+    }
+
+    @Override
+    public final void setAlpha(int i2) {
+        this.h = i2;
+        this.b.setAlpha(i2);
+        this.c.setColor(ave.q1(this.h / 255.0f, this.g));
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
+        this.c.setColorFilter(colorFilter);
     }
 }

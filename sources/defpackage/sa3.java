@@ -1,15 +1,23 @@
 package defpackage;
+public final class sa3 implements mb6 {
+    public final byte a = 0;
+    public final dpf b;
 
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-public final class sa3 extends MetricAffectingSpan {
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.baselineShift += (int) (textPaint.ascent() * 0.1d);
+    public final void invoke(Object obj) {
+        switch (this.a) {
+            case 0:
+                dpf dpfVar = this.b;
+                ((dl) obj).n(dpfVar);
+                int i = dpfVar.a;
+                return;
+            default:
+                ((ll8) obj).e(this.b);
+                return;
+        }
     }
 
-    @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        textPaint.baselineShift += (int) (textPaint.ascent() * 0.1d);
+    public sa3(dpf dpfVar) {
+        this.b = dpfVar;
     }
 }

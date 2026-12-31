@@ -1,83 +1,47 @@
 package defpackage;
 
-import android.view.ViewPropertyAnimator;
-import android.widget.TextView;
-public final class yj4 extends bm5 {
-    public final ik4 H;
-    public final TextView r;
-    public final xj4 s;
-    public int w;
-    public final rm x;
-    public boolean y;
+import org.telegram.tgnet.TLObject;
+public final class yj4 {
+    public final int a;
+    public final int b;
+    public final String c;
+    public final byte d;
+    public final qic e;
+    public TLObject f;
+    public wj4 g;
+    public boolean h;
 
-    public yj4(defpackage.ik4 r12, android.content.Context r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yj4.<init>(ik4, android.content.Context):void");
+    public yj4(int i, int i2, String str) {
+        this.h = true;
+        this.a = i;
+        this.c = str;
+        this.e = null;
+        this.d = i2;
     }
 
-    public final void d(int i, boolean z) {
-        int i2;
-        boolean z2;
-        float f;
-        ik4 ik4Var = this.H;
-        if (ik4Var.getUserConfig().p()) {
-            i2 = 2131750538;
-        } else {
-            i2 = 2131750537;
+    public final boolean a() {
+        byte b = this.d;
+        if (b == 0 || b == 1 || b == 2 || b == 3 || b == 5) {
+            return true;
         }
-        String M0 = fj6.M0(i2, null);
-        TextView textView = this.r;
-        textView.setText(M0);
-        int i3 = 0;
-        if (i < 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (!z2) {
-            int[] iArr = yle.l8;
-            i3 = ik4Var.getThemedColor(iArr[i % iArr.length]);
-        }
-        this.w = i3;
-        xj4 xj4Var = this.s;
-        if (!z2) {
-            xj4Var.setEmojiColor(i3);
-        }
-        if (!z) {
-            this.x.a(this.w, true);
-        }
-        if (z2 != this.y) {
-            this.y = z2;
-            ViewPropertyAnimator animate = textView.animate();
-            float f2 = 0.0f;
-            if (z2) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            ViewPropertyAnimator duration = animate.alpha(f).setDuration(320L);
-            i63 i63Var = i63.h;
-            duration.setInterpolator(i63Var).start();
-            ViewPropertyAnimator animate2 = xj4Var.animate();
-            if (!z2) {
-                f2 = 1.0f;
-            }
-            animate2.alpha(f2).setDuration(320L).setInterpolator(i63Var).start();
-        }
+        return false;
     }
 
-    public final void e(CharSequence charSequence, boolean z) {
-        if (charSequence == null) {
-            charSequence = "";
+    public final boolean b(yj4 yj4Var) {
+        if (this.d != yj4Var.d) {
+            if (a() && yj4Var.a()) {
+                return true;
+            }
+            return false;
         }
-        boolean z2 = false;
-        if (charSequence.length() > 12) {
-            charSequence = charSequence.subSequence(0, 12);
-        }
-        xj4 xj4Var = this.s;
-        CharSequence m = oz3.m(charSequence, xj4Var.getPaint().getFontMetricsInt(), false, null, 0);
-        if (z && !fj6.a0) {
-            z2 = true;
-        }
-        xj4Var.c(m, z2, true);
+        return true;
+    }
+
+    public yj4(int i, int i2, qic qicVar, int i3) {
+        this.h = true;
+        this.a = i;
+        this.b = i2;
+        this.e = qicVar;
+        this.d = i3;
     }
 }

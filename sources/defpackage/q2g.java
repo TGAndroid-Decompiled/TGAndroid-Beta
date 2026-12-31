@@ -1,193 +1,194 @@
 package defpackage;
 
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.text.TextPaint;
-import java.util.Locale;
-import org.json.JSONObject;
-public abstract class q2g {
-    public static final int[] a = {yle.la, yle.Pc, yle.Yd, yle.Rc, yle.Hd};
-    public static final int[] b = {yle.lb, yle.Qc, yle.dc, yle.Sc, yle.Nb};
-    public static final int[] c = {yle.ob, yle.pb, yle.qb};
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class q2g extends e {
+    public final ArrayList a;
+    public ScrollView b;
+    public ImageView c;
+    public LinearLayout d;
+    public k61 e;
+    public Runnable f;
+    public boolean h;
 
-    public static String a(ule uleVar, boolean z) {
-        boolean o;
-        int[] iArr;
-        int i;
-        Object obj;
-        String str = "light";
-        if (uleVar != null) {
-            o = uleVar.a();
-        } else {
-            o = yle.I.o();
-        }
-        if (z) {
-            iArr = b;
-        } else {
-            iArr = a;
-        }
-        try {
-            int b2 = b(uleVar, z);
-            if (o) {
-                i = -16777216;
-            } else {
-                i = -1;
-            }
-            int s = yle.s(i, b2);
-            int u0 = yle.u0(iArr[1], uleVar);
-            int u02 = yle.u0(iArr[2], uleVar);
-            int u03 = yle.u0(iArr[3], uleVar);
-            int u04 = yle.u0(iArr[4], uleVar);
-            int u05 = yle.u0(yle.xi, uleVar);
-            int u06 = yle.u0(yle.Bi, uleVar);
-            int s2 = yle.s(s, yle.q1(0.1f, u04));
-            JSONObject jSONObject = new JSONObject();
-            jSONObject.put("bg_color", c(s, s));
-            jSONObject.put("text_color", c(u0, s));
-            jSONObject.put("hint_color", c(u02, s));
-            jSONObject.put("link_color", c(u03, s));
-            jSONObject.put("button_color", c(u05, s));
-            jSONObject.put("button_text_color", c(u06, u05));
-            jSONObject.put("secondary_bg_color", c(s2, s));
-            jSONObject.put("accent_text_color", c(u04, s));
-            jSONObject.put("subtitle_text_color", c(u02, s));
-            jSONObject.put("destructive_text_color", c(yle.u0(yle.j7, uleVar), s));
-            jSONObject.put("section_bg_color", c(s, s));
-            jSONObject.put("section_header_text_color", c(u04, s));
-            jSONObject.put("section_separator_color", c(yle.q1(0.12f, u0), s));
-            jSONObject.put("header_bg_color", c(s2, s));
-            jSONObject.put("bottom_bar_bg_color", c(s2, s));
-            JSONObject jSONObject2 = new JSONObject();
-            jSONObject2.put("text", c(u04, s));
-            JSONObject jSONObject3 = new JSONObject();
-            if (!o) {
-                obj = "light";
-            } else {
-                obj = "dark";
-            }
-            jSONObject3.put("colorScheme", obj);
-            jSONObject3.put("params", jSONObject);
-            jSONObject3.put("button", jSONObject2);
-            jSONObject3.put("text", f());
-            return jSONObject3.toString();
-        } catch (Exception e) {
-            ug4.g(e, true);
-            StringBuilder sb = new StringBuilder("{\"colorScheme\":\"");
-            if (o) {
-                str = "dark";
-            }
-            return h50.k(sb, str, "\"}");
-        }
+    public q2g() {
+        super(null);
+        this.a = new ArrayList();
     }
 
-    public static int b(ule uleVar, boolean z) {
+    @Override
+    public final View createView(Context context) {
         int i;
         int i2;
-        int i3;
-        if (z) {
-            i = b[0];
-        } else {
-            i = a[0];
-        }
-        int u0 = yle.u0(i, uleVar);
-        if (z) {
-            int[] iArr = c;
-            int i4 = iArr[0];
-            if (uleVar != null) {
-                i2 = uleVar.j(i4);
-            } else {
-                i2 = yle.dm.get(i4);
+        this.actionBar.setAddToContainer(false);
+        this.actionBar.setOccupyStatusBar(false);
+        FrameLayout frameLayout = new FrameLayout(context);
+        bwe.h(ave.X5, this.resourceProvider, frameLayout);
+        this.fragmentView = frameLayout;
+        ScrollView scrollView = new ScrollView(context);
+        this.b = scrollView;
+        scrollView.setFillViewport(true);
+        this.b.setVerticalScrollBarEnabled(false);
+        this.b.setClipToPadding(false);
+        this.b.setPadding(0, pm.M(96.0f), 0, 0);
+        frameLayout.addView(this.b, g2i.c(-1.0f, -1));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setPadding(pm.M(36.0f), 0, pm.M(36.0f), pm.M(24.0f));
+        linearLayout.setClipToPadding(false);
+        this.b.addView(linearLayout, new FrameLayout.LayoutParams(-1, -2));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        ImageView imageView2 = this.c;
+        int i3 = ave.A6;
+        bwe.s(imageView2, i3, this.resourceProvider, PorterDuff.Mode.SRC_IN);
+        this.c.setImageResource(2131231250);
+        ImageView imageView3 = this.c;
+        int i4 = ave.c6;
+        bwe.R(imageView3, ave.d0(ave.u0(i4, this.resourceProvider), 3, -1), null, bwe.M(i4), this.resourceProvider);
+        this.c.setOnClickListener(new View.OnClickListener(this) {
+            public final q2g b;
+
+            {
+                this.b = this;
             }
-            if (i2 != 0) {
-                int red = Color.red(u0);
-                int green = Color.green(u0);
-                int blue = Color.blue(u0);
-                int i5 = 1;
-                for (int i6 : iArr) {
-                    if (uleVar != null) {
-                        i3 = uleVar.j(i6);
-                    } else {
-                        i3 = yle.dm.get(i6);
-                    }
-                    if (i3 != 0) {
-                        int red2 = Color.red(i3) + red;
-                        int green2 = Color.green(i3) + green;
-                        i5++;
-                        blue = Color.blue(i3) + blue;
-                        green = green2;
-                        red = red2;
-                    }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                q2g q2gVar = this.b;
+                switch (b) {
+                    case 0:
+                        q2gVar.finishFragment();
+                        return;
+                    default:
+                        q2gVar.e0();
+                        return;
                 }
-                return Color.argb(Color.alpha(u0), red / i5, green / i5, blue / i5);
             }
-        }
-        return u0;
-    }
-
-    public static String c(int i, int i2) {
-        int s = yle.s(i2, i);
-        return String.format(Locale.US, "#%02x%02x%02x", Integer.valueOf(Color.red(s)), Integer.valueOf(Color.green(s)), Integer.valueOf(Color.blue(s)));
-    }
-
-    public static String d(boolean z) {
-        String str;
-        StringBuilder sb = new StringBuilder("{\"colorScheme\":\"");
-        if (z) {
-            str = "dark";
+        });
+        frameLayout.addView(this.c, g2i.d(48, 48.0f, 51, 4.0f, 12.0f, 0.0f, 0.0f));
+        wf0 wf0Var = new wf0(context);
+        wf0Var.setAspectFit(true);
+        wf0Var.getImageReceiver().d = pm.u0();
+        cw6.e0(pm.u0()).g2(wf0Var, "RestrictedEmoji", "📝", "100_100");
+        wf0Var.getImageReceiver().M(1);
+        linearLayout.addView(wf0Var, g2i.t(100, 100, 1, 0, 0, 0, 12));
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 20.0f);
+        textView.setTypeface(pm.o());
+        textView.setGravity(1);
+        bwe.X(textView, i3, this.resourceProvider);
+        if (this.h) {
+            i = 2131742552;
         } else {
-            str = "light";
+            i = 2131742475;
         }
-        return h50.k(sb, str, "\"}");
-    }
+        textView.setText(rf6.M0(i, null));
+        TextView l = dd8.l(linearLayout, textView, g2i.t(-1, -2, 1, 32, 0, 32, 10), context);
+        l.setTextSize(1, 14.0f);
+        l.setGravity(1);
+        bwe.X(l, ave.t6, this.resourceProvider);
+        if (this.h) {
+            i2 = 2131742551;
+        } else {
+            i2 = 2131742474;
+        }
+        l.setText(rf6.M0(i2, null));
+        linearLayout.addView(l, g2i.t(-1, -2, 1, 32, 0, 32, 8));
+        LinearLayout linearLayout2 = new LinearLayout(context);
+        this.d = linearLayout2;
+        linearLayout2.setOrientation(0);
+        this.d.setGravity(1);
+        linearLayout.addView(this.d, g2i.t(-1, -2, 1, 4, 24, 4, 0));
+        linearLayout.addView(new View(context), g2i.l(1.0f, -1, 0));
+        k61 k61Var = new k61(this.resourceProvider, context, true);
+        this.e = k61Var;
+        k61Var.f();
+        this.e.setText(rf6.M0(2131742560, null));
+        this.e.setOnClickListener(new View.OnClickListener(this) {
+            public final q2g b;
 
-    public static int e(ule uleVar, boolean z) {
-        int i;
-        int[] iArr;
-        int[] iArr2;
-        int i2;
-        int i3 = 0;
-        if (uleVar == null ? yle.I.o() : uleVar.a()) {
-            i = 1;
-        } else {
-            i = 0;
-        }
-        if (z) {
-            iArr = b;
-        } else {
-            iArr = a;
-        }
-        for (int i4 : iArr) {
-            i = (i * 31) + yle.u0(i4, uleVar);
-        }
-        if (z) {
-            for (int i5 : c) {
-                int i6 = i * 31;
-                if (uleVar != null) {
-                    i2 = uleVar.j(i5);
-                } else {
-                    i2 = yle.dm.get(i5);
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                q2g q2gVar = this.b;
+                switch (b) {
+                    case 0:
+                        q2gVar.finishFragment();
+                        return;
+                    default:
+                        q2gVar.e0();
+                        return;
                 }
-                i = i6 + i2;
             }
-        }
-        int u0 = (((yle.u0(yle.j7, uleVar) + ((yle.u0(yle.Bi, uleVar) + ((yle.u0(yle.xi, uleVar) + (i * 31)) * 31)) * 31)) * 31) + apa.S0) * 31;
-        TextPaint textPaint = yle.i2;
-        if (textPaint != null) {
-            i3 = Float.floatToIntBits(textPaint.getTextSize());
-        }
-        return ew9.k0() + ((u0 + i3) * 31);
+        });
+        linearLayout.addView(this.e, g2i.t(-1, 48, 1, 0, 24, 0, 0));
+        f0();
+        return this.fragmentView;
     }
 
-    public static JSONObject f() {
-        JSONObject jSONObject = new JSONObject();
-        jSONObject.put("fontSize", apa.S0);
-        TextPaint textPaint = yle.i2;
-        if (textPaint != null && textPaint.getTextSize() > 0.0f) {
-            Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
-            jSONObject.put("lineHeight", Math.round(Math.max(1.0f, Math.min(3.0f, ((fontMetrics.descent - fontMetrics.ascent) + fontMetrics.leading) / textPaint.getTextSize())) * 100.0f) / 100.0d);
+    public final void e0() {
+        ArrayList arrayList = this.a;
+        if (arrayList.size() != 12 && arrayList.size() != 24) {
+            return;
         }
-        int round = Math.round(ew9.k0() / nm.p);
-        jSONObject.put("padding", "8px " + round + "px");
-        return jSONObject;
+        x3g x3gVar = new x3g(arrayList, new tof(this, (byte) 25));
+        x3gVar.setCurrentAccount(this.currentAccount);
+        presentFragment(x3gVar);
+    }
+
+    public final void f0() {
+        LinearLayout linearLayout = this.d;
+        if (linearLayout != null) {
+            linearLayout.removeAllViews();
+            Context context = this.d.getContext();
+            ArrayList arrayList = this.a;
+            boolean z = true;
+            int size = (arrayList.size() + 1) / 2;
+            this.d.addView(j2g.q0(0, size, this.resourceProvider, context, arrayList), g2i.p(0, -2, 1.0f, 48));
+            this.d.addView(new View(context), g2i.o(10, 0));
+            this.d.addView(j2g.q0(size, arrayList.size(), this.resourceProvider, context, arrayList), g2i.p(0, -2, 1.0f, 48));
+            k61 k61Var = this.e;
+            if (k61Var != null) {
+                if (arrayList.size() != 12 && arrayList.size() != 24) {
+                    z = false;
+                }
+                k61Var.setEnabled(z);
+            }
+        }
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final void onInsets(int i, int i2, int i3, int i4) {
+        ScrollView scrollView = this.b;
+        if (scrollView != null) {
+            scrollView.setPadding(i, pm.M(96.0f) + i2, i3, i4);
+        }
+        ImageView imageView = this.c;
+        if (imageView != null) {
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) imageView.getLayoutParams();
+            layoutParams.leftMargin = pm.M(4.0f) + i;
+            layoutParams.topMargin = pm.M(12.0f) + i2;
+            this.c.setLayoutParams(layoutParams);
+        }
     }
 }

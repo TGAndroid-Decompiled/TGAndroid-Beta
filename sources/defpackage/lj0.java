@@ -1,54 +1,38 @@
 package defpackage;
-
-import android.util.Log;
-import java.util.Locale;
 public final class lj0 {
-    public int a;
-    public String b;
-    public String c;
+    public static final byte[] e = new byte[1792];
+    public final CharSequence a;
+    public final int b;
+    public int c;
+    public char d;
 
-    public lj0(String str, String... strArr) {
-        String sb;
-        if (strArr.length == 0) {
-            sb = "";
-        } else {
-            StringBuilder sb2 = new StringBuilder();
-            sb2.append('[');
-            for (String str2 : strArr) {
-                if (sb2.length() > 1) {
-                    sb2.append(",");
-                }
-                sb2.append(str2);
-            }
-            sb2.append("] ");
-            sb = sb2.toString();
-        }
-        this.c = sb;
-        this.b = str;
-        int i = 2;
-        ryh.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
-        while (i <= 7 && !Log.isLoggable(this.b, i)) {
-            i++;
-        }
-        this.a = i;
-    }
-
-    public final void a(String str, Object... objArr) {
-        if (this.a <= 3) {
-            Log.d(this.b, b(str, objArr));
+    static {
+        for (int i = 0; i < 1792; i++) {
+            e[i] = Character.getDirectionality(i);
         }
     }
 
-    public final String b(String str, Object... objArr) {
-        if (objArr.length > 0) {
-            str = String.format(Locale.US, str, objArr);
-        }
-        return this.c.concat(str);
+    public lj0(CharSequence charSequence) {
+        this.a = charSequence;
+        this.b = charSequence.length();
     }
 
-    public lj0(String str, int i, String str2) {
-        this.b = str;
-        this.a = i;
-        this.c = str2;
+    public final byte a() {
+        CharSequence charSequence = this.a;
+        char charAt = charSequence.charAt(this.c - 1);
+        this.d = charAt;
+        boolean isLowSurrogate = Character.isLowSurrogate(charAt);
+        int i = this.c;
+        if (isLowSurrogate) {
+            int codePointBefore = Character.codePointBefore(charSequence, i);
+            this.c -= Character.charCount(codePointBefore);
+            return Character.getDirectionality(codePointBefore);
+        }
+        this.c = i - 1;
+        char c = this.d;
+        if (c < 1792) {
+            return e[c];
+        }
+        return Character.getDirectionality(c);
     }
 }

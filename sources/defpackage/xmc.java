@@ -1,20 +1,37 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class xmc extends wmc {
+public final class xmc extends TLObject {
+    public String id;
+    public String provider_charge_id;
+
+    public static xmc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-368917890 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (xmc) TLObject.TLdeserialize("paymentCharge", tLObject, inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "paymentCharge";
+    }
+
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-9);
-        this.flags = readInt32;
-        this.current = TLObject.hasFlag(readInt32, 2);
-        this.can_purchase_upgrade = TLObject.hasFlag(this.flags, 4);
-        this.months = inputSerializedData.readInt32(z);
-        this.currency = inputSerializedData.readString(z);
-        this.amount = inputSerializedData.readInt64(z);
-        this.bot_url = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.store_product = inputSerializedData.readString(z);
-        }
+        this.id = inputSerializedData.readString(z);
+        this.provider_charge_id = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-368917890);
+        outputSerializedData.writeString(this.id);
+        outputSerializedData.writeString(this.provider_charge_id);
     }
 }

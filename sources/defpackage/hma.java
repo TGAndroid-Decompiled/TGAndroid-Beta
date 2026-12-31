@@ -1,59 +1,99 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public abstract class hma extends LinearLayout {
-    public TextView a;
-    public od6 b;
-    public TextView c;
-    public TextView d;
-    public int e;
-    public int f;
+import android.util.Log;
+public final class hma extends ajb implements vu4 {
+    public final byte a;
+    public boolean b;
+    public final lma c;
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public hma(lma lmaVar, hx2 hx2Var, byte b) {
+        super(2, hx2Var);
+        this.a = b;
+        this.c = lmaVar;
     }
 
-    public void setType(int i) {
-        int i2 = this.f;
-        TextView textView = this.c;
-        od6 od6Var = this.b;
-        TextView textView2 = this.a;
-        TextView textView3 = this.d;
-        this.e = i;
-        if (i == 0) {
-            textView2.setText(fj6.a0(null, null, 2131752079, mob.l(new StringBuilder("+"), mk7.w1(i2).b2(Long.valueOf(t9f.h(i2).n)).phone, kh8.g())));
-            String M0 = fj6.M0(2131752078, null);
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
-            int indexOf = M0.indexOf("**");
-            int lastIndexOf = M0.lastIndexOf("**");
-            if (indexOf >= 0 && lastIndexOf >= 0 && indexOf != lastIndexOf) {
-                spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 2, (CharSequence) "");
-                spannableStringBuilder.replace(indexOf, indexOf + 2, (CharSequence) "");
-                try {
-                    spannableStringBuilder.setSpan(new z6f(fj6.M0(2131752077, null), (oke) null), indexOf, lastIndexOf - 2, 33);
-                } catch (Exception e) {
-                    ug4.g(e, true);
+    @Override
+    public final hx2 create(Object obj, hx2 hx2Var) {
+        byte b = this.a;
+        lma lmaVar = this.c;
+        switch (b) {
+            case 0:
+                return new hma(lmaVar, hx2Var, (byte) 0);
+            default:
+                return new hma(lmaVar, hx2Var, (byte) 1);
+        }
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        fgf fgfVar = fgf.a;
+        cy2 cy2Var = (cy2) obj;
+        hx2 hx2Var = (hx2) obj2;
+        switch (b) {
+            case 0:
+                return ((hma) create(cy2Var, hx2Var)).invokeSuspend(fgfVar);
+            default:
+                return ((hma) create(cy2Var, hx2Var)).invokeSuspend(fgfVar);
+        }
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        fgf fgfVar = fgf.a;
+        Object obj2 = dy2.a;
+        lma lmaVar = this.c;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                if (z) {
+                    if (z) {
+                        x7i.b(obj);
+                        return fgfVar;
+                    }
+                    une.b("call to 'resume' before 'invoke' with coroutine");
+                    return null;
                 }
-            }
-            od6Var.setText(spannableStringBuilder);
-            textView.setText(fj6.M0(2131752075, null));
-            textView3.setVisibility(0);
-            textView3.setText(fj6.M0(2131752076, null));
-        } else if (i == 1) {
-            textView2.setText(fj6.M0(2131742114, null));
-            od6Var.setText(fj6.M0(2131742113, null));
-            textView.setText(fj6.M0(2131742111, null));
-            textView3.setVisibility(0);
-            textView3.setText(fj6.M0(2131742112, null));
-        } else if (i == 2) {
-            textView2.setText(fj6.M0(2131749185, null));
-            od6Var.setText(fj6.M0(2131749186, null));
-            textView.setText(fj6.M0(2131749187, null));
-            textView3.setVisibility(8);
+                x7i.b(obj);
+                nw3 nw3Var = new nw3(lmaVar.e.getData(), new gma(lmaVar, null), (byte) 7);
+                l83 l83Var = new l83(lmaVar, (byte) 2);
+                this.b = true;
+                if (nw3Var.o(l83Var, this) == obj2) {
+                    return obj2;
+                }
+                return fgfVar;
+            default:
+                boolean z2 = this.b;
+                try {
+                    if (z2) {
+                        if (z2) {
+                            x7i.b(obj);
+                        } else {
+                            une.b("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
+                    } else {
+                        x7i.b(obj);
+                        a83 a83Var = lmaVar.e;
+                        jma jmaVar = new jma(lmaVar, null, (byte) 0);
+                        this.b = true;
+                        if (a83Var.a(jmaVar, this) == obj2) {
+                            fgfVar = obj2;
+                        }
+                    }
+                    return fgfVar;
+                } catch (Exception e) {
+                    Log.d("FirebaseSessions", "App backgrounded, failed to update data. Message: " + e.getMessage());
+                    gda gdaVar = lmaVar.h;
+                    if (gdaVar != null) {
+                        lmaVar.d.getClass();
+                        lmaVar.h = gda.a(gdaVar, null, qye.a(), null, 5);
+                        return fgfVar;
+                    }
+                    lv5.f("localSessionData");
+                    throw null;
+                }
         }
     }
 }

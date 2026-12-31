@@ -1,37 +1,22 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-public final class nv9 extends ViewGroup {
-    public final int a;
-    public final ov9 b;
-
-    public nv9(ov9 ov9Var, Context context) {
-        super(context);
-        this.b = ov9Var;
-        this.a = nm.M(16.0f);
-        setClipChildren(false);
-        setClipToPadding(false);
+import android.os.Handler;
+import java.util.ArrayList;
+public final class nv9 extends qd3 {
+    @Override
+    public final void c(Context context, int i, v50 v50Var, Handler handler, y74 y74Var, ArrayList arrayList) {
+        arrayList.add(new pq6(context, this.b, handler, y74Var, v50Var));
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        qv9 qv9Var = this.b.w;
-        int measuredWidth = qv9Var.getMeasuredWidth();
-        int measuredHeight = qv9Var.getMeasuredHeight();
-        int i5 = this.a;
-        qv9Var.layout(-i5, 0, measuredWidth - i5, measuredHeight);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int i3 = this.a;
-        int max = Math.max(0, size + i3);
-        qv9 qv9Var = this.b.w;
-        qv9Var.measure(View.MeasureSpec.makeMeasureSpec(max, Integer.MIN_VALUE), i2);
-        int measuredWidth = qv9Var.getMeasuredWidth();
-        setMeasuredDimension(Math.max(0, measuredWidth - i3), qv9Var.getMeasuredHeight());
+    public final void e(Context context, int i, Handler handler, y74 y74Var, ArrayList arrayList) {
+        er6 er6Var = new er6(context);
+        er6Var.c = this.b;
+        er6Var.d = (short) 5000;
+        er6Var.e = handler;
+        er6Var.f = y74Var;
+        er6Var.g = (byte) 50;
+        arrayList.add(new gr6(er6Var));
     }
 }

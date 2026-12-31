@@ -1,652 +1,375 @@
 package defpackage;
 
-import android.text.TextUtils;
-import j$.util.Comparator$CC;
-import j$.util.Objects;
-import java.util.AbstractSet;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.CornerPathEffect;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
+import android.os.Build;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.TreeSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public class pfb {
-    public static HashMap B;
-    public final int c;
-    public final long d;
-    public final byte e;
-    public final int f;
-    public final AbstractSet k;
-    public final AbstractSet l;
-    public boolean r;
-    public boolean t;
-    public boolean u;
-    public boolean v;
-    public boolean w;
-    public final o1b x;
-    public ofb y;
+public final class pfb {
+    public float A;
+    public final mfb B;
+    public ln C;
+    public ln D;
+    private final Path E;
+    public float F;
+    public float G;
+    public float H;
+    public int I;
+    public StaticLayout J;
+    public final Paint K;
+    public LinearGradient L;
+    public float M;
+    public float N;
+    public final mfb O;
+    public final mfb P;
+    public boolean Q;
+    public final nfb R;
+    public final View a;
+    public final TextPaint b;
+    public final co c;
+    public final q96 d;
+    public final ge6 e;
+    private final Path f;
+    public final Paint g;
+    public final TextPaint h;
+    public final Paint i;
+    public final un j;
+    public float k;
+    public int l;
+    public float m;
+    public float n;
+    public boolean o;
+    public boolean p;
+    public CharSequence q;
+    public StaticLayout r;
+    public final ArrayList s;
+    public CharSequence t;
+    public StaticLayout u;
+    public int v;
+    public final mfb w;
+    public final mfb x;
+    public long y;
     public boolean z;
-    public int a = 0;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList g = new ArrayList();
-    public final HashMap h = new HashMap();
-    public final ArrayList i = new ArrayList();
-    public final HashMap j = new HashMap();
-    public final HashSet m = new HashSet();
-    public boolean n = true;
-    public boolean o = true;
-    public final ArrayList p = new ArrayList();
-    public final mfb q = new mfb(this, (byte) 3);
-    public int s = -1;
-    public int A = -1;
 
-    public pfb(int i, long j, int i2, int i3, ubf ubfVar) {
-        this.c = i;
-        this.d = j;
-        this.e = i2;
-        this.f = i3;
-        this.x = new o1b(this, ubfVar, (byte) 29);
-        if (i2 == 0 && i3 > 0) {
-            this.k = new LinkedHashSet();
-            this.l = new LinkedHashSet();
+    public pfb(View view, TextPaint textPaint) {
+        co coVar = new co();
+        this.c = coVar;
+        q96 q96Var = new q96(true);
+        this.d = q96Var;
+        ge6 ge6Var = new ge6();
+        this.e = ge6Var;
+        Path path = new Path();
+        this.f = path;
+        Paint paint = new Paint();
+        this.g = paint;
+        this.h = new TextPaint(1);
+        Paint paint2 = new Paint(1);
+        this.i = paint2;
+        this.k = 0.4f;
+        this.m = 0.0f;
+        this.n = 1.0f;
+        this.p = false;
+        this.q = "";
+        this.s = new ArrayList();
+        this.v = -1;
+        this.w = new mfb();
+        this.x = new mfb(80L);
+        this.B = new mfb();
+        this.E = new Path();
+        this.F = Float.NaN;
+        this.G = Float.NaN;
+        this.H = Float.NaN;
+        this.I = -2;
+        this.K = new Paint(1);
+        this.M = Float.NaN;
+        this.N = Float.NaN;
+        this.O = new mfb();
+        this.P = new mfb();
+        this.R = new Object();
+        this.a = view;
+        this.b = textPaint;
+        t43 t43Var = t43.h;
+        this.j = new un(view, 0L, 320L, t43Var);
+        coVar.b = textPaint;
+        coVar.l = 0.3f;
+        coVar.i = (short) 420;
+        coVar.n = t43Var;
+        coVar.m = 0.15f;
+        coVar.j = (byte) 7;
+        coVar.k = (short) 160;
+        yo yoVar = new yo(view, (byte) 12);
+        coVar.setCallback(yoVar);
+        q96Var.c = true;
+        ge6Var.l(path);
+        ge6Var.u = 0.65f;
+        ge6Var.h(0.0f);
+        paint.setStyle(Paint.Style.FILL);
+        paint.setPathEffect(new CornerPathEffect(pm.M(4.0f)));
+        ge6Var.setCallback(yoVar);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+    }
+
+    public static float a(StaticLayout staticLayout, int i) {
+        int i2;
+        int lineBottom = staticLayout.getLineBottom(i);
+        if (i == staticLayout.getLineCount() - 1) {
+            i2 = staticLayout.getBottomPadding();
         } else {
-            this.k = new TreeSet(Comparator$CC.reverseOrder());
-            this.l = new TreeSet(Comparator$CC.reverseOrder());
+            i2 = 0;
         }
-        s();
+        return lineBottom - i2;
     }
 
-    public static long b(dc7 dc7Var) {
-        if (dc7Var == null) {
-            return 0L;
+    public static StaticLayout h(CharSequence charSequence, TextPaint textPaint, int i, float f, float f2, boolean z, int i2) {
+        StaticLayout.Builder hyphenationFrequency = StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), textPaint, Math.max(1, i)).setAlignment(Layout.Alignment.ALIGN_NORMAL).setIncludePad(true).setLineSpacing(f, f2).setBreakStrategy(i2).setHyphenationFrequency(0);
+        if (Build.VERSION.SDK_INT >= 28) {
+            hyphenationFrequency.setUseLineSpacingFromFallbacks(z);
         }
-        long j = dc7Var.k.date;
-        Calendar calendar = Calendar.getInstance();
-        calendar.setTimeInMillis(j * 1000);
-        return (calendar.get(2) * 100) + (calendar.get(1) * 10000) + calendar.get(5);
+        return hyphenationFrequency.build();
     }
 
-    public static boolean e(dc7 dc7Var, boolean z, boolean z2) {
-        if (dc7Var != null && dc7Var.K4()) {
-            if (!z || !dc7.f4(dc7Var.k)) {
-                if ((z2 && dc7.Z4(dc7Var.k)) || (dc7Var.l.media instanceof TLRPC.TL_messageMediaUnsupported)) {
-                    return true;
-                }
-                return false;
-            }
-            return true;
-        }
-        return false;
+    public final void b(float r34, float r35, float r36, int r37, android.graphics.Canvas r38) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pfb.b(float, float, float, int, android.graphics.Canvas):void");
     }
 
-    public static void v(AbstractSet abstractSet, ArrayList arrayList) {
-        LinkedHashSet linkedHashSet = new LinkedHashSet();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            Integer num = (Integer) obj;
-            if (abstractSet.contains(num)) {
-                linkedHashSet.add(num);
-            }
-        }
-        Iterator it = abstractSet.iterator();
-        while (it.hasNext()) {
-            Integer num2 = (Integer) it.next();
-            if (!linkedHashSet.contains(num2)) {
-                linkedHashSet.add(num2);
-            }
-        }
-        abstractSet.clear();
-        abstractSet.addAll(linkedHashSet);
-    }
-
-    public final void A(List list) {
-        StringBuilder sb = new StringBuilder("StoriesList ");
-        sb.append((int) this.e);
-        sb.append("{");
-        sb.append(this.d);
-        sb.append("} updateDeletedStories {");
-        sb.append(xfb.j0(list));
-        y69.r("}", sb);
-        if (list != null) {
-            boolean z = false;
-            for (int i = 0; i < list.size(); i++) {
-                TL_stories.StoryItem storyItem = (TL_stories.StoryItem) list.get(i);
-                if (storyItem != null) {
-                    Integer valueOf = Integer.valueOf(storyItem.id);
-                    AbstractSet abstractSet = this.l;
-                    boolean contains = abstractSet.contains(valueOf);
-                    AbstractSet abstractSet2 = this.k;
-                    if (contains || abstractSet2.contains(Integer.valueOf(storyItem.id))) {
-                        abstractSet.remove(Integer.valueOf(storyItem.id));
-                        abstractSet2.remove(Integer.valueOf(storyItem.id));
-                        int i2 = this.s;
-                        if (i2 != -1) {
-                            this.s = i2 - 1;
-                        }
-                        z = true;
-                    }
-                    u(storyItem.id, true);
-                }
-            }
-            if (z) {
-                d(true);
-                x();
-            }
-        }
-    }
-
-    public final void B(ArrayList arrayList, boolean z) {
-        v(this.k, arrayList);
-        v(this.l, arrayList);
-        d(false);
-        if (z) {
-            ?? tLMethod = new TLMethod();
-            int i = this.c;
-            tLMethod.peer = mk7.w1(i).n1(this.d);
-            tLMethod.album_id = this.f;
-            tLMethod.order = new ArrayList<>(arrayList);
-            ConnectionsManager.getInstance(i).sendRequest(tLMethod, null);
-        }
-    }
-
-    public void C(ArrayList arrayList, boolean z) {
-        if (this.f > 0) {
-            B(arrayList, z);
-            return;
-        }
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        int i = this.c;
-        int f = mk7.w1(i).r4.H2.f();
-        if (arrayList2.size() > f) {
-            arrayList2.subList(f, arrayList2.size()).clear();
-        }
-        ArrayList arrayList3 = this.g;
-        if (arrayList3.size() == arrayList2.size()) {
-            for (int i2 = 0; i2 < arrayList3.size() && arrayList3.get(i2) == arrayList2.get(i2); i2++) {
-            }
-        }
-        arrayList3.clear();
-        arrayList3.addAll(arrayList2);
-        d(false);
-        if (z) {
-            yde ydeVar = new yde();
-            ydeVar.id.addAll(arrayList3);
-            ydeVar.peer = mk7.w1(i).n1(this.d);
-            ConnectionsManager.getInstance(i).sendRequest(ydeVar, new bg1((byte) 12));
-        }
-    }
-
-    public final void D(List list, boolean z) {
+    public final void c(Canvas canvas, float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9) {
+        int height;
+        int color;
         int i;
-        boolean z2;
-        boolean z3;
-        dc7 dc7Var;
-        TL_stories.StoryItem storyItem;
-        StringBuilder sb = new StringBuilder("StoriesList ");
-        byte b = this.e;
-        sb.append((int) b);
-        sb.append("{");
-        sb.append(this.d);
-        sb.append("} updateStories {");
-        sb.append(xfb.j0(list));
-        y69.r("}", sb);
-        if (list != null) {
-            ArrayList arrayList = new ArrayList();
-            int i2 = 0;
-            boolean z4 = false;
-            while (true) {
-                int size = list.size();
-                i = this.f;
-                if (i2 >= size) {
-                    break;
-                }
-                TL_stories.StoryItem storyItem2 = (TL_stories.StoryItem) list.get(i2);
-                if (storyItem2 != null) {
-                    Integer valueOf = Integer.valueOf(storyItem2.id);
-                    AbstractSet abstractSet = this.l;
-                    boolean contains = abstractSet.contains(valueOf);
-                    AbstractSet abstractSet2 = this.k;
-                    if (!contains && !abstractSet2.contains(Integer.valueOf(storyItem2.id))) {
-                        z2 = false;
-                    } else {
-                        z2 = true;
-                    }
-                    if (b != 1 && !storyItem2.pinned) {
-                        z3 = false;
-                    } else {
-                        z3 = true;
-                    }
-                    if (i > 0) {
-                        ArrayList<Integer> arrayList2 = storyItem2.albums;
-                        if (arrayList2 != null && arrayList2.contains(Integer.valueOf(i))) {
-                            z3 = true;
-                        } else {
-                            z3 = false;
-                        }
-                    }
-                    if (storyItem2 instanceof TL_stories.TL_storyItemDeleted) {
-                        z3 = false;
-                    }
-                    HashMap hashMap = this.j;
-                    if (z2 != z3) {
-                        if (!z3) {
-                            h50.q(storyItem2.id, new StringBuilder("StoriesList remove story "));
-                            u(storyItem2.id, true);
-                            int i3 = this.s;
-                            if (i3 != -1) {
-                                this.s = i3 - 1;
-                            }
-                        } else if (this.r) {
-                            ug4.b("StoriesList put story " + storyItem2.id);
-                            t(y(storyItem2), false);
-                            arrayList.add(Integer.valueOf(storyItem2.id));
-                            int i4 = this.s;
-                            if (i4 != -1) {
-                                this.s = i4 + 1;
-                            }
-                        } else if (!this.u) {
-                            ug4.b("StoriesList cannot put story " + storyItem2.id + " -> reload");
-                            if (this.A != -1) {
-                                ConnectionsManager.getInstance(this.c).cancelRequest(this.A, true);
-                                this.A = -1;
-                            }
-                            w();
-                            int size2 = this.i.size();
-                            hashMap.clear();
-                            abstractSet.clear();
-                            abstractSet2.clear();
-                            j();
-                            this.r = false;
-                            this.w = false;
-                            p(Utilities.j(size2, 50, 10), true);
-                        }
-                    } else if (z2 && z3 && ((dc7Var = (dc7) hashMap.get(Integer.valueOf(storyItem2.id))) == null || z || (storyItem = dc7Var.l) == null || (storyItem != storyItem2 && (storyItem.id != storyItem2.id || storyItem.media != storyItem2.media || !TextUtils.equals(storyItem.caption, storyItem2.caption))))) {
-                        h50.q(storyItem2.id, new StringBuilder("StoriesList update story "));
-                        hashMap.put(Integer.valueOf(storyItem2.id), y(storyItem2));
-                    }
-                    z4 = true;
-                }
-                i2++;
-            }
-            if (i > 0 && !arrayList.isEmpty()) {
-                B(arrayList, false);
-            }
-            if (z4) {
-                d(true);
-                x();
-            }
-        }
-    }
-
-    public final void E(int i, ArrayList arrayList, boolean z) {
-        TL_stories.StoryItem storyItem;
-        HashSet hashSet;
-        boolean add;
-        ArrayList<Integer> arrayList2;
-        int size = arrayList.size();
-        boolean z2 = false;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            Integer num = (Integer) obj;
-            num.getClass();
-            dc7 dc7Var = (dc7) this.j.get(num);
-            if (dc7Var != null && (storyItem = dc7Var.l) != null) {
-                if (storyItem.albums != null) {
-                    hashSet = new HashSet(storyItem.albums);
-                } else {
-                    hashSet = new HashSet();
-                }
-                Integer valueOf = Integer.valueOf(i);
-                if (z) {
-                    add = hashSet.remove(valueOf);
-                } else {
-                    add = hashSet.add(valueOf);
-                }
-                if (!hashSet.isEmpty()) {
-                    arrayList2 = new ArrayList<>(hashSet);
-                } else {
-                    arrayList2 = null;
-                }
-                storyItem.albums = arrayList2;
-                z2 |= add;
-            }
-        }
-        if (z2) {
-            d(true);
-            x();
-        }
-    }
-
-    public final boolean a() {
-        Long l;
-        if (B == null || (l = (Long) B.get(Integer.valueOf(Objects.hash(Integer.valueOf(this.c), Integer.valueOf(this.e), Long.valueOf(this.d), Integer.valueOf(this.f))))) == null || System.currentTimeMillis() - l.longValue() > 120000) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void c(java.util.ArrayList r12, boolean r13, boolean r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pfb.c(java.util.ArrayList, boolean, boolean):void");
-    }
-
-    public final void d(boolean z) {
-        c(this.i, this.n, this.o);
-        if (z) {
-            mfb mfbVar = this.q;
-            nm.r(mfbVar);
-            nm.h3(mfbVar);
-        }
-    }
-
-    public dc7 f(int i) {
-        return (dc7) this.j.get(Integer.valueOf(i));
-    }
-
-    public int g() {
-        boolean z = this.o;
-        ArrayList arrayList = this.i;
-        if (z && this.n) {
-            if (this.s < 0) {
-                return arrayList.size();
-            }
-            return Math.max(arrayList.size(), this.s);
-        }
-        return arrayList.size();
-    }
-
-    public ArrayList h() {
-        HashMap hashMap = this.h;
-        ArrayList arrayList = new ArrayList(hashMap.keySet());
-        Collections.sort(arrayList, new k3a((byte) 18));
-        ArrayList arrayList2 = new ArrayList();
-        int i = 0;
-        ArrayList arrayList3 = this.g;
-        byte b = this.e;
-        if (b == 0) {
-            if (this.f > 0) {
-                ArrayList arrayList4 = new ArrayList();
-                ArrayList arrayList5 = this.i;
-                int size = arrayList5.size();
-                while (i < size) {
-                    Object obj = arrayList5.get(i);
-                    i++;
-                    arrayList4.add(Integer.valueOf(((dc7) obj).l.id));
-                }
-                arrayList2.add(arrayList4);
-                return arrayList2;
-            } else if (!arrayList3.isEmpty()) {
-                arrayList2.add(new ArrayList(arrayList3));
-            }
-        }
-        int size2 = arrayList.size();
-        int i2 = 0;
-        while (i2 < size2) {
-            Object obj2 = arrayList.get(i2);
-            i2++;
-            TreeSet treeSet = (TreeSet) hashMap.get((Long) obj2);
-            if (treeSet != null) {
-                ArrayList arrayList6 = new ArrayList(treeSet);
-                if (b == 0 && !arrayList3.isEmpty()) {
-                    int size3 = arrayList3.size();
-                    int i3 = 0;
-                    while (i3 < size3) {
-                        Object obj3 = arrayList3.get(i3);
-                        i3++;
-                        Integer num = (Integer) obj3;
-                        num.getClass();
-                        arrayList6.remove(num);
-                    }
-                }
-                if (!arrayList6.isEmpty()) {
-                    arrayList2.add(arrayList6);
-                }
-            }
-        }
-        return arrayList2;
-    }
-
-    public int i() {
-        return this.l.size();
-    }
-
-    public void j() {
-        if (this.t) {
-            this.v = true;
+        StaticLayout staticLayout;
+        if (f7 <= f6) {
             return;
         }
-        w();
-        cn7 c0 = cn7.c0(this.c);
-        c0.a.b(new nfb(this, c0, (byte) 1));
-    }
-
-    public boolean k() {
-        if (!this.t && !this.u) {
-            return false;
-        }
-        return true;
-    }
-
-    public boolean l() {
-        if (this.l.isEmpty() && a()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean m(int i) {
-        if (this.e == 0 && this.f <= 0) {
-            return this.g.contains(Integer.valueOf(i));
-        }
-        return false;
-    }
-
-    public final int n() {
-        AbstractSet abstractSet = this.l;
-        if (!abstractSet.isEmpty()) {
-            ArrayList arrayList = new ArrayList(abstractSet);
-            for (int size = arrayList.size() - 1; size >= 0; size--) {
-                Integer num = (Integer) arrayList.get(size);
-                int intValue = num.intValue();
-                if (!this.g.contains(num)) {
-                    return intValue;
-                }
+        int save = canvas.save();
+        canvas.clipRect(f4, f6, f5, f7);
+        if (f8 > 0.0f) {
+            int i2 = (int) (255.0f * f8);
+            ge6 ge6Var = this.e;
+            if (ge6Var.w.getAlpha() != i2) {
+                ge6Var.setAlpha(i2);
             }
-            return -1;
+            ge6Var.draw(canvas);
         }
-        return -1;
-    }
-
-    public final int o() {
-        int i = this.a;
-        this.a = i + 1;
-        this.b.add(Integer.valueOf(i));
-        o1b o1bVar = this.x;
-        if (o1bVar != null) {
-            nm.r(o1bVar);
-        }
-        return i;
-    }
-
-    public final void p(int i, boolean z) {
-        q(i, Collections.EMPTY_LIST, z);
-    }
-
-    public boolean q(int i, List list, boolean z) {
-        int n;
-        kde kdeVar;
-        if (this.u || ((this.r || this.w || !a()) && !z)) {
-            return false;
-        }
-        if (this.t) {
-            this.y = new ofb(this, z, i, list);
-            return false;
-        }
-        byte b = this.e;
-        long j = this.d;
-        int i2 = this.c;
-        if (b == 0) {
-            int i3 = this.f;
-            if (i3 > 0) {
-                ?? tLMethod = new TLMethod();
-                tLMethod.album_id = i3;
-                tLMethod.peer = mk7.w1(i2).n1(j);
-                n = this.l.size();
-                tLMethod.offset = n;
-                tLMethod.limit = i;
-                kdeVar = tLMethod;
+        if (f9 > 0.0f) {
+            int i3 = this.v;
+            StaticLayout staticLayout2 = this.u;
+            if (i3 >= 0) {
+                height = staticLayout2.getLineTop(i3);
             } else {
-                ?? tLMethod2 = new TLMethod();
-                tLMethod2.peer = mk7.w1(i2).n1(j);
-                n = n();
-                tLMethod2.offset_id = n;
-                tLMethod2.limit = i;
-                kdeVar = tLMethod2;
+                height = staticLayout2.getHeight();
             }
-        } else if (b == 2) {
-            kde kdeVar2 = new kde();
-            kdeVar2.peer = mk7.w1(i2).n1(j);
-            kdeVar2.id.addAll(list);
-            n = -1;
-            kdeVar = kdeVar2;
+            float f10 = height;
+            float min = Math.min(1.0f, Math.max(0.0f, f9));
+            TextPaint textPaint = this.h;
+            TextPaint textPaint2 = this.b;
+            textPaint.set(textPaint2);
+            textPaint.setColor((textPaint2.getColor() & 16777215) | (Math.round(Color.alpha(color) * min) << 24));
+            textPaint.linkColor = (16777215 & textPaint2.linkColor) | (Math.round(Color.alpha(i) * min) << 24);
+            try {
+                canvas.save();
+                canvas.translate(f, f2);
+                canvas.clipRect(-pm.M(4.0f), -pm.M(4.0f), this.l + pm.M(4.0f), f10);
+                this.u.draw(canvas);
+                pn.drawAnimatedEmojis(canvas, this.u, this.D, 0.0f, null, 0.0f, f10, 0.0f, f9);
+                canvas.restore();
+                if (this.v >= 0) {
+                    canvas.save();
+                    canvas.translate(f, f2 + f3);
+                    canvas.clipRect(-pm.M(4.0f), f10, this.l + pm.M(4.0f), this.u.getHeight() + pm.M(4.0f));
+                    this.u.draw(canvas);
+                    pn.drawAnimatedEmojis(canvas, this.u, this.D, 0.0f, null, f10, staticLayout.getHeight(), 0.0f, f9);
+                    canvas.restore();
+                }
+            } catch (Exception e) {
+                qe4.g(e, true);
+            }
+        }
+        canvas.restoreToCount(save);
+    }
+
+    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5, float f6, float f7) {
+        float f8;
+        float height = this.u.getHeight() + f2 + f3 + pm.M(4.0f);
+        float M = pm.M(48.0f);
+        nfb e = e(f, f2, f3);
+        float f9 = e.a;
+        if (e.b) {
+            canvas.saveLayerAlpha(f4, e.c, f5, e.d, 255);
+            c(canvas, f, f2, f3, f4, f5, e.c, e.d, f6, f7);
+            float M2 = pm.M(10.0f);
+            boolean z = e.f;
+            Paint paint = this.i;
+            if (z) {
+                float f10 = e.e - M2;
+                paint.setShader(new LinearGradient(f10, 0.0f, f10 - M, 0.0f, -16777216, 0, Shader.TileMode.CLAMP));
+                canvas.drawRect(Math.max(f4, (e.e - M2) - M), e.c, f5, e.d, paint);
+                f8 = f5;
+            } else {
+                float f11 = e.e + M2;
+                paint.setShader(new LinearGradient(f11, 0.0f, f11 + M, 0.0f, -16777216, 0, Shader.TileMode.CLAMP));
+                f8 = f5;
+                canvas.drawRect(f4, e.c, Math.min(f8, e.e + M2 + M), e.d, paint);
+            }
+            canvas.restore();
+            f9 = e.d;
         } else {
-            ?? tLMethod3 = new TLMethod();
-            tLMethod3.peer = mk7.w1(i2).n1(j);
-            n = n();
-            tLMethod3.offset_id = n;
-            tLMethod3.limit = i;
-            kdeVar = tLMethod3;
+            f8 = f5;
         }
-        StringBuilder sb = new StringBuilder("StoriesList ");
-        sb.append((int) b);
-        sb.append("{");
-        sb.append(j);
-        y69.r("} load", sb);
-        this.u = true;
-        this.A = ConnectionsManager.getInstance(i2).sendRequest(kdeVar, new j32(this, n, (byte) 8));
-        return true;
-    }
-
-    public boolean r(int i) {
-        Integer valueOf = Integer.valueOf(i);
-        HashSet hashSet = this.m;
-        if (hashSet.contains(valueOf)) {
-            return false;
-        }
-        hashSet.add(Integer.valueOf(i));
-        x();
-        ?? tLMethod = new TLMethod();
-        tLMethod.id = new ArrayList<>();
-        int i2 = this.c;
-        tLMethod.peer = mk7.w1(i2).n1(this.d);
-        tLMethod.id.add(Integer.valueOf(i));
-        ConnectionsManager.getInstance(i2).sendRequest(tLMethod, new bg1((byte) 2));
-        ex7.f(i2).k(ex7.O5, new Object[0]);
-        return true;
-    }
-
-    public void s() {
-        if (!this.t && !this.u && !this.w) {
-            this.t = true;
-            cn7 c0 = cn7.c0(this.c);
-            c0.a.b(new nfb(this, c0, (byte) 0));
+        float f12 = f9;
+        if (f12 < height) {
+            c(canvas, f, f2, f3, f4, f8, f12, height, f6, f7);
         }
     }
 
-    public final void t(dc7 dc7Var, boolean z) {
-        AbstractSet abstractSet;
-        if (dc7Var == null) {
-            return;
-        }
-        this.j.put(Integer.valueOf(dc7Var.j1()), dc7Var);
-        if (z) {
-            abstractSet = this.k;
-        } else {
-            abstractSet = this.l;
-        }
-        abstractSet.add(Integer.valueOf(dc7Var.j1()));
-        long b = b(dc7Var);
-        Long valueOf = Long.valueOf(b);
-        HashMap hashMap = this.h;
-        TreeSet treeSet = (TreeSet) hashMap.get(valueOf);
-        if (treeSet == null) {
-            Long valueOf2 = Long.valueOf(b);
-            TreeSet treeSet2 = new TreeSet(Comparator$CC.reverseOrder());
-            hashMap.put(valueOf2, treeSet2);
-            treeSet = treeSet2;
-        }
-        treeSet.add(Integer.valueOf(dc7Var.j1()));
-    }
-
-    public final void u(int i, boolean z) {
-        dc7 dc7Var = (dc7) this.j.remove(Integer.valueOf(i));
-        if (z) {
-            this.k.remove(Integer.valueOf(i));
-        }
-        this.l.remove(Integer.valueOf(i));
-        this.g.remove(Integer.valueOf(i));
-        if (dc7Var != null) {
-            long b = b(dc7Var);
-            Long valueOf = Long.valueOf(b);
-            HashMap hashMap = this.h;
-            Collection collection = (Collection) hashMap.get(valueOf);
-            if (collection != null) {
-                collection.remove(Integer.valueOf(i));
-                if (collection.isEmpty()) {
-                    hashMap.remove(Long.valueOf(b));
+    public final nfb e(float f, float f2, float f3) {
+        boolean z;
+        float f4;
+        int i;
+        int i2;
+        float f5;
+        float f6 = 4.0f;
+        nfb nfbVar = this.R;
+        nfbVar.a = f2 - pm.M(4.0f);
+        int i3 = 0;
+        nfbVar.b = false;
+        if (this.r != null && this.u != null) {
+            float a = this.x.a();
+            if (a > 0.0f) {
+                int floor = (int) Math.floor(a);
+                float f7 = a - floor;
+                int lineCount = this.r.getLineCount();
+                if (floor >= lineCount) {
+                    floor = lineCount - 1;
+                    f7 = 1.0f;
+                }
+                float lineTop = f2 + this.r.getLineTop(floor);
+                float lineBottom = f2 + this.r.getLineBottom(floor);
+                if (this.r.getParagraphDirection(floor) == -1) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                nfbVar.f = z;
+                int lineCount2 = this.u.getLineCount();
+                int i4 = 0;
+                while (true) {
+                    if (i4 >= lineCount2) {
+                        break;
+                    }
+                    int i5 = this.v;
+                    if (i5 >= 0 && i4 >= i5) {
+                        f4 = f3;
+                    } else {
+                        f4 = 0.0f;
+                    }
+                    float f8 = f2 + f4;
+                    float lineTop2 = this.u.getLineTop(i4) + f8;
+                    if (i4 == 0) {
+                        i = pm.M(f6);
+                    } else {
+                        i = i3;
+                    }
+                    float f9 = lineTop2 - i;
+                    float lineBottom2 = this.u.getLineBottom(i4) + f8;
+                    float f10 = f6;
+                    if (i4 == lineCount2 - 1) {
+                        i2 = pm.M(f10);
+                    } else {
+                        i2 = i3;
+                    }
+                    float f11 = lineBottom2 + i2;
+                    float lineBottom3 = ((this.u.getLineBottom(i4) + this.u.getLineTop(i4)) / 2.0f) + f8;
+                    if (lineBottom3 < lineTop) {
+                        nfbVar.a = f11;
+                        i4++;
+                        f6 = f10;
+                        i3 = 0;
+                    } else if (lineBottom3 < lineBottom && f7 > 0.0f) {
+                        nfbVar.b = true;
+                        nfbVar.c = f9;
+                        nfbVar.d = f11;
+                        boolean z2 = nfbVar.f;
+                        float f12 = this.l;
+                        if (z2) {
+                            f5 = of4.A(1.0f, f7, f12, f);
+                        } else {
+                            f5 = (f12 * f7) + f;
+                        }
+                        nfbVar.e = f5;
+                    }
                 }
             }
         }
+        return nfbVar;
     }
 
-    public final void w() {
-        HashMap hashMap = B;
-        if (hashMap != null) {
-            hashMap.remove(Integer.valueOf(Objects.hash(Integer.valueOf(this.c), Integer.valueOf(this.e), Long.valueOf(this.d), Integer.valueOf(this.f))));
+    public final boolean f() {
+        if ((this.z || this.u == null) && !this.c.g() && !this.w.b() && !this.x.b() && !this.B.b() && i() >= this.q.length()) {
+            ArrayList arrayList = this.s;
+            if (!arrayList.isEmpty() && ((ofb) c50.g(1, arrayList)).b == null) {
+                return true;
+            }
+            return false;
         }
+        return false;
     }
 
-    public void x() {
-        if (this.z) {
+    public final void g() {
+        this.J = null;
+        if (this.t != null && this.l > 0) {
+            TextPaint textPaint = this.b;
+            TextPaint textPaint2 = this.h;
+            textPaint2.set(textPaint);
+            StaticLayout h = h(this.t, textPaint2, this.l, this.m, this.n, this.o, this.p ? 1 : 0);
+            this.u = h;
+            this.D = pn.update(0, this.a, this.D, h);
             return;
         }
-        this.z = true;
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList(this.g);
-        c(arrayList, true, true);
-        cn7 c0 = cn7.c0(this.c);
-        c0.a.b(new p1b(this, arrayList, c0, arrayList2, (byte) 12));
+        this.u = null;
     }
 
-    public final dc7 y(TL_stories.StoryItem storyItem) {
-        storyItem.dialogId = this.d;
-        storyItem.messageId = storyItem.id;
-        dc7 dc7Var = new dc7(this.c, storyItem);
-        dc7Var.s0(false);
-        return dc7Var;
+    public final int i() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pfb.i():int");
     }
 
-    public final void z(int i) {
-        o1b o1bVar;
-        Integer valueOf = Integer.valueOf(i);
-        ArrayList arrayList = this.b;
-        arrayList.remove(valueOf);
-        if (arrayList.isEmpty() && (o1bVar = this.x) != null) {
-            nm.r(o1bVar);
-            nm.i3(o1bVar, 300000L);
+    public final void j(java.lang.CharSequence r18, int r19, java.lang.CharSequence r20, int r21, boolean r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pfb.j(java.lang.CharSequence, int, java.lang.CharSequence, int, boolean):void");
+    }
+
+    public final void k(int i) {
+        int max = Math.max(1, i);
+        if (this.l == max) {
+            return;
         }
+        this.l = max;
+        boolean z = false;
+        this.Q = false;
+        this.A = 0.0f;
+        this.v = -1;
+        this.w.c(false, 0.0f);
+        StaticLayout h = h(this.q, this.b, this.l, this.m, this.n, this.o, 0);
+        this.r = h;
+        this.C = pn.update(0, this.a, this.C, h);
+        this.c.m(this.r, false);
+        g();
+        l(false);
+        if (this.u != null && !this.z) {
+            z = true;
+        }
+        this.j.g(z, true);
+    }
+
+    public final void l(boolean r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pfb.l(boolean):void");
     }
 }

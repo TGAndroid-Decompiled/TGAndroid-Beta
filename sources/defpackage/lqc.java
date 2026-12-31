@@ -1,94 +1,70 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnum;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public abstract class lqc extends TLObject {
-    public static lqc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
+import org.telegram.tgnet.TLParseException;
+public enum lqc implements TLEnum {
+    profileTabFiles(-1422681088),
+    profileTabGifs(-1564412267),
+    profileTabGifts(1296815210),
+    profileTabLinks(-748329831),
+    profileTabMedia(1925597525),
+    profileTabMusic(-1624780178),
+    profileTabPosts(-1181952362),
+    profileTabVoice(-461960914);
+    
+    private final int constructor;
+
+    lqc(int i) {
+        this.constructor = i;
+    }
+
+    public static lqc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        lqc lqcVar;
         switch (i) {
-            case -1997373508:
-                tLObject = new TLObject();
+            case -1624780178:
+                lqcVar = profileTabMusic;
                 break;
-            case -1884362354:
-                tLObject = new TLRPC.TL_sendMessageUploadDocumentAction_old();
+            case -1564412267:
+                lqcVar = profileTabGifs;
                 break;
-            case -1845219337:
-                tLObject = new TLRPC.TL_sendMessageUploadVideoAction_old();
+            case -1422681088:
+                lqcVar = profileTabFiles;
                 break;
-            case -1727382502:
-                tLObject = new TLRPC.TL_sendMessageUploadPhotoAction_old();
+            case -1181952362:
+                lqcVar = profileTabPosts;
                 break;
-            case -1584933265:
-                tLObject = new TLObject();
+            case -748329831:
+                lqcVar = profileTabLinks;
                 break;
-            case -1441998364:
-                tLObject = new TLObject();
+            case -461960914:
+                lqcVar = profileTabVoice;
                 break;
-            case -1336228175:
-                tLObject = new TLObject();
+            case 1296815210:
+                lqcVar = profileTabGifts;
                 break;
-            case -1234857938:
-                tLObject = new TLObject();
-                break;
-            case -1150187996:
-                tLObject = new TLRPC.TL_sendMessageUploadRoundAction_layer66();
-                break;
-            case -774682074:
-                tLObject = new TLObject();
-                break;
-            case -718310409:
-                tLObject = new TLObject();
-                break;
-            case -651419003:
-                tLObject = new TLObject();
-                break;
-            case -606432698:
-                tLObject = new TLObject();
-                break;
-            case -580219064:
-                tLObject = new TLObject();
-                break;
-            case -424899985:
-                tLObject = new TLRPC.TL_sendMessageUploadAudioAction_old();
-                break;
-            case -378127636:
-                tLObject = new TLObject();
-                break;
-            case -212740181:
-                tLObject = new TLObject();
-                break;
-            case -67566928:
-                tLObject = new TLObject();
-                break;
-            case -44119819:
-                tLObject = new TLObject();
-                break;
-            case 381645902:
-                tLObject = new TLObject();
-                break;
-            case 393186209:
-                tLObject = new TLObject();
-                break;
-            case 608050278:
-                tLObject = new TLObject();
-                break;
-            case 630664139:
-                tLObject = new TLObject();
-                break;
-            case 909162586:
-                tLObject = new TLObject();
-                break;
-            case 1381386387:
-                tLObject = new TLObject();
-                break;
-            case 1653390447:
-                tLObject = new TLObject();
+            case 1925597525:
+                lqcVar = profileTabMedia;
                 break;
             default:
-                tLObject = null;
+                lqcVar = null;
                 break;
         }
-        return (lqc) TLObject.TLdeserialize("SendMessageAction", tLObject, inputSerializedData, i, z);
+        if (lqcVar == null) {
+            TLParseException.doThrowOrLog(inputSerializedData, "ProfileTab", i, z);
+        }
+        return lqcVar;
+    }
+
+    @Override
+    public final boolean is(TLObject tLObject) {
+        return loa.d(this, tLObject);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

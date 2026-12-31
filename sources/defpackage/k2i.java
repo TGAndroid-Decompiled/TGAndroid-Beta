@@ -1,28 +1,19 @@
 package defpackage;
-public final class k2i {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final eli e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
 
-    public k2i(odf odfVar) {
-        this.a = odfVar.a;
-        this.b = (String) odfVar.b;
-        this.c = (String) odfVar.c;
-        this.d = (String) odfVar.d;
-        this.e = (eli) odfVar.e;
-        this.f = (String) odfVar.f;
-        this.g = (Boolean) odfVar.g;
-        this.h = (Boolean) odfVar.h;
-        this.i = (Boolean) odfVar.i;
-        this.j = (Integer) odfVar.j;
-        this.k = (Integer) odfVar.k;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class k2i {
+    public static Parcelable a(Parcelable parcelable, Parcelable.Creator creator) {
+        if (parcelable == null) {
+            return null;
+        }
+        Parcel obtain = Parcel.obtain();
+        try {
+            parcelable.writeToParcel(obtain, 0);
+            obtain.setDataPosition(0);
+            return (Parcelable) creator.createFromParcel(obtain);
+        } finally {
+            obtain.recycle();
+        }
     }
 }

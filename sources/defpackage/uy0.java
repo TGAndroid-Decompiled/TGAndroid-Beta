@@ -1,49 +1,33 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.res.Configuration;
-import android.graphics.Canvas;
-import android.view.View;
-public final class uy0 extends bz0 {
-    public final dz0 L;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import org.telegram.ui.ActionBar.e;
+public abstract class uy0 extends sz0 {
+    public final LinearLayout R1;
+    public FrameLayout S1;
+    public k61 T1;
 
-    public uy0(dz0 dz0Var, Context context) {
-        super(dz0Var, context);
-        this.L = dz0Var;
+    public uy0(Context context, wue wueVar) {
+        super(context, (e) null, false, false, wueVar);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.R1 = linearLayout;
+        linearLayout.setOrientation(1);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        this.L.S(canvas);
+    public final qb9 B0(rb9 rb9Var) {
+        return new xc(this, (byte) 1);
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        try {
-            return super.drawChild(canvas, view, j);
-        } catch (Exception e) {
-            ug4.g(e, true);
-            return true;
-        }
+    public final CharSequence E0() {
+        return null;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        setTag(2131296353, new tz(this, (byte) 3));
-    }
-
-    @Override
-    public final void onConfigurationChanged(Configuration configuration) {
-        dz0 dz0Var = this.L;
-        dz0Var.f = null;
-        dz0Var.c.requestApplyInsets();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        setTag(2131296353, null);
+    public final void setTitle(CharSequence charSequence) {
+        this.n1.setTitle(charSequence);
     }
 }

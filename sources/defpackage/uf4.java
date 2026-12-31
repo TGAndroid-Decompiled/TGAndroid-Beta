@@ -1,32 +1,22 @@
 package defpackage;
-public final class uf4 implements Runnable {
-    public final byte a;
-    public final zf4 b;
+public final class uf4 extends ix2 {
+    public vf4 a;
+    public Object b;
+    public Object c;
+    public gg4 d;
+    public Object e;
+    public final vf4 f;
+    public int h;
 
-    public uf4(zf4 zf4Var, byte b) {
-        this.a = b;
-        this.b = zf4Var;
+    public uf4(vf4 vf4Var, ix2 ix2Var) {
+        super(ix2Var);
+        this.f = vf4Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        zf4 zf4Var = this.b;
-        switch (b) {
-            case 0:
-                Runnable runnable = zf4Var.m;
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-            default:
-                Runnable runnable2 = zf4Var.m;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    return;
-                }
-                return;
-        }
+    public final Object invokeSuspend(Object obj) {
+        this.e = obj;
+        this.h |= Integer.MIN_VALUE;
+        return this.f.b(null, this);
     }
 }

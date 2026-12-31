@@ -1,17 +1,19 @@
 package defpackage;
-public final class r1i implements s08 {
-    public static final r1i a = new Object();
 
-    static {
-        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
+import java.io.Serializable;
+import java.util.Arrays;
+public abstract class r1i {
+    public static final Object a(in7 in7Var, hp8 hp8Var, Serializable serializable) {
+        in7Var.getClass();
+        hp8Var.getClass();
+        Object obj = in7Var.a.get(hp8Var);
+        if (obj instanceof byte[]) {
+            byte[] bArr = (byte[]) obj;
+            obj = Arrays.copyOf(bArr, bArr.length);
         }
-        throw new ClassCastException();
+        if (obj == null) {
+            return serializable;
+        }
+        return obj;
     }
 }

@@ -1,17 +1,18 @@
 package defpackage;
-public final class u2h implements s08 {
-    public static final u2h a = new Object();
 
-    static {
-        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)), 4)));
+import android.util.Base64;
+public abstract class u2h {
+    public static byte[] a(String str) {
+        if (str == null) {
+            return null;
+        }
+        return Base64.decode(str, 11);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
+    public static String b(byte[] bArr) {
+        if (bArr == null) {
+            return null;
         }
-        throw new ClassCastException();
+        return Base64.encodeToString(bArr, 11);
     }
 }

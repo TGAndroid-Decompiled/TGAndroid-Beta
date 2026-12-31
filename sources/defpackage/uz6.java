@@ -1,12 +1,16 @@
 package defpackage;
-public final class uz6 {
-    public String a;
-    public long b;
-    public boolean c;
-    public float d = 0.0f;
-    public float e = 1.0f;
+public final class uz6 implements Runnable {
+    public final byte a;
+    public final vz6 b;
 
-    public final String toString() {
-        return "@" + this.a + "\n0\n0\n" + this.b + "\n" + (this.c ? 1 : 0) + ";" + this.d + ";" + this.e + "\n0";
+    public uz6(vz6 vz6Var, byte b) {
+        this.a = b;
+        this.b = vz6Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        this.b.b();
     }
 }

@@ -1,11 +1,15 @@
 package defpackage;
 
-import android.app.Activity;
-public final class et1 extends w2f {
-    public final yv1 H;
+import org.telegram.tgnet.TLRPC;
+public final class et1 extends ei8 {
+    public final wu1 a;
 
-    public et1(yv1 yv1Var, Activity activity, yv1 yv1Var2, ule uleVar) {
-        super(yv1Var2, uleVar, activity);
-        this.H = yv1Var;
+    public et1(wu1 wu1Var) {
+        this.a = wu1Var;
+    }
+
+    @Override
+    public final li8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.a.m7(z77Var, fileLocation, i, z, false);
     }
 }

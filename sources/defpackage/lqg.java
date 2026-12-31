@@ -1,5 +1,18 @@
 package defpackage;
-public abstract class lqg {
-    public static final clh a = new clh("id");
-    public static final clh b = new clh("type");
+
+import com.google.android.gms.common.api.Status;
+public final class lqg implements qi9 {
+    public final byte a;
+    public final Status b;
+
+    public lqg(Status status, byte b) {
+        this.a = b;
+        this.b = status;
+    }
+
+    @Override
+    public final Status a() {
+        byte b = this.a;
+        return this.b;
+    }
 }

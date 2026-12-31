@@ -1,23 +1,17 @@
 package defpackage;
+public final class ssg implements lw7 {
+    public static final ssg a = new Object();
 
-import j$.util.DesugarCollections;
-import java.util.List;
-public abstract class ssg {
-    public static final vtg a = new Object();
-    public static final wtg b = new Object();
-
-    public void a(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) s5h.l(j, obj);
-        if (list instanceof osg) {
-            unmodifiableList = ((osg) list).j();
-        } else if (vtg.c.isAssignableFrom(list.getClass())) {
-            return;
-        } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
-        }
-        s5h.d(j, obj, unmodifiableList);
+    static {
+        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
-    public abstract void b(vog vogVar, vog vogVar2, long j);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

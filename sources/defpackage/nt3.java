@@ -1,15 +1,12 @@
 package defpackage;
-public final class nt3 {
-    public final String a;
-    public final String b;
-    public final int c;
-    public final int d;
-    public int e;
+public interface nt3 {
+    void H(int i, k37 k37Var, ojh ojhVar);
 
-    public nt3(int i, int i2, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = i2;
-    }
+    void J(int i, k37 k37Var);
+
+    void a(int i, k37 k37Var, Exception exc);
+
+    void n(int i, k37 k37Var, int i2);
+
+    void y(int i, k37 k37Var);
 }

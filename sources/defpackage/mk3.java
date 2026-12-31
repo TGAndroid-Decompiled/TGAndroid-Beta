@@ -1,97 +1,84 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.MotionEvent;
 import android.view.View;
-import java.util.ArrayList;
-public final class mk3 implements View.OnLongClickListener {
+import android.widget.ScrollView;
+public final class mk3 extends ScrollView {
     public final byte a;
-    public final an3 b;
 
-    public mk3(an3 an3Var, byte b) {
+    public mk3(Context context, byte b) {
+        super(context);
         this.a = b;
-        this.b = an3Var;
     }
 
     @Override
-    public final boolean onLongClick(View view) {
-        boolean z;
-        boolean z2;
-        int i;
-        int i2;
-        byte b = this.a;
-        an3 an3Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = an3Var.N2;
-                if (an3Var.getParentActivity() == null) {
-                    return false;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 4:
+                if (motionEvent.getActionMasked() == 0 && getParent() != null && (canScrollVertically(1) || canScrollVertically(-1))) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
                 }
-                boolean z3 = !arrayList.isEmpty();
-                boolean z4 = true;
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    long longValue = ((Long) arrayList.get(i3)).longValue();
-                    if (z3 && longValue != an3Var.getUserConfig().e()) {
-                        z3 = false;
-                    }
-                    if (gj3.B(longValue)) {
-                        z4 = false;
-                    }
-                    bxb O0 = an3Var.getMessagesController().O0(Long.valueOf(-longValue));
-                    if (O0 != null && !qe2.B(O0)) {
-                        z4 = false;
-                    }
-                }
-                if (an3Var.G3() && an3Var.N2()) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (z) {
-                    ArrayList arrayList2 = an3Var.I2;
-                    int size = arrayList2.size();
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 < size) {
-                            Object obj = arrayList2.get(i4);
-                            i4++;
-                            if (((bw6) obj).b()) {
-                                z = false;
-                            }
-                        }
-                    }
-                }
-                ArrayList arrayList3 = an3Var.I2;
-                if (arrayList3 != null && arrayList3.size() > 1) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                h16 K = h16.K(an3Var, view);
-                if (z2) {
-                    i = 2131745158;
-                } else {
-                    i = 2131745159;
-                }
-                K.l(2131232374, fj6.M0(i, null), new ck3(an3Var, (byte) 22), z);
-                K.b(2131231518, fj6.M0(2131745106, null), new ck3(an3Var, (byte) 23), false);
-                if (z3) {
-                    i2 = 2131745037;
-                } else {
-                    i2 = 2131745388;
-                }
-                K.l(2131232092, fj6.M0(i2, null), new s9f(an3Var, z3, (byte) 15), z4);
-                K.c0();
-                return true;
-            case 1:
-                an3 an3Var2 = this.b;
-                an3Var2.S4(an3Var2.N2, 104, true, true, null);
-                return true;
-            case 2:
-                an3Var.M4(view);
-                return true;
+                return super.dispatchTouchEvent(motionEvent);
             default:
-                an3Var.getContactsController().B();
-                an3Var.n5();
-                return true;
+                return super.dispatchTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) Math.min(View.MeasureSpec.getSize(i2), Math.min(pm.q.y * 0.35f, pm.M(400.0f))), View.MeasureSpec.getMode(i2)));
+                return;
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), pm.M(320.0f)), Integer.MIN_VALUE));
+                return;
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), pm.M(360.0f)), Integer.MIN_VALUE));
+                return;
+            case 3:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(pm.M(260.0f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                return;
+            case 4:
+            case 5:
+            default:
+                super.onMeasure(i, i2);
+                return;
+            case 6:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(pm.M(260.0f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                return;
+            case 7:
+                int M = (int) (pm.M(48.0f) * 6.5f);
+                if (View.MeasureSpec.getMode(i2) != 0) {
+                    M = Math.min(M, View.MeasureSpec.getSize(i2));
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE));
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
+        switch (this.a) {
+            case 5:
+                return false;
+            default:
+                return super.onRequestFocusInDescendants(i, rect);
+        }
+    }
+
+    @Override
+    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
+        switch (this.a) {
+            case 5:
+                rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
+                rect.top = pm.M(20.0f) + rect.top;
+                rect.bottom = pm.M(50.0f) + rect.bottom;
+                return super.requestChildRectangleOnScreen(view, rect, z);
+            default:
+                return super.requestChildRectangleOnScreen(view, rect, z);
         }
     }
 }

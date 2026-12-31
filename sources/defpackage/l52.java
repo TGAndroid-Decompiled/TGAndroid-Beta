@@ -1,173 +1,58 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import java.nio.charset.StandardCharsets;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class l52 extends EditTextBoldCursor {
-    public final byte Q1 = 2;
-    public final rm R1;
-    public int S1;
-    public final uo T1;
-    public final ax7 U1;
+import android.widget.FrameLayout;
+import java.io.File;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.messenger.camera.CameraSessionWrapper;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.Components.ShutterButton;
+public final class l52 implements gna {
+    public File a;
+    public boolean b;
+    public final wue c;
+    public final FrameLayout d;
+    public final ChatAttachAlertPhotoLayout e;
 
-    public l52(gvf gvfVar, Activity activity) {
-        super(activity);
-        this.U1 = gvfVar;
-        this.S1 = 960;
-        this.R1 = new rm(this);
-        uo uoVar = new uo(false, true, true);
-        this.T1 = uoVar;
-        uoVar.n(0.2f, 160L, i63.h);
-        uoVar.w(nm.M(15.33f));
-        uoVar.b = 5;
-        uoVar.setCallback(this);
+    public l52(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, wue wueVar, FrameLayout frameLayout) {
+        this.e = chatAttachAlertPhotoLayout;
+        this.c = wueVar;
+        this.d = frameLayout;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        int i2;
-        int i3;
-        byte b = this.Q1;
-        ax7 ax7Var = this.U1;
-        rm rmVar = this.R1;
-        uo uoVar = this.T1;
-        switch (b) {
-            case 0:
-                super.dispatchDraw(canvas);
-                if (this.S1 <= 0) {
-                    i = yle.j7;
+    public final void a() {
+        x52 x52Var;
+        boolean z;
+        boolean z2;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.e;
+        s12 s12Var = chatAttachAlertPhotoLayout.d;
+        ShutterButton shutterButton = chatAttachAlertPhotoLayout.z0;
+        if (!chatAttachAlertPhotoLayout.H0 && (x52Var = chatAttachAlertPhotoLayout.h0) != null && x52Var.getCameraSession() != null) {
+            if (shutterButton.getState() == hna.b) {
+                chatAttachAlertPhotoLayout.K0();
+                CameraController.getInstance().stopVideoRecording(chatAttachAlertPhotoLayout.h0.getCameraSession(), false);
+                shutterButton.a(hna.a);
+            } else if (!chatAttachAlertPhotoLayout.M0) {
+                loa.v(null, 2131749201, new j41(chatAttachAlertPhotoLayout.h0, this.c), null);
+            } else {
+                e eVar = s12Var.n1;
+                if ((eVar instanceof wu1) && ((wu1) eVar).B()) {
+                    z = true;
                 } else {
-                    i = yle.J5;
+                    z = false;
                 }
-                uoVar.u(rmVar.a(yle.u0(i, ((n52) ax7Var).c), false));
-                int M = nm.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
-                int height = getHeight() + getScrollY();
-                uoVar.setBounds(M - nm.M(48.0f), height - Math.min(nm.M(44.0f), getHeight()), M, height);
-                uoVar.draw(canvas);
-                return;
-            case 1:
-                super.dispatchDraw(canvas);
-                if (this.S1 < 0) {
-                    i2 = yle.j7;
+                File r0 = pm.r0(null, z);
+                boolean isSameTakePictureOrientation = chatAttachAlertPhotoLayout.h0.getCameraSession().isSameTakePictureOrientation();
+                CameraSessionWrapper cameraSession = chatAttachAlertPhotoLayout.h0.getCameraSession();
+                if (!(s12Var.n1 instanceof wu1) && s12Var.c2 != 2) {
+                    z2 = false;
                 } else {
-                    i2 = yle.J5;
+                    z2 = true;
                 }
-                uoVar.u(rmVar.a(yle.u0(i2, ((kk6) ax7Var).getResourceProvider()), false));
-                uoVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-                uoVar.draw(canvas);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                if (this.S1 <= 0) {
-                    i3 = yle.j7;
-                } else {
-                    i3 = yle.J5;
-                }
-                uoVar.u(rmVar.a(yle.u0(i3, ((gvf) ax7Var).getResourceProvider()), false));
-                int M2 = nm.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
-                int height2 = getHeight() + getScrollY();
-                uoVar.setBounds(M2 - nm.M(48.0f), height2 - Math.min(nm.M(44.0f), getHeight()), M2, height2);
-                uoVar.draw(canvas);
-                return;
+                cameraSession.setFlipFront(z2);
+                chatAttachAlertPhotoLayout.H0 = CameraController.getInstance().takePicture(r0, false, chatAttachAlertPhotoLayout.h0.getCameraSessionObject(), new j52(this, r0, isSameTakePictureOrientation, (byte) 0));
+                chatAttachAlertPhotoLayout.h0.startTakePictureAnimation(true);
+            }
         }
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.Q1;
-        String str = "";
-        uo uoVar = this.T1;
-        switch (b) {
-            case 0:
-                super.onTextChanged(charSequence, i, i2, i3);
-                if (uoVar != null) {
-                    this.S1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
-                    uoVar.a();
-                    int i4 = this.S1;
-                    if (i4 <= 100) {
-                        str = Integer.toString(i4);
-                    }
-                    uoVar.t(str, isAttachedToWindow(), true);
-                    invalidate();
-                    return;
-                }
-                return;
-            case 1:
-                super.onTextChanged(charSequence, i, i2, i3);
-                if (uoVar != null) {
-                    this.S1 = 96 - charSequence.length();
-                    uoVar.a();
-                    if (this.S1 <= 12) {
-                        str = String.valueOf(this.S1);
-                    }
-                    uoVar.t(str, true, true);
-                    return;
-                }
-                return;
-            default:
-                super.onTextChanged(charSequence, i, i2, i3);
-                if (uoVar != null) {
-                    this.S1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
-                    uoVar.a();
-                    int i5 = this.S1;
-                    if (i5 <= 100) {
-                        str = Integer.toString(i5);
-                    }
-                    uoVar.t(str, isAttachedToWindow(), true);
-                    invalidate();
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        switch (this.Q1) {
-            case 0:
-                if (drawable != this.T1 && !super.verifyDrawable(drawable)) {
-                    return false;
-                }
-                return true;
-            case 1:
-                if (drawable != this.T1 && !super.verifyDrawable(drawable)) {
-                    return false;
-                }
-                return true;
-            default:
-                if (drawable != this.T1 && !super.verifyDrawable(drawable)) {
-                    return false;
-                }
-                return true;
-        }
-    }
-
-    public l52(n52 n52Var, Context context) {
-        super(context);
-        this.U1 = n52Var;
-        this.S1 = 960;
-        this.R1 = new rm(this);
-        uo uoVar = new uo(false, true, true);
-        this.T1 = uoVar;
-        uoVar.n(0.2f, 160L, i63.h);
-        uoVar.w(nm.M(15.33f));
-        uoVar.b = 5;
-        uoVar.setCallback(this);
-    }
-
-    public l52(kk6 kk6Var, Activity activity) {
-        super(activity);
-        this.U1 = kk6Var;
-        this.R1 = new rm(this);
-        uo uoVar = new uo(false, true, true);
-        this.T1 = uoVar;
-        uoVar.n(0.2f, 160L, i63.h);
-        uoVar.w(nm.M(15.33f));
-        uoVar.setCallback(this);
-        uoVar.b = 5;
     }
 }

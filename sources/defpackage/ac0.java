@@ -1,71 +1,57 @@
 package defpackage;
-public final class ac0 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final uc0 d;
-    public final int e;
 
-    public ac0(String str, String str2, String str3, uc0 uc0Var, int i) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = uc0Var;
-        this.e = i;
+import java.util.ArrayList;
+public final class ac0 extends ei6 {
+    public final long a;
+    public final long b;
+    public final w90 c;
+    public final Integer d;
+    public final String e;
+    public final ArrayList f;
+
+    public ac0(long j, long j2, w90 w90Var, Integer num, String str, ArrayList arrayList) {
+        o39 o39Var = o39.a;
+        this.a = j;
+        this.b = j2;
+        this.c = w90Var;
+        this.d = num;
+        this.e = str;
+        this.f = arrayList;
     }
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof ac0) {
-                ac0 ac0Var = (ac0) obj;
-                String str = ac0Var.a;
-                String str2 = this.a;
-                if (str2 == null) {
-                    if (str != null) {
+            if (obj instanceof ei6) {
+                ac0 ac0Var = (ac0) ((ei6) obj);
+                if (this.a == ac0Var.a && this.b == ac0Var.b && this.c.equals(ac0Var.c)) {
+                    Integer num = ac0Var.d;
+                    Integer num2 = this.d;
+                    if (num2 == null) {
+                        if (num != null) {
+                            return false;
+                        }
+                    } else if (!num2.equals(num)) {
                         return false;
                     }
-                } else if (!str2.equals(str)) {
-                    return false;
-                }
-                String str3 = ac0Var.b;
-                String str4 = this.b;
-                if (str4 == null) {
-                    if (str3 != null) {
+                    String str = ac0Var.e;
+                    String str2 = this.e;
+                    if (str2 == null) {
+                        if (str != null) {
+                            return false;
+                        }
+                    } else if (!str2.equals(str)) {
                         return false;
                     }
-                } else if (!str4.equals(str3)) {
-                    return false;
-                }
-                String str5 = ac0Var.c;
-                String str6 = this.c;
-                if (str6 == null) {
-                    if (str5 != null) {
+                    if (this.f.equals(ac0Var.f)) {
+                        Object obj2 = o39.a;
+                        if (obj2.equals(obj2)) {
+                            return true;
+                        }
                         return false;
                     }
-                } else if (!str6.equals(str5)) {
                     return false;
                 }
-                uc0 uc0Var = ac0Var.d;
-                uc0 uc0Var2 = this.d;
-                if (uc0Var2 == null) {
-                    if (uc0Var != null) {
-                        return false;
-                    }
-                } else if (!uc0Var2.equals(uc0Var)) {
-                    return false;
-                }
-                int i = ac0Var.e;
-                int i2 = this.e;
-                if (i2 == 0) {
-                    if (i == 0) {
-                        return true;
-                    }
-                    return false;
-                } else if (nu8.c(i2, i)) {
-                    return true;
-                } else {
-                    return false;
-                }
+                return false;
             }
             return false;
         }
@@ -74,68 +60,25 @@ public final class ac0 {
 
     public final int hashCode() {
         int hashCode;
-        int hashCode2;
-        int hashCode3;
-        int hashCode4;
+        long j = this.a;
+        long j2 = this.b;
+        int hashCode2 = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode()) * 1000003;
         int i = 0;
-        String str = this.a;
-        if (str == null) {
+        Integer num = this.d;
+        if (num == null) {
             hashCode = 0;
         } else {
-            hashCode = str.hashCode();
+            hashCode = num.hashCode();
         }
-        int i2 = (hashCode ^ 1000003) * 1000003;
-        String str2 = this.b;
-        if (str2 == null) {
-            hashCode2 = 0;
-        } else {
-            hashCode2 = str2.hashCode();
+        int i2 = (hashCode2 ^ hashCode) * 1000003;
+        String str = this.e;
+        if (str != null) {
+            i = str.hashCode();
         }
-        int i3 = (i2 ^ hashCode2) * 1000003;
-        String str3 = this.c;
-        if (str3 == null) {
-            hashCode3 = 0;
-        } else {
-            hashCode3 = str3.hashCode();
-        }
-        int i4 = (i3 ^ hashCode3) * 1000003;
-        uc0 uc0Var = this.d;
-        if (uc0Var == null) {
-            hashCode4 = 0;
-        } else {
-            hashCode4 = uc0Var.hashCode();
-        }
-        int i5 = (i4 ^ hashCode4) * 1000003;
-        int i6 = this.e;
-        if (i6 != 0) {
-            i = nu8.F(i6);
-        }
-        return i5 ^ i;
+        return ((((i2 ^ i) * 1000003) ^ this.f.hashCode()) * 1000003) ^ o39.a.hashCode();
     }
 
     public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("InstallationResponse{uri=");
-        sb.append(this.a);
-        sb.append(", fid=");
-        sb.append(this.b);
-        sb.append(", refreshToken=");
-        sb.append(this.c);
-        sb.append(", authToken=");
-        sb.append(this.d);
-        sb.append(", responseCode=");
-        int i = this.e;
-        if (i != 1) {
-            if (i != 2) {
-                str = "null";
-            } else {
-                str = "BAD_CONFIG";
-            }
-        } else {
-            str = "OK";
-        }
-        sb.append(str);
-        sb.append("}");
-        return sb.toString();
+        return "LogRequest{requestTimeMs=" + this.a + ", requestUptimeMs=" + this.b + ", clientInfo=" + this.c + ", logSource=" + this.d + ", logSourceName=" + this.e + ", logEvents=" + this.f + ", qosTier=" + o39.a + "}";
     }
 }

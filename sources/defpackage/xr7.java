@@ -1,14 +1,313 @@
 package defpackage;
-public final class xr7 {
-    public final et4 a;
-    public final int b;
-    public long c;
-    public long d;
-    public int e;
-    public long f;
 
-    public xr7(int i, et4 et4Var) {
-        this.a = et4Var;
-        this.b = i;
+import android.text.TextUtils;
+import java.lang.Character;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class xr7 {
+    public final int a;
+    public final sp7 b;
+    public final HashMap c = new HashMap();
+    public final HashMap d = new HashMap();
+    public final HashSet e = new HashSet();
+    public final HashSet f = new HashSet();
+    public final ArrayList g = new ArrayList();
+    public final HashSet h = new HashSet();
+    public final ArrayList i = new ArrayList();
+    public sr7 j;
+    public int k;
+    public boolean l;
+
+    public xr7(int i, sp7 sp7Var) {
+        this.a = i;
+        this.b = sp7Var;
+        vr7.b(i).c(null);
+    }
+
+    public static String a(fac facVar, String str) {
+        return g(facVar) + "_" + facVar.edit_date + ">" + str;
+    }
+
+    public static boolean d(fac facVar) {
+        if (facVar != null && facVar.id > 0 && !TextUtils.isEmpty(facVar.message)) {
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean f(int i) {
+        if (ir7.e(i).d && gg7.w1(i).J3()) {
+            return true;
+        }
+        return false;
+    }
+
+    public static String g(fac facVar) {
+        return z77.E0(facVar) + "_" + facVar.id;
+    }
+
+    public static String i(String str) {
+        if (str == null) {
+            return "";
+        }
+        String lowerCase = str.toLowerCase();
+        int indexOf = lowerCase.indexOf(45);
+        if (indexOf < 0) {
+            indexOf = lowerCase.indexOf(95);
+        }
+        if (indexOf > 0) {
+            return lowerCase.substring(0, indexOf);
+        }
+        return lowerCase;
+    }
+
+    public static String l(int i) {
+        String str = ir7.e(i).e;
+        if (!TextUtils.isEmpty(str)) {
+            return i(str);
+        }
+        String l = ecf.l();
+        if (l == null) {
+            return "en";
+        }
+        return i(l);
+    }
+
+    public final void b(fac facVar, Runnable runnable) {
+        String g = g(facVar);
+        HashMap hashMap = this.c;
+        if (hashMap.containsKey(g)) {
+            runnable.run();
+            return;
+        }
+        HashMap hashMap2 = this.d;
+        ArrayList arrayList = (ArrayList) hashMap2.get(g);
+        if (arrayList != null) {
+            arrayList.add(runnable);
+            return;
+        }
+        String str = facVar.originalLanguage;
+        if (str != null) {
+            hashMap.put(g, i(str));
+            runnable.run();
+            return;
+        }
+        qv0 qv0Var = new qv0(this, facVar, l(this.a), g, (byte) 13);
+        ArrayList arrayList2 = new ArrayList();
+        arrayList2.add(runnable);
+        hashMap2.put(g, arrayList2);
+        try {
+            t26.b(facVar.message, new qr7(qv0Var), new qr7(qv0Var), false);
+        } catch (Exception unused) {
+            qv0Var.a("");
+        }
+    }
+
+    public final void c() {
+        int length;
+        xr7 xr7Var = this;
+        xr7Var.j = null;
+        int i = 0;
+        xr7Var.k = 0;
+        int i2 = xr7Var.a;
+        String l = l(i2);
+        ArrayList arrayList = xr7Var.i;
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        arrayList.clear();
+        ArrayList arrayList3 = new ArrayList();
+        ArrayList arrayList4 = new ArrayList();
+        int size = arrayList2.size();
+        int i3 = 0;
+        int i4 = 0;
+        while (i4 < size) {
+            Object obj = arrayList2.get(i4);
+            i4++;
+            fac facVar = (fac) obj;
+            String str = facVar.message;
+            if (str == null) {
+                length = 0;
+            } else {
+                length = str.length();
+            }
+            if (!arrayList4.isEmpty() && (arrayList4.size() >= 20 || i3 + length > 32000)) {
+                arrayList3.add(arrayList4);
+                arrayList4 = new ArrayList();
+                i3 = 0;
+            }
+            arrayList4.add(facVar);
+            i3 += length;
+        }
+        if (!arrayList4.isEmpty()) {
+            arrayList3.add(arrayList4);
+        }
+        int size2 = arrayList3.size();
+        int i5 = 0;
+        while (i5 < size2) {
+            int i6 = i5 + 1;
+            ArrayList arrayList5 = (ArrayList) arrayList3.get(i5);
+            tr7 tr7Var = new tr7(l, arrayList5);
+            ?? tLMethod = new TLMethod();
+            tLMethod.posts = new ArrayList<>();
+            int size3 = arrayList5.size();
+            int i7 = i;
+            while (i7 < size3) {
+                Object obj2 = arrayList5.get(i7);
+                i7++;
+                fac facVar2 = (fac) obj2;
+                xr7Var.e.add(a(facVar2, l));
+                ?? tLObject = new TLObject();
+                tLObject.peer = gg7.w1(i2).n1(z77.E0(facVar2));
+                tLObject.msg_id = facVar2.id;
+                tLMethod.posts.add(tLObject);
+                i2 = i2;
+            }
+            tLMethod.to_lang = l;
+            xr7Var.g.add(tr7Var);
+            tr7Var.d = ConnectionsManager.getInstance(i2).sendRequest(tLMethod, new gv0((Object) xr7Var, (Object) tr7Var, (Object) arrayList5, l, (byte) 12));
+            i = 0;
+            xr7Var = this;
+            i5 = i6;
+        }
+    }
+
+    public final boolean e(fac facVar, String str) {
+        if (facVar.translatedText == null || !str.equals(facVar.translatedToLanguage) || TextUtils.isEmpty(facVar.translatedText.text)) {
+            vr7 b = vr7.b(this.a);
+            wr7 wr7Var = (wr7) b.b.get(a(facVar, str));
+            if (wr7Var == null) {
+                return false;
+            }
+            facVar.translatedText = wr7Var.b;
+            facVar.translatedToLanguage = str;
+            if (!TextUtils.isEmpty(wr7Var.a)) {
+                String g = g(facVar);
+                HashMap hashMap = this.c;
+                if (hashMap.get(g) == null) {
+                    hashMap.put(g(facVar), wr7Var.a);
+                }
+            }
+        }
+        return true;
+    }
+
+    public final void h(fac facVar, String str, String str2, String str3) {
+        boolean z;
+        Character.UnicodeScript unicodeScript;
+        String i = i(str3);
+        int i2 = 0;
+        if (i.isEmpty() || "und".equals(i)) {
+            String str4 = facVar.message;
+            int i3 = 0;
+            int i4 = 0;
+            for (int i5 = 0; i5 < str4.length(); i5++) {
+                char charAt = str4.charAt(i5);
+                if (Character.isLetter(charAt)) {
+                    if (Character.UnicodeScript.of(charAt) == Character.UnicodeScript.LATIN) {
+                        i4++;
+                    } else {
+                        i3++;
+                    }
+                }
+            }
+            if (!"ru".equals(str) && !"uk".equals(str) && !"ar".equals(str) && !"fa".equals(str) && !"zh".equals(str) && !"ja".equals(str) && !"ko".equals(str)) {
+                z = true;
+            } else {
+                z = false;
+            }
+            int i6 = i4 + i3;
+            if (i6 >= 8 && (!z ? i4 > i6 * 0.5f : i3 > i6 * 0.5f)) {
+                String str5 = facVar.message;
+                int i7 = 0;
+                int i8 = 0;
+                int i9 = 0;
+                for (int i10 = 0; i10 < str5.length(); i10++) {
+                    char charAt2 = str5.charAt(i10);
+                    if (Character.isLetter(charAt2)) {
+                        Character.UnicodeScript of = Character.UnicodeScript.of(charAt2);
+                        if (of == Character.UnicodeScript.CYRILLIC) {
+                            i7++;
+                        } else if (of != Character.UnicodeScript.ARABIC) {
+                            unicodeScript = Character.UnicodeScript.HAN;
+                            if (of == unicodeScript) {
+                                i9++;
+                            }
+                        } else {
+                            i8++;
+                        }
+                    }
+                }
+                int max = Math.max(i7, Math.max(i8, i9));
+                i = max == 0 ? "?" : max == i7 ? "ru" : max == i8 ? "ar" : "zh";
+            }
+        }
+        this.c.put(str2, i);
+        ArrayList arrayList = (ArrayList) this.d.remove(str2);
+        if (arrayList != null) {
+            int size = arrayList.size();
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                ((Runnable) obj).run();
+            }
+        }
+    }
+
+    public final String j(fac facVar) {
+        String str;
+        if (facVar != null) {
+            String str2 = (String) this.c.get(g(facVar));
+            if (TextUtils.isEmpty(str2) && (str = facVar.originalLanguage) != null) {
+                str2 = i(str);
+            }
+            if (!TextUtils.isEmpty(str2)) {
+                return str2;
+            }
+        }
+        return null;
+    }
+
+    public final int k(fac facVar) {
+        HashSet g;
+        if (d(facVar)) {
+            int i = this.a;
+            if (f(i)) {
+                String l = l(i);
+                String g2 = g(facVar);
+                boolean e = e(facVar, l);
+                HashMap hashMap = this.c;
+                String str = (String) hashMap.get(g2);
+                if (TextUtils.isEmpty(str) || (g = ir7.g(i)) == null || !g.contains(str)) {
+                    if (e) {
+                        if (this.h.contains(g2)) {
+                            return 3;
+                        }
+                        return 2;
+                    }
+                    String str2 = (String) hashMap.get(g2);
+                    if (str2 != null && m(str2, l) && !this.f.contains(a(facVar, l)) && !this.l) {
+                        return 1;
+                    }
+                    return 0;
+                }
+                return 0;
+            }
+            return 0;
+        }
+        return 0;
+    }
+
+    public final boolean m(String str, String str2) {
+        if (str != null && !str.isEmpty() && !"und".equals(str) && !str.equals(str2)) {
+            HashSet g = ir7.g(this.a);
+            if (g == null || !g.contains(str)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 }

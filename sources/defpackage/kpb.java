@@ -1,25 +1,23 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public interface kpb {
-    boolean a();
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class kpb extends tnb {
+    public fac message;
 
-    void c(TextWatcher textWatcher);
+    @Override
+    public final String getName() {
+        return "channelAdminLogEventActionStopPoll";
+    }
 
-    EditTextBoldCursor getEditField();
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.message = fac.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
 
-    float getEditFieldBottomOffset();
-
-    Editable getEditText();
-
-    CharSequence getFieldText();
-
-    e getParentFragment();
-
-    int getVisibility();
-
-    void setFieldText(CharSequence charSequence);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1895328189);
+        this.message.serializeToStream(outputSerializedData);
+    }
 }

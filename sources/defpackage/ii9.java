@@ -1,3 +1,3 @@
 package defpackage;
-public final class ii9 extends Exception {
+public abstract class ii9 extends w45 {
 }

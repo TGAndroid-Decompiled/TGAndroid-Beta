@@ -1,59 +1,87 @@
 package defpackage;
 
-import java.io.File;
-import java.util.Comparator;
-public final class m42 implements Comparator {
-    public final byte a;
-    public final c52 b;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.a;
+public final class m42 implements o7, in5, kn5, te, hi0 {
+    public final x42 a;
 
-    public m42(c52 c52Var, byte b) {
-        this.a = b;
-        this.b = c52Var;
+    public m42(x42 x42Var) {
+        this.a = x42Var;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        byte b = this.a;
-        c52 c52Var = this.b;
-        v42 v42Var = (v42) obj;
-        v42 v42Var2 = (v42) obj2;
-        switch (b) {
-            case 0:
-                File file = v42Var.f;
-                if (file != null) {
-                    if (v42Var2.f == null) {
-                        return 1;
-                    }
-                    boolean isDirectory = file.isDirectory();
-                    if (isDirectory != v42Var2.f.isDirectory()) {
-                        if (!isDirectory) {
-                            return 1;
-                        }
-                    } else if (!isDirectory && !c52Var.t0) {
-                        int i = (v42Var.f.lastModified() > v42Var2.f.lastModified() ? 1 : (v42Var.f.lastModified() == v42Var2.f.lastModified() ? 0 : -1));
-                        if (i == 0) {
-                            return 0;
-                        }
-                        if (i <= 0) {
-                            return 1;
-                        }
-                    } else {
-                        return v42Var.f.getName().compareToIgnoreCase(v42Var2.f.getName());
-                    }
-                }
-                return -1;
-            default:
-                if (c52Var.t0) {
-                    return v42Var.f.getName().compareToIgnoreCase(v42Var2.f.getName());
-                }
-                int i2 = (v42Var.f.lastModified() > v42Var2.f.lastModified() ? 1 : (v42Var.f.lastModified() == v42Var2.f.lastModified() ? 0 : -1));
-                if (i2 == 0) {
-                    return 0;
-                }
-                if (i2 <= 0) {
-                    return 1;
-                }
-                return -1;
+    public final boolean a(MotionEvent motionEvent, s55 s55Var) {
+        MotionEvent motionEvent2;
+        x42 x42Var = this.a;
+        if (x42Var.e0 != 0.0f) {
+            motionEvent = MotionEvent.obtain(motionEvent);
+            motionEvent.offsetLocation(0.0f, (-x42Var.e0) / 2.0f);
+            motionEvent2 = motionEvent;
+        } else {
+            motionEvent2 = null;
         }
+        boolean booleanValue = s55Var.a(motionEvent).booleanValue();
+        if (motionEvent2 != null) {
+            motionEvent2.recycle();
+        }
+        return booleanValue;
+    }
+
+    @Override
+    public final void b() {
+        x42 x42Var = this.a;
+        x42Var.z0 = false;
+        x42Var.x0();
+    }
+
+    @Override
+    public final void c(int i) {
+        View childAt;
+        rc9 W;
+        int M;
+        x42 x42Var = this.a;
+        pv pvVar = x42Var.j0;
+        x42Var.r0();
+        if (i == 1 && !x42Var.f0 && pvVar.getChildCount() > 0 && (childAt = pvVar.getChildAt(0)) != null) {
+            View I = pvVar.I(childAt);
+            if (I == null) {
+                W = null;
+            } else {
+                W = pvVar.W(I);
+            }
+            if (W != null && W.b() == 0) {
+                if (x42Var.J0 == 0) {
+                    M = 0;
+                } else {
+                    M = pm.M(66.0f);
+                }
+                int top = childAt.getTop();
+                if (top < (-M)) {
+                    wz4 d = x42Var.b0.d();
+                    x42Var.d0 = ((wii) a.j()).newCameraUpdateLatLngZoom((jn5) d.b, d.a);
+                    pvVar.C0(0, top + M, null);
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void l(int i) {
+        p55 p55Var = this.a.b0;
+        if (p55Var != null) {
+            if (i == 2) {
+                p55Var.j(0);
+            } else if (i == 3) {
+                p55Var.j(1);
+            } else if (i == 4) {
+                p55Var.j(2);
+            }
+        }
+    }
+
+    @Override
+    public final void q(bf bfVar, int i) {
+        this.a.p0();
     }
 }

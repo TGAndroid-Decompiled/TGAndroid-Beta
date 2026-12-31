@@ -1,39 +1,45 @@
 package defpackage;
-public enum iue extends wue {
-    public iue() {
-        super("AfterDoctypePublicIdentifier", 58);
+
+import android.graphics.Bitmap;
+import android.graphics.Matrix;
+import android.view.View;
+import java.util.ArrayList;
+public final class iue {
+    public final View a;
+    public final ArrayList b;
+    public final Runnable c;
+    public Runnable d;
+    public final Bitmap e;
+    public final Matrix f;
+    public float g;
+
+    public iue(View view, Runnable runnable) {
+        this.g = 1.0f;
+        this.a = view;
+        this.b = null;
+        this.c = null;
+        this.d = runnable;
+        this.e = null;
+        this.f = null;
     }
 
-    @Override
-    public final void c(gse gseVar, yl1 yl1Var) {
-        char d = yl1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    rse rseVar = wue.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            gseVar.m(this);
-                            gseVar.c = wue.G0;
-                            return;
-                        }
-                        gseVar.l(this);
-                        gseVar.j();
-                        gseVar.c = rseVar;
-                        return;
-                    }
-                    gseVar.j();
-                    gseVar.c = rseVar;
-                    return;
-                }
-                gseVar.m(this);
-                gseVar.c = wue.E0;
-                return;
-            }
-            gseVar.m(this);
-            gseVar.c = wue.D0;
-            return;
-        }
-        gseVar.c = wue.A0;
+    public iue(ArrayList arrayList, qo1 qo1Var) {
+        this.g = 1.0f;
+        this.a = null;
+        this.b = arrayList;
+        this.c = null;
+        this.d = qo1Var;
+        this.e = null;
+        this.f = null;
+    }
+
+    public iue(Matrix matrix, Bitmap bitmap, Runnable runnable, Runnable runnable2) {
+        this.g = 1.0f;
+        this.a = null;
+        this.b = null;
+        this.c = runnable;
+        this.d = runnable2;
+        this.f = matrix;
+        this.e = bitmap;
     }
 }

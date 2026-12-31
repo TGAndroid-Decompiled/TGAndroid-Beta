@@ -1,28 +1,29 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class xnd extends TLMethod {
-    public String format;
-    public nbc theme;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Theme.TLdeserialize(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class xnd extends TLObject {
+    public int count;
+    public ArrayList<szc> sets;
 
     @Override
     public final String getName() {
-        return "account.getTheme";
+        return "messages.myStickers";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.count = inputSerializedData.readInt32(z);
+        this.sets = Vector.deserialize(inputSerializedData, new mid((byte) 11), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(978872812);
-        outputSerializedData.writeString(this.format);
-        this.theme.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-83926371);
+        outputSerializedData.writeInt32(this.count);
+        Vector.serialize(outputSerializedData, this.sets);
     }
 }

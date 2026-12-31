@@ -1,13 +1,4 @@
 package defpackage;
-public final class xu4 implements gv4 {
-    public final au4 a;
-
-    public xu4(au4 au4Var) {
-        this.a = au4Var;
-    }
-
-    @Override
-    public final void a() {
-        this.a.getClass();
-    }
+public interface xu4 extends wu4 {
+    Object a(Object obj, Object obj2, Object obj3);
 }

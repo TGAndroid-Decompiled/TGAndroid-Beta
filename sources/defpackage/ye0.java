@@ -1,15 +1,11 @@
 package defpackage;
-public final class ye0 extends xy2 {
-    public Object[] a;
+public final class ye0 {
+    public Class a;
     public int b;
-    public int c;
-    public Object d;
-    public int e;
-
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.e |= Integer.MIN_VALUE;
-        return qug.c(null, this);
-    }
+    public iqb c;
+    public s8d d;
+    public fyb e;
+    public long f;
+    public int g;
+    public int h;
 }

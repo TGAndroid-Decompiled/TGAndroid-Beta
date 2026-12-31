@@ -1,36 +1,32 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public abstract class juc extends TLObject {
-    public TLRPC.Document cover;
-    public ArrayList<TLRPC.Document> covers = new ArrayList<>();
-    public TLRPC.StickerSet set;
+import org.telegram.tgnet.OutputSerializedData;
+public final class juc extends huc {
+    public byte[] data_hash;
+    public String field;
+    public String text;
+    public suc type;
 
-    public static juc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tL_stickerSetFullCovered_layer146;
-        switch (i) {
-            case 451763941:
-                tL_stickerSetFullCovered_layer146 = new TLRPC.TL_stickerSetFullCovered_layer146();
-                break;
-            case 872932635:
-                tL_stickerSetFullCovered_layer146 = new juc();
-                break;
-            case 1087454222:
-                tL_stickerSetFullCovered_layer146 = new luc();
-                break;
-            case 1678812626:
-                tL_stickerSetFullCovered_layer146 = new juc();
-                break;
-            case 2008112412:
-                tL_stickerSetFullCovered_layer146 = new juc();
-                break;
-            default:
-                tL_stickerSetFullCovered_layer146 = null;
-                break;
-        }
-        return (juc) TLObject.TLdeserialize("StickerSetCovered", tL_stickerSetFullCovered_layer146, inputSerializedData, i, z);
+    @Override
+    public final String getName() {
+        return "secureValueErrorData";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.type = suc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.data_hash = inputSerializedData.readByteArray(z);
+        this.field = inputSerializedData.readString(z);
+        this.text = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-391902247);
+        this.type.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByteArray(this.data_hash);
+        outputSerializedData.writeString(this.field);
+        outputSerializedData.writeString(this.text);
     }
 }

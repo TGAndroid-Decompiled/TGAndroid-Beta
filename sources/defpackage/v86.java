@@ -1,16 +1,10 @@
 package defpackage;
+public interface v86 {
+    void a();
 
-import j$.util.function.Consumer$CC;
-import java.util.function.Consumer;
-import org.telegram.ui.LaunchActivity;
-public final class v86 implements Consumer {
-    @Override
-    public final void accept(Object obj) {
-        ((Boolean) obj).getClass();
-        String str = LaunchActivity.I1;
-    }
+    void i();
 
-    public final Consumer andThen(Consumer consumer) {
-        return Consumer$CC.$default$andThen(this, consumer);
-    }
+    void l();
+
+    void s();
 }

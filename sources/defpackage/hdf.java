@@ -1,87 +1,70 @@
 package defpackage;
+public final class hdf {
+    public final byte[] a = new byte[10];
+    public boolean b;
+    public int c;
+    public long d;
+    public int e;
+    public int f;
+    public int g;
 
-import android.os.Parcel;
-import android.util.SparseIntArray;
-public final class hdf extends gdf {
-    public final SparseIntArray d;
-    public final Parcel e;
-    public final int f;
-    public final int g;
-    public final String h;
-    public int i;
-    public int j;
-    public int k;
-
-    public hdf(Parcel parcel) {
-        this(parcel, parcel.dataPosition(), parcel.dataSize(), "", new qva(0), new qva(0), new qva(0));
-    }
-
-    @Override
-    public final hdf a() {
-        Parcel parcel = this.e;
-        int dataPosition = parcel.dataPosition();
-        int i = this.j;
-        if (i == this.f) {
-            i = this.g;
+    public final void a(m8f m8fVar, l8f l8fVar) {
+        if (this.c > 0) {
+            m8fVar.a(this.d, this.e, this.f, this.g, l8fVar);
+            this.c = 0;
         }
-        return new hdf(parcel, dataPosition, i, h50.k(new StringBuilder(), this.h, "  "), this.a, this.b, this.c);
     }
 
-    @Override
-    public final boolean e(int i) {
-        while (true) {
-            int i2 = this.j;
-            int i3 = this.k;
-            if (i2 < this.g) {
-                if (i3 != i) {
-                    if (String.valueOf(i3).compareTo(String.valueOf(i)) <= 0) {
-                        int i4 = this.j;
-                        Parcel parcel = this.e;
-                        parcel.setDataPosition(i4);
-                        int readInt = parcel.readInt();
-                        this.k = parcel.readInt();
-                        this.j += readInt;
-                    } else {
-                        return false;
-                    }
-                } else {
-                    return true;
-                }
-            } else if (i3 == i) {
-                return true;
-            } else {
-                return false;
+    public final void b(m8f m8fVar, long j, int i, int i2, int i3, l8f l8fVar) {
+        boolean z;
+        if (this.g <= i2 + i3) {
+            z = true;
+        } else {
+            z = false;
+        }
+        a7i.p("TrueHD chunk samples must be contiguous in the sample queue.", z);
+        if (this.b) {
+            int i4 = this.c;
+            int i5 = i4 + 1;
+            this.c = i5;
+            if (i4 == 0) {
+                this.d = j;
+                this.e = i;
+                this.f = 0;
+            }
+            this.f += i2;
+            this.g = i3;
+            if (i5 >= 16) {
+                a(m8fVar, l8fVar);
             }
         }
     }
 
-    @Override
-    public final void i(int i) {
-        int i2 = this.i;
-        SparseIntArray sparseIntArray = this.d;
-        Parcel parcel = this.e;
-        if (i2 >= 0) {
-            int i3 = sparseIntArray.get(i2);
-            int dataPosition = parcel.dataPosition();
-            parcel.setDataPosition(i3);
-            parcel.writeInt(dataPosition - i3);
-            parcel.setDataPosition(dataPosition);
+    public final void c(x94 x94Var) {
+        char c;
+        if (!this.b) {
+            int i = 0;
+            byte[] bArr = this.a;
+            x94Var.c(0, 10, bArr);
+            x94Var.t();
+            if (bArr[4] == -8 && bArr[5] == 114 && bArr[6] == 111) {
+                byte b = bArr[7];
+                if ((b & 254) == 186) {
+                    if ((b & 255) == 187) {
+                        i = 1;
+                    }
+                    if (i != 0) {
+                        c = '\t';
+                    } else {
+                        c = '\b';
+                    }
+                    i = 40 << ((bArr[c] >> 4) & 7);
+                }
+            }
+            if (i == 0) {
+                return;
+            }
+            this.b = true;
         }
-        this.i = i;
-        sparseIntArray.put(i, parcel.dataPosition());
-        parcel.writeInt(0);
-        parcel.writeInt(i);
-    }
-
-    public hdf(Parcel parcel, int i, int i2, String str, bu buVar, bu buVar2, bu buVar3) {
-        super(buVar, buVar2, buVar3);
-        this.d = new SparseIntArray();
-        this.i = -1;
-        this.k = -1;
-        this.e = parcel;
-        this.f = i;
-        this.g = i2;
-        this.j = i;
-        this.h = str;
     }
 }

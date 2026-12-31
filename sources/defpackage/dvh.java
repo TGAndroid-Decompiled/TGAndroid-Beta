@@ -1,17 +1,10 @@
 package defpackage;
-public final class dvh implements s08 {
-    public static final dvh a = new Object();
+public final class dvh extends xcg {
+    public final kph b;
 
-    static {
-        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public dvh(kph kphVar) {
+        super((byte) 5, false);
+        this.b = kphVar;
+        attachInterface(this, "com.google.android.gms.clearcut.internal.IClearcutLoggerCallbacks");
     }
 }

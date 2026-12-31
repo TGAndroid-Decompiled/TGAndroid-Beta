@@ -1,39 +1,61 @@
 package defpackage;
+public final class fy8 {
+    public double A;
+    public double B;
+    public double C;
+    public double D;
+    public double E;
+    public boolean F;
+    public double G;
+    public double H;
+    public double I;
+    public boolean K;
+    public double L;
+    public double M;
+    public boolean N;
+    public final long a;
+    public int b;
+    public final f36 c;
+    public final byte d;
+    public double e;
+    public double f;
+    public double g;
+    public double h;
+    public double i;
+    public double j;
+    public double k;
+    public double l;
+    public double m;
+    public double n;
+    public double p;
+    public double q;
+    public double r;
+    public double s;
+    public double t;
+    public double u;
+    public double v;
+    public double w;
+    public boolean x;
+    public double y;
+    public double z;
+    public double o = Double.NaN;
+    public double J = 1.0d;
 
-import android.animation.ValueAnimator;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-public final class fy8 extends GestureDetector.SimpleOnGestureListener {
-    public boolean a;
-    public boolean b;
-    public final flf c;
-
-    public fy8(flf flfVar) {
-        this.c = flfVar;
-    }
-
-    @Override
-    public final boolean onDown(MotionEvent motionEvent) {
-        this.a = true;
-        return super.onDown(motionEvent);
-    }
-
-    @Override
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        float x = motionEvent.getX() - motionEvent2.getX();
-        float y = motionEvent.getY() - motionEvent2.getY();
-        if (Math.abs(x) > nm.d1(true, 0.4f) && Math.abs(x) / 3.0f > y && this.a && !this.b) {
-            this.a = false;
-            su suVar = new su(this, x, (byte) 4);
-            flf flfVar = this.c;
-            ValueAnimator valueAnimator = flfVar.b0;
-            if (valueAnimator != null) {
-                this.b = true;
-                nm.i3(suVar, (valueAnimator.getDuration() - flfVar.b0.getCurrentPlayTime()) + 50);
+    public fy8(long j, int i, double d, double d2) {
+        this.a = j;
+        this.b = i;
+        int i2 = i % 3;
+        byte b = 1;
+        if (i2 != 0) {
+            if (i2 == 1) {
+                b = 0;
             } else {
-                suVar.run();
+                b = 2;
             }
         }
-        return super.onScroll(motionEvent, motionEvent2, f, f2);
+        this.d = b;
+        this.c = gy8.y[b];
+        this.e = d;
+        this.f = d2;
     }
 }

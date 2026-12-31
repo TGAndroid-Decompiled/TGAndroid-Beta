@@ -1,29 +1,25 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class z1e extends TLMethod {
-    public ArrayList<Integer> id;
-    public g8c peer;
+    public c0c channel;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        return g8d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getMessagesReactions";
+        return "channels.convertToGigagroup";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1950707482);
-        this.peer.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.id);
+        outputSerializedData.writeInt32(187239529);
+        this.channel.serializeToStream(outputSerializedData);
     }
 }

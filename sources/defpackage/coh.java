@@ -1,14 +1,17 @@
 package defpackage;
-public final class coh {
-    public final vyh a;
-    public final enh b;
-    public final qmh c;
-    public final cuh d;
+public final class coh implements lw7 {
+    public static final coh a = new Object();
 
-    public coh(zzf zzfVar) {
-        this.a = (vyh) zzfVar.b;
-        this.b = (enh) zzfVar.c;
-        this.c = (qmh) zzfVar.d;
-        this.d = (cuh) zzfVar.e;
+    static {
+        emg.o(emg.j(yxg.class, new rwg(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

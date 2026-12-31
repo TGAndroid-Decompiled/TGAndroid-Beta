@@ -1,44 +1,30 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-public final class yl extends CharacterStyle {
+import android.view.PixelCopy;
+import java.util.concurrent.CountDownLatch;
+public final class yl implements PixelCopy.OnPixelCopyFinishedListener {
     public final byte a;
-    public int b;
+    public final Object b;
 
-    public yl() {
-        this.a = (byte) 2;
-        this.b = 0;
+    public yl(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
+    public final void onPixelCopyFinished(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                textPaint.setUnderlineText(false);
-                textPaint.setTypeface(nm.o());
-                textPaint.setColor(this.b);
+                ((CountDownLatch) obj).countDown();
                 return;
             case 1:
-                textPaint.setUnderlineText(false);
-                textPaint.setColor(this.b);
-                return;
-            case 2:
-                textPaint.setAlpha((int) ((this.b / 255.0f) * textPaint.getAlpha()));
+                ((CountDownLatch) obj).countDown();
                 return;
             default:
-                textPaint.setColor(yle.q1(textPaint.getAlpha() / 255.0f, this.b));
+                ((Runnable) obj).run();
                 return;
         }
-    }
-
-    public yl(int i, byte b) {
-        this.a = b;
-        this.b = i;
-    }
-
-    public yl(byte b, int i, boolean z) {
-        this.a = b;
-        this.b = i;
     }
 }

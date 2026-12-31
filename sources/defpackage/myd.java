@@ -2,30 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class myd extends TLMethod {
-    public String import_head;
+    public lqc tab;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (1578088377 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (cfd) TLObject.TLdeserialize("messages.historyImportParsed", tLObject, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "messages.checkHistoryImport";
+        return "account.setMainProfileTab";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1140726259);
-        outputSerializedData.writeString(this.import_head);
+        outputSerializedData.writeInt32(1575909552);
+        this.tab.serializeToStream(outputSerializedData);
     }
 }

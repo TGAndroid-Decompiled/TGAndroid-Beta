@@ -1,28 +1,17 @@
 package defpackage;
+public final class bv5 {
+    public volatile boolean a;
+    public volatile int b;
 
-import java.io.Serializable;
-public final class bv5 extends n3 implements Serializable {
-    public final Object b;
-    public final Object c;
-
-    public bv5(Object obj, Object obj2) {
-        super((byte) 0, false);
-        this.b = obj;
-        this.c = obj2;
-    }
-
-    @Override
-    public final Object getKey() {
+    public final int a() {
+        if (!this.a) {
+            synchronized (this) {
+                if (!this.a) {
+                    this.b = pfa.a.getInt("round_video_video_bitrate", 1200000);
+                    this.a = true;
+                }
+            }
+        }
         return this.b;
-    }
-
-    @Override
-    public final Object getValue() {
-        return this.c;
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException();
     }
 }

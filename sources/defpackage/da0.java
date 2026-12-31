@@ -1,43 +1,38 @@
 package defpackage;
-public final class da0 {
-    public String a;
-    public String b;
-    public int c;
-    public String d;
-    public String e;
-    public String f;
-    public String g;
-    public String h;
-    public String i;
-    public pa0 j;
-    public ka0 k;
-    public ha0 l;
-    public byte m;
+public final class da0 extends iz2 {
+    public final String a;
+    public final String b;
+    public final String c;
 
-    public final ea0 a() {
-        if (this.m == 1 && this.a != null && this.b != null && this.d != null && this.h != null && this.i != null) {
-            return new ea0(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l);
+    public da0(String str, String str2, String str3) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" sdkVersion");
+        if (obj instanceof iz2) {
+            da0 da0Var = (da0) ((iz2) obj);
+            if (this.a.equals(da0Var.a) && this.b.equals(da0Var.b) && this.c.equals(da0Var.c)) {
+                return true;
+            }
         }
-        if (this.b == null) {
-            sb.append(" gmpAppId");
-        }
-        if ((this.m & 1) == 0) {
-            sb.append(" platform");
-        }
-        if (this.d == null) {
-            sb.append(" installationUuid");
-        }
-        if (this.h == null) {
-            sb.append(" buildVersion");
-        }
-        if (this.i == null) {
-            sb.append(" displayVersion");
-        }
-        rfe.b(eu2.o("Missing required properties:", sb));
-        return null;
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("BuildIdMappingForArch{arch=");
+        sb.append(this.a);
+        sb.append(", libraryName=");
+        sb.append(this.b);
+        sb.append(", buildId=");
+        return c50.k(sb, this.c, "}");
     }
 }

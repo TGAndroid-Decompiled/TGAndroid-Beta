@@ -1,50 +1,43 @@
 package defpackage;
+public abstract class vfb {
+    public static final String[] a;
+    public static final byte[] b;
 
-import java.io.File;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class vfb implements ubf {
-    public final byte a;
-    public final wfb b;
-
-    public vfb(wfb wfbVar, byte b) {
-        this.a = b;
-        this.b = wfbVar;
+    static {
+        String[] strArr = new String[93];
+        for (int i = 0; i < 32; i++) {
+            strArr[i] = "\\u" + a(i >> 12) + a(i >> 8) + a(i >> 4) + a(i);
+        }
+        strArr[34] = "\\\"";
+        strArr[92] = "\\\\";
+        strArr[9] = "\\t";
+        strArr[8] = "\\b";
+        strArr[10] = "\\n";
+        strArr[13] = "\\r";
+        strArr[12] = "\\f";
+        a = strArr;
+        byte[] bArr = new byte[93];
+        for (int i2 = 0; i2 < 32; i2++) {
+            bArr[i2] = 1;
+        }
+        bArr[34] = 34;
+        bArr[92] = 92;
+        bArr[9] = 116;
+        bArr[8] = 98;
+        bArr[10] = 110;
+        bArr[13] = 114;
+        bArr[12] = 102;
+        b = bArr;
     }
 
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        wfb wfbVar = this.b;
-        switch (b) {
-            case 0:
-                fib fibVar = wfbVar.c;
-                fibVar.c0 = (TLRPC.Document) obj;
-                ?? tLObject = new TLObject();
-                TLRPC.Document document = fibVar.c0;
-                int i = mk7.A5;
-                z5c z5cVar = new z5c((byte) 0);
-                z5cVar.id = document.id;
-                z5cVar.access_hash = document.access_hash;
-                z5cVar.file_reference = document.file_reference;
-                tLObject.doc = z5cVar;
-                wfbVar.c(tLObject);
-                return;
-            default:
-                ydf ydfVar = (ydf) obj;
-                wfbVar.J = ydfVar;
-                wfbVar.I.r0 = ydfVar;
-                wfbVar.H = ydfVar.r / 1000;
-                if (ydfVar.b()) {
-                    MediaController.x().e0(wfbVar.I, false, false, false);
-                    return;
-                } else if (new File(wfbVar.I.r0.o).renameTo(new File(wfbVar.e))) {
-                    pg4.I(wfbVar.Q.a).k0(false, 33554432, wfbVar.e, false);
-                    return;
-                } else {
-                    return;
-                }
+    public static final char a(int i) {
+        int i2;
+        int i3 = i & 15;
+        if (i3 < 10) {
+            i2 = i3 + 48;
+        } else {
+            i2 = i3 + 87;
         }
+        return (char) i2;
     }
 }

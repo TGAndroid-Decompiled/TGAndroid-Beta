@@ -1,51 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Build;
-import android.telephony.SubscriptionInfo;
-import android.telephony.SubscriptionManager;
-public abstract class yn4 {
-    public static un4 a;
+import java.util.ArrayList;
+public final class yn4 implements pu3 {
+    public final ArrayList a;
+    public final v33 b;
 
-    public static defpackage.lj0 a(android.content.Context r8, defpackage.ddf r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yn4.a(android.content.Context, ddf):lj0");
+    public yn4(v33 v33Var, ArrayList arrayList) {
+        this.b = v33Var;
+        this.a = arrayList;
     }
 
-    public static int b(Context context, int i) {
-        try {
-            int i2 = Build.VERSION.SDK_INT;
-            if (i2 >= 34) {
-                return SubscriptionManager.getSubscriptionId(i);
-            }
-            boolean z = false;
-            SubscriptionInfo subscriptionInfo = null;
-            int[] iArr = null;
-            if (i2 >= 29) {
-                SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService(SubscriptionManager.class);
-                if (subscriptionManager != null) {
-                    iArr = subscriptionManager.getSubscriptionIds(i);
-                }
-                if (iArr != null && iArr.length > 0) {
-                    return iArr[0];
-                }
-            } else {
-                if (context.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) {
-                    z = true;
-                }
-                if (z) {
-                    SubscriptionManager subscriptionManager2 = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
-                    if (subscriptionManager2 != null) {
-                        subscriptionInfo = subscriptionManager2.getActiveSubscriptionInfoForSimSlotIndex(i);
-                    }
-                    if (subscriptionInfo != null) {
-                        return subscriptionInfo.getSubscriptionId();
-                    }
-                }
-            }
-            return -1;
-        } catch (Exception e) {
-            ug4.g(e, true);
-            return -1;
+    @Override
+    public final void a(ata ataVar, boolean z, float f, float f2) {
+        ArrayList arrayList = ataVar.k;
+        int indexOf = arrayList.indexOf(this);
+        if (indexOf >= 0) {
+            arrayList.set(indexOf, null);
+        }
+        ArrayList arrayList2 = this.a;
+        arrayList2.add(ataVar);
+        if (arrayList2.size() == 2) {
+            this.b.b();
         }
     }
 }

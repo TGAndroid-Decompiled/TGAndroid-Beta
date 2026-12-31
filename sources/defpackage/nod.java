@@ -1,25 +1,37 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class nod extends TLMethod {
-    public tzb settings;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return l8d.a(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class nod extends kod {
+    public ArrayList<iqb> chats;
+    public int count;
+    public ArrayList<atc> dialogs;
+    public ArrayList<fac> messages;
+    public ArrayList<s8d> users;
 
     @Override
     public final String getName() {
-        return "account.requestSimBind";
+        return "messages.savedDialogsSlice";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.count = inputSerializedData.readInt32(z);
+        this.dialogs = Vector.deserialize(inputSerializedData, new mid((byte) 24), z);
+        this.messages = Vector.deserialize(inputSerializedData, new nkb((byte) 11), z);
+        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1882636409);
-        this.settings.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1153080793);
+        outputSerializedData.writeInt32(this.count);
+        Vector.serialize(outputSerializedData, this.dialogs);
+        Vector.serialize(outputSerializedData, this.messages);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

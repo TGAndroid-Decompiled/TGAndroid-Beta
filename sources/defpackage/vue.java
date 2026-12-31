@@ -1,26 +1,73 @@
 package defpackage;
-public enum vue extends wue {
-    public vue() {
-        super("EndTagOpen", 8);
+
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import org.json.JSONObject;
+import org.telegram.messenger.a;
+public final class vue {
+    public String a = "";
+    public String b = "";
+    public String c = "";
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public boolean i;
+    public boolean j;
+    public float k;
+    public long l;
+    public long m;
+    public long n;
+    public boolean o;
+    public zue p;
+    public yue q;
+    public float r;
+    public ArrayList s;
+    public ibd t;
+
+    public final void a() {
+        a.b.getSharedPreferences("themeconfig", 0).edit().remove(b()).commit();
+        k4g.e(this.a).delete();
+        k4g.e(this.b).delete();
     }
 
-    @Override
-    public final void c(gse gseVar, yl1 yl1Var) {
-        boolean j = yl1Var.j();
-        rse rseVar = wue.a;
-        if (j) {
-            gseVar.l(this);
-            gseVar.h("</");
-            gseVar.c = rseVar;
-        } else if (yl1Var.o()) {
-            gseVar.d(false);
-            gseVar.c = wue.r;
-        } else if (yl1Var.m('>')) {
-            gseVar.m(this);
-            gseVar.a(rseVar);
-        } else {
-            gseVar.m(this);
-            gseVar.a(wue.j0);
+    public final String b() {
+        yue yueVar = this.q;
+        zue zueVar = this.p;
+        if (yueVar != null) {
+            StringBuilder sb = new StringBuilder();
+            sb.append(zueVar.a);
+            sb.append("_");
+            return loa.l(sb, this.q.a, "_owp");
+        }
+        return c50.k(new StringBuilder(), zueVar.a, "_owp");
+    }
+
+    public final void c() {
+        try {
+            String b = b();
+            SharedPreferences.Editor edit = a.b.getSharedPreferences("themeconfig", 0).edit();
+            JSONObject jSONObject = new JSONObject();
+            jSONObject.put("wall", this.a);
+            jSONObject.put("owall", this.b);
+            jSONObject.put("pColor", this.d);
+            jSONObject.put("pGrColor", this.e);
+            jSONObject.put("pGrColor2", this.f);
+            jSONObject.put("pGrColor3", this.g);
+            jSONObject.put("pGrAngle", this.h);
+            String str = this.c;
+            if (str == null) {
+                str = "";
+            }
+            jSONObject.put("wallSlug", str);
+            jSONObject.put("wBlur", this.i);
+            jSONObject.put("wMotion", this.j);
+            jSONObject.put("pIntensity", this.k);
+            edit.putString(b, jSONObject.toString());
+            edit.commit();
+        } catch (Throwable th) {
+            qe4.g(th, true);
         }
     }
 }

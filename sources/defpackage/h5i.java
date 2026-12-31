@@ -1,3 +1,4 @@
 package defpackage;
-public final class h5i {
+public abstract class h5i extends xcg implements r9i {
+    public static final int b = 0;
 }

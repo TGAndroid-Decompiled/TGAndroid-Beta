@@ -1,22 +1,13 @@
 package defpackage;
-public final class f50 {
-    public static final f50 a;
-    public static final f50 b;
-    public static final f50[] c;
 
-    static {
-        ?? r0 = new Enum("DISABLED", 0);
-        a = r0;
-        ?? r1 = new Enum("RNNOISE", 1);
-        b = r1;
-        c = new f50[]{r0, r1};
-    }
+import java.nio.ShortBuffer;
+public interface f50 {
+    public static final rfi i = new Object();
+    public static final hsi j = new hsi((byte) 29);
+    public static final qci k = new qci((byte) 24);
+    public static final qci l = new qci((byte) 28);
 
-    public static f50 valueOf(String str) {
-        return (f50) Enum.valueOf(f50.class, str);
-    }
+    void G0(ShortBuffer shortBuffer, int i2, ShortBuffer shortBuffer2, int i3);
 
-    public static f50[] values() {
-        return (f50[]) c.clone();
-    }
+    int v1(int i2, int i3, int i4);
 }

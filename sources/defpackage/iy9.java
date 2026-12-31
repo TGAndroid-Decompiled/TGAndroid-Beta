@@ -1,289 +1,115 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class iy9 implements mo8 {
-    public final po8 a = xe3.b().h(this);
-    public qo8 b;
-    public sy9 c;
+import android.content.Context;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+import java.util.Arrays;
+import java.util.List;
+public final class iy9 extends SQLiteOpenHelper {
+    public static final String c = "INSERT INTO global_log_event_state VALUES (" + System.currentTimeMillis() + ")";
+    public static final byte d = 7;
+    public static final List e = Arrays.asList(new hy9((byte) 0), new hy9((byte) 1), new hy9((byte) 2), new hy9((byte) 3), new hy9((byte) 4), new hy9((byte) 5), new hy9((byte) 6));
+    public final int a;
+    public boolean b;
 
-    @Override
-    public final void B(Rect rect) {
-        rect.setEmpty();
+    public iy9(int i, Context context, String str) {
+        super(context, str, (SQLiteDatabase.CursorFactory) null, i);
+        this.b = false;
+        this.a = i;
     }
 
-    @Override
-    public final View C(LaunchActivity launchActivity) {
-        return null;
-    }
-
-    @Override
-    public final boolean E() {
-        qz9 qz9Var;
-        dc7 dc7Var = MediaController.x().y0;
-        if (dc7Var != null && dc7Var.u4() && dc7Var.I0() != null) {
-            qz9Var = dc7Var.W1(pz9.a(dc7Var.I0().id));
-        } else {
-            qz9Var = null;
-        }
-        if (qz9Var != null && MediaController.x().A(dc7Var) <= qz9Var.e + 100) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final View G() {
-        return null;
-    }
-
-    @Override
-    public final boolean H() {
-        return false;
-    }
-
-    @Override
-    public final int J() {
-        return 1;
-    }
-
-    @Override
-    public final int L() {
-        return 1;
-    }
-
-    @Override
-    public final boolean P() {
-        return false;
-    }
-
-    @Override
-    public final boolean Q() {
-        return false;
-    }
-
-    @Override
-    public final hq8 S() {
-        return null;
-    }
-
-    @Override
-    public final boolean T() {
-        return false;
-    }
-
-    @Override
-    public final void U() {
-        this.b = null;
-        MediaController x = MediaController.x();
-        boolean z = this.a.f;
-        if (x.L0 == this) {
-            x.L0 = null;
-            yff yffVar = x.I0;
-            if (yffVar != null) {
-                yffVar.z0(null);
+    public static void a(SQLiteDatabase sQLiteDatabase, int i, int i2) {
+        List list = e;
+        if (i2 <= list.size()) {
+            while (i < i2) {
+                switch (((hy9) list.get(i)).a) {
+                    case 0:
+                        sQLiteDatabase.execSQL("CREATE TABLE events (_id INTEGER PRIMARY KEY, context_id INTEGER NOT NULL, transport_name TEXT NOT NULL, timestamp_ms INTEGER NOT NULL, uptime_ms INTEGER NOT NULL, payload BLOB NOT NULL, code INTEGER, num_attempts INTEGER NOT NULL,FOREIGN KEY (context_id) REFERENCES transport_contexts(_id) ON DELETE CASCADE)");
+                        sQLiteDatabase.execSQL("CREATE TABLE event_metadata (_id INTEGER PRIMARY KEY, event_id INTEGER NOT NULL, name TEXT NOT NULL, value TEXT NOT NULL,FOREIGN KEY (event_id) REFERENCES events(_id) ON DELETE CASCADE)");
+                        sQLiteDatabase.execSQL("CREATE TABLE transport_contexts (_id INTEGER PRIMARY KEY, backend_name TEXT NOT NULL, priority INTEGER NOT NULL, next_request_ms INTEGER NOT NULL)");
+                        sQLiteDatabase.execSQL("CREATE INDEX events_backend_id on events(context_id)");
+                        sQLiteDatabase.execSQL("CREATE UNIQUE INDEX contexts_backend_priority on transport_contexts(backend_name, priority)");
+                        break;
+                    case 1:
+                        sQLiteDatabase.execSQL("ALTER TABLE transport_contexts ADD COLUMN extras BLOB");
+                        sQLiteDatabase.execSQL("CREATE UNIQUE INDEX contexts_backend_priority_extras on transport_contexts(backend_name, priority, extras)");
+                        sQLiteDatabase.execSQL("DROP INDEX contexts_backend_priority");
+                        break;
+                    case 2:
+                        sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN payload_encoding TEXT");
+                        break;
+                    case 3:
+                        sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN inline BOOLEAN NOT NULL DEFAULT 1");
+                        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS event_payloads");
+                        sQLiteDatabase.execSQL("CREATE TABLE event_payloads (sequence_num INTEGER NOT NULL, event_id INTEGER NOT NULL, bytes BLOB NOT NULL,FOREIGN KEY (event_id) REFERENCES events(_id) ON DELETE CASCADE,PRIMARY KEY (sequence_num, event_id))");
+                        break;
+                    case 4:
+                        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS log_event_dropped");
+                        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS global_log_event_state");
+                        sQLiteDatabase.execSQL("CREATE TABLE log_event_dropped (log_source VARCHAR(45) NOT NULL,reason INTEGER NOT NULL,events_dropped_count BIGINT NOT NULL,PRIMARY KEY(log_source, reason))");
+                        sQLiteDatabase.execSQL("CREATE TABLE global_log_event_state (last_metrics_upload_ms BIGINT PRIMARY KEY)");
+                        sQLiteDatabase.execSQL(c);
+                        break;
+                    case 5:
+                        sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN product_id INTEGER");
+                        break;
+                    default:
+                        sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN pseudonymous_id TEXT");
+                        sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN experiment_ids_clear_blob BLOB");
+                        sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN experiment_ids_encrypted_blob BLOB");
+                        break;
+                }
+                i++;
             }
-            if (z) {
-                x.l(true, true, false, false);
-            }
+            return;
         }
-    }
-
-    public final void a() {
-        this.a.b();
-    }
-
-    @Override
-    public final int a0() {
-        return 1;
+        StringBuilder p = os2.p("Migration from ", i, " to ", i2, " was requested, but cannot be performed. Only ");
+        p.append(list.size());
+        p.append(" migrations are provided");
+        throw new IllegalArgumentException(p.toString());
     }
 
     @Override
-    public final void b() {
-        dc7 dc7Var = MediaController.x().y0;
-        if (dc7Var != null) {
-            MediaController.x().P(dc7Var, true);
-        }
+    public final void onConfigure(SQLiteDatabase sQLiteDatabase) {
+        this.b = true;
+        sQLiteDatabase.rawQuery("PRAGMA busy_timeout=0;", new String[0]).close();
+        sQLiteDatabase.setForeignKeyConstraintsEnabled(true);
     }
 
     @Override
-    public final sy9 b0() {
-        qz9 qz9Var;
-        dc7 dc7Var = MediaController.x().y0;
-        if (dc7Var != null && dc7Var.u4() && dc7Var.I0() != null) {
-            qz9Var = dc7Var.W1(pz9.a(dc7Var.I0().id));
-        } else {
-            qz9Var = null;
+    public final void onCreate(SQLiteDatabase sQLiteDatabase) {
+        if (!this.b) {
+            onConfigure(sQLiteDatabase);
         }
-        if (qz9Var == null) {
-            return null;
-        }
-        sy9 sy9Var = this.c;
-        if (sy9Var == null) {
-            sy9Var = new sy9();
-            this.c = sy9Var;
-        }
-        sy9Var.f(qz9Var, Math.max(0L, MediaController.x().A(dc7Var)));
-        return this.c;
+        a(sQLiteDatabase, 0, this.a);
     }
 
     @Override
-    public final void d(long j) {
-        dc7 dc7Var = MediaController.x().y0;
-        long duration = getDuration();
-        if (dc7Var != null && duration > 0) {
-            MediaController.x().f0(dc7Var, ((float) j) / ((float) duration));
+    public final void onDowngrade(SQLiteDatabase sQLiteDatabase, int i, int i2) {
+        sQLiteDatabase.execSQL("DROP TABLE events");
+        sQLiteDatabase.execSQL("DROP TABLE event_metadata");
+        sQLiteDatabase.execSQL("DROP TABLE transport_contexts");
+        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS event_payloads");
+        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS log_event_dropped");
+        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS global_log_event_state");
+        if (!this.b) {
+            onConfigure(sQLiteDatabase);
+        }
+        a(sQLiteDatabase, 0, i2);
+    }
+
+    @Override
+    public final void onOpen(SQLiteDatabase sQLiteDatabase) {
+        if (!this.b) {
+            onConfigure(sQLiteDatabase);
         }
     }
 
     @Override
-    public final float d0() {
-        return 0.0f;
-    }
-
-    @Override
-    public final boolean g() {
-        if (MediaController.x().y0 != null && !MediaController.x().G()) {
-            return true;
+    public final void onUpgrade(SQLiteDatabase sQLiteDatabase, int i, int i2) {
+        if (!this.b) {
+            onConfigure(sQLiteDatabase);
         }
-        return false;
-    }
-
-    @Override
-    public final long getDuration() {
-        dc7 dc7Var = MediaController.x().y0;
-        if (dc7Var != null) {
-            return (long) (dc7Var.P0() * 1000.0d);
-        }
-        return 0L;
-    }
-
-    @Override
-    public final void i() {
-        dc7 dc7Var = MediaController.x().y0;
-        if (dc7Var != null) {
-            MediaController.x().Q(dc7Var);
-        }
-    }
-
-    @Override
-    public final boolean j0() {
-        TLRPC.Document I0;
-        dc7 dc7Var = MediaController.x().y0;
-        if (dc7Var != null && (I0 = dc7Var.I0()) != null && dc7Var.W1(pz9.a(I0.id)) != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final long k() {
-        dc7 dc7Var = MediaController.x().y0;
-        if (dc7Var != null) {
-            return (long) (dc7Var.P0() * dc7Var.b0 * 1000.0d);
-        }
-        return 0L;
-    }
-
-    @Override
-    public final boolean k0() {
-        return false;
-    }
-
-    @Override
-    public final boolean l0() {
-        return false;
-    }
-
-    @Override
-    public final int q() {
-        return 0;
-    }
-
-    @Override
-    public final void r(SurfaceTexture surfaceTexture, Bitmap bitmap) {
-        surfaceTexture.release();
-    }
-
-    @Override
-    public final boolean s() {
-        TLRPC.Message message;
-        dc7 dc7Var = MediaController.x().y0;
-        if (dc7Var == null) {
-            return false;
-        }
-        if (!dc7Var.t4() && ((message = dc7Var.k) == null || !message.noforwards)) {
-            long E0 = dc7.E0(message);
-            if (!gj3.B(E0) && !mk7.w1(dc7Var.K1).I2(E0)) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean u() {
-        return false;
-    }
-
-    @Override
-    public final boolean x(boolean z, float f, e9a e9aVar) {
-        return false;
-    }
-
-    @Override
-    public final boolean z() {
-        return false;
-    }
-
-    @Override
-    public final void K() {
-    }
-
-    @Override
-    public final void Y() {
-    }
-
-    @Override
-    public final void D(View view) {
-    }
-
-    @Override
-    public final void F(View view) {
-    }
-
-    @Override
-    public final void I(qo8 qo8Var) {
-    }
-
-    @Override
-    public final void N(float f) {
-    }
-
-    @Override
-    public final void X(View view) {
-    }
-
-    @Override
-    public final void l(View view) {
-    }
-
-    @Override
-    public final void m0(int i) {
-    }
-
-    @Override
-    public final void g0(int i, ArrayList arrayList) {
-    }
-
-    @Override
-    public final void i0(Canvas canvas, int i, int i2) {
+        a(sQLiteDatabase, i, i2);
     }
 }

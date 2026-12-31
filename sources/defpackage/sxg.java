@@ -1,17 +1,15 @@
 package defpackage;
-public final class sxg implements s08 {
-    public static final sxg a = new Object();
+public final class sxg {
+    public static final sxg a;
+    public static final sxg[] b;
 
     static {
-        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)), 4)), 5)), 6)));
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new sxg[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static sxg[] values() {
+        return (sxg[]) b.clone();
     }
 }

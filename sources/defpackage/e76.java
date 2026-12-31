@@ -1,33 +1,31 @@
 package defpackage;
 
-import org.telegram.ui.LaunchActivity;
-public final class e76 implements ubf {
+import android.animation.ValueAnimator;
+public final class e76 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final oea b;
+    public final h76 b;
+    public final g76 c;
 
-    public e76(oea oeaVar, byte b) {
+    public e76(h76 h76Var, g76 g76Var, byte b) {
         this.a = b;
-        this.b = oeaVar;
+        this.b = h76Var;
+        this.c = g76Var;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        oea oeaVar = this.b;
-        String str = (String) obj;
+        g76 g76Var = this.c;
+        h76 h76Var = this.b;
         switch (b) {
             case 0:
-                String str2 = LaunchActivity.I1;
-                if (oeaVar != null && "paid".equals(str)) {
-                    oeaVar.run();
-                    return;
-                }
+                g76Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                h76Var.invalidate();
                 return;
             default:
-                if (oeaVar != null && "paid".equals(str)) {
-                    oeaVar.run();
-                    return;
-                }
+                h76Var.getClass();
+                g76Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                h76Var.invalidate();
                 return;
         }
     }

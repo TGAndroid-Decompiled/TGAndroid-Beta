@@ -6,21 +6,29 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 public final class emd extends TLObject {
-    public ArrayList<lvc> sessions;
+    public ArrayList<rub> filters;
+    private int flags;
+    public boolean tags_enabled;
 
     @Override
     public final String getName() {
-        return "wallet.tonConnectSessions";
+        return "messages.dialogFilters";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.sessions = Vector.deserialize(inputSerializedData, new akd((byte) 10), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.tags_enabled = TLObject.hasFlag(readInt32, 1);
+        this.filters = Vector.deserialize(inputSerializedData, new mid((byte) 17), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(236939414);
-        Vector.serialize(outputSerializedData, this.sessions);
+        outputSerializedData.writeInt32(718878489);
+        int flag = TLObject.setFlag(this.flags, 1, this.tags_enabled);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        Vector.serialize(outputSerializedData, this.filters);
     }
 }

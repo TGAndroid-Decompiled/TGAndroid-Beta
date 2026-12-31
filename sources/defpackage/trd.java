@@ -1,27 +1,30 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class trd extends TLMethod {
-    public String phone_code_hash;
-    public String phone_number;
+public abstract class trd extends TLObject {
+    public int flags;
+    public String next_offset;
+    public long subscriptions_missing_balance;
+    public String subscriptions_next_offset;
+    public xxc balance = zbi.b(0);
+    public ArrayList<fyc> subscriptions = new ArrayList<>();
+    public ArrayList<kyc> history = new ArrayList<>();
+    public ArrayList<iqb> chats = new ArrayList<>();
+    public ArrayList<s8d> users = new ArrayList<>();
 
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return l8d.a(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "auth.resetLoginEmail";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2123760019);
-        outputSerializedData.writeString(this.phone_number);
-        outputSerializedData.writeString(this.phone_code_hash);
+    public static trd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        trd trdVar;
+        if (i != -1141231252) {
+            if (i != 1822222573) {
+                trdVar = null;
+            } else {
+                trdVar = new trd();
+            }
+        } else {
+            trdVar = new trd();
+        }
+        return (trd) TLObject.TLdeserialize("payments.StarsStatus", trdVar, inputSerializedData, i, z);
     }
 }

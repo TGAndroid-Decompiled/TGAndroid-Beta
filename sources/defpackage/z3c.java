@@ -4,28 +4,38 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 public final class z3c extends TLObject {
-    public static final int a = 0;
-    public int channel;
-    public long last_timestamp_ms;
-    public int scale;
+    public String id;
+    public String raw_id;
+    public a4c response;
 
     @Override
     public final String getName() {
-        return "groupCallStreamChannel";
+        return "inputPasskeyCredentialPublicKey";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.channel = inputSerializedData.readInt32(z);
-        this.scale = inputSerializedData.readInt32(z);
-        this.last_timestamp_ms = inputSerializedData.readInt64(z);
+        TLObject tLObject;
+        this.id = inputSerializedData.readString(z);
+        this.raw_id = inputSerializedData.readString(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        if (readInt32 != -1021329078) {
+            if (readInt32 != 1046713180) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        this.response = (a4c) TLObject.TLdeserialize("InputPasskeyResponse", tLObject, inputSerializedData, readInt32, z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2132064081);
-        outputSerializedData.writeInt32(this.channel);
-        outputSerializedData.writeInt32(this.scale);
-        outputSerializedData.writeInt64(this.last_timestamp_ms);
+        outputSerializedData.writeInt32(1009235855);
+        outputSerializedData.writeString(this.id);
+        outputSerializedData.writeString(this.raw_id);
+        this.response.serializeToStream(outputSerializedData);
     }
 }

@@ -1,111 +1,121 @@
 package defpackage;
 
-import android.app.Activity;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.LinearGradient;
 import android.graphics.Paint;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
 import android.view.View;
 import android.widget.FrameLayout;
-import org.telegram.tgnet.ConnectionsManager;
-public final class l9 extends FrameLayout {
-    public final uo a;
-    public final Paint b;
-    public final yz2 c;
-    public final Drawable d;
-    public final int e;
-    public int f;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public final class l9 extends FrameLayout implements tue {
+    public final k61 a;
+    public final xo b;
+    public final xo c;
+    public final ny4 d;
+    public final Paint e;
+    public final jy2 f;
+    public final fn2 h;
+    public final fn2[] n;
 
-    public l9(Activity activity, int i) {
-        super(activity);
+    public l9(Context context, ny4 ny4Var) {
+        super(context);
         Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new yz2(new l0(this, (byte) 4));
-        this.e = i;
-        this.d = activity.getResources().getDrawable(2131231123).mutate();
-        uo uoVar = new uo(false, false, false);
-        this.a = uoVar;
-        uoVar.N = nm.q.x;
-        uoVar.setCallback(this);
-        uoVar.x(nm.o());
-        uoVar.w(nm.M(14.0f));
-        uoVar.u(-1);
-        uoVar.b = 3;
-        paint.setShader(new LinearGradient(0.0f, 0.0f, nm.M(72.0f), 0.0f, new int[]{-13460514, -10042885}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
-    }
-
-    public final void a(int i) {
-        this.f = i;
-        if (isAttachedToWindow()) {
-            long max = Math.max(0, i - ConnectionsManager.getInstance(this.e).getCurrentTime());
-            this.c.a(max);
-            b(max);
+        this.e = paint;
+        this.f = new jy2(new l0(this, (byte) 3));
+        this.h = new fn2(2131231123, 0);
+        this.n = new fn2[1];
+        this.d = ny4Var;
+        setPadding(pm.M(14.0f), pm.M(9.0f), pm.M(14.0f), pm.M(9.0f));
+        paint.setShadowLayer(pm.M(1.0f), 0.0f, 0.0f, 536870912);
+        paint.setColor(ave.v0(null, ave.X5, false));
+        k61 k61Var = new k61(null, context, true);
+        this.a = k61Var;
+        wo woVar = k61Var.d;
+        woVar.E = false;
+        woVar.F = true;
+        woVar.G = true;
+        woVar.H = true;
+        woVar.I = false;
+        ?? imageView = new ImageView(context);
+        xo xoVar = new xo(context, false, false, false);
+        this.b = xoVar;
+        xoVar.setTextSize(pm.M(14.0f));
+        xoVar.setTypeface(pm.o());
+        bwe.U(xoVar, ave.A6, null);
+        xo xoVar2 = new xo(context, false, false, false);
+        this.c = xoVar2;
+        xoVar2.setTextSize(pm.M(12.0f));
+        TLRPC.Document document = ny4Var.d.sticker;
+        if (document != null) {
+            imageView.g(44, 44, document);
         }
+        addView(xoVar, g2i.d(-1, 18.0f, 51, 64.0f, 15.0f, 15.0f, 0.0f));
+        addView(xoVar2, g2i.d(-1, 17.0f, 51, 64.0f, 34.0f, 15.0f, 0.0f));
+        addView((View) imageView, g2i.d(44, 44.0f, 51, 14.0f, 11.0f, 0.0f, 0.0f));
+        addView(k61Var, g2i.d(-1, 44.0f, 80, 15.0f, 0.0f, 15.0f, 15.0f));
+        b(false);
     }
 
-    public final void b(long j) {
-        String i0;
-        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        uo uoVar = this.a;
-        if (i == 0) {
-            uoVar.t(fj6.M0(2131750216, null), true, true);
+    public final void a(long j, boolean z) {
+        String i0 = pm.i0((int) j, false);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("*");
+        spannableStringBuilder.setSpan(this.h, 0, spannableStringBuilder.length(), 33);
+        spannableStringBuilder.append((CharSequence) "  ");
+        spannableStringBuilder.append((CharSequence) rf6.M0(2131750295, null));
+        spannableStringBuilder.append((CharSequence) "  ");
+        spannableStringBuilder.append((CharSequence) i0);
+        this.a.i(spannableStringBuilder, z, true);
+    }
+
+    public final void b(boolean z) {
+        ny4 ny4Var = this.d;
+        fxc fxcVar = ny4Var.f;
+        if (fxcVar != null) {
+            this.b.c(rf6.a0(null, null, 2131750294, rf6.E(fxcVar.current_round, ','), rf6.E(ny4Var.f.total_rounds, ',')), z, true);
+        }
+        String concat = "⭐️".concat(rf6.E(ny4Var.e.bid_amount, ','));
+        int d = ny4Var.d();
+        fn2[] fn2VarArr = this.n;
+        xo xoVar = this.c;
+        if (d != 2 && d != 3) {
+            xoVar.c(n2b.j1(false, pm.X2(rf6.a0(null, null, 2131750297, concat, Integer.valueOf(ny4Var.i))), 0.66f, fn2VarArr), z, true);
+            bwe.U(xoVar, ave.A6, null);
             return;
         }
-        int i2 = (j > 3600L ? 1 : (j == 3600L ? 0 : -1));
-        int i3 = (int) j;
-        if (i2 > 0) {
-            i0 = nm.h0(i3, false, false);
-        } else {
-            i0 = nm.i0(i3, false);
-        }
-        uoVar.t(i0, isAttachedToWindow(), true);
+        xoVar.c(n2b.j1(false, pm.X2(rf6.a0(null, null, 2131750296, concat)), 0.66f, fn2VarArr), z, true);
+        bwe.U(xoVar, ave.k7, null);
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        int measuredWidth = getMeasuredWidth() - nm.M(14.0f);
-        uo uoVar = this.a;
-        int c = measuredWidth - ((int) uoVar.c());
-        int M = c - nm.M(30.0f);
-        canvas.save();
-        canvas.translate(M, 0.0f);
-        canvas.drawRoundRect(0.0f, 0.0f, getWidth() - M, getHeight(), nm.M(14.0f), nm.M(14.0f), this.b);
-        canvas.restore();
-        uoVar.setBounds(c, 0, getMeasuredWidth() - nm.M(8.0f), getMeasuredHeight() - nm.M(1.0f));
-        uoVar.draw(canvas);
-        int M2 = nm.M(-22.0f) + c;
-        int M3 = nm.M(5.0f);
-        int M4 = nm.M(-4.0f) + c;
-        int M5 = nm.M(23.0f);
-        Drawable drawable = this.d;
-        drawable.setBounds(M2, M3, M4, M5);
-        drawable.draw(canvas);
+        canvas.drawRoundRect(pm.M(14.0f), pm.M(9.0f), getMeasuredWidth() - pm.M(14.0f), getMeasuredHeight() - pm.M(9.0f), pm.M(8.0f), pm.M(8.0f), this.e);
         super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a(this.f);
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        this.c.b();
+        this.f.b();
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(nm.M(172.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(28.0f), 1073741824));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(146.0f), 1073741824));
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.a && !super.verifyDrawable(drawable)) {
-            return false;
+    public final void updateColors() {
+        try {
+            this.e.setColor(ave.v0(null, ave.X5, false));
+            invalidate();
+        } catch (Exception e) {
+            qe4.g(e, true);
         }
-        return true;
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

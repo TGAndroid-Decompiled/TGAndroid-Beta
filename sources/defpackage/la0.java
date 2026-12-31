@@ -1,41 +1,96 @@
 package defpackage;
-
-import java.util.Arrays;
-public final class la0 extends a13 {
+public final class la0 extends qz2 {
     public final String a;
-    public final byte[] b;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
 
-    public la0(String str, byte[] bArr) {
+    public la0(String str, String str2, String str3, String str4, String str5, String str6) {
         this.a = str;
-        this.b = bArr;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
+        this.f = str6;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof a13) {
-                a13 a13Var = (a13) obj;
-                la0 la0Var = (la0) a13Var;
-                if (this.a.equals(la0Var.a)) {
-                    if (a13Var instanceof la0) {
-                        la0Var = (la0) a13Var;
-                    }
-                    if (Arrays.equals(this.b, la0Var.b)) {
-                        return true;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
+        if (obj == this) {
+            return true;
         }
-        return true;
+        if (obj instanceof qz2) {
+            la0 la0Var = (la0) ((qz2) obj);
+            if (this.a.equals(la0Var.a) && this.b.equals(la0Var.b)) {
+                String str = la0Var.c;
+                String str2 = this.c;
+                if (str2 != null ? str2.equals(str) : str == null) {
+                    String str3 = la0Var.d;
+                    String str4 = this.d;
+                    if (str4 != null ? str4.equals(str3) : str3 == null) {
+                        String str5 = la0Var.e;
+                        String str6 = this.e;
+                        if (str6 != null ? str6.equals(str5) : str5 == null) {
+                            String str7 = la0Var.f;
+                            String str8 = this.f;
+                            if (str8 != null ? str8.equals(str7) : str7 == null) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return false;
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
+        int hashCode;
+        int hashCode2;
+        int hashCode3;
+        int hashCode4 = (((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003;
+        int i = 0;
+        String str = this.c;
+        if (str == null) {
+            hashCode = 0;
+        } else {
+            hashCode = str.hashCode();
+        }
+        int i2 = (hashCode4 ^ hashCode) * (-721379959);
+        String str2 = this.d;
+        if (str2 == null) {
+            hashCode2 = 0;
+        } else {
+            hashCode2 = str2.hashCode();
+        }
+        int i3 = (i2 ^ hashCode2) * 1000003;
+        String str3 = this.e;
+        if (str3 == null) {
+            hashCode3 = 0;
+        } else {
+            hashCode3 = str3.hashCode();
+        }
+        int i4 = (i3 ^ hashCode3) * 1000003;
+        String str4 = this.f;
+        if (str4 != null) {
+            i = str4.hashCode();
+        }
+        return i4 ^ i;
     }
 
     public final String toString() {
-        return "File{filename=" + this.a + ", contents=" + Arrays.toString(this.b) + "}";
+        StringBuilder sb = new StringBuilder("Application{identifier=");
+        sb.append(this.a);
+        sb.append(", version=");
+        sb.append(this.b);
+        sb.append(", displayVersion=");
+        sb.append(this.c);
+        sb.append(", organization=null, installationUuid=");
+        sb.append(this.d);
+        sb.append(", developmentPlatform=");
+        sb.append(this.e);
+        sb.append(", developmentPlatformVersion=");
+        return c50.k(sb, this.f, "}");
     }
 }

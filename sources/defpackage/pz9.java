@@ -1,39 +1,51 @@
 package defpackage;
 
-import java.io.File;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-public abstract class pz9 {
-    public static final HashMap a = new HashMap();
-    public static final HashSet b = new HashSet();
-    public static final HashMap c = new HashMap();
+import org.telegram.SQLite.SQLiteCursor;
+public final class pz9 implements Runnable {
+    public final byte a;
+    public final sz9 b;
 
-    public static int a(long j) {
-        long[] jArr = (long[]) a.get(Long.valueOf(j));
-        if (jArr == null) {
-            return 0;
-        }
-        return (int) jArr[0];
+    public pz9(sz9 sz9Var, byte b) {
+        this.a = b;
+        this.b = sz9Var;
     }
 
-    public static void b(long j, File file, Runnable runnable) {
-        if (!a.containsKey(Long.valueOf(j))) {
-            HashMap hashMap = c;
-            ArrayList arrayList = (ArrayList) hashMap.get(Long.valueOf(j));
-            if (arrayList == null) {
-                Long valueOf = Long.valueOf(j);
-                ArrayList arrayList2 = new ArrayList();
-                hashMap.put(valueOf, arrayList2);
-                arrayList = arrayList2;
-            }
-            if (!arrayList.contains(runnable)) {
-                arrayList.add(runnable);
-            }
-            if (file != null && b.add(Long.valueOf(j))) {
-                Utilities.e.b(new xy9(file, j, (byte) 1));
-            }
+    @Override
+    public final void run() {
+        byte b = this.a;
+        sz9 sz9Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    SQLiteCursor queryFinalized = wi7.c0(sz9Var.m).b.queryFinalized("SELECT id, date FROM hashtag_recent_v2 WHERE 1", new Object[0]);
+                    ArrayList arrayList = new ArrayList();
+                    HashMap hashMap = new HashMap();
+                    while (queryFinalized.next()) {
+                        ?? obj = new Object();
+                        obj.a = queryFinalized.stringValue(0);
+                        obj.b = queryFinalized.intValue(1);
+                        arrayList.add(obj);
+                        hashMap.put(obj.a, obj);
+                    }
+                    queryFinalized.dispose();
+                    Collections.sort(arrayList, new mx9((byte) 2));
+                    pm.h3(new yy8(sz9Var, arrayList, hashMap, (byte) 21));
+                    return;
+                } catch (Exception e) {
+                    qe4.g(e, true);
+                    return;
+                }
+            default:
+                try {
+                    wi7.c0(sz9Var.m).b.executeFast("DELETE FROM hashtag_recent_v2 WHERE 1").stepThis().dispose();
+                    return;
+                } catch (Exception e2) {
+                    qe4.g(e2, true);
+                    return;
+                }
         }
     }
 }

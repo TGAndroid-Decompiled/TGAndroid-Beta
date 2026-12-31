@@ -1,290 +1,204 @@
 package defpackage;
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
-import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.animation.AnimationUtils;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.os.SystemClock;
+import android.text.TextPaint;
 public final class pc1 extends Drawable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+    public final Paint a;
+    public final Paint b;
+    public final oc1 c;
+    public final oc1 d;
+    public boolean e;
+    public final un f;
+    private final Path g;
+    public final byte h;
+    public float i;
+    public float j;
+    public float k;
+    public int l;
+    public boolean m;
+    public float n;
+    public float o;
+    public boolean p;
+    public long q;
+    public boolean r;
+    public final float[] s;
+    public final float[] t;
+    public final float[] u;
+    public final boolean[] v;
+    public int w;
 
-    public pc1(boolean z) {
-        this.a = (byte) 2;
-        Paint paint = new Paint();
-        this.b = paint;
-        Paint paint2 = new Paint();
-        this.c = paint2;
-        paint2.setStrokeWidth(nm.M(1.0f));
-        if (z) {
-            paint.setColor(-14865331);
-            paint2.setColor(-15854042);
-            return;
+    public pc1(int i) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        oc1 oc1Var = new oc1(this, (byte) 0);
+        this.c = oc1Var;
+        oc1 oc1Var2 = new oc1(this, (byte) 1);
+        this.d = oc1Var2;
+        this.e = false;
+        ct0 ct0Var = new ct0(this, (byte) 23);
+        t43 t43Var = t43.h;
+        this.f = new un(ct0Var, 350L, t43Var, 0);
+        this.g = new Path();
+        this.i = 21.0f;
+        this.s = new float[12];
+        this.t = new float[12];
+        this.u = new float[12];
+        this.v = new boolean[12];
+        this.w = 1831565813;
+        this.h = i;
+        vp1.r(paint, Paint.Style.STROKE, 1.66f);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        oc1Var.n(0.3f, 250L, t43Var);
+        oc1Var.x(pm.r1("fonts/num.otf"));
+        oc1Var.w(pm.O(12.0f));
+        oc1Var.b = 17;
+        oc1Var2.n(0.3f, 250L, t43Var);
+        oc1Var2.x(pm.r1("fonts/num.otf"));
+        oc1Var2.w(pm.O(12.0f));
+        oc1Var2.b = 17;
+        g(-1, -15033089, -1);
+    }
+
+    public static float a(float f) {
+        if (f < 0.0f) {
+            return 0.0f;
         }
-        paint.setColor(-2172970);
-        paint2.setColor(-3752002);
+        if (f > 1.0f) {
+            return 1.0f;
+        }
+        return f;
+    }
+
+    public final void b(android.graphics.Canvas r33, float r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pc1.b(android.graphics.Canvas, float):void");
+    }
+
+    public final float c() {
+        int i = this.w;
+        int i2 = i ^ (i << 13);
+        int i3 = i2 ^ (i2 >>> 17);
+        int i4 = i3 ^ (i3 << 5);
+        this.w = i4;
+        return (i4 >>> 8) / 1.6777216E7f;
+    }
+
+    public final void d(boolean z) {
+        PorterDuffXfermode porterDuffXfermode;
+        if (this.m != z) {
+            this.m = z;
+            PorterDuffXfermode porterDuffXfermode2 = null;
+            if (z) {
+                porterDuffXfermode = new PorterDuffXfermode(PorterDuff.Mode.CLEAR);
+            } else {
+                porterDuffXfermode = null;
+            }
+            this.a.setXfermode(porterDuffXfermode);
+            TextPaint textPaint = this.c.a;
+            if (z) {
+                porterDuffXfermode2 = new PorterDuffXfermode(PorterDuff.Mode.CLEAR);
+            }
+            textPaint.setXfermode(porterDuffXfermode2);
+        }
     }
 
     @Override
     public final void draw(Canvas canvas) {
-        float offsetY;
-        boolean z;
-        Canvas canvas2 = canvas;
-        byte b = this.a;
-        boolean z2 = false;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                qc1 qc1Var = (qc1) obj2;
-                if (qc1Var.c > 1) {
-                    qc1Var.c(canvas2, qc1Var.o);
-                    return;
-                } else {
-                    qc1Var.c(canvas2, (Paint) obj);
-                    return;
-                }
-            case 1:
-                Paint paint = (Paint) obj;
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj2;
-                if (chatActivityEnterView.Y0 != null) {
-                    paint.setAlpha(Math.round(chatActivityEnterView.u4 * 102.0f));
-                    float width = chatActivityEnterView.getWidth();
-                    float y = (chatActivityEnterView.Y0.getY() - chatActivityEnterView.getHeight()) + yle.c3.getIntrinsicHeight();
-                    vy1 vy1Var = chatActivityEnterView.I0;
-                    if (vy1Var == null) {
-                        offsetY = 0.0f;
-                    } else {
-                        offsetY = vy1Var.getOffsetY();
-                    }
-                    canvas.drawRect(0.0f, 0.0f, width, y + offsetY, paint);
-                    return;
-                }
-                return;
-            case 2:
-                Paint paint2 = (Paint) obj2;
-                canvas2.drawRect(getBounds(), (Paint) obj);
-                int M = nm.M(9.0f);
-                int width2 = getBounds().width() / M;
-                int height = getBounds().height() / M;
-                int i = getBounds().left;
-                int i2 = getBounds().top;
-                int i3 = 0;
-                while (i3 < width2) {
-                    int i4 = i3 + 1;
-                    float f = (M * i4) + i;
-                    canvas2.drawLine(f, i2, f, getBounds().height() + i2, paint2);
-                    canvas2 = canvas;
-                    i3 = i4;
-                }
-                int i5 = 0;
-                while (i5 < height) {
-                    i5++;
-                    float f2 = (M * i5) + i2;
-                    canvas.drawLine(i, f2, getBounds().width() + i, f2, paint2);
-                }
-                return;
-            case 3:
-                mie mieVar = (mie) obj;
-                mieVar.c(getBounds().centerX() - (mieVar.c / 2.0f), getBounds().centerY(), 1.0f, yle.u0(yle.A6, (ule) obj2), canvas2);
-                return;
-            case 4:
-                ImageReceiver imageReceiver = (ImageReceiver) obj;
-                imageReceiver.g(canvas2);
-                Drawable drawable = (Drawable) obj2;
-                int intrinsicWidth = (int) (drawable.getIntrinsicWidth() * 0.8f);
-                int intrinsicHeight = (int) (drawable.getIntrinsicHeight() * 0.8f);
-                int x = (int) oq1.x(imageReceiver.Q0, intrinsicWidth, 2.0f, imageReceiver.O0);
-                int interpolation = (int) ((((imageReceiver.R0 / 2.0f) - intrinsicHeight) + imageReceiver.P0) - ((1.0f - i63.k.getInterpolation(imageReceiver.l1)) * nm.M(16.0f)));
-                drawable.setAlpha((int) (imageReceiver.getAlpha() * Math.min(1.0f, imageReceiver.l1 * 5.0f) * 255.0f));
-                drawable.setBounds(x, interpolation, intrinsicWidth + x, intrinsicHeight + interpolation);
-                drawable.draw(canvas2);
-                return;
-            default:
-                hff hffVar = (hff) obj2;
-                fff fffVar = hffVar.W;
-                int[] iArr = hffVar.e0;
-                int[] iArr2 = hffVar.d0;
-                if (fffVar != null) {
-                    hffVar.getLocationInWindow(iArr2);
-                    ((View) obj).getLocationInWindow(iArr);
-                    canvas2.save();
-                    canvas2.translate(iArr2[0] - iArr[0], iArr2[1] - iArr[1]);
-                    Paint paint3 = hffVar.i0;
-                    RectF rectF = hffVar.h0;
-                    RectF rectF2 = hffVar.g0;
-                    Bitmap bitmap = hffVar.f0;
-                    if (bitmap != null) {
-                        float min = Math.min(1.0f, ((float) (AnimationUtils.currentAnimationTimeMillis() - hffVar.j0)) / 220.0f);
-                        if (min >= 1.0f) {
-                            hffVar.f0 = null;
-                            bitmap.recycle();
-                            z2 = false;
-                        } else {
-                            float f3 = 1.0f - min;
-                            float f4 = 1.0f - (f3 * f3);
-                            float f5 = 1.0f - (0.15f * f4);
-                            float width3 = (rectF2.width() / 2.0f) * f5;
-                            float height2 = (rectF2.height() / 2.0f) * f5;
-                            rectF.set(rectF2.centerX() - width3, rectF2.centerY() - height2, rectF2.centerX() + width3, rectF2.centerY() + height2);
-                            paint3.setAlpha((int) ((1.0f - f4) * 255.0f));
-                            canvas2.drawBitmap(bitmap, (Rect) null, rectF, paint3);
-                            z2 = true;
-                        }
-                    }
-                    if (!fffVar.a(canvas2) && !z2) {
-                        z = false;
-                    } else {
-                        z = true;
-                    }
-                    canvas2.restore();
-                    if (z) {
-                        invalidateSelf();
-                        return;
-                    } else {
-                        hffVar.post(new axe(hffVar, (byte) 25));
-                        return;
-                    }
-                }
-                return;
-        }
+        b(canvas, 1.0f);
     }
 
-    @Override
-    public final int getAlpha() {
-        switch (this.a) {
-            case 4:
-                return (int) (((ImageReceiver) this.b).getAlpha() * 255.0f);
-            default:
-                return super.getAlpha();
+    public final void e(float f) {
+        this.d.w(pm.O(f));
+        this.c.w(pm.O(f));
+    }
+
+    public final void f(int i, boolean z, boolean z2) {
+        boolean z3;
+        this.c.t(String.valueOf(i), z2, true);
+        this.d.t(String.valueOf(i), z2, true);
+        boolean z4 = this.p;
+        un unVar = this.f;
+        if (z4 && z2 && z != this.e) {
+            this.q = SystemClock.uptimeMillis();
+            this.r = z;
+            if (z) {
+                for (int i2 = 0; i2 < 12; i2++) {
+                    this.s[i2] = (float) Math.toRadians((((c() * 2.0f) - 1.0f) * 12.0f) + ((i2 * 360.0f) / 12.0f));
+                    this.t[i2] = pm.O((c() * 5.0f) + 7.0f);
+                    this.u[i2] = pm.O((c() * 0.8f) + 1.0f) / 2.0f;
+                    if ((i2 & 1) == 1) {
+                        z3 = true;
+                    } else {
+                        z3 = false;
+                    }
+                    this.v[i2] = z3;
+                }
+            }
+            this.e = z;
+            unVar.g(z, true);
+            invalidateSelf();
+            return;
         }
+        if (z4 && !z2) {
+            this.q = 0L;
+        }
+        this.e = z;
+        if (!z2) {
+            unVar.g(z, true);
+        }
+        invalidateSelf();
+    }
+
+    public final void g(int i, int i2, int i3) {
+        this.l = i;
+        this.a.setColor(i);
+        this.c.u(i);
+        this.d.u(i3);
+        this.b.setColor(i2);
     }
 
     @Override
     public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 2:
-                return 0;
-            default:
-                return super.getIntrinsicHeight();
-        }
+        return pm.M(24.0f);
     }
 
     @Override
     public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 2:
-                return 0;
-            default:
-                return super.getIntrinsicWidth();
-        }
+        return pm.M(24.0f);
     }
 
     @Override
     public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 3:
-                return -2;
-            case 2:
-            case 4:
-                return 0;
-            default:
-                return -3;
-        }
+        return -2;
     }
 
     @Override
-    public final void onBoundsChange(Rect rect) {
-        switch (this.a) {
-            case 4:
-                ((ImageReceiver) this.b).g0(nm.M(2.0f) + rect.left, nm.M(2.0f) + rect.top, nu8.C(2.0f, rect.left, rect.right - nm.M(2.0f)), nu8.C(2.0f, rect.top, rect.bottom - nm.M(2.0f)));
-                return;
-            default:
-                super.onBoundsChange(rect);
-                return;
-        }
+    public final void setBounds(Rect rect) {
+        super.setBounds(rect);
+        this.n = getBounds().centerX();
+        this.o = getBounds().centerY();
     }
 
     @Override
     public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-                return;
-            case 4:
-                ((ImageReceiver) this.b).setAlpha(i / 255.0f);
-                return;
-            default:
-                return;
-        }
+    }
+
+    @Override
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        this.n = getBounds().centerX();
+        this.o = getBounds().centerY();
     }
 
     @Override
     public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(int i) {
-    }
-
-    private final void c(int i) {
-    }
-
-    private final void d(int i) {
-    }
-
-    private final void e(int i) {
-    }
-
-    private final void f(ColorFilter colorFilter) {
-    }
-
-    private final void g(ColorFilter colorFilter) {
-    }
-
-    private final void h(ColorFilter colorFilter) {
-    }
-
-    private final void i(ColorFilter colorFilter) {
-    }
-
-    private final void j(ColorFilter colorFilter) {
-    }
-
-    private final void k(ColorFilter colorFilter) {
-    }
-
-    public pc1(Object obj, Object obj2, boolean z, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-    }
-
-    public pc1(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
-    }
-
-    public pc1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = (byte) 1;
-        this.c = chatActivityEnterView;
-        Paint paint = new Paint();
-        this.b = paint;
-        paint.setColor(0);
     }
 }

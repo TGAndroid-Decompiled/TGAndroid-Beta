@@ -1,41 +1,51 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class a2e extends TLMethod {
-    public ArrayList<Integer> id;
-    public boolean increment;
-    public g8c peer;
+    public String about;
+    public String address;
+    public boolean broadcast;
+    public int flags;
+    public boolean for_import;
+    public boolean forum;
+    public a2c geo_point;
+    public boolean megagroup;
+    public String title;
+    public int ttl_period;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-1228606141 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.views = new ArrayList<>();
-            tLObject2.chats = new ArrayList<>();
-            tLObject2.users = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (hfd) TLObject.TLdeserialize("messages.messageViews", tLObject, inputSerializedData, i, z);
+        return g8d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getMessagesViews";
+        return "channels.createChannel";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1468322785);
-        this.peer.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.id);
-        outputSerializedData.writeBool(this.increment);
+        outputSerializedData.writeInt32(-1862244601);
+        int flag = TLObject.setFlag(this.flags, 1, this.broadcast);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.megagroup);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 8, this.for_import);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 32, this.forum);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
+        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeString(this.about);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.geo_point.serializeToStream(outputSerializedData);
+            outputSerializedData.writeString(this.address);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            outputSerializedData.writeInt32(this.ttl_period);
+        }
     }
 }

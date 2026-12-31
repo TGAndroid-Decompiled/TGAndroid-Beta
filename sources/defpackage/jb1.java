@@ -1,115 +1,114 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.lang.annotation.Annotation;
-import java.util.List;
-import java.util.Map;
-public abstract class jb1 implements a46, Serializable {
-    public static final Object NO_RECEIVER = ib1.a;
-    private final boolean isTopLevel;
-    private final String name;
-    private final Class owner;
-    protected final Object receiver;
-    private transient a46 reflected;
-    private final String signature;
+import android.app.Activity;
+import android.content.Context;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class jb1 extends sy0 {
+    public final byte k1 = 0;
+    public Object l1;
+    public Object m1;
+    public Object n1;
 
-    public jb1(Object obj, Class cls, String str, String str2, boolean z) {
-        this.receiver = obj;
-        this.owner = cls;
-        this.name = str;
-        this.signature = str2;
-        this.isTopLevel = z;
-    }
-
-    @Override
-    public Object call(Object... objArr) {
-        return getReflected().call(objArr);
-    }
-
-    @Override
-    public Object callBy(Map map) {
-        return getReflected().callBy(map);
-    }
-
-    public a46 compute() {
-        a46 a46Var = this.reflected;
-        if (a46Var == null) {
-            a46 computeReflected = computeReflected();
-            this.reflected = computeReflected;
-            return computeReflected;
+    public jb1(Activity activity, fo5[] fo5VarArr, int i, mb1 mb1Var) {
+        super(activity, false);
+        this.m1 = fo5VarArr;
+        this.n1 = mb1Var;
+        fo5VarArr[0].setFragmentStack(new ArrayList());
+        ib1 ib1Var = new ib1(this, i);
+        this.l1 = ib1Var;
+        ib1Var.H = true;
+        ((ActionBarLayout) fo5VarArr[0]).b(-1, ib1Var);
+        ((ActionBarLayout) fo5VarArr[0]).e0();
+        ViewGroup view = fo5VarArr[0].getView();
+        int i2 = this.v0;
+        view.setPadding(i2, 0, i2, 0);
+        ib1Var.R = mb1Var;
+        if (mb1Var.O0() != null) {
+            ib1Var.c.setText(mb1Var.O0());
         }
-        return a46Var;
-    }
-
-    public a46 computeReflected() {
-        pi9.a.getClass();
-        return this;
+        this.b = fo5VarArr[0].getView();
+        this.x0 = false;
+        setOnDismissListener(new n1(this, (byte) 10));
     }
 
     @Override
-    public List<Annotation> getAnnotations() {
-        return getReflected().getAnnotations();
-    }
-
-    public Object getBoundReceiver() {
-        return this.receiver;
-    }
-
-    public String getName() {
-        return this.name;
-    }
-
-    public b46 getOwner() {
-        Class cls = this.owner;
-        if (cls == null) {
-            return null;
+    public final void dismiss() {
+        switch (this.k1) {
+            case 0:
+                super.dismiss();
+                ((fo5[]) this.m1)[0] = null;
+                ((mb1) this.n1).onDismiss();
+                return;
+            default:
+                super.dismiss();
+                return;
         }
-        if (this.isTopLevel) {
-            pi9.a.getClass();
-            return new d58(cls);
+    }
+
+    @Override
+    public final void onBackPressed() {
+        switch (this.k1) {
+            case 0:
+                fo5[] fo5VarArr = (fo5[]) this.m1;
+                fo5 fo5Var = fo5VarArr[0];
+                if (fo5Var != null && fo5Var.getFragmentStack().size() > 1) {
+                    ((ActionBarLayout) fo5VarArr[0]).F();
+                    return;
+                } else {
+                    super.onBackPressed();
+                    return;
+                }
+            default:
+                super.onBackPressed();
+                return;
         }
-        return pi9.a(cls);
     }
 
     @Override
-    public List<Object> getParameters() {
-        return getReflected().getParameters();
+    public final void show() {
+        switch (this.k1) {
+            case 1:
+                super.show();
+                ((d79) this.n1).d();
+                return;
+            default:
+                super.show();
+                return;
+        }
     }
 
-    public abstract a46 getReflected();
-
-    @Override
-    public f46 getReturnType() {
-        getReflected().getReturnType();
-        return null;
-    }
-
-    public String getSignature() {
-        return this.signature;
-    }
-
-    @Override
-    public List<Object> getTypeParameters() {
-        return getReflected().getTypeParameters();
+    public final void y0(String str) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
+        alertDialog$Builder.e(new CharSequence[]{rf6.M0(2131751690, null)}, new cj(this, str, (byte) 11));
+        alertDialog$Builder.o();
     }
 
     @Override
-    public g46 getVisibility() {
-        return getReflected().getVisibility();
+    public final boolean z() {
+        switch (this.k1) {
+            case 0:
+                return false;
+            default:
+                return super.z();
+        }
     }
 
-    @Override
-    public boolean isAbstract() {
-        return getReflected().isAbstract();
+    public final void z0() {
+        ?? tLMethod = new TLMethod();
+        ykb ykbVar = (ykb) this.l1;
+        tLMethod.encrypted_requests_disabled = ykbVar.encrypted_requests_disabled;
+        tLMethod.call_requests_disabled = ykbVar.call_requests_disabled;
+        tLMethod.flags = 3;
+        tLMethod.hash = ykbVar.hash;
+        ConnectionsManager.getInstance(this.a).sendRequest(tLMethod, new mf1((byte) 2));
     }
 
-    @Override
-    public boolean isFinal() {
-        return getReflected().isFinal();
-    }
-
-    @Override
-    public boolean isOpen() {
-        return getReflected().isOpen();
+    public jb1(Context context, boolean z) {
+        super(context, z);
     }
 }

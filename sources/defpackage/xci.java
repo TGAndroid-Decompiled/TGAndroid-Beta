@@ -1,12 +1,33 @@
 package defpackage;
-
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 public abstract class xci {
-    public static boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, phi phiVar, Object obj, Object obj2) {
-        while (!atomicReferenceFieldUpdater.compareAndSet(phiVar, obj, obj2)) {
-            if (atomicReferenceFieldUpdater.get(phiVar) != obj && atomicReferenceFieldUpdater.get(phiVar) != obj) {
-                return false;
+    public static boolean a(String str) {
+        if (str == null || str.length() == 0) {
+            return false;
+        }
+        int length = str.length();
+        for (int i = 0; i < length; i++) {
+            char charAt = str.charAt(i);
+            if (charAt != '\t' && charAt != ' ' && charAt != '\"' && charAt != ',' && charAt != '/' && charAt != '{' && charAt != '}' && charAt != '(' && charAt != ')') {
+                switch (charAt) {
+                    case ':':
+                    case ';':
+                    case '<':
+                    case '=':
+                    case '>':
+                    case '?':
+                    case '@':
+                        break;
+                    default:
+                        switch (charAt) {
+                            case '[':
+                            case '\\':
+                            case ']':
+                                break;
+                            default:
+                        }
+                }
             }
+            return false;
         }
         return true;
     }

@@ -1,74 +1,28 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import org.telegram.ui.l;
-import org.telegram.ui.web.HttpGetFileTask;
-public final class su implements Runnable {
+public final class su implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final float b;
-    public final Object c;
+    public final l b;
 
-    public su(Object obj, float f, byte b) {
+    public su(l lVar, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = f;
+        this.b = lVar;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        float f = this.b;
-        Object obj = this.c;
+        l lVar = this.b;
         switch (b) {
             case 0:
-                ((l) obj).l0.Q.c(true, f);
-                return;
-            case 1:
-                f31 f31Var = (f31) obj;
-                if (f31Var.a.getTranslationX() == f) {
-                    f31Var.H.b();
-                    return;
-                }
-                return;
-            case 2:
-                HttpGetFileTask.a((HttpGetFileTask) obj, f);
-                return;
-            case 3:
-                ((cr7) ((nk4) obj).a).d.k(f);
-                return;
-            case 4:
-                fy8 fy8Var = (fy8) obj;
-                int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-                flf flfVar = fy8Var.c;
-                int i2 = flfVar.x;
-                if (i > 0) {
-                    if (i2 < 2) {
-                        flfVar.c(i2 + 1, true);
-                    }
-                } else if (i2 > 0) {
-                    flfVar.c(i2 - 1, true);
-                }
-                fy8Var.b = false;
-                return;
-            case 5:
-                d1a d1aVar = ((v0a) obj).a;
-                if (d1aVar.w0 != f) {
-                    d1aVar.w0 = f;
-                    d1aVar.r();
-                    d1aVar.f.requestLayout();
-                    return;
-                }
-                return;
-            case 6:
-                p1a p1aVar = (p1a) obj;
-                p1aVar.i = f;
-                fa4 fa4Var = p1aVar.f;
-                if (fa4Var != null) {
-                    fa4Var.R(f);
-                    return;
-                }
+                lVar.V(((Integer) valueAnimator.getAnimatedValue()).intValue());
                 return;
             default:
-                ((dwa) ((ui2) obj).c).d.k(f);
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lVar.d1 = floatValue;
+                lVar.u0.setTranslationY(((1.0f - floatValue) * pm.M(51.0f)) + lVar.t0);
                 return;
         }
     }

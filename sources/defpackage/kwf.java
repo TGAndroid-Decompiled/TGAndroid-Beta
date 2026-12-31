@@ -1,13 +1,20 @@
 package defpackage;
-
-import android.graphics.Bitmap;
-import java.util.List;
 public final class kwf {
-    public final Bitmap a;
-    public final List b;
-
-    public kwf(Bitmap bitmap, int i, List list) {
-        this.b = list;
-        this.a = bitmap;
-    }
+    public String a;
+    public boolean b;
+    public boolean c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public float l;
+    public boolean m;
+    public float n;
+    public float o;
+    public int p;
+    public boolean q;
 }

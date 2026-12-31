@@ -1,31 +1,27 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class lkb implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final rlb b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class lkb extends ikb {
+    public String tone;
 
-    public lkb(rlb rlbVar, byte b) {
-        this.a = b;
-        this.b = rlbVar;
+    @Override
+    public final String getName() {
+        return "aiComposeToneDefault";
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        rlb rlbVar = this.b;
-        switch (b) {
-            case 0:
-                rlbVar.b1.x(3, false);
-                rlbVar.u0 = null;
-                return;
-            default:
-                hlb hlbVar = rlbVar.b1;
-                if (hlbVar != null) {
-                    hlbVar.x(4, false);
-                    return;
-                }
-                return;
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.tone = inputSerializedData.readString(z);
+        this.emoji_id = inputSerializedData.readInt64(z);
+        this.title = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1683135468);
+        outputSerializedData.writeString(this.tone);
+        outputSerializedData.writeInt64(this.emoji_id);
+        outputSerializedData.writeString(this.title);
     }
 }

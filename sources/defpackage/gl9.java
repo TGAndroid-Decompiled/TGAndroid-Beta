@@ -1,40 +1,51 @@
 package defpackage;
 
-import android.content.Context;
+import android.text.SpannableString;
+import android.text.TextUtils;
 public final class gl9 implements Runnable {
     public final byte a;
-    public final Runnable b;
-    public final v41 c;
-    public final Context d;
-    public final ule e;
+    public final cq9 b;
 
-    public gl9(Runnable runnable, v41 v41Var, Context context, ule uleVar, byte b) {
+    public gl9(cq9 cq9Var, byte b) {
         this.a = b;
-        this.b = runnable;
-        this.c = v41Var;
-        this.d = context;
-        this.e = uleVar;
+        this.b = cq9Var;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        ule uleVar = this.e;
-        Context context = this.d;
-        v41 v41Var = this.c;
-        Runnable runnable = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                runnable.run();
-                v41Var.c(nm.S2(fj6.M0(2131754480, null), -1, 2, new rh1(context, (byte) 10), uleVar)).j();
-                return;
-            case 1:
-                runnable.run();
-                v41Var.c(nm.S2(fj6.M0(2131754480, null), -1, 2, new rh1(context, (byte) 12), uleVar)).j();
+                this.b.w();
                 return;
             default:
-                runnable.run();
-                v41Var.c(nm.S2(fj6.M0(2131754480, null), -1, 2, new rh1(context, (byte) 13), uleVar)).j();
+                cq9 cq9Var = this.b;
+                cq9Var.K = null;
+                hm0 hm0Var = cq9Var.y;
+                if (hm0Var != null) {
+                    wjc wjcVar = hm0Var.b;
+                    if ((wjcVar instanceof llc) && !TextUtils.isEmpty(((llc) wjcVar).language)) {
+                        String obj = cq9Var.f.getText().toString();
+                        if (!obj.equals(cq9Var.L)) {
+                            hm0 hm0Var2 = cq9Var.y;
+                            String str = ((llc) hm0Var2.b).language;
+                            int i = cq9Var.M + 1;
+                            cq9Var.M = i;
+                            hp2 hp2Var = new hp2(cq9Var, i, hm0Var2, obj, (byte) 6);
+                            fs8 fs8Var = tk2.a;
+                            SpannableString spannableString = new SpannableString(obj);
+                            String b = fs8.b(str);
+                            if (!b.isEmpty() && spannableString.length() != 0) {
+                                tk2.a.e(spannableString.toString(), b, new y72(spannableString, hp2Var, (byte) 8));
+                                return;
+                            } else {
+                                pm.h3(new sa2(hp2Var, spannableString, (byte) 20));
+                                return;
+                            }
+                        }
+                        return;
+                    }
+                    return;
+                }
                 return;
         }
     }

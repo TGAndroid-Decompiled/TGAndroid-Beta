@@ -1,14 +1,12 @@
 package defpackage;
-public final class cuh {
-    public final elh a;
-    public final hmh b;
-    public final cth c;
-    public final sth d;
+public final class cuh extends qdh {
+    public final void c(vvh vvhVar) {
+        b();
+        ouh.q((ouh) this.b, (owh) vvhVar.a());
+    }
 
-    public cuh(zia ziaVar) {
-        this.a = (elh) ziaVar.b;
-        this.b = (hmh) ziaVar.c;
-        this.c = (cth) ziaVar.d;
-        this.d = (sth) ziaVar.e;
+    public final void d(e4i e4iVar) {
+        b();
+        ouh.s((ouh) this.b, (m4i) e4iVar.a());
     }
 }

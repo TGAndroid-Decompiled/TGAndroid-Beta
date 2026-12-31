@@ -1,75 +1,42 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.PorterDuff;
+import android.content.Context;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class ja1 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final AtomicBoolean b;
-    public final View c;
-    public final Object d;
-    public final Object e;
+public final class ja1 extends zef {
+    public static final int b = 0;
 
-    public ja1(View view, AtomicBoolean atomicBoolean, Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = view;
-        this.b = atomicBoolean;
-        this.d = obj;
-        this.e = obj2;
+    static {
+        zef.h(new zef());
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        int i;
-        int i2;
-        byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.d;
-        AtomicBoolean atomicBoolean = this.b;
-        View view = this.c;
-        switch (b) {
-            case 0:
-                FrameLayout frameLayout = (FrameLayout) view;
-                od6 od6Var = (od6) obj2;
-                String str = (String) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float abs = (Math.abs(floatValue - 0.5f) / 5.0f) + 0.9f;
-                frameLayout.setScaleX(abs);
-                frameLayout.setScaleY(abs);
-                if (floatValue >= 0.5f && !atomicBoolean.get()) {
-                    atomicBoolean.set(true);
-                    od6Var.setText(str);
-                    return;
-                }
-                return;
-            default:
-                ImageView imageView = (ImageView) view;
-                boolean[] zArr = (boolean[]) obj2;
-                ule uleVar = (ule) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float abs2 = ((Math.abs(floatValue2 - 0.5f) / 0.5f) * 0.25f) + 0.75f;
-                imageView.setScaleX(abs2);
-                imageView.setScaleY(abs2);
-                if (floatValue2 >= 0.5f && !atomicBoolean.get()) {
-                    atomicBoolean.set(true);
-                    if (zArr[0]) {
-                        i = yle.xi;
-                    } else {
-                        i = yle.t6;
-                    }
-                    ane.s(imageView, i, uleVar, PorterDuff.Mode.SRC_IN);
-                    if (zArr[0]) {
-                        i2 = 2131232852;
-                    } else {
-                        i2 = 2131232853;
-                    }
-                    imageView.setImageResource(i2);
-                    return;
-                }
-                return;
+    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+        String lowerCase;
+        ka1 ka1Var = (ka1) view;
+        iqb iqbVar = (iqb) affVar.H;
+        View.OnClickListener onClickListener = affVar.E;
+        ka1Var.c = iqbVar;
+        w09 w09Var = ka1Var.b;
+        w09Var.setTag(Long.valueOf(iqbVar.id));
+        if (gd2.T(iqbVar) && !iqbVar.megagroup) {
+            if (!gd2.t0(iqbVar)) {
+                lowerCase = rf6.M0(2131752258, null).toLowerCase();
+            } else {
+                lowerCase = rf6.M0(2131752247, null).toLowerCase();
+            }
+        } else if (iqbVar.has_geo) {
+            lowerCase = rf6.M0(2131748248, null);
+        } else if (!gd2.t0(iqbVar)) {
+            lowerCase = rf6.M0(2131748247, null).toLowerCase();
+        } else {
+            lowerCase = rf6.M0(2131748244, null).toLowerCase();
         }
+        ka1Var.a.v(iqbVar, null, null, lowerCase, false, false);
+        w09Var.setOnClickListener(onClickListener);
+    }
+
+    @Override
+    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+        return new ka1(context);
     }
 }

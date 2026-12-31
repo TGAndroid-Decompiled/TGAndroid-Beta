@@ -1,11 +1,16 @@
 package defpackage;
 
-import android.os.IInterface;
-import android.support.v4.media.session.PlaybackStateCompat;
-public interface zq5 extends IInterface {
-    void N(PlaybackStateCompat playbackStateCompat);
-
-    void g(int i);
-
-    void i(int i);
+import android.graphics.drawable.Drawable;
+public final class zq5 {
+    public tq5 a;
+    public String b;
+    public tq5 c;
+    public String d;
+    public tq5 e;
+    public String f;
+    public Drawable g;
+    public long h;
+    public int i;
+    public Object j;
+    public String k;
 }

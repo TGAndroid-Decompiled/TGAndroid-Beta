@@ -1,52 +1,77 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class ry0 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final dz0 b;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.DrawableWrapper;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+public final class ry0 extends DrawableWrapper {
+    public final byte a = 0;
+    public Object b;
 
-    public ry0(dz0 dz0Var, byte b) {
-        this.a = b;
-        this.b = dz0Var;
+    public ry0(ScrollSlidingTextTabStrip scrollSlidingTextTabStrip, rq9 rq9Var) {
+        super(rq9Var);
+        this.b = scrollSlidingTextTabStrip;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        dz0 dz0Var = this.b;
-        switch (b) {
+    public final ColorFilter getColorFilter() {
+        switch (this.a) {
             case 0:
-                dz0Var.E0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                uy0 uy0Var = dz0Var.c;
-                if (uy0Var != null) {
-                    uy0Var.invalidate();
-                    return;
-                }
-                return;
+                return (ColorFilter) this.b;
+            default:
+                return super.getColorFilter();
+        }
+    }
+
+    @Override
+    public final boolean getPadding(Rect rect) {
+        switch (this.a) {
             case 1:
-                dz0Var.c0();
-                return;
-            case 2:
-                dz0Var.E0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                uy0 uy0Var2 = dz0Var.c;
-                if (uy0Var2 != null) {
-                    uy0Var2.invalidate();
+                if (((ScrollSlidingTextTabStrip) this.b).p0) {
+                    rect.set(0, 0, 0, 0);
+                    return false;
+                }
+                rect.set(pm.M(4.0f), pm.M(4.0f), pm.M(4.0f), pm.M(4.0f));
+                return true;
+            default:
+                return super.getPadding(rect);
+        }
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = getDrawable();
+                if (drawable != null) {
+                    int height = rect.height();
+                    int i = ScrollSlidingTextTabStrip.t0;
+                    int d = ((ScrollSlidingTextTabStrip) this.b).d(height);
+                    drawable.setBounds(pm.M(4.0f) + rect.left, rect.top + d, rect.right - pm.M(4.0f), rect.bottom - d);
                     return;
                 }
-                return;
-            case 3:
-                dz0Var.c0();
-                return;
-            case 4:
-                dz0Var.c0();
-                return;
-            case 5:
-                dz0Var.c0();
                 return;
             default:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                dz0Var.t0(dz0Var.a0.intValue(), intValue, intValue);
+                super.onBoundsChange(rect);
                 return;
         }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        switch (this.a) {
+            case 0:
+                this.b = colorFilter;
+                super.setColorFilter(colorFilter);
+                return;
+            default:
+                super.setColorFilter(colorFilter);
+                return;
+        }
+    }
+
+    public ry0(Drawable drawable) {
+        super(drawable);
     }
 }

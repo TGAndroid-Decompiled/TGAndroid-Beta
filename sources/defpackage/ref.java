@@ -1,149 +1,98 @@
 package defpackage;
 
 import android.content.Context;
-import android.hardware.display.DisplayManager;
-import android.os.Build;
-import android.os.SystemClock;
-import android.view.Choreographer;
-import android.view.Surface;
-public final class ref {
-    public final dv6 a;
-    public final wef b;
-    public final short c;
-    public boolean d;
-    public long g;
-    public boolean i;
-    public boolean l;
-    public boolean m;
-    public int e = 0;
-    public long f = -9223372036854775807L;
-    public long h = -9223372036854775807L;
-    public float j = 1.0f;
-    public irb k = irb.a;
+import android.content.res.Resources;
+import android.graphics.Typeface;
+import android.util.Log;
+import java.io.File;
+import java.lang.reflect.Array;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+public class ref extends wdi {
+    public static Class a = null;
+    public static Constructor b = null;
+    public static Method c = null;
+    public static Method d = null;
+    public static boolean e = false;
 
-    public ref(Context context, dv6 dv6Var, long j) {
-        this.a = dv6Var;
-        this.c = (int) j;
-        this.b = new wef(context);
-    }
-
-    public final int a(long r29, long r31, long r33, long r35, boolean r37, boolean r38, long r39, long r41, defpackage.h01 r43) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ref.a(long, long, long, long, boolean, boolean, long, long, h01):int");
-    }
-
-    public final boolean b(boolean z) {
-        if (z && (this.e == 3 || (this.m && !this.l))) {
-            this.h = -9223372036854775807L;
-            return true;
-        } else if (this.h == -9223372036854775807L) {
-            return false;
-        } else {
-            this.k.getClass();
-            if (SystemClock.elapsedRealtime() < this.h) {
-                return true;
-            }
-            this.h = -9223372036854775807L;
+    public static boolean f(Object obj, String str, int i, boolean z) {
+        g();
+        try {
+            return ((Boolean) c.invoke(obj, str, Integer.valueOf(i), Boolean.valueOf(z))).booleanValue();
+        } catch (IllegalAccessException | InvocationTargetException e2) {
+            une.c(e2);
             return false;
         }
     }
 
-    public final void c(boolean z) {
-        long j;
-        this.i = z;
-        long j2 = this.c;
-        if (j2 > 0) {
-            this.k.getClass();
-            j = SystemClock.elapsedRealtime() + j2;
-        } else {
-            j = -9223372036854775807L;
-        }
-        this.h = j;
-    }
-
-    public final void d() {
-        tef tefVar;
-        this.d = true;
-        this.k.getClass();
-        this.g = lbf.X(SystemClock.elapsedRealtime());
-        wef wefVar = this.b;
-        wefVar.d = true;
-        wefVar.b();
-        if (!wefVar.b) {
-            DisplayManager displayManager = (DisplayManager) wefVar.a.getSystemService("display");
-            tef tefVar2 = null;
-            if (displayManager != null) {
-                try {
-                    Choreographer choreographer = Choreographer.getInstance();
-                    if (Build.VERSION.SDK_INT >= 33) {
-                        tefVar = new vef(choreographer, displayManager);
-                    } else {
-                        tefVar = new tef(choreographer, displayManager);
-                    }
-                    tefVar2 = tefVar;
-                } catch (RuntimeException e) {
-                    tgg.h("VideoFrameReleaseHelper", "Vsync sampling disabled due to platform error", e);
-                }
-            }
-            wefVar.c = tefVar2;
-            wefVar.b = true;
-        }
-        tef tefVar3 = wefVar.c;
-        if (tefVar3 != null) {
-            tefVar3.a();
-        }
-        wefVar.c(false);
-    }
-
-    public final void e(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i == 2) {
-                    this.e = Math.min(this.e, 2);
-                } else {
-                    rfe.a();
-                    return;
-                }
-            } else {
-                this.e = 0;
-            }
-        } else {
-            this.e = 1;
-        }
-        this.b.b();
-    }
-
-    public final void f(Surface surface) {
-        boolean z;
-        if (surface != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.l = z;
-        this.m = false;
-        wef wefVar = this.b;
-        if (wefVar.e != surface) {
-            wefVar.a();
-            wefVar.e = surface;
-            wefVar.c(true);
-        }
-        this.e = Math.min(this.e, 1);
-    }
-
-    public final void g(float f) {
-        boolean z;
-        if (f > 0.0f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        wyh.f(z);
-        if (f == this.j) {
+    public static void g() {
+        Method method;
+        Class<?> cls;
+        Method method2;
+        if (e) {
             return;
         }
-        this.j = f;
-        wef wefVar = this.b;
-        wefVar.h = f;
-        wefVar.c(false);
+        e = true;
+        Constructor<?> constructor = null;
+        try {
+            cls = Class.forName("android.graphics.FontFamily");
+            Constructor<?> constructor2 = cls.getConstructor(null);
+            method2 = cls.getMethod("addFontWeightStyle", String.class, Integer.TYPE, Boolean.TYPE);
+            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
+            constructor = constructor2;
+        } catch (ClassNotFoundException | NoSuchMethodException e2) {
+            Log.e("TypefaceCompatApi21Impl", e2.getClass().getName(), e2);
+            method = null;
+            cls = null;
+            method2 = null;
+        }
+        b = constructor;
+        a = cls;
+        c = method2;
+        d = method;
+    }
+
+    @Override
+    public Typeface a(Context context, iq4 iq4Var, Resources resources, int i) {
+        jq4[] jq4VarArr;
+        g();
+        try {
+            Object newInstance = b.newInstance(null);
+            for (jq4 jq4Var : iq4Var.a) {
+                File c2 = ydi.c(context);
+                if (c2 == null) {
+                    return null;
+                }
+                try {
+                    if (ydi.a(c2, resources, jq4Var.f) && f(newInstance, c2.getPath(), jq4Var.b, jq4Var.c)) {
+                        c2.delete();
+                    }
+                } catch (RuntimeException unused) {
+                } catch (Throwable th) {
+                    c2.delete();
+                    throw th;
+                }
+                c2.delete();
+                return null;
+            }
+            g();
+            try {
+                Object newInstance2 = Array.newInstance(a, 1);
+                Array.set(newInstance2, 0, newInstance);
+                return (Typeface) d.invoke(null, newInstance2);
+            } catch (IllegalAccessException | InvocationTargetException e2) {
+                une.c(e2);
+                return null;
+            }
+        } catch (IllegalAccessException | InstantiationException | InvocationTargetException e3) {
+            une.c(e3);
+            return null;
+        }
+    }
+
+    @Override
+    public android.graphics.Typeface b(android.content.Context r3, defpackage.mq4[] r4, int r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ref.b(android.content.Context, mq4[], int):android.graphics.Typeface");
     }
 }

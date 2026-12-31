@@ -1,54 +1,29 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class vrd extends TLMethod {
-    public boolean auto_code_entry;
-    public l1c email_verification;
-    private int flags;
-    public String phone_code;
-    public String phone_code_hash;
-    public String phone_number;
-
+import org.telegram.tgnet.Vector;
+public final class vrd extends urd {
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return c8d.a(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "auth.signIn";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-1923962543);
-        int flag = TLObject.setFlag(this.flags, 4, this.auto_code_entry);
-        this.flags = flag;
-        boolean z2 = false;
-        if (this.phone_code != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag2 = TLObject.setFlag(flag, 1, z);
-        this.flags = flag2;
-        if (this.email_verification != null) {
-            z2 = true;
-        }
-        int flag3 = TLObject.setFlag(flag2, 2, z2);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
-        outputSerializedData.writeString(this.phone_number);
-        outputSerializedData.writeString(this.phone_code_hash);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.phone_code);
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.balance = zbi.b(inputSerializedData.readInt64(z));
         if (TLObject.hasFlag(this.flags, 2)) {
-            this.email_verification.serializeToStream(outputSerializedData);
+            this.subscriptions = Vector.deserialize(inputSerializedData, new ppd((byte) 15), z);
         }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.subscriptions_next_offset = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.subscriptions_missing_balance = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.history = Vector.deserialize(inputSerializedData, new ppd((byte) 16), z);
+        }
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.next_offset = inputSerializedData.readString(z);
+        }
+        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
     }
 }

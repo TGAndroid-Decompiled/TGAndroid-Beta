@@ -1,90 +1,114 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.messenger.voip.VoIPGroupNotification;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class xh7 implements RequestDelegate {
-    public final byte a = 2;
-    public final Object b;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+public final class xh7 implements Runnable {
+    public final byte a;
+    public final wi7 b;
     public final long c;
-    public final int d;
-    public final int e;
-    public final long f;
-    public final boolean g;
-    public final Object h;
+    public final pi7 d;
 
-    public xh7(mk7 mk7Var, long j, int i, int i2, long j2, boolean z, so1 so1Var) {
-        this.b = mk7Var;
+    public xh7(wi7 wi7Var, long j, pi7 pi7Var, byte b) {
+        this.a = b;
+        this.b = wi7Var;
         this.c = j;
-        this.d = i;
-        this.e = i2;
-        this.f = j2;
-        this.g = z;
-        this.h = so1Var;
+        this.d = pi7Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.b;
+        SQLiteCursor sQLiteCursor = null;
+        final pi7 pi7Var = this.d;
+        long j = this.c;
+        wi7 wi7Var = this.b;
+        final int i = 0;
         switch (b) {
             case 0:
-                mk7 mk7Var = (mk7) obj2;
-                g8c g8cVar = (g8c) obj;
-                long j = this.c;
-                if (j != 0) {
-                    mk7Var.getMessagesStorage().w1(j);
-                }
-                if (tL_error == null) {
-                    qcd qcdVar = (qcd) tLObject;
-                    int i = qcdVar.offset;
-                    long j2 = this.f;
-                    if (i > 0) {
-                        mk7Var.W(j2, 0, this.d, this.e, this.g, g8cVar, 0L);
+                try {
+                    try {
+                        SQLiteDatabase sQLiteDatabase = wi7Var.b;
+                        Locale locale = Locale.US;
+                        sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT COUNT(mid) FROM messages_v2 WHERE uid = " + j, new Object[0]);
+                        if (sQLiteCursor.next()) {
+                            i = sQLiteCursor.intValue(0);
+                        }
+                        sQLiteCursor.dispose();
+                        pm.h3(new Runnable() {
+                            @Override
+                            public final void run() {
+                                byte b2 = r3;
+                                int i2 = i;
+                                pi7 pi7Var2 = pi7Var;
+                                switch (b2) {
+                                    case 0:
+                                        pi7Var2.a(i2);
+                                        return;
+                                    default:
+                                        pi7Var2.a(i2);
+                                        return;
+                                }
+                            }
+                        });
+                    } catch (Exception e) {
+                        wi7Var.p(e, true);
+                        if (sQLiteCursor == null) {
+                            return;
+                        }
                     }
-                    mk7Var.b4(qcdVar.pts, -1, qcdVar.pts_count);
-                    cn7 messagesStorage = mk7Var.getMessagesStorage();
-                    messagesStorage.a.b(new cm7(messagesStorage, j2, (byte) 4));
+                    sQLiteCursor.dispose();
                     return;
+                } catch (Throwable th) {
+                    if (sQLiteCursor != null) {
+                        sQLiteCursor.dispose();
+                    }
+                    throw th;
                 }
-                return;
-            case 1:
-                mk7 mk7Var2 = (mk7) obj2;
-                so1 so1Var = (so1) obj;
-                if (tL_error == null) {
-                    qcd qcdVar2 = (qcd) tLObject;
-                    mk7Var2.b4(qcdVar2.pts, -1, qcdVar2.pts_count);
-                    mk7Var2.getMessagesStorage().a.b(new aj7(mk7Var2, this.c, this.d, this.e, this.f, qcdVar2, this.g, so1Var));
-                    return;
-                }
-                nm.h3(new yv6(so1Var, (byte) 14));
-                return;
             default:
-                VoIPGroupNotification.lambda$request$1(this.d, this.c, this.f, this.e, this.g, (Context) obj2, (String) obj, tLObject, tL_error);
-                return;
+                try {
+                    try {
+                        final int i2 = -1;
+                        if (wi7Var.N.f(j) == null) {
+                            sQLiteCursor = wi7Var.b.queryFinalized("SELECT folder_id FROM dialogs WHERE did = ?", Long.valueOf(j));
+                            if (sQLiteCursor.next()) {
+                                i2 = sQLiteCursor.intValue(0);
+                            }
+                            sQLiteCursor.dispose();
+                        }
+                        pm.h3(new Runnable() {
+                            @Override
+                            public final void run() {
+                                byte b2 = r3;
+                                int i22 = i2;
+                                pi7 pi7Var2 = pi7Var;
+                                switch (b2) {
+                                    case 0:
+                                        pi7Var2.a(i22);
+                                        return;
+                                    default:
+                                        pi7Var2.a(i22);
+                                        return;
+                                }
+                            }
+                        });
+                        if (sQLiteCursor == null) {
+                            return;
+                        }
+                    } catch (Exception e2) {
+                        wi7Var.p(e2, true);
+                        if (sQLiteCursor == null) {
+                            return;
+                        }
+                    }
+                    sQLiteCursor.dispose();
+                    return;
+                } catch (Throwable th2) {
+                    if (sQLiteCursor != null) {
+                        sQLiteCursor.dispose();
+                    }
+                    throw th2;
+                }
         }
-    }
-
-    public xh7(mk7 mk7Var, long j, long j2, int i, int i2, boolean z, g8c g8cVar) {
-        this.b = mk7Var;
-        this.c = j;
-        this.f = j2;
-        this.d = i;
-        this.e = i2;
-        this.g = z;
-        this.h = g8cVar;
-    }
-
-    public xh7(Context context, int i, long j, String str, long j2, int i2, boolean z) {
-        this.d = i;
-        this.c = j;
-        this.f = j2;
-        this.e = i2;
-        this.g = z;
-        this.b = context;
-        this.h = str;
     }
 }

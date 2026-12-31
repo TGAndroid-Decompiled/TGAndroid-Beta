@@ -1,30 +1,25 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class y9e extends TLMethod {
-    public g8c peer;
-    public ArrayList<w9c> stargift;
+    public int hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+        return omd.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "payments.toggleStarGiftsPinnedToTop";
+        return "messages.getEmojiGroups";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(353626032);
-        this.peer.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.stargift);
+        outputSerializedData.writeInt32(1955122779);
+        outputSerializedData.writeInt32(this.hash);
     }
 }

@@ -1,148 +1,109 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
-public final class om8 extends zm8 {
-    public final cu5 a;
-    public final fn8 b;
-    public final dc7 c;
-    public final bw6 d;
-    public final boolean e;
-    public final boolean f;
-    public final PhotoViewer g;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.a;
+public final class om8 extends jm8 implements Drawable.Callback, ka4 {
+    public final String b;
+    public final Drawable d;
+    public final mi2 f;
+    public im8 h;
+    public tcd n;
+    public final zn0 r;
+    public final zn0 s;
+    public final yq c = new yq((byte) 13, false);
+    public final Paint e = new Paint(1);
 
-    public om8(PhotoViewer photoViewer, fn8 fn8Var, dc7 dc7Var, bw6 bw6Var, boolean z, boolean z2) {
-        this.g = photoViewer;
-        this.b = fn8Var;
-        this.c = dc7Var;
-        this.d = bw6Var;
-        this.e = z;
-        this.f = z2;
-        this.a = photoViewer.E4.o();
+    public om8(String str) {
+        mi2 mi2Var = new mi2(-1);
+        this.f = mi2Var;
+        t43 t43Var = t43.h;
+        this.r = new zn0(0, this, t43Var, 320L, false);
+        this.s = new zn0(0, this, t43Var, 320L, false);
+        this.b = str;
+        this.a.o0(pm.M(7.0f));
+        this.d = c50.e(a.b, 2131231758);
+        mi2Var.setCallback(this);
+        mi2Var.b(ave.v0(null, ave.i7, false));
+        mi2Var.a = pm.M(15.0f);
     }
 
     @Override
-    public final void L(int i, ydf ydfVar, boolean z, int i2, int i3, boolean z2) {
-        e0(ydfVar, z, i2, false, z2);
-    }
-
-    @Override
-    public final gn8 M(dc7 dc7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        fn8 fn8Var = this.b;
-        if (fn8Var != null) {
-            return fn8Var.M(this.c, null, 0, z, false);
-        }
-        return null;
-    }
-
-    @Override
-    public final dc7 V() {
-        return this.c;
-    }
-
-    @Override
-    public final void c(ydf ydfVar) {
-        bw6 bw6Var = this.d;
-        if (!bw6Var.w && !bw6Var.v && !bw6Var.u && ydfVar == null && TextUtils.isEmpty(bw6Var.a)) {
-            return;
-        }
-        e0(ydfVar, false, 0, true, false);
-    }
-
-    public final void e0(ydf ydfVar, boolean z, int i, boolean z2, boolean z3) {
-        dc7 dc7Var;
-        PhotoViewer photoViewer = this.g;
-        if (photoViewer.n4 != null) {
-            pv1 pv1Var = null;
-            dc7 dc7Var2 = this.c;
-            if (z2) {
-                dc7Var = dc7Var2;
-            } else {
-                dc7Var = null;
-            }
-            bw6 bw6Var = this.d;
-            if (dc7Var != null && !TextUtils.isEmpty(bw6Var.a)) {
-                dc7Var.y1 = bw6Var.a;
-                dc7Var.z1 = bw6Var.n;
-            }
-            if (z2 || dc7Var2 == null) {
-                yv1 yv1Var = photoViewer.n4;
-                dc7Var2 = yv1Var.K5;
-                pv1Var = yv1Var.I5;
-            }
-            pv1 pv1Var2 = pv1Var;
-            dc7 dc7Var3 = dc7Var2;
-            if (bw6Var.b) {
-                yv1 yv1Var2 = photoViewer.n4;
-                if (ydfVar != null) {
-                    j5 accountInstance = yv1Var2.getAccountInstance();
-                    String str = bw6Var.I;
-                    long a = photoViewer.n4.a();
-                    yv1 yv1Var3 = photoViewer.n4;
-                    dc7 dc7Var4 = yv1Var3.q4;
-                    ArrayList arrayList = bw6Var.n;
-                    dc7 dc7Var5 = dc7Var;
-                    int i2 = bw6Var.x;
-                    boolean z4 = bw6Var.M;
-                    oha.a0(i2, i, a, 0L, 0L, photoViewer.n4.t7(), accountInstance, pv1Var2, dc7Var3, dc7Var4, dc7Var5, photoViewer.n4.D5, yv1Var3.h7(), ydfVar, bw6Var.a, str, null, arrayList, null, null, z, z3, z4);
-                    return;
-                }
-                dc7 dc7Var6 = dc7Var;
-                j5 accountInstance2 = yv1Var2.getAccountInstance();
-                String str2 = bw6Var.I;
-                long a2 = photoViewer.n4.a();
-                yv1 yv1Var4 = photoViewer.n4;
-                dc7 dc7Var7 = yv1Var4.q4;
-                ArrayList arrayList2 = bw6Var.n;
-                int i3 = bw6Var.x;
-                boolean z5 = bw6Var.M;
-                oha.a0(i3, i, a2, 0L, 0L, photoViewer.n4.t7(), accountInstance2, pv1Var2, dc7Var3, dc7Var7, dc7Var6, photoViewer.n4.D5, yv1Var4.h7(), null, bw6Var.a, str2, null, arrayList2, null, null, z, z3, z5);
-                return;
-            }
-            dc7 dc7Var8 = dc7Var;
-            if (bw6Var.h != null) {
-                j5 accountInstance3 = photoViewer.n4.getAccountInstance();
-                String str3 = bw6Var.h;
-                String str4 = bw6Var.c;
-                long a3 = photoViewer.n4.a();
-                yv1 yv1Var5 = photoViewer.n4;
-                oha.Y(accountInstance3, str3, str4, null, a3, dc7Var3, yv1Var5.q4, pv1Var2, bw6Var.n, bw6Var.r, null, bw6Var.x, dc7Var8, ydfVar, z, i, z3, bw6Var.a, yv1Var5.h7(), 0L, 0L, photoViewer.n4.t7(), photoViewer.n4.D5);
-            } else if (bw6Var.I != null) {
-                j5 accountInstance4 = photoViewer.n4.getAccountInstance();
-                String str5 = bw6Var.I;
-                String str6 = bw6Var.c;
-                long a4 = photoViewer.n4.a();
-                yv1 yv1Var6 = photoViewer.n4;
-                oha.Y(accountInstance4, str5, str6, null, a4, dc7Var3, yv1Var6.q4, pv1Var2, bw6Var.n, bw6Var.r, null, bw6Var.x, dc7Var8, ydfVar, z, i, z3, bw6Var.a, yv1Var6.h7(), 0L, 0L, photoViewer.n4.t7(), photoViewer.n4.D5);
-            }
+    public final void Q(int i, float f, float f2, la4 la4Var) {
+        im8 im8Var = this.h;
+        if (im8Var != null) {
+            im8Var.invalidate();
         }
     }
 
     @Override
-    public final boolean h() {
-        return false;
+    public final void a(View view) {
+        super.a(view);
+        this.h = (im8) view;
     }
 
     @Override
-    public final cu5 k(int i) {
-        return this.a;
+    public final void b() {
+        super.b();
+        this.h = null;
     }
 
     @Override
-    public final boolean o() {
-        if (this.b != null && this.e) {
-            return true;
+    public final void c(Canvas canvas, int i, int i2) {
+        float f = i;
+        float f2 = i2;
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.g0(0.0f, 0.0f, f, f2);
+        imageReceiver.g(canvas);
+        mi2 mi2Var = this.f;
+        mi2Var.setBounds(0, 0, i, i2);
+        int v0 = ave.v0(null, ave.U6, false);
+        zn0 zn0Var = this.s;
+        int f3 = en2.f(zn0Var.e, v0, 1073741824);
+        Paint paint = this.e;
+        paint.setColor(f3);
+        canvas.drawRoundRect(0.0f, 0.0f, f, f2, pm.M(7.0f), pm.M(7.0f), paint);
+        int f4 = en2.f(zn0Var.e, ave.v0(null, ave.i7, false), -1);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        yq yqVar = this.c;
+        yqVar.getClass();
+        PorterDuffColorFilter porterDuffColorFilter = (PorterDuffColorFilter) yqVar.c;
+        if (porterDuffColorFilter == null || yqVar.b != f4 || ((PorterDuff.Mode) yqVar.d) != mode) {
+            porterDuffColorFilter = new PorterDuffColorFilter(f4, mode);
+            yqVar.c = porterDuffColorFilter;
+            yqVar.b = f4;
+            yqVar.d = mode;
         }
-        return false;
+        Drawable drawable = this.d;
+        drawable.setColorFilter(porterDuffColorFilter);
+        ct3.e(this.d, f / 2.0f, f2 / 2.0f, pm.M(24.0f), pm.M(24.0f), 17);
+        zn0 zn0Var2 = this.r;
+        ct3.b(canvas, drawable, 1.0f - zn0Var2.e);
+        ct3.b(canvas, mi2Var, zn0Var2.e);
     }
 
     @Override
-    public final boolean q() {
-        if (this.b != null && this.f) {
-            return true;
+    public final void invalidateDrawable(Drawable drawable) {
+        im8 im8Var = this.h;
+        if (im8Var != null) {
+            im8Var.invalidate();
         }
-        return false;
+    }
+
+    @Override
+    public final void G0(float f, int i) {
+    }
+
+    @Override
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+    }
+
+    @Override
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
     }
 }

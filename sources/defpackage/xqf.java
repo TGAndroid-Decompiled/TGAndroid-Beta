@@ -1,51 +1,54 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Outline;
 import android.view.View;
-import android.view.ViewGroup;
-public final class xqf extends kt7 {
-    public final ViewGroup V1;
-    public final View[] W1;
-    public final Context X1;
+import android.view.ViewOutlineProvider;
+public final class xqf extends ViewOutlineProvider {
+    public final boolean a;
+    public final int b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
 
-    public xqf(Context context, ViewGroup viewGroup, ule uleVar, ViewGroup viewGroup2, View[] viewArr, Context context2) {
-        super(context, viewGroup, uleVar);
-        this.V1 = viewGroup2;
-        this.W1 = viewArr;
-        this.X1 = context2;
+    public xqf(int i, boolean z, boolean z2, boolean z3, boolean z4) {
+        this.a = z;
+        this.b = i;
+        this.c = z2;
+        this.d = z3;
+        this.e = z4;
     }
 
     @Override
-    public final void K0(float f) {
-        super.K0(f);
-        if (this.V1 instanceof qjf) {
-            this.t0.setBounds(0, (int) f, this.b.getWidth(), this.b.getHeight());
+    public final void getOutline(View view, Outline outline) {
+        int i;
+        int i2;
+        int i3;
+        int width = view.getWidth();
+        int height = view.getHeight();
+        boolean z = this.a;
+        int i4 = 0;
+        int i5 = this.b;
+        if (z) {
+            i = 0;
+        } else {
+            i = i5;
         }
-    }
-
-    @Override
-    public final boolean Q0() {
-        return !(this.V1 instanceof qjf);
-    }
-
-    @Override
-    public final int U0() {
-        return yle.u0(yle.X5, this.K0);
-    }
-
-    @Override
-    public final void show() {
-        super.show();
-        if (this.V1 instanceof qjf) {
-            View[] viewArr = this.W1;
-            if (viewArr[0] == null) {
-                kea keaVar = new kea(this, this.X1);
-                viewArr[0] = keaVar;
-                this.b.addView(keaVar, 0, euh.e(-1, 50, 80));
-            }
-            this.b.setBackground(null);
-            this.b.setPadding(0, 0, 0, 0);
-            this.m1.setPadding(0, 0, 0, 0);
+        int i6 = -i;
+        if (this.c) {
+            i2 = 0;
+        } else {
+            i2 = i5;
         }
+        int i7 = -i2;
+        if (this.d) {
+            i3 = 0;
+        } else {
+            i3 = i5;
+        }
+        int i8 = width + i3;
+        if (!this.e) {
+            i4 = i5;
+        }
+        outline.setRoundRect(i6, i7, i8, height + i4, i5);
     }
 }

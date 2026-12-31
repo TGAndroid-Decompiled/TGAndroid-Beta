@@ -1,53 +1,123 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-public final class yz0 extends et7 {
-    public final boolean g0;
-    public final d01 h0;
+import android.os.SystemClock;
+public final class yz0 implements jx7 {
+    public long a;
+    public long b;
+    public Object c;
+    public Object d;
 
-    public yz0(d01 d01Var, Context context, boolean z, boolean z2) {
-        super(context);
-        this.h0 = d01Var;
-        this.g0 = z;
+    public yz0(long j, int i) {
+        boolean z;
+        if (((vk) this.c) == null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        a7i.q(z);
+        this.a = j;
+        this.b = j + i;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        d01 d01Var = this.h0;
-        d01Var.N0(canvas, this);
-        super.dispatchDraw(canvas);
-        d01Var.M0(canvas, this);
+    public final tc4 a(int i, long j) {
+        boolean z;
+        String str;
+        boolean z2;
+        if (j != 0 && j == this.a) {
+            z = true;
+        } else {
+            z = false;
+        }
+        for (int i2 : (int[]) this.d) {
+            if (i2 == i) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            z |= z2;
+        }
+        tc4 tc4Var = (tc4) this.c;
+        if (z) {
+            str = "opened";
+        } else {
+            str = "neighbour";
+        }
+        return new tc4(tc4Var.a, tc4Var.b, str);
     }
 
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            float y = motionEvent.getY();
-            d01 d01Var = this.h0;
-            if (y < d01Var.t0.getBounds().top) {
-                d01Var.dismiss();
+    public final void b(Exception exc) {
+        boolean z;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (((Exception) this.c) == null) {
+            this.c = exc;
+        }
+        if (this.a == -9223372036854775807L) {
+            ((k60) ((db3) this.d).r).getClass();
+            synchronized (i60.s) {
+                if (i60.u > 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+            }
+            if (!z) {
+                this.a = 200 + elapsedRealtime;
             }
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i2);
-        d01 d01Var = this.h0;
-        d01Var.p1 = size;
-        d01Var.J0(i, i2);
-        if (this.g0) {
-            i2 = View.MeasureSpec.makeMeasureSpec(d01Var.p1, 1073741824);
+        long j = this.a;
+        if (j != -9223372036854775807L && elapsedRealtime >= j) {
+            Exception exc2 = (Exception) this.c;
+            if (exc2 != exc) {
+                exc2.addSuppressed(exc);
+            }
+            Exception exc3 = (Exception) this.c;
+            this.c = null;
+            this.a = -9223372036854775807L;
+            this.b = -9223372036854775807L;
+            throw exc3;
         }
-        super.onMeasure(i, i2);
+        this.b = elapsedRealtime + 50;
+    }
+
+    @Override
+    public final long f(ec3 ec3Var) {
+        long j = this.b;
+        if (j < 0) {
+            return -1L;
+        }
+        long j2 = -(j + 2);
+        this.b = -1L;
+        return j2;
+    }
+
+    @Override
+    public final a3a h() {
+        boolean z;
+        if (this.a != -1) {
+            z = true;
+        } else {
+            z = false;
+        }
+        a7i.q(z);
+        return new ke0((mm4) this.c, this.a, (byte) 1);
+    }
+
+    @Override
+    public final void v(long j) {
+        long[] jArr = (long[]) ((nw3) this.d).b;
+        this.b = jArr[pjf.f(jArr, j, true)];
+    }
+
+    public yz0(Object obj, Object obj2, long j, long j2) {
+        this.c = obj;
+        this.d = obj2;
+        this.a = j;
+        this.b = j2;
+    }
+
+    public yz0(db3 db3Var) {
+        this.d = db3Var;
+        this.a = -9223372036854775807L;
+        this.b = -9223372036854775807L;
     }
 }

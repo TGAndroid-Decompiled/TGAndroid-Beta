@@ -1,17 +1,76 @@
 package defpackage;
-public final class clg implements s08 {
-    public static final clg a = new Object();
 
-    static {
-        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+import java.util.Map;
+public final class clg extends o3 {
+    public final Object b;
+    public int c;
+    public final sp2 d;
+
+    public clg(sp2 sp2Var, int i) {
+        super((byte) 2, false);
+        this.d = sp2Var;
+        Object[] objArr = sp2Var.d;
+        objArr.getClass();
+        this.b = objArr[i];
+        this.c = i;
+    }
+
+    public final void a() {
+        int i = this.c;
+        Object obj = this.b;
+        sp2 sp2Var = this.d;
+        if (i != -1 && i < sp2Var.size()) {
+            int i2 = this.c;
+            Object[] objArr = sp2Var.d;
+            objArr.getClass();
+            if (rji.a(obj, objArr[i2])) {
+                return;
+            }
+        }
+        Object obj2 = sp2.x;
+        this.c = sp2Var.s(obj);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
+    public final Object getKey() {
+        return this.b;
+    }
+
+    @Override
+    public final Object getValue() {
+        sp2 sp2Var = this.d;
+        Map m = sp2Var.m();
+        if (m != null) {
+            return m.get(this.b);
         }
-        throw new ClassCastException();
+        a();
+        int i = this.c;
+        if (i == -1) {
+            return null;
+        }
+        Object[] objArr = sp2Var.e;
+        objArr.getClass();
+        return objArr[i];
+    }
+
+    @Override
+    public final Object setValue(Object obj) {
+        sp2 sp2Var = this.d;
+        Map m = sp2Var.m();
+        Object obj2 = this.b;
+        if (m != null) {
+            return m.put(obj2, obj);
+        }
+        a();
+        int i = this.c;
+        if (i == -1) {
+            sp2Var.put(obj2, obj);
+            return null;
+        }
+        Object[] objArr = sp2Var.e;
+        objArr.getClass();
+        Object obj3 = objArr[i];
+        objArr[i] = obj;
+        return obj3;
     }
 }

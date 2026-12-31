@@ -1,23 +1,25 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public abstract class v8c extends TLObject {
-    public long access_hash;
-    public byte[] file_reference;
-    public long id;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
+public final class v8c extends u8c {
+    public ArrayList<u8c> value;
 
-    public static v8c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        w8c w8cVar;
-        if (i != 483901197) {
-            if (i != 1001634122) {
-                w8cVar = null;
-            } else {
-                w8cVar = new w8c((byte) 0);
-            }
-        } else {
-            w8cVar = new w8c((byte) 1);
-        }
-        return (v8c) TLObject.TLdeserialize("InputPhoto", w8cVar, inputSerializedData, i, z);
+    @Override
+    public final String getName() {
+        return "jsonArray";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.value = Vector.deserialize(inputSerializedData, new nkb((byte) 21), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-146520221);
+        Vector.serialize(outputSerializedData, this.value);
     }
 }

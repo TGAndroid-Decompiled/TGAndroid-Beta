@@ -1,20 +1,17 @@
 package defpackage;
-public interface wgh {
-    void a(Object obj, ovf ovfVar);
+public final class wgh implements lw7 {
+    public static final wgh a = new Object();
 
-    void b(Object obj, byte[] bArr, int i, int i2, qt6 qt6Var);
+    static {
+        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)), 3)));
+    }
 
-    boolean c(a8h a8hVar, a8h a8hVar2);
-
-    int d(a8h a8hVar);
-
-    boolean e(Object obj);
-
-    int f(a8h a8hVar);
-
-    a8h zze();
-
-    void zzf(Object obj);
-
-    void zzg(Object obj, Object obj2);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

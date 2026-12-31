@@ -2,23 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class m5c extends TLObject {
-    public int filter_id;
+public final class m5c extends l5c {
+    public int id;
 
     @Override
     public final String getName() {
-        return "inputChatlistDialogFilter";
+        return "inputReplyToEphemeralMessage";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.filter_id = inputSerializedData.readInt32(z);
+        this.id = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-203367885);
-        outputSerializedData.writeInt32(this.filter_id);
+        outputSerializedData.writeInt32(1092204894);
+        outputSerializedData.writeInt32(this.id);
     }
 }

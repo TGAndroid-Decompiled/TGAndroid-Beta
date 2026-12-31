@@ -1,32 +1,31 @@
 package defpackage;
 
-import org.webrtc.SurfaceTextureHelper;
-public final class kqb implements Runnable {
-    public final byte a;
-    public final SurfaceTextureHelper b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class kqb extends TLObject {
+    public static final int a = 0;
+    public long admin_id;
+    public int invites_count;
+    public int revoked_invites_count;
 
-    public kqb(SurfaceTextureHelper surfaceTextureHelper, byte b) {
-        this.a = b;
-        this.b = surfaceTextureHelper;
+    @Override
+    public final String getName() {
+        return "chatAdminWithInvites";
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        SurfaceTextureHelper surfaceTextureHelper = this.b;
-        switch (b) {
-            case 0:
-                surfaceTextureHelper.lambda$stopListening$1();
-                return;
-            case 1:
-                surfaceTextureHelper.lambda$dispose$6();
-                return;
-            case 2:
-                surfaceTextureHelper.lambda$returnTextureFrame$5();
-                return;
-            default:
-                surfaceTextureHelper.lambda$forceFrame$3();
-                return;
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.admin_id = inputSerializedData.readInt64(z);
+        this.invites_count = inputSerializedData.readInt32(z);
+        this.revoked_invites_count = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-219353309);
+        outputSerializedData.writeInt64(this.admin_id);
+        outputSerializedData.writeInt32(this.invites_count);
+        outputSerializedData.writeInt32(this.revoked_invites_count);
     }
 }

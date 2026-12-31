@@ -5,27 +5,30 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class e1e extends TLMethod {
-    public String lang_code;
+    private int flags;
+    public w7c manager_id;
+    public String name;
+    public String username;
+    public boolean via_deeplink;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-1519029347 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (c2c) TLObject.TLdeserialize("emojiURL", tLObject, inputSerializedData, i, z);
+        return s8d.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getEmojiURL";
+        return "bots.createBot";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-709817306);
-        outputSerializedData.writeString(this.lang_code);
+        outputSerializedData.writeInt32(-441352405);
+        int flag = TLObject.setFlag(this.flags, 1, this.via_deeplink);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.name);
+        outputSerializedData.writeString(this.username);
+        this.manager_id.serializeToStream(outputSerializedData);
     }
 }

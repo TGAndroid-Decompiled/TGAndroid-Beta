@@ -1,28 +1,16 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class h3c extends TLObject {
-    public static final int a = 0;
-    public int folder_id;
-    public ukc peer;
-
-    @Override
-    public final String getName() {
-        return "folderPeer";
-    }
-
+public final class h3c extends f3c {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.folder_id = inputSerializedData.readInt32(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-373643672);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.folder_id);
+        int readInt32 = inputSerializedData.readInt32(z) & (-5);
+        this.flags = readInt32;
+        this.spoiler = TLObject.hasFlag(readInt32, 2);
+        this.id = w4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.ttl_seconds = inputSerializedData.readInt32(z);
+        }
     }
 }

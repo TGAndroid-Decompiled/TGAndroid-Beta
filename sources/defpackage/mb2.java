@@ -1,55 +1,92 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.ScrollView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class mb2 implements qg9 {
-    public final nb2 a;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.text.Spannable;
+import android.text.style.ClickableSpan;
+import android.view.accessibility.AccessibilityNodeProvider;
+import java.util.ArrayList;
+public final class mb2 extends AccessibilityNodeProvider {
+    public final hc2 a;
+    private Path b = new Path();
+    public final RectF c = new RectF();
+    public final Rect d = new Rect();
 
-    public mb2(nb2 nb2Var) {
-        this.a = nb2Var;
+    public mb2(hc2 hc2Var) {
+        this.a = hc2Var;
+    }
+
+    public final ClickableSpan a(int i, boolean z) {
+        if (i != 5000) {
+            hc2 hc2Var = this.a;
+            if (z) {
+                int i2 = i - 3000;
+                CharSequence charSequence = hc2Var.W5.z;
+                if ((charSequence instanceof Spannable) && i2 >= 0) {
+                    Spannable spannable = (Spannable) charSequence;
+                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) spannable.getSpans(0, spannable.length(), ClickableSpan.class);
+                    if (clickableSpanArr.length > i2) {
+                        return clickableSpanArr[i2];
+                    }
+                    return null;
+                }
+                return null;
+            }
+            int i3 = i - 2000;
+            CharSequence charSequence2 = hc2Var.W5.v;
+            if ((charSequence2 instanceof Spannable) && i3 >= 0) {
+                Spannable spannable2 = (Spannable) charSequence2;
+                ClickableSpan[] clickableSpanArr2 = (ClickableSpan[]) spannable2.getSpans(0, spannable2.length(), ClickableSpan.class);
+                if (clickableSpanArr2.length > i3) {
+                    return clickableSpanArr2[i3];
+                }
+                return null;
+            }
+            return null;
+        }
+        return null;
+    }
+
+    public final bo9 b(int[] iArr, int i) {
+        fp9 fp9Var;
+        int i2;
+        z77 z77Var = this.a.W5;
+        if (z77Var != null && (fp9Var = z77Var.z2) != null) {
+            ArrayList arrayList = fp9Var.g;
+            int i3 = i - 6000;
+            if (i3 >= 0) {
+                int i4 = 0;
+                for (int i5 = 0; i5 < arrayList.size(); i5++) {
+                    bo9 bo9Var = (bo9) arrayList.get(i5);
+                    if (bo9Var.T()) {
+                        if (bo9Var.r == null) {
+                            i2 = 0;
+                        } else {
+                            i2 = 1;
+                        }
+                        int C = bo9Var.C() + i2 + i4;
+                        if (i3 < C) {
+                            iArr[0] = i3 - i4;
+                            return bo9Var;
+                        }
+                        i4 = C;
+                    }
+                }
+                return null;
+            }
+            return null;
+        }
+        return null;
     }
 
     @Override
-    public final void f(int i, View view) {
-        a4d a4dVar;
-        int i2;
-        int i3;
-        int i4;
-        nb2 nb2Var = this.a;
-        ob2 ob2Var = nb2Var.l3;
-        if ((view instanceof jg1) && (a4dVar = ((jg1) view).w) != null) {
-            if (a4dVar.editable) {
-                if (ob2Var.fragmentView instanceof ScrollView) {
-                    ob2Var.a.smoothScrollTo(0, ob2Var.H.getTop() - nm.M(128.0f));
-                }
-                ob2Var.b.requestFocus();
-                nm.J3(ob2Var.b);
-                return;
-            }
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ob2Var.getResourceProvider(), nb2Var.getContext());
-            if (a4dVar.active) {
-                i2 = 2131743079;
-            } else {
-                i2 = 2131743086;
-            }
-            String M0 = fj6.M0(i2, null);
-            ze zeVar = alertDialog$Builder.a;
-            zeVar.V = M0;
-            if (a4dVar.active) {
-                i3 = 2131743078;
-            } else {
-                i3 = 2131743085;
-            }
-            zeVar.X = fj6.M0(i3, null);
-            if (a4dVar.active) {
-                i4 = 2131748967;
-            } else {
-                i4 = 2131744876;
-            }
-            alertDialog$Builder.j(fj6.M0(i4, null), new ag(this, a4dVar, view, (byte) 27));
-            alertDialog$Builder.g(fj6.M0(2131752532, null), new ay1((byte) 12));
-            alertDialog$Builder.o();
-        }
+    public final android.view.accessibility.AccessibilityNodeInfo createAccessibilityNodeInfo(int r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mb2.createAccessibilityNodeInfo(int):android.view.accessibility.AccessibilityNodeInfo");
+    }
+
+    @Override
+    public final boolean performAction(int r10, int r11, android.os.Bundle r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mb2.performAction(int, int, android.os.Bundle):boolean");
     }
 }

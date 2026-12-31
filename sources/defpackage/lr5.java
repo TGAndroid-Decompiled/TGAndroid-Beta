@@ -1,62 +1,57 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.widget.FrameLayout;
-import java.util.List;
-import org.telegram.ui.ActionBar.e;
-public interface lr5 {
-    e getBackgroundFragment();
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+public final class lr5 implements ib6 {
+    public static final lr5 b = new lr5(null);
+    public static final x56 c = new x56(lr5.class, (byte) 0);
+    public final Object a;
 
-    dz0 getBottomSheet();
+    public lr5(Object obj) {
+        this.a = obj;
+    }
 
-    List getFragmentStack();
+    @Override
+    public final void b(Runnable runnable, Executor executor) {
+        a7i.l(executor, "Executor was null.");
+        try {
+            executor.execute(runnable);
+        } catch (Exception e) {
+            Logger a = c.a();
+            Level level = Level.SEVERE;
+            a.log(level, "RuntimeException while executing runnable " + runnable + " with executor " + executor, (Throwable) e);
+        }
+    }
 
-    e getLastFragment();
+    @Override
+    public final boolean cancel(boolean z) {
+        return false;
+    }
 
-    db7 getMessageDrawableOutMediaStart();
+    @Override
+    public final Object get(long j, TimeUnit timeUnit) {
+        timeUnit.getClass();
+        return this.a;
+    }
 
-    db7 getMessageDrawableOutStart();
+    @Override
+    public final boolean isCancelled() {
+        return false;
+    }
 
-    FrameLayout getOverlayContainerView();
+    @Override
+    public final boolean isDone() {
+        return true;
+    }
 
-    Activity getParentActivity();
+    public final String toString() {
+        return super.toString() + "[status=SUCCESS, result=[" + this.a + "]]";
+    }
 
-    List getPulledDialogs();
-
-    e getSafeLastFragment();
-
-    float getThemeAnimationValue();
-
-    ViewGroup getView();
-
-    Window getWindow();
-
-    void setBackgroundView(View view);
-
-    void setDelegate(hr5 hr5Var);
-
-    void setDrawerLayoutContainer(vu3 vu3Var);
-
-    void setFragmentPanTranslationOffset(int i);
-
-    void setFragmentStack(List list);
-
-    void setHighlightActionButtons(boolean z);
-
-    void setInBubbleMode(boolean z);
-
-    void setIsSheet(boolean z);
-
-    void setNavigationBarColor(int i);
-
-    void setPulledDialogs(List list);
-
-    void setRemoveActionBarExtraHeight(boolean z);
-
-    void setUseAlphaAnimations(boolean z);
-
-    void setWindow(Window window);
+    @Override
+    public final Object get() {
+        return this.a;
+    }
 }

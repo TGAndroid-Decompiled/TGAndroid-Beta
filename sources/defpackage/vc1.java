@@ -1,42 +1,43 @@
 package defpackage;
-
-import com.google.android.gms.tasks.OnFailureListener;
-public final class vc1 implements OnFailureListener {
+public final class vc1 implements Runnable {
     public final byte a;
-    public final xc1 b;
+    public final eeb b;
 
-    public vc1(xc1 xc1Var, byte b) {
+    public vc1(eeb eebVar, byte b) {
         this.a = b;
-        this.b = xc1Var;
+        this.b = eebVar;
     }
 
     @Override
-    public final void onFailure(Exception exc) {
+    public final void run() {
         byte b = this.a;
-        String str = "MSG_NULL";
-        xc1 xc1Var = this.b;
+        eeb eebVar = this.b;
         switch (b) {
             case 0:
-                ug4.e("CaptchaController: getTasksClient failure", exc);
-                StringBuilder sb = new StringBuilder("RECAPTCHA_FAILED_GETCLIENT_EXCEPTION_");
-                if (exc == null) {
-                    str = "NULL";
-                } else if (exc.getMessage() != null) {
-                    str = exc.getMessage().replaceAll(" ", "_").toUpperCase();
-                }
-                sb.append(str);
-                xc1Var.a(sb.toString());
+                eebVar.n();
+                return;
+            case 1:
+                eebVar.N0 = false;
+                eebVar.O0 = Integer.MIN_VALUE;
+                eebVar.invalidate();
+                eebVar.V0.setVisibility(0);
+                eebVar.W0.setVisibility(0);
                 return;
             default:
-                ug4.e("CaptchaController: executeTask failure", exc);
-                StringBuilder sb2 = new StringBuilder("RECAPTCHA_FAILED_TASK_EXCEPTION_");
-                if (exc == null) {
-                    str = "NULL";
-                } else if (exc.getMessage() != null) {
-                    str = exc.getMessage().replaceAll(" ", "_").toUpperCase();
+                neb nebVar = eebVar.V1;
+                deb debVar = nebVar.b1;
+                if (debVar != null) {
+                    debVar.S = false;
+                    debVar.b();
+                    deb debVar2 = nebVar.b1;
+                    debVar2.m(0L);
+                    oze ozeVar = debVar2.J;
+                    if (ozeVar != null) {
+                        ozeVar.setProgress(0L);
+                        return;
+                    }
+                    return;
                 }
-                sb2.append(str);
-                xc1Var.a(sb2.toString());
                 return;
         }
     }

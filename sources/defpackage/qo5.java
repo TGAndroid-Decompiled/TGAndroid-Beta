@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class qo5 {
+public interface qo5 {
+    void a(vx8 vx8Var);
 }

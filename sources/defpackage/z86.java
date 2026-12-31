@@ -1,92 +1,72 @@
 package defpackage;
 
-import android.window.BackEvent;
-import android.window.OnBackAnimationCallback;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.LaunchActivity;
-public final class z86 implements OnBackAnimationCallback {
-    public boolean b;
-    public boolean e;
-    public final LaunchActivity f;
-    public final cp a = new cp((int[]) null);
-    public boolean c = false;
-    public boolean d = false;
+import java.util.ArrayList;
+public final class z86 implements qk, te, eqa {
+    public final byte a;
+    public final i96 b;
 
-    public z86(LaunchActivity launchActivity) {
-        this.f = launchActivity;
+    public z86(i96 i96Var, byte b) {
+        this.a = b;
+        this.b = i96Var;
     }
 
-    public final void onBackCancelled() {
-        ActionBarLayout actionBarLayout;
-        this.c = false;
-        this.d = false;
-        if (this.b) {
-            this.a.e();
-            this.b = false;
-        }
-        if (!nm.S1() && (actionBarLayout = this.f.s0) != null && actionBarLayout.m1) {
-            actionBarLayout.m1 = false;
-            actionBarLayout.d(true);
-        }
+    @Override
+    public final void B(int i, int i2, boolean z) {
+        this.b.f0(i);
     }
 
-    public final void onBackInvoked() {
-        this.d = true;
-        if (this.b) {
-            this.a.e();
-            this.b = false;
-        }
-        boolean S1 = nm.S1();
-        LaunchActivity launchActivity = this.f;
-        if (S1) {
-            launchActivity.onBackPressed();
-        } else if (!launchActivity.e0(true)) {
-        } else {
-            ActionBarLayout actionBarLayout = launchActivity.s0;
-            if (actionBarLayout != null) {
-                if (!actionBarLayout.m1) {
-                    actionBarLayout.F();
+    @Override
+    public final void m(int i) {
+        byte b = this.a;
+        i96 i96Var = this.b;
+        switch (b) {
+            case 2:
+                ArrayList arrayList = i96Var.S;
+                if (i < arrayList.size()) {
+                    i96Var.x.setText(rf6.s(i96Var.getConnectionsManager().getCurrentTime() + ((Integer) arrayList.get(i)).intValue(), false));
                     return;
                 }
-                actionBarLayout.m1 = false;
-                actionBarLayout.d(false);
+                i96Var.x.setText("");
                 return;
-            }
-            launchActivity.onBackPressed();
+            default:
+                i96Var.J.clearFocus();
+                i96Var.R = true;
+                ArrayList arrayList2 = i96Var.U;
+                int size = arrayList2.size();
+                e96 e96Var = i96Var.J;
+                if (i < size) {
+                    e96Var.setText(((Integer) arrayList2.get(i)).toString());
+                } else {
+                    e96Var.setText("");
+                }
+                i96Var.R = false;
+                return;
         }
     }
 
-    public final void onBackProgressed(BackEvent backEvent) {
-        ActionBarLayout actionBarLayout;
-        ActionBarLayout actionBarLayout2;
-        if (!this.c || !this.d) {
-            float progress = backEvent.getProgress();
-            boolean z = this.e;
-            LaunchActivity launchActivity = this.f;
-            boolean z2 = false;
-            if (!z && progress > 0.015f) {
-                this.e = true;
-                if (!nm.S1() && launchActivity.e0(false) && (actionBarLayout2 = launchActivity.s0) != null && actionBarLayout2.G(backEvent.getTouchX(), backEvent.getTouchY()) && !this.b) {
-                    this.a.d();
-                    this.b = true;
-                }
-            }
-            float max = Math.max(0.0f, progress - 0.015f) / 0.985f;
-            if (!nm.S1() && (actionBarLayout = launchActivity.s0) != null && actionBarLayout.m1) {
-                float interpolation = i63.l.getInterpolation(max) * nm.M(56.0f);
-                if (max > 0.0f) {
-                    z2 = true;
-                }
-                actionBarLayout.o1 = z2;
-                actionBarLayout.s.setTranslationX(interpolation);
-                actionBarLayout.setInnerTranslationX(interpolation);
-            }
-        }
+    @Override
+    public final void p() {
+        byte b = this.a;
     }
 
-    public final void onBackStarted(BackEvent backEvent) {
-        this.c = true;
-        this.d = false;
-        this.e = false;
+    @Override
+    public final void q(bf bfVar, int i) {
+        i96 i96Var = this.b;
+        ej4 ej4Var = i96Var.W;
+        kxb kxbVar = i96Var.e;
+        switch (ej4Var.a) {
+            case 10:
+                break;
+            default:
+                ((zn6) ej4Var.b).q0(kxbVar);
+                break;
+        }
+        i96Var.finishFragment();
+    }
+
+    private final void a() {
+    }
+
+    private final void b() {
     }
 }

@@ -1,33 +1,39 @@
 package defpackage;
+public final class sp1 implements Runnable {
+    public final byte a = 1;
+    public final byte b;
+    public final wu1 c;
+    public final boolean d;
 
-import android.view.View;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class sp1 implements View.OnClickListener {
-    public final byte a;
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout b;
-
-    public sp1(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, byte b) {
-        this.a = b;
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
+    public sp1(int i, wu1 wu1Var, boolean z) {
+        this.b = i;
+        this.c = wu1Var;
+        this.d = z;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run() {
         byte b = this.a;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
+        boolean z = this.d;
+        wu1 wu1Var = this.c;
+        byte b2 = this.b;
         switch (b) {
             case 0:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
-                return;
-            case 1:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
-                return;
-            case 2:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                wu1Var.Bd(b2, z);
                 return;
             default:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                if (b2 != 2) {
+                    wu1Var.ua();
+                    wu1Var.Vc();
+                }
+                qoh.f(j41.b0(wu1Var), b2, z);
                 return;
         }
+    }
+
+    public sp1(wu1 wu1Var, boolean z, int i) {
+        this.c = wu1Var;
+        this.d = z;
+        this.b = i;
     }
 }

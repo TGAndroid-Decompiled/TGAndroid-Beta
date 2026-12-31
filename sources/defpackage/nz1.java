@@ -1,83 +1,65 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.tl.TL_keyboard;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.LaunchActivity;
-public final class nz1 implements Runnable {
-    public final dc7 a;
-    public final long b;
-    public final TL_keyboard.KeyboardButtonProto c;
-    public final dc7 d;
-    public final k2d e;
-    public final ChatActivityEnterView f;
+import android.content.Context;
+import android.view.View;
+public final class nz1 extends de0 {
+    public final byte e;
 
-    public nz1(ChatActivityEnterView chatActivityEnterView, dc7 dc7Var, long j, TL_keyboard.KeyboardButtonProto keyboardButtonProto, dc7 dc7Var2, k2d k2dVar) {
-        this.f = chatActivityEnterView;
-        this.a = dc7Var;
-        this.b = j;
-        this.c = keyboardButtonProto;
-        this.d = dc7Var2;
-        this.e = k2dVar;
+    public nz1(byte b, Context context, boolean z) {
+        super(context, z);
+        this.e = b;
     }
 
     @Override
-    public final void run() {
-        int i;
-        long t7;
-        String I1;
-        ChatActivityEnterView chatActivityEnterView = this.f;
-        yv1 yv1Var = chatActivityEnterView.H3;
-        if (chatActivityEnterView.e2.J() <= nm.M(20.0f) && !chatActivityEnterView.Z0()) {
-            if (yv1Var != null) {
-                int i2 = chatActivityEnterView.U;
-                long j = this.a.k.dialog_id;
-                TL_keyboard.KeyboardButtonProto keyboardButtonProto = this.c;
-                String text = keyboardButtonProto.getText();
-                String url = keyboardButtonProto.getUrl();
-                boolean c = hmd.c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class);
-                dc7 dc7Var = this.d;
-                if (dc7Var != null) {
-                    i = dc7Var.k.id;
+    public final void invalidate() {
+        switch (this.e) {
+            case 1:
+                if (dm5.c) {
+                    dm5.b.add(this);
+                    return;
                 } else {
-                    i = 0;
-                }
-                if (yv1Var == null) {
-                    t7 = 0;
-                } else {
-                    t7 = yv1Var.t7();
-                }
-                t0g b = t0g.b(i2, j, this.b, text, url, c ? 1 : 0, i, t7, null, false, null, null, 0, false, false);
-                LaunchActivity launchActivity = LaunchActivity.N1;
-                if (launchActivity != null && launchActivity.P() != null && LaunchActivity.N1.P().m(b) != null) {
-                    ar0 ar0Var = chatActivityEnterView.p0;
-                    if (ar0Var != null) {
-                        ar0Var.setOpened(false);
-                        return;
-                    }
+                    super.invalidate();
                     return;
                 }
-                k2d k2dVar = this.e;
-                if (k2dVar == null) {
-                    I1 = null;
-                } else {
-                    I1 = mk7.w1(chatActivityEnterView.U).I1(k2dVar.restriction_reason);
-                }
-                if (!TextUtils.isEmpty(I1)) {
-                    mk7.w1(chatActivityEnterView.U);
-                    mk7.k5(I1, yv1Var);
-                    return;
-                }
-                ny0 ny0Var = new ny0(chatActivityEnterView.getContext(), chatActivityEnterView.N4);
-                ny0Var.p0 = chatActivityEnterView.G3;
-                ny0Var.x(yv1Var, b);
-                ny0Var.show();
+            default:
+                super.invalidate();
                 return;
-            }
-            return;
         }
-        chatActivityEnterView.Q0(false);
-        nm.x1(chatActivityEnterView);
-        nm.i3(this, 150L);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        switch (this.e) {
+            case 0:
+                int i4 = this.a.n;
+                if (i4 == 0) {
+                    i3 = 0;
+                } else {
+                    i3 = vp1.i(i4, 1, 20, 24);
+                }
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(pm.M(i3), 1073741824), i2);
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        switch (this.e) {
+            case 1:
+                if (dm5.c) {
+                    dm5.b.add(this);
+                    return;
+                } else {
+                    super.invalidate(i, i2, i3, i4);
+                    return;
+                }
+            default:
+                super.invalidate(i, i2, i3, i4);
+                return;
+        }
     }
 }

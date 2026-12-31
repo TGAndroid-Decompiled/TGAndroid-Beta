@@ -1,18 +1,16 @@
 package defpackage;
 
-import android.util.Base64;
-public abstract class xug {
-    public static byte[] a(String str) {
-        if (str == null) {
-            return null;
-        }
-        return Base64.decode(str, 11);
+import android.os.IBinder;
+import android.os.IInterface;
+public final class xug implements o6h, IInterface {
+    public final IBinder a;
+
+    public xug(IBinder iBinder) {
+        this.a = iBinder;
     }
 
-    public static String b(byte[] bArr) {
-        if (bArr == null) {
-            return null;
-        }
-        return Base64.encodeToString(bArr, 11);
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

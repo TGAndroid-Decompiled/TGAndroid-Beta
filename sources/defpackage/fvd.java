@@ -3,34 +3,27 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class fvd extends TLMethod {
-    public m5c chatlist;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (279670215 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.invites = new ArrayList<>();
-            tLObject2.chats = new ArrayList<>();
-            tLObject2.users = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (s9d) TLObject.TLdeserialize("chatlists.exportedInvites", tLObject, inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class fvd extends TLObject {
+    public ArrayList<t1d> requests;
+    public u1d session;
 
     @Override
     public final String getName() {
-        return "chatlists.getExportedInvites";
+        return "wallet.tonConnectPending";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.session = u1d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.requests = Vector.deserialize(inputSerializedData, new ctd((byte) 10), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-838608253);
-        this.chatlist.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-2050952924);
+        this.session.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.requests);
     }
 }

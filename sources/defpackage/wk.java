@@ -1,161 +1,211 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
-import java.util.List;
-public final class wk implements xb4 {
-    public static final int[] s = {13, 14, 16, 18, 20, 21, 27, 32, 6, 7, 6, 6, 1, 1, 1, 1};
-    public static final int[] t = {18, 24, 33, 37, 41, 47, 51, 59, 61, 6, 1, 1, 1, 1, 1, 1};
-    public static final byte[] u;
-    public static final byte[] v;
-    public final byte[] a;
-    public final int b;
-    public final fs3 c;
-    public boolean d;
-    public long e;
-    public int f;
-    public int g;
-    public long h;
-    public int i;
-    public int j;
-    public long k;
-    public zb4 l;
-    public e0f m;
-    public e0f n;
-    public b9a o;
-    public boolean p;
-    public long q;
-    public boolean r;
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.math.MathContext;
+import org.telegram.tgnet.TLObject;
+public final class wk {
+    public final xk a;
+    public final long b;
 
-    static {
-        String str = lbf.a;
-        Charset charset = StandardCharsets.UTF_8;
-        u = "#!AMR\n".getBytes(charset);
-        v = "#!AMR-WB\n".getBytes(charset);
+    public wk(long j, xk xkVar) {
+        this.a = xkVar;
+        this.b = j;
     }
 
-    public wk(int i) {
-        this.b = (i & 2) != 0 ? i | 1 : i;
-        this.a = new byte[1];
-        this.i = -1;
-        fs3 fs3Var = new fs3();
-        this.c = fs3Var;
-        this.n = fs3Var;
+    public static wk h(long j, xk xkVar) {
+        if (xkVar == null) {
+            return null;
+        }
+        return new wk(j * 1000000000, xkVar);
     }
 
-    @Override
-    public final int b(defpackage.yb4 r28, defpackage.p31 r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wk.b(yb4, p31):int");
-    }
-
-    @Override
-    public final boolean c(yb4 yb4Var) {
-        return h((td3) yb4Var);
-    }
-
-    @Override
-    public final void d(long j, long j2) {
-        long H;
-        this.e = 0L;
-        this.f = 0;
-        this.g = 0;
-        this.q = j2;
-        b9a b9aVar = this.o;
-        if (b9aVar instanceof dw5) {
-            dw5 dw5Var = (dw5) b9aVar;
-            ne neVar = dw5Var.b;
-            if (neVar.b == 0) {
-                H = -9223372036854775807L;
-            } else {
-                H = neVar.H(lbf.c(dw5Var.a, j));
+    public static wk i(String str, xk xkVar) {
+        try {
+            BigDecimal multiply = new BigDecimal(str).multiply(BigDecimal.valueOf(1000000000L));
+            if (multiply.compareTo(BigDecimal.valueOf(Long.MAX_VALUE)) > 0) {
+                return null;
             }
-            this.k = H;
-            if (Math.abs(this.q - H) < 20000) {
-                return;
-            }
-            this.p = true;
-            this.n = this.c;
-        } else if (j != 0 && (b9aVar instanceof iv2)) {
-            iv2 iv2Var = (iv2) b9aVar;
-            this.k = ((Math.max(0L, j - iv2Var.b) << 3) * 1000000) / iv2Var.e;
+            return j(multiply.longValue(), xkVar);
+        } catch (NumberFormatException unused) {
+            return null;
+        }
+    }
+
+    public static wk j(long j, xk xkVar) {
+        if (xkVar == null) {
+            return null;
+        }
+        return new wk(j, xkVar);
+    }
+
+    public static wk k(double d, xk xkVar) {
+        xk xkVar2 = xk.b;
+        if (xkVar == xkVar2) {
+            return new wk((long) ((d / gg7.w1(zhf.w0).r4.k.i) * 1.0E9d), xkVar2).o(2);
+        }
+        xk xkVar3 = xk.a;
+        if (xkVar == xkVar3) {
+            return new wk((long) (((d * 100000.0d) / gg7.w1(zhf.w0).r4.J3.i) * 1.0E9d), xkVar3).o(0);
+        }
+        return h(0L, xkVar);
+    }
+
+    public static wk m(xxc xxcVar) {
+        if (xxcVar instanceof yxc) {
+            return j((xxcVar.amount * 1000000000) + xxcVar.nanos, xk.a);
+        }
+        if (xxcVar instanceof zxc) {
+            return j(xxcVar.amount, xk.b);
+        }
+        return null;
+    }
+
+    public static wk n(xxc xxcVar) {
+        wk m = m(xxcVar);
+        if (m != null) {
+            return m;
+        }
+        return j(0L, xk.a);
+    }
+
+    public final long a() {
+        return this.b / 1000000000;
+    }
+
+    public final String b() {
+        BigDecimal stripTrailingZeros;
+        BigDecimal divide = new BigDecimal(this.b).divide(BigDecimal.valueOf(1000000000L), MathContext.UNLIMITED);
+        if (divide.signum() == 0) {
+            stripTrailingZeros = new BigDecimal(BigInteger.ZERO, 0);
         } else {
-            this.k = 0L;
+            stripTrailingZeros = divide.stripTrailingZeros();
         }
+        return stripTrailingZeros.toPlainString();
     }
 
-    @Override
-    public final List e() {
-        yr4 yr4Var = fv5.b;
-        return gj9.e;
+    public final double c() {
+        return this.b / 1.0E9d;
     }
 
-    @Override
-    public final void f(zb4 zb4Var) {
-        this.l = zb4Var;
-        e0f Z0 = zb4Var.Z0(0, 1);
-        this.m = Z0;
-        this.n = Z0;
-        zb4Var.z0();
-    }
-
-    public final int g(td3 td3Var) {
-        String str;
-        boolean z;
-        td3Var.f = 0;
-        byte[] bArr = this.a;
-        td3Var.i(bArr, 0, 1, false);
-        byte b = bArr[0];
-        if ((b & 131) <= 0) {
-            int i = (b >> 3) & 15;
-            if (i >= 0 && i <= 15 && (!(z = this.d) ? i < 12 || i > 14 : i < 10 || i > 13)) {
-                if (z) {
-                    return t[i];
-                }
-                return s[i];
-            }
-            StringBuilder sb = new StringBuilder("Illegal AMR ");
-            if (this.d) {
-                str = "WB";
-            } else {
-                str = "NB";
-            }
-            sb.append(str);
-            sb.append(" frame type ");
-            sb.append(i);
-            throw u88.a(sb.toString(), null);
+    public final String d() {
+        StringBuilder sb = new StringBuilder(rf6.E(a(), ','));
+        long j = this.b % 1000000000;
+        if (j == 0) {
+            return sb.toString();
         }
-        throw u88.a("Invalid padding bits for frame header " + ((int) b), null);
+        sb.append('.');
+        String l = Long.toString(j);
+        int length = 9 - l.length();
+        for (int i = 0; i < length; i++) {
+            sb.append('0');
+        }
+        int length2 = l.length();
+        while (length2 > 0 && l.charAt(length2 - 1) == '0') {
+            length2--;
+        }
+        sb.append((CharSequence) l, 0, length2);
+        return sb.toString();
     }
 
-    public final boolean h(td3 td3Var) {
-        td3Var.f = 0;
-        byte[] bArr = u;
-        byte[] bArr2 = new byte[bArr.length];
-        td3Var.i(bArr2, 0, bArr.length, false);
-        if (Arrays.equals(bArr2, bArr)) {
-            this.d = false;
-            td3Var.h(bArr.length, false);
+    public final wk e(xk xkVar) {
+        if (this.a == xkVar) {
+            return this;
+        }
+        return k(f(), xkVar);
+    }
+
+    public final boolean equals(Object obj) {
+        wk wkVar;
+        if (this == obj) {
             return true;
         }
-        td3Var.f = 0;
-        byte[] bArr3 = v;
-        byte[] bArr4 = new byte[bArr3.length];
-        td3Var.i(bArr4, 0, bArr3.length, false);
-        if (!Arrays.equals(bArr4, bArr3)) {
-            return false;
+        if ((obj instanceof wk) && (this == (wkVar = (wk) obj) || (this.a == wkVar.a && this.b == wkVar.b))) {
+            return true;
         }
-        this.d = true;
-        td3Var.h(bArr3.length, false);
-        return true;
+        return false;
     }
 
-    @Override
-    public final xb4 a() {
-        return this;
+    public final double f() {
+        xk xkVar = this.a;
+        if (xkVar == xk.a) {
+            return ((c() / 1000.0d) * gg7.w1(zhf.w0).r4.J3.i) / 100.0d;
+        }
+        if (xkVar == xk.b) {
+            return c() * gg7.w1(zhf.w0).r4.k.i;
+        }
+        return 0.0d;
     }
 
-    @Override
-    public final void release() {
+    public final String g() {
+        int i = ((this.b % 1000000000) > 0L ? 1 : ((this.b % 1000000000) == 0L ? 0 : -1));
+        xk xkVar = this.a;
+        if (i == 0) {
+            int ordinal = xkVar.ordinal();
+            if (ordinal != 0) {
+                if (ordinal == 1) {
+                    return rf6.H(' ', "TonCount", (int) a());
+                }
+                return "";
+            }
+            return rf6.H(' ', "StarsCount", (int) a());
+        }
+        int ordinal2 = xkVar.ordinal();
+        if (ordinal2 != 0) {
+            if (ordinal2 != 1) {
+                return "";
+            }
+            return rf6.a0(null, null, 2131743461, b());
+        }
+        return rf6.a0(null, null, 2131744531, b());
+    }
+
+    public final boolean l() {
+        if (this.b == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final wk o(int i) {
+        long j = 9 - i;
+        if (j <= 0) {
+            return this;
+        }
+        long j2 = 1;
+        for (int i2 = 0; i2 < j; i2++) {
+            j2 *= 10;
+        }
+        return j((this.b / j2) * j2, this.a);
+    }
+
+    public final wk p() {
+        wk o = o(2);
+        if (o.b == this.b) {
+            return this;
+        }
+        long j = 1;
+        for (int i = 0; i < 7; i++) {
+            j *= 10;
+        }
+        return j(o.b + j, this.a);
+    }
+
+    public final xxc q() {
+        xk xkVar = xk.a;
+        long j = this.b;
+        xk xkVar2 = this.a;
+        if (xkVar2 == xkVar) {
+            ?? tLObject = new TLObject();
+            tLObject.amount = j / 1000000000;
+            tLObject.nanos = (int) (j % 1000000000);
+            return tLObject;
+        } else if (xkVar2 == xk.b) {
+            ?? tLObject2 = new TLObject();
+            tLObject2.amount = j;
+            return tLObject2;
+        } else {
+            return null;
+        }
     }
 }

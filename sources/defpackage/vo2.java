@@ -1,131 +1,193 @@
 package defpackage;
 
+import android.os.Bundle;
+import android.view.View;
+import android.widget.FrameLayout;
 import java.io.Serializable;
-public final class vo2 implements jz2, Serializable {
-    public final jz2 a;
-    public final hz2 b;
+import org.telegram.ui.ActionBar.e;
+public final class vo2 implements wjf, lx7, xjf {
+    public final byte a;
+    public final fp2 b;
 
-    public vo2(hz2 hz2Var, jz2 jz2Var) {
-        jz2Var.getClass();
-        this.a = jz2Var;
-        this.b = hz2Var;
+    public vo2(fp2 fp2Var, byte b) {
+        this.a = b;
+        this.b = fp2Var;
     }
 
-    public final boolean equals(Object obj) {
+    @Override
+    public final qbg V0(View view, qbg qbgVar) {
+        nbg nbgVar = qbgVar.a;
+        ut5 f = nbgVar.f(527);
+        fp2 fp2Var = this.b;
+        fp2Var.M1 = f;
+        fp2Var.N1 = nbgVar.f(519);
+        fp2Var.y1.j(pm.M(56.0f) + fp2Var.M1.b, fp2Var.M1.d, false);
+        fp2Var.A1.invalidate();
+        return qbg.b;
+    }
+
+    @Override
+    public final Boolean f(aff affVar, View view, Integer num, Float f, Float f2) {
         boolean z;
-        if (this != obj) {
-            if (obj instanceof vo2) {
-                vo2 vo2Var = (vo2) obj;
-                int i = 2;
-                vo2 vo2Var2 = vo2Var;
-                int i2 = 2;
-                while (true) {
-                    jz2 jz2Var = vo2Var2.a;
-                    if (jz2Var instanceof vo2) {
-                        vo2Var2 = (vo2) jz2Var;
-                    } else {
-                        vo2Var2 = null;
-                    }
-                    if (vo2Var2 == null) {
-                        break;
-                    }
-                    i2++;
-                }
-                vo2 vo2Var3 = this;
-                while (true) {
-                    jz2 jz2Var2 = vo2Var3.a;
-                    if (jz2Var2 instanceof vo2) {
-                        vo2Var3 = (vo2) jz2Var2;
-                    } else {
-                        vo2Var3 = null;
-                    }
-                    if (vo2Var3 == null) {
-                        break;
-                    }
-                    i++;
-                }
-                if (i2 == i) {
-                    while (true) {
-                        hz2 hz2Var = this.b;
-                        if (!vy5.a(vo2Var.get(hz2Var.getKey()), hz2Var)) {
-                            z = false;
-                            break;
-                        }
-                        jz2 jz2Var3 = this.a;
-                        if (jz2Var3 instanceof vo2) {
-                            this = (vo2) jz2Var3;
-                        } else {
-                            jz2Var3.getClass();
-                            hz2 hz2Var2 = (hz2) jz2Var3;
-                            z = vy5.a(vo2Var.get(hz2Var2.getKey()), hz2Var2);
-                            break;
-                        }
-                    }
-                    if (z) {
-                        return true;
-                    }
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final Object fold(Object obj, lx4 lx4Var) {
-        return lx4Var.invoke(this.a.fold(obj, lx4Var), this.b);
-    }
-
-    @Override
-    public final hz2 get(iz2 iz2Var) {
-        iz2Var.getClass();
-        while (true) {
-            hz2 hz2Var = this.b.get(iz2Var);
-            if (hz2Var != null) {
-                return hz2Var;
-            }
-            jz2 jz2Var = this.a;
-            if (jz2Var instanceof vo2) {
-                this = (vo2) jz2Var;
+        long j;
+        boolean z2;
+        boolean z3;
+        int i = fp2.O1;
+        Object obj = affVar.H;
+        boolean z4 = obj instanceof iqb;
+        fp2 fp2Var = this.b;
+        boolean z5 = true;
+        if (z4) {
+            iqb iqbVar = (iqb) obj;
+            long j2 = -iqbVar.id;
+            boolean V = gd2.V(iqbVar);
+            iqb iqbVar2 = fp2Var.o1;
+            if (iqbVar2 != null && (iqbVar.creator || gd2.y(27, iqbVar2))) {
+                z = true;
             } else {
-                return jz2Var.get(iz2Var);
+                z = false;
             }
+            j = j2;
+            z3 = V;
+            z2 = false;
+        } else {
+            if (obj instanceof s8d) {
+                s8d s8dVar = (s8d) obj;
+                long j3 = s8dVar.id;
+                boolean v = iif.v(s8dVar);
+                iqb iqbVar3 = fp2Var.o1;
+                if (iqbVar3 != null && ((s8dVar.bot && s8dVar.bot_can_edit) || gd2.y(27, iqbVar3))) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                j = j3;
+                z2 = v;
+                z3 = false;
+            }
+            z5 = false;
+            return Boolean.valueOf(z5);
         }
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + this.a.hashCode();
+        if (z) {
+            wx5 I = wx5.I(fp2Var.c, null, view);
+            I.b(2131232102, rf6.M0(2131751838, null), new vm1(fp2Var, z2, z3, j, (byte) 2), true);
+            I.Z(fp2Var.t1.d.c1(view, true));
+            I.c0();
+            return Boolean.valueOf(z5);
+        }
+        z5 = false;
+        return Boolean.valueOf(z5);
     }
 
     @Override
-    public final jz2 minusKey(iz2 iz2Var) {
-        iz2Var.getClass();
-        hz2 hz2Var = this.b;
-        hz2 hz2Var2 = hz2Var.get(iz2Var);
-        jz2 jz2Var = this.a;
-        if (hz2Var2 != null) {
-            return jz2Var;
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        long j;
+        iqb iqbVar;
+        int i;
+        byte b = this.a;
+        fp2 fp2Var = this.b;
+        aff affVar = (aff) obj;
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        switch (b) {
+            case 0:
+                fp2Var.B0(affVar);
+                return;
+            case 1:
+            default:
+                int i2 = fp2.O1;
+                fp2Var.y0(affVar);
+                return;
+            case 2:
+                int i3 = fp2.O1;
+                fp2Var.B0(affVar);
+                return;
+            case 3:
+                int i4 = fp2.O1;
+                e eVar = fp2Var.s1;
+                if (!fp2Var.y0(affVar)) {
+                    int i5 = affVar.d;
+                    boolean z = false;
+                    if (i5 == 101) {
+                        fp2Var.p1 = !fp2Var.p1;
+                        gg7.w1(fp2Var.a).x5(fp2Var.n1, fp2Var.p1);
+                        if (view instanceof ure) {
+                            ((ure) view).getCheckBox().c(fp2Var.p1, true);
+                            return;
+                        } else {
+                            fp2Var.t1.d.j3.O(false);
+                            return;
+                        }
+                    } else if (i5 == 100) {
+                        fp2Var.m1.C(1);
+                        fp2Var.F1.e();
+                        return;
+                    } else {
+                        Object obj3 = affVar.H;
+                        if (obj3 instanceof iqb) {
+                            iqb iqbVar2 = (iqb) obj3;
+                            z = gd2.V(iqbVar2);
+                            j = -iqbVar2.id;
+                            iqbVar = iqbVar2;
+                        } else if (obj3 instanceof s8d) {
+                            j = ((s8d) obj3).id;
+                            iqbVar = null;
+                        } else {
+                            return;
+                        }
+                        int b2 = qoh.b(fp2Var.a, j);
+                        if (b2 != 1 && b2 != 2) {
+                            if (b2 == 3) {
+                                wz5 wz5Var = new wz5(fp2Var.getContext(), iqbVar, null, fp2Var.s1, fp2Var.K0);
+                                wz5Var.r1 = new j41((FrameLayout) fp2Var.b, fp2Var.K0);
+                                wz5Var.show();
+                                return;
+                            } else if (b2 == 4) {
+                                j41 j41Var = new j41((FrameLayout) fp2Var.b, fp2Var.K0);
+                                if (z) {
+                                    i = 2131751853;
+                                } else {
+                                    i = 2131751850;
+                                }
+                                os2.v(null, i, j41Var, 2131624007, 36);
+                                return;
+                            } else {
+                                return;
+                            }
+                        }
+                        if (eVar instanceof wu1) {
+                            wu1 wu1Var = (wu1) eVar;
+                            iqb iqbVar3 = wu1Var.e;
+                            s8d h = wu1Var.h();
+                            if ((iqbVar3 != null && iqbVar3.id == (-j)) || (h != null && h.id == j)) {
+                                fp2Var.dismiss();
+                                return;
+                            }
+                        }
+                        Bundle bundle = new Bundle();
+                        if (j > 0) {
+                            bundle.putLong("user_id", j);
+                        } else {
+                            bundle.putLong("chat_id", -j);
+                        }
+                        if (gd2.c0(iqbVar)) {
+                            if (gd2.a(iqbVar)) {
+                                wu1 wu1Var2 = new wu1(bundle);
+                                xq4.a(wu1Var2, vi7.a(j, gg7.w1(fp2Var.a).d4.getLong(zo6.n(iqbVar.id, "forumlasttopic"), 1L)));
+                                eVar.presentFragment(wu1Var2);
+                            } else {
+                                eVar.presentFragment(new l6f(bundle));
+                            }
+                        } else {
+                            eVar.presentFragment(new wu1(bundle));
+                        }
+                        fp2Var.dismiss();
+                        return;
+                    }
+                }
+                return;
         }
-        jz2 minusKey = jz2Var.minusKey(iz2Var);
-        if (minusKey == jz2Var) {
-            return this;
-        }
-        if (minusKey == a64.a) {
-            return hz2Var;
-        }
-        return new vo2(hz2Var, minusKey);
-    }
-
-    @Override
-    public final jz2 plus(jz2 jz2Var) {
-        jz2Var.getClass();
-        if (jz2Var == a64.a) {
-            return this;
-        }
-        return (jz2) jz2Var.fold(this, new uo2((byte) 1));
-    }
-
-    public final String toString() {
-        return "[" + ((String) fold("", new uo2((byte) 0))) + ']';
     }
 }

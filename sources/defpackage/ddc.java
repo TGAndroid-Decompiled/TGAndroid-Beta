@@ -1,37 +1,9 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class ddc extends TLObject {
-    public long amount;
-    public String label;
-
-    public static ddc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-886477832 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (ddc) TLObject.TLdeserialize("labeledPrice", tLObject, inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "labeledPrice";
-    }
-
+public final class ddc extends cdc {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.label = inputSerializedData.readString(z);
-        this.amount = inputSerializedData.readInt64(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-886477832);
-        outputSerializedData.writeString(this.label);
-        outputSerializedData.writeInt64(this.amount);
+        this.wallpaper = ibd.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 }

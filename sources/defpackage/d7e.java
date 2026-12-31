@@ -1,28 +1,27 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class d7e extends TLMethod {
-    public ArrayList<Integer> order = new ArrayList<>();
+    public String lang_code;
+    public String lang_pack;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+        return j9c.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.updateDialogFiltersOrder";
+        return "langpack.getLangPack";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-983318044);
-        Vector.serializeInt(outputSerializedData, this.order);
+        outputSerializedData.writeInt32(-219008246);
+        outputSerializedData.writeString(this.lang_pack);
+        outputSerializedData.writeString(this.lang_code);
     }
 }

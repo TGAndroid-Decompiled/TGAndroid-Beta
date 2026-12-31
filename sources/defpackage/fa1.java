@@ -1,34 +1,40 @@
 package defpackage;
 
-import android.view.View;
-public final class fa1 implements View.OnClickListener {
-    public final byte a;
-    public final ab1 b;
+import android.os.Bundle;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.ui.ActionBar.e;
+public final class fa1 extends mg5 {
+    public final e A0;
+    public final int z0;
 
-    public fa1(ab1 ab1Var, byte b) {
-        this.a = b;
-        this.b = ab1Var;
+    public fa1(Bundle bundle, int i, e eVar) {
+        super(bundle);
+        this.z0 = i;
+        this.A0 = eVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        switch (this.a) {
-            case 0:
-                Long l = (Long) view.getTag();
-                ab1 ab1Var = this.b;
-                oe2 i1 = ab1Var.getMessagesController().i1(l.longValue(), false, null);
-                bxb O0 = ab1Var.getMessagesController().O0(l);
-                ab1Var.P = O0;
-                if (i1 != null) {
-                    ulf.l(O0, null, false, null, ab1Var.getParentActivity(), ab1Var, ab1Var.getAccountInstance());
-                    return;
-                }
-                ab1Var.Q = l;
-                ab1Var.getMessagesController().h3(0, l.longValue(), true);
+    public final void y0(HashSet hashSet) {
+        int size = hashSet.size();
+        int i = this.z0;
+        if (size == 1) {
+            s8d b2 = gg7.w1(i).b2((Long) hashSet.iterator().next());
+            t8d c2 = gg7.w1(i).c2(b2.id);
+            if (c2 == null) {
+                ?? tLMethod = new TLMethod();
+                tLMethod.id = gg7.w1(i).s1(b2.id);
+                ConnectionsManager.getInstance(i).sendRequest(tLMethod, new ue7(this, i, b2, (byte) 2));
                 return;
-            default:
-                ab1.s0(this.b);
-                return;
+            }
+            pei.m(b2, false, c2.video_calls_available, getParentActivity(), c2, l5.a(i));
+        } else {
+            ?? tLMethod2 = new TLMethod();
+            tLMethod2.random_id = Utilities.b.nextInt();
+            ConnectionsManager.getInstance(i).sendRequest(tLMethod2, new ue7(i, hashSet, this.A0, (byte) 3));
         }
+        finishFragment();
     }
 }

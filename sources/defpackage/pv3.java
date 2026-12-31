@@ -1,32 +1,59 @@
 package defpackage;
-public final class pv3 implements Runnable {
-    public final byte a;
-    public final qv3 b;
 
-    public pv3(qv3 qv3Var, byte b) {
-        this.a = b;
-        this.b = qv3Var;
+import android.graphics.Canvas;
+import android.graphics.drawable.ShapeDrawable;
+import android.graphics.drawable.shapes.RectShape;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class pv3 extends ShapeDrawable {
+    public final byte a = 1;
+    public final EditTextBoldCursor b;
+
+    public pv3(EditTextBoldCursor editTextBoldCursor, RectShape rectShape) {
+        super(rectShape);
+        this.b = editTextBoldCursor;
     }
 
     @Override
-    public final void run() {
+    public final void draw(Canvas canvas) {
         byte b = this.a;
-        qv3 qv3Var = this.b;
+        EditTextBoldCursor editTextBoldCursor = this.b;
         switch (b) {
             case 0:
-                if (qv3Var.O > 0) {
-                    qv3Var.dualToggleShape();
-                    try {
-                        qv3Var.performHapticFeedback(0, 1);
-                        return;
-                    } catch (Exception unused) {
-                        return;
-                    }
-                }
+                super.draw(canvas);
+                editTextBoldCursor.K0 = true;
                 return;
             default:
-                qv3Var.focusToPoint((int) qv3Var.M, (int) qv3Var.N);
-                return;
+                if (editTextBoldCursor.h1) {
+                    editTextBoldCursor.K0 = true;
+                    return;
+                } else {
+                    super.draw(canvas);
+                    return;
+                }
         }
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 1:
+                return pm.M(this.b.m0 + 20);
+            default:
+                return super.getIntrinsicHeight();
+        }
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 1:
+                return pm.M(this.b.I0);
+            default:
+                return super.getIntrinsicWidth();
+        }
+    }
+
+    public pv3(EditTextBoldCursor editTextBoldCursor) {
+        this.b = editTextBoldCursor;
     }
 }

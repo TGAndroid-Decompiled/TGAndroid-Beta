@@ -2,27 +2,27 @@ package defpackage;
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class exc extends rvc {
-    public ArrayList<Integer> messages;
-    public int shortcut_id;
-
-    @Override
-    public final String getName() {
-        return "updateDeleteQuickReplyMessages";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.shortcut_id = inputSerializedData.readInt32(z);
-        this.messages = Vector.deserializeInt(inputSerializedData, z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1450174413);
-        outputSerializedData.writeInt32(this.shortcut_id);
-        Vector.serializeInt(outputSerializedData, this.messages);
+import org.telegram.tgnet.TLObject;
+public abstract class exc extends TLObject {
+    public static exc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -1758614593) {
+            if (i != -30197422) {
+                if (i != 1998212710) {
+                    tLObject = null;
+                } else {
+                    ?? tLObject2 = new TLObject();
+                    tLObject2.bid_levels = new ArrayList<>();
+                    tLObject2.top_bidders = new ArrayList<>();
+                    tLObject2.rounds = new ArrayList<>();
+                    tLObject = tLObject2;
+                }
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (exc) TLObject.TLdeserialize("StarGiftAuctionState", tLObject, inputSerializedData, i, z);
     }
 }

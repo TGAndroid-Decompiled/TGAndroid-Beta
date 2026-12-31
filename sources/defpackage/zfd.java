@@ -4,11 +4,11 @@ import org.telegram.tgnet.OutputSerializedData;
 public final class zfd extends xfd {
     @Override
     public final String getName() {
-        return "messages.recentStickersNotModified";
+        return "agent.providersNotModified";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(186120336);
+        outputSerializedData.writeInt32(1140283053);
     }
 }

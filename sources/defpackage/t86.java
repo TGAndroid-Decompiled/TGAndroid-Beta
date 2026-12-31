@@ -1,22 +1,17 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class t86 implements jf2 {
-    public final an3 a;
-    public final int b;
+import android.content.Context;
+public final class t86 extends j39 {
+    public final w86 s1;
 
-    public t86(an3 an3Var, int i) {
-        this.a = an3Var;
-        this.b = i;
+    public t86(w86 w86Var, Context context, String str, String str2, String str3) {
+        super(context, str, str2, str3, false);
+        this.s1 = w86Var;
     }
 
     @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        this.a.removeSelfFromStack();
-        ex7.f(this.b).k(ex7.s, new Object[0]);
-    }
-
-    @Override
-    public final void a(k2d k2dVar) {
+    public final void dismiss() {
+        super.dismiss();
+        this.s1.I = null;
     }
 }

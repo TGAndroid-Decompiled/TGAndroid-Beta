@@ -1,96 +1,87 @@
 package defpackage;
-public final class qa0 extends f13 {
-    public final String a;
+public final class qa0 extends f03 {
+    public final long a;
     public final String b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
+    public final sa0 c;
+    public final cb0 d;
+    public final db0 e;
+    public final hb0 f;
 
-    public qa0(String str, String str2, String str3, String str4, String str5, String str6) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = str5;
-        this.f = str6;
+    public qa0(long j, String str, sa0 sa0Var, cb0 cb0Var, db0 db0Var, hb0 hb0Var) {
+        this.a = j;
+        this.b = str;
+        this.c = sa0Var;
+        this.d = cb0Var;
+        this.e = db0Var;
+        this.f = hb0Var;
+    }
+
+    public final pa0 a() {
+        ?? obj = new Object();
+        obj.b = this.a;
+        obj.c = this.b;
+        obj.d = this.c;
+        obj.e = this.d;
+        obj.f = this.e;
+        obj.g = this.f;
+        obj.a = (byte) 1;
+        return obj;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof f13) {
-            qa0 qa0Var = (qa0) ((f13) obj);
-            if (this.a.equals(qa0Var.a) && this.b.equals(qa0Var.b)) {
-                String str = qa0Var.c;
-                String str2 = this.c;
-                if (str2 != null ? str2.equals(str) : str == null) {
-                    String str3 = qa0Var.d;
-                    String str4 = this.d;
-                    if (str4 != null ? str4.equals(str3) : str3 == null) {
-                        String str5 = qa0Var.e;
-                        String str6 = this.e;
-                        if (str6 != null ? str6.equals(str5) : str5 == null) {
-                            String str7 = qa0Var.f;
-                            String str8 = this.f;
-                            if (str8 != null ? str8.equals(str7) : str7 == null) {
-                                return true;
-                            }
+        if (obj != this) {
+            if (obj instanceof f03) {
+                qa0 qa0Var = (qa0) ((f03) obj);
+                if (this.a == qa0Var.a && this.b.equals(qa0Var.b) && this.c.equals(qa0Var.c) && this.d.equals(qa0Var.d)) {
+                    db0 db0Var = qa0Var.e;
+                    db0 db0Var2 = this.e;
+                    if (db0Var2 == null) {
+                        if (db0Var != null) {
+                            return false;
                         }
+                    } else if (!db0Var2.equals(db0Var)) {
+                        return false;
+                    }
+                    hb0 hb0Var = qa0Var.f;
+                    hb0 hb0Var2 = this.f;
+                    if (hb0Var2 == null) {
+                        if (hb0Var == null) {
+                            return true;
+                        }
+                        return false;
+                    } else if (hb0Var2.equals(hb0Var)) {
+                        return true;
+                    } else {
+                        return false;
                     }
                 }
+                return false;
             }
+            return false;
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
         int hashCode;
-        int hashCode2;
-        int hashCode3;
-        int hashCode4 = (((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003;
+        long j = this.a;
+        int hashCode2 = (((((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003;
         int i = 0;
-        String str = this.c;
-        if (str == null) {
+        db0 db0Var = this.e;
+        if (db0Var == null) {
             hashCode = 0;
         } else {
-            hashCode = str.hashCode();
+            hashCode = db0Var.hashCode();
         }
-        int i2 = (hashCode4 ^ hashCode) * (-721379959);
-        String str2 = this.d;
-        if (str2 == null) {
-            hashCode2 = 0;
-        } else {
-            hashCode2 = str2.hashCode();
+        int i2 = (hashCode2 ^ hashCode) * 1000003;
+        hb0 hb0Var = this.f;
+        if (hb0Var != null) {
+            i = hb0Var.hashCode();
         }
-        int i3 = (i2 ^ hashCode2) * 1000003;
-        String str3 = this.e;
-        if (str3 == null) {
-            hashCode3 = 0;
-        } else {
-            hashCode3 = str3.hashCode();
-        }
-        int i4 = (i3 ^ hashCode3) * 1000003;
-        String str4 = this.f;
-        if (str4 != null) {
-            i = str4.hashCode();
-        }
-        return i4 ^ i;
+        return i2 ^ i;
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("Application{identifier=");
-        sb.append(this.a);
-        sb.append(", version=");
-        sb.append(this.b);
-        sb.append(", displayVersion=");
-        sb.append(this.c);
-        sb.append(", organization=null, installationUuid=");
-        sb.append(this.d);
-        sb.append(", developmentPlatform=");
-        sb.append(this.e);
-        sb.append(", developmentPlatformVersion=");
-        return h50.k(sb, this.f, "}");
+        return "Event{timestamp=" + this.a + ", type=" + this.b + ", app=" + this.c + ", device=" + this.d + ", log=" + this.e + ", rollouts=" + this.f + "}";
     }
 }

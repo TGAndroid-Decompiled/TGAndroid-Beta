@@ -1,10 +1,15 @@
 package defpackage;
+public final class ohb implements Comparable {
+    public final long a;
+    public final byte[] b;
 
-import java.util.ArrayList;
-public interface ohb {
-    void o(ArrayList arrayList);
+    public ohb(long j, byte[] bArr) {
+        this.a = j;
+        this.b = bArr;
+    }
 
-    void p(long j, long j2, boolean z);
-
-    void t();
+    @Override
+    public final int compareTo(Object obj) {
+        return Long.compare(this.a, ((ohb) obj).a);
+    }
 }

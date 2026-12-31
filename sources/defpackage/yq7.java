@@ -1,57 +1,29 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-public final class yq7 extends r3 {
-    public final r3 e;
-    public final cf3 f;
+import android.animation.ValueAnimator;
+import android.view.ViewTreeObserver;
+import android.widget.LinearLayout;
+public final class yq7 implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final LinearLayout a;
+    public final int[] b;
+    public final int c;
+    public final int d;
+    public final ValueAnimator[] e;
+    public final float[] f;
+    public final wx5 h;
 
-    public yq7(r3 r3Var, cf3 cf3Var) {
-        r3Var.getClass();
-        this.e = r3Var;
-        this.f = cf3Var;
+    public yq7(LinearLayout linearLayout, int[] iArr, int i, int i2, ValueAnimator[] valueAnimatorArr, float[] fArr, wx5 wx5Var) {
+        this.a = linearLayout;
+        this.b = iArr;
+        this.c = i;
+        this.d = i2;
+        this.e = valueAnimatorArr;
+        this.f = fArr;
+        this.h = wx5Var;
     }
 
     @Override
-    public final void b() {
-        this.e.b();
-    }
-
-    @Override
-    public final Map d() {
-        return new us6(this.e.a(), new b96(this, (byte) 21));
-    }
-
-    @Override
-    public final Collection e() {
-        return new q3(this, (byte) 0);
-    }
-
-    @Override
-    public final Set f() {
-        return this.e.j();
-    }
-
-    @Override
-    public final Iterator h() {
-        return new q16(this.e.g().iterator(), new rs6(this.f));
-    }
-
-    @Override
-    public final Collection i(Object obj) {
-        return suh.b((List) this.e.i(obj), new ps6(this.f, obj));
-    }
-
-    @Override
-    public final boolean k(Object obj, Object obj2) {
-        return i(obj).remove(obj2);
-    }
-
-    @Override
-    public final int l() {
-        return this.e.l();
+    public final void onGlobalLayout() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yq7.onGlobalLayout():void");
     }
 }

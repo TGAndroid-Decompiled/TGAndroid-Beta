@@ -1,536 +1,1065 @@
 package defpackage;
 
-import android.app.Activity;
-import android.util.SparseArray;
-import android.util.SparseIntArray;
-import java.math.BigInteger;
+import android.text.TextUtils;
+import j$.util.Comparator$CC;
 import java.util.ArrayList;
 import java.util.Collections;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.NativeByteBuffer;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class t7a extends ph0 {
-    public static volatile t7a[] r = new t7a[4];
-    public final ArrayList a;
-    public final SparseArray b;
-    public final SparseArray c;
-    public final SparseArray d;
-    public final SparseArray e;
-    public final ArrayList f;
-    public final ArrayList h;
-    public boolean n;
+public final class t7a {
+    public int a;
+    public final e0d b;
+    public final long c;
+    public final int d;
+    public boolean e;
+    public final boolean f;
+    public final boolean j;
+    public final boolean k;
+    public boolean l;
+    public String n;
+    public final boolean q;
+    public final ArrayList g = new ArrayList();
+    public final ArrayList h = new ArrayList();
+    public final ArrayList i = new ArrayList();
+    public boolean m = true;
+    public int o = -1;
+    public final HashSet p = new HashSet();
+    public final ArrayList r = new ArrayList();
+    public final j7a s = new j7a();
 
-    public t7a(int i) {
-        super(i);
-        this.a = new ArrayList();
-        this.b = new SparseArray();
-        this.c = new SparseArray();
-        this.d = new SparseArray();
-        this.e = new SparseArray();
-        this.f = new ArrayList();
-        this.h = new ArrayList();
-        this.n = false;
-    }
-
-    public static boolean h(org.telegram.tgnet.NativeByteBuffer r23, byte[] r24, byte[] r25, int r26, boolean r27, boolean r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t7a.h(org.telegram.tgnet.NativeByteBuffer, byte[], byte[], int, boolean, boolean):boolean");
-    }
-
-    public static t7a i(int i) {
-        t7a t7aVar;
-        t7a t7aVar2 = r[i];
-        if (t7aVar2 == null) {
-            synchronized (t7a.class) {
-                t7aVar = r[i];
-                if (t7aVar == null) {
-                    t7a[] t7aVarArr = r;
-                    t7a t7aVar3 = new t7a(i);
-                    t7aVarArr[i] = t7aVar3;
-                    t7aVar = t7aVar3;
-                }
-            }
-            return t7aVar;
-        }
-        return t7aVar2;
-    }
-
-    public final void A(Activity activity, k2d k2dVar) {
-        if (k2dVar != null && activity != null) {
-            if (getMessagesController().B2()) {
-                csg.b(this.currentAccount);
-                return;
-            }
-            this.n = true;
-            ze zeVar = new ze(3, null, activity);
-            ?? tLMethod = new TLMethod();
-            tLMethod.random_length = 256;
-            cn7 messagesStorage = getMessagesStorage();
-            messagesStorage.K();
-            tLMethod.version = messagesStorage.x;
-            zeVar.setOnCancelListener(new xu0(this, getConnectionsManager().sendRequest(tLMethod, new rv0(this, activity, zeVar, k2dVar, (byte) 18), 2), (byte) 8));
-            try {
-                zeVar.show();
-            } catch (Exception unused) {
-            }
-        }
-    }
-
-    public final void a(TLRPC.EncryptedChat encryptedChat, int i) {
-        int Z0 = nm.Z0(encryptedChat.layer);
-        if (i <= Z0) {
-            return;
-        }
-        if (encryptedChat.key_hash.length == 16) {
-            try {
-                byte[] bArr = encryptedChat.auth_key;
-                byte[] o = Utilities.o(bArr.length, bArr, 0);
-                byte[] bArr2 = new byte[36];
-                System.arraycopy(encryptedChat.key_hash, 0, bArr2, 0, 16);
-                System.arraycopy(o, 0, bArr2, 16, 20);
-                encryptedChat.key_hash = bArr2;
-                getMessagesStorage().c2(encryptedChat);
-            } catch (Throwable th) {
-                ug4.g(th, true);
-            }
-        }
-        encryptedChat.layer = (encryptedChat.layer & 65535) | (i << 16);
-        cn7 messagesStorage = getMessagesStorage();
-        messagesStorage.a.b(new zk7(messagesStorage, encryptedChat, (byte) 2));
-        if (Z0 < 151) {
-            w(encryptedChat, null);
-        }
-        nm.h3(new m7a(this, encryptedChat, (byte) 2));
-    }
-
-    public final void b(TLRPC.EncryptedChat encryptedChat, ArrayList arrayList) {
-        s7a s7aVar;
-        TLRPC.TL_decryptedMessageLayer tL_decryptedMessageLayer;
-        int i;
+    public t7a(int i, long j, e0d e0dVar) {
+        boolean z;
         int i2;
-        int i3 = encryptedChat.id;
-        SparseArray sparseArray = this.b;
-        ArrayList arrayList2 = (ArrayList) sparseArray.get(i3);
-        if (arrayList2 != null) {
-            Collections.sort(arrayList2, new k3a((byte) 4));
-            boolean z = false;
-            while (arrayList2.size() > 0 && ((i = (tL_decryptedMessageLayer = (s7aVar = (s7a) arrayList2.get(0)).b).out_seq_no) == (i2 = encryptedChat.seq_in) || i2 == i - 2)) {
-                this.a(encryptedChat, tL_decryptedMessageLayer.layer);
-                TLRPC.TL_decryptedMessageLayer tL_decryptedMessageLayer2 = s7aVar.b;
-                encryptedChat.seq_in = tL_decryptedMessageLayer2.out_seq_no;
-                encryptedChat.in_seq_no = tL_decryptedMessageLayer2.in_seq_no;
-                arrayList2.remove(0);
-                if (s7aVar.e == 2) {
-                    encryptedChat.mtproto_seq = Math.min(encryptedChat.mtproto_seq, encryptedChat.seq_in);
+        boolean z2;
+        x0d x0dVar;
+        this.d = i;
+        this.b = e0dVar;
+        if (j < 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.f = z;
+        this.c = j;
+        x0d x0dVar2 = e0dVar.views;
+        if (x0dVar2 == null) {
+            i2 = 0;
+        } else {
+            i2 = x0dVar2.views_count;
+        }
+        this.a = i2;
+        if (i2 < 200) {
+            this.q = true;
+        }
+        if (h9b.v(e0dVar) && !zhf.h(i).p()) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.j = z2;
+        if (z2 && (x0dVar = e0dVar.views) != null && x0dVar.reactions_count > 0) {
+            this.j = false;
+            this.k = true;
+            z2 = false;
+        }
+        if (!z2) {
+            this.l = true;
+            if (e0dVar.views != null) {
+                for (int i3 = 0; i3 < e0dVar.views.recent_viewers.size(); i3++) {
+                    Long l = e0dVar.views.recent_viewers.get(i3);
+                    long longValue = l.longValue();
+                    if (gg7.w1(i).b2(l) != null) {
+                        ?? tLObject = new TLObject();
+                        tLObject.user_id = longValue;
+                        tLObject.date = 0;
+                        this.g.add(tLObject);
+                    }
                 }
-                t7a t7aVar = this;
-                TLRPC.EncryptedChat encryptedChat2 = encryptedChat;
-                TLRPC.Message l = t7aVar.l(encryptedChat2, s7aVar.c, s7aVar.a, s7aVar.b.message, s7aVar.d);
-                if (l != null) {
-                    arrayList.add(l);
-                }
-                z = true;
-                this = t7aVar;
-                encryptedChat = encryptedChat2;
-            }
-            t7a t7aVar2 = this;
-            TLRPC.EncryptedChat encryptedChat3 = encryptedChat;
-            if (arrayList2.isEmpty()) {
-                sparseArray.remove(encryptedChat3.id);
-            }
-            if (z) {
-                cn7 messagesStorage = t7aVar2.getMessagesStorage();
-                messagesStorage.a.b(new kz6((Object) messagesStorage, (Object) encryptedChat3, true, (byte) 4));
             }
         }
     }
 
-    public final TLRPC.TL_messageService c(int i, int i2, int i3, long j, TLRPC.EncryptedChat encryptedChat) {
-        TLRPC.TL_messageService tL_messageService = new TLRPC.TL_messageService();
-        TLRPC.TL_messageEncryptedAction tL_messageEncryptedAction = new TLRPC.TL_messageEncryptedAction();
-        tL_messageService.action = tL_messageEncryptedAction;
-        tL_messageEncryptedAction.encryptedAction = new TLRPC.TL_decryptedMessageActionDeleteMessages();
-        tL_messageService.action.encryptedAction.random_ids.add(Long.valueOf(j));
-        tL_messageService.id = i;
-        tL_messageService.local_id = i;
-        ?? tLObject = new TLObject();
-        tL_messageService.from_id = tLObject;
-        tLObject.user_id = getUserConfig().e();
-        tL_messageService.unread = true;
-        tL_messageService.out = true;
-        tL_messageService.flags = 256;
-        tL_messageService.dialog_id = gj3.E(encryptedChat.id);
-        tL_messageService.send_state = 1;
-        tL_messageService.seq_in = i3;
-        tL_messageService.seq_out = i2;
-        tL_messageService.peer_id = new TLObject();
-        int i4 = (encryptedChat.participant_id > getUserConfig().e() ? 1 : (encryptedChat.participant_id == getUserConfig().e() ? 0 : -1));
-        ukc ukcVar = tL_messageService.peer_id;
-        if (i4 == 0) {
-            ukcVar.user_id = encryptedChat.admin_id;
-        } else {
-            ukcVar.user_id = encryptedChat.participant_id;
-        }
-        tL_messageService.date = 0;
-        tL_messageService.random_id = j;
-        return tL_messageService;
-    }
-
-    public final TLRPC.TL_messageService d(TLRPC.EncryptedChat encryptedChat, TLRPC.DecryptedMessageAction decryptedMessageAction) {
-        TLRPC.TL_messageService tL_messageService = new TLRPC.TL_messageService();
-        TLRPC.TL_messageEncryptedAction tL_messageEncryptedAction = new TLRPC.TL_messageEncryptedAction();
-        tL_messageService.action = tL_messageEncryptedAction;
-        tL_messageEncryptedAction.encryptedAction = decryptedMessageAction;
-        int i = getUserConfig().i();
-        tL_messageService.id = i;
-        tL_messageService.local_id = i;
-        ?? tLObject = new TLObject();
-        tL_messageService.from_id = tLObject;
-        tLObject.user_id = getUserConfig().e();
-        tL_messageService.unread = true;
-        tL_messageService.out = true;
-        tL_messageService.flags = 256;
-        tL_messageService.dialog_id = gj3.E(encryptedChat.id);
-        tL_messageService.peer_id = new TLObject();
-        tL_messageService.send_state = 1;
-        int i2 = (encryptedChat.participant_id > getUserConfig().e() ? 1 : (encryptedChat.participant_id == getUserConfig().e() ? 0 : -1));
-        ukc ukcVar = tL_messageService.peer_id;
-        if (i2 == 0) {
-            ukcVar.user_id = encryptedChat.admin_id;
-        } else {
-            ukcVar.user_id = encryptedChat.participant_id;
-        }
-        if (!(decryptedMessageAction instanceof TLRPC.TL_decryptedMessageActionScreenshotMessages) && !(decryptedMessageAction instanceof TLRPC.TL_decryptedMessageActionSetMessageTTL)) {
-            tL_messageService.date = 0;
-        } else {
-            tL_messageService.date = getConnectionsManager().getCurrentTime();
-        }
-        getSendMessagesHelper().getClass();
-        tL_messageService.random_id = oha.D();
-        getUserConfig().u(false);
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(tL_messageService);
-        getMessagesStorage().p1(arrayList, false, true, true, 0, false, 0, 0L);
-        return tL_messageService;
-    }
-
-    public final void e(int i, long j, boolean z) {
-        NativeByteBuffer nativeByteBuffer;
-        Exception e;
-        if (j == 0) {
-            try {
-                nativeByteBuffer = new NativeByteBuffer(12);
-            } catch (Exception e2) {
-                nativeByteBuffer = null;
-                e = e2;
-            }
-            try {
-                nativeByteBuffer.writeInt32(100);
-                nativeByteBuffer.writeInt32(i);
-                nativeByteBuffer.writeBool(z);
-            } catch (Exception e3) {
-                e = e3;
-                ug4.g(e, true);
-                j = getMessagesStorage().B(nativeByteBuffer);
-                ?? tLMethod = new TLMethod();
-                tLMethod.chat_id = i;
-                tLMethod.delete_history = z;
-                getConnectionsManager().sendRequest(tLMethod, new ww2(this, j, (byte) 6));
-            }
-            j = getMessagesStorage().B(nativeByteBuffer);
-        }
-        ?? tLMethod2 = new TLMethod();
-        tLMethod2.chat_id = i;
-        tLMethod2.delete_history = z;
-        getConnectionsManager().sendRequest(tLMethod2, new ww2(this, j, (byte) 6));
-    }
-
-    public final void f(int i, boolean z) {
-        e(i, 0L, z);
-    }
-
-    public final java.util.ArrayList g(defpackage.h2c r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t7a.g(h2c):java.util.ArrayList");
-    }
-
-    public final void j(TLRPC.DecryptedMessage decryptedMessage, TLRPC.Message message, TLRPC.EncryptedChat encryptedChat, b6c b6cVar, String str, dc7 dc7Var) {
-        if (decryptedMessage != null && encryptedChat.auth_key != null && !(encryptedChat instanceof TLRPC.TL_encryptedChatRequested) && !(encryptedChat instanceof TLRPC.TL_encryptedChatWaiting)) {
-            getSendMessagesHelper().e0(message, false);
-            Utilities.d.b(new di7(this, encryptedChat, decryptedMessage, message, b6cVar, dc7Var, str, (byte) 16));
-        }
-    }
-
-    public final void k(TLRPC.TL_messages_sendEncryptedMultiMedia tL_messages_sendEncryptedMultiMedia, aha ahaVar) {
-        for (int i = 0; i < tL_messages_sendEncryptedMultiMedia.files.size(); i++) {
-            j(tL_messages_sendEncryptedMultiMedia.messages.get(i), (TLRPC.Message) ahaVar.z.get(i), ahaVar.n, tL_messages_sendEncryptedMultiMedia.files.get(i), (String) ahaVar.B.get(i), (dc7) ahaVar.x.get(i));
-        }
-    }
-
-    public final org.telegram.tgnet.TLRPC.Message l(org.telegram.tgnet.TLRPC.EncryptedChat r18, defpackage.d2c r19, int r20, org.telegram.tgnet.TLObject r21, boolean r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t7a.l(org.telegram.tgnet.TLRPC$EncryptedChat, d2c, int, org.telegram.tgnet.TLObject, boolean):org.telegram.tgnet.TLRPC$Message");
-    }
-
-    public final void m() {
-        ArrayList arrayList = this.h;
-        if (!arrayList.isEmpty()) {
-            nm.h3(new r7a(this, new ArrayList(arrayList), (byte) 1));
-            ArrayList arrayList2 = new ArrayList(arrayList);
-            cn7 messagesStorage = getMessagesStorage();
-            messagesStorage.getClass();
-            if (!arrayList2.isEmpty()) {
-                messagesStorage.a.b(new i61(messagesStorage, arrayList2, (byte) 2));
-            }
+    public final void a() {
+        String str;
+        String str2;
+        String str3;
+        String str4;
+        boolean z;
+        if (!this.f) {
+            ArrayList arrayList = this.g;
             arrayList.clear();
+            j7a j7aVar = this.s;
+            boolean z2 = j7aVar.b;
+            ArrayList arrayList2 = this.h;
+            if (!z2 && TextUtils.isEmpty(j7aVar.c)) {
+                arrayList.addAll(arrayList2);
+            } else {
+                if (!TextUtils.isEmpty(j7aVar.c)) {
+                    str = j7aVar.c.trim().toLowerCase();
+                    str2 = rf6.D0().S0(str, true, false);
+                    str4 = c50.i(" ", str);
+                    str3 = c50.i(" ", str2);
+                } else {
+                    str = null;
+                    str2 = null;
+                    str3 = null;
+                    str4 = null;
+                }
+                for (int i = 0; i < arrayList2.size(); i++) {
+                    s8d b2 = gg7.w1(this.d).b2(Long.valueOf(((s0d) arrayList2.get(i)).user_id));
+                    if (j7aVar.b && (b2 == null || !b2.contact)) {
+                        z = false;
+                    } else {
+                        z = true;
+                    }
+                    if (z && str != null) {
+                        String lowerCase = uv2.m(0, b2.first_name, b2.last_name).toLowerCase();
+                        String p = iif.p(b2);
+                        String N3 = pm.N3(lowerCase);
+                        if ((lowerCase == null || (!lowerCase.startsWith(str) && !lowerCase.contains(str4))) && !N3.startsWith(str2) && !N3.contains(str3) && (p == null || (!p.startsWith(str2) && !p.contains(str3)))) {
+                            z = false;
+                        }
+                    }
+                    if (z) {
+                        arrayList.add((s0d) arrayList2.get(i));
+                    }
+                }
+            }
+            if (!j7aVar.a) {
+                Collections.sort(arrayList, Comparator$CC.comparingInt(new vn((byte) 13)));
+            }
         }
     }
 
-    public final void n(defpackage.txc r20, j$.util.concurrent.ConcurrentHashMap r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t7a.n(txc, j$.util.concurrent.ConcurrentHashMap):void");
-    }
-
-    public final void o(TLRPC.EncryptedChat encryptedChat) {
-        byte[] bArr = new byte[256];
-        Utilities.b.nextBytes(bArr);
-        cn7 messagesStorage = getMessagesStorage();
-        messagesStorage.K();
-        BigInteger valueOf = BigInteger.valueOf(messagesStorage.H);
-        BigInteger bigInteger = new BigInteger(1, bArr);
-        cn7 messagesStorage2 = getMessagesStorage();
-        messagesStorage2.K();
-        byte[] byteArray = valueOf.modPow(bigInteger, new BigInteger(1, messagesStorage2.y)).toByteArray();
-        if (byteArray.length > 256) {
-            byte[] bArr2 = new byte[256];
-            System.arraycopy(byteArray, 1, bArr2, 0, 256);
-            byteArray = bArr2;
-        }
-        getSendMessagesHelper().getClass();
-        encryptedChat.exchange_id = oha.D();
-        encryptedChat.a_or_b = bArr;
-        encryptedChat.g_a = byteArray;
-        getMessagesStorage().c2(encryptedChat);
-        x(encryptedChat, null);
-    }
-
-    public final void p(TLRPC.EncryptedChat encryptedChat, TLRPC.Message message, long j) {
-        if (!(encryptedChat instanceof TLRPC.TL_encryptedChat)) {
-            return;
-        }
-        TLRPC.TL_decryptedMessageService tL_decryptedMessageService = new TLRPC.TL_decryptedMessageService();
-        if (message != null) {
-            tL_decryptedMessageService.action = message.action.encryptedAction;
+    public final int b() {
+        ArrayList arrayList;
+        if (this.f) {
+            arrayList = this.i;
         } else {
-            TLRPC.TL_decryptedMessageActionAbortKey tL_decryptedMessageActionAbortKey = new TLRPC.TL_decryptedMessageActionAbortKey();
-            tL_decryptedMessageService.action = tL_decryptedMessageActionAbortKey;
-            tL_decryptedMessageActionAbortKey.exchange_id = j;
-            message = d(encryptedChat, tL_decryptedMessageActionAbortKey);
+            arrayList = this.g;
         }
-        TLRPC.Message message2 = message;
-        tL_decryptedMessageService.random_id = message2.random_id;
-        j(tL_decryptedMessageService, message2, encryptedChat, null, null, null);
+        return arrayList.size();
     }
 
-    public final void q(TLRPC.EncryptedChat encryptedChat, TLRPC.Message message) {
-        if (!(encryptedChat instanceof TLRPC.TL_encryptedChat)) {
-            return;
-        }
-        TLRPC.TL_decryptedMessageService tL_decryptedMessageService = new TLRPC.TL_decryptedMessageService();
-        if (message != null) {
-            tL_decryptedMessageService.action = message.action.encryptedAction;
-        } else {
-            TLRPC.TL_decryptedMessageActionAcceptKey tL_decryptedMessageActionAcceptKey = new TLRPC.TL_decryptedMessageActionAcceptKey();
-            tL_decryptedMessageService.action = tL_decryptedMessageActionAcceptKey;
-            tL_decryptedMessageActionAcceptKey.exchange_id = encryptedChat.exchange_id;
-            tL_decryptedMessageActionAcceptKey.key_fingerprint = encryptedChat.future_key_fingerprint;
-            tL_decryptedMessageActionAcceptKey.g_b = encryptedChat.g_a_or_b;
-            message = d(encryptedChat, tL_decryptedMessageActionAcceptKey);
-        }
-        TLRPC.Message message2 = message;
-        tL_decryptedMessageService.random_id = message2.random_id;
-        j(tL_decryptedMessageService, message2, encryptedChat, null, null, null);
-    }
+    public final void c() {
+        if (!this.e && this.m && !this.j) {
+            boolean z = this.f;
+            int i = 100;
+            long j = this.c;
+            int i2 = this.d;
+            e0d e0dVar = this.b;
+            j7a j7aVar = this.s;
+            if (z) {
+                ?? tLMethod = new TLMethod();
+                tLMethod.forwards_first = j7aVar.a;
+                tLMethod.id = e0dVar.id;
+                tLMethod.peer = gg7.w1(i2).n1(j);
+                if (this.l || this.i.size() < 20) {
+                    i = 20;
+                }
+                tLMethod.limit = i;
+                tLMethod.offset = this.n;
+                this.e = true;
+                qe4.b("SelfStoryViewsPage reactions load next " + e0dVar.id + " " + this.l + " offset=" + tLMethod.offset);
+                int sendRequest = ConnectionsManager.getInstance(i2).sendRequest(tLMethod, new RequestDelegate(this) {
+                    public final t7a b;
 
-    public final void r(TLRPC.EncryptedChat encryptedChat, TLRPC.Message message) {
-        if (!(encryptedChat instanceof TLRPC.TL_encryptedChat)) {
-            return;
-        }
-        TLRPC.TL_decryptedMessageService tL_decryptedMessageService = new TLRPC.TL_decryptedMessageService();
-        if (message != null) {
-            tL_decryptedMessageService.action = message.action.encryptedAction;
-        } else {
-            TLRPC.TL_decryptedMessageActionFlushHistory tL_decryptedMessageActionFlushHistory = new TLRPC.TL_decryptedMessageActionFlushHistory();
-            tL_decryptedMessageService.action = tL_decryptedMessageActionFlushHistory;
-            message = d(encryptedChat, tL_decryptedMessageActionFlushHistory);
-        }
-        TLRPC.Message message2 = message;
-        tL_decryptedMessageService.random_id = message2.random_id;
-        j(tL_decryptedMessageService, message2, encryptedChat, null, null, null);
-    }
+                    {
+                        this.b = this;
+                    }
 
-    public final void s(TLRPC.EncryptedChat encryptedChat, TLRPC.Message message) {
-        if (!(encryptedChat instanceof TLRPC.TL_encryptedChat)) {
-            return;
-        }
-        TLRPC.TL_decryptedMessageService tL_decryptedMessageService = new TLRPC.TL_decryptedMessageService();
-        if (message != null) {
-            tL_decryptedMessageService.action = message.action.encryptedAction;
-        } else {
-            TLRPC.TL_decryptedMessageActionCommitKey tL_decryptedMessageActionCommitKey = new TLRPC.TL_decryptedMessageActionCommitKey();
-            tL_decryptedMessageService.action = tL_decryptedMessageActionCommitKey;
-            tL_decryptedMessageActionCommitKey.exchange_id = encryptedChat.exchange_id;
-            tL_decryptedMessageActionCommitKey.key_fingerprint = encryptedChat.future_key_fingerprint;
-            message = d(encryptedChat, tL_decryptedMessageActionCommitKey);
-        }
-        TLRPC.Message message2 = message;
-        tL_decryptedMessageService.random_id = message2.random_id;
-        j(tL_decryptedMessageService, message2, encryptedChat, null, null, null);
-    }
-
-    public final void t(TLRPC.EncryptedChat encryptedChat, ArrayList arrayList, TLRPC.Message message) {
-        if (!(encryptedChat instanceof TLRPC.TL_encryptedChat)) {
-            return;
-        }
-        TLRPC.TL_decryptedMessageService tL_decryptedMessageService = new TLRPC.TL_decryptedMessageService();
-        if (message != null) {
-            tL_decryptedMessageService.action = message.action.encryptedAction;
-        } else {
-            TLRPC.TL_decryptedMessageActionDeleteMessages tL_decryptedMessageActionDeleteMessages = new TLRPC.TL_decryptedMessageActionDeleteMessages();
-            tL_decryptedMessageService.action = tL_decryptedMessageActionDeleteMessages;
-            tL_decryptedMessageActionDeleteMessages.random_ids = arrayList;
-            message = d(encryptedChat, tL_decryptedMessageActionDeleteMessages);
-        }
-        TLRPC.Message message2 = message;
-        tL_decryptedMessageService.random_id = message2.random_id;
-        j(tL_decryptedMessageService, message2, encryptedChat, null, null, null);
-    }
-
-    public final void u(TLRPC.EncryptedChat encryptedChat, ArrayList arrayList, TLRPC.Message message) {
-        if (!(encryptedChat instanceof TLRPC.TL_encryptedChat)) {
-            return;
-        }
-        TLRPC.TL_decryptedMessageService tL_decryptedMessageService = new TLRPC.TL_decryptedMessageService();
-        if (message != null) {
-            tL_decryptedMessageService.action = message.action.encryptedAction;
-        } else {
-            TLRPC.TL_decryptedMessageActionReadMessages tL_decryptedMessageActionReadMessages = new TLRPC.TL_decryptedMessageActionReadMessages();
-            tL_decryptedMessageService.action = tL_decryptedMessageActionReadMessages;
-            tL_decryptedMessageActionReadMessages.random_ids = arrayList;
-            message = d(encryptedChat, tL_decryptedMessageActionReadMessages);
-        }
-        TLRPC.Message message2 = message;
-        tL_decryptedMessageService.random_id = message2.random_id;
-        j(tL_decryptedMessageService, message2, encryptedChat, null, null, null);
-    }
-
-    public final void v(TLRPC.EncryptedChat encryptedChat, TLRPC.Message message) {
-        if (!(encryptedChat instanceof TLRPC.TL_encryptedChat)) {
-            return;
-        }
-        TLRPC.TL_decryptedMessageService tL_decryptedMessageService = new TLRPC.TL_decryptedMessageService();
-        if (message != null) {
-            tL_decryptedMessageService.action = message.action.encryptedAction;
-        } else {
-            TLRPC.TL_decryptedMessageActionNoop tL_decryptedMessageActionNoop = new TLRPC.TL_decryptedMessageActionNoop();
-            tL_decryptedMessageService.action = tL_decryptedMessageActionNoop;
-            message = d(encryptedChat, tL_decryptedMessageActionNoop);
-        }
-        TLRPC.Message message2 = message;
-        tL_decryptedMessageService.random_id = message2.random_id;
-        j(tL_decryptedMessageService, message2, encryptedChat, null, null, null);
-    }
-
-    public final void w(TLRPC.EncryptedChat encryptedChat, TLRPC.Message message) {
-        if (encryptedChat instanceof TLRPC.TL_encryptedChat) {
-            Integer valueOf = Integer.valueOf(encryptedChat.id);
-            ArrayList arrayList = this.a;
-            if (arrayList.contains(valueOf)) {
+                    @Override
+                    public final void run(final TLObject tLObject, final jxb jxbVar) {
+                        switch (r3) {
+                            case 0:
+                                final t7a t7aVar = this.b;
+                                final int[] iArr = r2;
+                                pm.h3(new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        String str;
+                                        String str2;
+                                        boolean z2;
+                                        boolean z3;
+                                        byte b = r5;
+                                        String str3 = " has next ";
+                                        String str4 = " response  totalItems ";
+                                        int i3 = 0;
+                                        jxb jxbVar2 = jxbVar;
+                                        TLObject tLObject2 = tLObject;
+                                        int[] iArr2 = iArr;
+                                        t7a t7aVar2 = t7aVar;
+                                        switch (b) {
+                                            case 0:
+                                                ArrayList arrayList = t7aVar2.r;
+                                                e0d e0dVar2 = t7aVar2.b;
+                                                int i4 = t7aVar2.d;
+                                                ArrayList arrayList2 = t7aVar2.i;
+                                                if (iArr2[0] != t7aVar2.o) {
+                                                    qe4.b("SelfStoryViewsPage reactions " + e0dVar2.id + " localId != reqId");
+                                                    return;
+                                                }
+                                                t7aVar2.e = false;
+                                                t7aVar2.o = -1;
+                                                if (tLObject2 != null) {
+                                                    jtd jtdVar = (jtd) tLObject2;
+                                                    gg7.w1(i4).o4(jtdVar.users, false);
+                                                    gg7.w1(i4).h4(jtdVar.chats, false);
+                                                    wi7.c0(i4).s1(jtdVar.users, jtdVar.chats, true, false);
+                                                    if (t7aVar2.l) {
+                                                        t7aVar2.l = false;
+                                                        for (int i5 = 0; i5 < arrayList2.size(); i5++) {
+                                                            t7aVar2.p.add(Long.valueOf(nth.n(((o0d) arrayList2.get(i5)).peer_id)));
+                                                        }
+                                                        arrayList2.clear();
+                                                        t7aVar2.h.clear();
+                                                    }
+                                                    arrayList2.addAll(jtdVar.reactions);
+                                                    boolean z4 = true;
+                                                    if (!jtdVar.reactions.isEmpty()) {
+                                                        t7aVar2.m = true;
+                                                    } else {
+                                                        t7aVar2.m = false;
+                                                    }
+                                                    String str5 = jtdVar.next_offset;
+                                                    t7aVar2.n = str5;
+                                                    if (TextUtils.isEmpty(str5)) {
+                                                        t7aVar2.m = false;
+                                                    }
+                                                    if (e0dVar2.views == null) {
+                                                        e0dVar2.views = new x0d();
+                                                    }
+                                                    int i6 = t7aVar2.a;
+                                                    int i7 = jtdVar.count;
+                                                    if (i6 == i7) {
+                                                        z4 = false;
+                                                    }
+                                                    t7aVar2.a = i7;
+                                                    if (z4) {
+                                                        ws7.f(i4).k(334, new Object[0]);
+                                                    }
+                                                } else {
+                                                    if (jxbVar2 != null && "MSG_ID_INVALID".equals(jxbVar2.text)) {
+                                                        t7aVar2.a = 0;
+                                                    }
+                                                    t7aVar2.m = false;
+                                                }
+                                                qe4.b("SelfStoryViewsPage reactions " + e0dVar2.id + " response  totalItems " + arrayList2.size() + " has next " + t7aVar2.m);
+                                                while (i3 < arrayList.size()) {
+                                                    ((u7a) arrayList.get(i3)).c(t7aVar2);
+                                                    i3++;
+                                                }
+                                                if (arrayList2.size() < 20 && t7aVar2.m) {
+                                                    t7aVar2.c();
+                                                    return;
+                                                }
+                                                return;
+                                            default:
+                                                ArrayList arrayList3 = t7aVar2.r;
+                                                ArrayList arrayList4 = t7aVar2.h;
+                                                int i8 = t7aVar2.d;
+                                                e0d e0dVar3 = t7aVar2.b;
+                                                ArrayList arrayList5 = t7aVar2.g;
+                                                if (iArr2[0] != t7aVar2.o) {
+                                                    qe4.b("SelfStoryViewsPage " + e0dVar3.id + " localId != reqId");
+                                                    return;
+                                                }
+                                                t7aVar2.e = false;
+                                                t7aVar2.o = -1;
+                                                if (tLObject2 == null) {
+                                                    str = " has next ";
+                                                    str2 = " response  totalItems ";
+                                                    if (jxbVar2 != null && "MSG_ID_INVALID".equals(jxbVar2.text)) {
+                                                        t7aVar2.a = 0;
+                                                    }
+                                                    t7aVar2.m = false;
+                                                } else {
+                                                    ltd ltdVar = (ltd) tLObject2;
+                                                    bm6 bm6Var = gg7.w1(i8).S1().M;
+                                                    if (ltdVar.views != null) {
+                                                        int i9 = 0;
+                                                        while (i9 < ltdVar.views.size()) {
+                                                            s0d s0dVar = ltdVar.views.get(i9);
+                                                            String str6 = str3;
+                                                            String str7 = str4;
+                                                            if (bm6Var.d(s0dVar.user_id)) {
+                                                                bm6Var.k(s0dVar.user_id, Boolean.valueOf(s0dVar.blocked_my_stories_from));
+                                                            }
+                                                            i9++;
+                                                            str3 = str6;
+                                                            str4 = str7;
+                                                        }
+                                                    }
+                                                    str = str3;
+                                                    str2 = str4;
+                                                    gg7.w1(i8).o4(ltdVar.users, false);
+                                                    gg7.w1(i8).h4(ltdVar.chats, false);
+                                                    wi7.c0(i8).s1(ltdVar.users, ltdVar.chats, true, false);
+                                                    if (t7aVar2.l) {
+                                                        t7aVar2.l = false;
+                                                        for (int i10 = 0; i10 < arrayList5.size(); i10++) {
+                                                            t7aVar2.p.add(Long.valueOf(((s0d) arrayList5.get(i10)).user_id));
+                                                        }
+                                                        arrayList5.clear();
+                                                        arrayList4.clear();
+                                                    }
+                                                    boolean z5 = t7aVar2.q;
+                                                    ArrayList<s0d> arrayList6 = ltdVar.views;
+                                                    if (z5) {
+                                                        arrayList4.addAll(arrayList6);
+                                                        t7aVar2.a();
+                                                    } else {
+                                                        arrayList5.addAll(arrayList6);
+                                                    }
+                                                    if (!ltdVar.views.isEmpty()) {
+                                                        t7aVar2.m = true;
+                                                    } else {
+                                                        t7aVar2.m = false;
+                                                    }
+                                                    String str8 = ltdVar.next_offset;
+                                                    t7aVar2.n = str8;
+                                                    if (TextUtils.isEmpty(str8)) {
+                                                        t7aVar2.m = false;
+                                                    }
+                                                    x0d x0dVar = e0dVar3.views;
+                                                    if (x0dVar == null) {
+                                                        x0dVar = new x0d();
+                                                        e0dVar3.views = x0dVar;
+                                                    }
+                                                    if (ltdVar.count > x0dVar.views_count) {
+                                                        x0dVar.recent_viewers.clear();
+                                                        int i11 = 0;
+                                                        while (true) {
+                                                            int min = Math.min(3, ltdVar.users.size());
+                                                            x0d x0dVar2 = e0dVar3.views;
+                                                            if (i11 < min) {
+                                                                i11 = emg.f(i11, 1, ltdVar.users.get(i11).id, x0dVar2.recent_viewers);
+                                                            } else {
+                                                                x0dVar2.views_count = ltdVar.count;
+                                                                x0dVar = x0dVar2;
+                                                                z2 = true;
+                                                            }
+                                                        }
+                                                    } else {
+                                                        z2 = false;
+                                                    }
+                                                    int i12 = x0dVar.reactions_count;
+                                                    int i13 = ltdVar.reactions_count;
+                                                    if (i12 != i13) {
+                                                        x0dVar.reactions_count = i13;
+                                                        z3 = true;
+                                                    } else {
+                                                        z3 = z2;
+                                                    }
+                                                    if (z3) {
+                                                        ws7.f(i8).k(334, new Object[0]);
+                                                    }
+                                                }
+                                                qe4.b("SelfStoryViewsPage " + e0dVar3.id + str2 + arrayList5.size() + str + t7aVar2.m);
+                                                while (i3 < arrayList3.size()) {
+                                                    ((u7a) arrayList3.get(i3)).c(t7aVar2);
+                                                    i3++;
+                                                }
+                                                if (arrayList5.size() < 20 && t7aVar2.m) {
+                                                    t7aVar2.c();
+                                                    return;
+                                                }
+                                                return;
+                                        }
+                                    }
+                                });
+                                return;
+                            default:
+                                final t7a t7aVar2 = this.b;
+                                final int[] iArr2 = r2;
+                                pm.h3(new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        String str;
+                                        String str2;
+                                        boolean z2;
+                                        boolean z3;
+                                        byte b = r5;
+                                        String str3 = " has next ";
+                                        String str4 = " response  totalItems ";
+                                        int i3 = 0;
+                                        jxb jxbVar2 = jxbVar;
+                                        TLObject tLObject2 = tLObject;
+                                        int[] iArr22 = iArr2;
+                                        t7a t7aVar22 = t7aVar2;
+                                        switch (b) {
+                                            case 0:
+                                                ArrayList arrayList = t7aVar22.r;
+                                                e0d e0dVar2 = t7aVar22.b;
+                                                int i4 = t7aVar22.d;
+                                                ArrayList arrayList2 = t7aVar22.i;
+                                                if (iArr22[0] != t7aVar22.o) {
+                                                    qe4.b("SelfStoryViewsPage reactions " + e0dVar2.id + " localId != reqId");
+                                                    return;
+                                                }
+                                                t7aVar22.e = false;
+                                                t7aVar22.o = -1;
+                                                if (tLObject2 != null) {
+                                                    jtd jtdVar = (jtd) tLObject2;
+                                                    gg7.w1(i4).o4(jtdVar.users, false);
+                                                    gg7.w1(i4).h4(jtdVar.chats, false);
+                                                    wi7.c0(i4).s1(jtdVar.users, jtdVar.chats, true, false);
+                                                    if (t7aVar22.l) {
+                                                        t7aVar22.l = false;
+                                                        for (int i5 = 0; i5 < arrayList2.size(); i5++) {
+                                                            t7aVar22.p.add(Long.valueOf(nth.n(((o0d) arrayList2.get(i5)).peer_id)));
+                                                        }
+                                                        arrayList2.clear();
+                                                        t7aVar22.h.clear();
+                                                    }
+                                                    arrayList2.addAll(jtdVar.reactions);
+                                                    boolean z4 = true;
+                                                    if (!jtdVar.reactions.isEmpty()) {
+                                                        t7aVar22.m = true;
+                                                    } else {
+                                                        t7aVar22.m = false;
+                                                    }
+                                                    String str5 = jtdVar.next_offset;
+                                                    t7aVar22.n = str5;
+                                                    if (TextUtils.isEmpty(str5)) {
+                                                        t7aVar22.m = false;
+                                                    }
+                                                    if (e0dVar2.views == null) {
+                                                        e0dVar2.views = new x0d();
+                                                    }
+                                                    int i6 = t7aVar22.a;
+                                                    int i7 = jtdVar.count;
+                                                    if (i6 == i7) {
+                                                        z4 = false;
+                                                    }
+                                                    t7aVar22.a = i7;
+                                                    if (z4) {
+                                                        ws7.f(i4).k(334, new Object[0]);
+                                                    }
+                                                } else {
+                                                    if (jxbVar2 != null && "MSG_ID_INVALID".equals(jxbVar2.text)) {
+                                                        t7aVar22.a = 0;
+                                                    }
+                                                    t7aVar22.m = false;
+                                                }
+                                                qe4.b("SelfStoryViewsPage reactions " + e0dVar2.id + " response  totalItems " + arrayList2.size() + " has next " + t7aVar22.m);
+                                                while (i3 < arrayList.size()) {
+                                                    ((u7a) arrayList.get(i3)).c(t7aVar22);
+                                                    i3++;
+                                                }
+                                                if (arrayList2.size() < 20 && t7aVar22.m) {
+                                                    t7aVar22.c();
+                                                    return;
+                                                }
+                                                return;
+                                            default:
+                                                ArrayList arrayList3 = t7aVar22.r;
+                                                ArrayList arrayList4 = t7aVar22.h;
+                                                int i8 = t7aVar22.d;
+                                                e0d e0dVar3 = t7aVar22.b;
+                                                ArrayList arrayList5 = t7aVar22.g;
+                                                if (iArr22[0] != t7aVar22.o) {
+                                                    qe4.b("SelfStoryViewsPage " + e0dVar3.id + " localId != reqId");
+                                                    return;
+                                                }
+                                                t7aVar22.e = false;
+                                                t7aVar22.o = -1;
+                                                if (tLObject2 == null) {
+                                                    str = " has next ";
+                                                    str2 = " response  totalItems ";
+                                                    if (jxbVar2 != null && "MSG_ID_INVALID".equals(jxbVar2.text)) {
+                                                        t7aVar22.a = 0;
+                                                    }
+                                                    t7aVar22.m = false;
+                                                } else {
+                                                    ltd ltdVar = (ltd) tLObject2;
+                                                    bm6 bm6Var = gg7.w1(i8).S1().M;
+                                                    if (ltdVar.views != null) {
+                                                        int i9 = 0;
+                                                        while (i9 < ltdVar.views.size()) {
+                                                            s0d s0dVar = ltdVar.views.get(i9);
+                                                            String str6 = str3;
+                                                            String str7 = str4;
+                                                            if (bm6Var.d(s0dVar.user_id)) {
+                                                                bm6Var.k(s0dVar.user_id, Boolean.valueOf(s0dVar.blocked_my_stories_from));
+                                                            }
+                                                            i9++;
+                                                            str3 = str6;
+                                                            str4 = str7;
+                                                        }
+                                                    }
+                                                    str = str3;
+                                                    str2 = str4;
+                                                    gg7.w1(i8).o4(ltdVar.users, false);
+                                                    gg7.w1(i8).h4(ltdVar.chats, false);
+                                                    wi7.c0(i8).s1(ltdVar.users, ltdVar.chats, true, false);
+                                                    if (t7aVar22.l) {
+                                                        t7aVar22.l = false;
+                                                        for (int i10 = 0; i10 < arrayList5.size(); i10++) {
+                                                            t7aVar22.p.add(Long.valueOf(((s0d) arrayList5.get(i10)).user_id));
+                                                        }
+                                                        arrayList5.clear();
+                                                        arrayList4.clear();
+                                                    }
+                                                    boolean z5 = t7aVar22.q;
+                                                    ArrayList<s0d> arrayList6 = ltdVar.views;
+                                                    if (z5) {
+                                                        arrayList4.addAll(arrayList6);
+                                                        t7aVar22.a();
+                                                    } else {
+                                                        arrayList5.addAll(arrayList6);
+                                                    }
+                                                    if (!ltdVar.views.isEmpty()) {
+                                                        t7aVar22.m = true;
+                                                    } else {
+                                                        t7aVar22.m = false;
+                                                    }
+                                                    String str8 = ltdVar.next_offset;
+                                                    t7aVar22.n = str8;
+                                                    if (TextUtils.isEmpty(str8)) {
+                                                        t7aVar22.m = false;
+                                                    }
+                                                    x0d x0dVar = e0dVar3.views;
+                                                    if (x0dVar == null) {
+                                                        x0dVar = new x0d();
+                                                        e0dVar3.views = x0dVar;
+                                                    }
+                                                    if (ltdVar.count > x0dVar.views_count) {
+                                                        x0dVar.recent_viewers.clear();
+                                                        int i11 = 0;
+                                                        while (true) {
+                                                            int min = Math.min(3, ltdVar.users.size());
+                                                            x0d x0dVar2 = e0dVar3.views;
+                                                            if (i11 < min) {
+                                                                i11 = emg.f(i11, 1, ltdVar.users.get(i11).id, x0dVar2.recent_viewers);
+                                                            } else {
+                                                                x0dVar2.views_count = ltdVar.count;
+                                                                x0dVar = x0dVar2;
+                                                                z2 = true;
+                                                            }
+                                                        }
+                                                    } else {
+                                                        z2 = false;
+                                                    }
+                                                    int i12 = x0dVar.reactions_count;
+                                                    int i13 = ltdVar.reactions_count;
+                                                    if (i12 != i13) {
+                                                        x0dVar.reactions_count = i13;
+                                                        z3 = true;
+                                                    } else {
+                                                        z3 = z2;
+                                                    }
+                                                    if (z3) {
+                                                        ws7.f(i8).k(334, new Object[0]);
+                                                    }
+                                                }
+                                                qe4.b("SelfStoryViewsPage " + e0dVar3.id + str2 + arrayList5.size() + str + t7aVar22.m);
+                                                while (i3 < arrayList3.size()) {
+                                                    ((u7a) arrayList3.get(i3)).c(t7aVar22);
+                                                    i3++;
+                                                }
+                                                if (arrayList5.size() < 20 && t7aVar22.m) {
+                                                    t7aVar22.c();
+                                                    return;
+                                                }
+                                                return;
+                                        }
+                                    }
+                                });
+                                return;
+                        }
+                    }
+                });
+                this.o = sendRequest;
+                final int[] iArr = {sendRequest};
                 return;
             }
-            arrayList.add(Integer.valueOf(encryptedChat.id));
-            TLRPC.TL_decryptedMessageService tL_decryptedMessageService = new TLRPC.TL_decryptedMessageService();
-            if (message != null) {
-                tL_decryptedMessageService.action = message.action.encryptedAction;
+            ?? tLMethod2 = new TLMethod();
+            tLMethod2.id = e0dVar.id;
+            tLMethod2.peer = gg7.w1(i2).n1(j);
+            if (this.q) {
+                tLMethod2.just_contacts = false;
+                tLMethod2.reactions_first = true;
             } else {
-                TLRPC.TL_decryptedMessageActionNotifyLayer tL_decryptedMessageActionNotifyLayer = new TLRPC.TL_decryptedMessageActionNotifyLayer();
-                tL_decryptedMessageService.action = tL_decryptedMessageActionNotifyLayer;
-                tL_decryptedMessageActionNotifyLayer.layer = 151;
-                message = d(encryptedChat, tL_decryptedMessageActionNotifyLayer);
+                if (!TextUtils.isEmpty(j7aVar.c)) {
+                    tLMethod2.q = j7aVar.c;
+                }
+                tLMethod2.just_contacts = j7aVar.b;
+                tLMethod2.reactions_first = j7aVar.a;
             }
-            TLRPC.Message message2 = message;
-            tL_decryptedMessageService.random_id = message2.random_id;
-            j(tL_decryptedMessageService, message2, encryptedChat, null, null, null);
+            if (this.l || this.g.size() < 20) {
+                i = 20;
+            }
+            tLMethod2.limit = i;
+            String str = this.n;
+            tLMethod2.offset = str;
+            if (str == null) {
+                tLMethod2.offset = "";
+            }
+            this.e = true;
+            qe4.b("SelfStoryViewsPage load next " + e0dVar.id + " " + this.l + " offset=" + tLMethod2.offset + " q" + tLMethod2.q + " " + tLMethod2.just_contacts + " " + tLMethod2.reactions_first);
+            int sendRequest2 = ConnectionsManager.getInstance(i2).sendRequest(tLMethod2, new RequestDelegate(this) {
+                public final t7a b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void run(final TLObject tLObject, final jxb jxbVar) {
+                    switch (r3) {
+                        case 0:
+                            final t7a t7aVar = this.b;
+                            final int[] iArr2 = r2;
+                            pm.h3(new Runnable() {
+                                @Override
+                                public final void run() {
+                                    String str2;
+                                    String str22;
+                                    boolean z2;
+                                    boolean z3;
+                                    byte b = r5;
+                                    String str3 = " has next ";
+                                    String str4 = " response  totalItems ";
+                                    int i3 = 0;
+                                    jxb jxbVar2 = jxbVar;
+                                    TLObject tLObject2 = tLObject;
+                                    int[] iArr22 = iArr2;
+                                    t7a t7aVar22 = t7aVar;
+                                    switch (b) {
+                                        case 0:
+                                            ArrayList arrayList = t7aVar22.r;
+                                            e0d e0dVar2 = t7aVar22.b;
+                                            int i4 = t7aVar22.d;
+                                            ArrayList arrayList2 = t7aVar22.i;
+                                            if (iArr22[0] != t7aVar22.o) {
+                                                qe4.b("SelfStoryViewsPage reactions " + e0dVar2.id + " localId != reqId");
+                                                return;
+                                            }
+                                            t7aVar22.e = false;
+                                            t7aVar22.o = -1;
+                                            if (tLObject2 != null) {
+                                                jtd jtdVar = (jtd) tLObject2;
+                                                gg7.w1(i4).o4(jtdVar.users, false);
+                                                gg7.w1(i4).h4(jtdVar.chats, false);
+                                                wi7.c0(i4).s1(jtdVar.users, jtdVar.chats, true, false);
+                                                if (t7aVar22.l) {
+                                                    t7aVar22.l = false;
+                                                    for (int i5 = 0; i5 < arrayList2.size(); i5++) {
+                                                        t7aVar22.p.add(Long.valueOf(nth.n(((o0d) arrayList2.get(i5)).peer_id)));
+                                                    }
+                                                    arrayList2.clear();
+                                                    t7aVar22.h.clear();
+                                                }
+                                                arrayList2.addAll(jtdVar.reactions);
+                                                boolean z4 = true;
+                                                if (!jtdVar.reactions.isEmpty()) {
+                                                    t7aVar22.m = true;
+                                                } else {
+                                                    t7aVar22.m = false;
+                                                }
+                                                String str5 = jtdVar.next_offset;
+                                                t7aVar22.n = str5;
+                                                if (TextUtils.isEmpty(str5)) {
+                                                    t7aVar22.m = false;
+                                                }
+                                                if (e0dVar2.views == null) {
+                                                    e0dVar2.views = new x0d();
+                                                }
+                                                int i6 = t7aVar22.a;
+                                                int i7 = jtdVar.count;
+                                                if (i6 == i7) {
+                                                    z4 = false;
+                                                }
+                                                t7aVar22.a = i7;
+                                                if (z4) {
+                                                    ws7.f(i4).k(334, new Object[0]);
+                                                }
+                                            } else {
+                                                if (jxbVar2 != null && "MSG_ID_INVALID".equals(jxbVar2.text)) {
+                                                    t7aVar22.a = 0;
+                                                }
+                                                t7aVar22.m = false;
+                                            }
+                                            qe4.b("SelfStoryViewsPage reactions " + e0dVar2.id + " response  totalItems " + arrayList2.size() + " has next " + t7aVar22.m);
+                                            while (i3 < arrayList.size()) {
+                                                ((u7a) arrayList.get(i3)).c(t7aVar22);
+                                                i3++;
+                                            }
+                                            if (arrayList2.size() < 20 && t7aVar22.m) {
+                                                t7aVar22.c();
+                                                return;
+                                            }
+                                            return;
+                                        default:
+                                            ArrayList arrayList3 = t7aVar22.r;
+                                            ArrayList arrayList4 = t7aVar22.h;
+                                            int i8 = t7aVar22.d;
+                                            e0d e0dVar3 = t7aVar22.b;
+                                            ArrayList arrayList5 = t7aVar22.g;
+                                            if (iArr22[0] != t7aVar22.o) {
+                                                qe4.b("SelfStoryViewsPage " + e0dVar3.id + " localId != reqId");
+                                                return;
+                                            }
+                                            t7aVar22.e = false;
+                                            t7aVar22.o = -1;
+                                            if (tLObject2 == null) {
+                                                str2 = " has next ";
+                                                str22 = " response  totalItems ";
+                                                if (jxbVar2 != null && "MSG_ID_INVALID".equals(jxbVar2.text)) {
+                                                    t7aVar22.a = 0;
+                                                }
+                                                t7aVar22.m = false;
+                                            } else {
+                                                ltd ltdVar = (ltd) tLObject2;
+                                                bm6 bm6Var = gg7.w1(i8).S1().M;
+                                                if (ltdVar.views != null) {
+                                                    int i9 = 0;
+                                                    while (i9 < ltdVar.views.size()) {
+                                                        s0d s0dVar = ltdVar.views.get(i9);
+                                                        String str6 = str3;
+                                                        String str7 = str4;
+                                                        if (bm6Var.d(s0dVar.user_id)) {
+                                                            bm6Var.k(s0dVar.user_id, Boolean.valueOf(s0dVar.blocked_my_stories_from));
+                                                        }
+                                                        i9++;
+                                                        str3 = str6;
+                                                        str4 = str7;
+                                                    }
+                                                }
+                                                str2 = str3;
+                                                str22 = str4;
+                                                gg7.w1(i8).o4(ltdVar.users, false);
+                                                gg7.w1(i8).h4(ltdVar.chats, false);
+                                                wi7.c0(i8).s1(ltdVar.users, ltdVar.chats, true, false);
+                                                if (t7aVar22.l) {
+                                                    t7aVar22.l = false;
+                                                    for (int i10 = 0; i10 < arrayList5.size(); i10++) {
+                                                        t7aVar22.p.add(Long.valueOf(((s0d) arrayList5.get(i10)).user_id));
+                                                    }
+                                                    arrayList5.clear();
+                                                    arrayList4.clear();
+                                                }
+                                                boolean z5 = t7aVar22.q;
+                                                ArrayList<s0d> arrayList6 = ltdVar.views;
+                                                if (z5) {
+                                                    arrayList4.addAll(arrayList6);
+                                                    t7aVar22.a();
+                                                } else {
+                                                    arrayList5.addAll(arrayList6);
+                                                }
+                                                if (!ltdVar.views.isEmpty()) {
+                                                    t7aVar22.m = true;
+                                                } else {
+                                                    t7aVar22.m = false;
+                                                }
+                                                String str8 = ltdVar.next_offset;
+                                                t7aVar22.n = str8;
+                                                if (TextUtils.isEmpty(str8)) {
+                                                    t7aVar22.m = false;
+                                                }
+                                                x0d x0dVar = e0dVar3.views;
+                                                if (x0dVar == null) {
+                                                    x0dVar = new x0d();
+                                                    e0dVar3.views = x0dVar;
+                                                }
+                                                if (ltdVar.count > x0dVar.views_count) {
+                                                    x0dVar.recent_viewers.clear();
+                                                    int i11 = 0;
+                                                    while (true) {
+                                                        int min = Math.min(3, ltdVar.users.size());
+                                                        x0d x0dVar2 = e0dVar3.views;
+                                                        if (i11 < min) {
+                                                            i11 = emg.f(i11, 1, ltdVar.users.get(i11).id, x0dVar2.recent_viewers);
+                                                        } else {
+                                                            x0dVar2.views_count = ltdVar.count;
+                                                            x0dVar = x0dVar2;
+                                                            z2 = true;
+                                                        }
+                                                    }
+                                                } else {
+                                                    z2 = false;
+                                                }
+                                                int i12 = x0dVar.reactions_count;
+                                                int i13 = ltdVar.reactions_count;
+                                                if (i12 != i13) {
+                                                    x0dVar.reactions_count = i13;
+                                                    z3 = true;
+                                                } else {
+                                                    z3 = z2;
+                                                }
+                                                if (z3) {
+                                                    ws7.f(i8).k(334, new Object[0]);
+                                                }
+                                            }
+                                            qe4.b("SelfStoryViewsPage " + e0dVar3.id + str22 + arrayList5.size() + str2 + t7aVar22.m);
+                                            while (i3 < arrayList3.size()) {
+                                                ((u7a) arrayList3.get(i3)).c(t7aVar22);
+                                                i3++;
+                                            }
+                                            if (arrayList5.size() < 20 && t7aVar22.m) {
+                                                t7aVar22.c();
+                                                return;
+                                            }
+                                            return;
+                                    }
+                                }
+                            });
+                            return;
+                        default:
+                            final t7a t7aVar2 = this.b;
+                            final int[] iArr22 = r2;
+                            pm.h3(new Runnable() {
+                                @Override
+                                public final void run() {
+                                    String str2;
+                                    String str22;
+                                    boolean z2;
+                                    boolean z3;
+                                    byte b = r5;
+                                    String str3 = " has next ";
+                                    String str4 = " response  totalItems ";
+                                    int i3 = 0;
+                                    jxb jxbVar2 = jxbVar;
+                                    TLObject tLObject2 = tLObject;
+                                    int[] iArr222 = iArr22;
+                                    t7a t7aVar22 = t7aVar2;
+                                    switch (b) {
+                                        case 0:
+                                            ArrayList arrayList = t7aVar22.r;
+                                            e0d e0dVar2 = t7aVar22.b;
+                                            int i4 = t7aVar22.d;
+                                            ArrayList arrayList2 = t7aVar22.i;
+                                            if (iArr222[0] != t7aVar22.o) {
+                                                qe4.b("SelfStoryViewsPage reactions " + e0dVar2.id + " localId != reqId");
+                                                return;
+                                            }
+                                            t7aVar22.e = false;
+                                            t7aVar22.o = -1;
+                                            if (tLObject2 != null) {
+                                                jtd jtdVar = (jtd) tLObject2;
+                                                gg7.w1(i4).o4(jtdVar.users, false);
+                                                gg7.w1(i4).h4(jtdVar.chats, false);
+                                                wi7.c0(i4).s1(jtdVar.users, jtdVar.chats, true, false);
+                                                if (t7aVar22.l) {
+                                                    t7aVar22.l = false;
+                                                    for (int i5 = 0; i5 < arrayList2.size(); i5++) {
+                                                        t7aVar22.p.add(Long.valueOf(nth.n(((o0d) arrayList2.get(i5)).peer_id)));
+                                                    }
+                                                    arrayList2.clear();
+                                                    t7aVar22.h.clear();
+                                                }
+                                                arrayList2.addAll(jtdVar.reactions);
+                                                boolean z4 = true;
+                                                if (!jtdVar.reactions.isEmpty()) {
+                                                    t7aVar22.m = true;
+                                                } else {
+                                                    t7aVar22.m = false;
+                                                }
+                                                String str5 = jtdVar.next_offset;
+                                                t7aVar22.n = str5;
+                                                if (TextUtils.isEmpty(str5)) {
+                                                    t7aVar22.m = false;
+                                                }
+                                                if (e0dVar2.views == null) {
+                                                    e0dVar2.views = new x0d();
+                                                }
+                                                int i6 = t7aVar22.a;
+                                                int i7 = jtdVar.count;
+                                                if (i6 == i7) {
+                                                    z4 = false;
+                                                }
+                                                t7aVar22.a = i7;
+                                                if (z4) {
+                                                    ws7.f(i4).k(334, new Object[0]);
+                                                }
+                                            } else {
+                                                if (jxbVar2 != null && "MSG_ID_INVALID".equals(jxbVar2.text)) {
+                                                    t7aVar22.a = 0;
+                                                }
+                                                t7aVar22.m = false;
+                                            }
+                                            qe4.b("SelfStoryViewsPage reactions " + e0dVar2.id + " response  totalItems " + arrayList2.size() + " has next " + t7aVar22.m);
+                                            while (i3 < arrayList.size()) {
+                                                ((u7a) arrayList.get(i3)).c(t7aVar22);
+                                                i3++;
+                                            }
+                                            if (arrayList2.size() < 20 && t7aVar22.m) {
+                                                t7aVar22.c();
+                                                return;
+                                            }
+                                            return;
+                                        default:
+                                            ArrayList arrayList3 = t7aVar22.r;
+                                            ArrayList arrayList4 = t7aVar22.h;
+                                            int i8 = t7aVar22.d;
+                                            e0d e0dVar3 = t7aVar22.b;
+                                            ArrayList arrayList5 = t7aVar22.g;
+                                            if (iArr222[0] != t7aVar22.o) {
+                                                qe4.b("SelfStoryViewsPage " + e0dVar3.id + " localId != reqId");
+                                                return;
+                                            }
+                                            t7aVar22.e = false;
+                                            t7aVar22.o = -1;
+                                            if (tLObject2 == null) {
+                                                str2 = " has next ";
+                                                str22 = " response  totalItems ";
+                                                if (jxbVar2 != null && "MSG_ID_INVALID".equals(jxbVar2.text)) {
+                                                    t7aVar22.a = 0;
+                                                }
+                                                t7aVar22.m = false;
+                                            } else {
+                                                ltd ltdVar = (ltd) tLObject2;
+                                                bm6 bm6Var = gg7.w1(i8).S1().M;
+                                                if (ltdVar.views != null) {
+                                                    int i9 = 0;
+                                                    while (i9 < ltdVar.views.size()) {
+                                                        s0d s0dVar = ltdVar.views.get(i9);
+                                                        String str6 = str3;
+                                                        String str7 = str4;
+                                                        if (bm6Var.d(s0dVar.user_id)) {
+                                                            bm6Var.k(s0dVar.user_id, Boolean.valueOf(s0dVar.blocked_my_stories_from));
+                                                        }
+                                                        i9++;
+                                                        str3 = str6;
+                                                        str4 = str7;
+                                                    }
+                                                }
+                                                str2 = str3;
+                                                str22 = str4;
+                                                gg7.w1(i8).o4(ltdVar.users, false);
+                                                gg7.w1(i8).h4(ltdVar.chats, false);
+                                                wi7.c0(i8).s1(ltdVar.users, ltdVar.chats, true, false);
+                                                if (t7aVar22.l) {
+                                                    t7aVar22.l = false;
+                                                    for (int i10 = 0; i10 < arrayList5.size(); i10++) {
+                                                        t7aVar22.p.add(Long.valueOf(((s0d) arrayList5.get(i10)).user_id));
+                                                    }
+                                                    arrayList5.clear();
+                                                    arrayList4.clear();
+                                                }
+                                                boolean z5 = t7aVar22.q;
+                                                ArrayList<s0d> arrayList6 = ltdVar.views;
+                                                if (z5) {
+                                                    arrayList4.addAll(arrayList6);
+                                                    t7aVar22.a();
+                                                } else {
+                                                    arrayList5.addAll(arrayList6);
+                                                }
+                                                if (!ltdVar.views.isEmpty()) {
+                                                    t7aVar22.m = true;
+                                                } else {
+                                                    t7aVar22.m = false;
+                                                }
+                                                String str8 = ltdVar.next_offset;
+                                                t7aVar22.n = str8;
+                                                if (TextUtils.isEmpty(str8)) {
+                                                    t7aVar22.m = false;
+                                                }
+                                                x0d x0dVar = e0dVar3.views;
+                                                if (x0dVar == null) {
+                                                    x0dVar = new x0d();
+                                                    e0dVar3.views = x0dVar;
+                                                }
+                                                if (ltdVar.count > x0dVar.views_count) {
+                                                    x0dVar.recent_viewers.clear();
+                                                    int i11 = 0;
+                                                    while (true) {
+                                                        int min = Math.min(3, ltdVar.users.size());
+                                                        x0d x0dVar2 = e0dVar3.views;
+                                                        if (i11 < min) {
+                                                            i11 = emg.f(i11, 1, ltdVar.users.get(i11).id, x0dVar2.recent_viewers);
+                                                        } else {
+                                                            x0dVar2.views_count = ltdVar.count;
+                                                            x0dVar = x0dVar2;
+                                                            z2 = true;
+                                                        }
+                                                    }
+                                                } else {
+                                                    z2 = false;
+                                                }
+                                                int i12 = x0dVar.reactions_count;
+                                                int i13 = ltdVar.reactions_count;
+                                                if (i12 != i13) {
+                                                    x0dVar.reactions_count = i13;
+                                                    z3 = true;
+                                                } else {
+                                                    z3 = z2;
+                                                }
+                                                if (z3) {
+                                                    ws7.f(i8).k(334, new Object[0]);
+                                                }
+                                            }
+                                            qe4.b("SelfStoryViewsPage " + e0dVar3.id + str22 + arrayList5.size() + str2 + t7aVar22.m);
+                                            while (i3 < arrayList3.size()) {
+                                                ((u7a) arrayList3.get(i3)).c(t7aVar22);
+                                                i3++;
+                                            }
+                                            if (arrayList5.size() < 20 && t7aVar22.m) {
+                                                t7aVar22.c();
+                                                return;
+                                            }
+                                            return;
+                                    }
+                                }
+                            });
+                            return;
+                    }
+                }
+            });
+            this.o = sendRequest2;
+            final int[] iArr2 = {sendRequest2};
         }
     }
 
-    public final void x(TLRPC.EncryptedChat encryptedChat, TLRPC.Message message) {
-        if (!(encryptedChat instanceof TLRPC.TL_encryptedChat)) {
-            return;
+    public final void d() {
+        if (this.o >= 0) {
+            ConnectionsManager.getInstance(this.d).cancelRequest(this.o, false);
         }
-        TLRPC.TL_decryptedMessageService tL_decryptedMessageService = new TLRPC.TL_decryptedMessageService();
-        if (message != null) {
-            tL_decryptedMessageService.action = message.action.encryptedAction;
-        } else {
-            TLRPC.TL_decryptedMessageActionRequestKey tL_decryptedMessageActionRequestKey = new TLRPC.TL_decryptedMessageActionRequestKey();
-            tL_decryptedMessageService.action = tL_decryptedMessageActionRequestKey;
-            tL_decryptedMessageActionRequestKey.exchange_id = encryptedChat.exchange_id;
-            tL_decryptedMessageActionRequestKey.g_a = encryptedChat.g_a;
-            message = d(encryptedChat, tL_decryptedMessageActionRequestKey);
-        }
-        TLRPC.Message message2 = message;
-        tL_decryptedMessageService.random_id = message2.random_id;
-        j(tL_decryptedMessageService, message2, encryptedChat, null, null, null);
+        this.o = -1;
     }
 
-    public final void y(TLRPC.EncryptedChat encryptedChat, int i, int i2, TLRPC.Message message) {
-        if (encryptedChat instanceof TLRPC.TL_encryptedChat) {
-            int i3 = encryptedChat.id;
-            SparseArray sparseArray = this.d;
-            SparseIntArray sparseIntArray = (SparseIntArray) sparseArray.get(i3);
-            if (sparseIntArray != null) {
-                if (sparseIntArray.indexOfKey(i) >= 0) {
-                    return;
+    public final void e(j7a j7aVar, boolean z, boolean z2) {
+        j7a j7aVar2 = new j7a();
+        j7aVar2.a = j7aVar.a;
+        j7aVar2.b = j7aVar.b;
+        j7aVar2.c = j7aVar.c;
+        int i = 0;
+        if (!z) {
+            j7aVar2.b = false;
+        }
+        if (!z2) {
+            j7aVar2.a = true;
+        }
+        j7a j7aVar3 = this.s;
+        if (!j7aVar3.equals(j7aVar2)) {
+            j7aVar3.a = j7aVar2.a;
+            j7aVar3.b = j7aVar2.b;
+            j7aVar3.c = j7aVar2.c;
+            if (!this.f && this.q) {
+                a();
+                while (true) {
+                    ArrayList arrayList = this.r;
+                    if (i < arrayList.size()) {
+                        ((u7a) arrayList.get(i)).c(this);
+                        i++;
+                    } else {
+                        return;
+                    }
                 }
             } else {
-                sparseIntArray = new SparseIntArray();
-                sparseArray.put(encryptedChat.id, sparseIntArray);
+                d();
+                this.g.clear();
+                this.i.clear();
+                this.l = true;
+                this.e = false;
+                this.m = true;
+                this.n = "";
+                c();
             }
-            sparseIntArray.put(i, i2);
-            TLRPC.TL_decryptedMessageService tL_decryptedMessageService = new TLRPC.TL_decryptedMessageService();
-            if (message != null) {
-                tL_decryptedMessageService.action = message.action.encryptedAction;
-            } else {
-                TLRPC.TL_decryptedMessageActionResend tL_decryptedMessageActionResend = new TLRPC.TL_decryptedMessageActionResend();
-                tL_decryptedMessageService.action = tL_decryptedMessageActionResend;
-                tL_decryptedMessageActionResend.start_seq_no = i;
-                tL_decryptedMessageActionResend.end_seq_no = i2;
-                message = d(encryptedChat, tL_decryptedMessageActionResend);
-            }
-            TLRPC.Message message2 = message;
-            tL_decryptedMessageService.random_id = message2.random_id;
-            j(tL_decryptedMessageService, message2, encryptedChat, null, null, null);
         }
-    }
-
-    public final void z(TLRPC.EncryptedChat encryptedChat, TLRPC.Message message) {
-        if (!(encryptedChat instanceof TLRPC.TL_encryptedChat)) {
-            return;
-        }
-        TLRPC.TL_decryptedMessageService tL_decryptedMessageService = new TLRPC.TL_decryptedMessageService();
-        if (message != null) {
-            tL_decryptedMessageService.action = message.action.encryptedAction;
-        } else {
-            TLRPC.TL_decryptedMessageActionSetMessageTTL tL_decryptedMessageActionSetMessageTTL = new TLRPC.TL_decryptedMessageActionSetMessageTTL();
-            tL_decryptedMessageService.action = tL_decryptedMessageActionSetMessageTTL;
-            tL_decryptedMessageActionSetMessageTTL.ttl_seconds = encryptedChat.ttl;
-            message = d(encryptedChat, tL_decryptedMessageActionSetMessageTTL);
-            dc7 dc7Var = new dc7(this.currentAccount, message, false, false);
-            dc7Var.k.send_state = 1;
-            dc7Var.Y1 = true;
-            getMessagesController().E5(0, message.dialog_id, zt6.t(dc7Var));
-            getNotificationCenter().k(ex7.r, new Object[0]);
-        }
-        TLRPC.Message message2 = message;
-        tL_decryptedMessageService.random_id = message2.random_id;
-        j(tL_decryptedMessageService, message2, encryptedChat, null, null, null);
     }
 }

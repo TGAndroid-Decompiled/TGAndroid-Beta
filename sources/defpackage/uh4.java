@@ -1,88 +1,37 @@
 package defpackage;
+public final class uh4 implements Runnable {
+    public final byte a;
+    public final oh4 b;
 
-import java.io.File;
-import java.util.ArrayList;
-import java.util.Map;
-public final class uh4 extends y56 implements xw4 {
-    public static final uh4 c = new uh4(1, (byte) 0);
-    public static final uh4 d = new uh4(1, (byte) 1);
-    public static final uh4 e = new uh4(1, (byte) 2);
-    public final byte b;
-
-    public uh4(int i, byte b) {
-        super(i);
-        this.b = b;
+    public uh4(oh4 oh4Var, byte b) {
+        this.a = b;
+        this.b = oh4Var;
     }
 
     @Override
-    public final Object invoke(Object obj) {
-        String valueOf;
-        byte[] bArr;
-        int i;
-        switch (this.b) {
+    public final void run() {
+        byte b = this.a;
+        oh4 oh4Var = this.b;
+        switch (b) {
             case 0:
-                File file = (File) obj;
-                file.getClass();
-                String absolutePath = file.getCanonicalFile().getAbsolutePath();
-                absolutePath.getClass();
-                return new iwa(absolutePath);
+                oh4Var.b();
+                return;
             case 1:
-                Map.Entry entry = (Map.Entry) obj;
-                entry.getClass();
-                Object value = entry.getValue();
-                if (value instanceof byte[]) {
-                    StringBuilder sb = new StringBuilder();
-                    sb.append((CharSequence) "[");
-                    int i2 = 0;
-                    for (byte b : (byte[]) value) {
-                        i2++;
-                        if (i2 > 1) {
-                            sb.append((CharSequence) ", ");
-                        }
-                        sb.append((CharSequence) String.valueOf((int) b));
-                    }
-                    sb.append((CharSequence) "]");
-                    valueOf = sb.toString();
-                } else {
-                    valueOf = String.valueOf(entry.getValue());
-                }
-                return zt6.q(((eu8) entry.getKey()).a, " = ", valueOf, new StringBuilder("  "));
+                oh4Var.a();
+                return;
             default:
-                ArrayList arrayList = ((j6g) obj).a;
-                ArrayList arrayList2 = new ArrayList(pn2.c(arrayList, 10));
-                int size = arrayList.size();
-                int i3 = 0;
-                while (i3 < size) {
-                    Object obj2 = arrayList.get(i3);
-                    i3++;
-                    f6g f6gVar = (f6g) obj2;
-                    int i4 = f6gVar.c;
-                    if (i4 != 0) {
-                        if (i4 != 1) {
-                            i = 2;
-                            if (i4 != 2) {
-                                i = 3;
-                                if (i4 != 3) {
-                                    i = 4;
-                                    if (i4 != 4) {
-                                        i3g.g(f6gVar.c, "Unknown capability status: ");
-                                        return null;
-                                    }
-                                } else {
-                                    continue;
-                                }
-                            } else {
-                                continue;
-                            }
-                        } else {
-                            i = 1;
-                        }
-                    } else {
-                        i = 0;
-                    }
-                    arrayList2.add(new ddf(f6gVar.a, i, f6gVar.b));
+                oxb oxbVar = oh4Var.H;
+                switch (oh4Var.I) {
+                    case 0:
+                        ph4 ph4Var = (ph4) ((i93) oh4Var.J).e;
+                        ph4Var.T1.remove(oxbVar);
+                        ph4Var.X0();
+                        ph4Var.Y0(true);
+                        return;
+                    default:
+                        ((yh4) ((f81) oh4Var.J).f).y0(oxbVar);
+                        return;
                 }
-                return arrayList2;
         }
     }
 }

@@ -1,9 +1,17 @@
 package defpackage;
-public final class kp5 extends d57 {
-    public ol0 I;
+public final class kp5 extends w45 {
+    @Override
+    public final sa4[] f() {
+        return dvg.c;
+    }
 
     @Override
-    public final defpackage.ol0 F() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kp5.F():ol0");
+    public final boolean p() {
+        return true;
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

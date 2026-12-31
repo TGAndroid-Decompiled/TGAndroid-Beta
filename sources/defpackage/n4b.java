@@ -1,40 +1,35 @@
 package defpackage;
 
-import android.text.Spanned;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class n4b implements View.OnClickListener {
-    public final byte a;
-    public final r4b b;
+import android.os.Bundle;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class n4b {
+    public s8d a;
+    public String b;
 
-    public n4b(r4b r4bVar, byte b) {
-        this.a = b;
-        this.b = r4bVar;
+    public static s8d a(ArrayList arrayList, long j) {
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            s8d s8dVar = (s8d) obj;
+            if (s8dVar.id == j) {
+                return s8dVar;
+            }
+        }
+        return null;
     }
 
-    @Override
-    public final void onClick(View view) {
-        View.OnClickListener onClickListener;
-        byte b = this.a;
-        r4b r4bVar = this.b;
-        switch (b) {
-            case 0:
-                CharSequence text = r4bVar.w.getText();
-                if (text instanceof Spanned) {
-                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) ((Spanned) text).getSpans(0, text.length(), ClickableSpan.class);
-                    if (clickableSpanArr.length > 0) {
-                        clickableSpanArr[0].onClick(view);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (r4bVar.T.getVisibility() == 0 && (onClickListener = r4bVar.e0) != null) {
-                    onClickListener.onClick(view);
-                    return;
-                }
-                return;
-        }
+    public final void b(e eVar) {
+        Bundle bundle = new Bundle();
+        bundle.putLong("user_id", this.a.id);
+        gg7.w1(zhf.w0).n4(this.a, false, false);
+        eVar.presentFragment(new ProfileActivity(bundle, null));
+    }
+
+    public final void c(final defpackage.lqb r17, final defpackage.t4b r18, final defpackage.bf[] r19, boolean r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n4b.c(lqb, t4b, bf[], boolean):void");
     }
 }

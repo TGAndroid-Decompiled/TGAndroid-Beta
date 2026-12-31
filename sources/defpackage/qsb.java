@@ -1,24 +1,26 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public abstract class qsb extends TLObject {
-    public long access_hash;
-    public long id;
-    public String short_name;
-    public String title;
+public final class qsb extends lsb {
+    public final byte a;
 
-    public static qsb a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1778593322) {
-            if (i != 1571189943) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            tLObject = new TLObject();
+    public qsb(byte b) {
+        this.a = b;
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        switch (this.a) {
+            case 0:
+                this.user_id = inputSerializedData.readInt32(z);
+                this.inviter_id = inputSerializedData.readInt32(z);
+                this.date = inputSerializedData.readInt32(z);
+                return;
+            default:
+                this.user_id = inputSerializedData.readInt64(z);
+                this.inviter_id = inputSerializedData.readInt64(z);
+                this.date = inputSerializedData.readInt32(z);
+                return;
         }
-        return (qsb) TLObject.TLdeserialize("BotApp", tLObject, inputSerializedData, i, z);
     }
 }

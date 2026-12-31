@@ -1,24 +1,17 @@
 package defpackage;
-public abstract class y0i {
-    public final byte a = 1;
+public final class y0i implements lw7 {
+    public static final y0i a = new Object();
 
-    public final int hashCode() {
-        switch (this.a) {
-            case 1:
-                return toString().hashCode();
-            default:
-                return super.hashCode();
-        }
+    static {
+        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)), 3)), 4)));
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                String b = pi9.a(getClass()).b();
-                b.getClass();
-                return b;
-            default:
-                return super.toString();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

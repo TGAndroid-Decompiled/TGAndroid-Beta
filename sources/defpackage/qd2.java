@@ -1,250 +1,472 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import java.util.ArrayList;
-public final class qd2 {
-    public final pd2 a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public int f = 0;
-    public ArrayList g;
-    public boolean h;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
+public final class qd2 extends e implements ss7 {
+    public h79 H;
+    public final ArrayList I;
+    public iqb a;
+    public lqb b;
+    public final long c;
+    public ArrayList d;
+    public FrameLayout e;
+    public rb9 f;
+    public pd2 h;
+    public final ArrayList n;
+    public LinearLayout r;
+    public int s;
+    public byte w;
+    public h79 x;
+    public h79 y;
 
-    public qd2(pd2 pd2Var) {
-        this.a = pd2Var;
+    public qd2(Bundle bundle) {
+        super(bundle);
+        this.d = new ArrayList();
+        this.n = new ArrayList();
+        this.s = -1;
+        this.I = new ArrayList();
+        this.c = bundle.getLong("chat_id", 0L);
     }
 
-    public final void a() {
-        int i;
-        pd2 pd2Var = this.a;
-        pd2Var.C0(0);
-        if (this.b) {
-            boolean z = this.d;
-            if (this.c) {
-                boolean z2 = (z ? 1 : 0) | true;
-                i = (z ? 1 : 0) + 1;
-                z = z2;
-            } else {
-                i = z ? 1 : 0;
+    @Override
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setTitle(rf6.M0(2131745918, null));
+        this.simpleActionBar.setBackButtonImage(2131231249);
+        this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 27));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.n.addAll(getMediaDataController().n);
+        xi5 xi5Var = new xi5(context);
+        xi5Var.setText(rf6.M0(2131753713, null));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.r = linearLayout;
+        linearLayout.setOrientation(1);
+        this.r.setClickable(true);
+        h79 h79Var = new h79(context, null);
+        this.x = h79Var;
+        h79Var.c(rf6.M0(2131754244, null), false, true);
+        h79 h79Var2 = new h79(context, null);
+        this.y = h79Var2;
+        h79Var2.c(rf6.M0(2131744784, null), false, true);
+        h79 h79Var3 = new h79(context, null);
+        this.H = h79Var3;
+        h79Var3.c(rf6.M0(2131747711, null), false, false);
+        this.r.addView(xi5Var, g2i.o(-1, -2));
+        this.r.addView(this.x, g2i.o(-1, -2));
+        this.r.addView(this.y, g2i.o(-1, -2));
+        this.r.addView(this.H, g2i.o(-1, -2));
+        ArrayList arrayList = this.I;
+        arrayList.clear();
+        arrayList.add(this.x);
+        arrayList.add(this.y);
+        arrayList.add(this.H);
+        this.x.setOnClickListener(new View.OnClickListener(this) {
+            public final qd2 b;
+
+            {
+                this.b = this;
             }
-            if (this.e) {
-                z = (z ? 1 : 0) | true;
-                i++;
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                final qd2 qd2Var = this.b;
+                switch (b) {
+                    case 0:
+                        pm.h3(new Runnable() {
+                            @Override
+                            public final void run() {
+                                byte b2 = r2;
+                                qd2 qd2Var2 = qd2Var;
+                                switch (b2) {
+                                    case 0:
+                                        qd2Var2.f0(2, true);
+                                        return;
+                                    case 1:
+                                        qd2Var2.f0(1, true);
+                                        return;
+                                    default:
+                                        qd2Var2.f0(0, true);
+                                        return;
+                                }
+                            }
+                        });
+                        return;
+                    case 1:
+                        pm.h3(new Runnable() {
+                            @Override
+                            public final void run() {
+                                byte b2 = r2;
+                                qd2 qd2Var2 = qd2Var;
+                                switch (b2) {
+                                    case 0:
+                                        qd2Var2.f0(2, true);
+                                        return;
+                                    case 1:
+                                        qd2Var2.f0(1, true);
+                                        return;
+                                    default:
+                                        qd2Var2.f0(0, true);
+                                        return;
+                                }
+                            }
+                        });
+                        return;
+                    default:
+                        pm.h3(new Runnable() {
+                            @Override
+                            public final void run() {
+                                byte b2 = r2;
+                                qd2 qd2Var2 = qd2Var;
+                                switch (b2) {
+                                    case 0:
+                                        qd2Var2.f0(2, true);
+                                        return;
+                                    case 1:
+                                        qd2Var2.f0(1, true);
+                                        return;
+                                    default:
+                                        qd2Var2.f0(0, true);
+                                        return;
+                                }
+                            }
+                        });
+                        return;
+                }
             }
-            if (i == 0) {
-                this.g = null;
-                this.f = 0;
-                return;
+        });
+        this.y.setOnClickListener(new View.OnClickListener(this) {
+            public final qd2 b;
+
+            {
+                this.b = this;
             }
-            pd2Var.y0 = nm.M(60.0f) + pd2Var.y0;
-            if (z != this.f) {
-                this.f = 0;
-                int E = nu8.E(75.0f, pd2Var.j7, i);
-                float O = (pd2Var.j7 - nm.O(37.0f)) / i;
-                ArrayList arrayList = this.g;
-                if (arrayList == null) {
-                    this.g = new ArrayList(i);
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                final qd2 qd2Var = this.b;
+                switch (b) {
+                    case 0:
+                        pm.h3(new Runnable() {
+                            @Override
+                            public final void run() {
+                                byte b2 = r2;
+                                qd2 qd2Var2 = qd2Var;
+                                switch (b2) {
+                                    case 0:
+                                        qd2Var2.f0(2, true);
+                                        return;
+                                    case 1:
+                                        qd2Var2.f0(1, true);
+                                        return;
+                                    default:
+                                        qd2Var2.f0(0, true);
+                                        return;
+                                }
+                            }
+                        });
+                        return;
+                    case 1:
+                        pm.h3(new Runnable() {
+                            @Override
+                            public final void run() {
+                                byte b2 = r2;
+                                qd2 qd2Var2 = qd2Var;
+                                switch (b2) {
+                                    case 0:
+                                        qd2Var2.f0(2, true);
+                                        return;
+                                    case 1:
+                                        qd2Var2.f0(1, true);
+                                        return;
+                                    default:
+                                        qd2Var2.f0(0, true);
+                                        return;
+                                }
+                            }
+                        });
+                        return;
+                    default:
+                        pm.h3(new Runnable() {
+                            @Override
+                            public final void run() {
+                                byte b2 = r2;
+                                qd2 qd2Var2 = qd2Var;
+                                switch (b2) {
+                                    case 0:
+                                        qd2Var2.f0(2, true);
+                                        return;
+                                    case 1:
+                                        qd2Var2.f0(1, true);
+                                        return;
+                                    default:
+                                        qd2Var2.f0(0, true);
+                                        return;
+                                }
+                            }
+                        });
+                        return;
+                }
+            }
+        });
+        this.H.setOnClickListener(new View.OnClickListener(this) {
+            public final qd2 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                final qd2 qd2Var = this.b;
+                switch (b) {
+                    case 0:
+                        pm.h3(new Runnable() {
+                            @Override
+                            public final void run() {
+                                byte b2 = r2;
+                                qd2 qd2Var2 = qd2Var;
+                                switch (b2) {
+                                    case 0:
+                                        qd2Var2.f0(2, true);
+                                        return;
+                                    case 1:
+                                        qd2Var2.f0(1, true);
+                                        return;
+                                    default:
+                                        qd2Var2.f0(0, true);
+                                        return;
+                                }
+                            }
+                        });
+                        return;
+                    case 1:
+                        pm.h3(new Runnable() {
+                            @Override
+                            public final void run() {
+                                byte b2 = r2;
+                                qd2 qd2Var2 = qd2Var;
+                                switch (b2) {
+                                    case 0:
+                                        qd2Var2.f0(2, true);
+                                        return;
+                                    case 1:
+                                        qd2Var2.f0(1, true);
+                                        return;
+                                    default:
+                                        qd2Var2.f0(0, true);
+                                        return;
+                                }
+                            }
+                        });
+                        return;
+                    default:
+                        pm.h3(new Runnable() {
+                            @Override
+                            public final void run() {
+                                byte b2 = r2;
+                                qd2 qd2Var2 = qd2Var;
+                                switch (b2) {
+                                    case 0:
+                                        qd2Var2.f0(2, true);
+                                        return;
+                                    case 1:
+                                        qd2Var2.f0(1, true);
+                                        return;
+                                    default:
+                                        qd2Var2.f0(0, true);
+                                        return;
+                                }
+                            }
+                        });
+                        return;
+                }
+            }
+        });
+        h79 h79Var4 = this.x;
+        int i = ave.X5;
+        int v0 = ave.v0(null, i, false);
+        int i2 = ave.c6;
+        bwe.R(h79Var4, ave.e0(v0, ave.v0(null, i2, false)), bwe.M(i), bwe.M(i2), null);
+        bwe.R(this.y, ave.e0(ave.v0(null, i, false), ave.v0(null, i2, false)), bwe.M(i), bwe.M(i2), null);
+        bwe.R(this.H, ave.e0(ave.v0(null, i, false), ave.v0(null, i2, false)), bwe.M(i), bwe.M(i2), null);
+        f0(this.w, false);
+        rb9 rb9Var = new rb9(context, null);
+        this.f = rb9Var;
+        rb9Var.setLayoutManager(new l86());
+        rb9 rb9Var2 = this.f;
+        pd2 pd2Var = new pd2((byte) 0, context, this);
+        this.h = pd2Var;
+        rb9Var2.setAdapter(pd2Var);
+        this.f.setOnItemClickListener(new t(this, (byte) 12));
+        frameLayout.addView(this.f, g2i.g());
+        this.f.z1();
+        this.f.setSectionsDrawBackground(true);
+        this.e = frameLayout;
+        this.fragmentView = frameLayout;
+        this.h.f();
+        return this.e;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i2 == this.currentAccount) {
+            if (i == ws7.e5) {
+                ArrayList arrayList = this.n;
+                arrayList.clear();
+                arrayList.addAll(getMediaDataController().n);
+                this.h.f();
+            } else if (i == ws7.A1 && ((Long) objArr[0]).longValue() == (-this.c)) {
+                fo5 fo5Var = this.parentLayout;
+                if (fo5Var != null && fo5Var.getLastFragment() == this) {
+                    finishFragment();
                 } else {
-                    arrayList.clear();
-                }
-                if (this.d) {
-                    this.f |= 1;
-                    this.g.add(pd2.y0(5, fj6.M0(2131742967, "ViewContact"), E, O));
-                }
-                if (this.c) {
-                    this.f |= 2;
-                    this.g.add(pd2.y0(30, fj6.M0(2131744940, "SharedContactMessage"), E, O));
-                }
-                if (this.e) {
-                    this.f |= 4;
-                    this.g.add(pd2.y0(31, fj6.M0(2131744941, "SharedContactAdd"), E, O));
+                    removeSelfFromStack();
                 }
             }
         }
     }
 
-    public final void b(Canvas canvas) {
-        int i;
-        boolean z;
-        float f;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        float f2;
-        m61 m61Var;
-        int i2;
-        float f3;
-        pd2 pd2Var = this.a;
-        Drawable[] drawableArr = pd2Var.M2;
-        dd2 dd2Var = pd2Var.X0;
-        al9 al9Var = pd2Var.y8;
-        if (al9Var == null) {
-            al9Var = new al9(pd2Var);
-            pd2Var.y8 = al9Var;
-        }
-        int a = al9Var.a(pd2Var.W5, pd2Var.Va, pd2Var.Wa, pd2Var.Dc, 4);
-        if (pd2Var.sb == null) {
-            pd2Var.sb = new m61(pd2Var, 2.0f, 2.0f);
-        }
-        int M = (int) (dd2Var.O0 - nm.M(13.0f));
-        int M2 = pd2Var.m7 - nm.M(62.0f);
-        bf9 bf9Var = pd2Var.R;
-        if (!bf9Var.p) {
-            M2 -= bf9Var.n;
-        }
-        if (pd2Var.F7) {
-            if (pd2Var.c4()) {
-                f3 = 39.3f;
-            } else {
-                f3 = 41.0f;
+    public final void f0(int i, boolean z) {
+        if (this.s != i) {
+            this.s = i;
+            int i2 = 0;
+            while (true) {
+                ArrayList arrayList = this.I;
+                boolean z2 = true;
+                if (i2 >= arrayList.size()) {
+                    break;
+                }
+                h79 h79Var = (h79) arrayList.get(i2);
+                if (i != i2) {
+                    z2 = false;
+                }
+                h79Var.a(z2, z);
+                i2++;
             }
-            M2 -= nm.M(f3);
-        }
-        int i3 = M2;
-        if (pd2Var.y2 == null) {
-            pd2Var.y2 = new RectF();
-        }
-        int backgroundDrawableRight = pd2Var.getBackgroundDrawableRight();
-        int M3 = nm.M(10.0f);
-        if (pd2Var.W5.c4() && !pd2Var.I6 && !pd2Var.M) {
-            i = nm.M(6.0f);
-        } else {
-            i = 0;
-        }
-        float extraTextX = (backgroundDrawableRight - (M3 + i)) - pd2Var.getExtraTextX();
-        wd2 wd2Var = pd2Var.Vb;
-        if (wd2Var.x0) {
-            extraTextX += wd2Var.i0;
-        }
-        pd2Var.y2.set(M, dd2Var.P0 - nm.M(9.0f), extraTextX, nm.M(38.0f) + i3);
-        float a2 = pd2Var.sb.a(0.0125f);
-        if (a2 != 1.0f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z) {
-            canvas.save();
-            canvas.scale(a2, a2, pd2Var.y2.centerX(), pd2Var.y2.centerY());
-        }
-        Drawable drawable = drawableArr[0];
-        if (drawable != null) {
-            pd2Var.O2[0] = 0;
-            f = 2.0f;
-            drawable.setBounds(M, (int) (dd2Var.P0 - nm.M(9.0f)), (int) extraTextX, nm.M(38.0f) + i3);
-            if (pd2Var.L2 != yle.q1(0.1f, pd2Var.y8.h())) {
-                Drawable drawable2 = drawableArr[0];
-                int q1 = yle.q1(0.1f, pd2Var.y8.h());
-                pd2Var.L2 = q1;
-                yle.G1(drawable2, q1, true);
-            }
-            drawableArr[0].draw(canvas);
-        } else {
-            f = 2.0f;
-        }
-        float floor = (float) Math.floor(apa.U0 / 3.0f);
-        int i4 = (int) floor;
-        float f4 = 1.0f;
-        pd2Var.y8.c(floor, floor, floor, 1.0f, canvas, pd2Var.y2);
-        pd2Var.y8.f(canvas, pd2Var.y2, 1.0f);
-        yle.L2.setColor(a);
-        yle.M2.setColor(yle.u0(yle.Rd, pd2Var.Dc));
-        if (pd2Var.W5.c4()) {
-            yle.M2.setColor(yle.u0(yle.Qc, pd2Var.Dc));
-        } else {
-            yle.M2.setColor(yle.u0(yle.Pc, pd2Var.Dc));
-        }
-        if (pd2Var.r2 != null) {
-            canvas.save();
-            canvas.translate(dd2Var.O0 + dd2Var.Q0 + nm.M(9.0f), nm.M(27.0f) + pd2Var.Gb);
-            pd2Var.r2.draw(canvas);
-            canvas.restore();
-        }
-        if (pd2Var.k3 != null) {
-            canvas.save();
-            canvas.translate(dd2Var.O0 + dd2Var.Q0 + nm.M(9.0f), nm.M(50.0f) + pd2Var.Gb);
-            pd2Var.k3.draw(canvas);
-            canvas.restore();
-        }
-        ArrayList arrayList = this.g;
-        if (arrayList != null && arrayList.size() > 0) {
-            yle.G2.setColor(a);
-            yle.W1.setColor(yle.q1(0.1f, a));
-            int alpha = yle.G2.getAlpha();
-            yle.G2.setAlpha((int) (alpha * 0.18f));
-            canvas.drawRect(pd2Var.y2.left + nm.M(10.0f), nm.M(f) + i3, pd2Var.y2.right - nm.M(7.0f), Math.max(1, nm.M(0.66f)) + nm.M(f) + i3, yle.G2);
-            yle.G2.setAlpha(alpha);
-            int M4 = nm.M(f) + i3;
-            float M5 = nm.M(3.0f) + M;
-            ArrayList arrayList2 = this.g;
-            if (arrayList2 != null && arrayList2.size() > 1) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            int i5 = pd2Var.y8.x;
-            int i6 = 0;
-            while (i6 < this.g.size()) {
-                kd2 kd2Var = (kd2) this.g.get(i6);
-                float f5 = kd2Var.b;
-                RectF rectF = kd2Var.e;
-                float min = Math.min(f5 + M5, pd2Var.y2.right);
-                rectF.set(M5, M4, min, nm.M(36.0f) + M4);
-                if (z2 && kd2Var.g == null) {
-                    pd2Var.Db = i5;
-                    if (i6 == this.g.size() - 1) {
-                        i2 = i4;
-                    } else {
-                        i2 = 0;
+            ArrayList arrayList2 = this.n;
+            if (i == 1) {
+                if (z) {
+                    this.d.clear();
+                    int size = arrayList2.size();
+                    int i3 = 0;
+                    while (i3 < size) {
+                        Object obj = arrayList2.get(i3);
+                        i3++;
+                        blb blbVar = (blb) obj;
+                        if (blbVar.reaction.equals("👍") || blbVar.reaction.equals("👎")) {
+                            this.d.add(blbVar.reaction);
+                        }
                     }
-                    z3 = false;
-                    qw9 Y = yle.Y(i5, 0, 0, i2, 0);
-                    kd2Var.g = Y;
-                    Y.setCallback(pd2Var);
-                } else {
-                    z3 = false;
-                }
-                qw9 qw9Var = kd2Var.g;
-                float f6 = f4;
-                if (qw9Var != null) {
-                    qw9Var.setBounds((int) M5, M4, (int) min, nm.M(36.0f) + M4);
-                    kd2Var.g.draw(canvas);
-                }
-                if (!z && (m61Var = kd2Var.f) != null) {
-                    f2 = m61Var.a(0.02f);
-                    if (f2 != f6) {
-                        z4 = true;
-                    } else {
-                        z4 = z3;
+                    if (this.d.isEmpty() && arrayList2.size() >= 2) {
+                        this.d.add(((blb) arrayList2.get(0)).reaction);
+                        this.d.add(((blb) arrayList2.get(1)).reaction);
                     }
-                } else {
-                    z4 = z3;
-                    f2 = f6;
                 }
-                if (z4) {
-                    canvas.save();
-                    canvas.scale(f2, f2, rectF.centerX(), rectF.centerY());
+                pd2 pd2Var = this.h;
+                if (pd2Var != null && z) {
+                    pd2Var.p(2, arrayList2.size() + 1);
                 }
-                if (kd2Var.d != null) {
-                    canvas.save();
-                    canvas.translate(kd2Var.c + M5, nm.M(10.5f) + M4);
-                    kd2Var.d.draw(canvas);
-                    canvas.restore();
+            } else if (!this.d.isEmpty()) {
+                this.d.clear();
+                pd2 pd2Var2 = this.h;
+                if (pd2Var2 != null && z) {
+                    pd2Var2.q(2, arrayList2.size() + 1);
                 }
-                if (z4) {
-                    canvas.restore();
-                }
-                M5 += kd2Var.b;
-                i6++;
-                f4 = f6;
+            }
+            pd2 pd2Var3 = this.h;
+            if (pd2Var3 != null && z) {
+                pd2Var3.g(1);
+            }
+            pd2 pd2Var4 = this.h;
+            if (pd2Var4 != null && !z) {
+                pd2Var4.f();
             }
         }
-        if (z) {
-            canvas.restore();
+    }
+
+    @Override
+    public final rb9 getListViewForSimpleGlass() {
+        return this.f;
+    }
+
+    @Override
+    public final ArrayList getThemeDescriptions() {
+        return eai.a(new q20(this, (byte) 4), ave.X5, ave.A6, ave.t6, ave.c6, ave.U6, ave.v6, ave.j7, ave.Z5, ave.a6, ave.I6, ave.J6, ave.K6, ave.L6);
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        gg7 messagesController = getMessagesController();
+        long j = this.c;
+        iqb O0 = messagesController.O0(Long.valueOf(j));
+        this.a = O0;
+        if (O0 == null) {
+            iqb S = wi7.c0(this.currentAccount).S(j);
+            this.a = S;
+            if (S != null) {
+                getMessagesController().f4(true, this.a);
+                if (this.b == null) {
+                    lqb J0 = wi7.c0(this.currentAccount).J0(this.c, gd2.T(this.a), new CountDownLatch(1), false, false, 0);
+                    this.b = J0;
+                    if (J0 == null) {
+                        return false;
+                    }
+                }
+            } else {
+                return false;
+            }
         }
+        getNotificationCenter().b(this, ws7.e5);
+        getNotificationCenter().b(this, ws7.A1);
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        gg7 messagesController = getMessagesController();
+        int i = this.s;
+        ArrayList arrayList = this.d;
+        messagesController.getClass();
+        ?? tLMethod = new TLMethod();
+        long j = this.c;
+        tLMethod.peer = messagesController.n1(-j);
+        if (i == 2) {
+            tLMethod.available_reactions = new TLObject();
+        } else if (i == 0) {
+            tLMethod.available_reactions = new TLObject();
+        } else {
+            ctb ctbVar = new ctb();
+            tLMethod.available_reactions = ctbVar;
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                ?? tLObject = new TLObject();
+                tLObject.emoticon = (String) arrayList.get(i2);
+                ctbVar.reactions.add(tLObject);
+            }
+        }
+        messagesController.getConnectionsManager().sendRequest(tLMethod, new ec7(messagesController, j, (Object) tLMethod, (byte) 7));
+        getNotificationCenter().n(this, ws7.e5);
+        getNotificationCenter().n(this, ws7.A1);
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

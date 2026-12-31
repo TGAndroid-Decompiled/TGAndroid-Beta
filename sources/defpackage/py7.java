@@ -1,17 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.Components.Switch;
-public final class py7 extends Switch {
-    public final qy7 e0;
+import android.content.DialogInterface;
+public final class py7 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final boolean[] b;
+    public final long c;
 
-    public py7(qy7 qy7Var, Context context, ule uleVar) {
-        super(context, uleVar);
-        this.e0 = qy7Var;
+    public py7(boolean[] zArr, long j, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = j;
     }
 
     @Override
-    public final int a(int i) {
-        return this.e0.a(i);
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        long j = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    uy7.g(j);
+                    return;
+                }
+                return;
+            default:
+                if (!zArr[0]) {
+                    uy7.g(j);
+                    return;
+                }
+                return;
+        }
     }
 }

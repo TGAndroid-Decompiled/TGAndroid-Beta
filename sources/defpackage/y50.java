@@ -1,7 +1,17 @@
 package defpackage;
-public class y50 extends Exception {
-    public y50(String str) {
-        super(str);
-        ryh.g(str, "Detail message must not be empty");
+
+import android.media.AudioTimestamp;
+import android.media.AudioTrack;
+public final class y50 {
+    public final AudioTrack a;
+    public final AudioTimestamp b = new AudioTimestamp();
+    public long c;
+    public long d;
+    public long e;
+    public boolean f;
+    public long g;
+
+    public y50(AudioTrack audioTrack) {
+        this.a = audioTrack;
     }
 }

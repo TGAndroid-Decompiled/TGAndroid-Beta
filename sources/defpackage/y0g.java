@@ -1,32 +1,29 @@
 package defpackage;
+public final class y0g implements Runnable {
+    public final byte a;
+    public final b1g b;
 
-import java.util.Set;
-public final class y0g {
-    public String a;
-    public String b;
-    public Set c;
-    public String d;
-    public String e;
-    public int f;
-    public boolean g;
-    public int h;
-    public boolean i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public float o;
-    public int p;
-    public boolean q;
+    public y0g(b1g b1gVar, byte b) {
+        this.a = b;
+        this.b = b1gVar;
+    }
 
-    public static int a(int i, int i2, String str, String str2) {
-        if (!str.isEmpty() && i != -1) {
-            if (!str.equals(str2)) {
-                return -1;
-            }
-            return i + i2;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        b1g b1gVar = this.b;
+        switch (b) {
+            case 0:
+                b1gVar.i();
+                return;
+            default:
+                Runnable runnable = b1gVar.g0;
+                b1gVar.g0 = null;
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
         }
-        return i;
     }
 }

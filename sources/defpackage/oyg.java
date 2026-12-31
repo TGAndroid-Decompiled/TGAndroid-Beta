@@ -1,17 +1,27 @@
 package defpackage;
-public final class oyg implements s08 {
-    public static final oyg a = new Object();
+
+import java.util.concurrent.Executor;
+public final class oyg implements Executor {
+    public static final oyg a;
+    public static final oyg[] b;
 
     static {
-        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)));
+        ?? r0 = new Enum("INSTANCE", 0);
+        a = r0;
+        b = new oyg[]{r0};
+    }
+
+    public static oyg[] values() {
+        return (oyg[]) b.clone();
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void execute(Runnable runnable) {
+        runnable.run();
+    }
+
+    @Override
+    public final String toString() {
+        return "MoreExecutors.directExecutor()";
     }
 }

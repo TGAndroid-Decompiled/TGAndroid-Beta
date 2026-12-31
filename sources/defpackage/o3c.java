@@ -1,29 +1,50 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public abstract class o3c extends TLObject {
-    public boolean archive_and_mute_new_noncontact_peers;
-    public t0c disallowed_stargifts;
-    public boolean display_gifts_button;
-    public int flags;
-    public boolean hide_read_marks;
-    public boolean keep_archived_folders;
-    public boolean keep_archived_unmuted;
-    public boolean new_noncontact_peers_require_premium;
-    public long noncontact_peers_paid_stars;
+import org.telegram.tgnet.Vector;
+public final class o3c extends v2c {
+    @Override
+    public final String getName() {
+        return "inputMediaUploadedPhoto";
+    }
 
-    public static o3c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -908533988) {
-            if (i != -29248689) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            tLObject = new TLObject();
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.spoiler = TLObject.hasFlag(readInt32, 4);
+        this.live_photo = TLObject.hasFlag(this.flags, 8);
+        this.file = k1c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.stickers = Vector.deserialize(inputSerializedData, new nkb((byte) 15), z);
         }
-        return (o3c) TLObject.TLdeserialize("GlobalPrivacySettings", tLObject, inputSerializedData, i, z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.ttl_seconds = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.video = c1c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2105767386);
+        int flag = TLObject.setFlag(this.flags, 4, this.spoiler);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 8, this.live_photo);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.file.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            Vector.serialize(outputSerializedData, this.stickers);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.ttl_seconds);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.video.serializeToStream(outputSerializedData);
+        }
     }
 }

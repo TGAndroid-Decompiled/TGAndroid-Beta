@@ -1,99 +1,54 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
-public final class xhd extends whd {
+public final class xhd extends TLObject {
+    public ArrayList<iqb> chats;
     private int flags;
+    public String next_offset;
+    public ArrayList<fub> requests;
+    public int total_count;
+    public ArrayList<s8d> users;
 
     @Override
     public final String getName() {
-        return "payments.paymentReceipt";
+        return "communities.peerLinkRequests";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        qrc qrcVar;
         this.flags = inputSerializedData.readInt32(z);
-        this.date = inputSerializedData.readInt32(z);
-        this.bot_id = inputSerializedData.readInt64(z);
-        this.provider_id = inputSerializedData.readInt64(z);
-        this.title = inputSerializedData.readString(z);
-        this.description = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.photo = z4d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        this.invoice = lcc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.total_count = inputSerializedData.readInt32(z);
+        this.requests = Vector.deserialize(inputSerializedData, new ddd((byte) 23), z);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.info = skc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.next_offset = inputSerializedData.readString(z);
         }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            if (-1239335713 != readInt32) {
-                qrcVar = null;
-            } else {
-                qrcVar = new qrc();
-            }
-            this.shipping = (qrc) TLObject.TLdeserialize("shippingOption", qrcVar, inputSerializedData, readInt32, z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.tip_amount = inputSerializedData.readInt64(z);
-        }
-        this.currency = inputSerializedData.readString(z);
-        this.total_amount = inputSerializedData.readInt64(z);
-        this.credentials_title = inputSerializedData.readString(z);
-        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
+        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
         boolean z;
-        boolean z2;
-        outputSerializedData.writeInt32(1891958275);
+        outputSerializedData.writeInt32(574926765);
         int i = this.flags;
-        boolean z3 = false;
-        if (this.photo != null) {
+        if (this.next_offset != null) {
             z = true;
         } else {
             z = false;
         }
-        int flag = TLObject.setFlag(i, 4, z);
+        int flag = TLObject.setFlag(i, 1, z);
         this.flags = flag;
-        if (this.info != null) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        int flag2 = TLObject.setFlag(flag, 1, z2);
-        this.flags = flag2;
-        if (this.shipping != null) {
-            z3 = true;
-        }
-        int flag3 = TLObject.setFlag(flag2, 2, z3);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
-        outputSerializedData.writeInt32(this.date);
-        outputSerializedData.writeInt64(this.bot_id);
-        outputSerializedData.writeInt64(this.provider_id);
-        outputSerializedData.writeString(this.title);
-        outputSerializedData.writeString(this.description);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.photo.serializeToStream(outputSerializedData);
-        }
-        this.invoice.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.total_count);
+        Vector.serialize(outputSerializedData, this.requests);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.info.serializeToStream(outputSerializedData);
+            outputSerializedData.writeString(this.next_offset);
         }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.shipping.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeInt64(this.tip_amount);
-        }
-        outputSerializedData.writeString(this.currency);
-        outputSerializedData.writeInt64(this.total_amount);
-        outputSerializedData.writeString(this.credentials_title);
+        Vector.serialize(outputSerializedData, this.chats);
         Vector.serialize(outputSerializedData, this.users);
     }
 }

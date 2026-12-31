@@ -1,37 +1,30 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class k2e extends TLMethod {
-    public sbc bot;
-    public String id;
+    public String address;
+    public c0c channel;
+    public a2c geo_point;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-11046771 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.peer_types = new ArrayList<>();
-            tLObject2.users = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (qfd) TLObject.TLdeserialize("messages.preparedInlineMessage", tLObject, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "messages.getPreparedInlineMessage";
+        return "channels.editLocation";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2055291464);
-        this.bot.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.id);
+        outputSerializedData.writeInt32(1491484525);
+        this.channel.serializeToStream(outputSerializedData);
+        this.geo_point.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.address);
     }
 }

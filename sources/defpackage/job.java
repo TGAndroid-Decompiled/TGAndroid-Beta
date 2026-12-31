@@ -1,30 +1,28 @@
 package defpackage;
-public final class job extends lob {
-    public final lob c;
-    public final lob d;
-    public final double[] e;
-    public final lob[] f;
 
-    public job(lob lobVar, lob lobVar2, double[] dArr, lob[] lobVarArr) {
-        this.c = lobVar;
-        this.d = lobVar2;
-        this.e = dArr;
-        this.f = lobVarArr;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
+public final class job extends tnb {
+    public ArrayList<String> new_value;
+    public ArrayList<String> prev_value;
+
+    @Override
+    public final String getName() {
+        return "channelAdminLogEventActionChangeUsernames";
     }
 
     @Override
-    public final Object c(m25 m25Var) {
-        float f = lob.f(this.c.c(m25Var), 0.0f);
-        lob lobVar = this.d;
-        int i = 0;
-        while (true) {
-            double[] dArr = this.e;
-            if (i >= dArr.length || f < dArr[i]) {
-                break;
-            }
-            lobVar = this.f[i];
-            i++;
-        }
-        return lobVar.c(m25Var);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.prev_value = Vector.deserializeString(inputSerializedData, z);
+        this.new_value = Vector.deserializeString(inputSerializedData, z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-263212119);
+        Vector.serializeString(outputSerializedData, this.prev_value);
+        Vector.serializeString(outputSerializedData, this.new_value);
     }
 }

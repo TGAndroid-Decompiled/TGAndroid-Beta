@@ -1,63 +1,83 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.os.SystemClock;
-import android.view.View;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class gy1 extends khf {
-    public long n0;
-    public final ChatActivityEnterView o0;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class gy1 implements Runnable {
+    public final byte a;
+    public final long b;
+    public final int c;
+    public final Object d;
 
-    public gy1(ChatActivityEnterView chatActivityEnterView, Context context) {
-        super(context);
-        this.o0 = chatActivityEnterView;
+    public gy1(int i, long j, z77 z77Var) {
+        this.a = (byte) 4;
+        this.b = j;
+        this.c = i;
+        this.d = z77Var;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        int i;
-        ChatActivityEnterView chatActivityEnterView = this.o0;
-        boolean o3 = chatActivityEnterView.o3();
-        this.a0 = o3;
-        if (o3) {
-            this.b0 = chatActivityEnterView.G2;
-            if (getVideoLength() > 1000) {
-                setMinProgressDiff(1000.0f / ((float) getVideoLength()));
+    private final void a() {
+        z77 z77Var = (z77) this.d;
+        HashMap hashMap = ek8.d;
+        long j = this.b;
+        ArrayList arrayList = (ArrayList) hashMap.remove(Long.valueOf(j));
+        if (ek8.e.remove(Long.valueOf(j))) {
+            int i = this.c;
+            if (arrayList != null && !arrayList.isEmpty()) {
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList.get(i2);
+                    i2++;
+                    ek8.b(i, z77Var, (Runnable) obj);
+                }
+                return;
             }
+            ek8.b(i, z77Var, null);
         }
-        if (!this.a0) {
-            this.n0 = 0L;
-            super.onDraw(canvas);
-            return;
-        }
-        long uptimeMillis = SystemClock.uptimeMillis();
-        if (this.n0 == 0 || getAlpha() <= 0.0f) {
-            this.n0 = uptimeMillis;
-        }
-        float interpolation = i63.g.getInterpolation(Utilities.i(((float) (uptimeMillis - this.n0)) / 180.0f, 1.0f, 0.0f));
-        if (interpolation < 1.0f) {
-            canvas2 = canvas;
-            i = canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (interpolation * 255.0f));
-        } else {
-            canvas2 = canvas;
-            i = -1;
-        }
-        super.onDraw(canvas2);
-        chatActivityEnterView.B0(canvas2, this);
-        if (i >= 0) {
-            canvas2.restoreToCount(i);
-            invalidate();
+    }
+
+    private final void b() {
+        int i;
+        l5 l5Var = (l5) this.d;
+        hba B = hba.B(l5Var.a);
+        ArrayList arrayList = (ArrayList) B.a.get("group_" + this.b);
+        if (arrayList != null && !arrayList.isEmpty()) {
+            waa waaVar = (waa) arrayList.get(0);
+            z77 z77Var = (z77) c50.g(1, waaVar.x);
+            waaVar.G = z77Var.j1();
+            z77Var.k.params.put("final", "1");
+            rnd rndVar = new rnd();
+            rndVar.messages.add(z77Var.k);
+            if (!waaVar.I && !waaVar.J) {
+                wi7 c0 = wi7.c0(l5Var.a);
+                long j = waaVar.a;
+                if (this.c != 0) {
+                    i = 1;
+                } else {
+                    i = 0;
+                }
+                c0.n1(-2, 0, i, j, 0L, rndVar, false);
+            }
+            B.s0(waaVar, true);
         }
     }
 
     @Override
-    public final void onVisibilityChanged(View view, int i) {
-        super.onVisibilityChanged(view, i);
-        if (i != 0) {
-            this.n0 = 0L;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gy1.run():void");
+    }
+
+    public gy1(Object obj, int i, long j, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = i;
+        this.b = j;
+    }
+
+    public gy1(Object obj, long j, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = j;
+        this.c = i;
     }
 }

@@ -1,25 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class dod extends TLMethod {
-    public long hash;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return o7d.a(inputSerializedData, i, z);
-    }
-
+public final class dod extends bod {
     @Override
     public final String getName() {
-        return "account.getWebBrowserSettings";
+        return "messages.quickRepliesNotModified";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1449482088);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(1603398491);
     }
 }

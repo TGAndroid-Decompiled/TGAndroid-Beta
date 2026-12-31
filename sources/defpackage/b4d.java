@@ -1,26 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class b4d extends TLObject {
-    public ArrayList<e4d> events = new ArrayList<>();
+public final class b4d extends a2d {
+    public int chat_id;
+    public int date;
+    public int max_date;
 
     @Override
     public final String getName() {
-        return "videoMessageDisplayMetadata";
+        return "updateEncryptedMessagesRead";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.events = Vector.deserialize(inputSerializedData, new wxc((byte) 6), z);
+        this.chat_id = inputSerializedData.readInt32(z);
+        this.max_date = inputSerializedData.readInt32(z);
+        this.date = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-735180565);
-        Vector.serialize(outputSerializedData, this.events);
+        outputSerializedData.writeInt32(956179895);
+        outputSerializedData.writeInt32(this.chat_id);
+        outputSerializedData.writeInt32(this.max_date);
+        outputSerializedData.writeInt32(this.date);
     }
 }

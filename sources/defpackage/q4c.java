@@ -1,26 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class q4c extends o4c {
-    public sbc bot_id;
-    public String short_name;
-
+public final class q4c extends h4c {
     @Override
     public final String getName() {
-        return "inputBotAppShortName";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.bot_id = sbc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.short_name = inputSerializedData.readString(z);
+        return "inputPeerSelf";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1869872121);
-        this.bot_id.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.short_name);
+        outputSerializedData.writeInt32(2107670217);
     }
 }

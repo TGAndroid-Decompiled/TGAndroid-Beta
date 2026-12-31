@@ -1,62 +1,64 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class ov1 extends TextView implements rle {
-    public final qw9 a;
-    public int b;
-    public boolean c;
-    public final yv1 d;
+import android.animation.ValueAnimator;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.l;
+public final class ov1 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final ChatActivityEnterView b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final float f;
 
-    public ov1(yv1 yv1Var, Activity activity) {
-        super(activity);
-        this.d = yv1Var;
-        setSingleLine(true);
-        setLines(1);
-        setMaxLines(1);
-        setEllipsize(TextUtils.TruncateAt.END);
-        ane.X(this, yle.Bi, yv1Var.getResourceProvider());
-        int themedColor = yv1Var.getThemedColor(yle.xi);
-        this.b = themedColor;
-        qw9 e = qle.e(themedColor, 16.0f);
-        this.a = e;
-        setBackground(e);
-        setTextSize(1, 14.0f);
-        setTypeface(nm.o());
-        setGravity(17);
-        setPadding(nm.M(14.0f), 0, nm.M(14.0f), 0);
+    public ov1(ChatActivityEnterView chatActivityEnterView, float f, float f2, float f3, float f4, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
+        this.c = f;
+        this.d = f2;
+        this.e = f3;
+        this.f = f4;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), (int) (nm.q.x * 0.45f)), Integer.MIN_VALUE), i2);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            int themedColor = this.d.getThemedColor(yle.xi);
-            if (themedColor != this.b || this.c != yle.I.o()) {
-                Drawable background = getBackground();
-                qw9 qw9Var = this.a;
-                if (background == qw9Var) {
-                    this.c = yle.I.o();
-                    yle.G1(qw9Var, themedColor, false);
-                    yle.G1(qw9Var, qle.b(themedColor), true);
-                    this.b = themedColor;
-                    invalidate();
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        float f = this.f;
+        float f2 = this.e;
+        float f3 = this.d;
+        float f4 = this.c;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                float f5 = ChatActivityEnterView.s9;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                chatActivityEnterView.I7 = of4.A(1.0f, f4, floatValue, f4);
+                chatActivityEnterView.J7 = of4.A(1.0f, f3, floatValue, f3);
+                chatActivityEnterView.K7 = of4.A(1.0f, f2, floatValue, f2);
+                chatActivityEnterView.L7 = of4.A(1.0f, f, floatValue, f);
+                ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.F2;
+                if (recordCircle != null) {
+                    recordCircle.invalidate();
                 }
-            }
-        } catch (Exception e) {
-            ug4.g(e, true);
+                l lVar = chatActivityEnterView.G2;
+                if (lVar != null) {
+                    lVar.invalidate();
+                }
+                chatActivityEnterView.invalidate();
+                return;
+            default:
+                float f6 = ChatActivityEnterView.s9;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float A = of4.A(f3, f4, floatValue2, f4);
+                sba sbaVar = chatActivityEnterView.t0;
+                if (sbaVar != null) {
+                    sbaVar.setAlpha(((f - f2) * floatValue2) + f2);
+                    chatActivityEnterView.t0.setTranslationX(A);
+                }
+                chatActivityEnterView.U0.setTranslationX(A);
+                chatActivityEnterView.K = A;
+                chatActivityEnterView.J2();
+                return;
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,31 +1,31 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class hsb extends TLObject {
-    public static final int a = 0;
-    public long amount;
-    public int date;
-    public int pos;
-
-    @Override
-    public final String getName() {
-        return "auctionBidLevel";
-    }
-
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class hsb extends dsb {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.pos = inputSerializedData.readInt32(z);
-        this.amount = inputSerializedData.readInt64(z);
-        this.date = inputSerializedData.readInt32(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(822231244);
-        outputSerializedData.writeInt32(this.pos);
-        outputSerializedData.writeInt64(this.amount);
-        outputSerializedData.writeInt32(this.date);
+        int readInt32 = inputSerializedData.readInt32(z) & (-15361);
+        this.flags = readInt32;
+        this.channel = TLObject.hasFlag(readInt32, 1);
+        this.broadcast = TLObject.hasFlag(this.flags, 2);
+        this.isPublic = TLObject.hasFlag(this.flags, 4);
+        this.megagroup = TLObject.hasFlag(this.flags, 8);
+        this.request_needed = TLObject.hasFlag(this.flags, 64);
+        this.verified = TLObject.hasFlag(this.flags, 128);
+        this.scam = TLObject.hasFlag(this.flags, 256);
+        this.fake = TLObject.hasFlag(this.flags, 512);
+        this.title = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.about = inputSerializedData.readString(z);
+        }
+        this.photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.participants_count = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.participants = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
+        }
+        this.color = inputSerializedData.readInt32(z);
     }
 }

@@ -1,25 +1,33 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class qcc extends pcc {
-    public ArrayList<pcc> value;
+import org.telegram.tgnet.TLObject;
+public final class qcc extends ncc {
+    public final byte a;
 
-    @Override
-    public final String getName() {
-        return "jsonArray";
+    public qcc(byte b) {
+        this.a = b;
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.value = Vector.deserialize(inputSerializedData, new xrb((byte) 13), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-146520221);
-        Vector.serialize(outputSerializedData, this.value);
+        switch (this.a) {
+            case 0:
+                this.currency = inputSerializedData.readString(z);
+                this.total_amount = inputSerializedData.readInt64(z);
+                return;
+            default:
+                int readInt32 = inputSerializedData.readInt32(z) & (-17);
+                this.flags = readInt32;
+                this.recurring_init = TLObject.hasFlag(readInt32, 4);
+                this.recurring_used = TLObject.hasFlag(this.flags, 8);
+                this.currency = inputSerializedData.readString(z);
+                this.total_amount = inputSerializedData.readInt64(z);
+                if (TLObject.hasFlag(this.flags, 1)) {
+                    this.invoice_slug = inputSerializedData.readString(z);
+                    return;
+                }
+                return;
+        }
     }
 }

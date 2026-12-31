@@ -1,21 +1,20 @@
 package defpackage;
-public final class df5 implements gh5, doa {
-    public final og5 a;
 
-    public df5(og5 og5Var) {
-        this.a = og5Var;
+import org.webrtc.RendererCommon;
+public final class df5 implements RendererCommon.RendererEvents {
+    public final ef5 a;
+
+    public df5(ef5 ef5Var) {
+        this.a = ef5Var;
     }
 
     @Override
-    public final boolean m0() {
-        if (nm.H3()) {
-            this.a.Y0().k(0L, 33, null, null, null, null);
-            return true;
-        }
-        return true;
+    public final void onFirstFrameRendered() {
+        pm.h3(new u65(this.a, (byte) 14));
     }
 
     @Override
-    public final void G() {
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+        pm.h3(new u65(this.a, (byte) 14));
     }
 }

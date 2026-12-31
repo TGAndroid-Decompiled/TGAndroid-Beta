@@ -1,19 +1,21 @@
 package defpackage;
-public final class jgi extends pki {
+public final class jgi extends asi {
     private static final jgi zzb;
     private int zzd;
     private int zze;
-    private int zzf;
-    private w8i zzg;
+    private double zzf;
+    private double zzg;
+    private double zzh;
+    private double zzi;
 
     static {
-        ?? pkiVar = new pki();
-        zzb = pkiVar;
-        pki.e(jgi.class, pkiVar);
+        ?? asiVar = new asi();
+        zzb = asiVar;
+        asi.e(jgi.class, asiVar);
     }
 
     @Override
-    public final Object h(int i, pki pkiVar) {
+    public final Object h(int i, asi asiVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -24,11 +26,11 @@ public final class jgi extends pki {
                         }
                         return zzb;
                     }
-                    return new oki(zzb);
+                    return new zri(zzb);
                 }
-                return new pki();
+                return new asi();
             }
-            return new mmi(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဋ\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", ll2.x, "zzf", "zzg"});
+            return new xti(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဋ\u0000\u0002က\u0001\u0003က\u0002\u0004က\u0003\u0005က\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
         }
         return (byte) 1;
     }

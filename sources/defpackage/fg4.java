@@ -1,77 +1,22 @@
 package defpackage;
 
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-public final class fg4 implements Runnable {
-    public final byte a = 1;
-    public final int b;
-    public final ArrayList c;
+import java.io.FileOutputStream;
+public final class fg4 extends ix2 {
+    public FileOutputStream a;
+    public FileOutputStream b;
+    public Object c;
+    public final gg4 d;
+    public int e;
 
-    public fg4(int i, ArrayList arrayList) {
-        this.b = i;
-        this.c = arrayList;
+    public fg4(gg4 gg4Var, ix2 ix2Var) {
+        super(ix2Var);
+        this.d = gg4Var;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                ArrayList arrayList = this.c;
-                int i = this.b;
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    File file = (File) arrayList.get(i2);
-                    File file2 = new File(file.getAbsolutePath() + ".enc");
-                    if (file2.exists()) {
-                        try {
-                            if (!file2.delete()) {
-                                file2.deleteOnExit();
-                            }
-                        } catch (Exception e) {
-                            ug4.g(e, true);
-                        }
-                        try {
-                            File cacheDir = a.b.getCacheDir();
-                            File file3 = new File(cacheDir, file.getName() + ".enc.key");
-                            if (!file3.delete()) {
-                                file3.deleteOnExit();
-                            }
-                        } catch (Exception e2) {
-                            ug4.g(e2, true);
-                        }
-                    } else if (file.exists()) {
-                        try {
-                            if (!file.delete()) {
-                                file.deleteOnExit();
-                            }
-                        } catch (Exception e3) {
-                            ug4.g(e3, true);
-                        }
-                    }
-                    try {
-                        File parentFile = file.getParentFile();
-                        File file4 = new File(parentFile, "q_" + file.getName());
-                        if (file4.exists() && !file4.delete()) {
-                            file4.deleteOnExit();
-                        }
-                    } catch (Exception e4) {
-                        ug4.g(e4, true);
-                    }
-                }
-                if (i == 2) {
-                    zt5.z().f();
-                    return;
-                }
-                return;
-            default:
-                int i3 = this.b;
-                mk7.w1(i3).o4(this.c, true);
-                return;
-        }
-    }
-
-    public fg4(ArrayList arrayList, int i) {
-        this.c = arrayList;
-        this.b = i;
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.b(null, this);
     }
 }

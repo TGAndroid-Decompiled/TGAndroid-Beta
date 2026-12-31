@@ -1,43 +1,17 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
-public final class utd extends TLMethod {
-    public y4c channel;
-    public vwb filter;
-    public long hash;
-    public int limit;
-    public int offset;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        f9d f9dVar;
-        if (i != -1699676497) {
-            if (i != -266911767) {
-                f9dVar = null;
-            } else {
-                f9dVar = new f9d();
-            }
-        } else {
-            f9dVar = new f9d();
-        }
-        return (f9d) TLObject.TLdeserialize("channels.ChannelParticipants", f9dVar, inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "channels.getParticipants";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2010044880);
-        this.channel.serializeToStream(outputSerializedData);
-        this.filter.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.offset);
-        outputSerializedData.writeInt32(this.limit);
-        outputSerializedData.writeInt64(this.hash);
-    }
+public abstract class utd extends TLObject {
+    public int date;
+    public ztd intermediate_state;
+    public int pts;
+    public int seq;
+    public ztd state;
+    public ArrayList<fyb> topics;
+    public ArrayList<fac> new_messages = new ArrayList<>();
+    public ArrayList<cxb> new_encrypted_messages = new ArrayList<>();
+    public ArrayList<a2d> other_updates = new ArrayList<>();
+    public ArrayList<iqb> chats = new ArrayList<>();
+    public ArrayList<s8d> users = new ArrayList<>();
 }

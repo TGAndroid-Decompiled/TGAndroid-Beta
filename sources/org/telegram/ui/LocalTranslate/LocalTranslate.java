@@ -19,12 +19,12 @@ public abstract class LocalTranslate {
     public static long e;
     public static String f;
     public static boolean g;
-    public static xd1 j;
+    public static id1 j;
     public static long l;
     public static final LinkedList b = new LinkedList();
     public static final LinkedHashSet h = new LinkedHashSet();
     public static final ArrayList i = new ArrayList();
-    public static final xq3 k = new xq3((byte) 23);
+    public static final hp3 k = new hp3((byte) 23);
 
     public static void a(LinkedHashSet linkedHashSet, String str) {
         if (str != null && !"core".equals(str)) {
@@ -32,7 +32,7 @@ public abstract class LocalTranslate {
             if (indexOf > 0) {
                 str = str.substring(0, indexOf);
             }
-            String[] strArr = qi6.a;
+            String[] strArr = cf6.a;
             for (int i2 = 0; i2 < 82; i2++) {
                 if (strArr[i2].equals(str)) {
                     linkedHashSet.add(str);
@@ -42,11 +42,11 @@ public abstract class LocalTranslate {
         }
     }
 
-    public static void b(nbf nbfVar, String str) {
+    public static void b(rjf rjfVar, String str) {
         if (TextUtils.isEmpty(str)) {
-            nbfVar.a(null, Float.valueOf(0.0f));
+            rjfVar.a(null, Float.valueOf(0.0f));
         } else {
-            e66.c(str, new jx3(str, nbfVar, (byte) 22), new bi6(nbfVar), false);
+            t26.c(str, new sv3(str, rjfVar, (byte) 22), new ne6(rjfVar), false);
         }
     }
 
@@ -59,57 +59,57 @@ public abstract class LocalTranslate {
             if (sb.length() > 0) {
                 sb.append(", ");
             }
-            sb.append(h2f.B0(h2f.H0(str, null, null)));
+            sb.append(paf.A0(paf.H0(str, null, null)));
         }
         if (linkedHashSet.size() > 1) {
-            i2 = 2131744127;
+            i2 = 2131744125;
         } else {
-            i2 = 2131744128;
+            i2 = 2131744126;
         }
-        return fj6.a0(null, null, i2, sb.toString());
+        return rf6.a0(null, null, i2, sb.toString());
     }
 
     public static void d(String str, String str2, Runnable runnable, Runnable runnable2) {
         String i2 = i(str);
         String i3 = i(str2);
         if (i2 != null && i3 != null) {
-            String[] o = qi6.o(i2, i3);
-            if (qi6.b(o)) {
+            String[] o = cf6.o(i2, i3);
+            if (cf6.b(o)) {
                 runnable.run();
                 return;
-            } else if (!qi6.e()) {
+            } else if (!cf6.e()) {
                 runnable2.run();
                 long currentTimeMillis = System.currentTimeMillis();
                 if (currentTimeMillis - l >= 3000) {
                     l = currentTimeMillis;
                     e T = LaunchActivity.T();
                     if (T != null) {
-                        boolean b2 = qi6.b(qi6.s(i2));
-                        boolean b3 = qi6.b(qi6.u(i3));
-                        if (T instanceof ske) {
-                            ske skeVar = (ske) T;
+                        boolean b2 = cf6.b(cf6.s(i2));
+                        boolean b3 = cf6.b(cf6.u(i3));
+                        if (T instanceof ute) {
+                            ute uteVar = (ute) T;
                             if (b2) {
                                 i2 = null;
                             }
-                            skeVar.h = i2;
-                            skeVar.l0();
+                            uteVar.h = i2;
+                            uteVar.k0();
                             if (!b3) {
-                                T.presentFragment(new a4f(i3));
+                                T.presentFragment(new hcf(i3));
                                 return;
                             }
                             return;
                         }
-                        ske skeVar2 = new ske();
+                        ute uteVar2 = new ute();
                         if (!b2) {
-                            skeVar2.h = i2;
-                            skeVar2.l0();
+                            uteVar2.h = i2;
+                            uteVar2.k0();
                         }
                         if (!b3) {
-                            T.presentFragment(skeVar2, false, true);
-                            nm.i3(new m66(skeVar2, i3, (byte) 23), 50L);
+                            T.presentFragment(uteVar2, false, true);
+                            pm.i3(new b36(uteVar2, i3, (byte) 23), 50L);
                             return;
                         }
-                        T.presentFragment(skeVar2);
+                        T.presentFragment(uteVar2);
                         return;
                     }
                     return;
@@ -118,12 +118,12 @@ public abstract class LocalTranslate {
             } else {
                 LinkedHashSet linkedHashSet = h;
                 boolean isEmpty = linkedHashSet.isEmpty();
-                linkedHashSet.addAll(Arrays.asList(qi6.l(o)));
-                i.add(new hi6(o, runnable, runnable2));
+                linkedHashSet.addAll(Arrays.asList(cf6.l(o)));
+                i.add(new te6(o, runnable, runnable2));
                 if (isEmpty) {
-                    qi6.a(k);
+                    cf6.a(k);
                 }
-                qi6.g(o, new ao0((byte) 17));
+                cf6.g(o, new un0((byte) 17));
                 n();
                 return;
             }
@@ -150,7 +150,7 @@ public abstract class LocalTranslate {
     }
 
     public static boolean g() {
-        if (!h() || !mk7.g1().getBoolean("translate_on_device", false)) {
+        if (!h() || !gg7.g1().getBoolean("translate_on_device", false)) {
             return false;
         }
         return true;
@@ -175,10 +175,10 @@ public abstract class LocalTranslate {
 
     public static String i(String str) {
         if (!TextUtils.isEmpty(str)) {
-            String[] strArr = qi6.a;
+            String[] strArr = cf6.a;
             if (str != null && !str.isEmpty()) {
                 String replace = str.toLowerCase(Locale.ROOT).replace('_', '-');
-                HashMap hashMap = qi6.b;
+                HashMap hashMap = cf6.b;
                 String str2 = (String) hashMap.get(replace);
                 if (str2 != null) {
                     return str2;
@@ -191,7 +191,7 @@ public abstract class LocalTranslate {
                 if (str3 != null) {
                     replace = str3;
                 }
-                String[] strArr2 = qi6.a;
+                String[] strArr2 = cf6.a;
                 for (int i2 = 0; i2 < 82; i2++) {
                     if (strArr2[i2].equals(replace)) {
                         return replace;
@@ -217,63 +217,63 @@ public abstract class LocalTranslate {
         }
     }
 
-    public static java.lang.String k(defpackage.fi6 r15) {
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.LocalTranslate.LocalTranslate.k(fi6):java.lang.String");
+    public static java.lang.String k(defpackage.re6 r15) {
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.LocalTranslate.LocalTranslate.k(re6):java.lang.String");
     }
 
-    public static yy5 l(String str, String str2, String str3, boolean z, di6 di6Var) {
-        qi6.q();
-        fi6 fi6Var = new fi6(i(str), i(str2), str3, di6Var);
+    public static zv5 l(String str, String str2, String str3, boolean z, pe6 pe6Var) {
+        cf6.q();
+        re6 re6Var = new re6(i(str), i(str2), str3, pe6Var);
         LinkedList linkedList = b;
         synchronized (linkedList) {
             if (z) {
-                linkedList.addFirst(fi6Var);
+                linkedList.addFirst(re6Var);
             } else {
-                linkedList.addLast(fi6Var);
+                linkedList.addLast(re6Var);
             }
             if (c == null) {
-                Thread thread = new Thread(new xq3((byte) 25), "LocalTranslate");
+                Thread thread = new Thread(new hp3((byte) 25), "LocalTranslate");
                 c = thread;
                 thread.setPriority(5);
                 c.start();
             }
             linkedList.notifyAll();
         }
-        return new yy5(fi6Var, (byte) 16);
+        return new zv5(re6Var, (byte) 13);
     }
 
-    public static m66 m(TLRPC.TL_textWithEntities tL_textWithEntities, String str, String str2, boolean z, gi6 gi6Var) {
+    public static b36 m(TLRPC.TL_textWithEntities tL_textWithEntities, String str, String str2, boolean z, se6 se6Var) {
         ArrayList arrayList = new ArrayList();
-        String n = mi6.n(tL_textWithEntities.text, tL_textWithEntities.entities, arrayList);
+        String n = ye6.n(tL_textWithEntities.text, tL_textWithEntities.entities, arrayList);
         String i2 = i(str);
         String i3 = i(str2);
-        ei6 ei6Var = new ei6(tL_textWithEntities, arrayList, i2, i3, gi6Var);
-        return new m66(ei6Var, l(i2, i3, n, z, new ci6(ei6Var, gi6Var)), (byte) 24);
+        qe6 qe6Var = new qe6(tL_textWithEntities, arrayList, i2, i3, se6Var);
+        return new b36(qe6Var, l(i2, i3, n, z, new oe6(qe6Var, se6Var)), (byte) 24);
     }
 
     public static void n() {
         LinkedHashSet linkedHashSet = h;
         if (!linkedHashSet.isEmpty()) {
             String[] strArr = (String[]) linkedHashSet.toArray(new String[0]);
-            if (qi6.d(strArr)) {
-                xd1 xd1Var = j;
-                if (xd1Var == null) {
+            if (cf6.d(strArr)) {
+                id1 id1Var = j;
+                if (id1Var == null) {
                     e T = LaunchActivity.T();
                     if (T != null && T.getContext() != null) {
-                        xq3 xq3Var = new xq3((byte) 24);
+                        hp3 hp3Var = new hp3((byte) 24);
                         Dialog visibleDialog = T.getVisibleDialog();
-                        if ((visibleDialog instanceof dz0) && visibleDialog.isShowing()) {
-                            dz0 dz0Var = (dz0) visibleDialog;
-                            if (dz0Var.H != null) {
-                                xd1 xd1Var2 = new xd1(dz0Var.getContext(), dz0Var.H, T.getResourceProvider(), null, xq3Var);
-                                xd1Var2.b = false;
-                                j = xd1Var2;
-                                xd1Var = xd1Var2;
+                        if ((visibleDialog instanceof sy0) && visibleDialog.isShowing()) {
+                            sy0 sy0Var = (sy0) visibleDialog;
+                            if (sy0Var.H != null) {
+                                id1 id1Var2 = new id1(sy0Var.getContext(), sy0Var.H, T.getResourceProvider(), null, hp3Var);
+                                id1Var2.b = false;
+                                j = id1Var2;
+                                id1Var = id1Var2;
                             }
                         }
-                        xd1 xd1Var3 = new xd1(T, null, xq3Var);
-                        j = xd1Var3;
-                        xd1Var = xd1Var3;
+                        id1 id1Var3 = new id1(T, null, hp3Var);
+                        j = id1Var3;
+                        id1Var = id1Var3;
                     } else {
                         return;
                     }
@@ -289,18 +289,18 @@ public abstract class LocalTranslate {
                     while (i2 < size) {
                         Object obj = arrayList.get(i2);
                         i2++;
-                        for (String str2 : ((hi6) obj).a) {
+                        for (String str2 : ((te6) obj).a) {
                             a(linkedHashSet2, str2);
                         }
                     }
                 }
                 String c2 = c(linkedHashSet2);
-                xd1Var.g = c2;
-                i41 i41Var = (i41) xd1Var.i;
-                if (i41Var != null) {
-                    i41Var.setMultilineTitle(c2);
+                id1Var.g = c2;
+                w31 w31Var = (w31) id1Var.i;
+                if (w31Var != null) {
+                    w31Var.setMultilineTitle(c2);
                 }
-                long[] p = qi6.p(strArr);
+                long[] p = cf6.p(strArr);
                 j.f(p[0], p[1], true);
             }
         }

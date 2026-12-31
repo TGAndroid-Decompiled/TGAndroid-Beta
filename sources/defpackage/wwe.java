@@ -1,488 +1,300 @@
 package defpackage;
 
+import android.graphics.Bitmap;
+import android.graphics.ColorFilter;
+import android.graphics.ColorMatrix;
+import android.graphics.Paint;
+import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.text.TextPaint;
-import j$.util.function.Consumer$CC;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.function.Consumer;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.messenger.support.LongSparseLongArray;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class wwe extends ph0 {
-    public static final int[] w = new int[5];
-    public sp6 a;
-    public sp6 b;
-    public LongSparseIntArray c;
-    public LongSparseIntArray d;
-    public sp6 e;
-    public sp6 f;
-    public LongSparseLongArray h;
-    public LongSparseIntArray n;
-    public LongSparseIntArray r;
-    public sp6 s;
+import android.util.SparseIntArray;
+public final class wwe implements wue {
+    public wue a;
+    public final SparseIntArray b = new SparseIntArray();
+    public final oca c;
+    public final TextPaint d;
+    public final TextPaint e;
+    public final TextPaint f;
+    public final kxe g;
+    public final kxe h;
 
-    public static long q(int i, long j) {
-        return j + (i << 12);
-    }
-
-    public final void A(int i, long j, boolean z) {
-        TLRPC.TL_forumTopic tL_forumTopic;
-        ?? tLMethod = new TLMethod();
-        long j2 = -j;
-        tLMethod.peer = getMessagesController().n1(j2);
-        tLMethod.topic_id = i;
-        tLMethod.flags |= 4;
-        tLMethod.closed = z;
-        sp6 sp6Var = (sp6) this.b.f(j);
-        if (sp6Var != null && (tL_forumTopic = (TLRPC.TL_forumTopic) sp6Var.f(i)) != null) {
-            tL_forumTopic.closed = z;
-            getMessagesStorage().n2(j2, tL_forumTopic, 8);
+    public wwe(kxe kxeVar) {
+        this.h = kxeVar;
+        this.g = kxeVar;
+        oca ocaVar = new oca();
+        this.c = ocaVar;
+        TextPaint textPaint = new TextPaint();
+        this.d = textPaint;
+        TextPaint textPaint2 = new TextPaint();
+        this.e = textPaint2;
+        TextPaint textPaint3 = new TextPaint();
+        this.f = textPaint3;
+        textPaint.setTextSize(pm.M(Math.max(16, oia.S0) - 2));
+        textPaint2.setTextSize(pm.M(Math.max(16, oia.S0) - 2));
+        textPaint3.setTextSize(pm.M(15.0f));
+        textPaint3.setTypeface(pm.o());
+        ocaVar.i(3).c.a(1073741824);
+        if (ocaVar.f != Integer.MAX_VALUE) {
+            ocaVar.f = Integer.MAX_VALUE;
+            ocaVar.j++;
         }
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLMethod, new Object());
     }
 
-    public final void B(int i, long j, boolean z) {
-        ?? tLMethod = new TLMethod();
-        long j2 = -j;
-        tLMethod.peer = getMessagesController().n1(j2);
-        tLMethod.topic_id = i;
-        tLMethod.flags = 8;
-        tLMethod.hidden = !z;
-        TLRPC.TL_forumTopic g = g(j, i);
-        if (g != null) {
-            boolean z2 = tLMethod.hidden;
-            g.hidden = z2;
-            if (z2) {
-                g.closed = true;
-            }
-            E(j2, g, 44);
-            getMessagesStorage().n2(j2, g, 44);
+    @Override
+    public final boolean a() {
+        gxe gxeVar = this.h.u1;
+        if (gxeVar != null) {
+            return gxeVar.a();
         }
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLMethod, null);
+        gxe gxeVar2 = this.g.u1;
+        if (gxeVar2 != null) {
+            return gxeVar2.a();
+        }
+        wue wueVar = this.a;
+        if (wueVar != null) {
+            return wueVar.a();
+        }
+        return ave.I.o();
     }
 
-    public final int C(int i, long j, long j2, boolean z) {
-        long j3 = -j;
-        TLRPC.TL_forumTopic g = g(j3, j2);
-        if (g != null) {
-            if (z) {
-                i += g.unread_poll_votes_count;
-                g.unread_poll_votes_count = i;
-                if (i < 0) {
-                    i = 0;
-                    g.unread_poll_votes_count = 0;
+    @Override
+    public final ColorFilter b() {
+        return ave.p3;
+    }
+
+    @Override
+    public final Paint c(String str) {
+        str.getClass();
+        char c = 65535;
+        switch (str.hashCode()) {
+            case -1490966183:
+                if (str.equals("paintChatActionText2")) {
+                    c = 0;
+                    break;
                 }
-            } else {
-                g.unread_poll_votes_count = i;
-            }
-            z(j3, true);
-            return i;
-        }
-        return -1;
-    }
-
-    public final int D(int i, long j, long j2, boolean z) {
-        long j3 = -j;
-        TLRPC.TL_forumTopic g = g(j3, j2);
-        if (g != null) {
-            if (z) {
-                i += g.unread_reactions_count;
-                g.unread_reactions_count = i;
-                if (i < 0) {
-                    i = 0;
-                    g.unread_reactions_count = 0;
+                break;
+            case 561929466:
+                if (str.equals("paintChatActionBackground")) {
+                    c = 1;
+                    break;
                 }
+                break;
+            case 1712385955:
+                if (str.equals("paintChatBotButton")) {
+                    c = 2;
+                    break;
+                }
+                break;
+            case 1897339317:
+                if (str.equals("paintChatActionBackgroundSelected")) {
+                    c = 3;
+                    break;
+                }
+                break;
+            case 2030114297:
+                if (str.equals("paintChatActionText")) {
+                    c = 4;
+                    break;
+                }
+                break;
+        }
+        oca ocaVar = this.c;
+        switch (c) {
+            case 0:
+                return this.e;
+            case 1:
+                return ocaVar.c(1);
+            case 2:
+                return this.f;
+            case 3:
+                return ocaVar.c(2);
+            case 4:
+                return this.d;
+            default:
+                wue wueVar = this.a;
+                if (wueVar != null) {
+                    return wueVar.c(str);
+                }
+                return ave.W0(str);
+        }
+    }
+
+    @Override
+    public final oca d() {
+        return this.c;
+    }
+
+    @Override
+    public final boolean e() {
+        return oia.B0;
+    }
+
+    @Override
+    public final int f(int i) {
+        return h(i);
+    }
+
+    @Override
+    public final boolean g() {
+        wue wueVar = this.a;
+        if (wueVar != null) {
+            return wueVar.g();
+        }
+        return ave.X.e();
+    }
+
+    @Override
+    public final Drawable getDrawable(String str) {
+        wue wueVar = this.a;
+        if (wueVar != null) {
+            return wueVar.getDrawable(str);
+        }
+        return ave.R0(str);
+    }
+
+    @Override
+    public final int h(int i) {
+        wue wueVar = this.a;
+        if (wueVar != null) {
+            return wueVar.h(i);
+        }
+        return ave.v0(null, i, false);
+    }
+
+    @Override
+    public final int j(int i) {
+        wue wueVar = this.a;
+        if (wueVar != null) {
+            return wueVar.j(i);
+        }
+        return h(i);
+    }
+
+    public final void k(Drawable drawable, Drawable drawable2, Float f) {
+        Bitmap bitmap;
+        w6b w6bVar;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        int i = ave.Wc;
+        int h = h(i);
+        int h2 = h(ave.Xc);
+        if (drawable == null) {
+            drawable = drawable2;
+        }
+        boolean z = drawable instanceof vk7;
+        TextPaint textPaint = this.e;
+        TextPaint textPaint2 = this.d;
+        oca ocaVar = this.c;
+        if ((z || (drawable instanceof BitmapDrawable)) && a3i.e(32)) {
+            if (z) {
+                vk7 vk7Var = (vk7) drawable;
+                bitmap = vk7Var.h;
+                w6bVar = new w6b(vk7Var, (byte) 4);
+            } else if (drawable instanceof BitmapDrawable) {
+                bitmap = ((BitmapDrawable) drawable).getBitmap();
+                w6bVar = null;
             } else {
-                g.unread_reactions_count = i;
+                bitmap = null;
+                w6bVar = null;
             }
-            z(j3, true);
-            return i;
+            ocaVar.h(bitmap, w6bVar);
+            textPaint2.setColor(-1);
+            textPaint.setColor(-1);
+            textPaint2.linkColor = -1;
+            this.f.setColor(-1);
+        } else {
+            ocaVar.h(null, null);
+            int i2 = ave.Tc;
+            textPaint2.setColor(h(i2));
+            textPaint.setColor(h(i2));
+            textPaint2.linkColor = h(ave.Uc);
         }
-        return -1;
-    }
-
-    public final void E(long j, TLRPC.TL_forumTopic tL_forumTopic, int i) {
-        long j2 = -j;
-        TLRPC.TL_forumTopic g = g(j2, tL_forumTopic.id);
-        if (g != null) {
-            if ((i & 1) != 0) {
-                g.title = tL_forumTopic.title;
-            }
-            if ((i & 2) != 0) {
-                g.icon_emoji_id = tL_forumTopic.icon_emoji_id;
-            }
-            if ((i & 8) != 0) {
-                g.closed = tL_forumTopic.closed;
-            }
-            if ((i & 4) != 0) {
-                g.pinned = tL_forumTopic.pinned;
-            }
-            if ((i & 32) != 0) {
-                g.hidden = tL_forumTopic.hidden;
-            }
-            z(j2, true);
-        }
-    }
-
-    public final void F(ArrayList arrayList, long j) {
-        if (j > 0) {
-            return;
-        }
-        long j2 = -j;
-        nm.h3(new mwe(this, j, arrayList, qe2.p0(getMessagesController().O0(Long.valueOf(j2))), j2, (byte) 0));
-    }
-
-    public final void a(long j, ArrayList arrayList, boolean z) {
-        boolean z2;
-        if (arrayList != null) {
-            ArrayList m = m(j);
-            boolean z3 = true;
-            if (m != null) {
-                boolean z4 = false;
-                for (int i = 0; i < m.size(); i++) {
-                    TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) m.get(i);
-                    if (tL_forumTopic != null) {
-                        int indexOf = arrayList.indexOf(Integer.valueOf(tL_forumTopic.id));
-                        if (indexOf >= 0) {
-                            z2 = true;
-                        } else {
-                            z2 = false;
-                        }
-                        if (tL_forumTopic.pinned != z2 || (z2 && tL_forumTopic.pinnedOrder != indexOf)) {
-                            tL_forumTopic.pinned = z2;
-                            tL_forumTopic.pinnedOrder = indexOf;
-                            getMessagesStorage().n2(j, tL_forumTopic, 4);
-                            z4 = true;
-                        }
+        ocaVar.i(1).c.a(h);
+        ocaVar.i(2).c.a(h2);
+        int i3 = 0;
+        if (ocaVar.a[0].g != null && (this.b.indexOfKey(i) < 0 || z || (drawable instanceof BitmapDrawable))) {
+            ColorMatrix colorMatrix = new ColorMatrix();
+            if (z) {
+                float f6 = -0.06f;
+                if (((vk7) drawable).s >= 0.0f) {
+                    colorMatrix.setSaturation(1.6f);
+                    if (a()) {
+                        f5 = 0.97f;
+                    } else {
+                        f5 = 0.92f;
                     }
-                }
-                z3 = z4;
-            }
-            if (z && z3) {
-                nm.h3(new lwe(this, (byte) 0));
-            }
-        }
-    }
-
-    public final void b(long j) {
-        this.s.l(j);
-    }
-
-    public final void c() {
-        nm.h3(new lwe(this, (byte) 1));
-    }
-
-    public final void d(int i, int i2, long j) {
-        ?? tLMethod = new TLMethod();
-        long j2 = -j;
-        tLMethod.peer = getMessagesController().n1(j2);
-        tLMethod.top_msg_id = i;
-        if (i2 == 0) {
-            cn7 messagesStorage = getMessagesStorage();
-            messagesStorage.a.b(new dl7(messagesStorage, j2, i, (byte) 2));
-        }
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLMethod, new rwe(this, j, i));
-    }
-
-    public final void e(ArrayList arrayList, long j) {
-        ArrayList arrayList2 = (ArrayList) this.a.f(j);
-        sp6 sp6Var = (sp6) this.b.f(j);
-        if (sp6Var != null && arrayList2 != null) {
-            for (int i = 0; i < arrayList.size(); i++) {
-                long intValue = ((Integer) arrayList.get(i)).intValue();
-                TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) sp6Var.f(intValue);
-                sp6Var.l(intValue);
-                if (tL_forumTopic != null) {
-                    this.e.l(q(tL_forumTopic.top_message, j));
-                    arrayList2.remove(tL_forumTopic);
-                }
-            }
-            z(j, true);
-        }
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            d(((Integer) arrayList.get(i2)).intValue(), 0, j);
-        }
-    }
-
-    public final boolean f(long j) {
-        if (this.d.get(j, 0) != 1) {
-            return false;
-        }
-        return true;
-    }
-
-    public final TLRPC.TL_forumTopic g(long j, long j2) {
-        sp6 sp6Var = (sp6) this.b.f(j);
-        if (sp6Var != null) {
-            TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) sp6Var.f(j2);
-            if (tL_forumTopic == null && getMessagesController().F2(-j)) {
-                int i = lt4.a;
-                return (TLRPC.TL_forumTopic) sp6Var.f((int) (j2 ^ (j2 >>> 32)));
-            }
-            return tL_forumTopic;
-        }
-        return null;
-    }
-
-    public final ArrayList h(long j) {
-        ArrayList m = m(j);
-        ArrayList arrayList = new ArrayList();
-        if (m != null) {
-            for (int i = 0; i < m.size(); i++) {
-                TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) m.get(i);
-                if (tL_forumTopic != null && tL_forumTopic.pinned) {
-                    arrayList.add(Integer.valueOf(tL_forumTopic.id));
-                }
-            }
-        }
-        return arrayList;
-    }
-
-    public final void i(long j) {
-        int i;
-        int i2;
-        ArrayList arrayList = (ArrayList) this.a.f(j);
-        int[] iArr = w;
-        Arrays.fill(iArr, 0);
-        if (arrayList != null) {
-            for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) arrayList.get(i3);
-                int i4 = iArr[0];
-                int i5 = 1;
-                if (tL_forumTopic.unread_count > 0) {
-                    i = 1;
+                    pm.p2(colorMatrix, f5);
+                    if (a()) {
+                        f6 = 0.12f;
+                    }
+                    pm.h(colorMatrix, f6);
                 } else {
-                    i = 0;
+                    colorMatrix.setSaturation(1.1f);
+                    if (a()) {
+                        f4 = 0.4f;
+                    } else {
+                        f4 = 0.8f;
+                    }
+                    pm.p2(colorMatrix, f4);
+                    if (a()) {
+                        f6 = 0.08f;
+                    }
+                    pm.h(colorMatrix, f6);
                 }
-                iArr[0] = i4 + i;
-                int i6 = iArr[1];
-                if (tL_forumTopic.unread_mentions_count > 0) {
-                    i2 = 1;
-                } else {
-                    i2 = 0;
-                }
-                iArr[1] = i6 + i2;
-                int i7 = iArr[2];
-                if (tL_forumTopic.unread_reactions_count <= 0) {
-                    i5 = 0;
-                }
-                iArr[2] = i7 + i5;
-                if (!getMessagesController().t2(-j, tL_forumTopic.id, null)) {
-                    iArr[3] = iArr[3] + tL_forumTopic.unread_count;
-                }
-                iArr[4] = iArr[4] + tL_forumTopic.unread_poll_votes_count;
-            }
-        }
-    }
-
-    public final CharSequence j(bxb bxbVar, dc7 dc7Var, TextPaint textPaint) {
-        return k(bxbVar, dc7Var, textPaint, null);
-    }
-
-    public final CharSequence k(bxb bxbVar, dc7 dc7Var, TextPaint textPaint, Drawable[] drawableArr) {
-        TLRPC.TL_forumTopic g;
-        TLRPC.MessageReplyHeader messageReplyHeader = dc7Var.k.reply_to;
-        if (messageReplyHeader != null) {
-            int i = messageReplyHeader.reply_to_top_id;
-            if (i == 0) {
-                i = messageReplyHeader.reply_to_msg_id;
-            }
-            if (i != 0 && (g = g(bxbVar.id, i)) != null) {
-                return lt4.j(g, textPaint, drawableArr);
-            }
-            return null;
-        }
-        return null;
-    }
-
-    public final void l(long j, long j2) {
-        TLMethod<?> tLMethod;
-        TLRPC.TL_forumTopic g = g(-j, j2);
-        if (g != null && g.totalMessagesCount == 0) {
-            if (getMessagesController().F2(j)) {
-                ?? tLMethod2 = new TLMethod();
-                tLMethod2.peer = getMessagesController().n1(j2);
-                tLMethod2.parent_peer = getMessagesController().n1(j);
-                tLMethod2.limit = 1;
-                tLMethod = tLMethod2;
             } else {
-                ?? tLMethod3 = new TLMethod();
-                tLMethod3.peer = getMessagesController().n1(j);
-                tLMethod3.msg_id = (int) j2;
-                tLMethod3.limit = 1;
-                tLMethod = tLMethod3;
-            }
-            getConnectionsManager().sendRequest(tLMethod, new ex6(this, g, j, j2, (byte) 3));
-        }
-    }
-
-    public final ArrayList m(long j) {
-        return (ArrayList) this.a.f(j);
-    }
-
-    public final void n(final long j, final long j2, final p50 p50Var) {
-        cn7 messagesStorage = getMessagesStorage();
-        messagesStorage.a.b(new og2(messagesStorage, -j, new Consumer() {
-            @Override
-            public final void accept(Object obj) {
-                wwe wweVar = wwe.this;
-                wweVar.getClass();
-                nm.h3(new a15(wweVar, j, (ArrayList) obj, j2, p50Var));
-            }
-
-            public final Consumer andThen(Consumer consumer) {
-                return Consumer$CC.$default$andThen(this, consumer);
-            }
-        }, (byte) 5));
-    }
-
-    public final void o(final int r18, final long r19, final boolean r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wwe.o(int, long, boolean):void");
-    }
-
-    public final void p(long j) {
-        o(1, j, false);
-    }
-
-    public final void r(long j, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        sp6 sp6Var = this.a;
-        sp6 sp6Var2 = this.b;
-        long j2 = -j;
-        sp6 sp6Var3 = (sp6) sp6Var2.f(j2);
-        if (g(j2, tL_forumTopic.id) != null) {
-            return;
-        }
-        if (sp6Var3 == null) {
-            sp6Var3 = new sp6();
-            sp6Var2.k(j2, sp6Var3);
-        }
-        ArrayList arrayList = (ArrayList) sp6Var.f(j2);
-        if (arrayList == null) {
-            arrayList = zt6.s(sp6Var, j2);
-        }
-        sp6Var3.k(tL_forumTopic.id, tL_forumTopic);
-        arrayList.add(tL_forumTopic);
-        if (z) {
-            getMessagesStorage().I1(getConnectionsManager().getCurrentTime(), j, Collections.singletonList(tL_forumTopic), false);
-        }
-        z(j2, true);
-    }
-
-    public final void s(long j, oxc oxcVar) {
-        int i;
-        TLRPC.TL_forumTopic tL_forumTopic = new TLRPC.TL_forumTopic();
-        tL_forumTopic.id = oxcVar.topic_id;
-        int i2 = oxcVar.flags;
-        if ((i2 & 1) != 0) {
-            tL_forumTopic.title = oxcVar.title;
-            i = 1;
-        } else {
-            i = 0;
-        }
-        if ((i2 & 2) != 0) {
-            tL_forumTopic.icon_emoji_id = oxcVar.icon_emoji_id;
-            i |= 2;
-        }
-        if ((i2 & 4) != 0) {
-            tL_forumTopic.closed = oxcVar.closed;
-            i |= 8;
-        }
-        if ((i2 & 8) != 0) {
-            tL_forumTopic.hidden = oxcVar.hidden;
-            i |= 32;
-        }
-        if (i == 0) {
-            return;
-        }
-        E(j, tL_forumTopic, i);
-        getMessagesStorage().n2(j, tL_forumTopic, i);
-    }
-
-    public final void t(long j, long j2) {
-        ArrayList arrayList = new ArrayList(1);
-        arrayList.add(bn7.a(-j, j2));
-        nm.h3(new lne(this, arrayList, (byte) 7));
-    }
-
-    public final void u(long j, int i, boolean z, e eVar) {
-        ?? tLMethod = new TLMethod();
-        tLMethod.peer = getMessagesController().n1(-j);
-        tLMethod.topic_id = i;
-        tLMethod.pinned = z;
-        ArrayList h = h(j);
-        ArrayList arrayList = new ArrayList(h);
-        arrayList.remove(Integer.valueOf(i));
-        if (z) {
-            arrayList.add(0, Integer.valueOf(i));
-        }
-        a(j, arrayList, true);
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLMethod, new wu0(this, eVar, j, h, (byte) 8));
-    }
-
-    public final void v(long r24, java.util.ArrayList r26, defpackage.sp6 r27, boolean r28, int r29, int r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wwe.v(long, java.util.ArrayList, sp6, boolean, int, int):void");
-    }
-
-    public final void w(long j, ArrayList arrayList, p50 p50Var) {
-        n1e n1eVar;
-        long j2 = -j;
-        boolean F2 = getMessagesController().F2(j2);
-        HashSet hashSet = new HashSet();
-        int i = 0;
-        if (F2) {
-            t2e t2eVar = new t2e();
-            while (i < arrayList.size()) {
-                long n = gj3.n(((TLRPC.TL_forumTopic) arrayList.get(i)).from_id);
-                hashSet.add(Long.valueOf(n));
-                t2eVar.ids.add(getMessagesController().n1(n));
-                i++;
-            }
-            t2eVar.parent_peer = getMessagesController().n1(j2);
-            n1eVar = t2eVar;
-        } else {
-            n1e n1eVar2 = new n1e();
-            while (i < arrayList.size()) {
-                i = zt6.g(((TLRPC.TL_forumTopic) arrayList.get(i)).id, i, 1, n1eVar2.topics);
-            }
-            n1eVar2.peer = getMessagesController().n1(j2);
-            n1eVar = n1eVar2;
-        }
-        getConnectionsManager().sendRequest(n1eVar, new ju0(this, F2, j, hashSet, p50Var, (byte) 5));
-    }
-
-    public final void x(ArrayList arrayList, long j) {
-        ?? tLMethod = new TLMethod();
-        tLMethod.order = new ArrayList<>();
-        tLMethod.peer = getMessagesController().n1(-j);
-        tLMethod.order.addAll(arrayList);
-        tLMethod.force = true;
-        a(j, arrayList, false);
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLMethod, null);
-    }
-
-    public final void y(int i, int i2, long j, long j2) {
-        ?? obj = new Object();
-        obj.a = i;
-        obj.b = i2;
-        obj.c = j2;
-        this.s.k(j, obj);
-    }
-
-    public final void z(long j, boolean z) {
-        ArrayList arrayList = (ArrayList) this.a.f(j);
-        if (arrayList != null) {
-            if (this.r.get(j, 0) > 0) {
-                Collections.sort(arrayList, new k3a((byte) 27));
+                colorMatrix.setSaturation(1.6f);
+                if (a()) {
+                    f2 = 0.9f;
+                } else {
+                    f2 = 0.84f;
+                }
+                pm.p2(colorMatrix, f2);
+                if (a()) {
+                    f3 = -0.04f;
+                } else {
+                    f3 = 0.06f;
+                }
+                pm.h(colorMatrix, f3);
             }
             if (z) {
-                getNotificationCenter().k(ex7.z5, Long.valueOf(j), Boolean.TRUE);
+                float f7 = ((vk7) drawable).s;
+                if (f != null) {
+                    f7 = f.floatValue();
+                }
+                if (f7 >= 0.0f) {
+                    colorMatrix.setSaturation(1.8f);
+                    pm.p2(colorMatrix, 0.97f);
+                    pm.h(colorMatrix, 0.03f);
+                } else {
+                    colorMatrix.setSaturation(0.5f);
+                    pm.p2(colorMatrix, 0.35f);
+                    pm.h(colorMatrix, 0.03f);
+                }
+            } else {
+                colorMatrix.setSaturation(1.6f);
+                pm.p2(colorMatrix, 0.97f);
+                pm.h(colorMatrix, 0.06f);
             }
+            ocaVar.f(1, colorMatrix, 255);
+            ColorMatrix colorMatrix2 = new ColorMatrix(colorMatrix);
+            pm.p2(colorMatrix2, 0.85f);
+            ocaVar.f(2, colorMatrix2, 255);
+        } else {
+            ocaVar.f(1, null, 255);
+            ocaVar.f(2, null, 255);
         }
+        if (g()) {
+            i3 = 352321536;
+        }
+        if (ocaVar.g != i3) {
+            ocaVar.g = i3;
+            ocaVar.j++;
+        }
+    }
+
+    @Override
+    public final void i(int i, int i2) {
     }
 }

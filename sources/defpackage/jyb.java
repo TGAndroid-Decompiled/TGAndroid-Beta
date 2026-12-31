@@ -3,63 +3,26 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public class jyb extends dxb {
+public final class jyb extends TLObject {
+    public static final int a = 0;
+    public bnc peer;
+    public e0d storyItem;
+
     @Override
     public final String getName() {
-        return "communityFull";
+        return "foundStory";
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.id = inputSerializedData.readInt64(z);
-        this.about = inputSerializedData.readString(z);
-        this.chat_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.linked_peers = Vector.deserialize(inputSerializedData, new xrb((byte) 3), z);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.notify_settings = zkc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.admins_count = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.kicked_count = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.requests_pending = inputSerializedData.readInt32(z);
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.storyItem = e0d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(1885799163);
-        int i = this.flags;
-        if (this.notify_settings != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 8, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.id);
-        outputSerializedData.writeString(this.about);
-        this.chat_photo.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.linked_peers);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.notify_settings.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt32(this.admins_count);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeInt32(this.kicked_count);
-        }
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.requests_pending);
-        }
+        outputSerializedData.writeInt32(-394605632);
+        this.peer.serializeToStream(outputSerializedData);
+        this.storyItem.serializeToStream(outputSerializedData);
     }
 }

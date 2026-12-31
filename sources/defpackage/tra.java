@@ -1,7 +1,12 @@
 package defpackage;
-public final class tra extends dc7 {
-    @Override
-    public final boolean s(bxb bxbVar, boolean z) {
-        return false;
-    }
+
+import android.view.ViewGroup;
+public abstract class tra {
+    public boolean a;
+
+    public abstract void a(ViewGroup viewGroup);
+
+    public abstract void b(af0 af0Var, ViewGroup viewGroup);
+
+    public abstract void c(ViewGroup viewGroup);
 }

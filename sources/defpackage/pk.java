@@ -1,39 +1,26 @@
 package defpackage;
+public final class pk {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
 
-import java.util.HashSet;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public class pk extends EditTextBoldCursor implements rle {
-    public boolean Q1;
-    public int R1;
-    public ule S1;
-    public int T1;
-
-    public final void B(int i, ule uleVar) {
-        this.Q1 = true;
-        this.R1 = i;
-        this.S1 = uleVar;
-        int u0 = yle.u0(i, uleVar);
-        this.T1 = u0;
-        setCursorColor(u0);
+    public pk(defpackage.wue r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pk.<init>(wue):void");
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        if (this.Q1) {
-            hashSet.add(Integer.valueOf(this.R1));
-        }
-    }
-
-    @Override
-    public final void updateColors() {
-        int u0;
-        try {
-            if (this.Q1 && (u0 = yle.u0(this.R1, this.S1)) != this.T1) {
-                this.T1 = u0;
-                setCursorColor(u0);
-            }
-        } catch (Exception e) {
-            ug4.g(e, true);
-        }
+    public pk(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
+        this.g = i7;
+        this.h = i8;
     }
 }

@@ -1,23 +1,26 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public abstract class o7d extends TLObject {
-    public static o7d a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1021538482) {
-            if (i != 2045480115) {
-                tLObject = null;
-            } else {
-                ?? tLObject2 = new TLObject();
-                tLObject2.external_exceptions = new ArrayList<>();
-                tLObject2.inapp_exceptions = new ArrayList<>();
-                tLObject = tLObject2;
-            }
-        } else {
-            tLObject = new TLObject();
-        }
-        return (o7d) TLObject.TLdeserialize("account.WebBrowserSettings", tLObject, inputSerializedData, i, z);
+import org.telegram.tgnet.OutputSerializedData;
+public final class o7d extends a2d {
+    public int id;
+    public long random_id;
+
+    @Override
+    public final String getName() {
+        return "updateStoryID";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt32(z);
+        this.random_id = inputSerializedData.readInt64(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(468923833);
+        outputSerializedData.writeInt32(this.id);
+        outputSerializedData.writeInt64(this.random_id);
     }
 }

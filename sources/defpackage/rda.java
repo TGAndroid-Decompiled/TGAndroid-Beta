@@ -1,24 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class rda extends ld9 {
-    public final sda P;
+import java.util.Locale;
+import java.util.UUID;
+public final class rda {
+    public final qye a;
+    public final ekf b;
 
-    public rda(int i, y73 y73Var, sda sdaVar, Context context) {
-        super(1, i, y73Var, context, false, true);
-        this.P = sdaVar;
+    public rda(qye qyeVar, ekf ekfVar) {
+        qyeVar.getClass();
+        ekfVar.getClass();
+        this.a = qyeVar;
+        this.b = ekfVar;
     }
 
-    @Override
-    public final void b(long j) {
-        e R = LaunchActivity.R();
-        if (R == null) {
-            return;
+    public final kda a(kda kdaVar) {
+        String str;
+        int i;
+        String str2;
+        this.b.getClass();
+        UUID randomUUID = UUID.randomUUID();
+        randomUUID.getClass();
+        String uuid = randomUUID.toString();
+        uuid.getClass();
+        String lowerCase = hgb.c(uuid, "-", "").toLowerCase(Locale.ROOT);
+        lowerCase.getClass();
+        if (kdaVar != null && (str2 = kdaVar.b) != null) {
+            str = str2;
+        } else {
+            str = lowerCase;
         }
-        lmb createOverlayStoryViewer = R.createOverlayStoryViewer();
-        createOverlayStoryViewer.getClass();
-        createOverlayStoryViewer.H(getContext(), j, fgb.a(this.P.d.r));
+        if (kdaVar != null) {
+            i = kdaVar.c + 1;
+        } else {
+            i = 0;
+        }
+        int i2 = i;
+        this.a.getClass();
+        return new kda(lowerCase, str, i2, qye.a().b);
     }
 }

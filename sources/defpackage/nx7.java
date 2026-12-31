@@ -1,34 +1,50 @@
 package defpackage;
 
-import android.app.Notification;
-import android.app.PendingIntent;
-import androidx.core.graphics.drawable.IconCompat;
-public abstract class nx7 {
-    public static Notification.BubbleMetadata a(px7 px7Var) {
-        PendingIntent pendingIntent;
-        boolean z;
-        if (px7Var == null || (pendingIntent = px7Var.a) == null) {
-            return null;
+import java.util.ListIterator;
+public final class nx7 extends n26 implements fu4 {
+    public final byte b;
+    public final tx7 c;
+
+    public nx7(tx7 tx7Var, byte b) {
+        super(0);
+        this.b = b;
+        this.c = tx7Var;
+    }
+
+    @Override
+    public final Object invoke() {
+        ?? r3;
+        byte b = this.b;
+        fgf fgfVar = fgf.a;
+        tx7 tx7Var = this.c;
+        switch (b) {
+            case 0:
+                tx7Var.a();
+                return fgfVar;
+            case 1:
+                gs4 gs4Var = tx7Var.c;
+                if (gs4Var == null) {
+                    wt wtVar = tx7Var.b;
+                    ListIterator listIterator = wtVar.listIterator(wtVar.c);
+                    while (true) {
+                        if (listIterator.hasPrevious()) {
+                            r3 = listIterator.previous();
+                            if (((gs4) r3).a) {
+                            }
+                        } else {
+                            r3 = 0;
+                        }
+                    }
+                    gs4Var = r3;
+                }
+                tx7Var.c = null;
+                if (gs4Var != null) {
+                    gs4Var.a();
+                }
+                return fgfVar;
+            default:
+                tx7Var.a();
+                return fgfVar;
         }
-        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder();
-        IconCompat iconCompat = px7Var.b;
-        iconCompat.getClass();
-        Notification.BubbleMetadata.Builder deleteIntent = builder.setIcon(mrh.a(iconCompat, null)).setIntent(pendingIntent).setDeleteIntent(null);
-        boolean z2 = true;
-        if ((px7Var.d & 1) != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        Notification.BubbleMetadata.Builder autoExpandBubble = deleteIntent.setAutoExpandBubble(z);
-        if ((px7Var.d & 2) == 0) {
-            z2 = false;
-        }
-        Notification.BubbleMetadata.Builder suppressNotification = autoExpandBubble.setSuppressNotification(z2);
-        int i = px7Var.c;
-        if (i != 0) {
-            suppressNotification.setDesiredHeight(i);
-        }
-        return suppressNotification.build();
     }
 }

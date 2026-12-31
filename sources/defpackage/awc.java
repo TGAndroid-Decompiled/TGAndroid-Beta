@@ -1,29 +1,26 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class awc extends rvc {
-    public String payload;
-    public int qts;
-    public long user_id;
+import org.telegram.tgnet.TLEnum;
+import org.telegram.tgnet.TLObject;
+public enum awc implements TLEnum {
+    simBindPromptBind(1815256967),
+    simBindPromptPermission(585150448),
+    simBindPromptWarning(-583290743);
+    
+    private final int constructor;
 
-    @Override
-    public final String getName() {
-        return "updateBotPurchasedPaidMedia";
+    awc(int i) {
+        this.constructor = i;
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.user_id = inputSerializedData.readInt64(z);
-        this.payload = inputSerializedData.readString(z);
-        this.qts = inputSerializedData.readInt32(z);
+    public final boolean is(TLObject tLObject) {
+        return loa.d(this, tLObject);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(675009298);
-        outputSerializedData.writeInt64(this.user_id);
-        outputSerializedData.writeString(this.payload);
-        outputSerializedData.writeInt32(this.qts);
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

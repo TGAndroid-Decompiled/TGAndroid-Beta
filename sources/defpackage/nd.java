@@ -1,9 +1,7 @@
 package defpackage;
-public final class nd {
-    public boolean a;
-    public boolean b;
-    public String c;
-    public i4c d;
-    public String e;
-    public int f;
+
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+public abstract class nd {
+    public static final PorterDuffXfermode a = new PorterDuffXfermode(PorterDuff.Mode.SRC);
 }

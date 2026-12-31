@@ -1,18 +1,29 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class nfc extends mfc {
+import org.telegram.tgnet.OutputSerializedData;
+public class nfc extends mfc {
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-5);
-        this.flags = readInt32;
-        this.comment_encrypted = TLObject.hasFlag(readInt32, 2);
-        this.amount = inputSerializedData.readInt64(z);
-        this.peer_address = inputSerializedData.readString(z);
-        this.transaction_id = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.comment = inputSerializedData.readString(z);
-        }
+    public final String getName() {
+        return "messageMediaContact";
+    }
+
+    @Override
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.phone_number = inputSerializedData.readString(z);
+        this.first_name = inputSerializedData.readString(z);
+        this.last_name = inputSerializedData.readString(z);
+        this.vcard = inputSerializedData.readString(z);
+        this.user_id = inputSerializedData.readInt64(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1882335561);
+        outputSerializedData.writeString(this.phone_number);
+        outputSerializedData.writeString(this.first_name);
+        outputSerializedData.writeString(this.last_name);
+        outputSerializedData.writeString(this.vcard);
+        outputSerializedData.writeInt64(this.user_id);
     }
 }

@@ -24,9 +24,9 @@ public final class c extends AnimatorListenerAdapter {
                 lVar.y0[1].a();
                 lVar.y0[1].setVisibility(8);
                 lVar.T0.Q(lVar.y0[0].b);
-                yje yjeVar = lVar.T0;
+                ate ateVar = lVar.T0;
                 k[] kVarArr = lVar.y0;
-                yjeVar.z0 = kVarArr[0].d;
+                ateVar.z0 = kVarArr[0].d;
                 kVarArr[z ? 1 : 0].setBackgroundDrawable(null);
                 lVar.y0[z ? 1 : 0].setLayerType(0, null);
                 lVar.z0 = null;
@@ -45,30 +45,30 @@ public final class c extends AnimatorListenerAdapter {
                         lVar2.l0.i();
                         lVar2.e1.a(lVar2.y0[0].getBackgroundColor(), true);
                         lVar2.f1.a(lVar2.y0[1].getBackgroundColor(), true);
-                        ay ayVar = lVar2.O;
-                        if (ayVar != null) {
-                            ayVar.z();
+                        wx wxVar = lVar2.O;
+                        if (wxVar != null) {
+                            wxVar.z();
                         }
-                        obj2 = sh4.n(1, lVar2.h0);
+                        obj2 = of4.o(1, lVar2.h0);
                         lVar2.T0.Q(lVar2.y0[0].b);
-                        yje yjeVar2 = lVar2.T0;
-                        yjeVar2.z0 = lVar2.y0[0].d;
-                        yjeVar2.e(true);
+                        ate ateVar2 = lVar2.T0;
+                        ateVar2.z0 = lVar2.y0[0].d;
+                        ateVar2.e(true);
                         lVar2.g0(false);
                         lVar2.d0();
                     }
                     lVar2.y0[1].a();
                     lVar2.y0[1].setVisibility(8);
-                    if (obj2 instanceof ix) {
-                        ((ix) obj2).a();
+                    if (obj2 instanceof ex) {
+                        ((ex) obj2).a();
                     }
-                    if (obj2 instanceof d5d) {
-                        fzf.o((d5d) obj2);
+                    if (obj2 instanceof tcd) {
+                        x6g.o((tcd) obj2);
                     }
                 } else if (!z) {
-                    ay ayVar2 = lVar2.O;
-                    if (ayVar2 != null) {
-                        ayVar2.release();
+                    wx wxVar2 = lVar2.O;
+                    if (wxVar2 != null) {
+                        wxVar2.release();
                         lVar2.p();
                     } else {
                         lVar2.S();

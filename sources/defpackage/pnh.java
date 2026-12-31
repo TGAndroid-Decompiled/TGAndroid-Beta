@@ -1,10 +1,14 @@
 package defpackage;
-public final class pnh extends h5g {
-    public final whh b;
 
-    public pnh(whh whhVar) {
-        super((byte) 5, false);
-        this.b = whhVar;
-        attachInterface(this, "com.google.android.gms.clearcut.internal.IClearcutLoggerCallbacks");
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+public abstract class pnh {
+    public static List a(List list) {
+        if (list == null) {
+            return Collections.EMPTY_LIST;
+        }
+        return DesugarCollections.unmodifiableList(new ArrayList(list));
     }
 }

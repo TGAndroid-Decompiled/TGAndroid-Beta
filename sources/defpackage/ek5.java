@@ -1,501 +1,279 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.Toast;
+import android.net.Uri;
+import android.os.SystemClock;
+import android.util.Pair;
+import j$.util.DesugarCollections;
+import j$.util.Objects;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class ek5 extends e implements ax7 {
-    public int H;
-    public int I;
-    public int J;
-    public int K;
-    public int L;
-    public int M;
-    public int N;
-    public int O;
-    public nva P;
-    public boolean Q;
-    public final boolean R;
-    public bk5 S;
-    public FrameLayout a;
-    public scb b;
-    public lp4 c;
-    public ch9 d;
-    public ck5 e;
-    public dk5 f;
-    public xb6 h;
-    public int n;
-    public TLRPC.TL_messages_stickerSet r;
-    public boolean s;
-    public dxb w;
-    public final long x;
-    public int y;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+public final class ek5 {
+    public final kc3 a;
+    public final t73 b;
+    public final t73 c;
+    public final m59 d;
+    public final bl5[] e;
+    public final qq4[] f;
+    public final oc3 g;
+    public final fk5 h;
+    public final i8f i;
+    public final List j;
+    public final sl8 l;
+    public boolean m;
+    public dj0 o;
+    public Uri p;
+    public Uri q;
+    public boolean r;
+    public r84 s;
+    public final ej4 k = new ej4((byte) 3);
+    public byte[] n = pjf.b;
+    public long t = -9223372036854775807L;
 
-    public ek5(long j, int i) {
-        super(null);
-        this.n = -1;
-        this.x = j;
-        this.R = true;
-    }
-
-    public static int i0(ek5 ek5Var) {
-        return ek5Var.currentAccount;
-    }
-
-    public static int j0(ek5 ek5Var) {
-        return ek5Var.currentAccount;
-    }
-
-    @Override
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(yle.Di));
-        hashSet.add(Integer.valueOf(yle.Ei));
-        hashSet.add(Integer.valueOf(yle.t6));
-        hashSet.add(Integer.valueOf(yle.A6));
-        hashSet.add(Integer.valueOf(yle.V6));
-        hashSet.add(Integer.valueOf(yle.C6));
-        hashSet.add(Integer.valueOf(yle.D6));
-        hashSet.add(Integer.valueOf(yle.v6));
-        hashSet.add(Integer.valueOf(yle.X6));
-        hashSet.add(Integer.valueOf(yle.c6));
-        hashSet.add(Integer.valueOf(yle.n8));
-        hashSet.add(Integer.valueOf(yle.u8));
-        hashSet.add(Integer.valueOf(yle.p8));
-        hashSet.add(Integer.valueOf(yle.m8));
-    }
-
-    @Override
-    public final View createView(Context context) {
-        int i;
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(2131231249);
-        gva gvaVar = this.simpleActionBar;
-        if (this.R) {
-            i = 2131749085;
-        } else {
-            i = 2131749039;
+    public ek5(kc3 kc3Var, oc3 oc3Var, bl5[] bl5VarArr, qq4[] qq4VarArr, tq9 tq9Var, l9f l9fVar, m59 m59Var, List list, sl8 sl8Var) {
+        this.a = kc3Var;
+        this.g = oc3Var;
+        this.h = oc3Var.y;
+        this.e = bl5VarArr;
+        this.f = qq4VarArr;
+        this.d = m59Var;
+        this.j = list;
+        this.l = sl8Var;
+        r73 r73Var = (r73) tq9Var.b;
+        t73 createDataSource = r73Var.createDataSource();
+        this.b = createDataSource;
+        if (l9fVar != null) {
+            createDataSource.addTransferListener(l9fVar);
         }
-        gvaVar.setTitle(fj6.M0(i, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new gi2(this, (byte) 27));
-        nva a = this.simpleActionBar.E().a(0, 2131232517);
-        this.P = a;
-        a.O();
-        a.H0 = new s30(this, (byte) 12);
-        this.P.setSearchFieldHint(fj6.M0(2131745365, null));
-        this.e = new ck5(this, context);
-        this.f = new dk5(this, context);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        ch9 ch9Var = new ch9(context, null);
-        this.d = ch9Var;
-        ch9Var.z1();
-        this.d.setSectionsDrawBackground(true);
-        re3 re3Var = new re3();
-        re3Var.n(200L);
-        re3Var.m = true;
-        this.d.setItemAnimator(re3Var);
-        xb6 xb6Var = new xb6();
-        this.h = xb6Var;
-        xb6Var.i1(1);
-        this.d.setLayoutManager(this.h);
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        this.a = frameLayout2;
-        ane.h(yle.X5, null, frameLayout2);
-        lp4 lp4Var = new lp4(context, getResourceProvider());
-        this.c = lp4Var;
-        lp4Var.setViewType(19);
-        this.c.setIsSingleCell(true);
-        this.c.setItemsCount((int) Math.ceil(nm.q.y / nm.O(58.0f)));
-        this.a.addView(this.c, euh.c(-1.0f, -1));
-        scb scbVar = new scb(context, this.c, 1, null);
-        this.b = scbVar;
-        cc7.b(scbVar);
-        this.a.addView(this.b);
-        this.a.setVisibility(8);
-        this.d.setEmptyView(this.a);
-        frameLayout.addView(this.d, euh.c(-1.0f, -1));
-        frameLayout.addView(this.a);
-        this.d.setAdapter(this.e);
-        this.d.setOnItemClickListener(new el4(this, (byte) 6));
-        this.d.setOnScrollListener(new fq2(this, (byte) 22));
-        return this.fragmentView;
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ex7.z0) {
-            if (((Integer) objArr[0]).intValue() == m0()) {
-                t0(true);
-            }
-        } else if (i == ex7.V) {
-            dxb dxbVar = (dxb) objArr[0];
-            if (dxbVar.id == this.x) {
-                if (this.w == null && l0(dxbVar) != null) {
-                    this.r = zz6.e0(this.currentAccount).b0(l0(dxbVar));
-                }
-                this.w = dxbVar;
-                t0(true);
-            }
-        } else if (i == ex7.D0) {
-            long longValue = ((Long) objArr[0]).longValue();
-            if (l0(this.w) != null && l0(this.w).id == longValue) {
-                t0(true);
+        this.c = r73Var.createDataSource();
+        this.i = new i8f("", qq4VarArr);
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; i < bl5VarArr.length; i++) {
+            if ((qq4VarArr[i].f & 16384) == 0) {
+                arrayList.add(Integer.valueOf(i));
             }
         }
+        i8f i8fVar = this.i;
+        int[] f = h1i.f(arrayList);
+        ?? pi0Var = new pi0(0, i8fVar, f);
+        pi0Var.h = pi0Var.e(i8fVar.d[f[0]]);
+        this.s = pi0Var;
     }
 
-    @Override
-    public final ch9 getListViewForSimpleGlass() {
-        return this.d;
-    }
-
-    @Override
-    public final ArrayList getThemeDescriptions() {
-        return new ArrayList();
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    public final TLRPC.StickerSet l0(dxb dxbVar) {
-        if (dxbVar == null) {
+    public static dk5 f(qk5 qk5Var, long j, int i) {
+        long j2 = qk5Var.k;
+        vr5 vr5Var = qk5Var.s;
+        int i2 = (int) (j - j2);
+        vr5 vr5Var2 = qk5Var.r;
+        if (i2 == vr5Var2.size()) {
+            if (i == -1) {
+                i = 0;
+            }
+            if (i < vr5Var.size()) {
+                return new dk5((ok5) vr5Var.get(i), j, i);
+            }
             return null;
         }
-        if (this.R) {
-            return dxbVar.emojiset;
+        nk5 nk5Var = (nk5) vr5Var2.get(i2);
+        if (i == -1) {
+            return new dk5(nk5Var, j, -1);
         }
-        return dxbVar.stickerset;
+        if (i < nk5Var.y.size()) {
+            return new dk5((ok5) nk5Var.y.get(i), j, i);
+        }
+        int i3 = i2 + 1;
+        if (i3 < vr5Var2.size()) {
+            return new dk5((ok5) vr5Var2.get(i3), j + 1, -1);
+        }
+        if (!vr5Var.isEmpty()) {
+            return new dk5((ok5) vr5Var.get(0), j + 1, 0);
+        }
+        return null;
     }
 
-    public final int m0() {
-        if (this.R) {
-            return 5;
+    public final rd6 a(Uri uri) {
+        bl5 bl5Var;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        oc3 oc3Var = this.g;
+        nc3 nc3Var = (nc3) oc3Var.d.get(uri);
+        if (nc3Var != null) {
+            bl5Var = nc3Var.a;
+        } else {
+            bl5Var = null;
         }
-        return 0;
-    }
-
-    public final void n0(int i, View view) {
-        if (getParentActivity() != null) {
-            if (this.Q) {
-                if (i > this.f.d.size()) {
-                    boolean a = ((kdb) view).a();
-                    dk5 dk5Var = this.f;
-                    p0((TLRPC.TL_messages_stickerSet) dk5Var.e.get((i - dk5Var.d.size()) - 1), a, false);
-                    return;
-                } else if (i != this.f.d.size()) {
-                    p0((TLRPC.TL_messages_stickerSet) this.f.d.get(i), ((kdb) view).a(), true);
-                    return;
-                } else {
-                    return;
-                }
-            }
-            if (i >= this.I && i < this.J) {
-                p0((TLRPC.TL_messages_stickerSet) zz6.e0(this.currentAccount).u0(m0()).get(i - this.I), ((kdb) view).a(), false);
-            }
-            if (i == this.N) {
-                p0(this.r, true, false);
+        bl5Var.getClass();
+        HashMap hashMap = bl5Var.b;
+        int size = hashMap.size();
+        vgf n = hs5.q(hashMap.values()).n();
+        boolean z = false;
+        int i = 0;
+        while (n.hasNext()) {
+            if (oc3Var.e(elapsedRealtime, (Uri) n.next())) {
+                i++;
             }
         }
+        int length = this.s.length();
+        fk5 fk5Var = this.h;
+        if (fk5Var != null && fk5Var.k) {
+            z = true;
+        }
+        boolean z2 = z;
+        return new rd6(z2, size, i, length, d(elapsedRealtime, z2));
     }
 
-    public final void o0(TLRPC.TL_error tL_error) {
-        if (tL_error == null) {
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = this.r;
-            boolean z = this.R;
-            if (tL_messages_stickerSet == null) {
-                dxb dxbVar = this.w;
-                if (z) {
-                    dxbVar.emojiset = null;
-                } else {
-                    dxbVar.stickerset = null;
-                }
+    public final lq6[] b(gk5 gk5Var, long j) {
+        int a;
+        boolean z;
+        List list;
+        ek5 ek5Var = this;
+        gk5 gk5Var2 = gk5Var;
+        if (gk5Var2 == null) {
+            a = -1;
+        } else {
+            a = ek5Var.i.a(gk5Var2.d);
+        }
+        int length = ek5Var.s.length();
+        lq6[] lq6VarArr = new lq6[length];
+        boolean z2 = false;
+        int i = 0;
+        while (i < length) {
+            int j2 = ek5Var.s.j(i);
+            Uri b = ek5Var.e[j2].b();
+            oc3 oc3Var = ek5Var.g;
+            if (!oc3Var.g(b)) {
+                lq6VarArr[i] = lq6.z;
             } else {
-                TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
-                dxb dxbVar2 = this.w;
-                if (z) {
-                    dxbVar2.emojiset = stickerSet;
+                qk5 b2 = oc3Var.b(b, z2);
+                b2.getClass();
+                long j3 = b2.h - oc3Var.P;
+                if (j2 != a) {
+                    z = true;
                 } else {
-                    dxbVar2.stickerset = stickerSet;
+                    z = z2;
                 }
-                zz6 e0 = zz6.e0(this.currentAccount);
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = this.r;
-                e0.Q.k(tL_messages_stickerSet2.set.id, tL_messages_stickerSet2);
-            }
-            u0();
-            dxb dxbVar3 = this.w;
-            if (z) {
-                TLRPC.StickerSet stickerSet2 = dxbVar3.emojiset;
-                int i = dxbVar3.flags2;
-                if (stickerSet2 != null) {
-                    dxbVar3.flags2 = i | 1024;
-                } else {
-                    dxbVar3.flags2 = i & (-1025);
-                }
-            } else {
-                TLRPC.StickerSet stickerSet3 = dxbVar3.stickerset;
-                int i2 = dxbVar3.flags;
-                if (stickerSet3 == null) {
-                    dxbVar3.flags = i2 | 256;
-                } else {
-                    dxbVar3.flags = i2 & (-257);
-                }
-            }
-            cn7.c0(this.currentAccount).U1(this.w, false);
-            ex7.f(this.currentAccount).k(ex7.V, this.w, 0, Boolean.TRUE, Boolean.FALSE);
-            ex7.f(this.currentAccount).k(ex7.w3, Long.valueOf(this.w.id), Boolean.valueOf(z));
-            finishFragment();
-        } else if (getParentActivity() != null) {
-            Activity parentActivity = getParentActivity();
-            Toast.makeText(parentActivity, fj6.M0(2131751028, null) + "\n" + tL_error.text, 0).show();
-        }
-    }
-
-    @Override
-    public final boolean onFragmentCreate() {
-        super.onFragmentCreate();
-        zz6.e0(this.currentAccount).E(m0());
-        ex7.f(this.currentAccount).b(this, ex7.z0);
-        ex7.f(this.currentAccount).b(this, ex7.V);
-        ex7.f(this.currentAccount).b(this, ex7.D0);
-        t0(true);
-        return true;
-    }
-
-    @Override
-    public final void onFragmentDestroy() {
-        dxb dxbVar;
-        TLMethod<?> tLMethod;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet;
-        super.onFragmentDestroy();
-        ex7.f(this.currentAccount).n(this, ex7.z0);
-        ex7.f(this.currentAccount).n(this, ex7.V);
-        ex7.f(this.currentAccount).n(this, ex7.D0);
-        if ((this.r != null || this.s) && (dxbVar = this.w) != null) {
-            if (l0(dxbVar) == null || (tL_messages_stickerSet = this.r) == null || tL_messages_stickerSet.set.id != l0(this.w).id) {
-                if (l0(this.w) != null || this.r != null) {
-                    boolean z = this.R;
-                    long j = this.x;
-                    if (z) {
-                        ?? tLMethod2 = new TLMethod();
-                        tLMethod2.channel = mk7.w1(this.currentAccount).j1(j);
-                        if (this.s) {
-                            tLMethod2.stickerset = new TLObject();
-                            tLMethod = tLMethod2;
-                        } else {
-                            ?? tLObject = new TLObject();
-                            tLMethod2.stickerset = tLObject;
-                            TLRPC.StickerSet stickerSet = this.r.set;
-                            tLObject.id = stickerSet.id;
-                            tLObject.access_hash = stickerSet.access_hash;
-                            tLMethod = tLMethod2;
+                Pair e = ek5Var.e(gk5Var2, z, b2, j3, j);
+                long longValue = ((Long) e.first).longValue();
+                int intValue = ((Integer) e.second).intValue();
+                long j4 = b2.k;
+                vr5 vr5Var = b2.s;
+                vr5 vr5Var2 = b2.r;
+                int i2 = (int) (longValue - j4);
+                if (i2 >= 0 && vr5Var2.size() >= i2) {
+                    ArrayList arrayList = new ArrayList();
+                    if (i2 < vr5Var2.size()) {
+                        if (intValue != -1) {
+                            nk5 nk5Var = (nk5) vr5Var2.get(i2);
+                            if (intValue == 0) {
+                                arrayList.add(nk5Var);
+                            } else if (intValue < nk5Var.y.size()) {
+                                vr5 vr5Var3 = nk5Var.y;
+                                arrayList.addAll(vr5Var3.subList(intValue, vr5Var3.size()));
+                            }
+                            i2++;
                         }
-                    } else {
-                        ?? tLMethod3 = new TLMethod();
-                        tLMethod3.channel = mk7.w1(this.currentAccount).j1(j);
-                        if (this.s) {
-                            tLMethod3.stickerset = new TLObject();
-                            tLMethod = tLMethod3;
-                        } else {
-                            SharedPreferences.Editor edit = mk7.w1(this.currentAccount).e4.edit();
-                            edit.remove("group_hide_stickers_" + this.w.id).apply();
-                            ?? tLObject2 = new TLObject();
-                            tLMethod3.stickerset = tLObject2;
-                            TLRPC.StickerSet stickerSet2 = this.r.set;
-                            tLObject2.id = stickerSet2.id;
-                            tLObject2.access_hash = stickerSet2.access_hash;
-                            tLMethod = tLMethod3;
+                        arrayList.addAll(vr5Var2.subList(i2, vr5Var2.size()));
+                        intValue = 0;
+                    }
+                    if (b2.n != -9223372036854775807L) {
+                        if (intValue == -1) {
+                            intValue = 0;
+                        }
+                        if (intValue < vr5Var.size()) {
+                            arrayList.addAll(vr5Var.subList(intValue, vr5Var.size()));
                         }
                     }
-                    ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLMethod, new yj5(this, (byte) 0));
+                    list = DesugarCollections.unmodifiableList(arrayList);
+                } else {
+                    mp4 mp4Var = vr5.b;
+                    list = wd9.e;
                 }
+                lq6VarArr[i] = new bk5(j3, list);
             }
+            i++;
+            ek5Var = this;
+            gk5Var2 = gk5Var;
+            z2 = false;
         }
+        return lq6VarArr;
     }
 
-    public final void p0(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, boolean z, boolean z2) {
-        oac oacVar;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet2;
-        if (z2) {
-            ?? tLObject = new TLObject();
-            tLObject.short_name = tL_messages_stickerSet.set.short_name;
-            oacVar = tLObject;
-        } else {
-            oacVar = null;
-        }
-        Activity parentActivity = getParentActivity();
-        if (!z2) {
-            tL_messages_stickerSet2 = tL_messages_stickerSet;
-        } else {
-            tL_messages_stickerSet2 = null;
-        }
-        meb mebVar = new meb(parentActivity, this, oacVar, tL_messages_stickerSet2, null, null);
-        mebVar.W1 = new zj5(this, z, tL_messages_stickerSet);
-        mebVar.P0();
-        nm.x1(getParentActivity().getCurrentFocus());
-        mebVar.show();
-    }
-
-    public final void q0(TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
-        int i = this.n;
-        if (tL_messages_stickerSet == null) {
-            if (this.r != null) {
-                eu2.v(null, 2131749020, v41.b0(this), 2131624000, 36);
-            }
-            this.r = null;
-            this.s = true;
-        } else {
-            this.r = tL_messages_stickerSet;
-            this.s = false;
-            eu2.v(null, 2131749020, v41.b0(this), 2131624000, 36);
-        }
-        u0();
-        s0(this.r, false);
+    public final int c(gk5 gk5Var) {
+        vr5 vr5Var;
+        int i = gk5Var.I;
         if (i != -1) {
-            if (!this.Q) {
-                for (int i2 = 0; i2 < this.d.getChildCount(); i2++) {
-                    View childAt = this.d.getChildAt(i2);
-                    if (this.d.W(childAt).b() == this.I + i) {
-                        ((kdb) childAt).b(false, true);
-                        break;
-                    }
+            qk5 b = this.g.b(gk5Var.y, false);
+            b.getClass();
+            vr5 vr5Var2 = b.r;
+            int i2 = (int) (gk5Var.s - b.k);
+            if (i2 >= 0) {
+                if (i2 < vr5Var2.size()) {
+                    vr5Var = ((nk5) vr5Var2.get(i2)).y;
+                } else {
+                    vr5Var = b.s;
                 }
-            }
-            this.e.g(this.I + i);
-        }
-        if (this.n != -1) {
-            if (!this.Q) {
-                for (int i3 = 0; i3 < this.d.getChildCount(); i3++) {
-                    View childAt2 = this.d.getChildAt(i3);
-                    if (this.d.W(childAt2).b() == this.I + this.n) {
-                        ((kdb) childAt2).b(true, true);
-                        return;
+                if (i < vr5Var.size()) {
+                    lk5 lk5Var = (lk5) vr5Var.get(i);
+                    if (lk5Var.y) {
+                        return 0;
                     }
+                    if (Objects.equals(Uri.parse(eei.c(b.a, lk5Var.a)), gk5Var.b.a)) {
+                        return 1;
+                    }
+                    return 2;
                 }
+                return 2;
             }
-            this.e.g(this.I + this.n);
+            return 1;
         }
+        return 1;
     }
 
-    public final void r0(dxb dxbVar) {
-        this.w = dxbVar;
-        if (l0(dxbVar) != null) {
-            this.r = zz6.e0(this.currentAccount).b0(l0(this.w));
-        }
-    }
-
-    public final void s0(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, boolean z) {
-        boolean z2;
-        if (!this.R) {
-            return;
-        }
-        int i = this.N;
-        boolean z3 = true;
-        if (tL_messages_stickerSet != null) {
-            if (i == -1) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            this.r = tL_messages_stickerSet;
-            t0(false);
-            ck5 ck5Var = this.e;
-            int i2 = this.N;
-            if (z2) {
-                ck5Var.i(i2);
-            } else {
-                ck5Var.g(i2);
-            }
+    public final int d(long j, boolean z) {
+        r84 r84Var = this.s;
+        int length = r84Var.length();
+        int i = 0;
+        for (int i2 = 0; i2 < length; i2++) {
+            int j2 = r84Var.j(i2);
+            bl5[] bl5VarArr = this.e;
+            oc3 oc3Var = this.g;
             if (z) {
-                this.e.g(this.M);
-            }
-            bk5 bk5Var = this.S;
-            bk5Var.b = true;
-            bk5Var.invalidate();
-            return;
-        }
-        if (i <= 0) {
-            z3 = false;
-        }
-        this.r = null;
-        if (z3) {
-            this.e.s(i);
-            if (z) {
-                this.e.g(this.M);
+                if (!r84Var.a(i2, j) && !oc3Var.e(j, bl5VarArr[j2].b())) {
+                }
+                i++;
+            } else {
+                if (!r84Var.a(i2, j) && !oc3Var.f(bl5VarArr[j2], j)) {
+                }
+                i++;
             }
         }
-        t0(false);
-        bk5 bk5Var2 = this.S;
-        bk5Var2.b = false;
-        bk5Var2.invalidate();
+        return i;
     }
 
-    public final void t0(boolean z) {
-        ck5 ck5Var;
-        this.L = -1;
-        this.M = -1;
-        this.N = -1;
-        this.O = -1;
-        this.K = 0;
-        if (this.R) {
-            this.L = 0;
-            int i = 2;
-            this.K = 2;
-            this.M = 1;
-            if (this.r != null) {
-                this.K = 3;
-                this.N = 2;
-                i = 3;
-            }
-            this.K = i + 1;
-            this.O = i;
+    public final android.util.Pair e(defpackage.gk5 r17, boolean r18, defpackage.qk5 r19, long r20, long r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ek5.e(gk5, boolean, qk5, long, long):android.util.Pair");
+    }
+
+    public final ak5 g(Uri uri, int i, boolean z) {
+        eu4 eu4Var = (eu4) this.k.b;
+        if (uri == null) {
+            return null;
         }
-        ArrayList u0 = zz6.e0(this.currentAccount).u0(m0());
-        if (!u0.isEmpty()) {
-            int i2 = this.K;
-            int i3 = i2 + 1;
-            this.K = i3;
-            this.H = i2;
-            this.I = i3;
-            this.J = u0.size() + i3;
-            this.K = u0.size() + this.K;
-        } else {
-            this.H = -1;
-            this.I = -1;
-            this.J = -1;
+        byte[] bArr = (byte[]) eu4Var.remove(uri);
+        if (bArr != null) {
+            byte[] bArr2 = (byte[]) eu4Var.put(uri, bArr);
+            return null;
         }
-        int i4 = this.K;
-        this.K = i4 + 1;
-        this.y = i4;
-        u0();
-        if (z && (ck5Var = this.e) != null) {
-            ck5Var.f();
+        z73 z73Var = new z73(uri, 1, null, Collections.EMPTY_MAP, 0L, -1L, null, 1);
+        qq4 qq4Var = this.f[i];
+        int o = this.s.o();
+        Object r = this.s.r();
+        byte[] bArr3 = this.n;
+        ?? ai2Var = new ai2(this.c, z73Var, 3, qq4Var, o, r, -9223372036854775807L, -9223372036854775807L, null);
+        if (bArr3 == null) {
+            bArr3 = pjf.b;
         }
-    }
-
-    public final void u0() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ek5.u0():void");
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
-    }
-
-    public ek5(long j) {
-        super(null);
-        this.n = -1;
-        this.x = j;
+        ai2Var.s = bArr3;
+        return ai2Var;
     }
 }

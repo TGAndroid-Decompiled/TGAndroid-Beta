@@ -1,53 +1,351 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.view.ViewConfiguration;
-import android.widget.FrameLayout;
-public final class zlf extends FrameLayout {
-    public static final int h = 0;
-    public final float a;
-    public float b;
+import android.graphics.Matrix;
+import android.text.TextUtils;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.AbstractSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.RLottieNative;
+public final class zlf {
+    public boolean A;
+    public TLRPC.Document B;
+    public Object C;
+    public RLottieNative D;
+    public float E;
+    public float F;
+    public Bitmap G;
+    public Matrix H;
+    public View I;
+    public Canvas J;
+    public tn K;
+    public boolean L;
+    public Canvas M;
+    public r9c N;
+    public mfc O;
+    public a6g P;
+    public float Q;
+    public long R;
+    public long S;
+    public long T;
+    public long U;
+    public long V;
+    public long W;
+    public int[] X;
+    public int Y;
+    public int Z;
+    public byte a;
+    public r96 a0;
+    public byte b;
     public float c;
     public float d;
     public float e;
-    public final amf f;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public String j;
+    public ArrayList k;
+    public int l;
+    public int m;
+    public y18 n;
+    public String o;
+    public int p;
+    public int q;
+    public int r;
+    public float s;
+    public String t;
+    public wr6 u;
+    public float v;
+    public float w;
+    public float x;
+    public float y;
+    public float z;
 
-    public zlf(amf amfVar, Context context) {
-        super(context);
-        this.f = amfVar;
-        this.a = ViewConfiguration.get(context).getScaledTouchSlop();
-        setOutlineProvider(new hk((byte) 25));
-        setClipToOutline(true);
+    public zlf(AbstractSerializedData abstractSerializedData, boolean z, boolean z2) {
+        y18 y18Var;
+        int readInt32;
+        this.j = "";
+        this.k = new ArrayList();
+        this.t = "";
+        this.v = 1.0f;
+        this.a = abstractSerializedData.readByte(z2);
+        this.b = abstractSerializedData.readByte(z2);
+        this.c = abstractSerializedData.readFloat(z2);
+        this.d = abstractSerializedData.readFloat(z2);
+        this.e = abstractSerializedData.readFloat(z2);
+        this.f = abstractSerializedData.readFloat(z2);
+        this.g = abstractSerializedData.readFloat(z2);
+        this.j = abstractSerializedData.readString(z2);
+        int readInt322 = abstractSerializedData.readInt32(z2);
+        for (int i = 0; i < readInt322; i++) {
+            TLObject tLObject = new TLObject();
+            abstractSerializedData.readInt32(z2);
+            tLObject.readParams(abstractSerializedData, z2);
+            this.k.add(tLObject);
+        }
+        this.l = abstractSerializedData.readInt32(z2);
+        this.m = abstractSerializedData.readInt32(z2);
+        this.q = abstractSerializedData.readInt32(z2);
+        this.r = abstractSerializedData.readInt32(z2);
+        this.p = abstractSerializedData.readInt32(z2);
+        String readString = abstractSerializedData.readString(z2);
+        this.o = readString;
+        y18 y18Var2 = y18.e;
+        r96 r96Var = null;
+        if (readString != null && !TextUtils.isEmpty(readString)) {
+            List a = y18.a();
+            for (int i2 = 0; i2 < a.size(); i2++) {
+                y18Var = (y18) a.get(i2);
+                if (y18Var != null && TextUtils.equals(readString, y18Var.a)) {
+                    break;
+                }
+            }
+        }
+        y18Var = null;
+        this.n = y18Var;
+        this.v = abstractSerializedData.readFloat(z2);
+        this.w = abstractSerializedData.readFloat(z2);
+        this.x = abstractSerializedData.readFloat(z2);
+        this.y = abstractSerializedData.readFloat(z2);
+        this.z = abstractSerializedData.readFloat(z2);
+        if (z) {
+            int readInt323 = abstractSerializedData.readInt32(z2);
+            if (readInt323 == 1450380236) {
+                this.B = null;
+            } else {
+                this.B = TLRPC.Document.TLdeserialize(abstractSerializedData, readInt323, z2);
+            }
+        }
+        byte b = this.a;
+        if (b == 3) {
+            this.Q = abstractSerializedData.readFloat(z2);
+            this.N = r9c.a(abstractSerializedData, abstractSerializedData.readInt32(z2), z2);
+            this.O = mfc.TLdeserialize(abstractSerializedData, abstractSerializedData.readInt32(z2), z2);
+            if (abstractSerializedData.remaining() > 0 && abstractSerializedData.readInt32(z2) == -559038737) {
+                String readString2 = abstractSerializedData.readString(z2);
+                mfc mfcVar = this.O;
+                if (mfcVar instanceof mgc) {
+                    ((mgc) mfcVar).emoji = readString2;
+                }
+            }
+        } else if (b == 7) {
+            this.Q = abstractSerializedData.readFloat(z2);
+            this.N = r9c.a(abstractSerializedData, abstractSerializedData.readInt32(z2), z2);
+            int readInt324 = abstractSerializedData.readInt32(z2);
+            if (-625858389 != readInt324) {
+                int i3 = r96.j;
+            } else {
+                r96Var = new r96();
+            }
+            this.a0 = (r96) TLObject.TLdeserialize(r96.class, r96Var, abstractSerializedData, readInt324, z2);
+        } else if (b == 4) {
+            this.N = r9c.a(abstractSerializedData, abstractSerializedData.readInt32(z2), z2);
+        } else if (b == 5) {
+            this.R = abstractSerializedData.readInt64(z2);
+            this.S = abstractSerializedData.readInt64(z2);
+            this.T = abstractSerializedData.readInt64(z2);
+            this.U = abstractSerializedData.readInt64(z2);
+        } else if (b != 11 && b != 10) {
+            if (b == 2) {
+                this.t = abstractSerializedData.readString(z2);
+                if (abstractSerializedData.readInt32(z2) == 1151577037) {
+                    wr6 wr6Var = new wr6();
+                    this.u = wr6Var;
+                    wr6Var.readParams(abstractSerializedData, z2);
+                }
+            } else if (b == 8 && abstractSerializedData.readInt32(z2) == 132805945) {
+                ?? tLObject2 = new TLObject();
+                tLObject2.a = abstractSerializedData.readDouble(false);
+                tLObject2.b = abstractSerializedData.readDouble(false);
+                tLObject2.c = abstractSerializedData.readString(false);
+                tLObject2.d = abstractSerializedData.readFloat(false);
+                this.P = tLObject2;
+            }
+        } else {
+            this.V = abstractSerializedData.readInt64(z2);
+            this.W = abstractSerializedData.readInt64(z2);
+            if (this.a == 11 && (readInt32 = abstractSerializedData.readInt32(z2)) > 0 && readInt32 <= 4096) {
+                this.X = new int[readInt32];
+                for (int i4 = 0; i4 < readInt32; i4++) {
+                    this.X[i4] = abstractSerializedData.readInt32(z2);
+                }
+            }
+            this.a = (byte) 11;
+        }
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        amf amfVar = this.f;
-        enf enfVar = amfVar.r;
-        enf enfVar2 = amfVar.s;
-        enfVar.setPivotX(enfVar2.getMeasuredWidth());
-        enfVar.setPivotY(enfVar2.getMeasuredHeight());
-        enfVar.setTranslationX((1.0f / getScaleX()) * (-nm.M(4.0f)) * amfVar.w);
-        enfVar.setTranslationY((1.0f / getScaleY()) * (-nm.M(4.0f)) * amfVar.w);
-        enfVar.setRoundCorners((1.0f / getScaleY()) * nm.M(8.0f) * amfVar.w);
-        enfVar.setScaleX(((1.0f - amfVar.w) * 0.6f) + 0.4f);
-        enfVar.setScaleY(((1.0f - amfVar.w) * 0.6f) + 0.4f);
-        enfVar.setAlpha(Math.min(1.0f, 1.0f - amfVar.w));
-        super.dispatchDraw(canvas);
+    public final zlf a() {
+        zlf zlfVar = new zlf();
+        zlfVar.a = this.a;
+        zlfVar.b = this.b;
+        zlfVar.c = this.c;
+        zlfVar.d = this.d;
+        zlfVar.e = this.e;
+        zlfVar.f = this.f;
+        zlfVar.g = this.g;
+        zlfVar.i = this.i;
+        zlfVar.j = this.j;
+        if (this.k != null) {
+            ArrayList arrayList = new ArrayList();
+            zlfVar.k = arrayList;
+            arrayList.addAll(this.k);
+        }
+        zlfVar.l = this.l;
+        zlfVar.m = this.m;
+        zlfVar.n = this.n;
+        zlfVar.o = this.o;
+        zlfVar.p = this.p;
+        zlfVar.q = this.q;
+        zlfVar.r = this.r;
+        zlfVar.s = this.s;
+        zlfVar.v = this.v;
+        zlfVar.w = this.w;
+        zlfVar.x = this.x;
+        zlfVar.y = this.y;
+        zlfVar.z = this.z;
+        zlfVar.B = this.B;
+        zlfVar.C = this.C;
+        zlfVar.D = this.D;
+        zlfVar.E = this.E;
+        zlfVar.F = this.F;
+        zlfVar.G = this.G;
+        zlfVar.I = this.I;
+        zlfVar.J = this.J;
+        zlfVar.K = this.K;
+        zlfVar.M = this.M;
+        zlfVar.N = this.N;
+        zlfVar.O = this.O;
+        zlfVar.Q = this.Q;
+        zlfVar.Y = this.Y;
+        zlfVar.Z = this.Z;
+        zlfVar.R = this.R;
+        zlfVar.U = this.U;
+        zlfVar.S = this.S;
+        zlfVar.T = this.T;
+        zlfVar.V = this.V;
+        zlfVar.W = this.W;
+        zlfVar.X = this.X;
+        zlfVar.a0 = this.a0;
+        zlfVar.P = this.P;
+        return zlfVar;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.b = nm.M(16.0f);
-        this.c = nm.M(16.0f);
-        this.d = nm.M(60.0f);
-        this.e = nm.M(16.0f);
+    public final void b(AbstractSerializedData abstractSerializedData, boolean z) {
+        String str;
+        int i;
+        abstractSerializedData.writeByte(this.a);
+        abstractSerializedData.writeByte(this.b);
+        abstractSerializedData.writeFloat(this.c);
+        abstractSerializedData.writeFloat(this.d);
+        abstractSerializedData.writeFloat(this.e);
+        abstractSerializedData.writeFloat(this.f);
+        abstractSerializedData.writeFloat(this.g);
+        abstractSerializedData.writeString(this.j);
+        abstractSerializedData.writeInt32(this.k.size());
+        for (int i2 = 0; i2 < this.k.size(); i2++) {
+            ((ylf) this.k.get(i2)).serializeToStream(abstractSerializedData);
+        }
+        abstractSerializedData.writeInt32(this.l);
+        abstractSerializedData.writeInt32(this.m);
+        abstractSerializedData.writeInt32(this.q);
+        abstractSerializedData.writeInt32(this.r);
+        abstractSerializedData.writeInt32(this.p);
+        y18 y18Var = this.n;
+        if (y18Var == null) {
+            str = this.o;
+            if (str == null) {
+                str = "";
+            }
+        } else {
+            str = y18Var.a;
+        }
+        abstractSerializedData.writeString(str);
+        abstractSerializedData.writeFloat(this.v);
+        abstractSerializedData.writeFloat(this.w);
+        abstractSerializedData.writeFloat(this.x);
+        abstractSerializedData.writeFloat(this.y);
+        abstractSerializedData.writeFloat(this.z);
+        if (z) {
+            TLRPC.Document document = this.B;
+            if (document == null) {
+                abstractSerializedData.writeInt32(1450380236);
+            } else {
+                document.serializeToStream(abstractSerializedData);
+            }
+        }
+        byte b = this.a;
+        if (b == 3) {
+            abstractSerializedData.writeFloat(this.Q);
+            this.N.serializeToStream(abstractSerializedData);
+            mfc mfcVar = this.O;
+            if (mfcVar.provider == null) {
+                mfcVar.provider = "";
+            }
+            if (mfcVar.venue_id == null) {
+                mfcVar.venue_id = "";
+            }
+            if (mfcVar.venue_type == null) {
+                mfcVar.venue_type = "";
+            }
+            mfcVar.serializeToStream(abstractSerializedData);
+            mfc mfcVar2 = this.O;
+            if ((mfcVar2 instanceof mgc) && ((mgc) mfcVar2).emoji != null) {
+                abstractSerializedData.writeInt32(-559038737);
+                abstractSerializedData.writeString(((mgc) this.O).emoji);
+                return;
+            }
+            abstractSerializedData.writeInt32(1450380236);
+        } else if (b == 7) {
+            abstractSerializedData.writeFloat(this.Q);
+            this.N.serializeToStream(abstractSerializedData);
+            this.a0.serializeToStream(abstractSerializedData);
+        } else if (b == 4) {
+            this.N.serializeToStream(abstractSerializedData);
+        } else if (b == 5) {
+            abstractSerializedData.writeInt64(this.R);
+            abstractSerializedData.writeInt64(this.S);
+            abstractSerializedData.writeInt64(this.T);
+            abstractSerializedData.writeInt64(this.U);
+        } else if (b == 11) {
+            abstractSerializedData.writeInt64(this.V);
+            abstractSerializedData.writeInt64(this.W);
+            int[] iArr = this.X;
+            if (iArr != null && iArr.length <= 4096) {
+                i = iArr.length;
+            } else {
+                i = 0;
+            }
+            abstractSerializedData.writeInt32(i);
+            for (int i3 = 0; i3 < i; i3++) {
+                abstractSerializedData.writeInt32(this.X[i3]);
+            }
+        } else if (b == 2) {
+            abstractSerializedData.writeString(this.t);
+            wr6 wr6Var = this.u;
+            if (wr6Var != null) {
+                wr6Var.serializeToStream(abstractSerializedData);
+            } else {
+                abstractSerializedData.writeInt32(1450380236);
+            }
+        } else if (b == 8) {
+            if (this.P == null) {
+                abstractSerializedData.writeInt32(-559038737);
+                return;
+            }
+            abstractSerializedData.writeInt32(132805945);
+            this.P.serializeToStream(abstractSerializedData);
+        }
     }
 
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zlf.onTouchEvent(android.view.MotionEvent):boolean");
+    public zlf() {
+        this.j = "";
+        this.k = new ArrayList();
+        this.t = "";
+        this.v = 1.0f;
     }
 }

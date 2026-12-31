@@ -1,64 +1,56 @@
 package defpackage;
+
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
 public abstract class irg {
-    public boolean a(t2 t2Var, k2 k2Var, k2 k2Var2) {
-        synchronized (t2Var) {
-            if (t2Var.b == k2Var) {
-                t2Var.b = k2Var2;
-                return true;
+    public static final Object a = new Object();
+    public static sxf b;
+
+    public static void a(Context context) {
+        if (b == null) {
+            sxf sxfVar = new sxf(context);
+            b = sxfVar;
+            synchronized (sxfVar.a) {
+                sxfVar.g = true;
             }
-            return false;
+        }
+    }
+
+    public static void b(Intent intent) {
+        synchronized (a) {
+            if (b != null && intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false)) {
+                intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
+                b.c();
+            }
+        }
+    }
+
+    public static void c(Context context, hcg hcgVar, Intent intent) {
+        synchronized (a) {
+            a(context);
+            boolean booleanExtra = intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
+            intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", true);
+            if (!booleanExtra) {
+                b.a();
+            }
+            hcgVar.b(intent).addOnCompleteListener(new gpf(intent, (byte) 3));
         }
     }
 
-    public boolean b(t2 t2Var, Object obj, Object obj2) {
-        synchronized (t2Var) {
-            if (t2Var.a == obj) {
-                t2Var.a = obj2;
-                return true;
+    public static ComponentName d(Context context, Intent intent) {
+        synchronized (a) {
+            a(context);
+            boolean booleanExtra = intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
+            intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", true);
+            ComponentName startService = context.startService(intent);
+            if (startService == null) {
+                return null;
             }
-            return false;
-        }
-    }
-
-    public boolean c(t2 t2Var, s2 s2Var, s2 s2Var2) {
-        synchronized (t2Var) {
-            if (t2Var.c == s2Var) {
-                t2Var.c = s2Var2;
-                return true;
+            if (!booleanExtra) {
+                b.a();
             }
-            return false;
+            return startService;
         }
-    }
-
-    public k2 d(t2 t2Var) {
-        k2 k2Var;
-        k2 k2Var2 = k2.d;
-        synchronized (t2Var) {
-            k2Var = t2Var.b;
-            if (k2Var != k2Var2) {
-                t2Var.b = k2Var2;
-            }
-        }
-        return k2Var;
-    }
-
-    public s2 e(t2 t2Var) {
-        s2 s2Var;
-        s2 s2Var2 = s2.c;
-        synchronized (t2Var) {
-            s2Var = t2Var.c;
-            if (s2Var != s2Var2) {
-                t2Var.c = s2Var2;
-            }
-        }
-        return s2Var;
-    }
-
-    public void f(s2 s2Var, s2 s2Var2) {
-        s2Var.b = s2Var2;
-    }
-
-    public void g(s2 s2Var, Thread thread) {
-        s2Var.a = thread;
     }
 }

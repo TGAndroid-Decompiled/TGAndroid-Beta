@@ -1,16 +1,12 @@
 package defpackage;
+public final class r8g {
+    public final v43 a;
+    public final long b;
+    public final long c;
 
-import com.google.android.gms.common.api.Scope;
-public abstract class r8g {
-    public static final sy5 a;
-    public static final mp b;
-
-    static {
-        ?? obj = new Object();
-        sy5 sy5Var = new sy5((byte) 2);
-        a = sy5Var;
-        new Scope(1, "profile");
-        new Scope(1, "email");
-        b = new mp("SignIn.API", sy5Var, obj);
+    public r8g(v43 v43Var, long j, long j2) {
+        this.a = v43Var;
+        this.b = j;
+        this.c = j2;
     }
 }

@@ -1,24 +1,31 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
-public final class fof extends CharacterStyle implements UpdateAppearance {
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+public final class fof implements Runnable {
     public final byte a;
+    public final VideoPlayerHolderBase b;
+    public final float c;
+
+    public fof(VideoPlayerHolderBase videoPlayerHolderBase, float f, byte b) {
+        this.a = b;
+        this.b = videoPlayerHolderBase;
+        this.c = f;
+    }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        float f = this.c;
+        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
+        switch (b) {
             case 0:
-                int alpha = textPaint.getAlpha();
-                textPaint.setColor(iof.S3);
-                textPaint.setAlpha((int) (alpha * 1.0f));
+                videoPlayerHolderBase.lambda$setSpeed$5(f);
+                return;
+            case 1:
+                videoPlayerHolderBase.lambda$play$7(f);
                 return;
             default:
-                int alpha2 = textPaint.getAlpha();
-                textPaint.setColor(vof.e2);
-                textPaint.setAlpha(alpha2 / 2);
-                textPaint.clearShadowLayer();
+                videoPlayerHolderBase.lambda$setVolume$10(f);
                 return;
         }
     }

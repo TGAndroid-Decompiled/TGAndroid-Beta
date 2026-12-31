@@ -1,11 +1,17 @@
 package defpackage;
+public final class rsg implements lw7 {
+    public static final rsg a = new Object();
 
-import com.google.android.gms.common.api.Status;
-public abstract class rsg {
-    public static np a(Status status) {
-        if (status.c != null) {
-            return new np(status);
+    static {
+        emg.o(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, new tkg(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
         }
-        return new np(status);
+        throw new ClassCastException();
     }
 }

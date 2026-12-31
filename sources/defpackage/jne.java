@@ -1,32 +1,42 @@
 package defpackage;
-public final class jne implements ubf {
-    public final byte a;
-    public final ooe b;
 
-    public jne(ooe ooeVar, byte b) {
-        this.a = b;
-        this.b = ooeVar;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class jne extends TLMethod {
+    public NativeByteBuffer bytes;
+    public long file_id;
+    public int file_part;
+    public int file_total_parts;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        ooe ooeVar = this.b;
-        switch (b) {
-            case 0:
-                ooeVar.s1 = ((Float) obj).floatValue();
-                ooeVar.C0.invalidate();
-                ooeVar.f1();
-                return;
-            case 1:
-                ooeVar.a2 = (ujd) obj;
-                ooeVar.Z1 = true;
-                ooeVar.v1(true);
-                ooeVar.Y1 = false;
-                return;
-            default:
-                ooeVar.g1((ki1) obj);
-                return;
+    public final void freeResources() {
+        NativeByteBuffer nativeByteBuffer;
+        if (!this.disableFree && (nativeByteBuffer = this.bytes) != null) {
+            nativeByteBuffer.reuse();
+            this.bytes = null;
         }
+    }
+
+    @Override
+    public final String getName() {
+        return "upload.saveBigFilePart";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-562337987);
+        outputSerializedData.writeInt64(this.file_id);
+        outputSerializedData.writeInt32(this.file_part);
+        outputSerializedData.writeInt32(this.file_total_parts);
+        outputSerializedData.writeByteBuffer(this.bytes);
     }
 }

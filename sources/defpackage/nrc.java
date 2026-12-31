@@ -1,14 +1,6 @@
 package defpackage;
 
-import org.telegram.tgnet.OutputSerializedData;
-public final class nrc extends hrc {
-    @Override
-    public final String getName() {
-        return "shareThemeDefault";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1783830449);
-    }
+import org.telegram.tgnet.TLObject;
+public abstract class nrc extends TLObject {
+    public static final int a = 0;
 }

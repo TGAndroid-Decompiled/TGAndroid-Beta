@@ -1,83 +1,61 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class dm3 extends AnimatorListenerAdapter {
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.TextView;
+import android.widget.ViewSwitcher;
+import org.telegram.ui.PhotoViewer;
+public final class dm3 implements ViewSwitcher.ViewFactory {
     public final byte a;
-    public final float b;
-    public final an3 c;
+    public final Object b;
 
-    public dm3(an3 an3Var, float f, byte b) {
+    public dm3(Object obj, byte b) {
         this.a = b;
-        this.c = an3Var;
-        this.b = f;
+        this.b = obj;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final View makeView() {
+        int i;
         byte b = this.a;
-        float f = this.b;
-        int i = 81;
-        int i2 = 0;
-        an3 an3Var = this.c;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                super.onAnimationEnd(animator);
-                an3Var.A3 = null;
-                an3Var.S = false;
-                an3Var.U = true;
-                an3Var.V = true;
-                an3Var.fragmentView.invalidate();
-                if (!an3Var.O) {
-                    i = 0;
+                TextView textView = new TextView((Context) obj);
+                bwe.X(textView, ave.a9, null);
+                textView.setTextSize(1, 14.0f);
+                textView.setGravity(17);
+                textView.setLineSpacing(pm.M(2.0f), 1.0f);
+                return textView;
+            case 1:
+                TextView textView2 = new TextView((Context) obj);
+                textView2.setPadding(pm.M(16.0f), pm.M(12.0f), pm.M(16.0f), pm.M(12.0f));
+                textView2.setTextSize(1, 16.0f);
+                bwe.X(textView2, ave.A6, null);
+                bwe.D(textView2, ave.B6, null);
+                textView2.setMaxLines(1);
+                textView2.setSingleLine(true);
+                textView2.setEllipsize(TextUtils.TruncateAt.END);
+                if (rf6.a0) {
+                    i = 5;
+                } else {
+                    i = 3;
                 }
-                an3Var.D3 = -(nm.M(i + 48) - f);
-                an3Var.i0[0].setTranslationY(0.0f);
-                while (true) {
-                    zm3[] zm3VarArr = an3Var.i0;
-                    if (i2 < zm3VarArr.length) {
-                        zm3 zm3Var = zm3VarArr[i2];
-                        if (zm3Var != null) {
-                            zm3Var.a.requestLayout();
-                        }
-                        i2++;
-                    } else {
-                        an3Var.fragmentView.requestLayout();
-                        nm3 nm3Var = an3Var.b0;
-                        if (nm3Var != null && an3Var.b.f) {
-                            nm3Var.r.requestFocus();
-                            nm.J3(an3Var.b0.r);
-                            return;
-                        }
-                        return;
-                    }
-                }
-                break;
+                textView2.setGravity(i | 1);
+                return textView2;
+            case 2:
+                TextView textView3 = new TextView((Context) obj);
+                bwe.X(textView3, ave.x6, null);
+                textView3.setGravity(1);
+                textView3.setLineSpacing(pm.M(2.0f), 1.0f);
+                textView3.setTextSize(1, 15.0f);
+                return textView3;
             default:
-                super.onAnimationEnd(animator);
-                an3Var.A3 = null;
-                an3Var.T = 0;
-                an3Var.S = true;
-                if (!an3Var.O) {
-                    i = 0;
-                }
-                an3Var.D3 = nm.M(i + 48) - f;
-                an3Var.i0[0].setTranslationY(0.0f);
-                int i3 = 0;
-                while (true) {
-                    zm3[] zm3VarArr2 = an3Var.i0;
-                    if (i3 < zm3VarArr2.length) {
-                        zm3 zm3Var2 = zm3VarArr2[i3];
-                        if (zm3Var2 != null) {
-                            zm3Var2.a.requestLayout();
-                        }
-                        i3++;
-                    } else {
-                        an3Var.I0.l(false, 1.0f);
-                        an3Var.fragmentView.requestLayout();
-                        return;
-                    }
-                }
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                Drawable[] drawableArr = PhotoViewer.m9;
+                return new ci8(photoViewer.I, photoViewer.X1, photoViewer.U, new sf8(photoViewer, (byte) 1), new ml6(photoViewer, (byte) 1));
         }
     }
 }

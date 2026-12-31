@@ -1,53 +1,74 @@
 package defpackage;
+public final class oq7 {
+    public float a;
+    public float b;
+    public ata c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public final rq7 g;
 
-import androidx.datastore.core.NativeSharedCounter;
-public final class oq7 extends lqb implements lx4 {
-    public final byte a;
-    public final sq7 b;
-
-    public oq7(sq7 sq7Var, wy2 wy2Var, byte b) {
-        super(2, wy2Var);
-        this.a = b;
-        this.b = sq7Var;
+    public oq7(rq7 rq7Var, float f, float f2) {
+        this.g = rq7Var;
+        this.a = f;
+        this.b = f2;
     }
 
-    @Override
-    public final wy2 create(Object obj, wy2 wy2Var) {
-        byte b = this.a;
-        sq7 sq7Var = this.b;
-        switch (b) {
-            case 0:
-                return new oq7(sq7Var, wy2Var, (byte) 0);
-            default:
-                return new oq7(sq7Var, wy2Var, (byte) 1);
+    public final void a(float f) {
+        float f2;
+        boolean z = false;
+        this.f = false;
+        this.b = f;
+        if (this.c == null) {
+            ata ataVar = new ata(new dn4(this.a));
+            this.c = ataVar;
+            ataVar.m = vp1.k(f, 460.0f, 1.0f);
+            this.c.f(0.001f);
+            this.c.b(new e30(this, (byte) 7));
+            this.c.a(new nx0(this, (byte) 6));
         }
+        ata ataVar2 = this.c;
+        if (!ataVar2.f) {
+            float f3 = this.a;
+            if (f3 == f) {
+                return;
+            }
+            ataVar2.b = f3;
+            ataVar2.c = true;
+        }
+        if (f > this.a) {
+            z = true;
+        }
+        this.d = z;
+        if (z) {
+            f2 = f + 0.004f;
+        } else {
+            f2 = f - 0.004f;
+        }
+        ataVar2.c(f2);
     }
 
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        a8f a8fVar = a8f.a;
-        rz2 rz2Var = (rz2) obj;
-        wy2 wy2Var = (wy2) obj2;
-        switch (b) {
-            case 0:
-                return ((oq7) create(rz2Var, wy2Var)).invokeSuspend(a8fVar);
-            default:
-                return ((oq7) create(rz2Var, wy2Var)).invokeSuspend(a8fVar);
+    public final boolean b() {
+        if (!this.f) {
+            ata ataVar = this.c;
+            if (ataVar == null || !ataVar.f) {
+                return false;
+            }
+            return true;
         }
+        return true;
     }
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        NativeSharedCounter nativeSharedCounter = bpa.b;
-        sq7 sq7Var = this.b;
-        wzh.b(obj);
-        switch (b) {
-            case 0:
-                return new Integer(nativeSharedCounter.nativeGetCounterValue(((bpa) sq7Var.i.getValue()).a));
-            default:
-                return new Integer(nativeSharedCounter.nativeIncrementAndGetCounterValue(((bpa) sq7Var.i.getValue()).a));
+    public final void c(float f) {
+        this.f = true;
+        ata ataVar = this.c;
+        if (ataVar != null && ataVar.f) {
+            ataVar.d();
         }
+        if (this.a == f) {
+            return;
+        }
+        this.a = f;
+        this.g.D1();
     }
 }

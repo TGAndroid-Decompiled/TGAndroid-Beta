@@ -1,57 +1,60 @@
 package defpackage;
-
-import java.util.logging.Level;
-import java.util.logging.Logger;
 public abstract class qdi {
-    public static String a(String str, Object... objArr) {
-        int length;
-        int length2;
-        int indexOf;
-        String j;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i2 >= length) {
-                break;
-            }
-            Object obj = objArr[i2];
-            if (obj == null) {
-                j = "null";
-            } else {
-                try {
-                    j = obj.toString();
-                } catch (Exception e) {
-                    String o = zt6.o(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
-                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(o), (Throwable) e);
-                    j = h50.j("<", o, " threw ", e.getClass().getName(), ">");
+    public static java.lang.String a(android.content.Context r4, defpackage.ww6 r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qdi.a(android.content.Context, ww6):java.lang.String");
+    }
+
+    public static int b(String str) {
+        int h = rj7.h(str);
+        if (h == 4) {
+            return 2;
+        }
+        return h;
+    }
+
+    public static float c(qq4 qq4Var, vr5 vr5Var) {
+        int i;
+        int i2;
+        int i3 = qq4Var.G;
+        int i4 = qq4Var.B;
+        int i5 = qq4Var.A;
+        if (i3 % 180 == 0) {
+            i2 = i5;
+            i = i4;
+        } else {
+            i = i5;
+            i2 = i4;
+        }
+        float f = 0.0f;
+        for (int i6 = 0; i6 < vr5Var.size(); i6++) {
+            zw3 zw3Var = (zw3) vr5Var.get(i6);
+            if (zw3Var instanceof l25) {
+                l25 l25Var = (l25) zw3Var;
+                if (zw3Var instanceof ay9) {
+                    float f2 = ((ay9) zw3Var).a;
+                    if (f2 % 90.0f == 0.0f) {
+                        f += f2;
+                        if (f % 180.0f == 0.0f) {
+                            i2 = i5;
+                            i = i4;
+                        } else {
+                            i = i5;
+                            i2 = i4;
+                        }
+                    } else {
+                        return -1.0f;
+                    }
+                } else if (!l25Var.d(i2, i)) {
+                    return -1.0f;
                 }
+            } else {
+                return -1.0f;
             }
-            objArr[i2] = j;
-            i2++;
         }
-        StringBuilder sb = new StringBuilder(str.length() + (length << 4));
-        int i3 = 0;
-        while (true) {
-            length2 = objArr.length;
-            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
-                break;
-            }
-            sb.append((CharSequence) str, i3, indexOf);
-            sb.append(objArr[i]);
-            i++;
-            i3 = indexOf + 2;
+        float f3 = f % 360.0f;
+        if (f3 % 90.0f == 0.0f) {
+            return f3;
         }
-        sb.append((CharSequence) str, i3, str.length());
-        if (i < length2) {
-            sb.append(" [");
-            sb.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb.append(", ");
-                sb.append(objArr[i4]);
-            }
-            sb.append(']');
-        }
-        return sb.toString();
+        return -1.0f;
     }
 }

@@ -1,24 +1,35 @@
 package defpackage;
-public final class ba8 implements wy2 {
-    public final ap1 a;
 
-    public ba8(ap1 ap1Var) {
-        this.a = ap1Var;
+import org.webrtc.MediaConstraints;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+import org.webrtc.SdpObserver;
+public final class ba8 implements NativeLifecycleLock.NativeRunnable {
+    public final byte a;
+    public final PeerConnection b;
+    public final SdpObserver c;
+    public final MediaConstraints d;
+
+    public ba8(PeerConnection peerConnection, SdpObserver sdpObserver, MediaConstraints mediaConstraints, byte b) {
+        this.a = b;
+        this.b = peerConnection;
+        this.c = sdpObserver;
+        this.d = mediaConstraints;
     }
 
     @Override
-    public final jz2 getContext() {
-        return a64.a;
-    }
-
-    @Override
-    public final void resumeWith(Object obj) {
-        boolean z = obj instanceof bo9;
-        ap1 ap1Var = this.a;
-        if (z) {
-            ap1Var.a(null, ((bo9) obj).a);
-        } else {
-            ap1Var.a(obj, null);
+    public final void run() {
+        byte b = this.a;
+        MediaConstraints mediaConstraints = this.d;
+        SdpObserver sdpObserver = this.c;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 0:
+                peerConnection.lambda$createOffer$4(sdpObserver, mediaConstraints);
+                return;
+            default:
+                peerConnection.lambda$createAnswer$5(sdpObserver, mediaConstraints);
+                return;
         }
     }
 }

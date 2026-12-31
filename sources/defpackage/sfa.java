@@ -1,37 +1,27 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class sfa implements Runnable {
-    public final byte a;
-    public final oha b;
-    public final TLRPC.Message c;
-    public final boolean d;
+import android.content.Context;
+import android.view.View;
+public final class sfa extends zef {
+    public static final int b = 0;
 
-    public sfa(oha ohaVar, TLRPC.Message message, boolean z, byte b) {
-        this.a = b;
-        this.b = ohaVar;
-        this.c = message;
-        this.d = z;
+    static {
+        zef.h(new zef());
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.d;
-        TLRPC.Message message = this.c;
-        oha ohaVar = this.b;
-        switch (b) {
-            case 0:
-                ohaVar.c0(message.id);
-                ohaVar.h0(message.id, z);
-                return;
-            case 1:
-                ohaVar.c0(message.id);
-                ohaVar.h0(message.id, z);
-                return;
-            default:
-                ohaVar.f0(message, z);
-                return;
+    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+        Object obj = affVar.H;
+        if (obj instanceof fx8) {
+            fx8 fx8Var = (fx8) obj;
+            ((ufa) view).b(affVar.m, fx8Var.d, fx8Var.e, z);
+        } else if (obj instanceof tf7) {
+            ((ufa) view).a(affVar.m, ((tf7) obj).b, true, z);
         }
+    }
+
+    @Override
+    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+        return new ufa(context);
     }
 }

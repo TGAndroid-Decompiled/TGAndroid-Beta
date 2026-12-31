@@ -1,13 +1,11 @@
 package defpackage;
-public final class ir4 extends xy2 {
-    public Throwable a;
-    public Object b;
-    public int c;
-
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.c |= Integer.MIN_VALUE;
-        return cph.a(null, null, null, this);
-    }
+public final class ir4 {
+    public float[] a;
+    public float[] b;
+    public float[] c;
+    public float[] d;
+    public byte e;
+    public int[] f;
+    public float[] g;
+    public float[] h;
 }

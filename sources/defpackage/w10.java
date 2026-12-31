@@ -1,66 +1,47 @@
 package defpackage;
 
+import android.media.AudioFocusRequest;
 import android.media.AudioManager;
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-public final class w10 implements AudioManager.OnAudioFocusChangeListener {
+import android.os.Build;
+import android.os.Handler;
+import j$.util.Objects;
+public final class w10 {
     public final byte a;
-    public final Object b;
+    public final AudioManager.OnAudioFocusChangeListener b;
+    public final Handler c;
+    public final i10 d;
+    public final boolean e;
+    public final Object f;
 
-    public w10(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public w10(int i, AudioManager.OnAudioFocusChangeListener onAudioFocusChangeListener, Handler handler, i10 i10Var, boolean z, boolean z2) {
+        this.a = i;
+        this.c = handler;
+        this.d = i10Var;
+        this.e = z;
+        if (Build.VERSION.SDK_INT < 26) {
+            this.b = new v10(onAudioFocusChangeListener, handler);
+            this.f = null;
+            return;
+        }
+        this.b = onAudioFocusChangeListener;
+        this.f = new AudioFocusRequest.Builder(i).setAudioAttributes(i10Var.b()).setWillPauseWhenDucked(z).setOnAudioFocusChangeListener(onAudioFocusChangeListener, handler).setAcceptsDelayedFocusGain(z2).build();
     }
 
-    @Override
-    public final void onAudioFocusChange(int i) {
-        n10 n10Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                y10 y10Var = (y10) obj;
-                y10Var.getClass();
-                if (i != -3 && i != -2) {
-                    if (i != -1) {
-                        if (i != 1) {
-                            nu8.q(i, "Unknown focus change type: ", "AudioFocusManager");
-                            return;
-                        }
-                        y10Var.b(2);
-                        pa4 pa4Var = y10Var.c;
-                        if (pa4Var != null) {
-                            pa4Var.h.b(33, 1, 0).b();
-                            return;
-                        }
-                        return;
-                    }
-                    pa4 pa4Var2 = y10Var.c;
-                    if (pa4Var2 != null) {
-                        pa4Var2.h.b(33, -1, 0).b();
-                    }
-                    y10Var.a();
-                    y10Var.b(1);
-                    return;
-                } else if (i != -2 && ((n10Var = y10Var.d) == null || n10Var.a != 1)) {
-                    y10Var.b(4);
-                    return;
-                } else {
-                    pa4 pa4Var3 = y10Var.c;
-                    if (pa4Var3 != null) {
-                        pa4Var3.h.b(33, 0, 0).b();
-                    }
-                    y10Var.b(3);
-                    return;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof w10) {
+                w10 w10Var = (w10) obj;
+                if (this.a == w10Var.a && this.e == w10Var.e && Objects.equals(this.b, w10Var.b) && this.c.equals(w10Var.c) && Objects.equals(this.d, w10Var.d)) {
+                    return true;
                 }
-            default:
-                MediaController mediaController = (MediaController) obj;
-                ConcurrentHashMap concurrentHashMap = MediaController.N1;
-                if (i != 1) {
-                    mediaController.Z = false;
-                    return;
-                }
-                return;
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), this.b, this.c, this.d, Boolean.valueOf(this.e));
     }
 }

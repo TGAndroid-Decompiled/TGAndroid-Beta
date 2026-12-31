@@ -1,67 +1,50 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public abstract class va7 extends FrameLayout implements rle {
-    public k2d a;
-    public od6 b;
-    public lp4 c;
-    public boolean d;
-    public int e;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
+public final class va7 implements Runnable {
+    public final byte a;
+    public final gg7 b;
+    public final t54 c;
+    public final ConcurrentHashMap d;
+    public final ConcurrentHashMap e;
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        od6 od6Var = this.b;
-        lp4 lp4Var = this.c;
-        View view = (View) getParent();
-        if (view != null && view.getWidth() > 0) {
-            i = View.MeasureSpec.makeMeasureSpec(view.getWidth(), 1073741824);
-        }
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(nm.M(36.0f), 1073741824);
-        boolean z = true;
-        this.d = true;
-        if (lp4Var.getVisibility() != 0) {
-            z = false;
-        }
-        od6Var.setVisibility(8);
-        if (z) {
-            lp4Var.setVisibility(8);
-        }
-        super.onMeasure(i, makeMeasureSpec);
-        if (z) {
-            lp4Var.getLayoutParams().width = getMeasuredWidth();
-            lp4Var.setVisibility(0);
-        }
-        od6Var.setVisibility(0);
-        od6Var.getLayoutParams().width = getMeasuredWidth() - nm.M(24.0f);
-        this.d = false;
-        super.onMeasure(i, makeMeasureSpec);
+    public va7(gg7 gg7Var, t54 t54Var, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, byte b) {
+        this.a = b;
+        this.b = gg7Var;
+        this.c = t54Var;
+        this.d = concurrentHashMap;
+        this.e = concurrentHashMap2;
     }
 
     @Override
-    public final void requestLayout() {
-        if (this.d) {
-            return;
+    public final void run() {
+        byte b = this.a;
+        ConcurrentHashMap concurrentHashMap = this.e;
+        ConcurrentHashMap concurrentHashMap2 = this.d;
+        t54 t54Var = this.c;
+        gg7 gg7Var = this.b;
+        switch (b) {
+            case 0:
+                t54Var.P(gg7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
+                pm.h3(new bc7(gg7Var, t54Var, (byte) 0));
+                return;
+            case 1:
+                t54Var.P(gg7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
+                pm.h3(new bc7(gg7Var, t54Var, (byte) 2));
+                return;
+            default:
+                gg7 gg7Var2 = this.b;
+                wi7 messagesStorage = gg7Var2.getMessagesStorage();
+                t54 t54Var2 = this.c;
+                ArrayList arrayList = (ArrayList) t54Var2.b;
+                va7 va7Var = new va7(gg7Var2, t54Var2, this.d, this.e, (byte) 1);
+                messagesStorage.getClass();
+                if (!arrayList.isEmpty()) {
+                    messagesStorage.L(new ft6(messagesStorage, arrayList, va7Var, (byte) 3));
+                    return;
+                }
+                return;
         }
-        super.requestLayout();
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            int v0 = yle.v0(null, yle.C5, false);
-            if (v0 != this.e) {
-                this.e = v0;
-                yle.G1(getBackground(), v0, true);
-            }
-            invalidate();
-        } catch (Exception e) {
-            ug4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

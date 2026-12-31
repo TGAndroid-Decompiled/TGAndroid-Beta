@@ -1,79 +1,50 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-public final class dzf {
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
+public final class dzf implements ss7 {
     public final int a;
-    public boolean b;
-    public boolean c;
-    public String d;
-    public float e;
-    public boolean f;
-    public boolean g;
-    public d5d h;
-    public boolean i;
-    public e5d j;
-    public int k;
-    public zn1 l;
-    public final ArrayList m = new ArrayList();
+    public final TL_wallet.walletTransaction[] b;
+    public final nj5 c;
 
-    public dzf(int i) {
+    public dzf(int i, TL_wallet.walletTransaction[] wallettransactionArr, nj5 nj5Var) {
         this.a = i;
+        this.b = wallettransactionArr;
+        this.c = nj5Var;
     }
 
-    public final void a() {
-        zn1 zn1Var;
-        if (!this.c) {
-            this.c = true;
-            if (!this.g) {
-                ConnectionsManager.getInstance(this.a).cancelRequest(this.k, true);
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        TL_wallet.walletTransaction[] wallettransactionArr;
+        TL_wallet.walletTransaction wallettransaction;
+        if (i == ws7.i4 || i == ws7.j4) {
+            ArrayList arrayList = c.F(this.a).J().c;
+            int size = arrayList.size();
+            int i3 = 0;
+            while (true) {
+                wallettransactionArr = this.b;
+                if (i3 < size) {
+                    Object obj = arrayList.get(i3);
+                    i3++;
+                    wallettransaction = (TL_wallet.walletTransaction) obj;
+                    TL_wallet.walletTransaction wallettransaction2 = wallettransactionArr[0];
+                    if (wallettransaction != wallettransaction2) {
+                        if (c.D0(wallettransaction2, wallettransaction)) {
+                            break;
+                        }
+                    } else {
+                        break;
+                    }
+                } else {
+                    wallettransaction = null;
+                    break;
+                }
             }
-            if (!this.i && (zn1Var = this.l) != null) {
-                zn1Var.run();
+            if (wallettransaction != null) {
+                wallettransactionArr[0] = wallettransaction;
+                this.c.a(wallettransaction);
             }
         }
-    }
-
-    public final d5d b() {
-        d5d d5dVar;
-        if (!apa.r0 && (d5dVar = this.h) != null) {
-            return d5dVar;
-        }
-        e5d e5dVar = this.j;
-        if (e5dVar != null) {
-            return e5dVar;
-        }
-        return null;
-    }
-
-    public final void c() {
-        ArrayList arrayList = this.m;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Runnable) obj).run();
-        }
-    }
-
-    public final void d(dx0 dx0Var) {
-        if (this.c) {
-            return;
-        }
-        e5d e5dVar = this.j;
-        if (e5dVar != null) {
-            fzf.o(e5dVar);
-            this.j = null;
-        }
-        this.i = false;
-        this.d = dx0Var.getUrl();
-        this.e = dx0Var.getProgress();
-        this.f = dx0Var.b;
-        zn1 zn1Var = this.l;
-        if (zn1Var != null) {
-            zn1Var.run();
-        }
-        this.l = fzf.e(dx0Var, new czf(this, (byte) 1));
     }
 }

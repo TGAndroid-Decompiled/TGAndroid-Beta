@@ -1,97 +1,88 @@
 package defpackage;
 
-import android.view.View;
+import android.content.Context;
+import android.widget.TextView;
+import java.util.ArrayList;
 public final class vm1 implements Runnable {
     public final byte a;
-    public final yv1 b;
+    public final boolean b;
     public final boolean c;
+    public final long d;
+    public final ss7 e;
 
-    public vm1(yv1 yv1Var, int i) {
-        this.a = (byte) 3;
-        this.b = yv1Var;
-        this.c = i;
+    public vm1(wu1 wu1Var, long j, boolean z, boolean z2) {
+        this.a = (byte) 0;
+        this.e = wu1Var;
+        this.d = j;
+        this.b = z;
+        this.c = z2;
     }
 
     @Override
     public final void run() {
-        int i;
-        int i2;
-        int i3;
-        pd2 pd2Var;
-        dc7 messageObject;
+        ArrayList arrayList;
         byte b = this.a;
+        int i = 2131751837;
+        long j = this.d;
         boolean z = this.c;
-        yv1 yv1Var = this.b;
+        boolean z2 = this.b;
+        ss7 ss7Var = this.e;
         switch (b) {
             case 0:
-                yv1Var.e = yv1Var.getMessagesController().O0(Long.valueOf(yv1Var.e.id));
-                if (yv1Var.h8()) {
-                    bxb bxbVar = yv1Var.e;
-                    if (bxbVar.in_news || !qe2.r0(bxbVar)) {
-                        yv1Var.Eb = false;
-                        if (z && !yv1Var.e.in_news) {
-                            yv1Var.W4(true, false, true);
-                            return;
-                        }
-                        if (yv1Var.e.in_news) {
-                            i = 2131752458;
-                        } else {
-                            i = 2131752460;
-                        }
-                        yv1Var.pc(i);
-                        if (z && yv1Var.e.in_news) {
-                            hn1 hn1Var = yv1Var.Jb;
-                            if (yv1Var.h8() && !yv1Var.isFinishing()) {
-                                yv1Var.Fb = true;
-                                nm.r(hn1Var);
-                                nm.i3(hn1Var, 3000L);
-                            }
-                        }
-                    }
-                }
-                yv1Var.hd(yv1Var.Fb);
+                ((wu1) ss7Var).n9(j, z2, z);
                 return;
             case 1:
-                yv1Var.getNotificationsController().G(yv1Var.q6, 0L, !z ? 1 : 0);
-                yv1Var.hd(false);
-                if (z) {
-                    i2 = 2131752269;
-                } else {
-                    i2 = 2131752347;
+                go2 go2Var = (go2) ss7Var;
+                String M0 = rf6.M0(2131751838, null);
+                if (z2) {
+                    i = 2131751840;
+                } else if (z) {
+                    i = 2131751839;
                 }
-                yv1Var.pc(i2);
+                sk.s0(go2Var, M0, rf6.M0(i, null), rf6.M0(2131745852, null), true, new ao2(go2Var, j, (byte) 0));
                 return;
             case 2:
-                yv1Var.getMessagesController().b(!z ? 1 : 0, 0, yv1Var.q6);
-                if (z) {
-                    i3 = 2131752199;
-                } else {
-                    i3 = 2131752395;
+                fp2 fp2Var = (fp2) ss7Var;
+                Context context = fp2Var.getContext();
+                wue wueVar = fp2Var.K0;
+                String M02 = rf6.M0(2131751838, null);
+                if (z2) {
+                    i = 2131751840;
+                } else if (z) {
+                    i = 2131751839;
                 }
-                yv1Var.pc(i3);
-                return;
-            case 3:
-                es1 es1Var = yv1Var.E0;
-                if (es1Var != null) {
-                    int childCount = es1Var.getChildCount();
-                    for (int i4 = 0; i4 < childCount; i4++) {
-                        View childAt = yv1Var.E0.getChildAt(i4);
-                        if ((childAt instanceof pd2) && (messageObject = (pd2Var = (pd2) childAt).getMessageObject()) != null && messageObject.U(yv1Var.Z3)) {
-                            pd2Var.d4(z ? 1 : 0, true, true);
-                        }
-                    }
+                bf M = sk.M(context, wueVar, M02, rf6.M0(i, null), rf6.M0(2131745852, null), new uu(fp2Var, j, (byte) 10));
+                M.show();
+                TextView textView = (TextView) M.d(-1);
+                if (textView != null) {
+                    bwe.X(textView, ave.k7, null);
+                    return;
                 }
-                yv1Var.Z3 = null;
                 return;
             default:
-                yv1Var.Bd(0, z);
+                gg7 gg7Var = (gg7) ss7Var;
+                if (z2) {
+                    arrayList = gg7Var.r0;
+                } else {
+                    arrayList = gg7Var.q0;
+                }
+                if (z) {
+                    if (!arrayList.contains(Long.valueOf(j))) {
+                        arrayList.add(Long.valueOf(j));
+                        return;
+                    }
+                    return;
+                }
+                arrayList.remove(Long.valueOf(j));
                 return;
         }
     }
 
-    public vm1(yv1 yv1Var, boolean z, byte b) {
+    public vm1(ss7 ss7Var, boolean z, boolean z2, long j, byte b) {
         this.a = b;
-        this.b = yv1Var;
-        this.c = z;
+        this.e = ss7Var;
+        this.b = z;
+        this.c = z2;
+        this.d = j;
     }
 }

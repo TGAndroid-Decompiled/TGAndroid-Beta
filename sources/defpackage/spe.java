@@ -1,39 +1,43 @@
 package defpackage;
-public final class spe implements y2a {
-    public final y2a a;
-    public final long b;
+public final class spe {
+    public final byte a;
 
-    public spe(y2a y2aVar, long j) {
-        this.a = y2aVar;
-        this.b = j;
+    public spe(byte b) {
+        this.a = b;
     }
 
-    @Override
-    public final int a() {
-        return this.a.a();
-    }
-
-    @Override
-    public final boolean d() {
-        return this.a.d();
-    }
-
-    @Override
-    public final void e() {
-        this.a.e();
-    }
-
-    @Override
-    public final int o(long j) {
-        return this.a.o(j - this.b);
-    }
-
-    @Override
-    public final int p(ey3 ey3Var, xb3 xb3Var, int i) {
-        int p = this.a.p(ey3Var, xb3Var, i);
-        if (p == -4) {
-            xb3Var.e += this.b;
+    public final int a(zpe zpeVar, int i) {
+        switch (this.a) {
+            case 0:
+            case 3:
+            default:
+                return Integer.MIN_VALUE;
+            case 1:
+                return 0;
+            case 2:
+                return i;
         }
-        return p;
+    }
+
+    public final int b(zpe zpeVar, int i) {
+        switch (this.a) {
+            case 0:
+                return Integer.MIN_VALUE;
+            case 1:
+            case 3:
+            default:
+                return 0;
+            case 2:
+                return i;
+        }
+    }
+
+    public final int c(int i, int i2) {
+        switch (this.a) {
+            case 4:
+                return i2;
+            default:
+                return i;
+        }
     }
 }

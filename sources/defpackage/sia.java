@@ -1,10 +1,8 @@
 package defpackage;
-
-import java.io.FileInputStream;
 public interface sia {
-    Object f();
+    void C(String str, boolean z);
 
-    void h(Object obj, i7f i7fVar);
+    boolean c();
 
-    Object n0(FileInputStream fileInputStream);
+    void l0(tcd tcdVar, z77 z77Var);
 }

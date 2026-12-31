@@ -1,37 +1,51 @@
 package defpackage;
-public final class n50 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final Object e;
 
-    public n50(int i, long j, long j2, String str) {
-        this.a = (byte) 2;
-        this.b = i;
-        this.e = str;
-        this.c = j;
-        this.d = j2;
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
+public final class n50 extends f4 {
+    public int f;
+    public byte h;
+    public long n;
+
+    @Override
+    public final void getBox(WritableByteChannel writableByteChannel) {
+        writableByteChannel.write(e());
+        ByteBuffer allocate = ByteBuffer.allocate(28);
+        allocate.position(6);
+        l1i.d(1, allocate);
+        l1i.d(0, allocate);
+        l1i.d(0, allocate);
+        allocate.putInt(0);
+        l1i.d(this.f, allocate);
+        l1i.d(this.h, allocate);
+        l1i.d(0, allocate);
+        l1i.d(0, allocate);
+        boolean equals = this.e.equals("mlpa");
+        long j = this.n;
+        if (equals) {
+            allocate.putInt((int) j);
+        } else {
+            allocate.putInt((int) (j << 16));
+        }
+        writableByteChannel.write((ByteBuffer) allocate.rewind());
+        d(writableByteChannel);
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.n50.run():void");
+    public final long getSize() {
+        int i;
+        long b = b();
+        long j = 28 + b;
+        if (b + 36 >= 4294967296L) {
+            i = 16;
+        } else {
+            i = 8;
+        }
+        return j + i;
     }
 
-    public n50(ph0 ph0Var, long j, long j2, int i, byte b) {
-        this.a = b;
-        this.e = ph0Var;
-        this.c = j;
-        this.d = j2;
-        this.b = i;
-    }
-
-    public n50(Object obj, int i, long j, long j2, byte b) {
-        this.a = b;
-        this.e = obj;
-        this.b = i;
-        this.c = j;
-        this.d = j2;
+    @Override
+    public final String toString() {
+        return "AudioSampleEntry{bytesPerSample=0, bytesPerFrame=0, bytesPerPacket=0, samplesPerPacket=0, packetSize=0, compressionId=0, soundVersion=0, sampleRate=" + this.n + ", sampleSize=" + ((int) this.h) + ", channelCount=" + this.f + ", boxes=" + this.b + '}';
     }
 }

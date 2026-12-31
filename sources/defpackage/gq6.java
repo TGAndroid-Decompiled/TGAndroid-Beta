@@ -1,37 +1,37 @@
 package defpackage;
 
-import android.util.Base64InputStream;
-import java.io.BufferedInputStream;
-import java.io.File;
-import java.io.FilterInputStream;
-import java.util.HashMap;
-public final class gq6 {
-    public final HashMap a = new HashMap();
-    public File b;
-    public long c;
-    public long d;
+import android.app.Activity;
+import android.content.SharedPreferences;
+public final class gq6 implements Runnable {
+    public final byte a;
+    public final jq6 b;
 
-    public final FilterInputStream a() {
-        String str;
-        BufferedInputStream bufferedInputStream = new BufferedInputStream(new fq6(this.c, this.d, this.b));
-        HashMap hashMap = this.a;
-        hq6 hq6Var = (hq6) hashMap.get("content-transfer-encoding");
-        String str2 = null;
-        if (hq6Var == null) {
-            str = null;
-        } else {
-            str = hq6Var.a;
+    public gq6(jq6 jq6Var, byte b) {
+        this.a = b;
+        this.b = jq6Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        jq6 jq6Var = this.b;
+        switch (b) {
+            case 0:
+                jq6Var.i0();
+                return;
+            default:
+                Activity parentActivity = jq6Var.getParentActivity();
+                Activity parentActivity2 = jq6Var.getParentActivity();
+                uq3 uq3Var = pga.m;
+                boolean z = parentActivity2.getSharedPreferences("shapedetector_conf", 0).getBoolean("learning", false);
+                SharedPreferences.Editor edit = parentActivity.getSharedPreferences("shapedetector_conf", 0).edit();
+                if (z) {
+                    edit.clear();
+                } else {
+                    edit.putBoolean("learning", true);
+                }
+                edit.apply();
+                return;
         }
-        if ("base64".equals(str)) {
-            return new Base64InputStream(bufferedInputStream, 0);
-        }
-        hq6 hq6Var2 = (hq6) hashMap.get("content-transfer-encoding");
-        if (hq6Var2 != null) {
-            str2 = hq6Var2.a;
-        }
-        if ("quoted-printable".equalsIgnoreCase(str2)) {
-            return new iq6(bufferedInputStream, (byte) 0);
-        }
-        return bufferedInputStream;
     }
 }

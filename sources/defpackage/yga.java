@@ -1,36 +1,35 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
 public final class yga implements Runnable {
     public final byte a;
-    public final oha b;
-    public final y1d c;
-    public final TLRPC.Message d;
-    public final boolean e;
+    public final bia b;
 
-    public yga(oha ohaVar, y1d y1dVar, TLRPC.Message message, boolean z, byte b) {
+    public yga(bia biaVar, byte b) {
         this.a = b;
-        this.b = ohaVar;
-        this.c = y1dVar;
-        this.d = message;
-        this.e = z;
+        this.b = biaVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        boolean z = this.e;
-        TLRPC.Message message = this.d;
-        y1d y1dVar = this.c;
-        oha ohaVar = this.b;
+        bia biaVar = this.b;
         switch (b) {
             case 0:
-                ohaVar.getMessagesController().d4(y1dVar, false);
-                nm.h3(new sfa(ohaVar, message, z, (byte) 0));
+                biaVar.u2 = true;
+                vs4 vs4Var = biaVar.s2;
+                vs4Var.r.setText("");
+                pm.J3(vs4Var.r);
                 return;
             default:
-                ohaVar.getMessagesController().d4(y1dVar, false);
-                nm.h3(new sfa(ohaVar, message, z, (byte) 1));
+                uj6 uj6Var = new uj6((byte) 26);
+                if (biaVar.d) {
+                    vs4 vs4Var2 = biaVar.s2;
+                    if (vs4Var2 != null) {
+                        pm.x1(vs4Var2.r);
+                    }
+                    pm.i3(uj6Var, 300L);
+                    return;
+                }
+                uj6Var.run();
                 return;
         }
     }

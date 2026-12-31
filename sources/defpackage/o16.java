@@ -1,20 +1,26 @@
 package defpackage;
 
-import java.util.AbstractCollection;
-import java.util.Iterator;
-public final class o16 extends as4 {
-    public final AbstractCollection a;
-    public final ut8 b;
+import android.animation.ValueAnimator;
+public final class o16 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final j26 b;
 
-    public o16(AbstractCollection abstractCollection, ut8 ut8Var) {
-        this.a = abstractCollection;
-        this.b = ut8Var;
+    public o16(j26 j26Var, byte b) {
+        this.a = b;
+        this.b = j26Var;
     }
 
     @Override
-    public final Iterator iterator() {
-        Iterator it = this.a.iterator();
-        it.getClass();
-        return new p16(it, this.b);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        j26 j26Var = this.b;
+        switch (b) {
+            case 0:
+                j26Var.O1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            default:
+                j26Var.O1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+        }
     }
 }

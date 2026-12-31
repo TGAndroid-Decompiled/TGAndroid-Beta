@@ -1,18 +1,83 @@
 package defpackage;
 
-import android.os.Build;
-import android.util.Log;
-import j$.util.Objects;
-public final class cng extends ClassLoader {
-    @Override
-    public final Class loadClass(String str, boolean z) {
-        if (Objects.equals(str, "com.google.android.gms.iid.MessengerCompat")) {
-            if (Log.isLoggable("CloudMessengerCompat", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("CloudMessengerCompat", 3))) {
-                Log.d("CloudMessengerCompat", "Using renamed FirebaseIidMessengerCompat class");
-                return gtg.class;
-            }
-            return gtg.class;
+import java.util.ListIterator;
+public final class cng extends vgf implements ListIterator {
+    public final int b;
+    public int c;
+    public final sng d;
+
+    public cng(sng sngVar, int i) {
+        super((byte) 7);
+        int size = sngVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = sngVar;
+            return;
         }
-        return super.loadClass(str, z);
+        lq3.d(hli.c(i, size, "index"));
+        throw null;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        c85.o();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        c85.o();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

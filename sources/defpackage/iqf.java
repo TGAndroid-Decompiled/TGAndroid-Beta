@@ -1,86 +1,93 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import android.graphics.PointF;
+import android.graphics.RectF;
+import android.os.SystemClock;
 import android.view.View;
-import java.util.Locale;
-public final class iqf implements ubf {
-    public final byte a;
-    public final wrf b;
+import android.view.ViewGroup;
+import org.telegram.ui.ProfileActivity;
+public final class iqf implements hm5 {
+    public final ViewGroup c;
+    public final dg5 d;
+    public final ViewGroup e;
+    public boolean h;
+    public final RectF a = new RectF();
+    public final PointF b = new PointF();
+    public final RectF f = new RectF();
 
-    public iqf(wrf wrfVar, byte b) {
-        this.a = b;
-        this.b = wrfVar;
+    public iqf(ViewGroup viewGroup, ViewGroup viewGroup2, dg5 dg5Var) {
+        this.c = viewGroup;
+        this.d = dg5Var;
+        this.e = viewGroup2;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        int i = 0;
-        wrf wrfVar = this.b;
-        switch (b) {
-            case 0:
-                Boolean bool = (Boolean) obj;
-                wrfVar.M0.setClickable(!bool.booleanValue());
-                wrfVar.N0.setClickable(!bool.booleanValue());
-                if (bool.booleanValue()) {
-                    wrfVar.n0 = 1;
-                    wrfVar.A0.setPosition(1);
-                    wrfVar.A0.post(new eqf(wrfVar, (byte) 9));
-                    return;
-                }
-                return;
-            case 1:
-                wrfVar.t0 = ((String) obj).trim().toLowerCase(Locale.ROOT);
-                l8f[] l8fVarArr = wrfVar.C0;
-                l8f l8fVar = l8fVarArr[1];
-                if (l8fVar != null) {
-                    wrf.r1(l8fVar, true);
-                    l8fVarArr[1].B0(0);
-                    l8fVarArr[1].post(new eqf(wrfVar, (byte) 9));
-                    return;
-                }
-                return;
-            case 2:
-                float floatValue = ((Float) obj).floatValue();
-                if (wrfVar.L0 != floatValue) {
-                    wrfVar.L0 = floatValue;
-                    float v = oq1.v(floatValue, 0.6f, 1.0f, 0.0f);
-                    int i2 = 0;
-                    while (true) {
-                        int childCount = wrfVar.K0.getChildCount();
-                        mme mmeVar = wrfVar.K0;
-                        if (i2 < childCount) {
-                            View childAt = mmeVar.getChildAt(i2);
-                            childAt.setAlpha(v);
-                            childAt.setPivotY(0.0f);
-                            childAt.setScaleY(1.0f - floatValue);
-                            i2++;
-                        } else {
-                            if (floatValue != 0.0f) {
-                                i = 4;
-                            }
-                            mmeVar.setImportantForAccessibility(i);
-                            wrfVar.K0.requestLayout();
-                            return;
-                        }
-                    }
-                } else {
-                    return;
-                }
-            case 3:
-                wrfVar.P0((String) obj);
-                return;
-            default:
-                k2d k2dVar = (k2d) obj;
-                if (!wrfVar.isFinished) {
-                    if (k2dVar == null) {
-                        nm.h3(new eqf(wrfVar, (byte) 18));
-                        return;
-                    } else {
-                        wrfVar.presentFragment(new gvf(k2dVar));
-                        return;
-                    }
-                }
-                return;
+    public final void a(thb thbVar, RectF rectF) {
+        ViewGroup viewGroup = this.c;
+        ViewGroup viewGroup2 = this.e;
+        PointF pointF = this.b;
+        if (!xrf.b(viewGroup, viewGroup2, pointF)) {
+            thbVar.b = true;
+        } else if ((viewGroup instanceof hm5) && !this.h) {
+            thbVar.c(pointF.x);
+            thbVar.c(pointF.y);
+            RectF rectF2 = this.f;
+            rectF2.set(rectF);
+            rectF.offset(-pointF.x, -pointF.y);
+            ((hm5) viewGroup).a(thbVar, rectF);
+            rectF.set(rectF2);
+        } else {
+            thbVar.b = true;
         }
+    }
+
+    @Override
+    public final void e(Canvas canvas, RectF rectF) {
+        long uptimeMillis = SystemClock.uptimeMillis();
+        ViewGroup viewGroup = this.c;
+        ViewGroup viewGroup2 = this.e;
+        PointF pointF = this.b;
+        if (!xrf.b(viewGroup, viewGroup2, pointF)) {
+            return;
+        }
+        canvas.save();
+        canvas.clipRect(rectF);
+        canvas.translate(pointF.x, pointF.y);
+        if ((viewGroup instanceof hm5) && !this.h) {
+            RectF rectF2 = this.f;
+            rectF2.set(rectF);
+            rectF.offset(-pointF.x, -pointF.y);
+            ((hm5) viewGroup).e(canvas, rectF);
+            rectF.set(rectF2);
+        } else {
+            for (int i = 0; i < viewGroup.getChildCount(); i++) {
+                View childAt = viewGroup.getChildAt(i);
+                RectF rectF3 = this.a;
+                if (xrf.c(childAt, viewGroup2, rectF3) && rectF3.intersect(rectF)) {
+                    dg5 dg5Var = this.d;
+                    byte b = dg5Var.a;
+                    Object obj = dg5Var.b;
+                    switch (b) {
+                        case 0:
+                            ((rb9) obj).drawChild(canvas, childAt, uptimeMillis);
+                            continue;
+                        case 1:
+                            ProfileActivity profileActivity = (ProfileActivity) obj;
+                            RectF rectF4 = ProfileActivity.o7;
+                            if (childAt != profileActivity.R) {
+                                profileActivity.a.drawChild(canvas, childAt, uptimeMillis);
+                                break;
+                            } else {
+                                continue;
+                            }
+                        default:
+                            ((c6f) obj).drawChild(canvas, childAt, uptimeMillis);
+                            continue;
+                    }
+                }
+            }
+        }
+        canvas.restore();
     }
 }

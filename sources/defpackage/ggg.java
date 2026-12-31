@@ -1,92 +1,43 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
-public abstract class ggg extends AbstractList implements mqg {
-    public boolean a = true;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Message;
+import android.util.Log;
+public final class ggg extends od9 {
+    public final Context a;
+    public final a55 b;
 
-    @Override
-    public final boolean add(Object obj) {
-        c();
-        return super.add(obj);
+    public ggg(defpackage.a55 r2, android.content.Context r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ggg.<init>(a55, android.content.Context):void");
     }
 
     @Override
-    public boolean addAll(int i, Collection collection) {
-        c();
-        return super.addAll(i, collection);
-    }
-
-    public final void c() {
-        if (this.a) {
+    public final void handleMessage(Message message) {
+        PendingIntent activity;
+        int i = message.what;
+        if (i != 1) {
+            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 39);
+            sb.append("Don't know how to handle this message: ");
+            sb.append(i);
+            Log.w("GoogleApiAvailability", sb.toString());
             return;
         }
-        i3g.b();
-    }
-
-    @Override
-    public void clear() {
-        c();
-        super.clear();
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+        int i2 = b55.a;
+        a55 a55Var = this.b;
+        Context context = this.a;
+        int c = a55Var.c(context, i2);
+        int i3 = u55.e;
+        if (c != 1 && c != 2 && c != 3 && c != 9) {
+            return;
         }
-        if (!(obj instanceof List)) {
-            return false;
+        Intent a = a55Var.a(c, context, "n");
+        if (a == null) {
+            activity = null;
+        } else {
+            activity = PendingIntent.getActivity(context, 0, a, 201326592);
         }
-        if (!(obj instanceof RandomAccess)) {
-            return super.equals(obj);
-        }
-        List list = (List) obj;
-        int size = size();
-        if (size != list.size()) {
-            return false;
-        }
-        for (int i = 0; i < size; i++) {
-            if (!get(i).equals(list.get(i))) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        c();
-        return super.remove(obj);
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        c();
-        return super.removeAll(collection);
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        c();
-        return super.retainAll(collection);
-    }
-
-    @Override
-    public boolean addAll(Collection collection) {
-        c();
-        return super.addAll(collection);
+        a55Var.g(context, c, activity);
     }
 }

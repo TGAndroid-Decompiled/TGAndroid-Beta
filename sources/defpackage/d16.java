@@ -1,137 +1,103 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.Rect;
-import android.graphics.RectF;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.ui.ProfileActivity;
-public final class d16 extends View {
-    private final Path H;
-    public final int[] I;
-    public final int[] J;
-    public Paint K;
-    public Paint L;
-    public LinearGradient M;
-    public final Matrix N;
-    public final h16 O;
-    public boolean a;
-    public final Bitmap b;
-    public final Paint c;
-    public Bitmap d;
-    public final Paint e;
-    public final float f;
-    public final float h;
-    public final int n;
-    private final Path r;
-    public final RectF s;
-    public float w;
-    public float x;
-    public float y;
+import java.util.WeakHashMap;
+public class d16 {
+    public final View a;
+    public View b;
+    public final yjf c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public final Rect h = new Rect();
+    public final ml1 i;
+    public final l95 j;
+    public int k;
+    public int l;
 
-    public d16(h16 h16Var, Context context) {
-        super(context);
-        float f;
-        this.O = h16Var;
-        this.r = new Path();
-        this.s = new RectF();
-        this.H = new Path();
-        this.I = new int[2];
-        this.J = new int[2];
-        this.N = new Matrix();
-        View view = h16Var.f;
-        Rect rect = h16Var.G;
-        if (view != null && (view.getParent() instanceof View)) {
-            this.f = view.getY() + ((View) view.getParent()).getY();
-            if (h16Var.S) {
-                f = Math.min(nm.M(68.0f), Math.max(0.0f, view.getY() + ((View) view.getParent()).getY() + view.getHeight()));
+    public d16(View view, boolean z, yjf yjfVar) {
+        ml1 ml1Var = new ml1(this, (byte) 7);
+        this.i = ml1Var;
+        l95 l95Var = new l95(this, (byte) 1);
+        this.j = l95Var;
+        this.a = view;
+        this.c = yjfVar;
+        this.b = view;
+        if (view.isAttachedToWindow()) {
+            view.getViewTreeObserver().addOnGlobalLayoutListener(l95Var);
+            view.addOnLayoutChangeListener(ml1Var);
+        }
+        view.addOnAttachStateChangeListener(new c16(this, z, view));
+    }
+
+    public final void a() {
+        if (this.e) {
+            if (this.l >= pm.M(20.0f) + pm.n) {
+                this.e = false;
             } else {
-                f = 0.0f;
-            }
-            this.h = f;
-        } else {
-            this.f = 0.0f;
-            this.h = 0.0f;
-        }
-        this.n = so2.p(0, h16Var.s);
-        if (h16Var.t && (view instanceof q9f) && (h16Var.c instanceof ProfileActivity)) {
-            this.c = new Paint(3);
-            Bitmap createBitmap = Bitmap.createBitmap(rect.width() + view.getWidth(), rect.height() + view.getHeight(), Bitmap.Config.ARGB_8888);
-            this.b = createBitmap;
-            Canvas canvas = new Canvas(createBitmap);
-            canvas.translate(rect.left, rect.top);
-            view.draw(canvas);
-        } else {
-            this.c = null;
-            this.b = null;
-        }
-        if (!h16Var.u && !h16Var.v) {
-            return;
-        }
-        this.e = new Paint(3);
-        view.setAlpha(0.0f);
-        ViewGroup viewGroup = h16Var.b;
-        jz4 jz4Var = new jz4(this, (byte) 13);
-        if (viewGroup == null) {
-            l4a.d(jz4Var);
-            return;
-        }
-        int i = l4a.S;
-        nm.n2(new yn9(viewGroup, jz4Var, (byte) 5), 15.0f);
-    }
-
-    public final boolean a() {
-        int[] iArr;
-        int[] iArr2;
-        this.H.rewind();
-        getLocationInWindow(this.J);
-        ArrayList arrayList = this.O.Y;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            View view = (View) obj;
-            if (view.isShown() && view.getAlpha() > 0.0f) {
-                view.getLocationInWindow(this.I);
-                ((e16) view).e(new c16(this, iArr2[0] - iArr[0], iArr2[1] - iArr[1], (byte) 0));
+                return;
             }
         }
-        return !this.H.isEmpty();
-    }
-
-    public final void b(float f, float f2, Path path) {
-        this.H.addPath(path, f, f2);
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r40) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d16.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        h16 h16Var = this.O;
-        vm0.d(h16Var.n, this);
-        ViewGroup viewGroup = h16Var.H;
-        if (viewGroup != null) {
-            viewGroup.invalidate();
+        yjf yjfVar = this.c;
+        if (yjfVar != null) {
+            yjfVar.a(Integer.valueOf(this.l));
         }
     }
 
-    public void setProgress(float f) {
-        if (this.y == f) {
-            return;
+    public void b(boolean z) {
+        this.d = z;
+        d();
+    }
+
+    public final boolean c() {
+        if (this.l <= pm.M(20.0f) + pm.n && !this.e) {
+            return false;
         }
-        this.y = f;
-        invalidate();
+        return true;
+    }
+
+    public final void d() {
+        int height;
+        if (!this.d) {
+            boolean z = this.f;
+            boolean z2 = false;
+            View view = this.a;
+            if (z) {
+                View view2 = this.b;
+                if (view2 != null) {
+                    view = view2;
+                }
+                WeakHashMap weakHashMap = fqf.a;
+                qbg a = ypf.a(view);
+                if (a != null) {
+                    height = a.a.f(8).d;
+                } else {
+                    height = 0;
+                }
+                this.l = height;
+            } else {
+                Rect rect = this.h;
+                view.getWindowVisibleDisplayFrame(rect);
+                View view3 = this.b;
+                if (view3 != null) {
+                    view = view3;
+                }
+                height = view.getHeight() - rect.bottom;
+                this.l = height;
+            }
+            if (this.g) {
+                height = Math.max(0, height - pm.n);
+                this.l = height;
+            }
+            if (this.k != height) {
+                z2 = true;
+            }
+            this.k = height;
+            if (z2) {
+                a();
+            }
+        }
     }
 }

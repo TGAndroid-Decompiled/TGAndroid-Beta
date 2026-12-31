@@ -1,32 +1,41 @@
 package defpackage;
-
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.pm.PackageManager;
-import org.telegram.messenger.a;
 public abstract class duh {
-    public static boolean a(f96 f96Var) {
-        Context context = a.b;
-        int componentEnabledSetting = context.getPackageManager().getComponentEnabledSetting(f96Var.a(context));
-        if (componentEnabledSetting == 1 || (componentEnabledSetting == 0 && f96Var == f96.DEFAULT)) {
-            return true;
+    public static final void a(xb1 xb1Var, hx2 hx2Var, boolean z) {
+        Object g;
+        wff wffVar;
+        Object r = xb1Var.r();
+        Throwable f = xb1Var.f(r);
+        if (f != null) {
+            g = new oi9(f);
+        } else {
+            g = xb1Var.g(r);
         }
-        return false;
-    }
-
-    public static void b(f96 f96Var) {
-        f96[] values;
-        int i;
-        Context context = a.b;
-        PackageManager packageManager = context.getPackageManager();
-        for (f96 f96Var2 : f96.values()) {
-            ComponentName a = f96Var2.a(context);
-            if (f96Var2 == f96Var) {
-                i = 1;
+        if (z) {
+            hx2Var.getClass();
+            yq3 yq3Var = (yq3) hx2Var;
+            ix2 ix2Var = yq3Var.e;
+            Object obj = yq3Var.h;
+            ux2 context = ix2Var.getContext();
+            Object c = hrg.c(context, obj);
+            if (c != hrg.a) {
+                wffVar = sqh.c(ix2Var, context, c);
             } else {
-                i = 2;
+                wffVar = null;
             }
-            packageManager.setComponentEnabledSetting(a, i, 1);
+            try {
+                ix2Var.resumeWith(g);
+                if (wffVar != null && !wffVar.S()) {
+                    return;
+                }
+                hrg.a(context, c);
+                return;
+            } catch (Throwable th) {
+                if (wffVar == null || wffVar.S()) {
+                    hrg.a(context, c);
+                }
+                throw th;
+            }
         }
+        hx2Var.resumeWith(g);
     }
 }

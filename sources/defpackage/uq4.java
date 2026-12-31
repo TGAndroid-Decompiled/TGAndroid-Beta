@@ -1,77 +1,151 @@
 package defpackage;
 
-import android.view.animation.Animation;
-import android.view.animation.Transformation;
-import android.widget.RelativeLayout;
-public final class uq4 extends Animation {
-    public final byte a;
-    public final int b;
-    public final int c;
-    public final float d;
-    public final cr4 e;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.util.SparseArray;
+import android.view.View;
+import java.util.ArrayList;
+public final class uq4 extends Drawable {
+    public static ijb j;
+    public static final int[] k = {7322096, 16766590, 13338331, 9367192, 16749490, 16478047};
+    public static final SparseArray l;
+    public final ijb a;
+    public LinearGradient b;
+    public int e;
+    public final Paint f;
+    public final Paint g;
+    public int[] h;
+    public final Matrix c = new Matrix();
+    public final ArrayList d = new ArrayList();
+    public int i = -1;
 
-    public uq4(cr4 cr4Var, int i, int i2, float f, byte b) {
-        this.a = b;
-        this.e = cr4Var;
-        this.b = i;
-        this.c = i2;
-        this.d = f;
+    static {
+        SparseArray sparseArray = new SparseArray();
+        l = sparseArray;
+        sparseArray.put(7322096, new int[]{-16687423, -11814913});
+        sparseArray.put(16766590, new int[]{-1419264, -9380});
+        sparseArray.put(13338331, new int[]{-6014789, -1737985});
+        sparseArray.put(9367192, new int[]{-15617007, -6823116});
+        sparseArray.put(16749490, new int[]{-1826470, -34407});
+        sparseArray.put(16478047, new int[]{-3795707, -36532});
+    }
+
+    public uq4(int i) {
+        ijb ijbVar = j;
+        if (ijbVar == null) {
+            ijbVar = jjb.g(2131624306, -1);
+            j = ijbVar;
+        }
+        ijb clone = ijbVar.clone();
+        SparseArray sparseArray = clone.q;
+        this.a = clone;
+        ArrayList arrayList = clone.a;
+        arrayList.add(arrayList.get(0));
+        Paint paint = new Paint(1);
+        this.g = paint;
+        Paint paint2 = new Paint(1);
+        this.f = paint2;
+        paint2.setStrokeWidth(pm.M(1.0f));
+        paint2.setStyle(Paint.Style.STROKE);
+        sparseArray.put(1, paint);
+        sparseArray.put(2, paint2);
+        b(i);
+    }
+
+    public static int a(int i, int i2) {
+        int abs = Math.abs(Color.red(i) - Color.red(i2));
+        return Math.abs(Color.blue(i) - Color.blue(i2)) + Math.abs(Color.green(i) - Color.green(i2)) + abs;
+    }
+
+    public final void b(int i) {
+        int[] iArr;
+        int i2 = this.i;
+        if (i2 == i && i2 == -1) {
+            return;
+        }
+        this.i = i;
+        int[] iArr2 = k;
+        int a = a(iArr2[0], i);
+        this.e = 0;
+        for (int i3 = 0; i3 < 6; i3++) {
+            int a2 = a(iArr2[i3], i);
+            if (a2 < a) {
+                this.e = i3;
+                a = a2;
+            }
+        }
+        int[] iArr3 = (int[]) l.get(iArr2[this.e]);
+        if (ave.I.o()) {
+            iArr = new int[]{en2.f(0.2f, iArr3[0], -1), en2.f(0.2f, iArr3[1], -1)};
+        } else {
+            iArr = iArr3;
+        }
+        this.h = iArr;
+        Paint paint = new Paint(1);
+        LinearGradient linearGradient = new LinearGradient(0.0f, 100.0f, 0.0f, 0.0f, iArr, (float[]) null, Shader.TileMode.CLAMP);
+        this.b = linearGradient;
+        linearGradient.setLocalMatrix(this.c);
+        paint.setShader(this.b);
+        this.a.q.put(0, paint);
+        this.g.setColor(en2.f(0.1f, iArr[1], -1));
+        this.f.setColor(en2.f(0.1f, iArr[0], -16777216));
     }
 
     @Override
-    public final void applyTransformation(float f, Transformation transformation) {
-        byte b = this.a;
-        float f2 = this.d;
-        cr4 cr4Var = this.e;
-        int i = this.c;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                int i3 = (int) (f * (i2 - i));
-                RelativeLayout relativeLayout = cr4Var.f;
-                cr4.l(relativeLayout, relativeLayout.getLayoutParams().width, i + i3);
-                if (cr4Var.M) {
-                    RelativeLayout relativeLayout2 = cr4Var.f;
-                    relativeLayout2.setY(f2 - relativeLayout2.getHeight());
-                    cr4Var.g();
-                    return;
-                }
+    public final void draw(Canvas canvas) {
+        Matrix matrix = this.c;
+        matrix.reset();
+        matrix.setScale(1.0f, getBounds().height() / 100.0f);
+        this.b.setLocalMatrix(matrix);
+        Rect bounds = getBounds();
+        ijb ijbVar = this.a;
+        ijbVar.setBounds(bounds);
+        ijbVar.draw(canvas);
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return pm.M(24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return pm.M(24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.d;
+            if (i < arrayList.size()) {
+                ((View) arrayList.get(i)).invalidate();
+                i++;
+            } else {
                 return;
-            case 1:
-                RelativeLayout relativeLayout3 = cr4Var.f;
-                cr4.l(relativeLayout3, ((int) (f * (i2 - i))) + i, relativeLayout3.getLayoutParams().height);
-                RelativeLayout relativeLayout4 = cr4Var.f;
-                relativeLayout4.setX(f2 - relativeLayout4.getWidth());
-                cr4Var.g.setX(relativeLayout4.getWidth() - i);
-                cr4Var.h.setX(relativeLayout4.getWidth() - i2);
-                return;
-            case 2:
-                int i4 = (int) (f * (i2 - i));
-                RelativeLayout relativeLayout5 = cr4Var.f;
-                cr4.l(relativeLayout5, relativeLayout5.getLayoutParams().width, i4 + i);
-                if (cr4Var.M) {
-                    RelativeLayout relativeLayout6 = cr4Var.f;
-                    relativeLayout6.setY(f2 - (relativeLayout6.getHeight() - i));
-                    cr4Var.g();
-                    return;
-                }
-                return;
-            default:
-                RelativeLayout relativeLayout7 = cr4Var.f;
-                cr4.l(relativeLayout7, ((int) (f * (i2 - i))) + i, relativeLayout7.getLayoutParams().height);
-                RelativeLayout relativeLayout8 = cr4Var.f;
-                relativeLayout8.setX(f2 - relativeLayout8.getWidth());
-                cr4Var.g.setX(relativeLayout8.getWidth() - i2);
-                cr4Var.h.setX(relativeLayout8.getWidth() - i);
-                return;
+            }
         }
     }
 
-    public uq4(cr4 cr4Var, int i, int i2, float f, float f2, byte b) {
-        this.a = b;
-        this.e = cr4Var;
-        this.b = i;
-        this.c = i2;
-        this.d = f2;
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

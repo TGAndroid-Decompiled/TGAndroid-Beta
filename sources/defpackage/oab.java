@@ -1,79 +1,71 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class oab implements Runnable {
-    public final byte a;
-    public final sbb b;
-    public final ArrayList c;
+import android.media.MediaDataSource;
+import android.net.Uri;
+import java.io.IOException;
+public final class oab extends MediaDataSource {
+    public final Uri a;
+    public final long b;
+    public volatile yf4 c;
+    public long d = -1;
+    public volatile boolean e;
 
-    public oab(sbb sbbVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = sbbVar;
-        this.c = arrayList;
+    public oab(long j, Uri uri) {
+        this.a = uri;
+        this.b = j;
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        byte b = this.a;
-        int i = 0;
-        ArrayList arrayList = this.c;
-        sbb sbbVar = this.b;
-        switch (b) {
-            case 0:
-                pfb pfbVar = sbbVar.G0;
-                pfbVar.getClass();
-                int size = arrayList.size();
-                int i2 = 0;
-                while (true) {
-                    if (i2 < size) {
-                        Object obj = arrayList.get(i2);
-                        i2++;
-                        if (!pfbVar.j.containsKey((Integer) obj)) {
-                            z = true;
-                        }
-                    } else {
-                        z = false;
-                    }
-                }
-                if (!pfbVar.q(0, arrayList, z)) {
-                    sbbVar.u0();
-                    sbbVar.z0();
-                    return;
-                }
-                return;
-            default:
-                ArrayList arrayList2 = sbbVar.z0;
-                ArrayList arrayList3 = sbbVar.y0;
-                sbbVar.D0 = false;
-                if (!arrayList.isEmpty()) {
-                    int size2 = arrayList.size();
-                    for (int i3 = 0; i3 < size2; i3++) {
-                        dc7 dc7Var = (dc7) arrayList.get(i3);
-                        int i4 = sbbVar.w0.get(dc7Var.j1(), -1);
-                        if (i4 >= 0 && ((qbb) arrayList3.get(i4)).b() == dc7Var.j1()) {
-                            ((qbb) arrayList3.get(i4)).b = dc7Var;
-                        }
-                    }
-                    arrayList2.clear();
-                    int size3 = arrayList3.size();
-                    while (true) {
-                        if (i < size3) {
-                            qbb qbbVar = (qbb) arrayList3.get(i);
-                            if (qbbVar.b == null) {
-                                sbbVar.v0 = qbbVar.b();
-                            } else {
-                                arrayList2.add(qbbVar);
-                                i++;
-                            }
-                        }
-                    }
-                    sbbVar.z0();
-                    sbbVar.W.setItemAnimator(null);
-                    sbbVar.F0.e();
-                    return;
-                }
-                return;
+    public final void close() {
+        this.e = true;
+        yf4 yf4Var = this.c;
+        if (yf4Var != null) {
+            try {
+                yf4Var.close();
+            } catch (Throwable unused) {
+            }
         }
+    }
+
+    @Override
+    public final long getSize() {
+        return this.b;
+    }
+
+    @Override
+    public final synchronized int readAt(long j, byte[] bArr, int i, int i2) {
+        if (!this.e) {
+            int i3 = -1;
+            if (j >= this.b) {
+                return -1;
+            }
+            if (i2 == 0) {
+                return 0;
+            }
+            if (this.c == null || j != this.d) {
+                yf4 yf4Var = this.c;
+                this.c = null;
+                if (yf4Var != null) {
+                    yf4Var.close();
+                }
+                yf4 yf4Var2 = new yf4();
+                yf4Var2.open(new z73(j, this.a));
+                this.c = yf4Var2;
+                this.d = j;
+            }
+            int read = this.c.read(bArr, i, i2);
+            if (!this.e) {
+                if (read <= 0) {
+                    if (read == 0) {
+                        i3 = 0;
+                    }
+                    return i3;
+                }
+                this.d += read;
+                return read;
+            }
+            throw new IOException("closed");
+        }
+        throw new IOException("closed");
     }
 }

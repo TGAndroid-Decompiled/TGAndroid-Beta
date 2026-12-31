@@ -1,29 +1,27 @@
 package defpackage;
-public final class epb {
-    public static final epb c = new epb(-9223372036854775807L, false);
-    public long a;
-    public boolean b;
 
-    public epb(long j, boolean z) {
-        this.a = j;
-        this.b = z;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+public final class epb extends tnb {
+    public TLRPC.ChannelParticipant new_participant;
+    public TLRPC.ChannelParticipant prev_participant;
+
+    @Override
+    public final String getName() {
+        return "channelAdminLogEventActionParticipantToggleBan";
     }
 
-    public final void a(long j) {
-        this.a = zz6.s(this.a, j);
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.prev_participant = TLRPC.ChannelParticipant.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.new_participant = TLRPC.ChannelParticipant.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
-    public final void b(boolean z) {
-        long j;
-        if (z) {
-            j = 1;
-        } else {
-            j = 0;
-        }
-        a(j);
-    }
-
-    public final void c(float f) {
-        a(Float.floatToIntBits(f));
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-422036098);
+        this.prev_participant.serializeToStream(outputSerializedData);
+        this.new_participant.serializeToStream(outputSerializedData);
     }
 }

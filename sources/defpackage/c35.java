@@ -1,25 +1,28 @@
 package defpackage;
+public final class c35 implements crf {
+    public int a;
+    public final w14 b;
+    public final j35 c;
 
-import android.app.Activity;
-import android.view.Menu;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class c35 extends ChatActivityEnterView {
-    public final g35 A9;
-
-    public c35(g35 g35Var, Activity activity, b35 b35Var) {
-        super(activity, b35Var, null, false, null);
-        this.A9 = g35Var;
+    public c35(j35 j35Var, w14 w14Var) {
+        this.c = j35Var;
+        this.b = w14Var;
+        this.a = w14Var.getScrollX();
     }
 
     @Override
-    public final void H0(Menu menu) {
-        yv1.M6(menu, null, false, false, false, false);
+    public final void b(float f, int i, int i2) {
+        int scrollX = this.b.getScrollX();
+        this.c.h(scrollX - this.a, 0);
+        this.a = scrollX;
     }
 
     @Override
-    public final void l1(float f) {
-        g35 g35Var = this.A9;
-        g35Var.p1.setInputBubbleHeight(f);
-        g35Var.z0();
+    public final void c(int i) {
+        this.c.g++;
+    }
+
+    @Override
+    public final void a(int i) {
     }
 }

@@ -1,4 +1,4 @@
 package defpackage;
 public interface ya5 {
-    long a(bmd bmdVar);
+    void a(float f, float f2);
 }

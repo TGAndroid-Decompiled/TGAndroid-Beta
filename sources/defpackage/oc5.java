@@ -1,26 +1,32 @@
 package defpackage;
-public final class oc5 extends fwg {
-    public final byte a;
-    public final w61 b;
 
-    public oc5(w61 w61Var, byte b) {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class oc5 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final rd5 b;
+
+    public oc5(rd5 rd5Var, byte b) {
         this.a = b;
-        this.b = w61Var;
+        this.b = rd5Var;
     }
 
     @Override
-    public final boolean b() {
-        boolean z;
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        w61 w61Var = this.b;
+        rd5 rd5Var = this.b;
         switch (b) {
             case 0:
-                z = w61Var.U;
-                break;
+                rd5Var.P2 = null;
+                return;
+            case 1:
+                rd5Var.N1.setVisibility(4);
+                rd5Var.O1.setVisibility(4);
+                rd5Var.M1.setVisibility(4);
+                return;
             default:
-                z = w61Var.U;
-                break;
+                rd5Var.Z1 = null;
+                return;
         }
-        return !z;
     }
 }

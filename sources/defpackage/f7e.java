@@ -4,35 +4,23 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class f7e extends TLMethod {
-    private int flags;
-    public int id;
-    public g8c peer;
-    public boolean pm_oneside;
-    public boolean silent;
-    public boolean unpin;
+    public String lang_pack;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        return Vector.TLDeserialize(inputSerializedData, i, z, new ctd((byte) 16));
     }
 
     @Override
     public final String getName() {
-        return "messages.updatePinnedMessage";
+        return "langpack.getLanguages";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-760547348);
-        int flag = TLObject.setFlag(this.flags, 1, this.silent);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.unpin);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.pm_oneside);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.id);
+        outputSerializedData.writeInt32(1120311183);
+        outputSerializedData.writeString(this.lang_pack);
     }
 }

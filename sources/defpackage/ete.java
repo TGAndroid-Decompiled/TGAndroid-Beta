@@ -1,39 +1,28 @@
 package defpackage;
-public enum ete extends wue {
-    public ete() {
-        super("ScriptDataDoubleEscapedDashDash", 30);
+
+import android.graphics.Path;
+public class ete extends Path {
+    public float a;
+
+    private ete() {
+        this.a = 0.0f;
     }
 
     @Override
-    public final void c(gse gseVar, yl1 yl1Var) {
-        char d = yl1Var.d();
-        bte bteVar = wue.V;
-        if (d != 0) {
-            if (d != '-') {
-                if (d != '<') {
-                    if (d != '>') {
-                        if (d != 65535) {
-                            gseVar.f(d);
-                            gseVar.c = bteVar;
-                            return;
-                        }
-                        gseVar.l(this);
-                        gseVar.c = wue.a;
-                        return;
-                    }
-                    gseVar.f(d);
-                    gseVar.c = wue.f;
-                    return;
-                }
-                gseVar.f(d);
-                gseVar.c = wue.Y;
-                return;
-            }
-            gseVar.f(d);
-            return;
+    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
+        super.addRect(f, f2, f3, f4, direction);
+        if (f4 > this.a) {
+            this.a = f4;
         }
-        gseVar.m(this);
-        gseVar.f((char) 65533);
-        gseVar.c = bteVar;
+    }
+
+    @Override
+    public final void reset() {
+        super.reset();
+        this.a = 0.0f;
+    }
+
+    public ete(int i) {
+        this();
     }
 }

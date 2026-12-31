@@ -1,36 +1,31 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class lzd extends TLMethod {
-    public static final int a = 0;
-    public ArrayList<Integer> id = new ArrayList<>();
-    public g8c peer;
+    public boolean display_close_button;
+    private int flags;
+    public boolean open_external_browser;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        return qfd.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.deleteScheduledMessages";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = g8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.id = Vector.deserializeInt(inputSerializedData, z);
+        return "account.updateWebBrowserSettings";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1504586518);
-        this.peer.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.id);
+        outputSerializedData.writeInt32(-1696627970);
+        int flag = TLObject.setFlag(this.flags, 1, this.open_external_browser);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.display_close_button);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
     }
 }

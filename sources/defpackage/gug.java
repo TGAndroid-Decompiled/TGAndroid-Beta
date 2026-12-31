@@ -1,48 +1,32 @@
 package defpackage;
 
-import android.net.ConnectivityManager;
-import android.net.LinkProperties;
-import android.net.Network;
-public final class gug extends ConnectivityManager.NetworkCallback {
-    public final nug a;
+import android.os.BadParcelableException;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class gug {
+    public static final int a = 0;
 
-    public gug(nug nugVar) {
-        this.a = nugVar;
+    static {
+        gug.class.getClassLoader();
     }
 
-    @Override
-    public final void onLinkPropertiesChanged(Network network, LinkProperties linkProperties) {
-        this.a.a(network, linkProperties);
-    }
-
-    @Override
-    public final void onLost(Network network) {
-        nug nugVar = this.a;
-        synchronized (nugVar.h) {
-            if (nugVar.d != null && nugVar.e != null) {
-                nug.j.b("the network is lost", new Object[0]);
-                if (nugVar.e.remove(network)) {
-                    nugVar.d.remove(network);
-                }
-                nugVar.b();
-            }
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 
-    @Override
-    public final void onUnavailable() {
-        nug nugVar = this.a;
-        synchronized (nugVar.h) {
-            if (nugVar.d != null && nugVar.e != null) {
-                nug.j.b("all networks are unavailable.", new Object[0]);
-                nugVar.d.clear();
-                nugVar.e.clear();
-                nugVar.b();
-            }
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
         }
+        throw new BadParcelableException(loa.k(dataAvail, "Parcel data not fully consumed, unread size: "));
     }
 
-    @Override
-    public final void onAvailable(Network network) {
+    public static void c(Parcel parcel, IInterface iInterface) {
+        parcel.writeStrongBinder(iInterface.asBinder());
     }
 }

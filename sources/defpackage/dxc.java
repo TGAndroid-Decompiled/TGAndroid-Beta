@@ -2,22 +2,54 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class dxc extends rvc {
-    public int shortcut_id;
+public final class dxc extends cxc {
+    public final byte b;
+
+    public dxc(byte b) {
+        this.b = b;
+    }
 
     @Override
     public final String getName() {
-        return "updateDeleteQuickReply";
+        switch (this.b) {
+            case 0:
+                return "starGiftAuctionRound";
+            default:
+                return "starGiftAuctionRoundExtendable";
+        }
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.shortcut_id = inputSerializedData.readInt32(z);
+        switch (this.b) {
+            case 0:
+                this.num = inputSerializedData.readInt32(z);
+                this.duration = inputSerializedData.readInt32(z);
+                return;
+            default:
+                this.num = inputSerializedData.readInt32(z);
+                this.duration = inputSerializedData.readInt32(z);
+                this.extend_top = inputSerializedData.readInt32(z);
+                this.current_window = inputSerializedData.readInt32(z);
+                return;
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1407644140);
-        outputSerializedData.writeInt32(this.shortcut_id);
+        switch (this.b) {
+            case 0:
+                outputSerializedData.writeInt32(984483112);
+                outputSerializedData.writeInt32(this.num);
+                outputSerializedData.writeInt32(this.duration);
+                return;
+            default:
+                outputSerializedData.writeInt32(178266597);
+                outputSerializedData.writeInt32(this.num);
+                outputSerializedData.writeInt32(this.duration);
+                outputSerializedData.writeInt32(this.extend_top);
+                outputSerializedData.writeInt32(this.current_window);
+                return;
+        }
     }
 }

@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class xoh {
-    public static final java.lang.Object a(defpackage.gr4 r8, defpackage.vy8 r9, boolean r10, defpackage.xy2 r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xoh.a(gr4, vy8, boolean, xy2):java.lang.Object");
+public final class xoh implements lw7 {
+    public static final xoh a = new Object();
+
+    static {
+        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

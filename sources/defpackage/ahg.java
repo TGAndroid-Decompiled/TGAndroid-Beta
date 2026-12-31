@@ -1,19 +1,8 @@
 package defpackage;
-public final class ahg extends pjg {
-    public static final ahg a = new Object();
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        return false;
-    }
+import android.content.DialogInterface;
+public abstract class ahg extends q66 implements DialogInterface.OnCancelListener {
+    public abstract void a(gt2 gt2Var, int i);
 
-    public final int hashCode() {
-        return 2040732332;
-    }
-
-    public final String toString() {
-        return "Optional.absent()";
-    }
+    public abstract void b();
 }

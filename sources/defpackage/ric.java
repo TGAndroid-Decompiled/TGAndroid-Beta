@@ -1,47 +1,62 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class ric extends TLObject {
-    public static final int a = 0;
-    public int flags;
-    public int forwards;
-    public nic replies;
-    public int views;
+public final class ric extends qic {
+    public final byte a;
 
-    @Override
-    public final String getName() {
-        return "messageViews";
+    public ric(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        if (TLObject.hasFlag(readInt32, 1)) {
-            this.views = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.forwards = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.replies = nic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    public final String getName() {
+        switch (this.a) {
+            case 0:
+                return "inputMessagesFilterChatPhotos";
+            case 1:
+                return "inputMessagesFilterContacts";
+            case 2:
+                return "inputMessagesFilterEmpty";
+            case 3:
+                return "inputMessagesFilterGeo";
+            case 4:
+                return "inputMessagesFilterMyMentions";
+            case 5:
+                return "inputMessagesFilterPinned";
+            case 6:
+                return "inputMessagesFilterRoundVideo";
+            default:
+                return "inputMessagesFilterVoice";
         }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1163625789);
-        outputSerializedData.writeInt32(this.flags);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.views);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt32(this.forwards);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.replies.serializeToStream(outputSerializedData);
+        switch (this.a) {
+            case 0:
+                outputSerializedData.writeInt32(975236280);
+                return;
+            case 1:
+                outputSerializedData.writeInt32(-530392189);
+                return;
+            case 2:
+                outputSerializedData.writeInt32(1474492012);
+                return;
+            case 3:
+                outputSerializedData.writeInt32(-419271411);
+                return;
+            case 4:
+                outputSerializedData.writeInt32(-1040652646);
+                return;
+            case 5:
+                outputSerializedData.writeInt32(464520273);
+                return;
+            case 6:
+                outputSerializedData.writeInt32(-1253451181);
+                return;
+            default:
+                outputSerializedData.writeInt32(1358283666);
+                return;
         }
     }
 }

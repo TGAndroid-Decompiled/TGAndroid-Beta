@@ -2,28 +2,37 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class dfc extends aec {
-    public int distance;
-    public ukc from_id;
-    public ukc to_id;
+import org.telegram.tgnet.json.TLJsonBuilder;
+import org.telegram.tgnet.json.TLJsonParser;
+public final class dfc extends fec {
+    @Override
+    public final void deserializeFromJson(TLJsonParser tLJsonParser) {
+        this.offset = tLJsonParser.readInt32("offset", 0);
+        this.length = tLJsonParser.readInt32("length", 0);
+    }
 
     @Override
     public final String getName() {
-        return "messageActionGeoProximityReached";
+        return "messageEntityUnderline";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.from_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.to_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.distance = inputSerializedData.readInt32(z);
+        this.offset = inputSerializedData.readInt32(z);
+        this.length = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToJson(TLJsonBuilder tLJsonBuilder) {
+        tLJsonBuilder.writeString("_", "messageEntityUnderline");
+        tLJsonBuilder.writeInt32("offset", this.offset);
+        tLJsonBuilder.writeInt32("length", this.length);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1730095465);
-        this.from_id.serializeToStream(outputSerializedData);
-        this.to_id.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.distance);
+        outputSerializedData.writeInt32(-1672577397);
+        outputSerializedData.writeInt32(this.offset);
+        outputSerializedData.writeInt32(this.length);
     }
 }

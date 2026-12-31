@@ -1,354 +1,144 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.Matrix;
-import android.graphics.PointF;
-import android.graphics.SurfaceTexture;
-import android.hardware.Camera;
-import android.os.Build;
-import android.view.MotionEvent;
-import org.telegram.messenger.a;
-import org.telegram.messenger.camera.CameraSessionWrapper;
-import org.telegram.messenger.camera.CameraView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public abstract class qv3 extends CameraView {
-    public static final int[] e0 = {1893745684, -215458996, -862041025, -1258375037, -1320049076, -215749424, 1901578030, -215451421, 1908491424, -1321491332, -1155551678, 1908524435, 976847578, -1489198134, 1910814392, -713271737, -2010722764, 1407170066, -821405251, -1394190955, -1394190055, 1407170066, 1407159934, 1407172057, 1231389747, -2076538925, 41497626, 846150482, -1198092731, -251277614, -2073158771, 1273004781};
-    public final Matrix H;
-    public boolean I;
-    public boolean J;
-    public boolean K;
-    public boolean L;
-    public float M;
-    public float N;
-    public long O;
-    public final Matrix P;
-    public pv3 Q;
-    public pv3 R;
-    public final float[] S;
-    public float T;
-    public float U;
-    public float V;
-    public float W;
-    public boolean a;
-    public float a0;
-    public final PointF b;
-    public final float[] b0;
-    public final PointF c;
-    public float[] c0;
-    public float d;
-    public float[] d0;
-    public double e;
-    public boolean f;
-    public boolean h;
-    public final Matrix n;
-    public final Matrix r;
-    public boolean s;
-    public float w;
-    public boolean x;
-    public final Matrix y;
+import android.graphics.Rect;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.View;
+import java.lang.reflect.Field;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class qv3 extends ActionMode.Callback2 {
+    public final byte a;
+    public final ActionMode.Callback b;
+    public final Object c;
 
-    public qv3(Context context, boolean z) {
-        super(context, z, false);
-        this.b = new PointF();
-        this.c = new PointF();
-        this.n = new Matrix();
-        this.r = new Matrix();
-        this.y = new Matrix();
-        this.H = new Matrix();
-        this.I = true;
-        this.P = new Matrix();
-        this.S = new float[2];
-        this.b0 = new float[2];
-        this.a = g0(context);
-    }
-
-    public static boolean f0(Context context, boolean z) {
-        boolean z2;
-        boolean z3;
-        int i = 0;
-        boolean z4 = true;
-        if (apa.o() >= 1 && Camera.getNumberOfCameras() > 1 && apa.b()) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (z2) {
-            if (context != null && context.getPackageManager().hasSystemFeature("android.hardware.camera.concurrent")) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            if (!z3 && z) {
-                int hashCode = (Build.MANUFACTURER + " " + Build.DEVICE).toUpperCase().hashCode();
-                while (true) {
-                    if (i < 32) {
-                        if (e0[i] == hashCode) {
-                            break;
-                        }
-                        i++;
-                    } else {
-                        z4 = z3;
-                        break;
-                    }
-                }
-                if (!z4) {
-                    (Build.MANUFACTURER + Build.MODEL).toUpperCase().getClass();
-                }
-                return z4;
-            }
-            return z3;
-        }
-        return z2;
-    }
-
-    public static boolean g0(Context context) {
-        return mk7.g1().getBoolean("dual_available", f0(context, true));
-    }
-
-    private Matrix getSavedDualMatrix() {
-        String string = mk7.g1().getString("dualmatrix", null);
-        if (string != null) {
-            String[] split = string.split(";");
-            if (split.length == 9) {
-                float[] fArr = new float[9];
-                for (int i = 0; i < split.length; i++) {
-                    try {
-                        fArr[i] = Float.parseFloat(split[i]);
-                    } catch (Exception e) {
-                        ug4.g(e, true);
-                        return null;
-                    }
-                }
-                Matrix matrix = new Matrix();
-                matrix.setValues(fArr);
-                return matrix;
-            }
-        }
-        return null;
-    }
-
-    public static void j0(boolean z) {
-        int i = 0;
-        boolean f0 = f0(a.b, false);
-        if (mk7.w1(t9f.w0).r4.C3.f) {
-            try {
-                ayd aydVar = new ayd();
-                ?? tLObject = new TLObject();
-                tLObject.time = ConnectionsManager.getInstance(t9f.w0).getCurrentTime();
-                tLObject.type = "android_dual_camera";
-                ucc uccVar = new ucc();
-                ?? tLObject2 = new TLObject();
-                tLObject2.key = "device";
-                ?? tLObject3 = new TLObject();
-                tLObject3.value = "" + Build.MANUFACTURER + Build.MODEL;
-                tLObject2.value = tLObject3;
-                uccVar.value.add(tLObject2);
-                tLObject.data = uccVar;
-                if (f0) {
-                    i = 2;
-                }
-                tLObject.peer = (z ? 1 : 0) | i;
-                aydVar.events.add(tLObject);
-                ConnectionsManager.getInstance(t9f.w0).sendRequest(aydVar, new bg1((byte) 2));
-            } catch (Exception unused) {
-            }
-        }
-        a.a.getClass();
+    public qv3(EditTextBoldCursor editTextBoldCursor, ActionMode.Callback callback) {
+        this.a = (byte) 0;
+        this.c = editTextBoldCursor;
+        this.b = callback;
     }
 
     @Override
-    public final void destroy(boolean z, Runnable runnable) {
-        l0();
-        super.destroy(z, runnable);
-    }
-
-    public final void h0(Matrix matrix) {
-        float[] fArr = this.S;
-        fArr[0] = 0.0f;
-        fArr[1] = 0.0f;
-        matrix.mapPoints(fArr);
-        this.T = fArr[0];
-        this.U = fArr[1];
-        fArr[0] = 1.0f;
-        fArr[1] = 0.0f;
-        matrix.mapPoints(fArr);
-        this.V = (float) Math.toDegrees(Math.atan2(fArr[1] - this.U, fArr[0] - this.T));
-        this.W = lvh.a(this.T, this.U, fArr[0], fArr[1]) * 2.0f;
-        fArr[0] = 0.0f;
-        fArr[1] = 1.0f;
-        matrix.mapPoints(fArr);
-        this.a0 = lvh.a(this.T, this.U, fArr[0], fArr[1]) * 2.0f;
-    }
-
-    public final boolean i0(float f, float f2) {
-        float f3;
-        if (!isDual()) {
-            return false;
-        }
-        float[] fArr = this.b0;
-        fArr[0] = f;
-        fArr[1] = f2;
-        this.H.mapPoints(fArr);
-        Matrix dualPosition = getDualPosition();
-        Matrix matrix = this.P;
-        dualPosition.invert(matrix);
-        matrix.mapPoints(fArr);
-        int dualShape = getDualShape() % 3;
-        if (dualShape != 0 && dualShape != 1 && dualShape != 3) {
-            f3 = 1.0f;
-        } else {
-            f3 = 0.5625f;
-        }
-        float f4 = fArr[0];
-        if (f4 >= -1.0f && f4 <= 1.0f) {
-            float f5 = fArr[1];
-            if (f5 >= (-f3) && f5 <= f3) {
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                return callback.onActionItemClicked(actionMode, menuItem);
+            case 1:
+                return ((uv3) this.c).onActionItemClicked(actionMode, menuItem);
+            default:
+                ((uv3) callback).onActionItemClicked(actionMode, menuItem);
                 return true;
-            }
         }
-        return false;
-    }
-
-    public abstract void k0(boolean z);
-
-    public final void l0() {
-        SharedPreferences.Editor edit = mk7.g1().edit();
-        edit.putBoolean("dualcam", isDual());
-        if (isDual()) {
-            float[] fArr = new float[9];
-            getDualPosition().getValues(fArr);
-            StringBuilder sb = new StringBuilder(108);
-            sb.append(fArr[0]);
-            for (int i = 1; i < 9; i++) {
-                sb.append(";");
-                sb.append(fArr[i]);
-            }
-            edit.putString("dualmatrix", sb.toString());
-        } else {
-            edit.remove("dualmatrix");
-        }
-        edit.apply();
-    }
-
-    public final void m0() {
-        Matrix dualPosition = getDualPosition();
-        dualPosition.reset();
-        Matrix savedDualMatrix = getSavedDualMatrix();
-        if (savedDualMatrix != null) {
-            dualPosition.set(savedDualMatrix);
-        } else {
-            dualPosition.postConcat(this.y);
-            float measuredWidth = getMeasuredWidth() * 0.43f;
-            float min = Math.min(getMeasuredWidth(), getMeasuredWidth()) * 0.025f;
-            dualPosition.postScale(measuredWidth / getMeasuredWidth(), (getMeasuredHeight() * 0.43f) / getMeasuredHeight());
-            dualPosition.postTranslate((getMeasuredWidth() - min) - measuredWidth, min);
-            dualPosition.postConcat(this.H);
-        }
-        updateDualPosition();
-    }
-
-    public final boolean n0(android.view.MotionEvent r52) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qv3.n0(android.view.MotionEvent):boolean");
     }
 
     @Override
-    public final void onDualCameraSuccess() {
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                return callback.onCreateActionMode(actionMode, menu);
+            case 1:
+                return ((uv3) this.c).onCreateActionMode(actionMode, menu);
+            default:
+                ((uv3) callback).onCreateActionMode(actionMode, menu);
+                return true;
+        }
+    }
+
+    @Override
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                this.b.onDestroyActionMode(actionMode);
+                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) obj;
+                Field field = EditTextBoldCursor.I1;
+                editTextBoldCursor.m();
+                editTextBoldCursor.c1 = null;
+                return;
+            case 1:
+                ((uv3) obj).onDestroyActionMode(actionMode);
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void onGetContentRect(ActionMode actionMode, View view, Rect rect) {
         int i;
-        l0();
-        if (this.L) {
-            xkb xkbVar = (xkb) this;
-            if (mk7.g1().getInt("storysvddualhint", 0) < 2) {
-                nm.i3(new vib(xkbVar, (byte) 6), 340L);
-            }
-            rlb rlbVar = xkbVar.f0;
-            rlbVar.J0.setValue(xkbVar.isDual());
-            tre treVar = rlbVar.J0;
-            if (xkbVar.isDual()) {
-                i = 2131754882;
-            } else {
-                i = 2131754883;
-            }
-            treVar.setContentDescription(fj6.M0(i, null));
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                if (callback instanceof ActionMode.Callback2) {
+                    ((ActionMode.Callback2) callback).onGetContentRect(actionMode, view, rect);
+                    return;
+                } else {
+                    super.onGetContentRect(actionMode, view, rect);
+                    return;
+                }
+            case 1:
+                if (callback instanceof ActionMode.Callback2) {
+                    ((ActionMode.Callback2) callback).onGetContentRect(actionMode, view, rect);
+                    return;
+                } else {
+                    super.onGetContentRect(actionMode, view, rect);
+                    return;
+                }
+            default:
+                mte mteVar = (mte) this.c;
+                if (mteVar.w()) {
+                    mteVar.N();
+                    int[] k = mteVar.k();
+                    int i2 = 1;
+                    if (mteVar.W != null) {
+                        int[] A = mteVar.A(mteVar.u);
+                        i = A[0] + mteVar.a;
+                        int M = (((-mteVar.l()) / 2) + ((A[1] + mteVar.b) + k[1])) - pm.M(4.0f);
+                        if (M >= 1) {
+                            i2 = M;
+                        }
+                    } else {
+                        i = 0;
+                    }
+                    int width = mteVar.F.getWidth();
+                    mteVar.M();
+                    if (mteVar.W != null) {
+                        width = mteVar.A(mteVar.v)[0] + mteVar.a;
+                    }
+                    rect.set(Math.min(i, width), i2, Math.max(i, width), i2 + 1);
+                    return;
+                }
+                return;
         }
-        j0(true);
     }
 
     @Override
-    public final void onError(int i, Camera camera, CameraSessionWrapper cameraSessionWrapper) {
-        if (isDual()) {
-            if (!f0(getContext(), false)) {
-                SharedPreferences.Editor edit = mk7.g1().edit();
-                this.a = false;
-                edit.putBoolean("dual_available", false).apply();
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
-                String M0 = fj6.M0(2131751263, null);
-                ze zeVar = alertDialog$Builder.a;
-                zeVar.V = M0;
-                zeVar.X = fj6.M0(2131751264, null);
-                h50.v(null, 2131747363, alertDialog$Builder, null);
-            }
-            j0(false);
-            toggleDual();
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                return callback.onPrepareActionMode(actionMode, menu);
+            case 1:
+                return ((ActionMode.Callback) ((uv3) this.c).b).onPrepareActionMode(actionMode, menu);
+            default:
+                ((uv3) callback).onPrepareActionMode(actionMode, menu);
+                return true;
         }
-        if (getCameraSession(0) != null && getCameraSession(0).equals(cameraSessionWrapper)) {
-            resetCamera();
-        }
-        mk7.g1().edit().putBoolean("dualcam", false).remove("dualmatrix").apply();
     }
 
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && i0(motionEvent.getX(), motionEvent.getY())) {
-            return n0(motionEvent);
-        }
-        return super.onInterceptTouchEvent(motionEvent);
+    public qv3(Object obj, ActionMode.Callback callback, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = callback;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        Matrix matrix = this.y;
-        matrix.reset();
-        matrix.postTranslate(1.0f, -1.0f);
-        matrix.postScale(getMeasuredWidth() / 2.0f, (-getMeasuredHeight()) / 2.0f);
-        matrix.invert(this.H);
-    }
-
-    @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        if (this.I) {
-            if (g0(getContext()) && mk7.g1().getBoolean("dualcam", f0(a.b, false))) {
-                this.L = true;
-                m0();
-                this.dual = true;
-            }
-            this.I = false;
-        }
-        super.onSurfaceTextureAvailable(surfaceTexture, i, i2);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean n0 = n0(motionEvent);
-        if (!super.onTouchEvent(motionEvent) && !n0) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public void toggleDual() {
-        if (!isDual() && !this.a) {
-            return;
-        }
-        if (!isDual()) {
-            m0();
-        } else {
-            mk7.g1().edit().putBoolean("dualcam", false).remove("dualmatrix").apply();
-        }
-        super.toggleDual();
+    private final void a(ActionMode actionMode) {
     }
 }

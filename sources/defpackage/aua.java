@@ -1,162 +1,202 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.UsersSelectActivity;
-import org.telegram.ui.WallpapersListActivity;
-public final class aua extends sh9 {
-    public final byte a;
-    public final Object b;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.Utilities;
+public abstract class aua {
+    public static final float[][] a;
+    public static final mo6 b;
 
-    public aua(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    static {
+        float[][] fArr = {new float[]{83.33f, 24.0f, 27.33f, 0.22f, 68.66f, 75.33f, 25.33f, 0.21f, 0.0f, 86.0f, 25.33f, 0.12f, -68.66f, 75.33f, 25.33f, 0.21f, -82.66f, 13.66f, 27.33f, 0.22f, -80.0f, -33.33f, 20.0f, 0.24f, -46.5f, -63.16f, 27.0f, 0.21f, 1.0f, -82.66f, 20.0f, 0.15f, 46.5f, -63.16f, 27.0f, 0.21f, 80.0f, -33.33f, 19.33f, 0.24f, 115.66f, -63.0f, 20.0f, 0.15f, 134.0f, -10.66f, 20.0f, 0.18f, 118.66f, 55.66f, 20.0f, 0.15f, 124.33f, 98.33f, 20.0f, 0.11f, -128.0f, 98.33f, 20.0f, 0.11f, -108.0f, 55.66f, 20.0f, 0.15f, -123.33f, -10.66f, 20.0f, 0.18f, -116.0f, -63.33f, 20.0f, 0.15f}, new float[]{27.33f, -57.66f, 20.0f, 0.12f, 59.0f, -32.0f, 19.33f, 0.22f, 77.0f, 4.33f, 22.66f, 0.2f, 100.0f, 40.33f, 18.0f, 0.12f, 58.66f, 59.0f, 20.0f, 0.18f, 73.33f, 100.33f, 22.66f, 0.15f, 75.0f, 155.0f, 22.0f, 0.11f, -27.33f, -57.33f, 20.0f, 0.12f, -59.0f, -32.33f, 19.33f, 0.2f, -77.0f, 4.66f, 23.33f, 0.2f, -98.66f, 41.0f, 18.66f, 0.12f, -58.0f, 59.33f, 19.33f, 0.18f, -73.33f, 100.0f, 22.0f, 0.15f, -75.66f, 155.0f, 22.0f, 0.11f}, new float[]{-0.83f, -52.16f, 12.33f, 0.2f, 26.66f, -40.33f, 16.0f, 0.2f, 44.16f, -20.5f, 12.33f, 0.2f, 53.0f, 7.33f, 16.0f, 0.2f, 31.0f, 23.66f, 14.66f, 0.2f, 0.0f, 32.0f, 13.33f, 0.2f, -29.0f, 23.66f, 14.0f, 0.2f, -53.0f, 7.33f, 16.0f, 0.2f, -44.5f, -20.16f, 12.33f, 0.2f, -27.33f, -40.33f, 16.0f, 0.2f, 43.66f, 50.0f, 14.66f, 0.2f, -41.66f, 48.0f, 14.66f, 0.2f}, new float[]{-0.16f, -103.5f, 20.33f, 0.15f, 39.66f, -77.33f, 26.66f, 0.15f, 70.66f, -46.33f, 21.33f, 0.15f, 84.5f, -3.83f, 29.66f, 0.15f, 65.33f, 56.33f, 24.66f, 0.15f, 0.0f, 67.66f, 24.66f, 0.15f, -65.66f, 56.66f, 24.66f, 0.15f, -85.0f, -4.0f, 29.33f, 0.15f, -70.66f, -46.33f, 21.33f, 0.15f, -40.33f, -77.66f, 26.66f, 0.15f, 62.66f, -109.66f, 21.33f, 0.11f, 103.166f, -67.5f, 20.33f, 0.11f, 110.33f, 37.66f, 20.66f, 0.11f, 94.166f, 91.16f, 20.33f, 0.11f, 38.83f, 91.16f, 20.33f, 0.11f, 0.0f, 112.5f, 20.33f, 0.11f, -38.83f, 91.16f, 20.33f, 0.11f, -94.166f, 91.16f, 20.33f, 0.11f, -110.33f, 37.66f, 20.66f, 0.11f, -103.166f, -67.5f, 20.33f, 0.11f, -62.66f, -109.66f, 21.33f, 0.11f}};
+        a = fArr;
+        short s = 0;
+        for (float[] fArr2 : fArr) {
+            s = (short) Math.max((int) s, fArr2.length / 4);
+        }
+        b = new mo6(s, (byte) 3);
     }
 
-    @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        int top;
-        mg9 mg9Var;
-        quf qufVar;
-        byte b = this.a;
-        boolean z = false;
-        Object obj = this.b;
-        switch (b) {
-            case 10:
-                if (i == 0) {
-                    ((ooe) obj).w0 = false;
-                    return;
-                }
-                return;
-            case 11:
-                if (i == 1) {
-                    nm.x1(((cre) obj).getParentActivity().getCurrentFocus());
-                    return;
-                }
-                return;
-            case 12:
-                if (i == 1) {
-                    nm.x1(((eve) obj).getParentActivity().getCurrentFocus());
-                    return;
-                }
-                return;
-            case 13:
-            case 16:
-            case 21:
-            case 23:
-            case 24:
-            default:
-                return;
-            case 14:
-                h2f h2fVar = (h2f) obj;
-                le8 le8Var = h2fVar.F1;
-                if (i == 0) {
-                    h2fVar.E1 = false;
-                } else if (i != 2) {
-                    return;
-                }
-                if (h2fVar.D0(false) > 0.0f && h2fVar.D0(false) < nm.M(96.0f) && le8Var.canScrollVertically(1) && h2fVar.G0()) {
-                    if (le8Var.getChildCount() <= 0) {
-                        top = 0;
-                    } else {
-                        top = le8Var.getChildAt(le8Var.getChildCount() - 1).getTop() - le8Var.getPaddingTop();
+    public static void a(Canvas canvas, int i, Drawable drawable, float f, float f2, float f3, float f4) {
+        if (f3 > 0.0f) {
+            int i2 = 0;
+            while (true) {
+                float[] fArr = a[i];
+                if (i2 < fArr.length) {
+                    float f5 = fArr[i2];
+                    float f6 = fArr[i2 + 1];
+                    float f7 = fArr[i2 + 2];
+                    float f8 = fArr[i2 + 3];
+                    if (f < f2 && i == 0) {
+                        f6 = f5;
+                        f5 = f6;
                     }
-                    if (top > 0) {
-                        h2fVar.E1 = true;
-                        le8Var.C0(0, top, null);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 15:
-                sh9 sh9Var = ((y4f) obj).H;
-                if (sh9Var != null) {
-                    sh9Var.a(recyclerView, i);
-                    return;
-                }
-                return;
-            case 17:
-                if (i == 1) {
-                    nm.x1(((naf) obj).T1.getEditText());
-                    return;
-                }
-                return;
-            case 18:
-                xaf xafVar = (xaf) obj;
-                if (i == 1) {
-                    xafVar.V1 = false;
-                    return;
-                } else if (i == 0) {
-                    if (xafVar.V1) {
-                        xafVar.V1 = false;
-                        return;
-                    }
-                    ch9 ch9Var = xafVar.m1;
-                    ci9 N = ch9Var.N(0);
-                    ci9 N2 = ch9Var.N(1);
-                    if (N != null && N2 != null && !xafVar.L) {
-                        int top2 = N.a.getTop() - ch9Var.getPaddingTop();
-                        int top3 = (N2.a.getTop() + ((int) ch9Var.getY())) - nm.m;
-                        if (top2 < 0 && top3 > 0) {
-                            if (top3 <= (-top2)) {
-                                top2 = top3;
-                            }
-                            if (ch9Var.canScrollVertically(top2)) {
-                                xafVar.V1 = true;
-                                ch9Var.C0(0, top2, i63.h);
-                                return;
-                            }
-                            return;
-                        }
-                        return;
-                    }
-                    return;
+                    float f9 = f5 * f4;
+                    float f10 = f6 * f4;
+                    float f11 = f7 * f4;
+                    drawable.setBounds((int) (pm.M(f9) - (pm.M(f11) / 2.0f)), (int) (pm.M(f10) - (pm.M(f11) / 2.0f)), (int) ((pm.M(f11) / 2.0f) + pm.M(f9)), (int) ((pm.M(f11) / 2.0f) + pm.M(f10)));
+                    drawable.setAlpha((int) Utilities.i(f3 * 255.0f * f8, 255.0f, 0.0f));
+                    drawable.draw(canvas);
+                    i2 += 4;
                 } else {
                     return;
                 }
-            case 19:
-                cbf cbfVar = (cbf) obj;
-                le8 le8Var2 = cbfVar.m1;
-                if (i == 0 && cbfVar.z1) {
-                    if (nm.M(13.0f) + cbfVar.w1 + cbfVar.u0 < (nm.m << 1) && le8Var2.canScrollVertically(1) && (mg9Var = (mg9) le8Var2.N(0)) != null) {
-                        View view = mg9Var.a;
-                        if (view.getTop() > 0) {
-                            le8Var2.C0(0, view.getTop(), null);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 20:
-                if (i == 1) {
-                    nm.x1(((UsersSelectActivity) obj).c);
-                    return;
-                }
-                return;
-            case 22:
-                if (i == 1 && (qufVar = ((wrf) obj).r0) != null) {
-                    qufVar.a();
-                    return;
-                }
-                return;
-            case 25:
-                WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) obj;
-                if (i == 1) {
-                    nm.x1(wallpapersListActivity.getParentActivity().getCurrentFocus());
-                }
-                if (i != 0) {
-                    z = true;
-                }
-                wallpapersListActivity.j0 = z;
-                return;
+            }
         }
     }
 
-    @Override
-    public final void b(androidx.recyclerview.widget.RecyclerView r9, int r10, int r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.aua.b(androidx.recyclerview.widget.RecyclerView, int, int):void");
+    public static void b(Canvas canvas, int i, Paint paint, Bitmap bitmap, float f, float f2, float f3) {
+        mo6 mo6Var;
+        if (f3 <= 0.0f) {
+            return;
+        }
+        float width = bitmap.getWidth();
+        float height = bitmap.getHeight();
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            mo6Var = b;
+            if (i3 >= mo6Var.b) {
+                break;
+            }
+            mo6.b(0.0f, 0.0f, width, height, i3, (float[]) mo6Var.d);
+            i3++;
+        }
+        while (true) {
+            float[] fArr = a[i];
+            if (i2 < fArr.length) {
+                float f4 = fArr[i2];
+                float f5 = fArr[i2 + 1];
+                float f6 = fArr[i2 + 2];
+                float f7 = fArr[i2 + 3];
+                if (f < f2 && i == 0) {
+                    f5 = f4;
+                    f4 = f5;
+                }
+                float f8 = f4 * 1.0f;
+                float f9 = f5 * 1.0f;
+                float f10 = f6 * 1.0f;
+                int i4 = i2 / 4;
+                mo6.b(pm.M(f8) - (pm.M(f10) / 2.0f), pm.M(f9) - (pm.M(f10) / 2.0f), (pm.M(f10) / 2.0f) + pm.M(f8), (pm.M(f10) / 2.0f) + pm.M(f9), i4, (float[]) mo6Var.c);
+                mo6Var.A(i4, en2.p(-1, (int) (255.0f * f3 * f7)));
+                i2 += 4;
+            } else {
+                v4.c(canvas, mo6Var, fArr.length / 4, paint);
+                return;
+            }
+        }
+    }
+
+    public static void c(Canvas canvas, cn cnVar, int i, float f, float f2, RectF rectF, float f3) {
+        float f4;
+        float f5;
+        float l;
+        float f6;
+        float f7 = f2;
+        if (f7 > 0.0f) {
+            if (f7 >= 0.85f) {
+                f4 = 1.0f;
+            } else {
+                f4 = f7 / 0.85f;
+            }
+            float l2 = Utilities.l((f4 - 0.2f) / 0.8f);
+            float f8 = rectF.left;
+            float f9 = rectF.top;
+            float width = rectF.width();
+            float height = rectF.height();
+            float f10 = (width / 2.0f) + f8;
+            float f11 = (height / 2.0f) + f9;
+            float O = pm.O(96.0f);
+            float min = Math.min(f8, (i - O) / 2.0f);
+            float C = os2.C(f, O, 2.0f, f9);
+            float max = Math.max(width, O);
+            float max2 = Math.max(height, O);
+            float f12 = max / 2.0f;
+            float f13 = min + f12;
+            float f14 = max2 / 2.0f;
+            float f15 = C + f14;
+            float O2 = pm.O(24.0f);
+            float O3 = pm.O(16.0f);
+            float O4 = pm.O(12.0f);
+            float O5 = pm.O(8.0f);
+            float f16 = O2 * 2.0f;
+            float f17 = f16 * 2.0f;
+            float f18 = (f16 + f12) * (-0.5f);
+            float f19 = (O3 + f14) * (-0.9396926f);
+            float f20 = C - O2;
+            float f21 = C + max2;
+            float f22 = min - O3;
+            float f23 = max2 / 4.0f;
+            float f24 = (f15 - f23) - O5;
+            float f25 = min + max;
+            float f26 = f25 + O3;
+            float f27 = f15 + f23 + O5;
+            float f28 = min - f16;
+            float f29 = f25 + f16;
+            float f30 = f13 + f18;
+            float f31 = (C - f16) + O4;
+            float f32 = f13 - f18;
+            float f33 = (f21 + f16) - O4;
+            float f34 = f28 - O5;
+            float f35 = f15 + f19;
+            float f36 = f29 + O5;
+            float f37 = f15 - f19;
+            int i2 = 0;
+            float f38 = 1.0f;
+            float[] fArr = {f13, f20, 20.0f, f13, f21 + O2, 20.0f, f22, f24, 23.0f, f26, f24, 18.0f, f22, f27, 24.0f, f26 - pm.O(4.0f), f27, 24.0f, f28, f15, 19.0f, f29, f15, 19.0f, f30, f31, 17.0f, f32, f31, 17.0f, f30, f33, 20.0f, f32, f33, 20.0f, f34, f35, 20.0f, f36, f35, 19.0f, f34, f37, 21.0f, f36, f37, 18.0f, min - f17, f15, 19.0f, f25 + f17, f15, 19.0f};
+            float[] fArr2 = {0.02f, 0.42f, 0.0f, 0.32f, 0.0f, 0.4f, 0.0f, 0.4f, 0.0f, 0.4f, 0.0f, 0.4f, 0.14f, 0.6f, 0.16f, 0.64f, 0.14f, 0.7f, 0.14f, 0.9f, 0.2f, 0.75f, 0.2f, 0.85f, 0.09f, 0.45f, 0.09f, 0.45f, 0.09f, 0.45f, 0.11f, 0.45f, 0.14f, 0.75f, 0.2f, 0.8f};
+            int i3 = 0;
+            for (int i4 = 54; i3 < i4; i4 = 54) {
+                float f39 = fArr[i3];
+                float f40 = fArr[i3 + 1];
+                float O6 = pm.O(fArr[i3 + 2]) * 0.5f;
+                float f41 = fArr2[i2];
+                float f42 = fArr2[i2 + 1];
+                float f43 = f38 - l2;
+                if (f43 < f41) {
+                    f5 = max2;
+                    l = f38;
+                } else {
+                    f5 = max2;
+                    l = f38 - Utilities.l((f43 - f41) / (f42 - f41));
+                }
+                float[] fArr3 = fArr;
+                if (i3 == 18 || i3 == 19 || i3 == 6 || i3 == 7) {
+                    l = t43.i.getInterpolation(l);
+                }
+                float f44 = l2;
+                float f45 = f38;
+                float u = dd8.u(f45, f7, pm.M(12.0f), f40);
+                int i5 = (l > f45 ? 1 : (l == f45 ? 0 : -1));
+                if (i5 < 0) {
+                    f39 = pm.V1(f10, f39, t43.i.getInterpolation(l));
+                    u = pm.V1(f11, u, l);
+                    O6 = pm.V1(pm.O(8.0f), O6, l);
+                }
+                if (u > f21 + pm.M(8.0f)) {
+                    f38 = 1.0f;
+                    f6 = 1.0f - Utilities.l((((u - C) - f5) - pm.M(8.0f)) / pm.M(56.0f));
+                } else {
+                    f38 = 1.0f;
+                    f6 = 1.0f;
+                }
+                float l3 = (f38 - Utilities.l(n3i.a(f13, f15, f39, u) / (max * 2.0f))) * f3 * 0.5f * f6;
+                if (i5 < 0) {
+                    l3 = pm.V1(0.0f, l3, l);
+                }
+                cnVar.setBounds((int) (f39 - O6), (int) (u - O6), (int) (f39 + O6), (int) (u + O6));
+                cnVar.w = (int) (l3 * 255.0f);
+                cnVar.draw(canvas);
+                i3 += 3;
+                i2 += 2;
+                f7 = f2;
+                fArr = fArr3;
+                max2 = f5;
+                l2 = f44;
+            }
+        }
     }
 }

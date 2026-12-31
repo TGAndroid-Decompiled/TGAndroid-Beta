@@ -2,25 +2,27 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class x9d extends w9d {
+import org.telegram.tgnet.TLObject;
+public class x9d extends t9d {
+    int flags;
+
     @Override
     public final String getName() {
-        return "contacts.blocked";
+        return "userStatusLastWeek";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.blocked = Vector.deserialize(inputSerializedData, new u9d((byte) 1), z);
-        this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
-        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.by_me = TLObject.hasFlag(readInt32, 1);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(182326673);
-        Vector.serialize(outputSerializedData, this.blocked);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(1410997530);
+        int flag = TLObject.setFlag(this.flags, 1, this.by_me);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
     }
 }

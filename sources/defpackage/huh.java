@@ -1,15 +1,17 @@
 package defpackage;
-public abstract class huh {
-    public static g96 a(vw4 vw4Var) {
-        ach achVar = ach.c;
-        ?? obj = new Object();
-        obj.a = vw4Var;
-        obj.b = achVar;
-        return obj;
+public final class huh implements lw7 {
+    public static final huh a = new Object();
+
+    static {
+        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
     }
 
-    public static grb b(vw4 vw4Var) {
-        vw4Var.getClass();
-        return new grb(vw4Var);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

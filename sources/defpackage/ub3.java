@@ -1,44 +1,26 @@
 package defpackage;
 
-import java.util.Locale;
+import java.util.ArrayDeque;
 public final class ub3 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
+    public final byte[] a = new byte[8];
+    public final ArrayDeque b = new ArrayDeque();
+    public final lkf c = new lkf();
+    public b93 d;
+    public byte e;
     public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public long k;
-    public int l;
+    public long g;
 
-    public final String toString() {
-        int i = this.a;
-        int i2 = this.b;
-        int i3 = this.c;
-        int i4 = this.d;
-        int i5 = this.e;
-        int i6 = this.f;
-        int i7 = this.g;
-        int i8 = this.h;
-        int i9 = this.i;
-        int i10 = this.j;
-        long j = this.k;
-        int i11 = this.l;
-        String str = lbf.a;
-        Locale locale = Locale.US;
-        StringBuilder p = eu2.p("DecoderCounters {\n decoderInits=", i, ",\n decoderReleases=", i2, "\n queuedInputBuffers=");
-        eu2.w(p, i3, "\n skippedInputBuffers=", i4, "\n renderedOutputBuffers=");
-        eu2.w(p, i5, "\n skippedOutputBuffers=", i6, "\n droppedBuffers=");
-        eu2.w(p, i7, "\n droppedInputBuffers=", i8, "\n maxConsecutiveDroppedBuffers=");
-        eu2.w(p, i9, "\n droppedToKeyframeEvents=", i10, "\n totalVideoFrameProcessingOffsetUs=");
-        p.append(j);
-        p.append("\n videoFrameProcessingOffsetCount=");
-        p.append(i11);
-        p.append("\n}");
-        return p.toString();
+    public final boolean a(defpackage.ec3 r39) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ub3.a(ec3):boolean");
+    }
+
+    public final long b(ec3 ec3Var, int i) {
+        byte[] bArr = this.a;
+        ec3Var.e(bArr, 0, i, false);
+        long j = 0;
+        for (int i2 = 0; i2 < i; i2++) {
+            j = (j << 8) | (bArr[i2] & 255);
+        }
+        return j;
     }
 }

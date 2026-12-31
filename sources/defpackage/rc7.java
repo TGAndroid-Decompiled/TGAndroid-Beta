@@ -1,87 +1,137 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class rc7 extends zje {
-    public final wc7 w0;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+public final class rc7 implements RequestDelegate {
+    public final byte a = 1;
+    public final gg7 b;
+    public final int c;
+    public final int d;
+    public final long e;
+    public final long f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final int j;
+    public final int k;
+    public final int l;
+    public final int m;
+    public final int n;
+    public final long o;
+    public final int p;
+    public final boolean q;
+    public final int r;
+    public final boolean s;
+    public final boolean t;
 
-    public rc7(wc7 wc7Var) {
-        this.w0 = wc7Var;
-        this.g0 = wc7Var.g0.J;
+    public rc7(gg7 gg7Var, int i, int i2, long j, long j2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, long j3, int i11, boolean z, int i12, boolean z2, boolean z3) {
+        this.b = gg7Var;
+        this.c = i;
+        this.d = i2;
+        this.e = j;
+        this.f = j2;
+        this.g = i3;
+        this.h = i4;
+        this.i = i5;
+        this.j = i6;
+        this.k = i7;
+        this.l = i8;
+        this.m = i9;
+        this.n = i10;
+        this.o = j3;
+        this.p = i11;
+        this.q = z;
+        this.r = i12;
+        this.s = z2;
+        this.t = z3;
     }
 
     @Override
-    public final void H(int i, int i2, dc7 dc7Var) {
-        pv1 pv1Var;
-        dc7 dc7Var2;
-        wc7 wc7Var = this.w0;
-        rc7 rc7Var = wc7Var.e;
-        int i3 = rc7Var.v - rc7Var.u;
-        cd7 cd7Var = wc7Var.g0;
-        if (i3 > mk7.w1(cd7Var.x).r4.f2.f()) {
-            wc7Var.f();
-            return;
+    public final void run(TLObject tLObject, jxb jxbVar) {
+        int i;
+        switch (this.a) {
+            case 0:
+                gg7 gg7Var = this.b;
+                long j = this.e;
+                long j2 = this.f;
+                int i2 = this.c;
+                int i3 = this.d;
+                int i4 = this.g;
+                int i5 = this.h;
+                int i6 = this.i;
+                int i7 = this.j;
+                int i8 = this.k;
+                int i9 = this.l;
+                int i10 = this.m;
+                int i11 = this.n;
+                long j3 = this.o;
+                int i12 = this.p;
+                boolean z = this.q;
+                int i13 = this.r;
+                boolean z2 = this.s;
+                boolean z3 = this.t;
+                if (tLObject != null) {
+                    pnd pndVar = (pnd) tLObject;
+                    if (!(pndVar instanceof snd)) {
+                        gg7Var.Z3(pndVar, pndVar.messages.size(), j, j2, i2, i3, i4, false, i5, i6, i7, i8, i9, i10, false, i11, j3, i12, z, i13, z2, z3, null);
+                        return;
+                    }
+                    return;
+                } else if (jxbVar != null && "SHORTCUT_INVALID".equals(jxbVar.text)) {
+                    gg7Var.Z3(new rnd(), 0, j, j2, i2, i3, i4, false, i5, i6, i7, i8, i9, i10, false, i11, j3, i12, z, i13, z2, z3, null);
+                    return;
+                } else {
+                    return;
+                }
+            default:
+                if (tLObject != null) {
+                    pnd pndVar2 = (pnd) tLObject;
+                    if (!(pndVar2 instanceof snd)) {
+                        int i14 = this.d;
+                        if (i14 != 0 && !pndVar2.messages.isEmpty()) {
+                            i = ((fac) c50.g(1, pndVar2.messages)).id;
+                            int size = pndVar2.messages.size() - 1;
+                            while (true) {
+                                if (size >= 0) {
+                                    fac facVar = pndVar2.messages.get(size);
+                                    if (facVar.date > i14) {
+                                        i = facVar.id;
+                                    } else {
+                                        size--;
+                                    }
+                                }
+                            }
+                        } else {
+                            i = this.c;
+                        }
+                        this.b.Z3(pndVar2, pndVar2.messages.size(), this.e, this.f, this.g, i, i14, false, this.h, this.i, this.j, this.k, this.l, this.m, false, this.n, this.o, this.p, this.q, this.r, this.s, this.t, null);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        hc7 hc7Var = cd7Var.d;
-        hc7Var.e = rc7Var.u;
-        hc7Var.f = rc7Var.v;
-        dc7 a = wc7Var.a(dc7Var);
-        if (a != null && ((pv1Var = cd7Var.d.d) == null || pv1Var.m || (dc7Var2 = pv1Var.a) == null || dc7Var2.j1() != a.j1())) {
-            cd7Var.d.d = pv1.b(i, i2, a);
-        }
-        cd7Var.b();
-        cd7Var.a(true);
     }
 
-    @Override
-    public final boolean a() {
-        dc7 a;
-        TLRPC.Message message;
-        wc7 wc7Var = this.w0;
-        if (wc7Var.a == 0 && (a = wc7Var.a(null)) != null && (message = a.k) != null && message.rich_message != null) {
-            return false;
-        }
-        hc7 hc7Var = wc7Var.g0.d;
-        if (hc7Var != null && hc7Var.s) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean d() {
-        dc7 a;
-        TLRPC.Message message;
-        wc7 wc7Var = this.w0;
-        int i = wc7Var.a;
-        if (i == 0 && !wc7Var.g0.d.i) {
-            if (i != 0 || (a = wc7Var.a(null)) == null || (message = a.k) == null || message.rich_message == null || cv9.c(wc7Var.a(null))) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final ule p() {
-        return this.g0;
-    }
-
-    @Override
-    public final void v() {
-        super.v();
-        ov ovVar = this.w0.f;
-        if (ovVar != null) {
-            ovVar.invalidate();
-        }
-    }
-
-    @Override
-    public final boolean y(dc7 dc7Var) {
-        wc7 wc7Var = this.w0;
-        if (wc7Var.a == 0 && !wc7Var.g0.d.i && w()) {
-            return true;
-        }
-        return false;
+    public rc7(gg7 gg7Var, long j, long j2, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, long j3, int i11, boolean z, int i12, boolean z2, boolean z3) {
+        this.b = gg7Var;
+        this.e = j;
+        this.f = j2;
+        this.c = i;
+        this.d = i2;
+        this.g = i3;
+        this.h = i4;
+        this.i = i5;
+        this.j = i6;
+        this.k = i7;
+        this.l = i8;
+        this.m = i9;
+        this.n = i10;
+        this.o = j3;
+        this.p = i11;
+        this.q = z;
+        this.r = i12;
+        this.s = z2;
+        this.t = z3;
     }
 }

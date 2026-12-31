@@ -5,34 +5,23 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class ice extends TLMethod {
-    public y4c channel;
-    public boolean dark;
-    private int flags;
-    public int msg_id;
+    public long hash;
+    public int limit;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (2145983508 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (yjd) TLObject.TLdeserialize("stats.messageStats", tLObject, inputSerializedData, i, z);
+        return eod.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "stats.getMessageStats";
+        return "messages.getTopReactions";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1226791947);
-        int flag = TLObject.setFlag(this.flags, 1, this.dark);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeInt32(-1149164102);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

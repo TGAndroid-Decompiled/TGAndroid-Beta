@@ -1,17 +1,18 @@
 package defpackage;
-public final class bfh implements s08 {
-    public static final bfh a = new Object();
+public enum bfh implements k1i {
+    FORMAT_UNKNOWN(0),
+    FORMAT_LUMINANCE(1),
+    FORMAT_RGB8(2),
+    FORMAT_MONOCHROME(3);
+    
+    public final byte a;
 
-    static {
-        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)), 4)), 5)));
+    bfh(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final String toString() {
+        return "<" + bfh.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

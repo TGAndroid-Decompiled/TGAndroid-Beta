@@ -1,140 +1,159 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.view.View;
-import java.util.ArrayList;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_iv;
-public final class cp9 {
-    public final wp9 a;
-    public final ule b;
-    public final bp9 c;
+public final class cp9 extends MetricAffectingSpan {
+    public final fp9 a;
+    public final int b;
+    public final boolean c;
     public boolean d;
+    public int e;
 
-    public cp9(Context context, ule uleVar, bp9 bp9Var) {
-        this.b = uleVar;
-        this.c = bp9Var;
-        wp9 wp9Var = new wp9(context, uleVar);
-        this.a = wp9Var;
-        wp9Var.setPadding(nm.M(2.0f), nm.M(4.0f), nm.M(2.0f), nm.M(2.0f));
-        wp9Var.setAllowNewlines(false);
-        wp9Var.setInputType(147457);
-        wp9Var.setGravity(8388659);
-        wp9Var.setTextSize(1, Math.max(8, apa.S0 - 2));
-        wp9Var.setHint(fj6.M0(2131754447, null));
-        wp9Var.setListener(new uk9(this, bp9Var, (byte) 1));
-        wp9Var.setDelegate(new ve8(this, bp9Var, (byte) 27));
-        a();
+    public cp9(fp9 fp9Var, int i, boolean z) {
+        this.a = fp9Var;
+        this.b = i;
+        this.c = z;
     }
 
-    public static void d(TL_iv.PageBlock pageBlock) {
-        if (pageBlock != null) {
-            yjc yjcVar = pageBlock.caption;
-            yjc yjcVar2 = yjcVar;
-            if (yjcVar == null) {
-                ?? tLObject = new TLObject();
-                pageBlock.caption = tLObject;
-                yjcVar2 = tLObject;
+    public final void a(TextPaint textPaint) {
+        boolean z;
+        Typeface typeface;
+        int M;
+        int i;
+        int u0;
+        int i2;
+        int i3;
+        int i4 = this.b;
+        int i5 = i4 & 15;
+        if (i5 == 8) {
+            typeface = Typeface.MONOSPACE;
+        } else if (i5 == 11) {
+            typeface = pm.o();
+        } else if (i5 >= 1 && i5 <= 6) {
+            if (TLObject.hasFlag(i4, 32)) {
+                typeface = pm.r1("fonts/rmediumitalic.ttf");
+            } else {
+                typeface = pm.o();
             }
-            if (yjcVar2.text == null) {
-                yjcVar2.text = new TL_iv.textEmpty();
+        } else if (TLObject.hasFlag(i4, 256)) {
+            typeface = Typeface.MONOSPACE;
+        } else {
+            boolean hasFlag = TLObject.hasFlag(i4, 16);
+            if (!TLObject.hasFlag(i4, 32) && i5 != 12) {
+                z = false;
+            } else {
+                z = true;
             }
-            yjc yjcVar3 = pageBlock.caption;
-            if (yjcVar3.credit == null) {
-                yjcVar3.credit = new TL_iv.textEmpty();
-            }
-        }
-    }
-
-    public final void a() {
-        wp9 wp9Var = this.a;
-        wp9Var.updateColors();
-        int i = yle.A6;
-        ule uleVar = this.b;
-        yle.u0(i, uleVar);
-        ane.Y(wp9Var, ane.K(0.5f, i), uleVar);
-        wme K = ane.K(0.35f, i);
-        ane.n(wp9Var, 1, K.a, -1, 2, K.d, uleVar);
-    }
-
-    public final void b() {
-        TL_iv.PageBlock pageBlock;
-        nm0 L0 = this.c.L0();
-        if (L0 != null && (pageBlock = L0.b) != null) {
-            d(pageBlock);
-            TL_iv.RichText richText = L0.b.caption.text;
-            String l = dw9.l(richText);
-            wp9 wp9Var = this.a;
-            if (!String.valueOf(wp9Var.getText()).equals(l)) {
-                wp9Var.setTextSilently(dw9.r(richText, null, true));
-                wp9Var.f();
+            if (hasFlag) {
+                if (z) {
+                    typeface = pm.r1("fonts/rmediumitalic.ttf");
+                } else {
+                    typeface = pm.o();
+                }
+            } else if (z) {
+                typeface = pm.r1("fonts/ritalic.ttf");
+            } else {
+                typeface = null;
             }
         }
-    }
-
-    public final void c(Canvas canvas) {
-        bp9 bp9Var = this.c;
-        yje z0 = bp9Var.z0();
-        if (z0 != null) {
-            wp9 wp9Var = this.a;
-            if (wp9Var.getLayout() != null) {
-                canvas.save();
-                canvas.translate(wp9Var.getPaddingLeft() + wp9Var.getLeft(), wp9Var.getPaddingTop() + wp9Var.getTop());
-                z0.Y(canvas, bp9Var.E0(), 0);
-                canvas.restore();
+        if (typeface != null) {
+            textPaint.setTypeface(typeface);
+        }
+        int i6 = oia.S0;
+        if (i5 == 14 && this.d) {
+            M = pm.M(i6);
+        } else {
+            switch (i5) {
+                case 1:
+                    M = pm.M(i6 + 4);
+                    break;
+                case 2:
+                    M = pm.M(i6 + 2);
+                    break;
+                case 3:
+                    M = pm.M(i6 + 1);
+                    break;
+                case 4:
+                case 5:
+                case 6:
+                    M = pm.M(i6);
+                    break;
+                case 7:
+                case 13:
+                    M = pm.M(i6 - 2);
+                    break;
+                case 8:
+                    int i7 = i6 - 2;
+                    M = pm.M(Math.max(Math.min(10, i7), i7 - this.e));
+                    break;
+                case 9:
+                case 11:
+                case 12:
+                    M = pm.M(i6 - 2);
+                    break;
+                case 10:
+                    M = pm.M(i6 - 2);
+                    break;
+                case 14:
+                    M = pm.M(Math.max(8, i6 - 2));
+                    break;
+                case 15:
+                    M = pm.M(i6 - 2);
+                    break;
+                default:
+                    M = pm.M(i6);
+                    break;
             }
         }
-    }
-
-    public final void e(ArrayList arrayList) {
-        wp9 wp9Var = this.a;
-        Layout layout = wp9Var.getLayout();
-        if (layout == null) {
-            return;
+        if (TLObject.hasFlag(i4, 6144)) {
+            M -= pm.M(4.0f);
         }
-        arrayList.add(new ap9(this, layout, wp9Var.getPaddingLeft() + wp9Var.getLeft(), wp9Var.getPaddingTop() + wp9Var.getTop()));
-    }
-
-    public final boolean f(int i, int i2) {
-        int lineForVertical;
-        wp9 wp9Var = this.a;
-        Layout layout = wp9Var.getLayout();
-        if (layout == null) {
-            return false;
-        }
-        int paddingLeft = i - (wp9Var.getPaddingLeft() + wp9Var.getLeft());
-        int paddingTop = i2 - (wp9Var.getPaddingTop() + wp9Var.getTop());
-        if (paddingTop >= 0 && paddingTop < layout.getHeight() && (lineForVertical = layout.getLineForVertical(paddingTop)) >= 0 && lineForVertical < layout.getLineCount()) {
-            float f = paddingLeft;
-            if (f >= layout.getLineLeft(lineForVertical) && f <= layout.getLineRight(lineForVertical)) {
-                return true;
+        textPaint.setTextSize(M);
+        if (!this.c) {
+            textPaint.setFlags(TLObject.setFlag(TLObject.setFlag(textPaint.getFlags(), 8, TLObject.hasFlag(i4, 64)), 16, TLObject.hasFlag(i4, 128)));
+            if (i5 != 8) {
+                fp9 fp9Var = this.a;
+                if (i5 == 11) {
+                    if (fp9Var.D()) {
+                        i3 = ave.Nb;
+                    } else {
+                        i3 = ave.Hd;
+                    }
+                    u0 = ave.u0(i3, fp9Var.D);
+                } else if (i5 == 10) {
+                    if (fp9Var.D()) {
+                        i2 = ave.Qc;
+                    } else {
+                        i2 = ave.Pc;
+                    }
+                    u0 = ave.q1(0.5f, ave.u0(i2, fp9Var.D));
+                } else {
+                    if (fp9Var.D()) {
+                        i = ave.Qc;
+                    } else {
+                        i = ave.Pc;
+                    }
+                    u0 = ave.u0(i, fp9Var.D);
+                }
+                textPaint.setColor(u0);
             }
         }
-        return false;
-    }
-
-    public final void g(int i, int i2, int i3, int i4) {
-        int M = nm.M(16.0f) + i;
-        int max = Math.max(M, (i3 - i2) - nm.M(16.0f));
-        wp9 wp9Var = this.a;
-        wp9Var.layout(M, i4, max, wp9Var.getMeasuredHeight() + i4);
-    }
-
-    public final int h(int i, int i2, int i3) {
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, ((i3 - i) - i2) - (nm.M(16.0f) << 1)), 1073741824);
-        wp9 wp9Var = this.a;
-        wp9Var.measure(makeMeasureSpec, 0);
-        return wp9Var.getMeasuredHeight();
-    }
-
-    public final void i() {
-        TL_iv.PageBlock pageBlock;
-        nm0 L0 = this.c.L0();
-        if (L0 != null && (pageBlock = L0.b) != null) {
-            d(pageBlock);
-            L0.b.caption.text = dw9.f(this.a.getText());
+        if (TLObject.hasFlag(i4, 4096)) {
+            textPaint.baselineShift -= pm.M(6.0f);
+        } else if (TLObject.hasFlag(i4, 2048)) {
+            textPaint.baselineShift = pm.M(2.0f) + textPaint.baselineShift;
         }
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        a(textPaint);
+    }
+
+    @Override
+    public final void updateMeasureState(TextPaint textPaint) {
+        a(textPaint);
     }
 }

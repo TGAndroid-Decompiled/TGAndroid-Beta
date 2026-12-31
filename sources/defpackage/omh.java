@@ -1,12 +1,17 @@
 package defpackage;
-public final class omh extends c6h {
-    public final void c(hoh hohVar) {
-        b();
-        anh.q((anh) this.b, (aph) hohVar.a());
+public final class omh implements lw7 {
+    public static final omh a = new Object();
+
+    static {
+        emg.o(emg.j(yxg.class, emg.n(emg.j(yxg.class, new rwg(1)), 2)));
     }
 
-    public final void d(qwh qwhVar) {
-        b();
-        anh.s((anh) this.b, (ywh) qwhVar.a());
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

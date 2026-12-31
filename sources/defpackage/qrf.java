@@ -1,117 +1,14 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.ShapeDrawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-public final class qrf extends FrameLayout implements rle {
-    public final ule a;
-    public final w0 b;
-    public final TextView[] c;
-    public int d;
-    public boolean e;
-    public final sn f;
-    public final Paint h;
+import android.text.TextPaint;
+public final class qrf {
+    public int a;
+    public CharSequence b;
+    public int c;
 
-    public qrf(Context context, CharSequence[] charSequenceArr, nof nofVar, ule uleVar) {
-        super(context);
-        int i;
-        this.d = 0;
-        this.e = false;
-        this.h = new Paint(1);
-        this.a = uleVar;
-        w0 w0Var = new w0(this, context, uleVar);
-        this.b = w0Var;
-        this.f = new sn(new prf(this, (byte) 0), 420L, i63.h);
-        w0Var.setOrientation(0);
-        w0Var.setPadding(nm.M(3.0f), nm.M(3.0f), nm.M(3.0f), nm.M(3.0f));
-        this.c = new TextView[charSequenceArr.length];
-        for (int i2 = 0; i2 < charSequenceArr.length; i2++) {
-            TextView textView = new TextView(context);
-            textView.setPadding(nm.M(12.0f), nm.M(6.0f), nm.M(12.0f), nm.M(6.0f));
-            textView.setTypeface(nm.o());
-            textView.setTextSize(1, 14.0f);
-            textView.setText(charSequenceArr[i2]);
-            textView.setOnClickListener(new yf(this, nofVar, i2, (byte) 21));
-            u0i.a(textView);
-            w0 w0Var2 = this.b;
-            if (i2 == 0) {
-                i = 0;
-            } else {
-                i = 3;
-            }
-            w0Var2.addView(textView, euh.q(-2, -2, 0.0f, 19, i, 0, 0, 0));
-            this.c[i2] = textView;
-        }
-        addView(this.b, euh.e(-2, -2, 17));
-        updateColors();
-    }
-
-    public final void a() {
-        int i = 0;
-        float f = this.f.f(false, this.d);
-        while (true) {
-            TextView[] textViewArr = this.c;
-            if (i < textViewArr.length) {
-                float l = Utilities.l(1.0f - Math.abs(f - i));
-                TextView textView = textViewArr[i];
-                int i2 = yle.t6;
-                ule uleVar = this.a;
-                textView.setTextColor(so2.f(l, yle.u0(i2, uleVar), yle.u0(yle.xi, uleVar)));
-                i++;
-            } else {
-                this.b.invalidate();
-                return;
-            }
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(yle.t6));
-        hashSet.add(Integer.valueOf(yle.xi));
-        hashSet.add(Integer.valueOf(yle.X5));
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        w0 w0Var;
-        if (this.e && view == (w0Var = this.b)) {
-            float O = nm.O(1.67f);
-            float O2 = nm.O(0.67f);
-            Paint paint = this.h;
-            paint.setShadowLayer(O, 0.0f, O2, 520093696);
-            paint.setColor(yle.u0(yle.X5, this.a));
-            RectF rectF = nm.P;
-            rectF.set(w0Var.getX(), w0Var.getY(), w0Var.getX() + w0Var.getWidth(), w0Var.getY() + w0Var.getHeight());
-            canvas.drawRoundRect(rectF, nm.M(18.0f), nm.M(18.0f), paint);
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    public void setSelected(int i) {
-        if (this.d == i) {
-            return;
-        }
-        this.d = i;
-        a();
-    }
-
-    @Override
-    public final void updateColors() {
-        ShapeDrawable Z;
-        a();
-        if (this.e) {
-            Z = null;
-        } else {
-            Z = yle.Z(nm.M(18.0f), yle.u0(yle.X5, this.a));
-        }
-        this.b.setBackground(Z);
+    public final int a(TextPaint textPaint) {
+        int ceil = (int) Math.ceil(wj5.h(this.b, textPaint));
+        this.c = ceil;
+        return Math.max(0, ceil);
     }
 }

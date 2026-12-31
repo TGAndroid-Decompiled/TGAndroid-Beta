@@ -1,17 +1,29 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ije extends c4 {
-    public static final Parcelable.Creator<ije> CREATOR = new mnh((byte) 16);
-    public String a;
-    public String b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class ije extends TLMethod {
+    public byte[] g_b;
+    public v4c peer;
+    public foc protocol;
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.l(parcel, 2, this.a);
-        n0i.l(parcel, 3, this.b);
-        n0i.s(parcel, r);
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return isd.a(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "phone.acceptCall";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1003664544);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByteArray(this.g_b);
+        this.protocol.serializeToStream(outputSerializedData);
     }
 }

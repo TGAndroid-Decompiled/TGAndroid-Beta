@@ -1,23 +1,6 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public final class kwb extends mub {
-    public boolean new_value;
-
-    @Override
-    public final String getName() {
-        return "channelAdminLogEventActionTogglePreHistoryHidden";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.new_value = inputSerializedData.readBool(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1599903217);
-        outputSerializedData.writeBool(this.new_value);
-    }
+import org.telegram.tgnet.TLObject;
+public abstract class kwb extends TLObject {
+    public static final int a = 0;
 }

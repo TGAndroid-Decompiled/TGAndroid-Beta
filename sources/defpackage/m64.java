@@ -1,197 +1,38 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ShapeDrawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.io.Serializable;
-import java.util.HashSet;
-public final class m64 extends LinearLayout implements rle {
-    public final ule a;
-    public final FrameLayout[] b;
-    public final cg0[] c;
-    public final FrameLayout[] d;
-    public final FrameLayout[] e;
-    public final float[] f;
-    public final int[] h;
-    public ubf n;
-    public v6f r;
-    public int s;
-    public ValueAnimator w;
-    public int x;
-    public static final int[] y = {2131624310, 2131624308, 2131624309};
-    public static final int[] H = {2131743400, 2131743401, 2131743397};
+import java.util.Map;
+public final class m64 {
+    public final String a;
+    public final long b;
+    public final Map c;
 
-    public m64(Context context, ule uleVar) {
-        super(context);
-        int i = 3;
-        this.b = new FrameLayout[3];
-        this.c = new cg0[3];
-        this.d = new FrameLayout[3];
-        this.e = new FrameLayout[3];
-        this.f = new float[3];
-        this.h = new int[3];
-        int i2 = -1;
-        this.s = -1;
-        this.a = uleVar;
-        ?? r5 = 0;
-        setOrientation(0);
-        setPadding(nm.M(8.0f), 0, nm.M(8.0f), 0);
-        setClipChildren(false);
-        int i3 = 0;
-        while (i3 < i) {
-            FrameLayout frameLayout = new FrameLayout(context);
-            frameLayout.setClipChildren(r5);
-            u0i.b(frameLayout, 0.05f, 1.25f);
-            frameLayout.setOnClickListener(new v0(this, i3, (byte) 6));
-            addView(frameLayout, euh.p(r5, i2, 1.0f, 119));
-            this.b[i3] = frameLayout;
-            cg0 cg0Var = new cg0(context);
-            cg0Var.setImageDrawable(new ic9(y[i3], nm.M(160.0f), nm.M(160.0f)));
-            frameLayout.addView(cg0Var, euh.d(160, 160.0f, 49, 0.0f, 12.0f, 0.0f, 0.0f));
-            this.c[i3] = cg0Var;
-            FrameLayout frameLayout2 = new FrameLayout(context);
-            TextView b = s3i.b(context, 14.0f, yle.t6, true, null);
-            int[] iArr = H;
-            b.setText(fj6.M0(iArr[i3], null));
-            b.setSingleLine();
-            b.setPadding(nm.M(10.0f), r5, nm.M(10.0f), r5);
-            frameLayout2.addView(b, euh.e(-2, -2, 17));
-            FrameLayout frameLayout3 = new FrameLayout(context);
-            frameLayout3.setPadding(nm.M(10.0f), r5, nm.M(10.0f), r5);
-            int M = nm.M(13.0f);
-            int i4 = yle.xi;
-            ShapeDrawable Z = yle.Z(M, yle.u0(i4, uleVar));
-            wme M2 = ane.M(i4);
-            frameLayout3.setBackground(Z);
-            ane.j(frameLayout3, Z, M2, null, uleVar);
-            frameLayout2.addView(frameLayout3, euh.e(-2, 26, 17));
-            TextView b2 = s3i.b(context, 14.0f, yle.a6, true, null);
-            b2.setText(fj6.M0(iArr[i3], null));
-            b2.setSingleLine();
-            frameLayout3.addView(b2, euh.e(-2, -2, 17));
-            frameLayout.addView(frameLayout2, euh.e(-2, 26, 49));
-            this.d[i3] = frameLayout2;
-            this.e[i3] = frameLayout3;
-            i3++;
-            i = 3;
-            i2 = -1;
-            r5 = 0;
-        }
-        boolean z = r5;
-        b(z ? 1 : 0, z);
+    public m64(String str, long j, Map map) {
+        map.getClass();
+        this.a = str;
+        this.b = j;
+        this.c = map;
     }
 
-    public final void a() {
-        for (int i = 0; i < 3; i++) {
-            int i2 = yle.w6;
-            ule uleVar = this.a;
-            int f = so2.f(this.f[i], yle.u0(i2, uleVar), yle.u0(yle.xi, uleVar));
-            int[] iArr = this.h;
-            if (f != iArr[i]) {
-                iArr[i] = f;
-                cg0[] cg0VarArr = this.c;
-                cg0VarArr[i].setColorFilter(new PorterDuffColorFilter(f, PorterDuff.Mode.SRC_IN));
-                cg0VarArr[i].invalidate();
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof m64) {
+                m64 m64Var = (m64) obj;
+                if (!this.a.equals(m64Var.a) || this.b != m64Var.b || !lv5.a(this.c, m64Var.c)) {
+                    return false;
+                }
+                return true;
             }
+            return false;
         }
+        return true;
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(yle.w6));
+    public final int hashCode() {
+        long j = this.b;
+        return this.c.hashCode() + (((this.a.hashCode() * 31) + ((int) (j ^ (j >>> 32)))) * 31);
     }
 
-    public final void b(int i, boolean z) {
-        float f;
-        if (this.s != i) {
-            this.s = i;
-            ValueAnimator valueAnimator = this.w;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.w = null;
-            }
-            int i2 = 0;
-            while (true) {
-                float f2 = 1.0f;
-                if (i2 >= 3) {
-                    break;
-                }
-                if (i2 != i) {
-                    f2 = 0.0f;
-                }
-                FrameLayout[] frameLayoutArr = this.e;
-                if (z) {
-                    nu8.u(frameLayoutArr[i2].animate().scaleX(f2).scaleY(f2).alpha(f2), i63.h, 320L);
-                } else {
-                    frameLayoutArr[i2].animate().cancel();
-                    frameLayoutArr[i2].setScaleX(f2);
-                    frameLayoutArr[i2].setScaleY(f2);
-                    frameLayoutArr[i2].setAlpha(f2);
-                }
-                i2++;
-            }
-            float[] fArr = this.f;
-            if (z) {
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                this.w = ofFloat;
-                ofFloat.addUpdateListener(new k64(this, (Serializable) ((float[]) fArr.clone()), i, (byte) 0));
-                this.w.addListener(new dh2(this, (byte) 23));
-                this.w.setInterpolator(i63.h);
-                this.w.setDuration(320L);
-                this.w.start();
-            } else {
-                for (int i3 = 0; i3 < 3; i3++) {
-                    if (i3 == i) {
-                        f = 1.0f;
-                    } else {
-                        f = 0.0f;
-                    }
-                    fArr[i3] = f;
-                }
-                a();
-            }
-            ic9 x = this.c[i].getImageReceiver().x();
-            if (x != null) {
-                if (x.p() > 0.8f) {
-                    x.P(false, 0.0f);
-                }
-                x.D(true);
-            }
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int max = Math.max(nm.M(48.0f), Math.min(nm.M(160.0f), (int) (((((size - getPaddingLeft()) - getPaddingRight()) / 3) - nm.M(8.0f)) / 0.61f)));
-        if (max != this.x) {
-            this.x = max;
-            for (int i3 = 0; i3 < 3; i3++) {
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.c[i3].getLayoutParams();
-                layoutParams.height = max;
-                layoutParams.width = max;
-                ((FrameLayout.LayoutParams) this.d[i3].getLayoutParams()).topMargin = nm.M(22.0f) + max;
-            }
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(66.0f) + max, 1073741824));
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            ValueAnimator valueAnimator = this.w;
-            if (valueAnimator != null && valueAnimator.isRunning()) {
-                return;
-            }
-            a();
-        } catch (Exception e) {
-            ug4.g(e, true);
-        }
+    public final String toString() {
+        return "EventMetadata(sessionId=" + this.a + ", timestamp=" + this.b + ", additionalCustomKeys=" + this.c + ')';
     }
 }

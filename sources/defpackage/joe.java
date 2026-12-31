@@ -1,7 +1,31 @@
 package defpackage;
-public final class joe extends dc7 {
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class joe extends TLMethod {
+    public long session_id;
+
     @Override
-    public final boolean A5() {
-        return false;
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (1478780131 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (s1d) TLObject.TLdeserialize("tonConnectNextEventId", tLObject, inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "wallet.tonConnectNextEventId";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2002612804);
+        outputSerializedData.writeInt64(this.session_id);
     }
 }

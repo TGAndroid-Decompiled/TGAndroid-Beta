@@ -1,6 +1,17 @@
 package defpackage;
+public final class d1i implements lw7 {
+    public static final d1i a = new Object();
 
-import android.content.SharedPreferences;
-public abstract class d1i {
-    public static SharedPreferences a;
+    static {
+        emg.o(emg.i(vvg.class, new qtg(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

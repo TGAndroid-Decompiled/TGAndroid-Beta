@@ -1,17 +1,26 @@
 package defpackage;
-public final class gnh implements s08 {
-    public static final gnh a = new Object();
 
-    static {
-        zkg.l(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, new cpg(1)), 2)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class gnh extends e4 {
+    public static final Parcelable.Creator<gnh> CREATOR = new cch((byte) 15);
+    public final String a;
+    public final String b;
+    public final long c;
+
+    public gnh(long j, String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = j;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.l(parcel, 2, this.a);
+        o8i.l(parcel, 3, this.b);
+        o8i.q(parcel, 4, 8);
+        parcel.writeLong(this.c);
+        o8i.s(parcel, r);
     }
 }

@@ -2,20 +2,27 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class lfd extends ifd {
+import org.telegram.tgnet.TLObject;
+public final class lfd extends TLObject {
+    public static final int a = 0;
+    public byte[] tmp_password;
+    public int valid_until;
+
     @Override
     public final String getName() {
-        return "messages.messagesNotModified";
+        return "account.tmpPassword";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.count = inputSerializedData.readInt32(z);
+        this.tmp_password = inputSerializedData.readByteArray(z);
+        this.valid_until = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1951620897);
-        outputSerializedData.writeInt32(this.count);
+        outputSerializedData.writeInt32(-614138572);
+        outputSerializedData.writeByteArray(this.tmp_password);
+        outputSerializedData.writeInt32(this.valid_until);
     }
 }

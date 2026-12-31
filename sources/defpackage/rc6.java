@@ -1,29 +1,12 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.EditText;
-public final class rc6 extends EditText {
-    public final byte a;
-
-    public rc6(Context context, byte b) {
-        super(context);
-        this.a = b;
-    }
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class rc6 extends CharacterStyle {
+    public final float a = 0.75f;
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                if (motionEvent.getAction() == 1) {
-                    setCursorVisible(true);
-                }
-                return super.onTouchEvent(motionEvent);
-            default:
-                if (motionEvent.getAction() == 1) {
-                    setCursorVisible(true);
-                }
-                return super.onTouchEvent(motionEvent);
-        }
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setAlpha((int) (this.a * textPaint.getAlpha()));
     }
 }

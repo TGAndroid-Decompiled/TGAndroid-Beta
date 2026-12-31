@@ -1,64 +1,51 @@
 package defpackage;
+public final class cy3 implements yjf {
+    public final byte a;
+    public final fz3 b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class cy3 extends FrameLayout {
-    public final EditTextBoldCursor a;
+    public cy3(fz3 fz3Var, byte b) {
+        this.a = b;
+        this.b = fz3Var;
+    }
 
-    public cy3(Context context) {
-        super(context);
-        int i;
-        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
-        this.a = editTextBoldCursor;
-        ane.X(editTextBoldCursor, yle.A6, null);
-        ane.D(editTextBoldCursor, yle.B6, null);
-        editTextBoldCursor.setTextSize(1, 16.0f);
-        editTextBoldCursor.setLines(1);
-        editTextBoldCursor.setMaxLines(1);
-        editTextBoldCursor.setSingleLine(true);
-        editTextBoldCursor.setEllipsize(TextUtils.TruncateAt.END);
-        if (fj6.a0) {
-            i = 5;
-        } else {
-            i = 3;
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        fz3 fz3Var = this.b;
+        Integer num = (Integer) obj;
+        switch (b) {
+            case 0:
+                jy0 jy0Var = fz3Var.c;
+                boolean z = fz3Var.t1;
+                boolean z2 = fz3Var.d;
+                if (z != z2) {
+                    fz3Var.t1 = z2;
+                    jy0Var.clearAnimation();
+                    float f = 0.0f;
+                    if (fz3Var.d) {
+                        int i = pm.q.y;
+                        int i2 = fz3Var.e;
+                        f = Math.min(0.0f, Math.max(((i - i2) * 0.3f) - fz3Var.w1, (-i2) / 3.0f));
+                    }
+                    jy0Var.animate().translationY(f).setDuration(250L).setInterpolator(kb.w).start();
+                    return;
+                }
+                return;
+            case 1:
+                tr1 tr1Var = fz3Var.o1;
+                if (!tr1Var.q() && tr1Var.getCurrentPosition() != num.intValue()) {
+                    tr1Var.C(num.intValue());
+                    ez3 ez3Var = fz3Var.p1;
+                    ez3Var.J = num.intValue();
+                    ez3Var.invalidate();
+                    return;
+                }
+                return;
+            default:
+                int intValue = num.intValue();
+                int i3 = fz3.B1;
+                fz3Var.C0(intValue);
+                return;
         }
-        editTextBoldCursor.setGravity(i | 16);
-        editTextBoldCursor.setBackgroundDrawable(null);
-        editTextBoldCursor.setPadding(0, 0, 0, 0);
-        editTextBoldCursor.setInputType(editTextBoldCursor.getInputType() | 16384);
-        addView(editTextBoldCursor, euh.d(-1, -1.0f, (fj6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
-    }
-
-    public final void a(String str) {
-        EditTextBoldCursor editTextBoldCursor = this.a;
-        editTextBoldCursor.setText("");
-        editTextBoldCursor.setHint(str);
-        setWillNotDraw(true);
-    }
-
-    public String getText() {
-        return this.a.getText().toString();
-    }
-
-    public EditTextBoldCursor getTextView() {
-        return this.a;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), nm.M(50.0f));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - nm.M(42.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
-    }
-
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
     }
 }

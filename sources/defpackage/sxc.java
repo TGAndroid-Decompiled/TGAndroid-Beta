@@ -1,29 +1,40 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public final class sxc extends rvc {
-    public int chat_id;
-    public int date;
-    public int max_date;
-
-    @Override
-    public final String getName() {
-        return "updateEncryptedMessagesRead";
-    }
-
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class sxc extends mxc {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.chat_id = inputSerializedData.readInt32(z);
-        this.max_date = inputSerializedData.readInt32(z);
-        this.date = inputSerializedData.readInt32(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(956179895);
-        outputSerializedData.writeInt32(this.chat_id);
-        outputSerializedData.writeInt32(this.max_date);
-        outputSerializedData.writeInt32(this.date);
+        int readInt32 = inputSerializedData.readInt32(z) & (-32705);
+        this.flags = readInt32;
+        this.limited = TLObject.hasFlag(readInt32, 1);
+        this.sold_out = TLObject.hasFlag(this.flags, 2);
+        this.birthday = TLObject.hasFlag(this.flags, 4);
+        this.id = inputSerializedData.readInt64(z);
+        this.sticker = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.stars = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.availability_remains = inputSerializedData.readInt32(z);
+            this.availability_total = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.availability_resale = inputSerializedData.readInt64(z);
+        }
+        this.convert_stars = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.first_sale_date = inputSerializedData.readInt32(z);
+            this.last_sale_date = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.upgrade_stars = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.resell_min_stars = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.title = inputSerializedData.readString(z);
+        }
+        roe.a(this);
     }
 }

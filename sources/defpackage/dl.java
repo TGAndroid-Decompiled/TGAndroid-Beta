@@ -1,34 +1,22 @@
 package defpackage;
-public abstract class dl {
-    public static final Class a;
-    public static final boolean b;
+public interface dl {
+    void a(ax6 ax6Var);
 
-    static {
-        Class<?> cls;
-        boolean z;
-        Class<?> cls2 = null;
-        try {
-            cls = Class.forName("libcore.io.Memory");
-        } catch (Throwable unused) {
-            cls = null;
-        }
-        a = cls;
-        try {
-            cls2 = Class.forName("org.robolectric.Robolectric");
-        } catch (Throwable unused2) {
-        }
-        if (cls2 != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        b = z;
-    }
+    void b(fa3 fa3Var);
 
-    public static boolean a() {
-        if (a != null && !b) {
-            return true;
-        }
-        return false;
-    }
+    void c(cl clVar, int i, long j);
+
+    void n(dpf dpfVar);
+
+    void onRenderedFirstFrame(cl clVar);
+
+    void onSeekStarted(cl clVar);
+
+    void s(n74 n74Var);
+
+    void u(cl clVar, ax6 ax6Var);
+
+    void w(cl clVar, int i);
+
+    void y(e84 e84Var, uh2 uh2Var);
 }

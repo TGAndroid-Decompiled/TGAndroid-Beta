@@ -1,34 +1,29 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-public final class vi6 implements Runnable {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+public final class vi6 implements RequestDelegate {
     public final byte a;
-    public final fj6 b;
+    public final ej6 b;
     public final String c;
-    public final j66 d;
 
-    public vi6(fj6 fj6Var, String str, j66 j66Var, byte b) {
+    public vi6(ej6 ej6Var, String str, byte b) {
         this.a = b;
-        this.b = fj6Var;
+        this.b = ej6Var;
         this.c = str;
-        this.d = j66Var;
     }
 
     @Override
-    public final void run() {
+    public final void run(TLObject tLObject, jxb jxbVar) {
         byte b = this.a;
-        j66 j66Var = this.d;
         String str = this.c;
-        fj6 fj6Var = this.b;
+        ej6 ej6Var = this.b;
         switch (b) {
             case 0:
-                nm.h3(new vi6(fj6Var, str, j66Var, (byte) 1));
+                pm.h3(new wi6(ej6Var, jxbVar, str, tLObject));
                 return;
             default:
-                SharedPreferences.Editor edit = mk7.g1().edit();
-                edit.putBoolean("langpack_patched" + str, true).apply();
-                j66Var.run();
-                fj6Var.Q = false;
+                pm.h3(new wi6(ej6Var, jxbVar, tLObject, str));
                 return;
         }
     }

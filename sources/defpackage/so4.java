@@ -1,68 +1,80 @@
 package defpackage;
+
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.SubMenu;
+import android.view.View;
+import android.widget.RelativeLayout;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 public final class so4 {
-    public boolean c;
-    public int e;
-    public long h;
-    public final qo4 i;
-    public ro4 a = new ro4();
-    public ro4 b = new ro4();
-    public long d = -9223372036854775807L;
-    public float f = -1.0f;
-    public float g = -1.0f;
+    public static final eo4 p = new Object();
+    public static final List q = Arrays.asList(2131296505, 2131296493, 2131296499, 2131296511, 2131296501, 2131296514, 2131296510, 2131296500, 2131296504, 2131296495);
+    public static final List r = Arrays.asList(2131296493, 2131296499, 2131296511, 2131296500, 2131296501, 2131296514, 2131296510, 2131296504);
+    public final View a;
+    public final qo4 b;
+    public Menu e;
+    public final int i;
+    public Runnable j;
+    public qh0 k;
+    public final wue n;
+    public final en0 o;
+    public final Rect c = new Rect();
+    public final Rect d = new Rect();
+    public ArrayList f = new ArrayList();
+    public MenuItem.OnMenuItemClickListener g = p;
+    public boolean h = true;
+    public final fo4 l = new fo4(this);
+    public final m03 m = new m03((byte) 19);
 
-    public so4(qo4 qo4Var) {
-        this.i = qo4Var;
+    public so4(Context context, View view, int i, wue wueVar, en0 en0Var) {
+        this.a = view;
+        this.i = i;
+        this.o = en0Var;
+        this.n = wueVar;
+        this.b = new qo4(this, context, view);
     }
 
-    public final long a() {
-        if (this.a.a()) {
-            ro4 ro4Var = this.a;
-            long j = ro4Var.e;
-            if (j == 0) {
-                return 0L;
-            }
-            return ro4Var.f / j;
-        }
-        return -9223372036854775807L;
+    public static AnimatorSet a(RelativeLayout relativeLayout, int i, AnimatorListenerAdapter animatorListenerAdapter) {
+        AnimatorSet animatorSet = new AnimatorSet();
+        animatorSet.playTogether(ObjectAnimator.ofFloat(relativeLayout, View.ALPHA, 1.0f, 0.0f).setDuration(100L));
+        animatorSet.setStartDelay(i);
+        animatorSet.addListener(animatorListenerAdapter);
+        return animatorSet;
     }
 
-    public final void b(long r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.so4.b(long):void");
+    public static void e(android.view.View r4, android.view.MenuItem r5, boolean r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.so4.e(android.view.View, android.view.MenuItem, boolean):void");
+    }
+
+    public final android.widget.LinearLayout b(android.content.Context r22, android.view.MenuItem r23, boolean r24, boolean r25, boolean r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.so4.b(android.content.Context, android.view.MenuItem, boolean, boolean, boolean):android.widget.LinearLayout");
     }
 
     public final void c() {
-        float f;
-        float f2;
-        boolean a = this.a.a();
-        if (a) {
-            ro4 ro4Var = this.a;
-            long j = ro4Var.e;
-            long j2 = 0;
-            if (j != 0) {
-                j2 = ro4Var.f / j;
-            }
-            f = (float) (1.0E9d / j2);
-        } else {
-            f = this.f;
-        }
-        float f3 = this.g;
-        if (f != f3) {
-            if (f != -1.0f) {
-                if (f3 != -1.0f) {
-                    if (a && this.a.f >= 5000000000L) {
-                        f2 = 0.1f;
-                    } else {
-                        f2 = 1.0f;
-                    }
-                    if (Math.abs(f - f3) < f2) {
-                        return;
-                    }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.so4.c():void");
+    }
+
+    public final ArrayList d(Menu menu) {
+        qh0 qh0Var;
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; menu != null && i < menu.size(); i++) {
+            MenuItem item = menu.getItem(i);
+            if (item.isVisible() && item.isEnabled()) {
+                SubMenu subMenu = item.getSubMenu();
+                if (subMenu != null) {
+                    arrayList.addAll(d(subMenu));
+                } else if ((item.getItemId() != 2131296504 || (qh0Var = this.k) == null || ((Boolean) qh0Var.run()).booleanValue()) && item.getItemId() != 16908353 && item.getItemId() != 16909808 && (item.getItemId() != 2131296505 || this.j == null)) {
+                    arrayList.add(item);
                 }
-            } else if (this.e < 30) {
-                return;
             }
-            this.g = f;
-            this.i.i(f);
         }
+        return arrayList;
     }
 }

@@ -1,84 +1,200 @@
 package defpackage;
+public final class fp6 extends mzg {
+    public int a;
+    public final wjc b;
+    public dsc c = new urc();
 
-import android.content.SharedPreferences;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-import java.util.concurrent.CancellationException;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.ui.ActionBar.e;
-public final class fp6 implements g03, OnSuccessListener, OnFailureListener {
-    public final jp6 a;
-
-    public fp6(jp6 jp6Var) {
-        this.a = jp6Var;
+    public fp6(wjc wjcVar) {
+        this.b = wjcVar;
     }
 
-    @Override
-    public final void onFailure(Exception exc) {
-        int i;
-        jp6 jp6Var = this.a;
-        kp6 kp6Var = jp6Var.m0;
-        if (!jp6Var.f0) {
-            if (exc instanceof ConnectionsManager.RequestException) {
-                String message = exc.getMessage();
-                if (message != null) {
-                    if (message.contains("SESSION_PASSWORD_NEEDED")) {
-                        TLMethod<?> tLMethod = new TLMethod<>();
-                        i = ((e) kp6Var).currentAccount;
-                        ConnectionsManager.getInstance(i).sendRequest(tLMethod, new ep6(jp6Var, (byte) 1), 10);
-                        return;
-                    }
-                    boolean z = z21.a;
-                    new v41(kp6Var.d0, null).f0(message, false);
-                }
-            } else if (!(exc instanceof CancellationException)) {
-                ug4.g(exc, true);
-            }
-            if (jp6Var.o()) {
-                jp6Var.u(false);
-            }
+    public static urc x(dsc dscVar) {
+        if (dscVar.texts.isEmpty()) {
+            return new urc();
         }
+        if (dscVar.texts.size() == 1) {
+            return dscVar.texts.get(0);
+        }
+        return dscVar;
     }
 
     @Override
-    public final void onSuccess(Object obj) {
-        c8d c8dVar = (c8d) obj;
-        jp6 jp6Var = this.a;
-        kp6 kp6Var = jp6Var.m0;
-        if (jp6Var.f0) {
+    public final void a(em0 em0Var) {
+        int i = this.a;
+        if (i >= 64) {
             return;
         }
-        if (c8dVar instanceof e8d) {
-            e8d e8dVar = (e8d) c8dVar;
-            kp6Var.v0 = e8dVar.sim_check_required;
-            icd icdVar = e8dVar.terms_of_service;
-            if (icdVar != null) {
-                kp6Var.y0 = icdVar;
-            }
-            kp6Var.a2(5, true, eu2.m("fromFirebasePhoneNumberVerification", true), false);
-        } else if (c8dVar instanceof d8d) {
-            kp6Var.S1((d8d) c8dVar, false);
-        } else {
-            jp6Var.u(false);
+        this.a = i + 1;
+        try {
+            v(em0Var);
+        } finally {
+            this.a--;
         }
     }
 
     @Override
-    public final void z0(d03 d03Var) {
-        jp6 jp6Var = this.a;
-        jp6Var.O = true;
-        String str = d03Var.c;
-        jp6Var.a.setText(str);
-        jp6Var.v(str, d03Var);
-        jp6Var.J = d03Var;
-        jp6Var.I = (byte) 0;
-        jp6Var.O = false;
-        SharedPreferences.Editor edit = mk7.g1().edit();
-        edit.putString("phone_code_last_matched_" + d03Var.c, d03Var.d).apply();
-        nm.i3(new ap6(jp6Var, (byte) 3), 300L);
-        hp6 hp6Var = jp6Var.b;
-        hp6Var.requestFocus();
-        hp6Var.setSelection(hp6Var.length());
+    public final void b(o21 o21Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
+        }
+        this.a = i + 1;
+        try {
+            v(o21Var);
+        } finally {
+            this.a--;
+        }
+    }
+
+    @Override
+    public final void c(fk2 fk2Var) {
+        urc urcVar = new urc();
+        urcVar.text = ip6.l(fk2Var.h);
+        w(urcVar);
+    }
+
+    @Override
+    public final void d(o53 o53Var) {
+        if (o53Var instanceof rfb) {
+            urc urcVar = new urc();
+            urcVar.text = y(o53Var);
+            w(urcVar);
+        } else if (o53Var instanceof py5) {
+            w(ip6.h(((py5) o53Var).g));
+        } else {
+            v(o53Var);
+        }
+    }
+
+    @Override
+    public final void e(x34 x34Var) {
+        urc urcVar = new urc();
+        urcVar.text = y(x34Var);
+        w(urcVar);
+    }
+
+    @Override
+    public final void i(mp5 mp5Var) {
+        w(y(mp5Var));
+    }
+
+    @Override
+    public final void k(na6 na6Var) {
+        if (na6Var instanceof my5) {
+            if (!this.c.texts.isEmpty()) {
+                w(ip6.l("\n"));
+            }
+            w(ip6.h(((my5) na6Var).g));
+            w(ip6.l("\n"));
+            return;
+        }
+        v(na6Var);
+    }
+
+    @Override
+    public final void l(ua6 ua6Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
+        }
+        this.a = i + 1;
+        try {
+            v(ua6Var);
+        } finally {
+            this.a--;
+        }
+    }
+
+    @Override
+    public final void m(f08 f08Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
+        }
+        this.a = i + 1;
+        try {
+            v(f08Var);
+        } finally {
+            this.a--;
+        }
+    }
+
+    @Override
+    public final void n(d48 d48Var) {
+        if (!this.c.texts.isEmpty()) {
+            w(ip6.l("\n\n"));
+        }
+        v(d48Var);
+    }
+
+    @Override
+    public final void o(pre preVar) {
+        w(ip6.l(preVar.g));
+    }
+
+    @Override
+    public final void q(fk2 fk2Var) {
+        w(ip6.l(fk2Var.h));
+    }
+
+    @Override
+    public final void r(x34 x34Var) {
+        w(ip6.l("\n"));
+    }
+
+    @Override
+    public final void s(mp5 mp5Var) {
+        String str = mp5Var.h;
+        if (str == null) {
+            str = "";
+        }
+        String trim = str.trim();
+        if (trim.startsWith("mailto:")) {
+            urc urcVar = new urc();
+            urcVar.text = y(mp5Var);
+            urcVar.email = trim.substring(7);
+            w(urcVar);
+        } else if (trim.startsWith("tel:")) {
+            ?? urcVar2 = new urc();
+            urcVar2.text = y(mp5Var);
+            urcVar2.phone = trim.substring(4);
+            w(urcVar2);
+        } else {
+            urc urcVar3 = new urc();
+            urcVar3.text = y(mp5Var);
+            urcVar3.url = trim;
+            w(urcVar3);
+        }
+    }
+
+    @Override
+    public final void t(x34 x34Var) {
+        String str;
+        if (this.b instanceof dkc) {
+            str = "\n";
+        } else {
+            str = " ";
+        }
+        w(ip6.l(str));
+    }
+
+    @Override
+    public final void u(x34 x34Var) {
+        urc urcVar = new urc();
+        urcVar.text = y(x34Var);
+        w(urcVar);
+    }
+
+    public final void w(urc urcVar) {
+        this.c.texts.add(urcVar);
+    }
+
+    public final urc y(an6 an6Var) {
+        dsc dscVar = this.c;
+        this.c = new urc();
+        v(an6Var);
+        urc x = x(this.c);
+        this.c = dscVar;
+        return x;
     }
 }

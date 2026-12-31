@@ -5,27 +5,29 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class wae extends TLMethod {
-    public y6c call;
-    public int limit;
-    public int offset;
-    public int sub_chain_id;
+    public int id;
+    public h4c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (649453030 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (mnd) TLObject.TLdeserialize("messages.messageEditData", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "phone.getGroupCallChainBlocks";
+        return "messages.getMessageEditData";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-291534682);
-        this.call.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.sub_chain_id);
-        outputSerializedData.writeInt32(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(-39416522);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.id);
     }
 }

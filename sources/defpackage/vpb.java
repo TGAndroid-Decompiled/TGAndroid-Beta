@@ -1,13 +1,23 @@
 package defpackage;
-public final class vpb {
-    public final float a;
-    public final float b;
-    public final float c;
-    public float d;
 
-    public vpb(float f, float f2, float f3) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class vpb extends tnb {
+    public fac message;
+
+    @Override
+    public final String getName() {
+        return "channelAdminLogEventActionUpdatePinned";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.message = fac.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-370660328);
+        this.message.serializeToStream(outputSerializedData);
     }
 }

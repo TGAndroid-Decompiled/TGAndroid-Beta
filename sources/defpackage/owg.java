@@ -1,17 +1,22 @@
 package defpackage;
-public final class owg implements s08 {
-    public static final owg a = new Object();
 
-    static {
-        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)));
+import java.util.AbstractMap;
+public final class owg extends mvg {
+    public final uwg r;
+
+    public owg(uwg uwgVar) {
+        super((byte) 4);
+        this.r = uwgVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        bxg bxgVar = this.r.s;
+        return new AbstractMap.SimpleImmutableEntry(bxgVar.c.x.get(i), bxgVar.d.get(i));
+    }
+
+    @Override
+    public final int size() {
+        return this.r.s.d.size();
     }
 }

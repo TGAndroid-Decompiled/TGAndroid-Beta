@@ -1,138 +1,95 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.RecordingCanvas;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-import android.os.Build;
-import android.view.View;
-import java.util.ArrayList;
-import javax.microedition.khronos.egl.EGLContext;
-public final class tn0 {
-    public boolean a;
-    public final View b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public final ArrayList e;
-    public final Object f;
-    public EGLContext g;
-    public final Object h;
-    public int i;
-    public flb j;
-    public Object k;
-    public Object l;
-    public yn0 m;
-    public final ek0 n;
-    public Bitmap o;
-    public int p;
+import java.util.List;
+public final class tn0 implements w94 {
+    public final byte a;
+    public final spa b;
 
-    public tn0(View view) {
-        ArrayList arrayList = new ArrayList();
-        this.c = arrayList;
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        this.f = new Object();
-        this.h = new Object();
-        this.n = new ek0(0, new qz(this, (byte) 16));
-        this.p = 0;
-        this.b = view;
-        if (view.isAttachedToWindow()) {
-            arrayList.clear();
-            for (View view2 = view; view2 != null; view2 = (View) view2.getParent()) {
-                arrayList.add(0, view2);
-                if (!(view2.getParent() instanceof View)) {
-                    break;
-                }
-            }
-        }
-        view.addOnAttachStateChangeListener(new ge(this, (byte) 3));
-    }
-
-    public final void a(EGLContext eGLContext) {
-        synchronized (this.f) {
-            if (this.g == null) {
-                this.g = eGLContext;
-            }
+    public tn0(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new spa(35152, 2, "image/png");
+                return;
+            default:
+                this.b = new spa(16973, 2, "image/bmp");
+                return;
         }
     }
 
-    public final Bitmap b() {
-        Bitmap bitmap;
-        yn0 yn0Var = this.m;
-        if (yn0Var == null) {
-            return this.o;
-        }
-        synchronized (yn0Var.n) {
-            if (!yn0Var.q) {
-                bitmap = null;
-            } else {
-                bitmap = yn0Var.p;
-            }
-        }
-        if (bitmap == null) {
-            return this.o;
-        }
-        return bitmap;
+    @Override
+    public final w94 a() {
+        byte b = this.a;
+        return this;
     }
 
-    public final boolean c() {
-        if (this.l != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void d() {
-        ArrayList arrayList = this.d;
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            ((xn0) obj).b.invalidate();
-        }
-        ArrayList arrayList2 = this.e;
-        int size2 = arrayList2.size();
-        while (i < size2) {
-            Object obj2 = arrayList2.get(i);
-            i++;
-            ((Runnable) obj2).run();
+    @Override
+    public final int b(x94 x94Var, d31 d31Var) {
+        byte b = this.a;
+        spa spaVar = this.b;
+        switch (b) {
+            case 0:
+                return spaVar.b(x94Var, d31Var);
+            default:
+                return spaVar.b(x94Var, d31Var);
         }
     }
 
-    public final void e() {
-        yn0 yn0Var = this.m;
-        if (yn0Var != null) {
-            synchronized (yn0Var.n) {
-                yn0Var.q = false;
-            }
+    @Override
+    public final boolean c(x94 x94Var) {
+        byte b = this.a;
+        spa spaVar = this.b;
+        switch (b) {
+            case 0:
+                return spaVar.c(x94Var);
+            default:
+                return spaVar.c(x94Var);
         }
     }
 
-    public final void f(Bitmap bitmap, boolean z) {
-        int i = this.p;
-        this.p = i + 1;
-        this.o = this.n.c(bitmap, String.valueOf(i), 0, 0, z);
+    @Override
+    public final void d(long j, long j2) {
+        byte b = this.a;
+        spa spaVar = this.b;
+        switch (b) {
+            case 0:
+                spaVar.d(j, j2);
+                return;
+            default:
+                spaVar.d(j, j2);
+                return;
+        }
     }
 
-    public final void g(flb flbVar, Object obj) {
-        this.j = flbVar;
-        this.k = obj;
-        this.i = -14737633;
-        if (obj != null && Build.VERSION.SDK_INT >= 31) {
-            RenderNode renderNode = (RenderNode) obj;
-            RenderNode renderNode2 = new RenderNode("blurRenderNode");
-            renderNode2.setRenderEffect(RenderEffect.createBlurEffect(nm.M(35.0f), nm.M(35.0f), Shader.TileMode.CLAMP));
-            renderNode2.setPosition(0, 0, renderNode.getWidth(), renderNode.getHeight());
-            RecordingCanvas beginRecording = renderNode2.beginRecording();
-            beginRecording.drawColor(-14737633);
-            beginRecording.drawRenderNode(renderNode);
-            renderNode2.endRecording();
-            this.l = renderNode2;
-            return;
+    @Override
+    public final List e() {
+        byte b = this.a;
+        mp4 mp4Var = vr5.b;
+        return wd9.e;
+    }
+
+    @Override
+    public final void f(y94 y94Var) {
+        byte b = this.a;
+        spa spaVar = this.b;
+        switch (b) {
+            case 0:
+                spaVar.f(y94Var);
+                return;
+            default:
+                spaVar.f(y94Var);
+                return;
         }
-        this.l = null;
+    }
+
+    @Override
+    public final void release() {
+        byte b = this.a;
+    }
+
+    private final void g() {
+    }
+
+    private final void h() {
     }
 }

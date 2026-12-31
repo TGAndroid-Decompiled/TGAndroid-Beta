@@ -1,65 +1,132 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-public final class bv1 implements rbf {
-    public final byte a;
-    public final rlb b;
-    public final View c;
-    public final dz0 d;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.ui.Components.RadialProgressView;
+public final class bv1 extends FrameLayout implements tue {
+    private Path a;
+    public float b;
+    public int c;
+    public final boolean d;
+    public int e;
+    public int f;
+    public final View h;
+    public sq0 n;
 
-    public bv1(dz0 dz0Var, rlb rlbVar, View view, byte b) {
-        this.a = b;
-        this.d = dz0Var;
-        this.b = rlbVar;
-        this.c = view;
+    public bv1(Context context) {
+        super(context);
+        this.a = new Path();
+        this.c = ave.v0(null, ave.xi, false);
+        this.d = true;
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 14.0f);
+        textView.setSingleLine();
+        textView.setAlpha(0.0f);
+        textView.setGravity(17);
+        textView.setTypeface(pm.o());
+        addView(textView, g2i.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        radialProgressView.setSize(pm.M(18.0f));
+        radialProgressView.setAlpha(0.0f);
+        radialProgressView.setScaleX(0.0f);
+        radialProgressView.setScaleY(0.0f);
+        addView(radialProgressView, g2i.d(28, 28.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
+        View view = new View(context);
+        this.h = view;
+        int i = ave.zi;
+        Drawable d0 = ave.d0(ave.v0(null, i, false), 2, -1);
+        xve M = bwe.M(i);
+        view.setBackground(d0);
+        bwe.j(view, d0, null, M, null);
+        addView(view, g2i.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
+        setWillNotDraw(false);
     }
 
     @Override
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
-        byte b = this.a;
-        llb llbVar = null;
-        View view = this.c;
-        rlb rlbVar = this.b;
-        dz0 dz0Var = this.d;
-        switch (b) {
-            case 0:
-                gv1 gv1Var = (gv1) dz0Var;
-                Long l = (Long) obj;
-                Runnable runnable = (Runnable) obj2;
-                Long l2 = (Long) obj4;
-                if (((Boolean) obj3).booleanValue()) {
-                    nm.h3(new oj1(gv1Var, l2, (byte) 24));
-                    gv1Var.dismiss();
-                    rlbVar.Y(null);
-                } else {
-                    if ((view instanceof qoa) && view.isAttachedToWindow()) {
-                        llbVar = nlb.b((qoa) view);
-                    }
-                    rlbVar.Y(llbVar);
-                }
-                nm.h3(runnable);
-                return;
-            default:
-                v4b v4bVar = (v4b) dz0Var;
-                Long l3 = (Long) obj;
-                Runnable runnable2 = (Runnable) obj2;
-                Long l4 = (Long) obj4;
-                if (((Boolean) obj3).booleanValue()) {
-                    nm.h3(new o1b(v4bVar, l4, (byte) 1));
-                    rlbVar.Y(null);
-                    v2b v2bVar = v4bVar.a3;
-                    if (v2bVar != null) {
-                        v2bVar.dismiss();
-                        v4bVar.a3 = null;
-                    }
-                } else {
-                    if ((view instanceof qoa) && view.isAttachedToWindow()) {
-                        llbVar = nlb.b((qoa) view);
-                    }
-                    rlbVar.Y(llbVar);
-                }
-                nm.h3(runnable2);
-                return;
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ave.Of));
+        hashSet.add(Integer.valueOf(ave.xi));
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        float height = (getHeight() - pm.M(32.0f)) / 2.0f;
+        float max = Math.max((getWidth() - this.f) - pm.M(4.0f), getHeight()) * this.b;
+        float M = pm.M(16.0f) + max;
+        RectF rectF = pm.P;
+        rectF.set(pm.M(14.0f) - max, (pm.M(4.0f) + height) - max, pm.M(6.0f) + this.f + max, (getHeight() - pm.M(12.0f)) + max);
+        this.a.rewind();
+        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
+        canvas.clipPath(this.a);
+        canvas.drawColor(this.e);
+        canvas.saveLayerAlpha(rectF, (int) ((1.0f - (Math.min(0.5f, this.b) / 0.5f)) * 255.0f), 31);
+        canvas.translate(pm.M(10.0f), height);
+        sq0 sq0Var = this.n;
+        if (sq0Var != null) {
+            sq0Var.setDrawBackgroundDrawable(false);
+            this.n.draw(canvas);
+            this.n.setDrawBackgroundDrawable(true);
+        }
+        canvas.restore();
+        canvas.translate((1.0f - this.b) * (-pm.M(8.0f)), 0.0f);
+        super.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int size = View.MeasureSpec.getSize(i2);
+        if (getParent() instanceof View) {
+            i3 = ((View) getParent()).getHeight();
+        } else {
+            i3 = 0;
+        }
+        if (i3 > 0) {
+            size = Math.min(size, i3);
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, View.MeasureSpec.getMode(i2)));
+    }
+
+    public void setBotMenuButton(sq0 sq0Var) {
+        this.n = sq0Var;
+        invalidate();
+    }
+
+    public void setMeasuredButtonWidth(int i) {
+        this.f = i;
+        invalidate();
+    }
+
+    public void setProgress(float f) {
+        this.b = f;
+        this.e = en2.f(f, ave.v0(null, ave.Of, false), this.c);
+        for (int i = 0; i < getChildCount(); i++) {
+            getChildAt(i).setAlpha(f);
+        }
+        invalidate();
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            if (this.d) {
+                this.c = ave.v0(null, ave.xi, false);
+            }
+            if (this.e != 0) {
+                this.e = en2.f(this.b, ave.v0(null, ave.Of, false), this.c);
+                invalidate();
+            }
+        } catch (Exception e) {
+            qe4.g(e, true);
         }
     }
 }

@@ -1,6 +1,12 @@
 package defpackage;
 
-import android.view.MotionEvent;
-public interface oq5 {
-    boolean a(MotionEvent motionEvent, n85 n85Var);
+import android.graphics.drawable.BitmapDrawable;
+public final class oq5 {
+    public final BitmapDrawable a;
+    public final String b;
+
+    public oq5(String str, BitmapDrawable bitmapDrawable) {
+        this.b = str;
+        this.a = bitmapDrawable;
+    }
 }

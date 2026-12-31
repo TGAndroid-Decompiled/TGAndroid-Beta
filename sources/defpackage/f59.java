@@ -1,15 +1,11 @@
 package defpackage;
-public final class f59 implements re {
-    public final j59 a;
-    public final String b;
-
-    public f59(j59 j59Var, String str) {
-        this.a = j59Var;
-        this.b = str;
-    }
-
-    @Override
-    public final void u(ze zeVar, int i) {
-        this.a.u0(this.b);
-    }
+public final class f59 {
+    public byte a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
 }

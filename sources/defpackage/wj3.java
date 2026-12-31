@@ -1,55 +1,118 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class wj3 extends ma {
-    public final boolean d;
-    public final rl3 e;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+import org.telegram.ui.PhotoViewer;
+public final class wj3 extends bz1 {
+    public final byte C0 = 4;
+    public final Object D0;
 
-    public wj3(rl3 rl3Var, boolean z) {
-        this.e = rl3Var;
-        this.d = z;
+    public wj3(tm9 tm9Var, Context context, wue wueVar) {
+        super(2131232725, wueVar, context, true);
+        this.D0 = tm9Var;
     }
 
     @Override
-    public final boolean D(ci9 ci9Var) {
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        ArrayList arrayList;
-        boolean z = this.d;
-        rl3 rl3Var = this.e;
-        if (z) {
-            arrayList = rl3Var.H;
-        } else {
-            arrayList = rl3Var.y;
-        }
-        return arrayList.size();
-    }
-
-    @Override
-    public final void t(ci9 ci9Var, int i) {
-        zj3 zj3Var = (zj3) ci9Var.a;
-        zj3Var.b = i;
-        boolean z = this.d;
-        rl3 rl3Var = this.e;
-        if (z) {
-            zj3Var.setDialogId(((xj3) rl3Var.H.get(i)).c);
-        } else {
-            zj3Var.setDialogId(((xj3) rl3Var.y.get(i)).c);
+    public final boolean b() {
+        switch (this.C0) {
+            case 0:
+            case 1:
+                return false;
+            case 2:
+                return ((zk9) this.D0).p0();
+            default:
+                return super.b();
         }
     }
 
     @Override
-    public final ci9 x(ViewGroup viewGroup, int i) {
-        zj3 zj3Var = new zj3(this.e, viewGroup.getContext());
-        boolean z = this.d;
-        zj3Var.R = z;
-        if (z) {
-            zj3Var.d(1.0f, 1.0f, 0.0f, false);
+    public final boolean f() {
+        byte b = this.C0;
+        Object obj = this.D0;
+        switch (b) {
+            case 0:
+            case 1:
+                return true;
+            case 2:
+                if (!((zk9) obj).P0 && this.w <= 0) {
+                    return false;
+                }
+                return true;
+            case 3:
+                if (!((tm9) obj).d0 && this.w <= 0) {
+                    return false;
+                }
+                return true;
+            default:
+                return true;
         }
-        return new ci9(zj3Var);
+    }
+
+    @Override
+    public final int getFillColor() {
+        byte b = this.C0;
+        Object obj = this.D0;
+        switch (b) {
+            case 1:
+                int i = ave.ig;
+                Drawable[] drawableArr = PhotoViewer.m9;
+                return ((PhotoViewer) obj).x0(i);
+            case 4:
+                return ave.u0(ave.M5, ((bia) obj).K0);
+            default:
+                return super.getFillColor();
+        }
+    }
+
+    @Override
+    public final boolean j() {
+        switch (this.C0) {
+            case 0:
+            case 1:
+            case 4:
+                return true;
+            case 2:
+            case 3:
+            default:
+                return super.j();
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.C0) {
+            case 0:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(rf6.G(((jl3) this.D0).N2.size(), "AccDescrShareInChats", new Object[0]));
+                accessibilityNodeInfo.setClassName(Button.class.getName());
+                accessibilityNodeInfo.setLongClickable(true);
+                accessibilityNodeInfo.setClickable(true);
+                return;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                return;
+        }
+    }
+
+    public wj3(zk9 zk9Var, Context context, int i, wue wueVar) {
+        super(i, wueVar, context, true);
+        this.D0 = zk9Var;
+    }
+
+    public wj3(bia biaVar, Context context, wue wueVar) {
+        super(2131232725, wueVar, context, false);
+        this.D0 = biaVar;
+    }
+
+    public wj3(jl3 jl3Var, Context context, wue wueVar) {
+        super(2131232725, wueVar, context, false);
+        this.D0 = jl3Var;
+    }
+
+    public wj3(PhotoViewer photoViewer, Context context, wue wueVar) {
+        super(2131232725, wueVar, context, false);
+        this.D0 = photoViewer;
     }
 }

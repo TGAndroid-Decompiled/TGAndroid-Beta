@@ -1,164 +1,332 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.text.TextUtils;
+import android.util.Property;
 import android.view.View;
-public final class wn0 extends Drawable {
-    public float a = 1.0f;
-    public final Paint b = new Paint(1);
-    public final Rect c = new Rect();
-    private final Path d = new Path();
-    public final float e;
-    public final float f;
-    public final Drawable g;
-    public final float h;
-    public final xn0 i;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class wn0 extends p7 {
+    public final byte a;
+    public Object b;
+    public final Object c;
 
-    public wn0(xn0 xn0Var, float f, float f2, Drawable drawable, float f3) {
-        this.i = xn0Var;
-        this.e = f;
-        this.f = f2;
-        this.g = drawable;
-        this.h = f3;
+    public wn0(xn0 xn0Var) {
+        this.a = (byte) 0;
+        this.c = xn0Var;
+        this.b = new mz(this, (byte) 18);
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        Bitmap b;
-        xn0 xn0Var = this.i;
-        tn0 tn0Var = xn0Var.a;
-        Matrix matrix = xn0Var.p;
-        Paint paint = null;
-        if (tn0Var != null && (b = tn0Var.b()) != null) {
-            if (xn0Var.o == null || xn0Var.n != b) {
-                xn0Var.n = b;
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                BitmapShader bitmapShader = new BitmapShader(b, tileMode, tileMode);
-                xn0Var.o = bitmapShader;
-                xn0Var.h.setShader(bitmapShader);
-            }
-            matrix.reset();
-            matrix.postTranslate((-0.0f) - this.e, (-0.0f) - this.f);
-            View view = tn0Var.b;
-            if (view != null) {
-                matrix.preScale(view.getWidth() / b.getWidth(), tn0Var.b.getHeight() / b.getHeight());
-            }
-            xn0Var.o.setLocalMatrix(matrix);
-            xn0Var.h.setAlpha((int) (this.a * 255.0f));
-            paint = xn0Var.h;
-        }
-        Paint paint2 = paint;
-        Rect bounds = getBounds();
-        Drawable drawable = this.g;
-        Rect rect = this.c;
-        float f = this.h;
-        Paint paint3 = this.b;
-        if (paint2 == null && (tn0Var == null || !tn0Var.c())) {
-            if (drawable != null) {
-                drawable.setBounds(bounds);
-                drawable.draw(canvas);
-                getPadding(rect);
-                RectF rectF = nm.P;
-                rectF.set(bounds.left + rect.left, bounds.top + rect.top, bounds.right - rect.right, bounds.bottom - rect.bottom);
-                paint3.setColor(-14145495);
-                canvas.drawRoundRect(rectF, f, f, paint3);
-                return;
-            }
-            paint3.setColor(-14145495);
-            if (f > 0.0f) {
-                RectF rectF2 = nm.P;
-                rectF2.set(bounds);
-                canvas.drawRoundRect(rectF2, f, f, paint3);
-                return;
-            }
-            canvas.drawRect(bounds, paint3);
-        } else if (drawable != null) {
-            canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, 255, 31);
-            drawable.setBounds(bounds);
-            drawable.draw(canvas);
-            if (tn0Var != null && tn0Var.c()) {
-                canvas.save();
-                getPadding(rect);
-                RectF rectF3 = nm.P;
-                rectF3.set(bounds.left + rect.left, bounds.top + rect.top, bounds.right - rect.right, bounds.bottom - rect.bottom);
-                this.d.rewind();
-                this.d.addRoundRect(rectF3, f, f, Path.Direction.CW);
-                canvas.clipPath(this.d);
-                xn0Var.b(canvas, false);
-                canvas.restore();
-            } else {
-                canvas.drawRect(bounds, paint2);
-            }
-            canvas.restore();
-            getPadding(rect);
-            RectF rectF4 = nm.P;
-            rectF4.set(bounds.left + rect.left, bounds.top + rect.top, bounds.right - rect.right, bounds.bottom - rect.bottom);
-            paint3.setColor(1711276032);
-            canvas.drawRoundRect(rectF4, f, f, paint3);
-        } else {
-            int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-            if (i > 0) {
-                RectF rectF5 = nm.P;
-                rectF5.set(bounds);
-                if (tn0Var != null && tn0Var.c()) {
-                    canvas.save();
-                    this.d.rewind();
-                    this.d.addRoundRect(rectF5, f, f, Path.Direction.CW);
-                    canvas.clipPath(this.d);
-                    xn0Var.b(canvas, false);
-                    canvas.restore();
-                } else {
-                    canvas.drawRoundRect(rectF5, f, f, paint2);
+    public static boolean n(String str, String str2) {
+        if (str != null && str2 != null) {
+            String lowerCase = str.toLowerCase();
+            String lowerCase2 = str2.toLowerCase();
+            if (!lowerCase.startsWith(lowerCase2) && !dd8.t(" ", lowerCase2, lowerCase) && !dd8.t(".", lowerCase2, lowerCase)) {
+                String N3 = pm.N3(lowerCase);
+                String N32 = pm.N3(lowerCase2);
+                if (N3.startsWith(N32) || N3.contains(" ".concat(N32)) || N3.contains(".".concat(N32))) {
+                    return true;
                 }
-            } else if (tn0Var != null && tn0Var.c()) {
-                canvas.save();
-                canvas.clipRect(bounds);
-                xn0Var.b(canvas, false);
-                canvas.restore();
-            } else {
-                canvas.drawRect(bounds, paint2);
+                return false;
             }
-            paint3.setColor(1711276032);
-            if (i > 0) {
-                RectF rectF6 = nm.P;
-                rectF6.set(bounds);
-                canvas.drawRoundRect(rectF6, f, f, paint3);
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean b() {
+        switch (this.a) {
+            case 3:
+                ((pe8) this.c).finishFragment();
+                return false;
+            default:
+                return super.b();
+        }
+    }
+
+    @Override
+    public final void h() {
+        int i;
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                xn0 xn0Var = (xn0) obj;
+                xn0Var.w = null;
+                pm.r((mz) this.b);
+                gb gbVar = xn0Var.f;
+                if (gbVar != null) {
+                    gbVar.c();
+                    xn0Var.f = null;
+                }
+                za zaVar = xn0Var.a;
+                if (zaVar != null) {
+                    zaVar.j3.O(true);
+                    xn0Var.a.i3.g1(0, 0);
+                    return;
+                }
                 return;
-            }
-            canvas.drawRect(bounds, paint3);
+            case 1:
+                nw4 nw4Var = (nw4) obj;
+                pv pvVar = nw4Var.d;
+                s52 s52Var = nw4Var.J;
+                AnimatorSet animatorSet = (AnimatorSet) this.b;
+                if (animatorSet != null) {
+                    animatorSet.cancel();
+                }
+                ArrayList arrayList = new ArrayList();
+                s52Var.setVisibility(0);
+                Property property = View.SCALE_X;
+                arrayList.add(ObjectAnimator.ofFloat(s52Var, property, 1.0f));
+                Property property2 = View.SCALE_Y;
+                arrayList.add(ObjectAnimator.ofFloat(s52Var, property2, 1.0f));
+                Property property3 = View.ALPHA;
+                arrayList.add(ObjectAnimator.ofFloat(s52Var, property3, 1.0f));
+                EditTextBoldCursor searchField = nw4Var.K.getSearchField();
+                if (searchField != null) {
+                    arrayList.add(ObjectAnimator.ofFloat(searchField, property, 0.8f));
+                    arrayList.add(ObjectAnimator.ofFloat(searchField, property2, 0.8f));
+                    arrayList.add(ObjectAnimator.ofFloat(searchField, property3, 0.0f));
+                }
+                pvVar.setVisibility(0);
+                arrayList.add(ObjectAnimator.ofFloat(pvVar, property3, 1.0f));
+                pvVar.setFastScrollVisible(true);
+                arrayList.add(ObjectAnimator.ofFloat(nw4Var.h, property3, 0.0f));
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                ofFloat.addUpdateListener(new dw4(this, (byte) 1));
+                arrayList.add(ofFloat);
+                AnimatorSet animatorSet2 = new AnimatorSet();
+                this.b = animatorSet2;
+                animatorSet2.setDuration(320L);
+                ((AnimatorSet) this.b).setInterpolator(t43.h);
+                ((AnimatorSet) this.b).playTogether(arrayList);
+                ((AnimatorSet) this.b).addListener(new w5(this, searchField, (byte) 26));
+                ((AnimatorSet) this.b).start();
+                return;
+            case 2:
+                zj5 zj5Var = (zj5) obj;
+                zj5Var.r = null;
+                zj5Var.n = false;
+                pm.r((u65) this.b);
+                za zaVar2 = zj5Var.a;
+                if (zaVar2 != null) {
+                    zaVar2.j3.O(true);
+                    zj5Var.a.i3.g1(0, 0);
+                }
+                ysa ysaVar = zj5Var.w.d;
+                if (TextUtils.isEmpty(zj5Var.r)) {
+                    i = 2131742227;
+                } else {
+                    i = 2131742226;
+                }
+                ysaVar.setText(rf6.M0(i, null));
+                return;
+            default:
+                return;
         }
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final boolean getPadding(Rect rect) {
-        Drawable drawable = this.g;
-        if (drawable != null) {
-            return drawable.getPadding(rect);
+    public final void i() {
+        switch (this.a) {
+            case 0:
+                return;
+            case 1:
+                nw4 nw4Var = (nw4) this.c;
+                pv pvVar = nw4Var.d;
+                FrameLayout frameLayout = nw4Var.h;
+                s52 s52Var = nw4Var.J;
+                AnimatorSet animatorSet = (AnimatorSet) this.b;
+                if (animatorSet != null) {
+                    animatorSet.cancel();
+                }
+                ArrayList arrayList = new ArrayList();
+                Property property = View.SCALE_X;
+                arrayList.add(ObjectAnimator.ofFloat(s52Var, property, 0.8f));
+                Property property2 = View.SCALE_Y;
+                arrayList.add(ObjectAnimator.ofFloat(s52Var, property2, 0.8f));
+                Property property3 = View.ALPHA;
+                arrayList.add(ObjectAnimator.ofFloat(s52Var, property3, 0.0f));
+                EditTextBoldCursor searchField = nw4Var.K.getSearchField();
+                if (searchField != null) {
+                    searchField.setVisibility(0);
+                    searchField.setHandlesColor(-1);
+                    arrayList.add(ObjectAnimator.ofFloat(searchField, property, 1.0f));
+                    arrayList.add(ObjectAnimator.ofFloat(searchField, property2, 1.0f));
+                    arrayList.add(ObjectAnimator.ofFloat(searchField, property3, 1.0f));
+                }
+                frameLayout.setVisibility(0);
+                arrayList.add(ObjectAnimator.ofFloat(pvVar, property3, 0.0f));
+                pvVar.setFastScrollVisible(false);
+                arrayList.add(ObjectAnimator.ofFloat(frameLayout, property3, 1.0f));
+                nw4Var.s.setVisibility(0);
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                ofFloat.addUpdateListener(new dw4(this, (byte) 0));
+                arrayList.add(ofFloat);
+                AnimatorSet animatorSet2 = new AnimatorSet();
+                this.b = animatorSet2;
+                animatorSet2.setDuration(320L);
+                ((AnimatorSet) this.b).setInterpolator(t43.h);
+                ((AnimatorSet) this.b).playTogether(arrayList);
+                ((AnimatorSet) this.b).addListener(new qg4(this, (byte) 4));
+                ((AnimatorSet) this.b).start();
+                return;
+            case 2:
+            default:
+                return;
         }
-        rect.set(0, 0, 0, 0);
-        return true;
     }
 
     @Override
-    public final void setAlpha(int i) {
-        this.a = i / 255.0f;
+    public final void k(EditTextBoldCursor editTextBoldCursor) {
+        switch (this.a) {
+            case 3:
+                ((pe8) this.c).n0(editTextBoldCursor);
+                return;
+            default:
+                return;
+        }
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void l(EditTextBoldCursor editTextBoldCursor) {
+        int i;
+        int i2;
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                xn0 xn0Var = (xn0) obj;
+                boolean z = !TextUtils.isEmpty(xn0Var.w);
+                String obj2 = editTextBoldCursor.getText().toString();
+                if (!TextUtils.equals(xn0Var.w, obj2)) {
+                    xn0Var.w = obj2;
+                    gb gbVar = xn0Var.f;
+                    if (gbVar != null) {
+                        gbVar.c();
+                    }
+                    gb gbVar2 = new gb(obj2, xn0.l0(xn0Var), new mz(xn0Var, (byte) 17));
+                    xn0Var.f = gbVar2;
+                    gbVar2.a();
+                    mz mzVar = (mz) this.b;
+                    pm.r(mzVar);
+                    pm.i3(mzVar, 500L);
+                }
+                za zaVar = xn0Var.a;
+                if (zaVar != null) {
+                    zaVar.j3.O(true);
+                    if (z != (!TextUtils.isEmpty(obj2))) {
+                        xn0Var.a.i3.g1(0, 0);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                String obj3 = editTextBoldCursor.getText().toString();
+                fw4 fw4Var = ((nw4) obj).r;
+                lj4 lj4Var = fw4Var.w;
+                if (!TextUtils.equals(fw4Var.f, obj3)) {
+                    if (fw4Var.e != -1) {
+                        ConnectionsManager.getInstance(fw4Var.x.a).cancelRequest(fw4Var.e, true);
+                        fw4Var.e = -1;
+                    }
+                    fw4Var.d = false;
+                    fw4Var.h = null;
+                }
+                fw4Var.f = obj3;
+                pm.r(lj4Var);
+                if (TextUtils.isEmpty(obj3)) {
+                    fw4Var.c.clear();
+                    fw4Var.F(false);
+                    fw4Var.f();
+                    return;
+                }
+                fw4Var.F(true);
+                pm.i3(lj4Var, 1500L);
+                return;
+            case 2:
+                zj5 zj5Var = (zj5) obj;
+                boolean z2 = !TextUtils.isEmpty(zj5Var.r);
+                String obj4 = editTextBoldCursor.getText().toString();
+                if (!TextUtils.equals(zj5Var.r, obj4)) {
+                    zj5Var.r = obj4;
+                    zj5Var.n = true;
+                    u65 u65Var = (u65) this.b;
+                    pm.r(u65Var);
+                    pm.i3(u65Var, 500L);
+                    ysa ysaVar = zj5Var.w.d;
+                    if (TextUtils.isEmpty(obj4)) {
+                        i = 2131742227;
+                    } else {
+                        i = 2131742226;
+                    }
+                    ysaVar.setText(rf6.M0(i, null));
+                }
+                za zaVar2 = zj5Var.a;
+                if (zaVar2 != null) {
+                    zaVar2.j3.O(true);
+                    if (z2 != (!TextUtils.isEmpty(obj4))) {
+                        zj5Var.a.i3.g1(0, 0);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                ke8 ke8Var = (ke8) this.b;
+                pe8 pe8Var = (pe8) obj;
+                if (editTextBoldCursor.getText().length() == 0) {
+                    pe8Var.f.clear();
+                    pe8Var.h.clear();
+                    pe8Var.w = null;
+                    pe8Var.s = true;
+                    pe8Var.r = false;
+                    if (pe8Var.y != 0) {
+                        i2 = ((e) pe8Var).currentAccount;
+                        ConnectionsManager.getInstance(i2).cancelRequest(pe8Var.y, true);
+                        pe8Var.y = 0;
+                    }
+                    pe8Var.R.d.setText(rf6.M0(2131747705, null));
+                    pe8Var.R.e(false, true);
+                    pe8Var.v0();
+                    return;
+                }
+                pm.r(ke8Var);
+                pm.i3(ke8Var, 1200L);
+                return;
+        }
+    }
+
+    public wn0(nw4 nw4Var) {
+        this.a = (byte) 1;
+        this.c = nw4Var;
+    }
+
+    public wn0(zj5 zj5Var) {
+        this.a = (byte) 2;
+        this.c = zj5Var;
+        this.b = new u65(this, (byte) 20);
+    }
+
+    public wn0(pe8 pe8Var) {
+        this.a = (byte) 3;
+        this.c = pe8Var;
+        this.b = new ke8(this, (byte) 0);
+    }
+
+    private final void o() {
+    }
+
+    private final void p() {
+    }
+
+    private final void q() {
     }
 }

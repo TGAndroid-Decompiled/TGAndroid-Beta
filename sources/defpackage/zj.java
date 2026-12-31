@@ -1,7 +1,12 @@
 package defpackage;
-public final class zj extends c08 {
+
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+public final class zj extends rk {
     @Override
-    public final CharSequence d(int i) {
-        return fj6.G(i, "Minutes", new Object[0]);
+    public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
+        InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
+        editorInfo.imeOptions &= -1073741825;
+        return onCreateInputConnection;
     }
 }

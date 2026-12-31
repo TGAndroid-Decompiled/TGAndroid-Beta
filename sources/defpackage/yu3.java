@@ -1,11 +1,12 @@
 package defpackage;
+public interface yu3 {
+    int a(int i);
 
-import java.io.IOException;
-public final class yu3 extends IOException {
-    public final int a;
+    boolean b(int i);
 
-    public yu3(int i, Throwable th) {
-        super(th);
-        this.a = i;
-    }
+    char charAt(int i);
+
+    int length();
+
+    CharSequence subSequence(int i, int i2);
 }

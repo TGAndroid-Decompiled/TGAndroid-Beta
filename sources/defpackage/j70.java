@@ -1,10 +1,10 @@
 package defpackage;
-public final class j70 implements s08 {
+public final class j70 implements lw7 {
     public static final j70 a = new Object();
-    public static final lf4 b = lf4.c("logRequest");
+    public static final hd4 b = hd4.c("prequest");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ((t08) obj2).a(b, ((aa0) ((aj0) obj)).a);
+        ((mw7) obj2).a(b, ((sb0) ((s94) obj)).a);
     }
 }

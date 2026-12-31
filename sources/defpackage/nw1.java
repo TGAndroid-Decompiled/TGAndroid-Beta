@@ -1,66 +1,89 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class nw1 implements ubf {
-    public final byte a = 0;
-    public final Object b;
-    public final boolean c;
-    public final int d;
-    public final int e;
-    public final boolean f;
-    public final String g;
-    public final Object h;
-    public final Object i;
-    public final Object j;
+public final class nw1 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final byte b;
+    public final FrameLayout c;
 
-    public nw1(tz1 tz1Var, Object obj, bw6 bw6Var, boolean z, int i, int i2, boolean z2, String str, Object obj2) {
-        this.h = tz1Var;
-        this.b = obj;
-        this.i = bw6Var;
-        this.c = z;
-        this.d = i;
-        this.e = i2;
-        this.f = z2;
-        this.g = str;
-        this.j = obj2;
+    public nw1(FrameLayout frameLayout, int i, byte b) {
+        this.a = b;
+        this.c = frameLayout;
+        this.b = i;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        int i2;
         byte b = this.a;
-        Object obj2 = this.i;
-        Object obj3 = this.h;
+        int i3 = 0;
+        byte b2 = this.b;
+        FrameLayout frameLayout = this.c;
         switch (b) {
             case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj3;
-                float f = ChatActivityEnterView.s9;
-                yw1 yw1Var = new yw1(chatActivityEnterView, (TLRPC.Document) obj2, this.g, (yb7) this.j, this.c, this.d, this.e, this.b, (Long) obj, this.f);
-                if (!chatActivityEnterView.m2(yw1Var)) {
-                    yw1Var.run();
-                    return;
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) frameLayout;
+                if (b2 == 0) {
+                    chatActivityEnterView.s3 = 0;
                 }
+                chatActivityEnterView.Z0 = null;
+                chatActivityEnterView.z2.setTranslationY(0.0f);
+                chatActivityEnterView.z2.setVisibility(8);
+                chatActivityEnterView.C4.e();
+                vy1 vy1Var = chatActivityEnterView.R3;
+                if (vy1Var != null) {
+                    vy1Var.v(0.0f);
+                }
+                chatActivityEnterView.requestLayout();
+                return;
+            case 1:
+                s24 s24Var = (s24) frameLayout;
+                xp8 xp8Var = s24Var.r;
+                if (b2 == 1) {
+                    i = 0;
+                } else {
+                    i = 8;
+                }
+                xp8Var.setVisibility(i);
+                TextView textView = s24Var.h;
+                if (b2 == 2) {
+                    i2 = 0;
+                } else {
+                    i2 = 8;
+                }
+                textView.setVisibility(i2);
+                TextView textView2 = s24Var.n;
+                if (b2 != 3) {
+                    i3 = 8;
+                }
+                textView2.setVisibility(i3);
                 return;
             default:
-                tz1 tz1Var = (tz1) obj3;
-                yw1 yw1Var2 = new yw1(tz1Var, this.b, (bw6) obj2, this.c, this.d, this.e, this.f, (Long) obj, this.g, this.j);
-                if (!tz1Var.a.m2(yw1Var2)) {
-                    yw1Var2.run();
-                    return;
+                vf5 vf5Var = (vf5) frameLayout;
+                if (!vf5Var.c()) {
+                    vf5Var.b(b2);
                 }
+                vf5Var.h0 = null;
                 return;
         }
     }
 
-    public nw1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, yb7 yb7Var, boolean z, int i, int i2, Object obj, boolean z2) {
-        this.h = chatActivityEnterView;
-        this.i = document;
-        this.g = str;
-        this.j = yb7Var;
-        this.c = z;
-        this.d = i;
-        this.e = i2;
-        this.b = obj;
-        this.f = z2;
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 1:
+                s24 s24Var = (s24) this.c;
+                s24Var.r.setVisibility(0);
+                s24Var.h.setVisibility(0);
+                s24Var.n.setVisibility(0);
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
+        }
     }
 }

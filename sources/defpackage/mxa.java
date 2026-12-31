@@ -1,97 +1,41 @@
 package defpackage;
 
-import java.util.Map;
-public final class mxa implements Map.Entry, Comparable {
-    public final Comparable a;
-    public Object b;
-    public final lxa c;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class mxa extends Drawable {
+    public final float a;
+    public final Paint b;
 
-    public mxa(lxa lxaVar, Comparable comparable, Object obj) {
-        this.c = lxaVar;
-        this.a = comparable;
-        this.b = obj;
+    public mxa(float f, int i) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.a = f;
+        paint.setColor(i);
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        return this.a.compareTo(((mxa) obj).a);
+    public final void draw(Canvas canvas) {
+        RectF rectF = pm.P;
+        rectF.set(getBounds());
+        Paint paint = this.b;
+        float f = this.a;
+        canvas.drawRoundRect(rectF, f, f, paint);
+        pm.Q(canvas, rectF, f);
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        boolean equals;
-        boolean equals2;
-        if (obj != this) {
-            if (obj instanceof Map.Entry) {
-                Map.Entry entry = (Map.Entry) obj;
-                Object key = entry.getKey();
-                Comparable comparable = this.a;
-                if (comparable == null) {
-                    if (key == null) {
-                        equals = true;
-                    } else {
-                        equals = false;
-                    }
-                } else {
-                    equals = comparable.equals(key);
-                }
-                if (equals) {
-                    Object obj2 = this.b;
-                    Object value = entry.getValue();
-                    if (obj2 == null) {
-                        if (value == null) {
-                            equals2 = true;
-                        } else {
-                            equals2 = false;
-                        }
-                    } else {
-                        equals2 = obj2.equals(value);
-                    }
-                    if (equals2) {
-                    }
-                }
-            }
-            return false;
-        }
-        return true;
+    public final int getOpacity() {
+        return -2;
     }
 
     @Override
-    public final Object getKey() {
-        return this.a;
+    public final void setAlpha(int i) {
     }
 
     @Override
-    public final Object getValue() {
-        return this.b;
-    }
-
-    @Override
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        Comparable comparable = this.a;
-        if (comparable == null) {
-            hashCode = 0;
-        } else {
-            hashCode = comparable.hashCode();
-        }
-        Object obj = this.b;
-        if (obj != null) {
-            i = obj.hashCode();
-        }
-        return hashCode ^ i;
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        this.c.c();
-        Object obj2 = this.b;
-        this.b = obj;
-        return obj2;
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.b;
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

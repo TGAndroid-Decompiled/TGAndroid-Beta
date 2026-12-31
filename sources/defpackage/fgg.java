@@ -1,4 +1,8 @@
 package defpackage;
-public abstract class fgg extends h5g implements jgg {
-    public static final int b = 0;
+public final class fgg {
+    public final e17 a;
+
+    public fgg(e17 e17Var) {
+        this.a = e17Var;
+    }
 }

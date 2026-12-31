@@ -1,126 +1,120 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
+import android.graphics.Point;
+import android.text.SpannableStringBuilder;
+import java.util.Arrays;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.ui.ActionBar.e;
-public final class wu0 implements RequestDelegate {
-    public final byte a;
-    public final long b;
-    public final Object c;
+import org.telegram.ui.LaunchActivity;
+public final class wu0 implements yjf {
+    public final byte a = 1;
+    public final int b;
+    public final long c;
     public final Object d;
     public final Object e;
 
-    public wu0(ze zeVar, long j, j5 j5Var, tm7 tm7Var) {
-        this.a = (byte) 2;
-        this.d = zeVar;
-        this.b = j;
-        this.c = j5Var;
-        this.e = tm7Var;
+    public wu0(int i, long j, ibd ibdVar, yjf yjfVar) {
+        this.d = yjfVar;
+        this.e = ibdVar;
+        this.b = i;
+        this.c = j;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    public final void a(Object obj) {
+        String str;
+        s8d s8dVar;
+        int i;
+        byte b = this.a;
+        int i2 = this.b;
+        long j = this.c;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        switch (b) {
             case 0:
-                nm.h3(new sh7((bv0) this.c, (ze) this.d, tLObject, this.b, (ubf) this.e));
-                return;
-            case 1:
-                nm.h3(new yn1((e) this.c, tLObject, (sj7) this.d, tL_error, (al4) this.e, this.b, (byte) 2));
-                return;
-            case 2:
-                nm.h3(new sh7((ze) this.d, tLObject, this.b, (j5) this.c, (tm7) this.e, (byte) 8));
-                return;
-            case 3:
-                ds6 ds6Var = (ds6) this.c;
-                long j = this.b;
-                bs6 bs6Var = (bs6) this.d;
-                byte[] bArr = (byte[]) this.e;
-                synchronized (ds6Var) {
-                    if (tLObject instanceof Vector) {
-                        ds6Var.a(((Vector) tLObject).objects);
-                    }
-                    if (ds6Var.p.containsKey(Long.valueOf(j))) {
-                        ds6.q.postRunnable(new as6(ds6Var, bs6Var, bArr, (byte) 0));
-                    } else {
-                        ds6Var.k = false;
-                        ds6Var.d(bs6Var, "RETRY_NO_CDN_HASH");
-                    }
+                l6f l6fVar = (l6f) obj3;
+                jl3 jl3Var = (jl3) obj2;
+                Boolean bool = (Boolean) obj;
+                if (l6fVar != null) {
+                    l6fVar.finishFragment();
+                    jl3Var.removeSelfFromStack();
+                } else {
+                    jl3Var.finishFragment();
                 }
-                return;
-            case 4:
-                nm.h3(new sh7((mk7) this.c, tLObject, this.b, (igd) this.d, (w2e) this.e, (byte) 11));
-                return;
-            case 5:
-                mk7 mk7Var = (mk7) this.c;
-                long j2 = this.b;
-                int[] iArr = (int[]) this.d;
-                g8c g8cVar = (g8c) this.e;
-                if (tL_error == null) {
-                    qcd qcdVar = (qcd) tLObject;
-                    if (qcdVar.offset > 0) {
-                        mk7Var.h0(j2, iArr[0], g8cVar);
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    if (j >= 0) {
+                        s8d b2 = gg7.w1(i2).b2(Long.valueOf(j));
+                        str = iif.l(b2);
+                        s8dVar = b2;
+                    } else {
+                        iqb O0 = gg7.w1(i2).O0(Long.valueOf(-j));
+                        if (O0 == null) {
+                            str = "";
+                            s8dVar = O0;
+                        } else {
+                            str = O0.title;
+                            s8dVar = O0;
+                        }
                     }
-                    mk7Var.b4(qcdVar.pts, -1, qcdVar.pts_count);
-                    cn7 messagesStorage = mk7Var.getMessagesStorage();
-                    messagesStorage.a.b(new cm7(messagesStorage, j2, (byte) 4));
+                    j41 b0 = j41.b0(T);
+                    if (bool.booleanValue()) {
+                        i = 2131752931;
+                    } else {
+                        i = 2131752930;
+                    }
+                    SpannableStringBuilder X2 = pm.X2(rf6.a0(null, null, i, str));
+                    b0.getClass();
+                    b0.V(Arrays.asList(s8dVar), X2, null, null).k(false);
                     return;
                 }
                 return;
-            case 6:
-                nm.h3(new yn1((v4b) this.c, tLObject, (String) this.d, (w9c) this.e, tL_error, this.b, (byte) 4));
-                return;
-            case 7:
-                nm.h3(new sh7((h7b) this.c, tLObject, (dc7) this.d, this.b, (Runnable) this.e, (byte) 17));
+            case 1:
+                yjf yjfVar = (yjf) obj3;
+                ibd ibdVar = (ibd) obj2;
+                e4g e4gVar = (e4g) obj;
+                if (e4gVar != null) {
+                    yjfVar.a(e4gVar);
+                    return;
+                }
+                tq5 c = tq5.c(ibdVar.document);
+                ImageReceiver imageReceiver = new ImageReceiver(null);
+                imageReceiver.C1 = false;
+                Point point = pm.q;
+                int min = Math.min(point.x, point.y);
+                int max = Math.max(point.x, point.y);
+                imageReceiver.b0(c, (min / pm.p) + "_" + (max / pm.p) + "_f", null, ".jpg", ibdVar, 1);
+                imageReceiver.k1 = new eh(yjfVar, this.b, this.c, (byte) 3);
+                sq5.z().J(imageReceiver, null);
                 return;
             default:
-                wwe wweVar = (wwe) this.c;
-                e eVar = (e) this.d;
-                long j3 = this.b;
-                ArrayList arrayList = (ArrayList) this.e;
-                wweVar.getClass();
-                if (tL_error != null) {
-                    if ("PINNED_TOO_MUCH".equals(tL_error.text)) {
-                        if (eVar != null) {
-                            wweVar.a(j3, arrayList, true);
-                            nm.h3(new pg2(wweVar, eVar, (byte) 14));
-                            return;
-                        }
-                        return;
-                    } else if ("PINNED_TOPIC_NOT_MODIFIED".equals(tL_error.text)) {
-                        nm.h3(new ar2((Object) wweVar, j3, false, (byte) 6));
-                        return;
-                    } else {
-                        return;
-                    }
+                String str2 = (String) obj3;
+                idc idcVar = (idc) obj2;
+                if (((Boolean) obj).booleanValue()) {
+                    c41 G = uy7.h().G(2131623990, 3, rf6.a0(null, null, 2131749472, str2));
+                    G.u = true;
+                    G.j();
+                    return;
                 }
+                uy7.g(j);
+                uy7.d.remove(uy7.a(i2, j));
+                uy7.c();
+                uy7.s(2131749432, idcVar.gift);
                 return;
         }
     }
 
-    public wu0(Object obj, long j, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
-        this.d = obj2;
-        this.e = obj3;
+    public wu0(l6f l6fVar, jl3 jl3Var, long j, int i) {
+        this.d = l6fVar;
+        this.e = jl3Var;
+        this.c = j;
+        this.b = i;
     }
 
-    public wu0(Object obj, Object obj2, long j, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = j;
-        this.e = obj3;
-    }
-
-    public wu0(Object obj, Object obj2, Object obj3, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.b = j;
+    public wu0(String str, long j, int i, idc idcVar) {
+        this.d = str;
+        this.c = j;
+        this.b = i;
+        this.e = idcVar;
     }
 }

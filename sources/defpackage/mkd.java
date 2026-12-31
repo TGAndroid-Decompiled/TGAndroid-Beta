@@ -6,48 +6,26 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 public final class mkd extends TLObject {
-    public ArrayList<bxb> chats;
-    public int count;
-    private int flags;
-    public String next_offset;
-    public ArrayList<i3c> stories;
-    public ArrayList<k2d> users;
+    public ArrayList<iqb> chats;
+    public ArrayList<arc> urls;
+    public ArrayList<s8d> users;
 
     @Override
     public final String getName() {
-        return "stories.foundStories";
+        return "help.recentMeUrls";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.count = inputSerializedData.readInt32(z);
-        this.stories = Vector.deserialize(inputSerializedData, new akd((byte) 3), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.next_offset = inputSerializedData.readString(z);
-        }
-        this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
-        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
+        this.urls = Vector.deserialize(inputSerializedData, new mid((byte) 8), z);
+        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-488736969);
-        int i = this.flags;
-        if (this.next_offset != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt32(this.count);
-        Vector.serialize(outputSerializedData, this.stories);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.next_offset);
-        }
+        outputSerializedData.writeInt32(235081943);
+        Vector.serialize(outputSerializedData, this.urls);
         Vector.serialize(outputSerializedData, this.chats);
         Vector.serialize(outputSerializedData, this.users);
     }

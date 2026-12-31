@@ -6,21 +6,21 @@ import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class a7e extends TLMethod {
-    public oac stickerset;
+    public h4c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "messages.uninstallStickerSet";
+        return "help.hidePromoData";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-110209570);
-        this.stickerset.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(505748629);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

@@ -1,43 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.messenger.Utilities;
-public final class xkb extends qv3 {
-    public final rlb f0;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class xkb extends TLObject {
+    public static final int a = 0;
+    public long amount;
+    public int date;
+    public int pos;
 
-    public xkb(rlb rlbVar, Context context, boolean z) {
-        super(context, z);
-        this.f0 = rlbVar;
+    @Override
+    public final String getName() {
+        return "auctionBidLevel";
     }
 
     @Override
-    public final void k0(boolean z) {
-        rlb rlbVar = this.f0;
-        rlbVar.s1.b(rlbVar.g1.getText());
-        rlbVar.s1.a(false, z, rlbVar.o0);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.pos = inputSerializedData.readInt32(z);
+        this.amount = inputSerializedData.readInt64(z);
+        this.date = inputSerializedData.readInt32(z);
     }
 
     @Override
-    public final void receivedAmplitude(double d) {
-        vf9 vf9Var = this.f0.S0;
-        if (vf9Var != null) {
-            vf9Var.k0 = Utilities.i((float) (d / 1800.0d), 1.0f, 0.0f);
-        }
-    }
-
-    @Override
-    public final void toggleDual() {
-        int i;
-        super.toggleDual();
-        rlb rlbVar = this.f0;
-        rlbVar.J0.setValue(isDual());
-        tre treVar = rlbVar.J0;
-        if (isDual()) {
-            i = 2131754882;
-        } else {
-            i = 2131754883;
-        }
-        treVar.setContentDescription(fj6.M0(i, null));
-        rlbVar.e0(rlbVar.B());
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(822231244);
+        outputSerializedData.writeInt32(this.pos);
+        outputSerializedData.writeInt64(this.amount);
+        outputSerializedData.writeInt32(this.date);
     }
 }

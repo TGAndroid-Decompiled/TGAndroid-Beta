@@ -1,23 +1,23 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public abstract class ztb extends TLObject {
-    public static ztb a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1007487743) {
-            if (i != -910564679) {
-                if (i != -867328308) {
-                    tLObject = null;
-                } else {
-                    tLObject = new TLObject();
-                }
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            tLObject = new TLObject();
-        }
-        return (ztb) TLObject.TLdeserialize("BusinessAwayMessageSchedule", tLObject, inputSerializedData, i, z);
+import org.telegram.tgnet.OutputSerializedData;
+public class ztb extends iqb {
+    @Override
+    public final String getName() {
+        return "chatForbidden";
+    }
+
+    @Override
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt64(z);
+        this.title = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1704108455);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeString(this.title);
     }
 }

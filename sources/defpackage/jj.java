@@ -1,70 +1,29 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.StickersActivity;
-public final class jj extends z6f {
-    public final byte e;
-    public Object f;
+import android.content.Context;
+import android.os.Vibrator;
+import android.text.Spanned;
+import org.telegram.ui.Components.NumberTextView;
+public final class jj extends gl2 {
+    public final Context b;
+    public final NumberTextView c;
 
-    public jj(Object obj, byte b) {
-        super("@stickers", (oke) null);
-        this.e = b;
-        this.f = obj;
+    public jj(int i, Context context, NumberTextView numberTextView) {
+        super(i);
+        this.b = context;
+        this.c = numberTextView;
     }
 
     @Override
-    public final void onClick(View view) {
-        int i;
-        switch (this.e) {
-            case 0:
-                ((AlertDialog$Builder) this.f).a.M0.run();
-                super.onClick(view);
-                return;
-            case 1:
-                ((e) this.f).dismissCurrentDialog();
-                super.onClick(view);
-                return;
-            case 2:
-                ek5 ek5Var = ((ck5) this.f).d;
-                i = ((e) ek5Var).currentAccount;
-                mk7.w1(i).M3("stickers", ek5Var, 1, null);
-                return;
-            case 3:
-                ((ya8) this.f).a.dismissCurrentDialog();
-                super.onClick(view);
-                return;
-            case 4:
-                StickersActivity stickersActivity = (StickersActivity) this.f;
-                mk7.w1(StickersActivity.j0(stickersActivity)).M3("stickers", stickersActivity, 3, null);
-                return;
-            case 5:
-                meb mebVar = (meb) this.f;
-                mk7.w1(mebVar.a).M3(getURL(), mebVar.E1, 1, null);
-                mebVar.dismiss();
-                return;
-            default:
-                nm.g(getURL());
-                v41.b0((f61) this.f).k(false).j();
-                return;
+    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+        CharSequence filter = super.filter(charSequence, i, i2, spanned, i3, i4);
+        if (filter != null && charSequence != null && filter.length() != charSequence.length()) {
+            Vibrator vibrator = (Vibrator) this.b.getSystemService("vibrator");
+            if (vibrator != null) {
+                vibrator.vibrate(200L);
+            }
+            pm.E3(this.c);
         }
-    }
-
-    public jj(Object obj, String str, byte b) {
-        super(str, (oke) null);
-        this.e = b;
-        this.f = obj;
-    }
-
-    public jj(String str, oke okeVar) {
-        super(str, okeVar);
-        this.e = (byte) 6;
-    }
-
-    public jj(String str, Object obj, byte b) {
-        super(str, (oke) null);
-        this.e = b;
-        this.f = obj;
+        return filter;
     }
 }

@@ -1,41 +1,21 @@
 package defpackage;
 
-import java.util.Set;
-public abstract class udg extends o5g implements Set, j$.util.Set {
-    public transient ucg n;
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    if (containsAll(set)) {
-                        return true;
-                    }
-                    return false;
+import android.util.Log;
+public final class udg {
+    static {
+        String[] strArr = {"TestSessionManager"};
+        if (strArr.length != 0) {
+            StringBuilder sb = new StringBuilder();
+            sb.append('[');
+            for (String str : strArr) {
+                if (sb.length() > 1) {
+                    sb.append(",");
                 }
-            } catch (ClassCastException | NullPointerException unused) {
+                sb.append(str);
             }
+            sb.append("] ");
         }
-        return false;
-    }
-
-    @Override
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        for (Object obj : this) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i2 += i;
+        for (int i = 2; i <= 7 && !Log.isLoggable("fpnvsdk", i); i++) {
         }
-        return i2;
     }
 }

@@ -1,33 +1,23 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-public final class f11 {
-    public final long a;
-    public int b;
-    public d11 c;
-    public d11 d;
-    public int e;
-    public long f;
-    public boolean g;
-    public byte[] h;
-    public int i;
-    public int j;
-    public final LinkedHashMap k = new LinkedHashMap();
-    public long l;
+import j$.util.function.BiFunction$CC;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+public final class f11 implements BiFunction {
+    public final byte a;
 
-    public f11(long j) {
-        this.a = j;
+    public final BiFunction andThen(Function function) {
+        byte b = this.a;
+        return BiFunction$CC.$default$andThen(this, function);
     }
 
-    public final boolean a() {
-        if (this.h != null) {
-            for (n11 n11Var : this.k.values()) {
-                if (n11Var.i == null) {
-                    return false;
-                }
-            }
-            return true;
+    @Override
+    public final Object apply(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                return Long.valueOf(Math.max(((Long) obj).longValue(), ((Long) obj2).longValue()));
+            default:
+                return Integer.valueOf(((Integer) obj2).intValue() + ((Integer) obj).intValue());
         }
-        return false;
     }
 }

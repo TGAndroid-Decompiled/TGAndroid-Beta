@@ -1,26 +1,29 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnum;
-import org.telegram.tgnet.TLObject;
-public enum t4d implements TLEnum {
-    walletStakingActionDeposit(1438248251),
-    walletStakingActionWithdraw(253279603),
-    walletStakingActionWithdrawPending(887385256);
-    
-    private final int constructor;
+public final class t4d extends a2d {
+    public long bot_id;
+    public int qts;
+    public long user_id;
 
-    t4d(int i) {
-        this.constructor = i;
+    @Override
+    public final String getName() {
+        return "updateManagedBot";
     }
 
     @Override
-    public final boolean is(TLObject tLObject) {
-        return mob.d(this, tLObject);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt64(z);
+        this.bot_id = inputSerializedData.readInt64(z);
+        this.qts = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(this.constructor);
+        outputSerializedData.writeInt32(1216408986);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeInt64(this.bot_id);
+        outputSerializedData.writeInt32(this.qts);
     }
 }

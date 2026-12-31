@@ -5,23 +5,55 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class gfe extends TLMethod {
-    public String dapp_client_id;
-    public String manifest_url;
+    public int flags;
+    public boolean for_both;
+    public int id;
+    public h4c peer;
+    public boolean revert;
+    public jbd settings;
+    public d8c wallpaper;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return lvc.a(inputSerializedData, i, z);
+        return g8d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "wallet.tonConnectCreateSession";
+        return "messages.setChatWallPaper";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-862777274);
-        outputSerializedData.writeString(this.dapp_client_id);
-        outputSerializedData.writeString(this.manifest_url);
+        boolean z;
+        outputSerializedData.writeInt32(-1879389471);
+        int flag = TLObject.setFlag(this.flags, 8, this.for_both);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 16, this.revert);
+        this.flags = flag2;
+        boolean z2 = false;
+        if (this.wallpaper != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag3 = TLObject.setFlag(flag2, 1, z);
+        this.flags = flag3;
+        if (this.settings != null) {
+            z2 = true;
+        }
+        int flag4 = TLObject.setFlag(flag3, 4, z2);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.wallpaper.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.settings.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.id);
+        }
     }
 }

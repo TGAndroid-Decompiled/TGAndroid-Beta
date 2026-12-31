@@ -1,19 +1,16 @@
 package defpackage;
 public final class d94 {
     public final long a;
-    public final long b;
+    public final qq4 b;
+    public final qq4 c;
+    public final String d;
+    public final String e;
 
-    public d94(long j, long j2) {
-        if (j2 == 0) {
-            this.a = 0L;
-            this.b = 1L;
-            return;
-        }
+    public d94(long j, qq4 qq4Var, qq4 qq4Var2, String str, String str2) {
         this.a = j;
-        this.b = j2;
-    }
-
-    public final String toString() {
-        return this.a + "/" + this.b;
+        this.b = qq4Var;
+        this.c = qq4Var2;
+        this.d = str;
+        this.e = str2;
     }
 }

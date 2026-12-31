@@ -1,25 +1,34 @@
 package defpackage;
+public final class fli extends asi {
+    private static final fli zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class fli extends i5g {
-    public final nli Z(u08 u08Var, zki zkiVar) {
-        nli createFromParcel;
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        int i = wmg.a;
-        obtain.writeStrongBinder(u08Var);
-        obtain.writeInt(1);
-        zkiVar.writeToParcel(obtain, 0);
-        Parcel T = T(obtain, 3);
-        Parcelable.Creator<nli> creator = nli.CREATOR;
-        if (T.readInt() == 0) {
-            createFromParcel = null;
-        } else {
-            createFromParcel = creator.createFromParcel(T);
+    static {
+        ?? asiVar = new asi();
+        zzb = asiVar;
+        asi.e(fli.class, asiVar);
+    }
+
+    @Override
+    public final Object h(int i, asi asiVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new zri(zzb);
+                }
+                return new asi();
+            }
+            return new xti(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", bj5.r, "zzf"});
         }
-        nli nliVar = createFromParcel;
-        T.recycle();
-        return nliVar;
+        return (byte) 1;
     }
 }

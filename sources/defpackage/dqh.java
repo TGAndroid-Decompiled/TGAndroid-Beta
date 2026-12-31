@@ -1,17 +1,10 @@
 package defpackage;
-public final class dqh implements s08 {
-    public static final dqh a = new Object();
-
-    static {
-        zkg.l(zkg.h(gog.class, new bmg(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
+public abstract class dqh {
+    public static final ti2 a(hca hcaVar) {
+        hcaVar.getClass();
+        if (hcaVar instanceof ica) {
+            return a(((ica) hcaVar).a);
         }
-        throw new ClassCastException();
+        return null;
     }
 }

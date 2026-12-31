@@ -5,21 +5,21 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class pxd extends TLMethod {
-    public int hash;
+    public dub settings;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ebd.a(inputSerializedData, i, z);
+        return ngd.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "help.getAppConfig";
+        return "account.requestSimBind";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1642330196);
-        outputSerializedData.writeInt32(this.hash);
+        outputSerializedData.writeInt32(-1882636409);
+        this.settings.serializeToStream(outputSerializedData);
     }
 }

@@ -1,41 +1,53 @@
 package defpackage;
-public final class vdi extends pki {
-    private static final vdi zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private byte zzh = 2;
 
-    static {
-        vdi vdiVar = new vdi();
-        zzb = vdiVar;
-        pki.e(vdi.class, vdiVar);
+import android.content.res.Resources;
+import android.content.res.TypedArray;
+import android.content.res.XmlResourceParser;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.util.TypedValue;
+import org.xmlpull.v1.XmlPullParser;
+public abstract class vdi {
+    public static yq a(TypedArray typedArray, XmlPullParser xmlPullParser, Resources.Theme theme, String str, int i) {
+        yq yqVar;
+        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
+            TypedValue typedValue = new TypedValue();
+            typedArray.getValue(i, typedValue);
+            int i2 = typedValue.type;
+            if (i2 >= 28 && i2 <= 31) {
+                return new yq((Object) null, (Object) null, typedValue.data, (byte) 3);
+            }
+            try {
+                yqVar = yq.h(typedArray.getResources(), typedArray.getResourceId(i, 0), theme);
+            } catch (Exception e) {
+                Log.e("ComplexColorCompat", "Failed to inflate ComplexColor.", e);
+                yqVar = null;
+            }
+            if (yqVar != null) {
+                return yqVar;
+            }
+        }
+        return new yq((Object) null, (Object) null, 0, (byte) 3);
     }
 
-    @Override
-    public final Object h(int i, pki pkiVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            byte b = 1;
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            if (pkiVar == null) {
-                                b = 0;
-                            }
-                            this.zzh = b;
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new oki(zzb);
-                }
-                return new vdi();
-            }
-            return new mmi(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0001\u0001ᴌ\u0000\u0002င\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", ach.r, "zzf", "zzg", fm5.H});
+    public static String b(TypedArray typedArray, XmlResourceParser xmlResourceParser, String str, int i) {
+        if (xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
+            return typedArray.getString(i);
         }
-        return Byte.valueOf(this.zzh);
+        return null;
+    }
+
+    public static boolean c(XmlPullParser xmlPullParser, String str) {
+        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
+            return true;
+        }
+        return false;
+    }
+
+    public static TypedArray d(Resources resources, Resources.Theme theme, AttributeSet attributeSet, int[] iArr) {
+        if (theme == null) {
+            return resources.obtainAttributes(attributeSet, iArr);
+        }
+        return theme.obtainStyledAttributes(attributeSet, iArr, 0, 0);
     }
 }

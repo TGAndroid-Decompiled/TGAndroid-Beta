@@ -1,32 +1,26 @@
 package defpackage;
-public final class xge {
-    public final int a;
-    public final int b;
 
-    public xge(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class xge extends TLMethod {
+    public y5c stargift;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
-    public final int a() {
-        return this.b - this.a;
+    @Override
+    public final String getName() {
+        return "payments.convertStarGift";
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || xge.class != obj.getClass()) {
-            return false;
-        }
-        xge xgeVar = (xge) obj;
-        if (this.b == xgeVar.b && this.a == xgeVar.a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (this.a * 31) + this.b;
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1958676331);
+        this.stargift.serializeToStream(outputSerializedData);
     }
 }

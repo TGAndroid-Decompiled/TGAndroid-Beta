@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class flh {
-    public static int a(android.content.Context r15, java.lang.String r16, java.lang.String r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.flh.a(android.content.Context, java.lang.String, java.lang.String):int");
+public final class flh implements lw7 {
+    public static final flh a = new Object();
+
+    static {
+        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

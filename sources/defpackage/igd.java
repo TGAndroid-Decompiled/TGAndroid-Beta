@@ -1,21 +1,28 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnum;
 import org.telegram.tgnet.TLObject;
-public abstract class igd extends TLObject {
-    public long hash;
+public enum igd implements TLEnum {
+    codeTypeCall(1948046307),
+    codeTypeFlashCall(577556219),
+    codeTypeFragmentSms(116234636),
+    codeTypeMissedCall(-702884114),
+    codeTypeSms(1923290508);
+    
+    private final int constructor;
 
-    public static igd a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -2003084817) {
-            if (i != 844731658) {
-                tLObject = null;
-            } else {
-                tLObject = new jgd();
-            }
-        } else {
-            tLObject = new TLObject();
-        }
-        return (igd) TLObject.TLdeserialize("messages.SavedReactionTags", tLObject, inputSerializedData, i, z);
+    igd(int i) {
+        this.constructor = i;
+    }
+
+    @Override
+    public final boolean is(TLObject tLObject) {
+        return loa.d(this, tLObject);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

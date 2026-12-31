@@ -1,75 +1,50 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.AccelerateInterpolator;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.PathInterpolator;
-import java.util.List;
-public final class h3g extends l3g {
-    public static final PathInterpolator e = new PathInterpolator(0.0f, 1.1f, 0.0f, 1.0f);
-    public static final qc4 f = new qc4((byte) 0);
-    public static final DecelerateInterpolator g = new DecelerateInterpolator(1.5f);
-    public static final AccelerateInterpolator h = new AccelerateInterpolator(1.5f);
+import android.content.Intent;
+import android.net.Uri;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLObject;
+public final class h3g implements te, gn3 {
+    public final m3g a;
 
-    public static void e(View view, m3g m3gVar) {
-        y2g i = i(view);
-        if (i != null) {
-            i.b(m3gVar);
-        } else if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                e(viewGroup.getChildAt(i2), m3gVar);
+    public h3g(m3g m3gVar) {
+        this.a = m3gVar;
+    }
+
+    @Override
+    public final void a(bm6 bm6Var, ArrayList arrayList) {
+        m3g m3gVar = this.a;
+        ArrayList arrayList2 = m3gVar.s;
+        if (!m3gVar.r) {
+            arrayList2.clear();
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                hn3 hn3Var = (hn3) obj;
+                TLObject tLObject = hn3Var.a;
+                if ((tLObject instanceof s8d) && m3g.l0((s8d) tLObject)) {
+                    arrayList2.add((s8d) hn3Var.a);
+                }
+            }
+            za zaVar = m3gVar.a;
+            if (zaVar != null) {
+                zaVar.j3.O(true);
             }
         }
     }
 
-    public static void f(View view, m3g m3gVar, b4g b4gVar, boolean z) {
-        y2g i = i(view);
-        if (i != null) {
-            i.a = b4gVar;
-            if (!z) {
-                i.c(m3gVar);
-                z = true;
-            }
+    @Override
+    public final void q(bf bfVar, int i) {
+        m3g m3gVar = this.a;
+        try {
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+            m3gVar.getParentActivity().startActivity(intent);
+        } catch (Exception e) {
+            qe4.g(e, true);
         }
-        if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                f(viewGroup.getChildAt(i2), m3gVar, b4gVar, z);
-            }
-        }
-    }
-
-    public static void g(View view, b4g b4gVar, List list) {
-        y2g i = i(view);
-        if (i != null) {
-            i.d(b4gVar, list);
-        } else if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                g(viewGroup.getChildAt(i2), b4gVar, list);
-            }
-        }
-    }
-
-    public static void h(View view, m3g m3gVar, ul9 ul9Var) {
-        y2g i = i(view);
-        if (i != null) {
-            i.e(m3gVar, ul9Var);
-        } else if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                h(viewGroup.getChildAt(i2), m3gVar, ul9Var);
-            }
-        }
-    }
-
-    public static y2g i(View view) {
-        Object tag = view.getTag(2131296700);
-        if (tag instanceof g3g) {
-            return ((g3g) tag).a;
-        }
-        return null;
     }
 }

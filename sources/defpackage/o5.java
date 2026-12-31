@@ -1,51 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import java.util.List;
-public final class o5 extends d01 {
-    public final List R1;
-    public final d15 S1;
-    public f8f T1;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+public final class o5 extends zef {
+    public static final int b = 0;
 
-    public o5(Context context, ule uleVar, d15 d15Var, List list) {
-        super(context, null, false, false, 2, uleVar);
-        this.S1 = d15Var;
-        this.R1 = list;
-        this.t1 = 0.2f;
-        this.E1 = false;
-        this.D1 = nm.M(12.0f);
-        this.n1.setTitle(F0());
-        D();
-        this.m1.setPadding(this.v0, nm.M(9.0f), this.v0, nm.M(64.0f));
-        this.m1.setOnItemClickListener(new l5((byte) 0));
-        this.m1.setOverScrollMode(2);
-        w61 w61Var = new w61(uleVar, context, true);
-        w61Var.setOnClickListener(new j1(this, (byte) 2));
-        w61Var.i(fj6.M0(2131747363, null), false, true);
-        FrameLayout.LayoutParams d = euh.d(-1, 48.0f, 80, 16.0f, 16.0f, 16.0f, 16.0f);
-        int i = d.leftMargin;
-        int i2 = this.v0;
-        d.leftMargin = i + i2;
-        d.rightMargin += i2;
-        this.b.addView(w61Var, d);
-        this.T1.O(false);
+    static {
+        zef.h(new zef());
     }
 
     @Override
-    public final bh9 C0(ch9 ch9Var) {
-        f8f f8fVar = new f8f(this.m1, getContext(), this.a, 0, true, new d(this, (byte) 3), this.K0);
-        this.T1 = f8fVar;
-        f8fVar.r = false;
-        return f8fVar;
+    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+        p5 p5Var = (p5) view;
+        ny4 ny4Var = (ny4) affVar.I;
+        bxc bxcVar = (bxc) affVar.H;
+        View.OnClickListener onClickListener = affVar.E;
+        int i = p5.c;
+        p5Var.removeAllViews();
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("*");
+        spannableStringBuilder.setSpan(new pn(ny4Var.c, ave.m2.getFontMetricsInt()), 0, spannableStringBuilder.length(), 33);
+        spannableStringBuilder.append(' ');
+        spannableStringBuilder.append((CharSequence) rf6.a0(null, null, 2131750189, ny4Var.d.title, Integer.valueOf(bxcVar.gift_num), Integer.valueOf(bxcVar.round)));
+        spannableStringBuilder.setSpan(new xef(pm.o()), 0, spannableStringBuilder.length(), 33);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+        spannableStringBuilder2.append((CharSequence) n2b.j1(false, "⭐️".concat(rf6.E(bxcVar.bid_amount, ',')), 0.75f, null));
+        String a0 = rf6.a0(null, null, 2131750188, Integer.valueOf(bxcVar.pos));
+        mqe mqeVar = new mqe(p5Var.getContext(), p5Var.a);
+        mqeVar.b(spannableStringBuilder).setFilled(true);
+        mqeVar.o(rf6.M0(2131750191, null), p5Var.b, nth.n(bxcVar.peer), new cf2(p5Var, onClickListener, (byte) 17));
+        mqeVar.h(bxcVar.date, rf6.M0(2131750195, null));
+        mqeVar.f(rf6.M0(2131750196, null), spannableStringBuilder2, a0, null, null);
+        p5Var.addView(mqeVar, g2i.c(-2.0f, -1));
     }
 
     @Override
-    public final CharSequence F0() {
-        List list = this.R1;
-        if (list == null) {
-            return null;
-        }
-        return fj6.G(list.size(), "Gift2AuctionsAcquiredGifts", new Object[0]);
+    public final boolean f() {
+        return false;
     }
 }

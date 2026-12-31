@@ -1,69 +1,36 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
+import java.nio.charset.CharsetEncoder;
 public final class sj7 {
-    public static int q = 10;
-    public int a;
-    public String b;
-    public int d;
-    public volatile int e;
-    public int f;
-    public int g;
-    public int m;
-    public boolean n;
-    public final int o;
-    public boolean p;
-    public ArrayList c = new ArrayList();
-    public ArrayList h = new ArrayList();
-    public ArrayList i = new ArrayList();
-    public final LongSparseIntArray j = new LongSparseIntArray();
-    public final ArrayList k = new ArrayList();
-    public final ArrayList l = new ArrayList();
+    public final int a;
+    public final byte b;
+    public final boolean c;
+    public final int d;
+    public final sj7 e;
+    public final int f;
 
-    public sj7() {
-        int i = q;
-        q = i + 1;
-        this.o = i;
-    }
-
-    public final boolean a(j5 j5Var, long j) {
-        g0c g0cVar = (g0c) mk7.w1(j5Var.a).W.f(j);
-        if (g0cVar == null) {
-            return false;
+    public sj7(String str, int i, int i2, xu3 xu3Var, int i3, sj7 sj7Var) {
+        boolean z;
+        CharsetEncoder[] charsetEncoderArr = xu3Var.a;
+        this.a = i;
+        this.b = i2;
+        int i4 = 1;
+        if (i2 == 1 && str.charAt(i) == 65535) {
+            z = true;
+        } else {
+            z = false;
         }
-        return b(j5Var, j, g0cVar, false);
-    }
-
-    public final boolean b(defpackage.j5 r10, long r11, defpackage.g0c r13, boolean r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sj7.b(j5, long, g0c, boolean):boolean");
-    }
-
-    public final boolean c() {
-        int i = this.g;
-        int i2 = mk7.A5;
-        if ((i & 512) > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean d() {
-        if (this.a == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean e() {
-        if (c()) {
-            int i = this.g;
-            int i2 = mk7.A5;
-            if ((i & 1024) > 0) {
-                return true;
+        this.c = z;
+        this.d = i3;
+        this.e = sj7Var;
+        if (!z) {
+            if (i2 == 2) {
+                i4 = str.substring(i, i + 2).getBytes(charsetEncoderArr[i3].charset()).length;
+            } else {
+                i4 = String.valueOf(str.charAt(i)).getBytes(charsetEncoderArr[i3].charset()).length;
             }
-            return false;
         }
-        return false;
+        i4 = (sj7Var != null ? sj7Var.d : 0) != i3 ? i4 + 3 : i4;
+        this.f = sj7Var != null ? i4 + sj7Var.f : i4;
     }
 }

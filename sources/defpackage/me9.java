@@ -1,18 +1,19 @@
 package defpackage;
+public final class me9 extends ix2 {
+    public on7 a;
+    public Object b;
+    public final ne9 c;
+    public int d;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-public interface me9 {
-    void B(View view, af9 af9Var, boolean z, boolean z2);
+    public me9(ne9 ne9Var, ix2 ix2Var) {
+        super(ix2Var);
+        this.c = ne9Var;
+    }
 
-    boolean J();
-
-    boolean L();
-
-    void a0(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z);
-
-    void b0();
-
-    boolean n0();
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= Integer.MIN_VALUE;
+        return this.c.a(this);
+    }
 }

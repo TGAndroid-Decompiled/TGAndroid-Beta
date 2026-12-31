@@ -1,92 +1,50 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
-public final class fd6 extends TLObject {
-    public static final int j = 0;
-    public int a;
-    public String b;
-    public String c;
-    public d5d d;
-    public boolean e;
-    public boolean f = true;
-    public int i;
+public final class fd6 implements RequestDelegate {
+    public final byte a;
+    public final id6 b;
 
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        boolean z2;
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.a = readInt32;
-        boolean z3 = false;
-        if ((readInt32 & 8) != 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.e = z2;
-        if ((readInt32 & 16) != 0) {
-            z3 = true;
-        }
-        this.f = z3;
-        this.c = inputSerializedData.readString(z);
-        if ((this.a & 1) != 0) {
-            this.d = d5d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if ((this.a & 2) != 0) {
-            this.b = inputSerializedData.readString(z);
-        }
-        if ((this.a & 4) != 0) {
-            this.i = inputSerializedData.readInt32(z);
-        }
+    public fd6(id6 id6Var, byte b) {
+        this.a = b;
+        this.b = id6Var;
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        outputSerializedData.writeInt32(-625858389);
-        d5d d5dVar = this.d;
-        int i5 = this.a;
-        if (d5dVar != null) {
-            i = i5 | 1;
-        } else {
-            i = i5 & (-2);
-        }
-        this.a = i;
-        boolean isEmpty = TextUtils.isEmpty(this.b);
-        int i6 = this.a;
-        if (!isEmpty) {
-            i2 = i6 | 2;
-        } else {
-            i2 = i6 & (-3);
-        }
-        this.a = i2;
-        if (this.e) {
-            i3 = i2 | 8;
-        } else {
-            i3 = i2 & (-9);
-        }
-        this.a = i3;
-        if (this.f) {
-            i4 = i3 | 16;
-        } else {
-            i4 = i3 & (-17);
-        }
-        this.a = i4;
-        outputSerializedData.writeInt32(i4);
-        outputSerializedData.writeString(this.c);
-        if ((this.a & 1) != 0) {
-            this.d.serializeToStream(outputSerializedData);
-        }
-        if ((this.a & 2) != 0) {
-            outputSerializedData.writeString(this.b);
-        }
-        if ((this.a & 4) != 0) {
-            outputSerializedData.writeInt32(this.i);
+    public final void run(TLObject tLObject, jxb jxbVar) {
+        byte b = this.a;
+        id6 id6Var = this.b;
+        switch (b) {
+            case 0:
+                if (tLObject instanceof g8d) {
+                    gg7.w1(id6Var.e).d4((g8d) tLObject, false);
+                    return;
+                }
+                return;
+            case 1:
+                pm.h3(new vv5(id6Var, tLObject, jxbVar, (byte) 20));
+                return;
+            case 2:
+                int i = id6Var.e;
+                if (tLObject instanceof g8d) {
+                    g8d g8dVar = (g8d) tLObject;
+                    gg7.w1(i).o4(g8dVar.users, false);
+                    gg7.w1(i).h4(g8dVar.chats, false);
+                    gg7.w1(i).d4(g8dVar, false);
+                    return;
+                } else if (jxbVar != null && "GROUPCALL_ALREADY_DISCARDED".equalsIgnoreCase(jxbVar.text)) {
+                    pm.h3(new gd6(id6Var, (byte) 5));
+                    return;
+                } else {
+                    return;
+                }
+            default:
+                if (tLObject instanceof g8d) {
+                    gg7.w1(id6Var.e).d4((g8d) tLObject, false);
+                    return;
+                }
+                return;
         }
     }
 }

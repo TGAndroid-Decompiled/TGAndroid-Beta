@@ -1,48 +1,22 @@
 package defpackage;
+public interface t01 {
+    void a(float f);
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class t01 extends w8a {
-    public final byte q0;
+    void b(a11 a11Var);
 
-    public t01(Context context, vne vneVar) {
-        super(vneVar, context, false);
-        this.q0 = (byte) 3;
-    }
+    void c(long j);
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.q0) {
-            case 0:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                return d(motionEvent);
-            case 1:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                return d(motionEvent);
-            case 2:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                return d(motionEvent);
-            default:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                return d(motionEvent);
-        }
-    }
+    void d(String str);
 
-    public t01(Context context, boolean z, ule uleVar, byte b) {
-        super(uleVar, context, z);
-        this.q0 = b;
-    }
+    void e(k01 k01Var);
 
-    public t01(Context context) {
-        super(context);
-        this.q0 = (byte) 1;
-    }
+    void f();
+
+    void g(long j, int i, long j2);
+
+    long h();
+
+    qi i(x01 x01Var, w01 w01Var);
+
+    s01 j(Runnable runnable, long j);
 }

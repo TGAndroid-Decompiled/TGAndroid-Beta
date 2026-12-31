@@ -1,45 +1,30 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class l1b implements RequestDelegate {
-    public final byte a = 1;
-    public final v4b b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public final Object f;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import androidx.recyclerview.widget.RecyclerView;
+public final class l1b implements nna {
+    public final byte a;
+    public final d65 b;
 
-    public l1b(v4b v4bVar, long j, long j2, ubf ubfVar, long j3) {
-        this.b = v4bVar;
-        this.c = j;
-        this.d = j2;
-        this.f = ubfVar;
-        this.e = j3;
+    public l1b(d65 d65Var, byte b) {
+        this.a = b;
+        this.b = d65Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void a(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
         byte b = this.a;
-        Object obj = this.f;
+        d65 d65Var = this.b;
         switch (b) {
             case 0:
-                v4b v4bVar = this.b;
-                v4bVar.getClass();
-                nm.h3(new d2b(v4bVar, (ze) obj, tLObject, this.c, this.d, this.e, tL_error));
+                rb9 rb9Var = (rb9) recyclerView;
+                pm0.a(rb9Var, canvas, rectF, rb9Var, d65Var);
                 return;
             default:
-                nm.h3(new d2b(this.b, tLObject, this.c, this.d, (ubf) obj, tL_error, this.e));
+                rb9 rb9Var2 = (rb9) recyclerView;
+                pm0.a(rb9Var2, canvas, rectF, rb9Var2, d65Var);
                 return;
         }
-    }
-
-    public l1b(v4b v4bVar, ze zeVar, long j, long j2, long j3) {
-        this.b = v4bVar;
-        this.f = zeVar;
-        this.c = j;
-        this.d = j2;
-        this.e = j3;
     }
 }

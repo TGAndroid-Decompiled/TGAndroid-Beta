@@ -5,21 +5,25 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class k7e extends TLMethod {
-    public int offer_msg_id;
+    public toc answer;
+    public int msg_id;
+    public h4c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return mid.a(inputSerializedData, i, z);
+        return g8d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "payments.acceptStarGiftOnchainOffer";
+        return "messages.addPollAnswer";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-71655714);
-        outputSerializedData.writeInt32(this.offer_msg_id);
+        outputSerializedData.writeInt32(431770477);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        this.answer.serializeToStream(outputSerializedData);
     }
 }

@@ -6,27 +6,24 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 public final class pld extends TLObject {
-    public ArrayList<bxb> chats;
-    public l2d full_user;
-    public ArrayList<k2d> users;
+    public ArrayList<kqb> admins;
+    public ArrayList<s8d> users;
 
     @Override
     public final String getName() {
-        return "users.userFull";
+        return "messages.chatAdminsWithInvites";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.full_user = l2d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
-        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
+        this.admins = Vector.deserialize(inputSerializedData, new mid((byte) 15), z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(997004590);
-        this.full_user.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.chats);
+        outputSerializedData.writeInt32(-1231326505);
+        Vector.serialize(outputSerializedData, this.admins);
         Vector.serialize(outputSerializedData, this.users);
     }
 }

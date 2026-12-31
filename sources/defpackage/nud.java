@@ -2,30 +2,23 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class nud extends TLMethod {
-    public y4c channel;
-    public boolean enabled;
-    public boolean sidebar;
-    public boolean tabs;
-
+import org.telegram.tgnet.Vector;
+public final class nud extends lud {
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+    public final String getName() {
+        return "users.usersSlice";
     }
 
     @Override
-    public final String getName() {
-        return "channels.toggleForum";
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.count = inputSerializedData.readInt32(z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1567282348);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.enabled);
-        outputSerializedData.writeBool(this.tabs);
-        outputSerializedData.writeBool(this.sidebar);
+        outputSerializedData.writeInt32(828000628);
+        outputSerializedData.writeInt32(this.count);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

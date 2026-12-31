@@ -1,32 +1,55 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class ghc extends ugc {
+import org.telegram.tgnet.Vector;
+public class ghc extends fhc {
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-1046529);
+    public final String getName() {
+        return "messageReplies";
+    }
+
+    @Override
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.name_hidden = TLObject.hasFlag(readInt32, 1);
-        this.saved = TLObject.hasFlag(this.flags, 4);
-        this.converted = TLObject.hasFlag(this.flags, 8);
-        this.upgraded = TLObject.hasFlag(this.flags, 32);
-        this.refunded = TLObject.hasFlag(this.flags, 512);
-        this.can_upgrade = TLObject.hasFlag(this.flags, 1024);
-        this.gift = TL_stars.StarGift.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.comments = TLObject.hasFlag(readInt32, 1);
+        this.replies = inputSerializedData.readInt32(z);
+        this.replies_pts = inputSerializedData.readInt32(z);
         if (TLObject.hasFlag(this.flags, 2)) {
-            this.message = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.recent_repliers = Vector.deserialize(inputSerializedData, new u27((byte) 26), z);
         }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.convert_stars = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.channel_id = inputSerializedData.readInt64(z);
         }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.upgrade_msg_id = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.max_id = inputSerializedData.readInt32(z);
         }
-        if (TLObject.hasFlag(this.flags, 256)) {
-            this.upgrade_stars = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.read_max_id = inputSerializedData.readInt32(z);
+        }
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2083123262);
+        int flag = TLObject.setFlag(this.flags, 1, this.comments);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.replies);
+        outputSerializedData.writeInt32(this.replies_pts);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            Vector.serialize(outputSerializedData, this.recent_repliers);
+        }
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt64(this.channel_id);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeInt32(this.max_id);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeInt32(this.read_max_id);
         }
     }
 }

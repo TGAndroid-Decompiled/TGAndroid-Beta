@@ -1,41 +1,29 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class wod extends TLMethod {
-    public y5c after_id;
-    private int flags;
-    public y5c id;
-    public boolean unsave;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
-    }
+import org.telegram.tgnet.Vector;
+public final class wod extends TLObject {
+    public int count;
+    public ArrayList<otc> positions;
 
     @Override
     public final String getName() {
-        return "account.saveMusic";
+        return "messages.searchResultsPositions";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.count = inputSerializedData.readInt32(z);
+        this.positions = Vector.deserialize(inputSerializedData, new mid((byte) 27), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1301859671);
-        boolean z = true;
-        int flag = TLObject.setFlag(this.flags, 1, this.unsave);
-        this.flags = flag;
-        if (this.after_id == null) {
-            z = false;
-        }
-        int flag2 = TLObject.setFlag(flag, 2, z);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        this.id.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.after_id.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(1404185519);
+        outputSerializedData.writeInt32(this.count);
+        Vector.serialize(outputSerializedData, this.positions);
     }
 }

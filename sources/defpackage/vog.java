@@ -1,104 +1,60 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.Map;
-public abstract class vog extends jfg {
-    private static Map<Object, vog> zzjr = new ConcurrentHashMap();
-    protected b4h zzjp;
-    private int zzjq;
-
-    public vog() {
-        this.zzex = 0;
-        this.zzjp = b4h.e;
-        this.zzjq = -1;
-    }
-
-    public static Object b(Method method, vog vogVar, Object... objArr) {
-        Throwable e;
-        String str;
-        try {
-            return method.invoke(vogVar, objArr);
-        } catch (IllegalAccessException e2) {
-            e = e2;
-            str = "Couldn't use Java reflection to implement protocol message reflection.";
-            cze.g(str, e);
-            return null;
-        } catch (InvocationTargetException e3) {
-            e = e3.getCause();
-            if (!(e instanceof RuntimeException)) {
-                if (!(e instanceof Error)) {
-                    str = "Unexpected exception thrown by generated accessor method.";
-                    cze.g(str, e);
-                    return null;
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public abstract class vog extends Binder implements IInterface {
+    @Override
+    public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i > 16777215) {
+            if (super.onTransact(i, parcel, parcel2, i2)) {
+                return true;
+            }
+        } else {
+            parcel.enforceInterface(getInterfaceDescriptor());
+        }
+        d1h d1hVar = (d1h) this;
+        if (i != 1) {
+            boolean z = false;
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        if (i != 5) {
+                            return false;
+                        }
+                        String stringFlagValue = d1hVar.getStringFlagValue(parcel.readString(), parcel.readString(), parcel.readInt());
+                        parcel2.writeNoException();
+                        parcel2.writeString(stringFlagValue);
+                        return true;
+                    }
+                    long longFlagValue = d1hVar.getLongFlagValue(parcel.readString(), parcel.readLong(), parcel.readInt());
+                    parcel2.writeNoException();
+                    parcel2.writeLong(longFlagValue);
+                    return true;
                 }
-                throw ((Error) e);
+                int intFlagValue = d1hVar.getIntFlagValue(parcel.readString(), parcel.readInt(), parcel.readInt());
+                parcel2.writeNoException();
+                parcel2.writeInt(intFlagValue);
+                return true;
             }
-            throw ((RuntimeException) e);
-        }
-    }
-
-    public static void c(Class cls, vog vogVar) {
-        zzjr.put(cls, vogVar);
-    }
-
-    public static vog d(Class cls) {
-        String str;
-        vog vogVar = zzjr.get(cls);
-        if (vogVar == null) {
-            try {
-                Class.forName(cls.getName(), true, cls.getClassLoader());
-                vogVar = zzjr.get(cls);
-            } catch (ClassNotFoundException e) {
-                bs3.e("Class initialization cannot fail.", e);
-                return null;
+            String readString = parcel.readString();
+            int i3 = dug.a;
+            if (parcel.readInt() != 0) {
+                z = true;
             }
-        }
-        if (vogVar == null) {
-            String name = cls.getName();
-            if (name.length() != 0) {
-                str = "Unable to get default instance for: ".concat(name);
-            } else {
-                str = new String("Unable to get default instance for: ");
-            }
-            throw new IllegalStateException(str);
-        }
-        return vogVar;
-    }
-
-    public abstract Object a(int i);
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
+            boolean booleanFlagValue = d1hVar.getBooleanFlagValue(readString, z, parcel.readInt());
+            parcel2.writeNoException();
+            parcel2.writeInt(booleanFlagValue ? 1 : 0);
             return true;
         }
-        if (!((vog) a(6)).getClass().isInstance(obj)) {
-            return false;
-        }
-        rzg rzgVar = rzg.c;
-        rzgVar.getClass();
-        return rzgVar.a(getClass()).f(this, (vog) obj);
+        d1hVar.init(nw7.T(parcel.readStrongBinder()));
+        parcel2.writeNoException();
+        return true;
     }
 
-    public final int hashCode() {
-        int i = this.zzex;
-        if (i != 0) {
-            return i;
-        }
-        rzg rzgVar = rzg.c;
-        rzgVar.getClass();
-        int e = rzgVar.a(getClass()).e(this);
-        this.zzex = e;
-        return e;
-    }
-
-    public final String toString() {
-        String obj = super.toString();
-        StringBuilder sb = new StringBuilder();
-        sb.append("# ");
-        sb.append(obj);
-        vkg.b(this, sb, 0);
-        return sb.toString();
+    @Override
+    public IBinder asBinder() {
+        return this;
     }
 }

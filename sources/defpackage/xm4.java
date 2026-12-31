@@ -1,72 +1,190 @@
 package defpackage;
 
-import android.hardware.fingerprint.FingerprintManager;
-import java.lang.ref.WeakReference;
-import java.security.Signature;
-import javax.crypto.Cipher;
-import javax.crypto.Mac;
-public final class xm4 extends FingerprintManager.AuthenticationCallback {
-    public final sw9 a;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorSpace;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.os.Build;
+import android.view.View;
+import android.view.Window;
+import android.view.WindowManager;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.LaunchActivity;
+public final class xm4 {
+    public final Activity a;
+    public final tm4 b;
+    public final tm4 c;
+    public final WindowManager e;
+    public final View f;
+    public final WindowManager.LayoutParams g;
+    public ValueAnimator i;
+    public int j;
+    public int k;
+    public int l;
+    public float m;
+    public int n;
+    public RadialGradient r;
+    public final Paint s;
+    public final ArrayList d = new ArrayList();
+    public float h = 0.0f;
+    public float o = 0.75f;
+    public float p = 1.0f;
+    public final Matrix q = new Matrix();
 
-    public xm4(sw9 sw9Var) {
-        this.a = sw9Var;
+    public xm4(Activity activity, WindowManager windowManager, View view, WindowManager.LayoutParams layoutParams) {
+        Paint paint = new Paint(1);
+        this.s = paint;
+        this.a = activity;
+        this.e = windowManager;
+        this.f = view;
+        this.g = layoutParams;
+        this.b = new tm4(this, activity, (byte) 0);
+        this.c = new tm4(this, activity, (byte) 1);
+        paint.setAlpha(0);
     }
 
-    @Override
-    public final void onAuthenticationError(int i, CharSequence charSequence) {
-        ((x60) this.a.b).c.a(i, charSequence);
+    public static int f(float f) {
+        if (f < 0.5f) {
+            return en2.f(Utilities.i(f / 0.5f, 1.0f, 0.0f), -7544833, -1);
+        }
+        return en2.f(Utilities.i((f - 0.5f) / 0.5f, 1.0f, 0.0f), -1, -70004);
     }
 
-    @Override
-    public final void onAuthenticationFailed() {
-        WeakReference weakReference = ((x60) this.a.b).c.a;
-        if (weakReference.get() != null && ((kl0) weakReference.get()).l) {
-            kl0 kl0Var = (kl0) weakReference.get();
-            mr7 mr7Var = kl0Var.s;
-            if (mr7Var == null) {
-                mr7Var = new mr7();
-                kl0Var.s = mr7Var;
+    public final void a(wm4 wm4Var) {
+        wm4Var.setInvert(this.h);
+        this.d.add(wm4Var);
+    }
+
+    public final void b(Canvas canvas, boolean z) {
+        if (this.r != null) {
+            g();
+            this.r.setLocalMatrix(this.q);
+            Paint paint = this.s;
+            if (z) {
+                canvas.drawRect(0.0f, 0.0f, this.j, this.k, paint);
+                return;
             }
-            kl0.f(mr7Var, Boolean.TRUE);
+            RectF rectF = pm.P;
+            tm4 tm4Var = this.c;
+            rectF.set(0.0f, 0.0f, tm4Var.getMeasuredWidth(), tm4Var.getMeasuredHeight());
+            canvas.drawRoundRect(rectF, pm.M(12.0f) - 2, pm.M(12.0f) - 2, paint);
         }
     }
 
-    @Override
-    public final void onAuthenticationHelp(int i, CharSequence charSequence) {
-        WeakReference weakReference = ((x60) this.a.b).c.a;
-        if (weakReference.get() != null) {
-            kl0 kl0Var = (kl0) weakReference.get();
-            mr7 mr7Var = kl0Var.r;
-            if (mr7Var == null) {
-                mr7Var = new mr7();
-                kl0Var.r = mr7Var;
-            }
-            kl0.f(mr7Var, charSequence);
-        }
+    public final void c(ndb ndbVar) {
+        h(this.p);
+        e(1.0f, 320L, ndbVar);
     }
 
-    @Override
-    public final void onAuthenticationSucceeded(FingerprintManager.AuthenticationResult authenticationResult) {
-        sw9 sw9Var = this.a;
-        cl2 f = ym4.f(ym4.b(authenticationResult));
-        sw9Var.getClass();
-        fl0 fl0Var = null;
-        if (f != null) {
-            Cipher cipher = (Cipher) f.c;
-            if (cipher != null) {
-                fl0Var = new fl0(cipher);
-            } else {
-                Signature signature = (Signature) f.b;
-                if (signature != null) {
-                    fl0Var = new fl0(signature);
+    public final void d() {
+        h(-1.0f);
+        e(0.0f, 240L, null);
+    }
+
+    public final void e(float f, long j, Runnable runnable) {
+        ValueAnimator valueAnimator = this.i;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.i = null;
+        }
+        if (j <= 0) {
+            this.h = f;
+            i();
+            if (runnable != null) {
+                runnable.run();
+                return;
+            }
+            return;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.h, f);
+        this.i = ofFloat;
+        ofFloat.addUpdateListener(new nb4(this, (byte) 9));
+        this.i.addListener(new um4(this, f, runnable, (byte) 0));
+        this.i.setDuration(j);
+        this.i.setInterpolator(t43.i);
+        this.i.start();
+    }
+
+    public final void g() {
+        RadialGradient radialGradient;
+        int i = this.l;
+        int i2 = this.n;
+        tm4 tm4Var = this.b;
+        if (i != i2 || this.j != tm4Var.getMeasuredWidth() || this.k != tm4Var.getMeasuredHeight() || Math.abs(this.m - this.h) > 0.005f) {
+            this.l = this.n;
+            this.j = tm4Var.getMeasuredWidth();
+            int measuredHeight = tm4Var.getMeasuredHeight();
+            this.k = measuredHeight;
+            this.m = this.h;
+            if (this.j > 0 && measuredHeight > 0) {
+                if (Build.VERSION.SDK_INT >= 29) {
+                    int i3 = this.j;
+                    int i4 = this.k;
+                    float min = (2.0f - this.h) * (Math.min(i3, i4) / 2.0f) * 1.35f;
+                    ColorSpace.Named named = ColorSpace.Named.EXTENDED_SRGB;
+                    float[] fArr = {pm.V1(0.9f, 0.22f, this.h), 1.0f};
+                    Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                    radialGradient = yu1.b(i3 * 0.5f, i4 * 0.4f, min, new long[]{Color.valueOf(Color.red(this.n) / 255.0f, Color.green(this.n) / 255.0f, Color.blue(this.n) / 255.0f, 0.0f, ColorSpace.get(named)).pack(), Color.valueOf(Color.red(this.n) / 255.0f, Color.green(this.n) / 255.0f, Color.blue(this.n) / 255.0f, 1.0f, ColorSpace.get(named)).pack()}, fArr);
+                    this.r = radialGradient;
                 } else {
-                    Mac mac = (Mac) f.d;
-                    if (mac != null) {
-                        fl0Var = new fl0(mac);
-                    }
+                    int i5 = this.j;
+                    int i6 = this.k;
+                    RadialGradient radialGradient2 = new RadialGradient(i5 * 0.5f, i6 * 0.4f, (2.0f - this.h) * (Math.min(i5, i6) / 2.0f) * 1.35f, new int[]{en2.p(this.n, 0), this.n}, new float[]{pm.V1(0.9f, 0.22f, this.h), 1.0f}, Shader.TileMode.CLAMP);
+                    this.r = radialGradient2;
+                    radialGradient = radialGradient2;
                 }
+                this.s.setShader(radialGradient);
+                tm4Var.invalidate();
+                this.c.invalidate();
             }
         }
-        ((x60) sw9Var.b).c.b(new el0(fl0Var, 2));
+    }
+
+    public final void h(float f) {
+        Window window;
+        WindowManager.LayoutParams layoutParams;
+        View view = this.f;
+        if (view != null && (layoutParams = this.g) != null) {
+            layoutParams.screenBrightness = f;
+            WindowManager windowManager = this.e;
+            if (windowManager != null) {
+                windowManager.updateViewLayout(view, layoutParams);
+                return;
+            }
+            return;
+        }
+        Activity X = pm.X(this.a);
+        if (X == null) {
+            X = LaunchActivity.N1;
+        }
+        if (X != null && !X.isFinishing() && (window = X.getWindow()) != null) {
+            WindowManager.LayoutParams attributes = window.getAttributes();
+            attributes.screenBrightness = f;
+            window.setAttributes(attributes);
+        }
+    }
+
+    public final void i() {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.d;
+            if (i < arrayList.size()) {
+                ((wm4) arrayList.get(i)).setInvert(this.h);
+                ((wm4) arrayList.get(i)).invalidate();
+                i++;
+            } else {
+                this.s.setAlpha((int) (this.p * 255.0f * this.h));
+                this.b.invalidate();
+                this.c.invalidate();
+                return;
+            }
+        }
     }
 }

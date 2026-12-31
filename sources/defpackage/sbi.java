@@ -1,35 +1,34 @@
 package defpackage;
-public final class sbi extends pki {
-    private static final sbi zzb;
-    private int zzd;
-    private int zze = 0;
-    private Object zzf;
-    private long zzg;
+public final class sbi implements x19 {
+    public final byte a;
+    public final mcf b;
 
-    static {
-        sbi sbiVar = new sbi();
-        zzb = sbiVar;
-        pki.e(sbi.class, sbiVar);
+    public sbi(mcf mcfVar, byte b) {
+        this.a = b;
+        this.b = mcfVar;
     }
 
     @Override
-    public final Object h(int i, pki pkiVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new oki(zzb);
-                }
-                return new sbi();
-            }
-            return new mmi(zzb, "\u0001\u0004\u0001\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001စ\u0000\u0002:\u0000\u00035\u0000\u00048\u0000", new Object[]{"zzf", "zze", "zzd", "zzg"});
+    public final Object get() {
+        byte b = this.a;
+        mcf mcfVar = this.b;
+        switch (b) {
+            case 0:
+                return mcfVar.a("FIREBASE_ML_SDK", new y44("json"), wii.y);
+            case 1:
+                return mcfVar.a("FIREBASE_ML_SDK", new y44("proto"), qci.y);
+            case 2:
+                return mcfVar.a("FIREBASE_ML_SDK", new y44("json"), yj2.H);
+            case 3:
+                return mcfVar.a("FIREBASE_ML_SDK", new y44("proto"), jri.H);
+            case 4:
+                return mcfVar.a("FIREBASE_ML_SDK", new y44("json"), ojh.H);
+            case 5:
+                return mcfVar.a("FIREBASE_ML_SDK", new y44("proto"), fk7.H);
+            case 6:
+                return mcfVar.a("FIREBASE_ML_SDK", new y44("json"), rfi.H);
+            default:
+                return mcfVar.a("FIREBASE_ML_SDK", new y44("proto"), qci.I);
         }
-        return (byte) 1;
     }
 }

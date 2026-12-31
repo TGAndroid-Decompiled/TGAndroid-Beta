@@ -1,4 +1,6 @@
 package defpackage;
-public interface g71 {
-    byte[] d(int i, int i2, byte[] bArr);
+public class g71 {
+    public int a;
+    public boolean b;
+    public long c;
 }

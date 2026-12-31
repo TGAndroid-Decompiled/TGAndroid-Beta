@@ -1,36 +1,53 @@
 package defpackage;
-public final class u83 {
-    public final t83 a;
-    public final t83 b;
-    public final double c;
+public final class u83 extends ajb implements vu4 {
+    public final byte a;
+    public byte b;
+    public boolean c;
+    public final a93 d;
+    public final int e;
+    public Object f;
 
-    public u83(t83 t83Var, t83 t83Var2, double d) {
-        this.a = t83Var;
-        this.b = t83Var2;
-        this.c = d;
+    public u83(a93 a93Var, int i, hx2 hx2Var, byte b) {
+        super(2, hx2Var);
+        this.a = b;
+        this.d = a93Var;
+        this.e = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof u83) {
-                u83 u83Var = (u83) obj;
-                if (this.a != u83Var.a || this.b != u83Var.b || Double.compare(this.c, u83Var.c) != 0) {
-                    return false;
-                }
-                return true;
-            }
-            return false;
+    @Override
+    public final hx2 create(Object obj, hx2 hx2Var) {
+        byte b = this.a;
+        int i = this.e;
+        a93 a93Var = this.d;
+        switch (b) {
+            case 0:
+                u83 u83Var = new u83(a93Var, i, hx2Var, (byte) 0);
+                u83Var.c = ((Boolean) obj).booleanValue();
+                return u83Var;
+            default:
+                u83 u83Var2 = new u83(a93Var, i, hx2Var, (byte) 1);
+                u83Var2.c = ((Boolean) obj).booleanValue();
+                return u83Var2;
         }
-        return true;
     }
 
-    public final int hashCode() {
-        int hashCode = this.b.hashCode();
-        long doubleToLongBits = Double.doubleToLongBits(this.c);
-        return ((hashCode + (this.a.hashCode() * 31)) * 31) + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        fgf fgfVar = fgf.a;
+        Boolean bool = (Boolean) obj;
+        bool.booleanValue();
+        hx2 hx2Var = (hx2) obj2;
+        switch (b) {
+            case 0:
+                return ((u83) create(bool, hx2Var)).invokeSuspend(fgfVar);
+            default:
+                return ((u83) create(bool, hx2Var)).invokeSuspend(fgfVar);
+        }
     }
 
-    public final String toString() {
-        return "DataCollectionStatus(performance=" + this.a + ", crashlytics=" + this.b + ", sessionSamplingRate=" + this.c + ')';
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u83.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

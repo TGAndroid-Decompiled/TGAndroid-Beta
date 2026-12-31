@@ -1,54 +1,46 @@
 package defpackage;
+public final class bkg extends jkg {
+    public final transient int r;
+    public final transient int s;
+    public final jkg w;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class bkg extends ygg {
-    public final transient idg h;
-    public final transient Object[] n;
-    public final transient boolean r;
-
-    public bkg(idg idgVar, Object[] objArr) {
-        super((byte) 0);
-        this.h = idgVar;
-        this.n = objArr;
-        this.r = true;
+    public bkg(jkg jkgVar, int i, int i2) {
+        super((byte) 2);
+        this.w = jkgVar;
+        this.r = i;
+        this.s = i2;
     }
 
     @Override
-    public final int c(Object[] objArr) {
-        dgg dggVar = this.f;
-        if (dggVar == null) {
-            dggVar = new wjg(this);
-            this.f = dggVar;
-        }
-        return dggVar.c(objArr);
+    public final Object get(int i) {
+        imi.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
-        }
-        return false;
+    public final int q() {
+        return this.w.s() + this.r + this.s;
     }
 
     @Override
-    public final Iterator iterator() {
-        dgg dggVar = this.f;
-        if (dggVar == null) {
-            dggVar = new wjg(this);
-            this.f = dggVar;
-        }
-        return dggVar.listIterator(0);
+    public final int s() {
+        return this.w.s() + this.r;
     }
 
     @Override
     public final int size() {
-        return this.r ? 1 : 0;
+        return this.s;
+    }
+
+    @Override
+    public final Object[] v() {
+        return this.w.v();
+    }
+
+    @Override
+    public final jkg subList(int i, int i2) {
+        imi.c(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

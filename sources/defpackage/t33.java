@@ -1,37 +1,66 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 import android.view.View;
-public final class t33 extends u6f {
-    public static final int b = 0;
+import org.telegram.ui.BubbleActivity;
+public final class t33 extends View {
+    public final Paint a;
+    private final Path b;
+    public final RectF c;
+    public final Matrix d;
+    public final Matrix e;
+    public final Matrix f;
+    public final Matrix h;
+    public final Matrix n;
+    public final Matrix r;
+    public final u33 s;
 
-    static {
-        u6f.h(new u6f());
+    public t33(u33 u33Var, Context context) {
+        super(context);
+        this.s = u33Var;
+        this.a = new Paint(1);
+        this.b = new Path();
+        this.c = new RectF();
+        this.d = new Matrix();
+        this.e = new Matrix();
+        this.f = new Matrix();
+        this.h = new Matrix();
+        this.n = new Matrix();
+        this.r = new Matrix();
     }
 
-    @Override
-    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
-        zie zieVar = (zie) view;
-        zieVar.c(v6fVar.m, v6fVar.o, !v6fVar.j);
-        qza qzaVar = zieVar.a;
-        if (v6fVar.m instanceof SpannableStringBuilder) {
-            qzaVar.setTextSize(1, 13.0f);
-            qzaVar.setTranslationY(nm.M(2.0f));
-            qzaVar.setTypeface(nm.r1("fonts/rmono.ttf"));
+    private float getContainerHeight() {
+        float f;
+        if (!(getContext() instanceof BubbleActivity)) {
+            f = pm.m;
+        } else {
+            f = 0.0f;
         }
+        return ((getHeight() - f) - this.s.f.H) - pm.M(32.0f);
+    }
+
+    private float getContainerWidth() {
+        return getWidth() - pm.M(32.0f);
+    }
+
+    public final void a(android.graphics.Matrix r14, boolean r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t33.a(android.graphics.Matrix, boolean):void");
+    }
+
+    public final void b(android.graphics.Canvas r19, boolean r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t33.b(android.graphics.Canvas, boolean):void");
     }
 
     @Override
-    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
-        zie zieVar = new zie(uleVar, context, true);
-        ane.h(yle.X5, uleVar, zieVar);
-        Drawable mutate = context.getDrawable(2131232118).mutate();
-        ane.x(zieVar, mutate, yle.F6, uleVar, PorterDuff.Mode.MULTIPLY);
-        zieVar.setImage(mutate);
-        zieVar.setImageClickListener(new hd1(this, context, zieVar));
-        return zieVar;
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.s.y == null) {
+            return;
+        }
+        b(canvas, false);
     }
 }

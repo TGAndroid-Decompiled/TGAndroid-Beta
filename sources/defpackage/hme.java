@@ -1,39 +1,27 @@
 package defpackage;
 
-import android.content.Intent;
-import org.telegram.ui.ThemeActivity;
-public final class hme implements ng9, re {
-    public final byte a;
-    public final ThemeActivity b;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class hme extends TLMethod {
+    public ArrayList<h4c> id;
 
-    public hme(ThemeActivity themeActivity, byte b) {
-        this.a = b;
-        this.b = themeActivity;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserialize(inputSerializedData, i, z, new ctd((byte) 28));
     }
 
     @Override
-    public final int run() {
-        return this.b.I0();
+    public final String getName() {
+        return "stories.getPeerMaxIDs";
     }
 
     @Override
-    public final void u(ze zeVar, int i) {
-        byte b = this.a;
-        ThemeActivity themeActivity = this.b;
-        switch (b) {
-            case 1:
-                qk.T(themeActivity, 0, null, null);
-                return;
-            default:
-                if (themeActivity.getParentActivity() != null) {
-                    try {
-                        themeActivity.getParentActivity().startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
-                        return;
-                    } catch (Exception unused) {
-                        return;
-                    }
-                }
-                return;
-        }
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2018087280);
+        Vector.serialize(outputSerializedData, this.id);
     }
 }

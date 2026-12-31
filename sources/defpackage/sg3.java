@@ -1,35 +1,25 @@
 package defpackage;
 
-import java.util.concurrent.CountDownLatch;
-public final class sg3 implements lef {
-    public final byte a;
-    public final Object b;
+import java.util.TreeMap;
+public final class sg3 {
+    public final String a;
+    public final String b;
+    public final long c;
+    public long d = 0;
+    public int e;
+    public final int f;
+    public final int g;
+    public int[] h;
+    public final TreeMap i;
 
-    public sg3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((CountDownLatch) obj).countDown();
-                return;
-            case 1:
-                fs6 fs6Var = ((lie) obj).d;
-                fs6Var.getClass();
-                fs6Var.y();
-                nb3.c();
-                return;
-            case 2:
-                ((fs6) obj).C();
-                return;
-            default:
-                ((ws2) obj).e();
-                return;
-        }
+    public sg3(String str, String str2, long j, int i, int i2, int i3, int[] iArr, TreeMap treeMap) {
+        this.a = str;
+        this.b = str2;
+        this.c = j;
+        this.e = i;
+        this.f = i2;
+        this.g = i3;
+        this.h = iArr;
+        this.i = treeMap;
     }
 }

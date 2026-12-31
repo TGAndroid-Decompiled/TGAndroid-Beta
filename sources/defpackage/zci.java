@@ -1,156 +1,23 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-public abstract class zci extends afg implements List, RandomAccess {
-    public static final o8i f = new o8i(eli.r, 0);
-
-    @Override
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public int c(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
+import java.util.Date;
+import org.json.JSONObject;
+public abstract class zci {
+    public static c27 a(String str) {
+        String str2;
+        JSONObject jSONObject = new JSONObject(str);
+        String a = uai.a(jSONObject.getString("id"));
+        long j = jSONObject.getLong("created");
+        jSONObject.getBoolean("livemode");
+        if ("card".equals(uai.a(jSONObject.getString("type")))) {
+            str2 = "card";
+        } else {
+            str2 = null;
         }
-        return size;
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) >= 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        Object next;
-        Object next2;
-        if (obj != this) {
-            if (obj instanceof List) {
-                List list = (List) obj;
-                int size = size();
-                if (size == list.size()) {
-                    if (list instanceof RandomAccess) {
-                        for (int i = 0; i < size; i++) {
-                            Object obj2 = get(i);
-                            Object obj3 = list.get(i);
-                            if (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) {
-                            }
-                        }
-                        return true;
-                    }
-                    o8i listIterator = listIterator(0);
-                    Iterator it = list.iterator();
-                    while (true) {
-                        if (listIterator.hasNext()) {
-                            if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
-                                break;
-                            }
-                        } else if (!it.hasNext()) {
-                            return true;
-                        }
-                    }
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public zci subList(int i, int i2) {
-        m9i.b(i, i2, size());
-        int i3 = i2 - i;
-        if (i3 == size()) {
-            return this;
-        }
-        if (i3 == 0) {
-            return eli.r;
-        }
-        return new sai(this, i, i3);
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public final ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final o8i listIterator(int i) {
-        int size = size();
-        if (i >= 0 && i <= size) {
-            if (isEmpty()) {
-                return f;
-            }
-            return new o8i(this, i);
-        }
-        bs3.d(m9i.c(i, size, "index"));
-        return null;
-    }
-
-    @Override
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
+        Boolean valueOf = Boolean.valueOf(jSONObject.getBoolean("used"));
+        JSONObject jSONObject2 = jSONObject.getJSONObject("card");
+        be1 be1Var = new be1(null, Integer.valueOf(jSONObject2.getInt("exp_month")), Integer.valueOf(jSONObject2.getInt("exp_year")), null, uai.a(jSONObject2.optString("name")), uai.a(jSONObject2.optString("address_line1")), uai.a(jSONObject2.optString("address_line2")), uai.a(jSONObject2.optString("address_city")), uai.a(jSONObject2.optString("address_state")), uai.a(jSONObject2.optString("address_zip")), uai.a(jSONObject2.optString("address_country")), yai.a(uai.a(jSONObject2.optString("brand"))), uai.a(jSONObject2.optString("last4")), uai.a(jSONObject2.optString("fingerprint")), yai.b(uai.a(jSONObject2.optString("funding"))), uai.a(jSONObject2.optString("country")), uai.a(jSONObject2.optString("currency")));
+        new Date(j * 1000);
+        return new c27(a, valueOf, be1Var, str2);
     }
 }

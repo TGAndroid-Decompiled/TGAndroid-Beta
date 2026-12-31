@@ -1,17 +1,10 @@
 package defpackage;
+public interface q88 {
+    void G0(fje fjeVar);
 
-import android.app.ActivityManager;
-import android.os.Build;
-public abstract class q88 {
-    public static final boolean a;
+    void Q();
 
-    static {
-        ClassLoader classLoader;
-        char[] cArr = r88.d;
-        boolean z = true;
-        if (!aug.a("robolectric", Build.FINGERPRINT) && (((classLoader = r88.class.getClassLoader()) == null || (classLoader.getResource("androidx/test/espresso/Espresso.class") == null && classLoader.getResource("org/junit/runner/Runner.class") == null && classLoader.getResource("androidx/test/platform/app/InstrumentationRegistry.class") == null)) && !ActivityManager.isRunningInTestHarness())) {
-            z = false;
-        }
-        a = z;
-    }
+    boolean R(String str, String str2, boolean z, f4c f4cVar, anc ancVar);
+
+    void Y(led ledVar);
 }

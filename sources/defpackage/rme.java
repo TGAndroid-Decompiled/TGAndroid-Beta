@@ -1,33 +1,30 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class rme implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final tme b;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class rme extends TLMethod {
+    public ArrayList<Integer> order;
+    public h4c peer;
 
-    public rme(tme tmeVar, byte b) {
-        this.a = b;
-        this.b = tmeVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        tme tmeVar = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tmeVar.a.setStyleMorphProgress(floatValue);
-                tmeVar.x = floatValue;
-                tmeVar.requestLayout();
-                return;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tmeVar.s = floatValue2;
-                tmeVar.x = floatValue2;
-                tmeVar.requestLayout();
-                tmeVar.invalidate();
-                return;
-        }
+    public final String getName() {
+        return "stories.reorderAlbums";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2060059687);
+        this.peer.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.order);
     }
 }

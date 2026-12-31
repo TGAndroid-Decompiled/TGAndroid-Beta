@@ -1,35 +1,34 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class yaa extends AnimatorListenerAdapter {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+public final class yaa implements RequestDelegate {
     public final byte a;
-    public final aba b;
+    public final Object b;
+    public final Object c;
 
-    public yaa(aba abaVar, byte b) {
+    public yaa(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = abaVar;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run(TLObject tLObject, jxb jxbVar) {
         byte b = this.a;
-        aba abaVar = this.b;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                super.onAnimationEnd(animator);
-                abaVar.K = null;
+                pm.h3(new pu8((Object) this, tLObject, (Object) ((uce) obj), jxbVar, (byte) 18));
                 return;
             case 1:
-                super.onAnimationEnd(animator);
-                abaVar.K = null;
+                pm.h3(new s2a(this, (String) obj, (byte) 7));
+                return;
+            case 2:
+                pm.h3(new yy8(this, jxbVar, (nfe) obj, (byte) 27));
                 return;
             default:
-                super.onAnimationEnd(animator);
-                abaVar.P = 0.0f;
-                abaVar.K = null;
-                abaVar.O = false;
-                abaVar.d(true, false);
+                pm.h3(new pu8(this, jxbVar, (rle) obj, tLObject));
                 return;
         }
     }

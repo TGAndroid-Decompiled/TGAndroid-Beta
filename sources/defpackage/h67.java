@@ -1,45 +1,44 @@
 package defpackage;
 
-import android.text.TextUtils;
-import j$.util.Objects;
-public class h67 {
-    public final String a;
-    public final int b;
-    public final int c;
+import android.content.Context;
+import android.os.Build;
+import android.util.Log;
+import android.widget.PopupWindow;
+import java.lang.reflect.Method;
+public final class h67 extends db6 implements s57 {
+    public static final Method X;
+    public tm6 W;
 
-    public h67(String str, int i, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof h67)) {
-            return false;
-        }
-        h67 h67Var = (h67) obj;
-        int i = h67Var.c;
-        String str = h67Var.a;
-        int i2 = h67Var.b;
-        int i3 = this.c;
-        String str2 = this.a;
-        int i4 = this.b;
-        if (i4 >= 0 && i2 >= 0) {
-            if (TextUtils.equals(str2, str) && i4 == i2 && i3 == i) {
-                return true;
+    static {
+        try {
+            if (Build.VERSION.SDK_INT <= 28) {
+                X = PopupWindow.class.getDeclaredMethod("setTouchModal", Boolean.TYPE);
             }
-            return false;
-        } else if (TextUtils.equals(str2, str) && i3 == i) {
-            return true;
-        } else {
-            return false;
+        } catch (NoSuchMethodException unused) {
+            Log.i("MenuPopupWindow", "Could not find method setTouchModal() on PopupWindow. Oh well.");
         }
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.c));
+    @Override
+    public final void g(p57 p57Var, t57 t57Var) {
+        tm6 tm6Var = this.W;
+        if (tm6Var != null) {
+            tm6Var.g(p57Var, t57Var);
+        }
+    }
+
+    @Override
+    public final void k(p57 p57Var, t57 t57Var) {
+        tm6 tm6Var = this.W;
+        if (tm6Var != null) {
+            tm6Var.k(p57Var, t57Var);
+        }
+    }
+
+    @Override
+    public final vt3 q(Context context, boolean z) {
+        g67 g67Var = new g67(context, z);
+        g67Var.setHoverListener(this);
+        return g67Var;
     }
 }

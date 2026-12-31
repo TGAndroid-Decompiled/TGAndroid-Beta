@@ -1,155 +1,40 @@
 package defpackage;
 
-import android.view.View;
-import java.io.File;
-import java.util.List;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.l;
-public final class tx implements cn8 {
-    public final d5d a;
-    public final List b;
-    public final l c;
+import android.animation.ValueAnimator;
+public final class tx implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final wx b;
 
-    public tx(l lVar, d5d d5dVar, List list) {
-        this.c = lVar;
-        this.a = d5dVar;
-        this.b = list;
+    public tx(wx wxVar, byte b) {
+        this.a = b;
+        this.b = wxVar;
     }
 
     @Override
-    public final boolean a(int i) {
-        if (i < this.b.size() && i >= 0 && ly.g(this.a, get(i))) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final File b(int i) {
-        TLRPC.Document b;
-        TLRPC.PhotoSize y;
-        if (i < this.b.size() && i >= 0) {
-            TL_iv.PageBlock pageBlock = get(i);
-            boolean z = pageBlock instanceof TL_iv.pageBlockPhoto;
-            d5d d5dVar = this.a;
-            if (z) {
-                TLRPC.Photo f = ly.f(d5dVar, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
-                if (f != null && (y = pg4.y(f.sizes, nm.b1(false), false, null, false)) != null) {
-                    return ly.c(y);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        wx wxVar = this.b;
+        switch (b) {
+            case 0:
+                wxVar.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wxVar.c.invalidate();
+                wxVar.u();
+                wxVar.r();
+                return;
+            case 1:
+                wxVar.x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wxVar.A();
+                wxVar.u();
+                wxVar.r();
+                return;
+            default:
+                wxVar.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (!wxVar.n) {
+                    wxVar.A();
                 }
-            } else if ((pageBlock instanceof TL_iv.pageBlockVideo) && (b = ly.b(d5dVar, ((TL_iv.pageBlockVideo) pageBlock).video_id)) != null) {
-                return ly.c(b);
-            }
+                wxVar.u();
+                wxVar.r();
+                return;
         }
-        return null;
-    }
-
-    @Override
-    public final String c(int i) {
-        TLObject d = d(i);
-        if (d instanceof TLRPC.Photo) {
-            d = pg4.y(((TLRPC.Photo) d).sizes, nm.b1(false), false, null, false);
-        }
-        return pg4.t(null, d);
-    }
-
-    @Override
-    public final TLObject d(int i) {
-        if (i < this.b.size() && i >= 0) {
-            TL_iv.PageBlock pageBlock = get(i);
-            boolean z = pageBlock instanceof TL_iv.pageBlockPhoto;
-            d5d d5dVar = this.a;
-            if (z) {
-                return ly.f(d5dVar, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
-            }
-            if (pageBlock instanceof TL_iv.pageBlockVideo) {
-                return ly.b(d5dVar, ((TL_iv.pageBlockVideo) pageBlock).video_id);
-            }
-        }
-        return null;
-    }
-
-    @Override
-    public final boolean e(int i) {
-        if (i < this.b.size() && i >= 0 && !ly.g(this.a, get(i))) {
-            my myVar = this.c.y0[0].c;
-            TL_iv.PageBlock pageBlock = get(i);
-            myVar.getClass();
-            if (my.I(pageBlock) == 5) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final TLRPC.PhotoSize f(TLObject tLObject, int[] iArr) {
-        TLRPC.PhotoSize y;
-        if (tLObject instanceof TLRPC.Photo) {
-            TLRPC.PhotoSize y2 = pg4.y(((TLRPC.Photo) tLObject).sizes, nm.b1(false), false, null, false);
-            if (y2 != null) {
-                int i = y2.size;
-                iArr[0] = i;
-                if (i == 0) {
-                    iArr[0] = -1;
-                }
-                return y2;
-            }
-            iArr[0] = -1;
-            return null;
-        } else if (!(tLObject instanceof TLRPC.Document) || (y = pg4.y(((TLRPC.Document) tLObject).thumbs, 90, false, null, false)) == null) {
-            return null;
-        } else {
-            int i2 = y.size;
-            iArr[0] = i2;
-            if (i2 == 0) {
-                iArr[0] = -1;
-            }
-            return y;
-        }
-    }
-
-    @Override
-    public final Object g() {
-        return this.a;
-    }
-
-    @Override
-    public final TL_iv.PageBlock get(int i) {
-        return (TL_iv.PageBlock) this.b.get(i);
-    }
-
-    @Override
-    public final List getAll() {
-        return this.b;
-    }
-
-    @Override
-    public final void h(TL_iv.PageBlock pageBlock) {
-        l lVar = this.c;
-        int childCount = lVar.y0[0].b.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = lVar.y0[0].b.getChildAt(i);
-            if (childAt instanceof yw) {
-                yw ywVar = (yw) childAt;
-                int indexOf = ywVar.e.items.indexOf(pageBlock);
-                if (indexOf != -1) {
-                    ywVar.b.x(indexOf, false);
-                    return;
-                }
-            }
-        }
-    }
-
-    @Override
-    public final java.lang.CharSequence i(int r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tx.i(int):java.lang.CharSequence");
-    }
-
-    @Override
-    public final int j() {
-        return this.b.size();
     }
 }

@@ -1,280 +1,117 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.os.SystemClock;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.view.animation.OvershootInterpolator;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.messenger.voip.VoIPService;
-public final class xh5 extends FrameLayout implements ax7, VoIPService.StateListener {
-    public float H;
-    public final int I;
-    public final lc9 J;
-    public final ic9 K;
-    public boolean L;
-    public final wh5[] M;
-    public boolean N;
-    public float O;
-    public float P;
-    public final OvershootInterpolator Q;
-    public float R;
-    public final Paint a;
-    public final hm0 b;
-    public final hm0 c;
-    public float d;
-    public float e;
-    public float f;
-    public wh5 h;
-    public wh5 n;
-    public float r;
+import j$.util.DesugarCollections;
+import java.io.UnsupportedEncodingException;
+import java.nio.ByteBuffer;
+import java.util.HashMap;
+public final class xh5 extends g2 {
+    public static final lh3 H;
+    public static final lh3 I;
+    public static final lh3 J;
+    public static final lh3 x;
+    public static final lh3 y;
+    public String e;
+    public String f;
+    public long h;
+    public long n;
+    public long r;
     public boolean s;
-    public float w;
-    public final LinearGradient x;
-    public final Matrix y;
+    public long w;
 
-    public xh5(Context context, int i) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = new hm0(8);
-        this.c = new hm0(9);
-        this.r = 1.0f;
-        this.y = new Matrix();
-        this.H = 0.0f;
-        this.M = new wh5[4];
-        this.Q = new OvershootInterpolator();
-        this.I = i;
-        for (int i2 = 0; i2 < 4; i2++) {
-            this.M[i2] = new wh5(i2);
-        }
-        this.b.b = nm.M(37.0f);
-        this.b.a = nm.M(32.0f);
-        this.c.b = nm.M(37.0f);
-        this.c.a = nm.M(32.0f);
-        this.b.b();
-        this.c.b();
-        ic9 ic9Var = new ic9(2131624349, nm.M(22.0f), nm.M(30.0f), true, null);
-        this.K = ic9Var;
-        setWillNotDraw(false);
-        ?? imageView = new ImageView(context);
-        this.J = imageView;
-        imageView.setAnimation(ic9Var);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView);
-        this.x = new LinearGradient(0.0f, 0.0f, nm.M(350.0f), 0.0f, new int[]{-2801343, -561538, 0}, new float[]{0.0f, 0.4f, 1.0f}, Shader.TileMode.CLAMP);
+    static {
+        ma4 ma4Var = new ma4(xh5.class, "HandlerBox.java");
+        x = ma4Var.e(ma4Var.d("getHandlerType", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
+        y = ma4Var.e(ma4Var.d("setName", "com.coremedia.iso.boxes.HandlerBox", "java.lang.String", "name", "void"));
+        H = ma4Var.e(ma4Var.d("setHandlerType", "com.coremedia.iso.boxes.HandlerBox", "java.lang.String", "handlerType", "void"));
+        I = ma4Var.e(ma4Var.d("getName", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
+        ma4Var.e(ma4Var.d("getHumanReadableTrackType", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
+        J = ma4Var.e(ma4Var.d("toString", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
+        HashMap hashMap = new HashMap();
+        hashMap.put("odsm", "ObjectDescriptorStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("crsm", "ClockReferenceStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("sdsm", "SceneDescriptionStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("m7sm", "MPEG7Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("ocsm", "ObjectContentInfoStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("ipsm", "IPMP Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("mjsm", "MPEG-J Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("mdir", "Apple Meta Data iTunes Reader");
+        hashMap.put("mp7b", "MPEG-7 binary XML");
+        hashMap.put("mp7t", "MPEG-7 XML");
+        hashMap.put("vide", "Video Track");
+        hashMap.put("soun", "Sound Track");
+        hashMap.put("hint", "Hint Track");
+        hashMap.put("appl", "Apple specific");
+        hashMap.put("meta", "Timed Metadata track - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        DesugarCollections.unmodifiableMap(hashMap);
     }
 
-    private void setAmplitude(double d) {
-        float min = (float) (Math.min(8500.0d, d) / 8500.0d);
-        this.e = min;
-        this.f = (min - this.d) / 265.0f;
-    }
-
-    public final void a() {
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null && sharedInstance.groupCall != null) {
-            int callState = sharedInstance.getCallState();
-            if (callState != 1 && callState != 2 && callState != 6 && callState != 5) {
-                u3c u3cVar = (u3c) sharedInstance.groupCall.d.f(sharedInstance.getSelfId());
-                if (u3cVar != null && !u3cVar.can_self_unmute && u3cVar.muted && !qe2.w(14, sharedInstance.getChat())) {
-                    if (!sharedInstance.isMicMute()) {
-                        sharedInstance.setMicMute(true, false, false);
-                    }
-                    setState(3);
-                    long uptimeMillis = SystemClock.uptimeMillis();
-                    MotionEvent obtain = MotionEvent.obtain(uptimeMillis, uptimeMillis, 3, 0.0f, 0.0f, 0);
-                    if (getParent() != null) {
-                        ((View) getParent()).dispatchTouchEvent(obtain);
-                        return;
-                    }
+    @Override
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        this.w = i1i.g(byteBuffer);
+        this.e = i1i.b(byteBuffer);
+        this.h = i1i.g(byteBuffer);
+        this.n = i1i.g(byteBuffer);
+        this.r = i1i.g(byteBuffer);
+        if (byteBuffer.remaining() > 0) {
+            byte[] bArr = new byte[byteBuffer.remaining()];
+            byteBuffer.get(bArr);
+            try {
+                String str = new String(bArr, "UTF-8");
+                this.f = str;
+                if (str.endsWith("\u0000")) {
+                    this.f = os2.n(1, 0, this.f);
+                    this.s = true;
                     return;
                 }
-                setState(sharedInstance.isMicMute() ? 1 : 0);
+                this.s = false;
                 return;
+            } catch (UnsupportedEncodingException e) {
+                throw new Error(e);
             }
-            setState(2);
+        }
+        this.s = false;
+    }
+
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt((int) this.w);
+        byteBuffer.put(ex5.e(this.e));
+        byteBuffer.putInt((int) this.h);
+        byteBuffer.putInt((int) this.n);
+        byteBuffer.putInt((int) this.r);
+        String str = this.f;
+        if (str != null) {
+            byteBuffer.put(iei.a(str));
+        }
+        if (this.s) {
+            byteBuffer.put((byte) 0);
         }
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ex7.W4) {
-            setAmplitude(((Float) objArr[0]).floatValue() * 4000.0f);
-        } else if (i == ex7.x2) {
-            a();
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        boolean z;
-        int i;
-        super.onAttachedToWindow();
-        setAmplitude(0.0d);
-        ex7.e().b(this, ex7.W4);
-        ex7.f(this.I).b(this, ex7.x2);
-        if (VoIPService.getSharedInstance() != null && VoIPService.getSharedInstance().isMicMute()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (VoIPService.getSharedInstance() != null) {
-            VoIPService.getSharedInstance().registerStateListener(this);
-        }
+    public final long getContentSize() {
+        int b;
+        boolean z = this.s;
+        String str = this.f;
         if (z) {
-            i = 13;
+            b = iei.b(str) + 25;
         } else {
-            i = 24;
+            b = iei.b(str) + 24;
         }
-        ic9 ic9Var = this.K;
-        ic9Var.L(i);
-        ic9Var.J(ic9Var.f - 1, false, true);
-        a();
+        return b;
     }
 
-    @Override
-    public final void onAudioSettingsChanged() {
-        boolean z;
-        int i;
-        if (VoIPService.getSharedInstance() != null && VoIPService.getSharedInstance().isMicMute()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z) {
-            i = 13;
-        } else {
-            i = 24;
-        }
-        ic9 ic9Var = this.K;
-        if (ic9Var.L(i)) {
-            if (z) {
-                ic9Var.I(0);
-            } else {
-                ic9Var.I(12);
-            }
-        }
-        this.J.d();
-        a();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ex7.e().n(this, ex7.W4);
-        ex7.f(this.I).n(this, ex7.x2);
-        if (VoIPService.getSharedInstance() != null) {
-            VoIPService.getSharedInstance().unregisterStateListener(this);
-        }
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xh5.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        int i;
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        th5 th5Var = th5.i0;
-        if (th5Var != null) {
-            if (th5Var.y) {
-                i = 2131754897;
-            } else {
-                i = 2131754811;
-            }
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, fj6.M0(i, null)));
-        }
-    }
-
-    @Override
-    public final void onStateChanged(int i) {
-        a();
-    }
-
-    public void setPinnedProgress(float f) {
-        this.P = f;
-    }
-
-    public void setPressedState(boolean z) {
-        this.N = z;
-    }
-
-    public void setRemoveAngle(double d) {
-        this.R = (float) d;
-    }
-
-    public void setState(int i) {
-        String M0;
-        wh5 wh5Var = this.h;
-        if (wh5Var != null && wh5Var.i == i) {
-            return;
-        }
-        this.n = wh5Var;
-        wh5 wh5Var2 = this.M[i];
-        this.h = wh5Var2;
-        float f = 0.0f;
-        if (wh5Var != null) {
-            this.r = 0.0f;
-        } else {
-            this.r = 1.0f;
-            int i2 = wh5Var2.i;
-            if (i2 != 3 && i2 != 2) {
-                f = 1.0f;
-            }
-            this.H = f;
-        }
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null && qe2.W(sharedInstance.getChat())) {
-            M0 = fj6.M0(2131742857, null);
-        } else {
-            M0 = fj6.M0(2131742716, null);
-        }
-        if (i == 0) {
-            StringBuilder l = h50.l(M0, ", ");
-            l.append(fj6.M0(2131742643, null));
-            M0 = l.toString();
-        } else if (i == 2) {
-            StringBuilder l2 = h50.l(M0, ", ");
-            l2.append(fj6.M0(2131751732, null));
-            M0 = l2.toString();
-        } else if (i == 3) {
-            StringBuilder l3 = h50.l(M0, ", ");
-            l3.append(fj6.M0(2131742702, null));
-            M0 = l3.toString();
-        }
-        setContentDescription(M0);
-        invalidate();
-    }
-
-    @Override
-    public final void onCameraFirstFrameAvailable() {
-    }
-
-    @Override
-    public final void onCameraSwitch(boolean z) {
-    }
-
-    @Override
-    public final void onScreenOnChange(boolean z) {
-    }
-
-    @Override
-    public final void onSignalBarsCountChanged(int i) {
-    }
-
-    @Override
-    public final void onVideoAvailableChange(boolean z) {
-    }
-
-    @Override
-    public final void onMediaStateUpdated(int i, int i2) {
+    public final String toString() {
+        sca b = ma4.b(J, this, this);
+        ng9.a().getClass();
+        ng9.b(b);
+        StringBuilder sb = new StringBuilder("HandlerBox[handlerType=");
+        vp1.q(ma4.b(x, this, this));
+        sb.append(this.e);
+        sb.append(";name=");
+        vp1.q(ma4.b(I, this, this));
+        return c50.k(sb, this.f, "]");
     }
 }

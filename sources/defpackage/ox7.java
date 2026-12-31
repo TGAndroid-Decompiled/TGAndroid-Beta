@@ -1,34 +1,24 @@
 package defpackage;
 
-import android.app.Notification;
-import android.app.PendingIntent;
-import androidx.core.graphics.drawable.IconCompat;
-public abstract class ox7 {
-    public static Notification.BubbleMetadata a(px7 px7Var) {
-        boolean z;
-        if (px7Var == null) {
-            return null;
-        }
-        PendingIntent pendingIntent = px7Var.a;
-        IconCompat iconCompat = px7Var.b;
-        iconCompat.getClass();
-        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder(pendingIntent, mrh.a(iconCompat, null));
-        Notification.BubbleMetadata.Builder deleteIntent = builder.setDeleteIntent(null);
-        boolean z2 = true;
-        if ((px7Var.d & 1) != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        Notification.BubbleMetadata.Builder autoExpandBubble = deleteIntent.setAutoExpandBubble(z);
-        if ((px7Var.d & 2) == 0) {
-            z2 = false;
-        }
-        autoExpandBubble.setSuppressNotification(z2);
-        int i = px7Var.c;
-        if (i != 0) {
-            builder.setDesiredHeight(i);
-        }
-        return builder.build();
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
+public final class ox7 {
+    public static final ox7 a = new Object();
+
+    public final OnBackInvokedCallback a(fu4 fu4Var) {
+        fu4Var.getClass();
+        return new iq(fu4Var, (byte) 1);
+    }
+
+    public final void b(Object obj, int i, Object obj2) {
+        obj.getClass();
+        obj2.getClass();
+        ((OnBackInvokedDispatcher) obj).registerOnBackInvokedCallback(i, (OnBackInvokedCallback) obj2);
+    }
+
+    public final void c(Object obj, Object obj2) {
+        obj.getClass();
+        obj2.getClass();
+        ((OnBackInvokedDispatcher) obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
     }
 }

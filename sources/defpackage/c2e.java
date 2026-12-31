@@ -5,25 +5,21 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class c2e extends TLMethod {
-    public long hash;
-    public int limit;
-    public int offset;
+    public c0c channel;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return red.a(inputSerializedData, i, z);
+        return g8d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getOldFeaturedStickers";
+        return "channels.deleteChannel";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2127598753);
-        outputSerializedData.writeInt32(this.offset);
-        outputSerializedData.writeInt32(this.limit);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(-1072619549);
+        this.channel.serializeToStream(outputSerializedData);
     }
 }

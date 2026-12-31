@@ -1,92 +1,286 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class pt6 {
-    public static final pt6 j = new pt6(1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
-    public static final pt6 k = new pt6(0.0d, 1.0d, -1.0d, 0.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
-    public static final pt6 l = new pt6(-1.0d, 0.0d, 0.0d, -1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
-    public static final pt6 m = new pt6(0.0d, -1.0d, 1.0d, 0.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
-    public final double a;
-    public final double b;
-    public final double c;
-    public final double d;
-    public final double e;
-    public final double f;
-    public final double g;
-    public final double h;
-    public final double i;
+import android.content.Context;
+import android.os.SystemClock;
+import android.telephony.TelephonyManager;
+import android.text.TextUtils;
+import android.view.ViewGroup;
+import java.util.Locale;
+import org.telegram.messenger.MusicPlayerService;
+import org.telegram.tgnet.TLRPC;
+public final class pt6 implements Runnable {
+    public final byte a;
+    public final Object b;
 
-    public pt6(double d, double d2, double d3, double d4, double d5, double d6, double d7, double d8, double d9) {
-        this.a = d5;
-        this.b = d6;
-        this.c = d7;
-        this.d = d;
-        this.e = d2;
-        this.f = d3;
-        this.g = d4;
-        this.h = d8;
-        this.i = d9;
+    public pt6(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static pt6 a(ByteBuffer byteBuffer) {
-        double d = ysh.d(byteBuffer);
-        double d2 = ysh.d(byteBuffer);
-        double c = ysh.c(byteBuffer);
-        return new pt6(d, d2, ysh.d(byteBuffer), ysh.d(byteBuffer), c, ysh.c(byteBuffer), ysh.c(byteBuffer), ysh.d(byteBuffer), ysh.d(byteBuffer));
-    }
-
-    public final void b(ByteBuffer byteBuffer) {
-        fth.b(byteBuffer, this.d);
-        fth.b(byteBuffer, this.e);
-        fth.a(byteBuffer, this.a);
-        fth.b(byteBuffer, this.f);
-        fth.b(byteBuffer, this.g);
-        fth.a(byteBuffer, this.b);
-        fth.b(byteBuffer, this.h);
-        fth.b(byteBuffer, this.i);
-        fth.a(byteBuffer, this.c);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void run() {
+        float f;
+        int i;
+        float max;
+        ata ataVar;
+        int i2;
+        String d;
+        TelephonyManager telephonyManager;
+        byte b = this.a;
+        int i3 = 8;
+        Integer num = null;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((a41) obj).f();
+                return;
+            case 1:
+                dc7 dc7Var = (dc7) obj;
+                if (dc7Var != null) {
+                    dc7Var.a(null);
+                    return;
+                }
+                return;
+            case 2:
+                ws7.e().k(302, 0, (TLRPC.Document) obj, 7);
+                return;
+            case 3:
+                ((xx6) obj).n = -1;
+                return;
+            case 4:
+                r47 r47Var = (r47) obj;
+                r47Var.f();
+                r47Var.e(true);
+                return;
+            case 5:
+                final l57 l57Var = (l57) obj;
+                boolean z = l57Var.N;
+                boolean z2 = !z;
+                x08 x08Var = l57Var.e;
+                k57 k57Var = l57Var.b;
+                if (k57Var != null && x08Var != null) {
+                    if (l57Var.Q && (ataVar = l57Var.P) != null && ataVar.f && !z) {
+                        l57Var.T = 0;
+                        return;
+                    }
+                    boolean g = l57Var.g();
+                    if (!z) {
+                        f = (-l57Var.s) - pm.M(6.0f);
+                    } else {
+                        int computeVerticalScrollRange = k57Var.computeVerticalScrollRange();
+                        f = (computeVerticalScrollRange - x08Var.h) + l57Var.s;
+                        if (computeVerticalScrollRange <= 0 && l57Var.f.K() > 0 && (i = l57Var.T) < 3) {
+                            l57Var.T = i + 1;
+                            l57Var.o(true);
+                            return;
+                        }
+                    }
+                    l57Var.T = 0;
+                    float f2 = l57Var.w;
+                    final float f3 = 0.0f;
+                    if (g) {
+                        max = -Math.max(0.0f, f2 - f);
+                    } else {
+                        max = Math.max(0.0f, f2 - f) + (-f2);
+                    }
+                    if (!z && !g) {
+                        max += k57Var.computeVerticalScrollOffset();
+                    }
+                    final float f4 = max;
+                    ata ataVar2 = l57Var.P;
+                    if (ataVar2 != null) {
+                        ataVar2.d();
+                    }
+                    l57Var.Q = z2;
+                    final float translationY = k57Var.getTranslationY();
+                    final float f5 = l57Var.R;
+                    if (!z) {
+                        f3 = 1.0f;
+                    }
+                    if (translationY == f4) {
+                        l57Var.P = null;
+                        if (z) {
+                            i3 = 0;
+                        }
+                        num = Integer.valueOf(i3);
+                        if (l57Var.S && !z) {
+                            l57Var.S = false;
+                            k57Var.setLayoutManager(l57Var.getNeededLayoutManager());
+                            l57Var.N = true;
+                            l57Var.o(true);
+                        }
+                    } else {
+                        ata ataVar3 = new ata(new dn4(translationY));
+                        bta btaVar = new bta(f4);
+                        btaVar.a(1.0f);
+                        btaVar.b(550.0f);
+                        ataVar3.m = btaVar;
+                        l57Var.P = ataVar3;
+                        ataVar3.b(new qu3() {
+                            @Override
+                            public final void a(ata ataVar4, float f6, float f7) {
+                                l57 l57Var2 = l57.this;
+                                l57Var2.b.setTranslationY(f6);
+                                l57Var2.i();
+                                float f8 = translationY;
+                                l57Var2.R = pm.V1(f5, f3, (f6 - f8) / (f4 - f8));
+                            }
+                        });
+                        if (!z) {
+                            l57Var.P.a(new r16(l57Var, z2, (byte) 2));
+                        }
+                        l57Var.P.a(new Object());
+                        l57Var.P.h();
+                    }
+                    if (num != null && l57Var.getVisibility() != num.intValue()) {
+                        l57Var.setVisibility(num.intValue());
+                        return;
+                    }
+                    return;
+                }
+                l57Var.T = 0;
+                return;
+            case 6:
+                ((e77) obj).setVisibility(8);
+                return;
+            case 7:
+                y28 y28Var = (y28) obj;
+                y28Var.C0 = true;
+                y28Var.s();
+                return;
+            case 8:
+                ((s87) ((qv) obj).T).n.f();
+                return;
+            case 9:
+                ((a97) obj).a();
+                return;
+            case 10:
+                pm.J3(((ga7) obj).o1);
+                return;
+            case 11:
+                ((zn1) obj).run();
+                return;
+            case 12:
+                g8b g8bVar = ((kg7) obj).H;
+                if (g8bVar != null) {
+                    g8bVar.p(3, true);
+                    return;
+                }
+                return;
+            case 13:
+                ((af2) obj).a(null);
+                return;
+            case 14:
+                ((xk7) obj).invalidateSelf();
+                return;
+            case 15:
+                try {
+                    ((xm7) obj).c.M(wng.p());
+                    return;
+                } catch (Exception e) {
+                    log.e("MultiInputVG", "Error releasing GlObjectsProvider", e);
+                    return;
+                }
+            case 16:
+                xm7 xm7Var = (xm7) ((ej4) obj).b;
+                xm7Var.d.a(xm7Var.s);
+                return;
+            case 17:
+                kdb kdbVar = (kdb) obj;
+                if (kdbVar.M) {
+                    kdbVar.M = false;
+                    kdbVar.invalidate();
+                    return;
+                }
+                return;
+            case 18:
+                ((MusicPlayerService) obj).stopSelf();
+                return;
+            case 19:
+                ((ln7) obj).invalidateSelf();
+                return;
+            case 20:
+                dp7 dp7Var = (dp7) obj;
+                eb3 eb3Var = (eb3) dp7Var.a.get();
+                if (eb3Var != null) {
+                    int h = dp7Var.c.h();
+                    fb3 fb3Var = eb3Var.a;
+                    synchronized (fb3Var) {
+                        int i4 = fb3Var.n;
+                        if (i4 == 0 || fb3Var.e) {
+                            if (i4 != h || fb3Var.o == null) {
+                                fb3Var.n = h;
+                                if (h != 1 && h != 0 && h != 8) {
+                                    if (fb3Var.o == null) {
+                                        Context context = fb3Var.a;
+                                        String str = pjf.a;
+                                        if (context != null && (telephonyManager = (TelephonyManager) context.getSystemService("phone")) != null) {
+                                            String networkCountryIso = telephonyManager.getNetworkCountryIso();
+                                            if (!TextUtils.isEmpty(networkCountryIso)) {
+                                                d = r1h.d(networkCountryIso);
+                                                fb3Var.o = d;
+                                            }
+                                        }
+                                        d = r1h.d(Locale.getDefault().getCountry());
+                                        fb3Var.o = d;
+                                    }
+                                    fb3Var.l = fb3Var.c(h);
+                                    fb3Var.d.getClass();
+                                    long elapsedRealtime = SystemClock.elapsedRealtime();
+                                    if (fb3Var.g > 0) {
+                                        i2 = (int) (elapsedRealtime - fb3Var.h);
+                                    } else {
+                                        i2 = 0;
+                                    }
+                                    fb3Var.e(fb3Var.i, i2, fb3Var.l);
+                                    fb3Var.h = elapsedRealtime;
+                                    fb3Var.i = 0L;
+                                    fb3Var.k = 0L;
+                                    fb3Var.j = 0L;
+                                    mqa mqaVar = fb3Var.f;
+                                    mqaVar.a.clear();
+                                    mqaVar.c = -1;
+                                    mqaVar.d = 0;
+                                    mqaVar.e = 0;
+                                    return;
+                                }
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                    }
+                }
+                return;
+            case 21:
+                pm.J3(((kp7) ((ej4) obj).b).I1);
+                return;
+            case 22:
+                ((pq7) obj).requestLayout();
+                return;
+            case 23:
+                ((ViewGroup) obj).setVisibility(8);
+                return;
+            case 24:
+                ((nq7) obj).l.setVisibility(4);
+                return;
+            case 25:
+                ((xk3) obj).jumpDrawablesToCurrentState();
+                return;
+            case 26:
+                wq7 wq7Var = (wq7) obj;
+                wq7Var.y = null;
+                wq7Var.m0(true);
+                return;
+            case 27:
+                ((av6) obj).a(Boolean.FALSE);
+                return;
+            case 28:
+                ((aa6) obj).setLoading(null);
+                return;
+            default:
+                ((qv0) obj).a("");
+                return;
         }
-        if (obj == null || pt6.class != obj.getClass()) {
-            return false;
-        }
-        pt6 pt6Var = (pt6) obj;
-        if (Double.compare(pt6Var.d, this.d) == 0 && Double.compare(pt6Var.e, this.e) == 0 && Double.compare(pt6Var.f, this.f) == 0 && Double.compare(pt6Var.g, this.g) == 0 && Double.compare(pt6Var.h, this.h) == 0 && Double.compare(pt6Var.i, this.i) == 0 && Double.compare(pt6Var.a, this.a) == 0 && Double.compare(pt6Var.b, this.b) == 0 && Double.compare(pt6Var.c, this.c) == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        long doubleToLongBits = Double.doubleToLongBits(this.a);
-        long doubleToLongBits2 = Double.doubleToLongBits(this.b);
-        long doubleToLongBits3 = Double.doubleToLongBits(this.c);
-        long doubleToLongBits4 = Double.doubleToLongBits(this.d);
-        long doubleToLongBits5 = Double.doubleToLongBits(this.e);
-        long doubleToLongBits6 = Double.doubleToLongBits(this.f);
-        long doubleToLongBits7 = Double.doubleToLongBits(this.g);
-        long doubleToLongBits8 = Double.doubleToLongBits(this.h);
-        long doubleToLongBits9 = Double.doubleToLongBits(this.i);
-        return (((((((((((((((((int) (doubleToLongBits ^ (doubleToLongBits >>> 32))) * 31) + ((int) (doubleToLongBits2 ^ (doubleToLongBits2 >>> 32)))) * 31) + ((int) (doubleToLongBits3 ^ (doubleToLongBits3 >>> 32)))) * 31) + ((int) (doubleToLongBits4 ^ (doubleToLongBits4 >>> 32)))) * 31) + ((int) (doubleToLongBits5 ^ (doubleToLongBits5 >>> 32)))) * 31) + ((int) (doubleToLongBits6 ^ (doubleToLongBits6 >>> 32)))) * 31) + ((int) (doubleToLongBits7 ^ (doubleToLongBits7 >>> 32)))) * 31) + ((int) (doubleToLongBits8 ^ (doubleToLongBits8 >>> 32)))) * 31) + ((int) (doubleToLongBits9 ^ (doubleToLongBits9 >>> 32)));
-    }
-
-    public final String toString() {
-        if (equals(j)) {
-            return "Rotate 0°";
-        }
-        if (equals(k)) {
-            return "Rotate 90°";
-        }
-        if (equals(l)) {
-            return "Rotate 180°";
-        }
-        if (equals(m)) {
-            return "Rotate 270°";
-        }
-        return "Matrix{u=" + this.a + ", v=" + this.b + ", w=" + this.c + ", a=" + this.d + ", b=" + this.e + ", c=" + this.f + ", d=" + this.g + ", tx=" + this.h + ", ty=" + this.i + '}';
     }
 }

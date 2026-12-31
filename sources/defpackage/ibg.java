@@ -1,82 +1,43 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Iterator;
-public final class ibg extends gla {
-    public final ir2 b;
-    public final mdg c;
+import android.view.WindowInsets;
+public class ibg extends hbg {
+    public ut5 n;
 
-    public ibg(mdg mdgVar, ir2 ir2Var) {
-        super((byte) 3);
-        this.c = mdgVar;
-        ir2Var.getClass();
-        this.b = ir2Var;
+    public ibg(qbg qbgVar, WindowInsets windowInsets) {
+        super(qbgVar, windowInsets);
+        this.n = null;
     }
 
     @Override
-    public final void clear() {
-        Iterator it = iterator();
-        while (true) {
-            d3 d3Var = (d3) it;
-            if (d3Var.hasNext()) {
-                d3Var.next();
-                d3Var.remove();
-            } else {
-                return;
-            }
+    public qbg b() {
+        return qbg.h(null, this.c.consumeStableInsets());
+    }
+
+    @Override
+    public qbg c() {
+        return qbg.h(null, this.c.consumeSystemWindowInsets());
+    }
+
+    @Override
+    public final ut5 i() {
+        ut5 ut5Var = this.n;
+        if (ut5Var == null) {
+            WindowInsets windowInsets = this.c;
+            ut5 b = ut5.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
+            this.n = b;
+            return b;
         }
+        return ut5Var;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        return this.b.containsKey(obj);
+    public boolean n() {
+        return this.c.isConsumed();
     }
 
     @Override
-    public final boolean containsAll(Collection collection) {
-        return this.b.keySet().containsAll(collection);
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this != obj && !this.b.keySet().equals(obj)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        return this.b.keySet().hashCode();
-    }
-
-    @Override
-    public final boolean isEmpty() {
-        return this.b.isEmpty();
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new d3(this, this.b.entrySet().iterator(), (byte) 7);
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        Collection collection = (Collection) this.b.remove(obj);
-        if (collection != null) {
-            int size = collection.size();
-            collection.clear();
-            this.c.d -= size;
-            if (size > 0) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final int size() {
-        return this.b.size();
+    public void s(ut5 ut5Var) {
+        this.n = ut5Var;
     }
 }

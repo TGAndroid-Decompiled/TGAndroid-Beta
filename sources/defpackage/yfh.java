@@ -1,17 +1,17 @@
 package defpackage;
-public final class yfh implements s08 {
-    public static final yfh a = new Object();
 
-    static {
-        zkg.l(zkg.h(gog.class, new bmg(1)));
+import com.google.android.gms.common.api.Status;
+public final class yfh implements qi9 {
+    public final Status a;
+    public final int b;
+
+    public yfh(Status status, int i) {
+        this.a = status;
+        this.b = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Status a() {
+        return this.a;
     }
 }

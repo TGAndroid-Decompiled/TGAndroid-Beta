@@ -1,17 +1,14 @@
 package defpackage;
-public final class jsg implements s08 {
-    public static final jsg a = new Object();
+public abstract class jsg {
+    public static final Class a;
 
     static {
-        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.google.protobuf.ExtensionRegistry");
+        } catch (ClassNotFoundException unused) {
+            cls = null;
         }
-        throw new ClassCastException();
+        a = cls;
     }
 }

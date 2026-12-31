@@ -1,50 +1,27 @@
 package defpackage;
-public final class jg0 extends ow5 {
-    public final byte e;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class jg0 extends e4 {
+    public static final Parcelable.Creator<jg0> CREATOR = new d3h((byte) 16);
+    public ng0 a;
+    public String b;
+    public String c;
+    public og0[] d;
+    public lg0[] e;
+    public String[] f;
+    public gg0[] h;
 
     @Override
-    public final rq6 b() {
-        switch (this.e) {
-            case 0:
-                int i = this.d + 1;
-                this.d = i;
-                ht6 ht6Var = this.a;
-                ht6Var.g = i;
-                if (ht6Var.d() == '[') {
-                    this.d++;
-                    nie e = e("![");
-                    ht6 ht6Var2 = this.a;
-                    s01 s01Var = ht6Var2.i;
-                    s01 s01Var2 = new s01(e, i, s01Var, ht6Var2.h, true);
-                    if (s01Var != null) {
-                        s01Var.d = true;
-                    }
-                    ht6Var2.i = s01Var2;
-                    return e;
-                }
-                return null;
-            default:
-                int i2 = this.d;
-                this.d = i2 + 1;
-                nie e2 = e("[");
-                ht6 ht6Var3 = this.a;
-                s01 s01Var3 = ht6Var3.i;
-                s01 s01Var4 = new s01(e2, i2, s01Var3, ht6Var3.h, false);
-                if (s01Var3 != null) {
-                    s01Var3.d = true;
-                }
-                ht6Var3.i = s01Var4;
-                return e2;
-        }
-    }
-
-    @Override
-    public final char c() {
-        switch (this.e) {
-            case 0:
-                return '!';
-            default:
-                return '[';
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.k(parcel, 2, this.a, i);
+        o8i.l(parcel, 3, this.b);
+        o8i.l(parcel, 4, this.c);
+        o8i.o(parcel, 5, this.d, i);
+        o8i.o(parcel, 6, this.e, i);
+        o8i.m(parcel, 7, this.f);
+        o8i.o(parcel, 8, this.h, i);
+        o8i.s(parcel, r);
     }
 }

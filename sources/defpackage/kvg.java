@@ -1,17 +1,10 @@
 package defpackage;
-public final class kvg implements s08 {
-    public static final kvg a = new Object();
+public final class kvg extends xcg {
+    public final oki b;
 
-    static {
-        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public kvg(oki okiVar) {
+        super((byte) 3, false);
+        attachInterface(this, "com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideServiceCallback");
+        this.b = okiVar;
     }
 }

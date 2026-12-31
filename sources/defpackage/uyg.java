@@ -1,15 +1,21 @@
 package defpackage;
-public abstract class uyg {
-    public static final nyg a;
-    public static final nyg b;
 
-    static {
-        nyg nygVar = null;
-        try {
-            nygVar = (nyg) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        a = nygVar;
-        b = new Object();
+import java.io.Serializable;
+public enum uyg {
+    VOID(Void.class, null),
+    INT(Integer.class, 0),
+    LONG(Long.class, 0L),
+    FLOAT(Float.class, Float.valueOf(0.0f)),
+    DOUBLE(Double.class, Double.valueOf(0.0d)),
+    BOOLEAN(Boolean.class, Boolean.FALSE),
+    STRING(String.class, ""),
+    BYTE_STRING(tqg.class, tqg.c),
+    ENUM(Integer.class, null),
+    MESSAGE(Object.class, null);
+    
+    public final Class a;
+
+    uyg(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

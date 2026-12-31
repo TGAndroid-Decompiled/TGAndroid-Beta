@@ -1,5 +1,5 @@
 package org.telegram.utils.twidget;
-public final class l implements m1g, b2g {
+public final class l implements e9g, s9g {
     public final byte a;
     public final byte[] b;
     public final Object c;
@@ -11,13 +11,13 @@ public final class l implements m1g, b2g {
     }
 
     @Override
-    public final void mo22run() {
+    public final void mo21run() {
         byte b = this.a;
         byte[] bArr = this.b;
         Object obj = this.c;
         switch (b) {
             case 0:
-                ((n1g) obj).a(bArr);
+                ((f9g) obj).a(bArr);
                 return;
             default:
                 ((WidgetEngineBackend) obj).lambda$send$11(bArr);

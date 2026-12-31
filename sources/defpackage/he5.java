@@ -1,38 +1,30 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class he5 implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final og5 b;
+import android.graphics.RenderNode;
+import android.view.View;
+import android.view.ViewGroup;
+public final class he5 extends de5 {
+    public final ke5 h;
 
-    public he5(og5 og5Var, byte b) {
-        this.a = b;
-        this.b = og5Var;
+    public he5(ke5 ke5Var) {
+        this.h = ke5Var;
+        this.e = -1;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        og5 og5Var = this.b;
-        switch (b) {
-            case 0:
-                e T = LaunchActivity.T();
-                if (og5Var.q2 && (T instanceof yv1)) {
-                    ((yv1) T).ta(true, true);
-                    return;
-                }
-                return;
-            case 1:
-                og5Var.dismiss();
-                return;
-            case 2:
-                og5Var.j2 = null;
-                return;
-            default:
-                og5Var.x3 = null;
-                return;
-        }
+    public final rc9 x(ViewGroup viewGroup, int i) {
+        ce5 ce5Var = new ce5(viewGroup.getContext());
+        ce5Var.setPadding(pm.M(22.0f), 0, pm.M(22.0f), 0);
+        be5 be5Var = new be5(ce5Var);
+        ke5 ke5Var = this.h;
+        View view = ke5Var.a1;
+        RenderNode renderNode = ke5Var.Y0;
+        float f = ke5Var.Z0;
+        ce5 ce5Var2 = be5Var.v;
+        ce5Var2.K = view;
+        ce5Var2.I = renderNode;
+        ce5Var2.J = f;
+        ce5Var2.setDelegate(ke5Var.c1);
+        return be5Var;
     }
 }

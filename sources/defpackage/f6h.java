@@ -1,17 +1,12 @@
 package defpackage;
-public final class f6h implements s08 {
-    public static final f6h a = new Object();
+public final class f6h {
+    public final v5h a;
+    public final Integer b;
+    public final lgi c;
 
-    static {
-        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public f6h(qqf qqfVar) {
+        this.a = (v5h) qqfVar.b;
+        this.b = (Integer) qqfVar.c;
+        this.c = (lgi) qqfVar.d;
     }
 }

@@ -1,12 +1,19 @@
 package defpackage;
+public final class vt5 extends ix2 {
+    public Object a;
+    public Object b;
+    public final fk7 c;
+    public int d;
 
-import android.graphics.drawable.BitmapDrawable;
-public final class vt5 {
-    public final BitmapDrawable a;
-    public final String b;
+    public vt5(fk7 fk7Var, ix2 ix2Var) {
+        super(ix2Var);
+        this.c = fk7Var;
+    }
 
-    public vt5(String str, BitmapDrawable bitmapDrawable) {
-        this.b = str;
-        this.a = bitmapDrawable;
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= Integer.MIN_VALUE;
+        return this.c.f(null, this);
     }
 }

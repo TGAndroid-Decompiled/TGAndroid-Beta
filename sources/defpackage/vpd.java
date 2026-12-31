@@ -2,38 +2,27 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class vpd extends TLMethod {
-    private int flags;
-    public v4c message;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
-    }
+public final class vpd extends upd {
+    public String data;
+    public long hash;
 
     @Override
     public final String getName() {
-        return "account.updateBusinessGreetingMessage";
+        return "messages.widgetPublicData";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt64(z);
+        this.data = inputSerializedData.readString(z);
+        this.period = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(1724755908);
-        int i = this.flags;
-        if (this.message != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.message.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(71908351);
+        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeString(this.data);
+        outputSerializedData.writeInt32(this.period);
     }
 }

@@ -1,23 +1,111 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Vibrator;
-import android.text.Spanned;
-public final class jk extends tm2 {
-    public final Context b;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+import org.telegram.messenger.ImageReceiver;
+public final class jk extends ViewOutlineProvider {
+    public final byte a;
 
-    public jk(Context context) {
-        super(255);
-        this.b = context;
+    public jk(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        Vibrator vibrator;
-        CharSequence filter = super.filter(charSequence, i, i2, spanned, i3, i4);
-        if (filter != null && charSequence != null && filter.length() != charSequence.length() && (vibrator = (Vibrator) this.b.getSystemService("vibrator")) != null) {
-            vibrator.vibrate(200L);
+    public final void getOutline(View view, Outline outline) {
+        switch (this.a) {
+            case 0:
+                outline.setRoundRect(0, 0, view.getMeasuredWidth(), pm.M(6.0f) + view.getMeasuredHeight(), pm.M(6.0f));
+                return;
+            case 1:
+                outline.setRoundRect(0, 0, view.getWidth(), pm.M(29.0f) + view.getHeight(), pm.M(29.0f));
+                return;
+            case 2:
+                int i = pm.u;
+                outline.setOval(0, 0, i, i);
+                return;
+            case 3:
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), pm.M(18.0f));
+                return;
+            case 4:
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), pm.M(4.0f));
+                return;
+            case 5:
+                float M = pm.M(12.0f);
+                outline.setRoundRect(0, 0, view.getWidth(), (int) (view.getHeight() + M), M);
+                return;
+            case 6:
+                outline.setRoundRect(pm.M(1.0f), pm.M(1.0f), view.getMeasuredWidth() - pm.M(1.0f), view.getMeasuredHeight() - pm.M(1.0f), pm.M(6.0f));
+                return;
+            case 7:
+                outline.setOval(0, 0, pm.M(56.0f), pm.M(56.0f));
+                return;
+            case 8:
+                outline.setOval(0, 0, pm.M(56.0f), pm.M(56.0f));
+                return;
+            case 9:
+                ImageReceiver imageReceiver = (ImageReceiver) view.getTag(2131296593);
+                if (imageReceiver != null) {
+                    int[] y = imageReceiver.y();
+                    int i2 = 0;
+                    for (int i3 = 0; i3 < 4; i3++) {
+                        i2 = Math.max(i2, y[i3]);
+                    }
+                    outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), i2);
+                    return;
+                }
+                int i4 = pm.u;
+                outline.setOval(0, 0, i4, i4);
+                return;
+            case 10:
+                float M2 = pm.M(12.0f);
+                outline.setRoundRect(0, 0, view.getWidth(), (int) (view.getHeight() + M2), M2);
+                return;
+            case 11:
+                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), pm.M(12.0f));
+                return;
+            case 12:
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), pm.M(22.0f));
+                return;
+            case 13:
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), pm.M(22.0f));
+                return;
+            case 14:
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), pm.M(22.0f));
+                return;
+            case 15:
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), pm.M(22.0f));
+                return;
+            case 16:
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), pm.M(16.0f));
+                return;
+            case 17:
+                outline.setRoundRect(0, pm.M(50.0f), view.getWidth(), pm.M(24.0f) + view.getHeight(), pm.M(24.0f));
+                return;
+            case 18:
+                outline.setRoundRect(0, 0, view.getWidth(), pm.M(24.0f) + view.getHeight(), pm.M(24.0f));
+                return;
+            case 19:
+                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), pm.M(6.0f));
+                return;
+            case 20:
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), pm.M(16.0f));
+                return;
+            case 21:
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), pm.M(16.0f));
+                return;
+            case 22:
+                outline.setRoundRect(0, 0, pm.M(24.0f) + view.getWidth(), view.getHeight(), pm.M(24.0f));
+                return;
+            case 23:
+                outline.setOval(0, 0, view.getWidth(), view.getHeight());
+                return;
+            case 24:
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), Math.min(view.getWidth(), view.getHeight()) / 2.0f);
+                return;
+            default:
+                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), (1.0f / view.getScaleX()) * pm.M(4.0f));
+                return;
         }
-        return filter;
     }
 }

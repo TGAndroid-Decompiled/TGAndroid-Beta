@@ -1,15 +1,34 @@
 package defpackage;
+public final class cx0 implements k22, qx4, te {
+    public final cy0 a;
 
-import android.webkit.DownloadListener;
-public final class cx0 implements DownloadListener {
-    public final dx0 a;
-
-    public cx0(dx0 dx0Var) {
-        this.a = dx0Var;
+    public cx0(cy0 cy0Var) {
+        this.a = cy0Var;
     }
 
     @Override
-    public final void onDownloadStart(java.lang.String r12, java.lang.String r13, java.lang.String r14, java.lang.String r15, long r16) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cx0.onDownloadStart(java.lang.String, java.lang.String, java.lang.String, java.lang.String, long):void");
+    public final void d(boolean z) {
+        cy0 cy0Var = this.a;
+        if (cy0Var.i0 && z) {
+            return;
+        }
+        cy0Var.m(true);
+    }
+
+    @Override
+    public final Object k(Object obj) {
+        boolean z;
+        Void r1 = (Void) obj;
+        if (this.a.f.getKeyboardHeight() >= pm.M(20.0f)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        return Boolean.valueOf(z);
+    }
+
+    @Override
+    public final void q(bf bfVar, int i) {
+        this.a.m(false);
     }
 }

@@ -6,16 +6,16 @@ import android.content.Intent;
 import android.os.HandlerThread;
 import android.os.Looper;
 import android.util.Log;
-public class WearAuthListenerService extends Service implements ci1 {
+public class WearAuthListenerService extends Service implements nh1 {
     public static final int r = 0;
     public ComponentName a;
-    public p8i b;
-    public jbg c;
+    public dgi b;
+    public zig c;
     public Intent d;
     public Looper e;
     public boolean h;
     public final Object f = new Object();
-    public final big n = new big(new w2g(this));
+    public final qpg n = new qpg(new shf(this));
 
     @Override
     public final android.os.IBinder onBind(android.content.Intent r4) {
@@ -36,11 +36,11 @@ public class WearAuthListenerService extends Service implements ci1 {
             looper = handlerThread.getLooper();
             this.e = looper;
         }
-        this.b = new p8i(this, looper);
+        this.b = new dgi(this, looper);
         Intent intent = new Intent("com.google.android.gms.wearable.BIND_LISTENER");
         this.d = intent;
         intent.setComponent(this.a);
-        this.c = new jbg(this);
+        this.c = new zig(this);
     }
 
     @Override
@@ -50,10 +50,10 @@ public class WearAuthListenerService extends Service implements ci1 {
         }
         synchronized (this.f) {
             this.h = true;
-            p8i p8iVar = this.b;
-            if (p8iVar != null) {
-                p8iVar.getLooper().quit();
-                p8iVar.a("quit");
+            dgi dgiVar = this.b;
+            if (dgiVar != null) {
+                dgiVar.getLooper().quit();
+                dgiVar.a("quit");
             } else {
                 throw new IllegalStateException("onDestroy: mServiceHandler not set, did you override onCreate() but forget to call super.onCreate()? component=".concat(String.valueOf(this.a)));
             }
@@ -62,18 +62,18 @@ public class WearAuthListenerService extends Service implements ci1 {
     }
 
     @Override
-    public final void a(nkg nkgVar) {
+    public final void a(dsg dsgVar) {
     }
 
     @Override
-    public final void b(nkg nkgVar) {
+    public final void b(dsg dsgVar) {
     }
 
     @Override
-    public final void c(nkg nkgVar) {
+    public final void c(dsg dsgVar) {
     }
 
     @Override
-    public final void d(nkg nkgVar) {
+    public final void d(dsg dsgVar) {
     }
 }

@@ -3,52 +3,32 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class cdc extends TLObject {
-    public boolean bg_danger;
-    public boolean bg_primary;
-    public boolean bg_success;
-    private int flags;
-    public long icon;
-
-    public static cdc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (1339896880 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (cdc) TLObject.TLdeserialize("keyboardButtonStyle", tLObject, inputSerializedData, i, z);
-    }
+public class cdc extends gac {
+    public boolean for_both;
+    public boolean same;
 
     @Override
     public final String getName() {
-        return "keyboardButtonStyle";
+        return "messageActionSetChatWallPaper";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.bg_primary = TLObject.hasFlag(readInt32, 1);
-        this.bg_danger = TLObject.hasFlag(this.flags, 2);
-        this.bg_success = TLObject.hasFlag(this.flags, 4);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.icon = inputSerializedData.readInt64(z);
-        }
+        this.same = TLObject.hasFlag(readInt32, 1);
+        this.for_both = TLObject.hasFlag(this.flags, 2);
+        this.wallpaper = ibd.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1339896880);
-        int flag = TLObject.setFlag(this.flags, 1, this.bg_primary);
+        outputSerializedData.writeInt32(1348510708);
+        int flag = TLObject.setFlag(this.flags, 1, this.same);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.bg_danger);
+        int flag2 = TLObject.setFlag(flag, 2, this.for_both);
         this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.bg_success);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeInt64(this.icon);
-        }
+        outputSerializedData.writeInt32(flag2);
+        this.wallpaper.serializeToStream(outputSerializedData);
     }
 }

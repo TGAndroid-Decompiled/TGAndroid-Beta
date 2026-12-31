@@ -1,24 +1,5 @@
 package defpackage;
-public final class wch extends idg {
-    public static final wch n = new wch(null, new Object[0], 0);
-    public final transient Object e;
-    public final transient Object[] f;
-    public final transient int h;
 
-    public wch(Object obj, Object[] objArr, int i) {
-        super((byte) 4);
-        this.e = obj;
-        this.f = objArr;
-        this.h = i;
-    }
-
-    @Override
-    public final java.lang.Object get(java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wch.get(java.lang.Object):java.lang.Object");
-    }
-
-    @Override
-    public final int size() {
-        return this.h;
-    }
+import java.util.RandomAccess;
+public abstract class wch extends o5h implements RandomAccess {
 }

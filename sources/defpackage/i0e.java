@@ -5,21 +5,25 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class i0e extends TLMethod {
-    public int hash;
+    public long form_id;
+    public String phone_code_hash;
+    public String phone_number;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return wcd.a(inputSerializedData, i, z);
+        return ngd.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getAvailableEffects";
+        return "auth.checkPaidAuth";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-559805895);
-        outputSerializedData.writeInt32(this.hash);
+        outputSerializedData.writeInt32(1457889180);
+        outputSerializedData.writeString(this.phone_number);
+        outputSerializedData.writeString(this.phone_code_hash);
+        outputSerializedData.writeInt64(this.form_id);
     }
 }

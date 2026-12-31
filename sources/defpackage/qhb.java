@@ -1,8 +1,8 @@
 package defpackage;
-public final class qhb {
-    public long a;
-    public long b;
-    public CharSequence c;
-    public int[] d;
-    public boolean e;
+public class qhb extends ia3 {
+    public long r;
+
+    public qhb() {
+        super(1, 0);
+    }
 }

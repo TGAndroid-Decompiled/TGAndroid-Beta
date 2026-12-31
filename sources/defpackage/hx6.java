@@ -1,49 +1,75 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
-public final class hx6 implements Runnable {
-    public final byte a = 2;
-    public final long b;
-    public final int c;
-    public final int d;
-    public final boolean e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
+import android.media.MediaMetadata;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class hx6 implements Parcelable {
+    public static final Parcelable.Creator<hx6> CREATOR;
+    public static final cu c;
+    public static final String[] d;
+    public final Bundle a;
+    public MediaMetadata b;
 
-    public hx6(fm2 fm2Var, long j, cm2 cm2Var, int i, int i2, boolean z, ey3 ey3Var) {
-        this.f = fm2Var;
-        this.b = j;
-        this.h = cm2Var;
-        this.c = i;
-        this.d = i2;
-        this.e = z;
-        this.n = ey3Var;
+    static {
+        ?? zoaVar = new zoa(0);
+        c = zoaVar;
+        zoaVar.put("android.media.metadata.TITLE", 1);
+        zoaVar.put("android.media.metadata.ARTIST", 1);
+        zoaVar.put("android.media.metadata.DURATION", 0);
+        zoaVar.put("android.media.metadata.ALBUM", 1);
+        zoaVar.put("android.media.metadata.AUTHOR", 1);
+        zoaVar.put("android.media.metadata.WRITER", 1);
+        zoaVar.put("android.media.metadata.COMPOSER", 1);
+        zoaVar.put("android.media.metadata.COMPILATION", 1);
+        zoaVar.put("android.media.metadata.DATE", 1);
+        zoaVar.put("android.media.metadata.YEAR", 0);
+        zoaVar.put("android.media.metadata.GENRE", 1);
+        zoaVar.put("android.media.metadata.TRACK_NUMBER", 0);
+        zoaVar.put("android.media.metadata.NUM_TRACKS", 0);
+        zoaVar.put("android.media.metadata.DISC_NUMBER", 0);
+        zoaVar.put("android.media.metadata.ALBUM_ARTIST", 1);
+        zoaVar.put("android.media.metadata.ART", 2);
+        zoaVar.put("android.media.metadata.ART_URI", 1);
+        zoaVar.put("android.media.metadata.ALBUM_ART", 2);
+        zoaVar.put("android.media.metadata.ALBUM_ART_URI", 1);
+        zoaVar.put("android.media.metadata.USER_RATING", 3);
+        zoaVar.put("android.media.metadata.RATING", 3);
+        zoaVar.put("android.media.metadata.DISPLAY_TITLE", 1);
+        zoaVar.put("android.media.metadata.DISPLAY_SUBTITLE", 1);
+        zoaVar.put("android.media.metadata.DISPLAY_DESCRIPTION", 1);
+        zoaVar.put("android.media.metadata.DISPLAY_ICON", 2);
+        zoaVar.put("android.media.metadata.DISPLAY_ICON_URI", 1);
+        zoaVar.put("android.media.metadata.MEDIA_ID", 1);
+        zoaVar.put("android.media.metadata.BT_FOLDER_TYPE", 0);
+        zoaVar.put("android.media.metadata.MEDIA_URI", 1);
+        zoaVar.put("android.media.metadata.ADVERTISEMENT", 0);
+        zoaVar.put("android.media.metadata.DOWNLOAD_STATUS", 0);
+        d = new String[]{"android.media.metadata.TITLE", "android.media.metadata.ARTIST", "android.media.metadata.ALBUM", "android.media.metadata.ALBUM_ARTIST", "android.media.metadata.WRITER", "android.media.metadata.AUTHOR", "android.media.metadata.COMPOSER", "android.media.metadata.DISPLAY_SUBTITLE", "android.media.metadata.DISPLAY_DESCRIPTION"};
+        CREATOR = new m41((byte) 28);
+    }
+
+    public hx6(Bundle bundle) {
+        Bundle bundle2 = new Bundle(bundle);
+        this.a = bundle2;
+        ClassLoader classLoader = e17.class.getClassLoader();
+        classLoader.getClass();
+        bundle2.setClassLoader(classLoader);
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hx6.run():void");
+    public final int describeContents() {
+        return 0;
     }
 
-    public hx6(zz6 zz6Var, boolean z, ArrayList arrayList, int i, long j, int i2, Runnable runnable) {
-        this.f = zz6Var;
-        this.e = z;
-        this.h = arrayList;
-        this.c = i;
-        this.b = j;
-        this.d = i2;
-        this.n = runnable;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeBundle(this.a);
     }
 
-    public hx6(dz7 dz7Var, LongSparseIntArray longSparseIntArray, ArrayList arrayList, long j, int i, int i2, boolean z) {
-        this.f = dz7Var;
-        this.n = longSparseIntArray;
-        this.h = arrayList;
-        this.b = j;
-        this.c = i;
-        this.d = i2;
-        this.e = z;
+    public hx6(Parcel parcel) {
+        Bundle readBundle = parcel.readBundle(e17.class.getClassLoader());
+        readBundle.getClass();
+        this.a = readBundle;
     }
 }

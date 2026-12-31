@@ -1,74 +1,58 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class ydb implements m7, an7 {
-    public final meb a;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+public final class ydb extends View {
+    public final boolean a;
+    public final Canvas b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final Paint f;
+    public final Bitmap h;
+    public final Paint n;
+    public final float r;
+    public final float s;
+    public final neb w;
 
-    public ydb(meb mebVar) {
-        this.a = mebVar;
+    public ydb(neb nebVar, Context context, boolean z, Canvas canvas, float f, float f2, float f3, Paint paint, Bitmap bitmap, Paint paint2, float f4, float f5) {
+        super(context);
+        this.w = nebVar;
+        this.a = z;
+        this.b = canvas;
+        this.c = f;
+        this.d = f2;
+        this.e = f3;
+        this.f = paint;
+        this.h = bitmap;
+        this.n = paint2;
+        this.r = f4;
+        this.s = f5;
     }
 
     @Override
-    public final void a(String str) {
-        meb mebVar = this.a;
-        new uv5(mebVar.getContext(), mebVar.h2, null, mebVar.K0).show();
-    }
-
-    @Override
-    public final void h(int i) {
-        String str;
-        meb mebVar = this.a;
-        e eVar = mebVar.E1;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = mebVar.L1;
-        if (tL_messages_stickerSet != null) {
-            TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
-            if (stickerSet != null && stickerSet.emojis) {
-                str = "https://" + mk7.w1(mebVar.a).S2 + "/addemoji/" + mebVar.L1.set.short_name;
-            } else {
-                str = "https://" + mk7.w1(mebVar.a).S2 + "/addstickers/" + mebVar.L1.set.short_name;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        neb nebVar = this.w;
+        float f = nebVar.I2;
+        Paint paint = this.n;
+        float f2 = this.e;
+        float f3 = this.d;
+        float f4 = this.c;
+        if (this.a) {
+            if (f > 0.0f) {
+                this.b.drawCircle(f4, f3, f2 * f, this.f);
             }
-            String str2 = str;
-            if (i == 1) {
-                Context context = mebVar.G1;
-                if (context == null && eVar != null) {
-                    context = eVar.getParentActivity();
-                }
-                if (context == null) {
-                    context = mebVar.getContext();
-                }
-                aeb aebVar = new aeb(mebVar, context, str2, str2, mebVar.K0);
-                if (eVar != null) {
-                    eVar.showDialog(aebVar);
-                    if (eVar instanceof yv1) {
-                        boolean g8 = ((yv1) eVar).g8();
-                        aebVar.j0 = g8;
-                        aebVar.h = g8;
-                        return;
-                    }
-                    return;
-                }
-                aebVar.show();
-            } else if (i == 2) {
-                try {
-                    nm.g(str2);
-                    new v41((FrameLayout) mebVar.b, mebVar.K0).k(false).j();
-                } catch (Exception e) {
-                    ug4.g(e, true);
-                }
-            } else if (i == 3) {
-                if (mebVar.K1) {
-                    mebVar.B0();
-                } else {
-                    mebVar.D0();
-                }
-            } else if (i == 4) {
-                qeb.c(mebVar.L1.set, mebVar.K0, mebVar.getContext(), new h9b(mebVar, (byte) 1));
-            } else if (i == 5) {
-                qeb.b(mebVar.L1.set, mebVar.K0, mebVar.getContext(), new zdb(mebVar, (byte) 2));
-            }
+            canvas.drawBitmap(this.h, 0.0f, 0.0f, paint);
+        } else {
+            canvas.drawCircle(f4, f3, (1.0f - f) * f2, paint);
         }
+        canvas.save();
+        canvas.translate(this.r, this.s);
+        nebVar.m1.draw(canvas);
+        canvas.restore();
     }
 }

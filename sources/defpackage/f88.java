@@ -1,43 +1,44 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class f88 {
-    public final Object a;
-    public final Object b;
+import org.telegram.ui.m;
+public final class f88 implements q88 {
+    public final m a;
 
-    public f88(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
+    public f88(m mVar) {
+        this.a = mVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof f88)) {
-            return false;
-        }
-        f88 f88Var = (f88) obj;
-        if (!Objects.equals(f88Var.a, this.a) || !Objects.equals(f88Var.b, this.b)) {
-            return false;
-        }
-        return true;
+    @Override
+    public final void G0(fje fjeVar) {
+        m mVar = this.a;
+        mVar.M0 = fjeVar;
+        mVar.P0(fjeVar.info);
     }
 
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        Object obj = this.a;
-        if (obj == null) {
-            hashCode = 0;
+    @Override
+    public final boolean R(String str, String str2, boolean z, f4c f4cVar, anc ancVar) {
+        return false;
+    }
+
+    public final void a(Exception exc) {
+        m mVar = this.a;
+        if (mVar.U0) {
+            return;
+        }
+        mVar.V0(true, false);
+        mVar.R0(false);
+        if (!(exc instanceof e1) && !(exc instanceof f1)) {
+            sk.t0(exc.getMessage(), mVar);
         } else {
-            hashCode = obj.hashCode();
+            sk.t0(rf6.M0(2131746936, null), mVar);
         }
-        Object obj2 = this.b;
-        if (obj2 != null) {
-            i = obj2.hashCode();
-        }
-        return hashCode ^ i;
     }
 
-    public final String toString() {
-        return "Pair{" + this.a + " " + this.b + "}";
+    @Override
+    public final void Q() {
+    }
+
+    @Override
+    public final void Y(led ledVar) {
     }
 }

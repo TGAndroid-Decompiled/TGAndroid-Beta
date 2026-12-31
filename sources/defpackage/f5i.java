@@ -1,9 +1,17 @@
 package defpackage;
-public abstract class f5i {
-    public static boolean a(byte b) {
-        if (b > -65) {
-            return true;
+public final class f5i implements lw7 {
+    public static final f5i a = new Object();
+
+    static {
+        emg.o(emg.i(vvg.class, new qtg(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
         }
-        return false;
+        throw new ClassCastException();
     }
 }

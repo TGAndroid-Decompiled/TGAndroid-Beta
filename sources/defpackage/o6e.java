@@ -1,33 +1,35 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class o6e extends TLMethod {
-    public sbc bot;
-    public boolean enabled;
-    private int flags;
-    public boolean write_allowed;
+    public u0c collectible;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+        TLObject tLObject;
+        if (1651093407 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.chats = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (gjd) TLObject.TLdeserialize("fragment.collectibleInfo", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.toggleBotInAttachMenu";
+        return "fragment.getCollectibleInfo";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1777704297);
-        int flag = TLObject.setFlag(this.flags, 1, this.write_allowed);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.bot.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.enabled);
+        outputSerializedData.writeInt32(-1105295942);
+        this.collectible.serializeToStream(outputSerializedData);
     }
 }

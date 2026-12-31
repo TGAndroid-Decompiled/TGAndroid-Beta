@@ -1,10 +1,23 @@
 package defpackage;
-public interface fpb {
-    void k0(byte[] bArr, int i, int i2, epb epbVar, ov2 ov2Var);
 
-    int m0();
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class fpb extends tnb {
+    public xyb participant;
 
-    vob q(int i, int i2, byte[] bArr);
+    @Override
+    public final String getName() {
+        return "channelAdminLogEventActionParticipantUnmute";
+    }
 
-    void reset();
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.participant = xyb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-431740480);
+        this.participant.serializeToStream(outputSerializedData);
+    }
 }

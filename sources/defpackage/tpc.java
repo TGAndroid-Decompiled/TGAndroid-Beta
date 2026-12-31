@@ -1,22 +1,20 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-public abstract class tpc extends TLObject {
-    public static tpc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -2103600678) {
-            if (i != 41187252) {
-                tLObject = null;
-            } else {
-                ?? tLObject2 = new TLObject();
-                tLObject2.types = new ArrayList<>();
-                tLObject = tLObject2;
-            }
-        } else {
-            tLObject = new TLObject();
+public final class tpc extends spc {
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z) & (-9);
+        this.flags = readInt32;
+        this.current = TLObject.hasFlag(readInt32, 2);
+        this.can_purchase_upgrade = TLObject.hasFlag(this.flags, 4);
+        this.months = inputSerializedData.readInt32(z);
+        this.currency = inputSerializedData.readString(z);
+        this.amount = inputSerializedData.readInt64(z);
+        this.bot_url = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.store_product = inputSerializedData.readString(z);
         }
-        return (tpc) TLObject.TLdeserialize("SecureRequiredType", tLObject, inputSerializedData, i, z);
     }
 }

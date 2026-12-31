@@ -2,30 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class eec extends aec {
-    public long community_id;
+public final class eec extends gac {
+    public String data;
+    public String text;
 
     @Override
     public final String getName() {
-        return "messageActionChangeCommunity";
+        return "messageActionWebViewDataSentMe";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        if (TLObject.hasFlag(readInt32, 1)) {
-            this.community_id = inputSerializedData.readInt64(z);
-        }
+        this.text = inputSerializedData.readString(z);
+        this.data = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1562426088);
-        outputSerializedData.writeInt32(this.flags);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt64(this.community_id);
-        }
+        outputSerializedData.writeInt32(1205698681);
+        outputSerializedData.writeString(this.text);
+        outputSerializedData.writeString(this.data);
     }
 }

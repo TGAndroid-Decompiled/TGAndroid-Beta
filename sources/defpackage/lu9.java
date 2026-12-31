@@ -1,37 +1,32 @@
 package defpackage;
+public final class lu9 implements Runnable {
+    public final byte a;
+    public final int[] b;
+    public final Runnable c;
 
-import android.text.Layout;
-import android.view.View;
-public final class lu9 implements kq7 {
-    public final mu9 a;
-    public final wge b;
-
-    public lu9(mu9 mu9Var, wge wgeVar) {
-        this.a = mu9Var;
-        this.b = wgeVar;
+    public lu9(int[] iArr, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = iArr;
+        this.c = runnable;
     }
 
     @Override
-    public final Layout a() {
-        vge vgeVar = this.b.b;
-        if (vgeVar == null) {
-            return null;
+    public final void run() {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        int[] iArr = this.b;
+        switch (b) {
+            case 0:
+                pm.h3(new lu9(iArr, runnable, (byte) 1));
+                return;
+            default:
+                int i = iArr[0] - 1;
+                iArr[0] = i;
+                if (i == 0 && runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
         }
-        return vgeVar.a();
-    }
-
-    @Override
-    public final boolean e() {
-        return this.a.Q;
-    }
-
-    @Override
-    public final View f() {
-        return null;
-    }
-
-    @Override
-    public final String g() {
-        return this.a.P;
     }
 }

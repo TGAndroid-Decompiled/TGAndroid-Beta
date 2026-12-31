@@ -1,10 +1,32 @@
 package defpackage;
-public abstract class ehg {
-    public static ClassLoader a;
-    public static Thread b;
-    public static final mv2 c = new mv2("NO_OWNER", (byte) 3);
 
-    public static synchronized java.lang.ClassLoader a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ehg.a():java.lang.ClassLoader");
+import android.accounts.Account;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+public final class ehg extends e4 {
+    public static final Parcelable.Creator<ehg> CREATOR = new veg((byte) 14);
+    public final int a;
+    public final Account b;
+    public final int c;
+    public final GoogleSignInAccount d;
+
+    public ehg(int i, Account account, int i2, GoogleSignInAccount googleSignInAccount) {
+        this.a = i;
+        this.b = account;
+        this.c = i2;
+        this.d = googleSignInAccount;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        o8i.k(parcel, 2, this.b, i);
+        o8i.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        o8i.k(parcel, 4, this.d, i);
+        o8i.s(parcel, r);
     }
 }

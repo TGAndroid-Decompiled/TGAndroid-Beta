@@ -1,78 +1,131 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Icon;
-import android.os.Build;
-import androidx.core.graphics.drawable.IconCompat;
-import java.io.InputStream;
-public abstract class mrh {
-    public static Icon a(IconCompat iconCompat, Context context) {
-        Icon createWithBitmap;
-        switch (iconCompat.a) {
-            case -1:
-                return (Icon) iconCompat.b;
-            case 0:
-            default:
-                ej6.j("Unknown type");
-                return null;
-            case 1:
-                createWithBitmap = Icon.createWithBitmap((Bitmap) iconCompat.b);
-                break;
-            case 2:
-                createWithBitmap = Icon.createWithResource(iconCompat.h(), iconCompat.e);
-                break;
-            case 3:
-                createWithBitmap = Icon.createWithData((byte[]) iconCompat.b, iconCompat.e, iconCompat.f);
-                break;
-            case 4:
-                createWithBitmap = Icon.createWithContentUri((String) iconCompat.b);
-                break;
-            case 5:
-                int i = Build.VERSION.SDK_INT;
-                Object obj = iconCompat.b;
-                if (i >= 26) {
-                    createWithBitmap = k20.b((Bitmap) obj);
-                    break;
-                } else {
-                    createWithBitmap = Icon.createWithBitmap(IconCompat.b((Bitmap) obj, false));
-                    break;
-                }
-            case 6:
-                int i2 = Build.VERSION.SDK_INT;
-                if (i2 >= 30) {
-                    createWithBitmap = tta.d(iconCompat.j());
-                    break;
-                } else if (context != null) {
-                    InputStream k = iconCompat.k(context);
-                    if (k != null) {
-                        if (i2 >= 26) {
-                            createWithBitmap = k20.b(BitmapFactory.decodeStream(k));
-                            break;
+import java.util.Arrays;
+public final class mrh extends bth {
+    public final znh a;
+
+    public mrh(znh znhVar) {
+        this.a = znhVar;
+    }
+
+    @Override
+    public final int compareTo(Object obj) {
+        bth bthVar = (bth) obj;
+        int zza = bthVar.zza();
+        int c = bth.c((byte) 64);
+        if (c != zza) {
+            return c - bthVar.zza();
+        }
+        znh znhVar = ((mrh) bthVar).a;
+        znh znhVar2 = this.a;
+        byte[] bArr = znhVar2.b;
+        int length = bArr.length;
+        byte[] bArr2 = znhVar.b;
+        if (length != bArr2.length) {
+            return bArr.length - bArr2.length;
+        }
+        return bmh.a.compare(znhVar2.p(), znhVar.p());
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || mrh.class != obj.getClass()) {
+            return false;
+        }
+        return this.a.equals(((mrh) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(bth.c((byte) 64)), this.a});
+    }
+
+    public final String toString() {
+        zjh zjhVar;
+        int i;
+        boolean z;
+        fkh fkhVar = wkh.d;
+        wkh wkhVar = fkhVar.c;
+        if (wkhVar == null) {
+            zjh zjhVar2 = fkhVar.a;
+            char[] cArr = zjhVar2.b;
+            int i2 = 0;
+            while (true) {
+                if (i2 < cArr.length) {
+                    char c = cArr[i2];
+                    if (c >= 'a' && c <= 'z') {
+                        int i3 = 0;
+                        while (true) {
+                            if (i3 < cArr.length) {
+                                char c2 = cArr[i3];
+                                if (c2 >= 'A' && c2 <= 'Z') {
+                                    z = true;
+                                    break;
+                                }
+                                i3++;
+                            } else {
+                                z = false;
+                                break;
+                            }
+                        }
+                        if (!z) {
+                            char[] cArr2 = new char[cArr.length];
+                            for (int i4 = 0; i4 < cArr.length; i4++) {
+                                char c3 = cArr[i4];
+                                if (c3 >= 97 && c3 <= 122) {
+                                    c3 ^= 32;
+                                }
+                                cArr2[i4] = (char) c3;
+                            }
+                            zjhVar = new zjh(zjhVar2.a.concat(".upperCase()"), cArr2);
+                            byte[] bArr = zjhVar.g;
+                            if (zjhVar2.h && !zjhVar.h) {
+                                byte[] copyOf = Arrays.copyOf(bArr, bArr.length);
+                                for (i = 65; i <= 90; i++) {
+                                    int i5 = i | 32;
+                                    byte b = bArr[i];
+                                    byte b2 = bArr[i5];
+                                    if (b == -1) {
+                                        copyOf[i] = b2;
+                                    } else {
+                                        char c4 = (char) i;
+                                        char c5 = (char) i5;
+                                        if (b2 == -1) {
+                                            copyOf[i5] = b;
+                                        } else {
+                                            une.b(ygi.a("Can't ignoreCase() since '%s' and '%s' encode different values", Character.valueOf(c4), Character.valueOf(c5)));
+                                            return null;
+                                        }
+                                    }
+                                }
+                                zjhVar = new zjh(zjhVar.a.concat(".ignoreCase()"), zjhVar.b, copyOf, true);
+                            }
                         } else {
-                            createWithBitmap = Icon.createWithBitmap(IconCompat.b(BitmapFactory.decodeStream(k), false));
-                            break;
+                            une.b("Cannot call upperCase() on a mixed-case alphabet");
+                            return null;
                         }
                     } else {
-                        wa5.p(iconCompat.j(), "Cannot load adaptive icon from uri: ");
-                        return null;
+                        i2++;
                     }
                 } else {
-                    ay1.b(iconCompat.j(), "Context is required to resolve the file uri of the icon: ");
-                    return null;
+                    zjhVar = zjhVar2;
+                    break;
                 }
+            }
+            if (zjhVar == zjhVar2) {
+                wkhVar = fkhVar;
+            } else {
+                wkhVar = new fkh(zjhVar);
+            }
+            fkhVar.c = wkhVar;
         }
-        ColorStateList colorStateList = iconCompat.g;
-        if (colorStateList != null) {
-            createWithBitmap.setTintList(colorStateList);
-        }
-        PorterDuff.Mode mode = iconCompat.h;
-        if (mode != IconCompat.k) {
-            createWithBitmap.setTintMode(mode);
-        }
-        return createWithBitmap;
+        byte[] p = this.a.p();
+        return zo6.o("h'", wkhVar.c(p.length, p), "'");
+    }
+
+    @Override
+    public final int zza() {
+        return bth.c((byte) 64);
     }
 }

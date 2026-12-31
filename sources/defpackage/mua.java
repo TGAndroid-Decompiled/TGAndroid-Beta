@@ -1,13 +1,17 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class mua extends c4 {
-    public static final Parcelable.Creator<mua> CREATOR = new y47((byte) 19);
+import android.view.View;
+public final class mua implements View.OnClickListener {
+    public final byte a;
+    public final zxa b;
+
+    public mua(zxa zxaVar, byte b) {
+        this.a = b;
+        this.b = zxaVar;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        n0i.s(parcel, n0i.r(parcel, 20293));
+    public final void onClick(android.view.View r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mua.onClick(android.view.View):void");
     }
 }

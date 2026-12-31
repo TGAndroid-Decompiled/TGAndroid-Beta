@@ -1,28 +1,28 @@
 package defpackage;
 
-import android.os.Parcel;
-public final class ffi extends i5g {
-    public final pr5 Z(u08 u08Var, String str, int i, u08 u08Var2) {
-        Parcel R = R();
-        mmg.b(R, u08Var);
-        R.writeString(str);
-        R.writeInt(i);
-        mmg.b(R, u08Var2);
-        Parcel P = P(R, 2);
-        pr5 T = u08.T(P.readStrongBinder());
-        P.recycle();
-        return T;
+import org.xmlpull.v1.XmlPullParser;
+public abstract class ffi {
+    public static String a(XmlPullParser xmlPullParser, String str) {
+        int attributeCount = xmlPullParser.getAttributeCount();
+        for (int i = 0; i < attributeCount; i++) {
+            if (xmlPullParser.getAttributeName(i).equals(str)) {
+                return xmlPullParser.getAttributeValue(i);
+            }
+        }
+        return null;
     }
 
-    public final pr5 a0(u08 u08Var, String str, int i, u08 u08Var2) {
-        Parcel R = R();
-        mmg.b(R, u08Var);
-        R.writeString(str);
-        R.writeInt(i);
-        mmg.b(R, u08Var2);
-        Parcel P = P(R, 3);
-        pr5 T = u08.T(P.readStrongBinder());
-        P.recycle();
-        return T;
+    public static boolean b(XmlPullParser xmlPullParser, String str) {
+        if (xmlPullParser.getEventType() == 3 && xmlPullParser.getName().equals(str)) {
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean c(XmlPullParser xmlPullParser, String str) {
+        if (xmlPullParser.getEventType() == 2 && xmlPullParser.getName().equals(str)) {
+            return true;
+        }
+        return false;
     }
 }

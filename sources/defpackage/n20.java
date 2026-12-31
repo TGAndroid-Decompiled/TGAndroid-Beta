@@ -1,11 +1,14 @@
 package defpackage;
-public final class n20 extends Exception {
-    public final int a;
-    public final boolean b;
-
-    public n20(int i, boolean z) {
-        super(mob.j(i, "AudioOutput write failed: "));
-        this.b = z;
-        this.a = i;
-    }
+public final class n20 {
+    public int a;
+    public int b;
+    public int c;
+    public boolean d;
+    public boolean e;
+    public int f;
+    public i10 g;
+    public int h;
+    public int i;
+    public boolean j;
+    public boolean k;
 }

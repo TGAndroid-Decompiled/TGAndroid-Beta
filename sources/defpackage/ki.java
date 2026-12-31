@@ -1,106 +1,54 @@
 package defpackage;
-
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class ki implements View.OnClickListener {
+public final class ki implements rv7 {
     public final byte a;
-    public final dz0 b;
+    public final int[] b;
 
-    public ki(dz0 dz0Var, byte b) {
+    public ki(int[] iArr, byte b) {
         this.a = b;
-        this.b = dz0Var;
+        this.b = iArr;
     }
 
     @Override
-    public final void onClick(View view) {
-        long j;
-        Integer num;
+    public final String b(int i) {
         byte b = this.a;
-        dz0 dz0Var = this.b;
+        int[] iArr = this.b;
         switch (b) {
             case 0:
-                dz0Var.dismiss();
-                return;
-            case 1:
-                int intValue = ((Integer) view.getTag()).intValue();
-                ArrayList arrayList = dz0Var.y0;
-                if (!dz0Var.L) {
-                    dz0Var.L = true;
-                    AnimatorSet animatorSet = dz0Var.B0;
-                    if (animatorSet != null) {
-                        animatorSet.cancel();
-                        dz0Var.B0 = null;
-                    }
-                    dz0Var.C0 = (byte) 2;
-                    dz0Var.B0 = new AnimatorSet();
-                    ObjectAnimator ofFloat = ObjectAnimator.ofFloat(dz0Var.b, View.TRANSLATION_Y, Math.max(0, Math.min(nm.n, dz0Var.J())) + nm.M(10.0f) + dz0Var.L() + dz0Var.e);
-                    ofFloat.addUpdateListener(new ry0(dz0Var, (byte) 5));
-                    dz0Var.B0.playTogether(ofFloat, ObjectAnimator.ofInt(dz0Var.b0, fp.d, 0));
-                    AnimatorSet animatorSet2 = dz0Var.B0;
-                    if (dz0Var.Z == 4) {
-                        j = 330;
-                    } else {
-                        j = 180;
-                    }
-                    animatorSet2.setDuration(j);
-                    dz0Var.B0.setInterpolator(i63.g);
-                    dz0Var.B0.addListener(new qo(dz0Var, intValue, (byte) 2));
-                    ex7.e().k(101, 512);
-                    dz0Var.B0.start();
-                    if (dz0Var.Z == 4 && (num = dz0Var.a0) != null) {
-                        int currentTextColor = ((xy0) arrayList.get(num.intValue())).getTextView().getCurrentTextColor();
-                        int currentTextColor2 = ((xy0) arrayList.get(intValue)).getTextView().getCurrentTextColor();
-                        ValueAnimator ofArgb = ValueAnimator.ofArgb(currentTextColor, currentTextColor2);
-                        ofArgb.addUpdateListener(new ry0(dz0Var, (byte) 6));
-                        ofArgb.setDuration(130L);
-                        i63 i63Var = i63.f;
-                        ofArgb.setInterpolator(i63Var);
-                        ofArgb.start();
-                        ValueAnimator ofArgb2 = ValueAnimator.ofArgb(currentTextColor2, currentTextColor);
-                        ofArgb2.addUpdateListener(new ty0(dz0Var, intValue, (byte) 0));
-                        ofArgb2.setDuration(130L);
-                        ofArgb2.setInterpolator(i63Var);
-                        ofArgb2.start();
-                        return;
-                    }
-                    return;
+                int i2 = iArr[i];
+                if (i2 == 0) {
+                    return rf6.M0(2131753803, null);
                 }
-                return;
-            case 2:
-                dz0Var.dismiss();
-                return;
-            case 3:
-                dz0Var.dismiss();
-                return;
-            case 4:
-                e R = LaunchActivity.R();
-                if (R != null) {
-                    R.presentFragment(new PremiumPreviewFragment(0, "contact"));
-                    dz0Var.dismiss();
-                    return;
+                if (i2 < 10080) {
+                    return rf6.G(i2 / 1440, "Days", new Object[0]);
                 }
-                return;
-            case 5:
-                dz0Var.dismiss();
-                return;
-            case 6:
-                dz0Var.dismiss();
-                return;
-            case 7:
-                dz0Var.dismiss();
-                return;
-            case 8:
-                dz0Var.dismiss();
-                return;
+                if (i2 < 44640) {
+                    return rf6.G(i2 / 10080, "Weeks", new Object[0]);
+                }
+                if (i2 < 525600) {
+                    return rf6.G(i2 / 44640, "Months", new Object[0]);
+                }
+                return rf6.G(i2 / 525600, "Years", new Object[0]);
             default:
-                dz0Var.dismiss();
-                return;
+                int i3 = iArr[i];
+                if (i3 == 0) {
+                    return rf6.M0(2131747908, null);
+                }
+                if (i3 < 60) {
+                    return rf6.G(i3, "Minutes", new Object[0]);
+                }
+                if (i3 < 1440) {
+                    return rf6.G(i3 / 60, "Hours", new Object[0]);
+                }
+                if (i3 < 10080) {
+                    return rf6.G(i3 / 1440, "Days", new Object[0]);
+                }
+                if (i3 < 44640) {
+                    return rf6.G(i3 / 10080, "Weeks", new Object[0]);
+                }
+                if (i3 < 525600) {
+                    return rf6.G(i3 / 44640, "Months", new Object[0]);
+                }
+                return rf6.G(i3 / 525600, "Years", new Object[0]);
         }
     }
 }

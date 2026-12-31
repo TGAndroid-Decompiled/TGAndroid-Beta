@@ -1,20 +1,33 @@
 package defpackage;
-
-import android.content.Context;
-public final class q1f extends h2f {
-    public final vib f2;
-
-    public q1f(Context context, String str, String str2, CharSequence charSequence, vib vibVar) {
-        super(context, str, str2, charSequence, null, null, 0, false, null);
-        this.f2 = vibVar;
+public enum q1f extends s3f {
+    public q1f() {
+        super("ScriptDataEscaped", 21);
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        vib vibVar = this.f2;
-        if (vibVar != null) {
-            vibVar.run();
+    public final void c(c1f c1fVar, fl1 fl1Var) {
+        if (fl1Var.j()) {
+            c1fVar.l(this);
+            c1fVar.c = s3f.a;
+            return;
         }
+        char i = fl1Var.i();
+        if (i != 0) {
+            if (i != '-') {
+                if (i != '<') {
+                    c1fVar.h(fl1Var.g('-', '<', 0));
+                    return;
+                } else {
+                    c1fVar.a(s3f.R);
+                    return;
+                }
+            }
+            c1fVar.f('-');
+            c1fVar.a(s3f.P);
+            return;
+        }
+        c1fVar.m(this);
+        fl1Var.a();
+        c1fVar.f((char) 65533);
     }
 }

@@ -1,6 +1,17 @@
 package defpackage;
-public interface co5 {
-    v88 a(yn5 yn5Var, un5 un5Var);
 
-    v88 c();
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
+public final class co5 {
+    public e a;
+    public boolean b;
+    public boolean c;
+    public boolean d = true;
+    public boolean e;
+    public ActionBarPopupWindow$ActionBarPopupWindowLayout f;
+    public boolean g;
+
+    public co5(e eVar) {
+        this.a = eVar;
+    }
 }

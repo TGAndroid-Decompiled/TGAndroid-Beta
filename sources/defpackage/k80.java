@@ -1,21 +1,19 @@
 package defpackage;
-public final class k80 implements s08 {
+public final class k80 implements lw7 {
     public static final k80 a = new Object();
-    public static final lf4 b = lf4.c("pc");
-    public static final lf4 c = lf4.c("symbol");
-    public static final lf4 d = lf4.c("file");
-    public static final lf4 e = lf4.c("offset");
-    public static final lf4 f = lf4.c("importance");
+    public static final hd4 b = hd4.c("rolloutVariant");
+    public static final hd4 c = hd4.c("parameterKey");
+    public static final hd4 d = hd4.c("parameterValue");
+    public static final hd4 e = hd4.c("templateVersion");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        k13 k13Var = (k13) obj;
-        t08 t08Var = (t08) obj2;
-        t08Var.g(b, ((eb0) k13Var).a);
-        eb0 eb0Var = (eb0) k13Var;
-        t08Var.a(c, eb0Var.b);
-        t08Var.a(d, eb0Var.c);
-        t08Var.g(e, eb0Var.d);
-        t08Var.e(f, eb0Var.e);
+        d03 d03Var = (d03) obj;
+        mw7 mw7Var = (mw7) obj2;
+        mw7Var.a(b, ((fb0) d03Var).a);
+        fb0 fb0Var = (fb0) d03Var;
+        mw7Var.a(c, fb0Var.b);
+        mw7Var.a(d, fb0Var.c);
+        mw7Var.g(e, fb0Var.d);
     }
 }

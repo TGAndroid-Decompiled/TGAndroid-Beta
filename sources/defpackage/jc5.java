@@ -1,84 +1,73 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Wallet.c;
-public final class jc5 implements nbf {
-    public final byte a;
-    public final uc5 b;
-    public final long c;
-    public final int d;
-    public final Object e;
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class jc5 extends jw3 {
+    public final rd5 g0;
 
-    public jc5(uc5 uc5Var, Object obj, long j, int i, byte b) {
-        this.a = b;
-        this.b = uc5Var;
-        this.e = obj;
-        this.c = j;
-        this.d = i;
+    public jc5(rd5 rd5Var, LaunchActivity launchActivity, ad5 ad5Var, e eVar, wue wueVar) {
+        super(launchActivity, ad5Var, eVar, 5, true, wueVar);
+        this.g0 = rd5Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        long j;
+    public final void C() {
+        this.g0.b.requestApplyInsets();
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == getEditText()) {
+            canvas.save();
+            rd5 rd5Var = this.g0;
+            rd5Var.z1.getEditText().setTranslationY(view.getMeasuredHeight() - rd5Var.p5.f);
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restore();
+            return drawChild;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final void g() {
+        super.g();
+        w34 emojiView = getEmojiView();
+        if (emojiView != null) {
+            emojiView.A0 = false;
+            emojiView.z2 = false;
+            emojiView.setShouldDrawBackground(false);
+            emojiView.setBottomInset(this.g0.b.getPaddingBottom());
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        la4 la4Var = this.g0.p5;
+        if (la4Var.f == 0.0f) {
+            la4Var.c(getMeasuredHeight());
+        } else {
+            la4Var.a(getMeasuredHeight());
+        }
+    }
+
+    @Override
+    public final void r() {
         int i;
-        kvc kvcVar;
-        lvc lvcVar;
-        byte b = this.a;
-        Object obj3 = this.e;
-        switch (b) {
-            case 0:
-                ac5 ac5Var = (ac5) obj3;
-                dmd dmdVar = (dmd) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                uc5 uc5Var = this.b;
-                c cVar = uc5Var.b;
-                byte[] bArr = null;
-                if (tL_error == null && dmdVar != null) {
-                    ArrayList<kvc> arrayList = dmdVar.requests;
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (true) {
-                        j = this.c;
-                        i = this.d;
-                        if (i2 < size) {
-                            kvc kvcVar2 = arrayList.get(i2);
-                            i2++;
-                            kvc kvcVar3 = kvcVar2;
-                            if (kvcVar3.session_id == j && kvcVar3.msg_id == i) {
-                                kvcVar = kvcVar3;
-                            }
-                        } else {
-                            kvcVar = null;
-                        }
-                    }
-                    if (kvcVar != null && (lvcVar = dmdVar.session) != null && lvcVar.id == j && kvcVar.expires > uc5Var.f.getCurrentTime()) {
-                        String A = cVar.A();
-                        if (cVar.G() != null) {
-                            bArr = (byte[]) cVar.G().clone();
-                        }
-                        cVar.H(true, false, false, new kc5(uc5Var, ac5Var, dmdVar, kvcVar, A, bArr, j, i));
-                        return;
-                    }
-                    uc5Var.h = false;
-                    ac5Var.a(null, "This request has expired or has already been answered");
-                    return;
-                }
-                uc5Var.h = false;
-                ac5Var.a(null, uc5.z(tL_error, "getPending"));
-                return;
-            default:
-                ubf ubfVar = (ubf) obj3;
-                TLEnumObject tLEnumObject = (TLEnumObject) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (tL_error2 == null && mob.d(psb.boolTrue, tLEnumObject)) {
-                    this.b.d(this.d, this.c, ubfVar);
-                    return;
-                } else {
-                    ubfVar.a(uc5.z(tL_error2, "closeSession"));
-                    return;
-                }
+        if (this.e) {
+            i = Math.max(0, getEmojiPadding());
+        } else if (this.Q) {
+            i = Math.max(0, getKeyboardHeight());
+        } else {
+            i = 0;
+        }
+        ybg ybgVar = this.g0.v3;
+        if (i > 0) {
+            ybgVar.g(i);
+        } else {
+            ybgVar.i(false);
         }
     }
 }

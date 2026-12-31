@@ -1,8 +1,9 @@
 package defpackage;
+
+import com.google.firebase.components.ComponentRegistrar;
+import java.util.List;
 public interface br2 {
-    void A(long j);
+    public static final wn2 q = new wn2((byte) 2);
 
-    void O();
-
-    void close();
+    List a(ComponentRegistrar componentRegistrar);
 }

@@ -1,97 +1,142 @@
 package defpackage;
 
+import android.app.Dialog;
 import android.content.Context;
+import android.os.Build;
+import android.os.Bundle;
 import android.view.View;
-public final class yq2 extends u6f {
-    static {
-        u6f.h(new u6f());
+import android.view.ViewGroup;
+import android.view.Window;
+import android.window.OnBackInvokedDispatcher;
+public class yq2 extends Dialog implements w66, xx9 {
+    public y66 a;
+    public final yy b;
+    public final tx7 c;
+
+    public yq2(Context context, int i) {
+        super(context, i);
+        this.b = new yy(this);
+        this.c = new tx7(new p92(this, (byte) 15));
     }
 
-    public static v6f i(rj7 rj7Var, ui3 ui3Var) {
-        long j;
-        k2d k2dVar = rj7Var.c;
-        if (k2dVar != null) {
-            v6f M = v6f.M(yq2.class);
-            long j2 = k2dVar.id;
-            M.C = j2;
-            M.d = (int) (j2 ^ (j2 >>> 32));
-            M.H = k2dVar;
-            M.I = ui3Var;
-            return M;
-        }
-        bxb bxbVar = rj7Var.b;
-        v6f M2 = v6f.M(yq2.class);
-        if (bxbVar != null) {
-            j = -bxbVar.id;
-        } else {
-            j = 0;
-        }
-        M2.C = j;
-        M2.d = (int) (j ^ (j >>> 32));
-        M2.H = bxbVar;
-        M2.I = ui3Var;
-        return M2;
+    public static final void b(yq2 yq2Var) {
+        super.onBackPressed();
     }
 
-    @Override
-    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
-        yi3 yi3Var = (yi3) view;
-        yi3Var.setDialogCellDelegate((ui3) v6fVar.I);
-        Object obj = v6fVar.H;
-        boolean z2 = true;
-        if (obj instanceof bxb) {
-            bxb bxbVar = (bxb) obj;
-            yi3Var.T0 = qe2.e0(t9f.w0, bxbVar);
-            g0c U0 = mk7.w1(t9f.w0).U0(-bxbVar.id);
-            if (U0 != null) {
-                z2 = false;
-            }
-            yi3Var.S0 = z2;
-            if (U0 != null) {
-                yi3Var.setCustomMessageWithoutRebuild(null);
-                yi3Var.e0(U0, 0, 0);
-                return;
-            }
-            yi3Var.setCustomMessageWithoutRebuild(fj6.G(bxbVar.participants_count, "Members", new Object[0]));
-            yi3Var.d0(-bxbVar.id, null, 0, false, false);
-        } else if (obj instanceof k2d) {
-            k2d k2dVar = (k2d) obj;
-            yi3Var.T0 = qe2.f0(t9f.w0, k2dVar);
-            g0c U02 = mk7.w1(t9f.w0).U0(k2dVar.id);
-            if (U02 != null) {
-                z2 = false;
-            }
-            yi3Var.S0 = z2;
-            if (U02 != null) {
-                yi3Var.setCustomMessageWithoutRebuild(null);
-                yi3Var.e0(U02, 0, 0);
-                return;
-            }
-            yi3Var.setCustomMessageWithoutRebuild(fj6.M0(2131753111, null));
-            yi3Var.d0(k2dVar.id, null, 0, false, false);
-        }
+    public final void a() {
+        Window window = getWindow();
+        window.getClass();
+        View decorView = window.getDecorView();
+        decorView.getClass();
+        decorView.setTag(2131296731, this);
+        Window window2 = getWindow();
+        window2.getClass();
+        View decorView2 = window2.getDecorView();
+        decorView2.getClass();
+        decorView2.setTag(2131296732, this);
+        Window window3 = getWindow();
+        window3.getClass();
+        View decorView3 = window3.getDecorView();
+        decorView3.getClass();
+        decorView3.setTag(2131296733, this);
     }
 
     @Override
-    public final boolean c(v6f v6fVar, v6f v6fVar2) {
-        if (v6fVar.d == v6fVar2.d) {
-            return true;
-        }
-        return false;
+    public void addContentView(View view, ViewGroup.LayoutParams layoutParams) {
+        view.getClass();
+        a();
+        super.addContentView(view, layoutParams);
     }
 
     @Override
-    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
-        yi3 yi3Var = new yi3(null, context, false, i, uleVar);
-        yi3Var.R0 = true;
-        return yi3Var;
+    public final cq g() {
+        return (cq) this.b.d;
     }
 
     @Override
-    public final boolean e(v6f v6fVar, v6f v6fVar2) {
-        if (v6fVar.d == v6fVar2.d) {
-            return true;
+    public final y66 m() {
+        y66 y66Var = this.a;
+        if (y66Var == null) {
+            y66 y66Var2 = new y66(this);
+            this.a = y66Var2;
+            return y66Var2;
         }
-        return false;
+        return y66Var;
+    }
+
+    @Override
+    public final void onBackPressed() {
+        this.c.a();
+    }
+
+    @Override
+    public void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        if (Build.VERSION.SDK_INT >= 33) {
+            OnBackInvokedDispatcher onBackInvokedDispatcher = getOnBackInvokedDispatcher();
+            onBackInvokedDispatcher.getClass();
+            tx7 tx7Var = this.c;
+            tx7Var.getClass();
+            tx7Var.e = onBackInvokedDispatcher;
+            tx7Var.b(tx7Var.g);
+        }
+        this.b.g(bundle);
+        y66 y66Var = this.a;
+        if (y66Var == null) {
+            y66Var = new y66(this);
+            this.a = y66Var;
+        }
+        y66Var.e(m66.ON_CREATE);
+    }
+
+    @Override
+    public final Bundle onSaveInstanceState() {
+        Bundle onSaveInstanceState = super.onSaveInstanceState();
+        onSaveInstanceState.getClass();
+        this.b.h(onSaveInstanceState);
+        return onSaveInstanceState;
+    }
+
+    @Override
+    public final void onStart() {
+        super.onStart();
+        y66 y66Var = this.a;
+        if (y66Var == null) {
+            y66Var = new y66(this);
+            this.a = y66Var;
+        }
+        y66Var.e(m66.ON_RESUME);
+    }
+
+    @Override
+    public void onStop() {
+        y66 y66Var = this.a;
+        if (y66Var == null) {
+            y66Var = new y66(this);
+            this.a = y66Var;
+        }
+        y66Var.e(m66.ON_DESTROY);
+        this.a = null;
+        super.onStop();
+    }
+
+    @Override
+    public void setContentView(View view) {
+        view.getClass();
+        a();
+        super.setContentView(view);
+    }
+
+    @Override
+    public void setContentView(int i) {
+        a();
+        super.setContentView(i);
+    }
+
+    @Override
+    public void setContentView(View view, ViewGroup.LayoutParams layoutParams) {
+        view.getClass();
+        a();
+        super.setContentView(view, layoutParams);
     }
 }

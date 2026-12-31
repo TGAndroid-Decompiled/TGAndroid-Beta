@@ -1,186 +1,123 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.Arrays;
-public final class cp {
+import android.os.Handler;
+import android.os.SystemClock;
+import android.view.Choreographer;
+import java.util.ArrayList;
+public final class cp implements Choreographer.FrameCallback {
     public final byte a;
-    public int[] b;
-    public int c;
-    public int d;
-    public int e;
+    public final Object b;
 
-    public cp(byte b) {
+    public cp(Object obj, byte b) {
         this.a = b;
-        switch (b) {
-            case 3:
-                return;
-            default:
-                this.e = 7;
-                this.b = new int[8];
-                return;
-        }
+        this.b = obj;
     }
 
-    public final void a(int i) {
-        int[] iArr = this.b;
-        int i2 = this.d;
-        iArr[i2] = i;
-        int i3 = (i2 + 1) & this.e;
-        this.d = i3;
-        int i4 = this.c;
-        if (i3 == i4) {
-            int length = iArr.length;
-            int i5 = length - i4;
-            int i6 = length << 1;
-            int[] iArr2 = new int[i6];
-            System.arraycopy(iArr, i4, iArr2, 0, i5);
-            System.arraycopy(this.b, 0, iArr2, i5, this.c);
-            this.b = iArr2;
-            this.c = 0;
-            this.d = length;
-            this.e = i6 - 1;
-        }
-    }
-
-    public final void b(int i, int i2) {
-        if (i >= 0) {
-            if (i2 >= 0) {
-                int i3 = this.e;
-                int i4 = i3 << 1;
-                int[] iArr = this.b;
-                if (iArr == null) {
-                    int[] iArr2 = new int[4];
-                    this.b = iArr2;
-                    Arrays.fill(iArr2, -1);
-                } else if (i4 >= iArr.length) {
-                    int[] iArr3 = new int[i3 << 2];
-                    this.b = iArr3;
-                    System.arraycopy(iArr, 0, iArr3, 0, iArr.length);
-                }
-                int[] iArr4 = this.b;
-                iArr4[i4] = i;
-                iArr4[i4 + 1] = i2;
-                this.e++;
-                return;
-            }
-            ej6.j("Pixel distance must be non-negative");
-            return;
-        }
-        ej6.j("Layout positions must be non-negative");
-    }
-
-    public final void c(RecyclerView recyclerView, boolean z) {
+    @Override
+    public final void doFrame(long j) {
+        boolean z;
+        float f;
+        float min;
         boolean z2;
-        int i;
-        this.e = 0;
-        int[] iArr = this.b;
-        int i2 = -1;
-        if (iArr != null) {
-            Arrays.fill(iArr, -1);
-        }
-        nh9 nh9Var = recyclerView.y;
-        if (recyclerView.x != null && nh9Var != null && nh9Var.h) {
-            if (z) {
-                if (!recyclerView.d.g()) {
-                    int b = recyclerView.x.b();
-                    xb6 xb6Var = (xb6) nh9Var;
-                    wb6 wb6Var = xb6Var.B;
-                    if (wb6Var != null && (i = wb6Var.a) >= 0) {
-                        z2 = wb6Var.c;
-                    } else {
-                        xb6Var.e1();
-                        z2 = xb6Var.v;
-                        i = xb6Var.y;
-                        if (i == -1) {
-                            i = z2 ? b - 1 : 0;
+        switch (this.a) {
+            case 0:
+                dp dpVar = (dp) ((jt2) ((f17) this.b).b).b;
+                long uptimeMillis = SystemClock.uptimeMillis();
+                ArrayList arrayList = dpVar.b;
+                long uptimeMillis2 = SystemClock.uptimeMillis();
+                for (int i = 0; i < arrayList.size(); i++) {
+                    ata ataVar = (ata) arrayList.get(i);
+                    if (ataVar != null) {
+                        zoa zoaVar = dpVar.a;
+                        Long l = (Long) zoaVar.get(ataVar);
+                        if (l != null) {
+                            if (l.longValue() < uptimeMillis2) {
+                                zoaVar.remove(ataVar);
+                            }
+                        }
+                        long j2 = ataVar.i;
+                        if (j2 == 0) {
+                            ataVar.i = uptimeMillis;
+                            ataVar.g(ataVar.b);
+                        } else {
+                            long j3 = uptimeMillis - j2;
+                            ataVar.i = uptimeMillis;
+                            int i2 = (ataVar.n > Float.MAX_VALUE ? 1 : (ataVar.n == Float.MAX_VALUE ? 0 : -1));
+                            bta btaVar = ataVar.m;
+                            if (i2 != 0) {
+                                double d = btaVar.i;
+                                z = true;
+                                long j4 = j3 / 2;
+                                r1 c = btaVar.c(ataVar.b, ataVar.a, j4);
+                                bta btaVar2 = ataVar.m;
+                                btaVar2.i = ataVar.n;
+                                ataVar.n = Float.MAX_VALUE;
+                                r1 c2 = btaVar2.c(c.a, c.b, j4);
+                                f = c2.a;
+                                ataVar.b = f;
+                                ataVar.a = c2.b;
+                            } else {
+                                z = true;
+                                r1 c3 = btaVar.c(ataVar.b, ataVar.a, j3);
+                                f = c3.a;
+                                ataVar.b = f;
+                                ataVar.a = c3.b;
+                            }
+                            float max = Math.max(f, ataVar.h);
+                            ataVar.b = max;
+                            ataVar.b = Math.min(max, ataVar.g);
+                            float f2 = ataVar.a;
+                            bta btaVar3 = ataVar.m;
+                            if (Math.abs(f2) < btaVar3.e && Math.abs(min - ((float) btaVar3.i)) < btaVar3.d) {
+                                ataVar.b = (float) ataVar.m.i;
+                                ataVar.a = 0.0f;
+                                z2 = z;
+                            } else {
+                                z2 = false;
+                            }
+                            float min2 = Math.min(ataVar.b, ataVar.g);
+                            ataVar.b = min2;
+                            float max2 = Math.max(min2, ataVar.h);
+                            ataVar.b = max2;
+                            ataVar.g(max2);
+                            if (z2) {
+                                ataVar.e(false);
+                            }
                         }
                     }
-                    if (!z2) {
-                        i2 = 1;
-                    }
-                    for (int i3 = 0; i3 < xb6Var.E && i >= 0 && i < b; i3++) {
-                        b(i, 0);
-                        i += i2;
-                    }
                 }
-            } else if (!recyclerView.d0()) {
-                int i4 = this.c;
-                int i5 = this.d;
-                zh9 zh9Var = recyclerView.y0;
-                xb6 xb6Var2 = (xb6) nh9Var;
-                if (xb6Var2.o) {
-                    i4 = i5;
-                }
-                if (xb6Var2.r() != 0 && i4 != 0) {
-                    xb6Var2.F0();
-                    if (i4 > 0) {
-                        i2 = 1;
+                if (dpVar.e) {
+                    for (int size = arrayList.size() - 1; size >= 0; size--) {
+                        if (arrayList.get(size) == null) {
+                            arrayList.remove(size);
+                        }
                     }
-                    xb6Var2.l1(i2, Math.abs(i4), true, zh9Var);
-                    xb6Var2.z0(zh9Var, xb6Var2.p, this);
+                    dpVar.e = false;
                 }
-            }
-            int i6 = this.e;
-            if (i6 > nh9Var.i) {
-                nh9Var.i = i6;
-                nh9Var.j = z;
-                recyclerView.b.m();
-            }
-        }
-    }
-
-    public final void d() {
-        int[] iArr = this.b;
-        int i = t9f.w0;
-        if (this.c != i) {
-            ex7.f(i).j(this.d);
-            this.d = -1;
-            this.c = i;
-        }
-        this.d = ex7.f(i).p(iArr, this.d, true);
-        this.e = ex7.e().p(iArr, this.e, true);
-    }
-
-    public final void e() {
-        ex7.f(this.c).j(this.d);
-        ex7.e().j(this.e);
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 2:
-                int[] iArr = this.b;
-                StringBuilder sb = new StringBuilder("GalleryDiff[");
-                for (int i = 0; i < this.c; i++) {
-                    if (i > 0) {
-                        sb.append(", ");
+                if (arrayList.size() > 0) {
+                    f17 f17Var = dpVar.d;
+                    if (f17Var == null) {
+                        f17Var = new f17(dpVar.c);
+                        dpVar.d = f17Var;
                     }
-                    int i2 = i * 3;
-                    sb.append("RIC".charAt(iArr[i2]));
-                    sb.append(iArr[i2 + 1]);
-                    sb.append('x');
-                    sb.append(iArr[i2 + 2]);
+                    ((Choreographer) f17Var.c).postFrameCallback((cp) f17Var.d);
+                    return;
                 }
-                sb.append(']');
-                return sb.toString();
+                return;
             default:
-                return super.toString();
+                hue hueVar = ((jue) this.b).a;
+                if (hueVar != null) {
+                    Handler handler = hueVar.getHandler();
+                    if (handler != null && hueVar.b.get()) {
+                        handler.sendMessage(handler.obtainMessage(0));
+                    }
+                    if (((jue) this.b).a.W) {
+                        Choreographer.getInstance().postFrameCallback(this);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-    }
-
-    public cp(int i, int i2, int i3, int[] iArr) {
-        this.a = (byte) 2;
-        this.b = iArr;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-    }
-
-    public cp(int[] iArr) {
-        this.a = (byte) 0;
-        this.c = t9f.w0;
-        this.d = -1;
-        this.e = -1;
-        this.b = iArr;
     }
 }

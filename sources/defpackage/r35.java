@@ -1,51 +1,79 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-public final class r35 implements ubf {
-    public final byte a;
-    public final a45 b;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.os.SystemClock;
+import java.lang.reflect.Array;
+public abstract class r35 {
+    public static final Paint a;
+    public static final LinearGradient b;
+    public static final Matrix c;
+    public static final RectF d;
+    public static int e;
+    public static int f;
+    public static final ColorFilter[][] g;
 
-    public r35(a45 a45Var, byte b) {
-        this.a = b;
-        this.b = a45Var;
+    static {
+        Paint paint = new Paint(1);
+        a = paint;
+        Paint paint2 = new Paint(1);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, 16777215, -1, tileMode);
+        b = linearGradient;
+        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{-637534209, 872415231, 234881023, 654311423}, new float[]{0.0f, 0.4f, 0.75f, 1.0f}, tileMode);
+        c = new Matrix();
+        d = new RectF();
+        paint.setShader(linearGradient);
+        paint2.setShader(linearGradient2);
+        paint2.setStyle(Paint.Style.STROKE);
+        e = -16733772;
+        f = -14774554;
+        g = (ColorFilter[][]) Array.newInstance(ColorFilter.class, 2, 49);
     }
 
-    @Override
-    public final void a(Object obj) {
-        osb osbVar;
-        byte b = this.a;
-        a45 a45Var = this.b;
-        switch (b) {
-            case 0:
-                osb osbVar2 = (osb) obj;
-                ?? tLMethod = new TLMethod();
-                tLMethod.birthday = osbVar2;
-                l2d c2 = mk7.w1(a45Var.a).c2(t9f.h(a45Var.a).e());
-                if (c2 != null) {
-                    osbVar = c2.birthday;
-                    c2.flags2 |= 32;
-                    c2.birthday = osbVar2;
-                } else {
-                    osbVar = null;
-                }
-                ConnectionsManager.getInstance(a45Var.a).sendRequest(tLMethod, new dp0(a45Var, c2, osbVar, (byte) 27), 1024);
-                mk7.w1(a45Var.a).n2();
-                mk7.w1(a45Var.a).A4(0L, "BIRTHDAY_SETUP");
-                ex7.f(a45Var.a).k(110, new Object[0]);
-                a45Var.h2.O(true);
-                return;
-            case 1:
-                ArrayList arrayList = a45Var.g2;
-                arrayList.clear();
-                arrayList.addAll((List) obj);
-                return;
-            default:
-                ((Boolean) obj).getClass();
-                a45Var.dismiss();
-                return;
+    public static void a(Canvas canvas, float f2, float f3, float f4, float f5, float f6, boolean z, float f7, float f8) {
+        float f9;
+        int f10;
+        if (f7 <= 0.01f) {
+            return;
         }
+        int round = Math.round(((((float) Math.sin(((SystemClock.uptimeMillis() / 1000.0d) * 0.9d) + 1.3d)) * 0.5f) + 0.5f) * 48.0f);
+        ColorFilter[][] colorFilterArr = g;
+        ColorFilter colorFilter = colorFilterArr[z ? 1 : 0][round];
+        if (colorFilter == null) {
+            float f11 = round / 48.0f;
+            if (z) {
+                f10 = bp3.e(en2.f(f11, -14717953, -7447553));
+            } else {
+                f10 = en2.f(f11, e, f);
+            }
+            ColorFilter[] colorFilterArr2 = colorFilterArr[z ? 1 : 0];
+            colorFilter = new PorterDuffColorFilter(f10, PorterDuff.Mode.SRC_IN);
+            colorFilterArr2[round] = colorFilter;
+        }
+        Paint paint = a;
+        paint.setColorFilter(colorFilter);
+        float f12 = f5 - f3;
+        Matrix matrix = c;
+        matrix.setScale(1.0f, 0.65f * f12);
+        matrix.postTranslate(0.0f, (f12 * 0.35f) + f3);
+        b.setLocalMatrix(matrix);
+        float f13 = f7 * 255.0f;
+        if (z) {
+            f9 = 0.26f;
+        } else {
+            f9 = 0.2f;
+        }
+        paint.setAlpha((int) (Math.min(1.0f, (f8 * 0.11f) + f9) * f13));
+        RectF rectF = d;
+        rectF.set(f2, f3, f4, f5);
+        canvas.drawRoundRect(rectF, f6, f6, paint);
     }
 }

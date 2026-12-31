@@ -1,17 +1,37 @@
 package defpackage;
-public final class vrg implements s08 {
-    public static final vrg a = new Object();
 
-    static {
-        zkg.l(mob.q(leg.class, new edg(1)));
+import java.util.Iterator;
+public final class vrg extends nog {
+    public final transient bsg h;
+    public final transient yrg n;
+
+    public vrg(bsg bsgVar, yrg yrgVar) {
+        super((byte) 0);
+        this.h = bsgVar;
+        this.n = yrgVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
+    public final int c(Object[] objArr) {
+        return this.n.c(objArr);
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (this.h.get(obj) != null) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

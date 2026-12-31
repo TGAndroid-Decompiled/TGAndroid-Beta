@@ -1,40 +1,49 @@
 package defpackage;
-public final class cc0 {
-    public final String a;
-    public final String b;
+public final class cc0 extends bp7 {
+    public final ap7 a;
+    public final zo7 b;
 
-    public cc0(String str, String str2) {
-        this.a = str;
-        if (str2 != null) {
-            this.b = str2;
-        } else {
-            i3g.j("Null version");
-            throw null;
-        }
+    public cc0(ap7 ap7Var, zo7 zo7Var) {
+        this.a = ap7Var;
+        this.b = zo7Var;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof cc0) {
-                cc0 cc0Var = (cc0) obj;
-                if (this.a.equals(cc0Var.a) && this.b.equals(cc0Var.b)) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof bp7) {
+            bp7 bp7Var = (bp7) obj;
+            ap7 ap7Var = this.a;
+            if (ap7Var != null ? ap7Var.equals(((cc0) bp7Var).a) : ((cc0) bp7Var).a == null) {
+                zo7 zo7Var = this.b;
+                cc0 cc0Var = (cc0) bp7Var;
+                if (zo7Var != null ? zo7Var.equals(cc0Var.b) : cc0Var.b == null) {
                     return true;
                 }
-                return false;
             }
-            return false;
         }
-        return true;
+        return false;
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+        int hashCode;
+        int i = 0;
+        ap7 ap7Var = this.a;
+        if (ap7Var == null) {
+            hashCode = 0;
+        } else {
+            hashCode = ap7Var.hashCode();
+        }
+        int i2 = (hashCode ^ 1000003) * 1000003;
+        zo7 zo7Var = this.b;
+        if (zo7Var != null) {
+            i = zo7Var.hashCode();
+        }
+        return i2 ^ i;
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("LibraryVersion{libraryName=");
-        sb.append(this.a);
-        sb.append(", version=");
-        return h50.k(sb, this.b, "}");
+        return "NetworkConnectionInfo{networkType=" + this.a + ", mobileSubtype=" + this.b + "}";
     }
 }

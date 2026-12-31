@@ -1,15 +1,19 @@
 package defpackage;
+public final class fs extends tm6 {
+    public final gs f;
 
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.widget.TextView;
-public abstract class fs {
-    public static StaticLayout a(CharSequence charSequence, Layout.Alignment alignment, int i, TextView textView, TextPaint textPaint) {
-        return new StaticLayout(charSequence, textPaint, i, alignment, textView.getLineSpacingMultiplier(), textView.getLineSpacingExtra(), textView.getIncludeFontPadding());
+    public fs(gs gsVar) {
+        super(gsVar, (byte) 4);
+        this.f = gsVar;
     }
 
-    public static int b(TextView textView) {
-        return textView.getMaxLines();
+    @Override
+    public final void f(int i) {
+        super/*android.widget.TextView*/.setLastBaselineToBottomHeight(i);
+    }
+
+    @Override
+    public final void h(int i) {
+        super/*android.widget.TextView*/.setFirstBaselineToTopHeight(i);
     }
 }

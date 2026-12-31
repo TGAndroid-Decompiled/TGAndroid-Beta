@@ -1,21 +1,225 @@
 package defpackage;
 
-import android.app.Activity;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class rr1 extends f24 {
-    public final yv1 P1;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class rr1 implements xw2 {
+    public final wu1 a;
 
-    public rr1(yv1 yv1Var, e eVar, Activity activity, ule uleVar, ArrayList arrayList) {
-        super(eVar, activity, uleVar, arrayList);
-        this.P1 = yv1Var;
+    public rr1(wu1 wu1Var) {
+        this.a = wu1Var;
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        yv1 yv1Var = this.P1;
-        yv1Var.getClass();
-        yv1Var.F6(false, true, 0.0f);
+    public final boolean D0() {
+        return false;
+    }
+
+    @Override
+    public final boolean H0(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final boolean I() {
+        return false;
+    }
+
+    @Override
+    public final String V0(boolean z) {
+        return null;
+    }
+
+    @Override
+    public final boolean V1(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final long a() {
+        return this.a.q6;
+    }
+
+    @Override
+    public final boolean b() {
+        return this.a.T4();
+    }
+
+    @Override
+    public final Boolean b2(TLRPC.Document document) {
+        return null;
+    }
+
+    @Override
+    public final boolean c1() {
+        return false;
+    }
+
+    @Override
+    public final boolean e() {
+        if (this.a.k4 == 1) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean e2() {
+        return true;
+    }
+
+    @Override
+    public final hgc f() {
+        return null;
+    }
+
+    @Override
+    public final wx5 f1(ViewGroup viewGroup) {
+        return null;
+    }
+
+    @Override
+    public final boolean h0() {
+        return true;
+    }
+
+    @Override
+    public final boolean j(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final boolean l() {
+        return false;
+    }
+
+    @Override
+    public final toc n() {
+        return null;
+    }
+
+    @Override
+    public final boolean p() {
+        return true;
+    }
+
+    @Override
+    public final boolean p1() {
+        return false;
+    }
+
+    @Override
+    public final boolean r() {
+        return false;
+    }
+
+    @Override
+    public final boolean v(int i) {
+        return true;
+    }
+
+    @Override
+    public final void y(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+        this.a.e0.d(document, str, obj, null, true, z, i, i2);
+    }
+
+    @Override
+    public final z77 y0() {
+        return null;
+    }
+
+    @Override
+    public final void z(q6c q6cVar, boolean z) {
+        if (q6cVar != null) {
+            wu1 wu1Var = this.a;
+            if (wu1Var.getParentActivity() != null) {
+                ?? tLObject = new TLObject();
+                tLObject.access_hash = q6cVar.access_hash;
+                tLObject.id = q6cVar.id;
+                l7b l7bVar = new l7b(wu1Var.getParentActivity(), wu1Var, tLObject, null, wu1Var.e0, wu1Var.Na);
+                boolean g8 = wu1Var.g8();
+                l7bVar.j0 = g8;
+                l7bVar.h = g8;
+                l7bVar.b2 = z;
+                wu1Var.showDialog(l7bVar);
+            }
+        }
+    }
+
+    @Override
+    public final boolean z0() {
+        return false;
+    }
+
+    @Override
+    public final void C1() {
+    }
+
+    @Override
+    public final void O1() {
+    }
+
+    @Override
+    public final void Q() {
+    }
+
+    @Override
+    public final void T() {
+    }
+
+    @Override
+    public final void C0(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void E(String str) {
+    }
+
+    @Override
+    public final void F(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void L(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void T0(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void W1(String str) {
+    }
+
+    @Override
+    public final void b1(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void g0(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void k1(bba bbaVar) {
+    }
+
+    @Override
+    public final void t0(String str) {
+    }
+
+    @Override
+    public final void J0(rzc rzcVar, String str) {
+    }
+
+    @Override
+    public final void o1(Object obj, Object obj2) {
+    }
+
+    @Override
+    public final void B1(CharSequence charSequence, String str, mw1 mw1Var) {
+    }
+
+    @Override
+    public final void o0(Object obj, Object obj2, boolean z, int i, int i2) {
     }
 }

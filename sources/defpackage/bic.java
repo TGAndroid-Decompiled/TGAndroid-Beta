@@ -2,31 +2,74 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class bic extends aic {
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class bic extends thc {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-3841);
+        int readInt32 = inputSerializedData.readInt32(z) & (-1879048193);
         this.flags = readInt32;
-        this.imported = TLObject.hasFlag(readInt32, 128);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.from_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.out = TLObject.hasFlag(readInt32, 2);
+        this.mentioned = TLObject.hasFlag(this.flags, 16);
+        this.media_unread = TLObject.hasFlag(this.flags, 32);
+        this.silent = TLObject.hasFlag(this.flags, 8192);
+        this.post = TLObject.hasFlag(this.flags, 16384);
+        this.from_scheduled = TLObject.hasFlag(this.flags, 262144);
+        this.legacy = TLObject.hasFlag(this.flags, 524288);
+        this.edit_hide = TLObject.hasFlag(this.flags, 2097152);
+        this.pinned = TLObject.hasFlag(this.flags, 16777216);
+        this.noforwards = TLObject.hasFlag(this.flags, 67108864);
+        this.invert_media = TLObject.hasFlag(this.flags, 134217728);
+        this.id = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.from_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.from_name = inputSerializedData.readString(z);
-        }
-        this.date = inputSerializedData.readInt32(z);
+        this.peer_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         if (TLObject.hasFlag(this.flags, 4)) {
-            this.channel_post = inputSerializedData.readInt32(z);
+            this.fwd_from = jfc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            this.via_bot_id = inputSerializedData.readInt64(z);
         }
         if (TLObject.hasFlag(this.flags, 8)) {
-            this.post_author = inputSerializedData.readString(z);
+            this.reply_to = ihc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.saved_from_peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.saved_from_msg_id = inputSerializedData.readInt32(z);
+        this.date = inputSerializedData.readInt32(z);
+        this.message = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 512)) {
+            this.media = mfc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
         if (TLObject.hasFlag(this.flags, 64)) {
-            this.psa_type = inputSerializedData.readString(z);
+            this.reply_markup = TLRPC.ReplyMarkup.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
+        if (TLObject.hasFlag(this.flags, 128)) {
+            this.entities = Vector.deserialize(inputSerializedData, new u27((byte) 28), z);
+        }
+        if (TLObject.hasFlag(this.flags, 1024)) {
+            this.views = inputSerializedData.readInt32(z);
+            this.forwards = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8388608)) {
+            this.replies = fhc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 32768)) {
+            this.edit_date = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 65536)) {
+            this.post_author = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 131072)) {
+            this.grouped_id = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, 1048576)) {
+            this.reactions = ygc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 4194304)) {
+            this.restriction_reason = Vector.deserialize(inputSerializedData, new une((byte) 4), z);
+        }
+        if (TLObject.hasFlag(this.flags, 33554432)) {
+            this.ttl_period = inputSerializedData.readInt32(z);
+        }
+        kvd.a(this);
     }
 }

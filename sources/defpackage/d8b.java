@@ -1,31 +1,28 @@
 package defpackage;
-public final class d8b implements Runnable {
-    public final byte a;
-    public final Runnable b;
-    public final Runnable c;
 
-    public d8b(Runnable runnable, Runnable runnable2, byte b) {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+public final class d8b implements RequestDelegate {
+    public final byte a;
+    public final long b;
+    public final t8b c;
+    public final yjf d;
+
+    public d8b(t8b t8bVar, long j, yjf yjfVar, byte b) {
         this.a = b;
-        this.b = runnable;
-        this.c = runnable2;
+        this.c = t8bVar;
+        this.b = j;
+        this.d = yjfVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        Runnable runnable2 = this.b;
-        switch (b) {
+    public final void run(TLObject tLObject, jxb jxbVar) {
+        switch (this.a) {
             case 0:
-                runnable2.run();
-                runnable.run();
+                pm.h3(new a69(this, tLObject, this.b, (l36) this.d, (byte) 11));
                 return;
             default:
-                hle.b(runnable2);
-                if (runnable != null) {
-                    nm.h3(runnable);
-                    return;
-                }
+                pm.h3(new a69(this, tLObject, this.b, this.d, (byte) 12));
                 return;
         }
     }

@@ -1,55 +1,68 @@
 package defpackage;
 
-import android.os.SystemClock;
-import android.view.animation.OvershootInterpolator;
-import org.telegram.ui.Components.s;
-public final class lx5 implements Runnable {
+import android.view.View;
+public final class lx5 implements View.OnClickListener {
     public final byte a;
-    public final s b;
+    public final wx5 b;
+    public final Runnable c;
 
-    public lx5(s sVar, byte b) {
+    public lx5(wx5 wx5Var, Runnable runnable, byte b) {
         this.a = b;
-        this.b = sVar;
+        this.b = wx5Var;
+        this.c = runnable;
     }
 
     @Override
-    public final void run() {
+    public final void onClick(View view) {
         byte b = this.a;
-        s sVar = this.b;
+        Runnable runnable = this.c;
+        wx5 wx5Var = this.b;
         switch (b) {
             case 0:
-                vx5 vx5Var = sVar.y;
-                if (sVar.p0 && sVar.getVisibility() == 0 && !sVar.R(true)) {
-                    vx5Var.setAlpha(1.0f);
-                    vx5Var.setScaleX(1.0f);
-                    vx5Var.setScaleY(1.0f);
-                    sVar.L.setAlpha(1.0f);
+                runnable.run();
+                if (wx5Var.Q) {
+                    wx5Var.v();
                     return;
                 }
                 return;
             case 1:
-                hz9 hz9Var = sVar.b0;
-                if (hz9Var != null && hz9Var.a == 3) {
-                    long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
-                    long j = sVar.L0;
-                    if (j == 0 || elapsedRealtimeNanos - j >= 70000000) {
-                        sVar.d0();
-                        return;
-                    }
+                wx5Var.v();
+                runnable.run();
+                return;
+            case 2:
+                if (runnable != null) {
+                    int i = -wx5Var.R;
+                    wx5Var.R = i;
+                    pm.F3(i, view, null);
+                    dy0.APP_ERROR.a();
+                    runnable.run();
                     return;
                 }
                 return;
-            case 2:
-                OvershootInterpolator overshootInterpolator = s.T2;
-                sVar.b0();
-                return;
             case 3:
-                OvershootInterpolator overshootInterpolator2 = s.T2;
-                sVar.r();
+                if (runnable != null) {
+                    runnable.run();
+                }
+                if (wx5Var.Q) {
+                    wx5Var.v();
+                    return;
+                }
+                return;
+            case 4:
+                runnable.run();
+                if (wx5Var.Q) {
+                    wx5Var.v();
+                    return;
+                }
                 return;
             default:
-                OvershootInterpolator overshootInterpolator3 = s.T2;
-                sVar.E();
+                if (runnable != null) {
+                    runnable.run();
+                }
+                if (wx5Var.Q) {
+                    wx5Var.v();
+                    return;
+                }
                 return;
         }
     }

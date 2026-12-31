@@ -1,28 +1,30 @@
 package defpackage;
 
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnum;
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-public enum gsb implements TLEnum {
-    attachMenuPeerTypeBotPM(-1020528102),
-    attachMenuPeerTypeBroadcast(2080104188),
-    attachMenuPeerTypeChat(84480319),
-    attachMenuPeerTypePM(-247016673),
-    attachMenuPeerTypeSameBotPM(2104224014);
-    
-    private final int constructor;
-
-    gsb(int i) {
-        this.constructor = i;
-    }
-
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class gsb extends dsb {
     @Override
-    public final boolean is(TLObject tLObject) {
-        return mob.d(this, tLObject);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(this.constructor);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z) & (-15361);
+        this.flags = readInt32;
+        this.channel = TLObject.hasFlag(readInt32, 1);
+        this.broadcast = TLObject.hasFlag(this.flags, 2);
+        this.isPublic = TLObject.hasFlag(this.flags, 4);
+        this.megagroup = TLObject.hasFlag(this.flags, 8);
+        this.request_needed = TLObject.hasFlag(this.flags, 64);
+        this.verified = TLObject.hasFlag(this.flags, 128);
+        this.scam = TLObject.hasFlag(this.flags, 256);
+        this.fake = TLObject.hasFlag(this.flags, 512);
+        this.title = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.about = inputSerializedData.readString(z);
+        }
+        this.photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.participants_count = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.participants = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
+        }
     }
 }

@@ -1,51 +1,30 @@
 package defpackage;
 
-import java.util.regex.Pattern;
-public final class uo5 extends x1 {
-    public static final Pattern[][] e = {new Pattern[]{null, null}, new Pattern[]{Pattern.compile("^<(?:script|pre|style)(?:\\s|>|$)", 2), Pattern.compile("</(?:script|pre|style)>", 2)}, new Pattern[]{Pattern.compile("^<!--"), Pattern.compile("-->")}, new Pattern[]{Pattern.compile("^<[?]"), Pattern.compile("\\?>")}, new Pattern[]{Pattern.compile("^<![A-Z]"), Pattern.compile(">")}, new Pattern[]{Pattern.compile("^<!\\[CDATA\\["), Pattern.compile("\\]\\]>")}, new Pattern[]{Pattern.compile("^</?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|section|source|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?:\\s|[/]?[>]|$)", 2), null}, new Pattern[]{Pattern.compile("^(?:<[A-Za-z][A-Za-z0-9-]*(?:\\s+[a-zA-Z_:][a-zA-Z0-9:._-]*(?:\\s*=\\s*(?:[^\"'=<>`\\x00-\\x20]+|'[^']*'|\"[^\"]*\"))?)*\\s*/?>|</[A-Za-z][A-Za-z0-9-]*\\s*[>])\\s*$", 2), null}};
-    public final Pattern b;
-    public final to5 a = new rq6();
-    public boolean c = false;
-    public ne d = new ne((byte) 1);
+import android.os.IInterface;
+public interface uo5 extends IInterface {
+    void B(int i, byte[] bArr);
 
-    public uo5(Pattern pattern) {
-        this.b = pattern;
-    }
+    void E(int i, int i2, byte[] bArr);
 
-    @Override
-    public final void a(CharSequence charSequence) {
-        ne neVar = this.d;
-        StringBuilder sb = (StringBuilder) neVar.c;
-        if (neVar.b != 0) {
-            sb.append('\n');
-        }
-        sb.append(charSequence);
-        neVar.b++;
-        Pattern pattern = this.b;
-        if (pattern != null && pattern.matcher(charSequence).find()) {
-            this.c = true;
-        }
-    }
+    void I(byte[] bArr);
 
-    @Override
-    public final void d() {
-        this.a.g = ((StringBuilder) this.d.c).toString();
-        this.d = null;
-    }
+    void J(int i, float f);
 
-    @Override
-    public final im0 e() {
-        return this.a;
-    }
+    void O(int i);
 
-    @Override
-    public final lm2 h(ct3 ct3Var) {
-        if (!this.c) {
-            if (ct3Var.h && this.b == null) {
-                return null;
-            }
-            return lm2.a(ct3Var.b);
-        }
-        return null;
-    }
+    void m(int i, int i2, int i3, byte[] bArr);
+
+    byte[] n(int i, int i2, int i3, int i4, int i5);
+
+    void o(int i);
+
+    void p(byte[] bArr, byte[] bArr2, double d, int i, int i2, float f, float f2, int i3, int i4);
+
+    float[] q(int i, byte[] bArr, float f, int i2, boolean z, byte[] bArr2);
+
+    void w(byte[] bArr);
+
+    float y(int i, byte[] bArr);
+
+    void z(int i, int i2, int i3, int[] iArr);
 }

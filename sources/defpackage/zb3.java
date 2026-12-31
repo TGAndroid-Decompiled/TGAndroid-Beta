@@ -1,16 +1,11 @@
 package defpackage;
-public abstract class zb3 extends p21 {
-    public boolean shouldBeSkipped;
-    public int skippedOutputBufferCount;
-    public long timeUs;
 
-    @Override
-    public void clear() {
-        super.clear();
-        this.timeUs = 0L;
-        this.skippedOutputBufferCount = 0;
-        this.shouldBeSkipped = false;
+import android.media.MediaCodecInfo;
+public final class zb3 extends uh2 {
+    public final dmf r;
+
+    public zb3(MediaCodecInfo mediaCodecInfo, qq4 qq4Var, dmf dmfVar) {
+        super(mediaCodecInfo, qq4Var, false, (byte) 26);
+        this.r = dmfVar;
     }
-
-    public abstract void release();
 }

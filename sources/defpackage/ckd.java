@@ -1,27 +1,25 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class ckd extends TLObject {
-    public ytc reactions_by_emotion_graph;
-    public ytc views_graph;
+import org.telegram.tgnet.Vector;
+public final class ckd extends akd {
+    public ArrayList<Integer> colors;
 
     @Override
     public final String getName() {
-        return "stats.storyStats";
+        return "help.peerColorSet";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.views_graph = ytc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.reactions_by_emotion_graph = ytc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.colors = Vector.deserializeInt(inputSerializedData, z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1355613820);
-        this.views_graph.serializeToStream(outputSerializedData);
-        this.reactions_by_emotion_graph.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(639736408);
+        Vector.serializeInt(outputSerializedData, this.colors);
     }
 }

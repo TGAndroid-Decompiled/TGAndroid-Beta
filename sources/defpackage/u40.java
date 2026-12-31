@@ -1,59 +1,56 @@
 package defpackage;
 
-import java.io.File;
-import java.util.Set;
-import org.telegram.messenger.MediaController;
-public final class u40 implements Runnable {
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.ThreadFactory;
+import org.telegram.ui.Dictation.DictationLid;
+import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.utils.twidget.WidgetEngineService;
+public final class u40 implements ThreadFactory {
     public final byte a;
-    public final c57 b;
-    public final long c;
-    public final mv6 d;
-    public final File e;
 
-    public u40(c57 c57Var, long j, mv6 mv6Var, File file, byte b) {
+    public u40(byte b) {
         this.a = b;
-        this.b = c57Var;
-        this.c = j;
-        this.d = mv6Var;
-        this.e = file;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        File file = this.e;
-        mv6 mv6Var = this.d;
-        long j = this.c;
-        c57 c57Var = this.b;
-        switch (b) {
+    public final Thread newThread(Runnable runnable) {
+        Thread lambda$new$0;
+        switch (this.a) {
             case 0:
-                if (((v40) c57Var.c).e.remove(Long.valueOf(j))) {
-                    Set set = v80.a;
-                    String absolutePath = file.getAbsolutePath();
-                    if (absolutePath != null) {
-                        v80.a.remove(absolutePath);
-                    }
-                    MediaController mediaController = mv6Var.a;
-                    if (file.equals(mediaController.k1)) {
-                        mediaController.k1 = null;
-                        return;
-                    }
-                    return;
-                }
-                return;
+                return new Thread(runnable, "AudioRecorderFiles");
+            case 1:
+                return new Thread(runnable, "AudioRecorderOutput");
+            case 2:
+                ExecutorService executorService = DictationLid.a;
+                return new Thread(runnable, "DictationLid");
+            case 3:
+                return new Thread(runnable, "GramWalletStorage");
+            case 4:
+                return new Thread(runnable, "LocalTranslateDownload");
+            case 5:
+                Thread thread = new Thread(runnable, "PrismaHighlight");
+                thread.setDaemon(true);
+                return thread;
+            case 6:
+                return new Thread(runnable, "Lottie-" + a79.R0.getAndIncrement());
+            case 7:
+                return new Thread(runnable, "LottieLow-" + a79.S0.getAndIncrement());
+            case 8:
+                return new Thread(runnable, "RoundVideoFiles");
+            case 9:
+                return new Thread(runnable, "RoundVideoOutput");
+            case 10:
+                lambda$new$0 = WalletEngine2.lambda$new$0(runnable);
+                return lambda$new$0;
+            case 11:
+                String str = WidgetEngineService.b;
+                Thread thread2 = new Thread(runnable, "widget-engine-destroy");
+                thread2.setDaemon(true);
+                return thread2;
             default:
-                v40 v40Var = (v40) c57Var.c;
-                if (!v40Var.i) {
-                    v40Var.e.add(Long.valueOf(j));
-                    Set set2 = v80.a;
-                    String absolutePath2 = file.getAbsolutePath();
-                    if (absolutePath2 != null) {
-                        v80.a.add(absolutePath2);
-                    }
-                    mv6Var.a.k1 = file;
-                    return;
-                }
-                return;
+                Thread thread3 = new Thread(runnable, "widget-sandbox-io");
+                thread3.setDaemon(true);
+                return thread3;
         }
     }
 }

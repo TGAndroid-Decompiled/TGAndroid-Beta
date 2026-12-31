@@ -1,17 +1,4 @@
 package defpackage;
-public final class txg implements s08 {
-    public static final txg a = new Object();
-
-    static {
-        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public abstract class txg {
+    public static final sa4[] a = {new sa4("app_client", 4), new sa4("carrier_auth", 1), new sa4("wear3_oem_companion", 1), new sa4("wear_consent", 2), new sa4("wear_consent_recordoptin", 1), new sa4("wear_consent_supervised", 1), new sa4("wear_fast_pair_account_key_sync", 1), new sa4("wear_get_related_configs", 1), new sa4("wear_get_node_id", 1), new sa4("wear_retry_connection", 1), new sa4("wear_set_cloud_sync_setting_by_node", 1), new sa4("wear_update_config", 1), new sa4("wear_update_connection_retry_strategy", 1), new sa4("wearable_services", 1)};
 }

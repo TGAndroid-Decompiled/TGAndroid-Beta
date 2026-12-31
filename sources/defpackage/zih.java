@@ -1,24 +1,17 @@
 package defpackage;
+public final class zih implements lw7 {
+    public static final zih a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class zih extends c4 {
-    public static final Parcelable.Creator<zih> CREATOR = new o4h((byte) 27);
-    public final int a;
-    public final int b;
-
-    public zih(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    static {
+        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        n0i.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        n0i.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

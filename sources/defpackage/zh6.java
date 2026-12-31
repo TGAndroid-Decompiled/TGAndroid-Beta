@@ -1,45 +1,61 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-public final class zh6 implements bma {
-    public final Bundle a;
+import android.content.LocusId;
+import android.os.Build;
+import android.text.TextUtils;
+public final class zh6 {
+    public final String a;
+    public final LocusId b;
 
-    public zh6(Context context) {
-        context.getClass();
-        Bundle bundle = context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData;
-        this.a = bundle == null ? Bundle.EMPTY : bundle;
-    }
-
-    @Override
-    public final Object a(wy2 wy2Var) {
-        return a8f.a;
-    }
-
-    @Override
-    public final Boolean b() {
-        Bundle bundle = this.a;
-        if (bundle.containsKey("firebase_sessions_enabled")) {
-            return Boolean.valueOf(bundle.getBoolean("firebase_sessions_enabled"));
+    public zh6(String str) {
+        if (!TextUtils.isEmpty(str)) {
+            this.a = str;
+            if (Build.VERSION.SDK_INT >= 29) {
+                this.b = re.c(str);
+                return;
+            } else {
+                this.b = null;
+                return;
+            }
         }
-        return null;
+        qf6.j("id cannot be empty");
+        throw null;
     }
 
-    @Override
-    public final rv3 c() {
-        Bundle bundle = this.a;
-        if (bundle.containsKey("firebase_sessions_sessions_restart_timeout")) {
-            return new rv3(imh.c(bundle.getInt("firebase_sessions_sessions_restart_timeout"), vv3.SECONDS));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return null;
+        if (obj == null || zh6.class != obj.getClass()) {
+            return false;
+        }
+        String str = ((zh6) obj).a;
+        String str2 = this.a;
+        if (str2 == null) {
+            if (str == null) {
+                return true;
+            }
+            return false;
+        }
+        return str2.equals(str);
     }
 
-    @Override
-    public final Double d() {
-        Bundle bundle = this.a;
-        if (bundle.containsKey("firebase_sessions_sampling_rate")) {
-            return Double.valueOf(bundle.getDouble("firebase_sessions_sampling_rate"));
+    public final int hashCode() {
+        int hashCode;
+        String str = this.a;
+        if (str == null) {
+            hashCode = 0;
+        } else {
+            hashCode = str.hashCode();
         }
-        return null;
+        return 31 + hashCode;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("LocusIdCompat[");
+        int length = this.a.length();
+        sb.append(length + "_chars");
+        sb.append("]");
+        return sb.toString();
     }
 }

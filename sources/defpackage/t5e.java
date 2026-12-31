@@ -1,39 +1,43 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class t5e extends TLMethod {
-    public NativeByteBuffer data;
-    public a6c peer;
-    public long random_id;
+    private int flags;
+    public int id;
+    public h4c peer;
+    public w7c receiver_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ogd.a(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final void freeResources() {
-        NativeByteBuffer nativeByteBuffer;
-        if (!this.disableFree && (nativeByteBuffer = this.data) != null) {
-            nativeByteBuffer.reuse();
-            this.data = null;
-        }
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "messages.sendEncryptedService";
+        return "ephemeral.deleteMessage";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(852769188);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.random_id);
-        outputSerializedData.writeByteBuffer(this.data);
+        boolean z;
+        outputSerializedData.writeInt32(-1829312617);
+        int i = this.flags;
+        if (this.peer != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.peer.serializeToStream(outputSerializedData);
+        }
+        this.receiver_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.id);
     }
 }

@@ -1,18 +1,8 @@
 package defpackage;
-
-import android.content.Context;
-import android.widget.TextView;
-public final class e6 extends TextView implements hi3 {
-    public final f6 a;
-
-    public e6(f6 f6Var, Context context) {
-        super(context);
-        this.a = f6Var;
+public abstract class e6 {
+    public boolean a() {
+        return true;
     }
 
-    @Override
-    public final void a() {
-        nm.F2(this);
-        this.a.b.J(this);
-    }
+    public abstract void b(int i);
 }

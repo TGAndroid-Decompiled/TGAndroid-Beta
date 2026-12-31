@@ -1,16 +1,29 @@
 package defpackage;
-public abstract class st7 {
-    public static final rt7 a;
-    public static final rt7 b;
 
-    static {
-        x69 x69Var = x69.c;
-        rt7 rt7Var = null;
-        try {
-            rt7Var = (rt7) Class.forName("androidx.datastore.preferences.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+import android.os.Bundle;
+public abstract class st7 {
+    public jt7 a;
+    public CharSequence b;
+    public CharSequence c;
+    public boolean d = false;
+
+    public void a(Bundle bundle) {
+        if (this.d) {
+            bundle.putCharSequence("android.summaryText", this.c);
         }
-        a = rt7Var;
-        b = new Object();
+        CharSequence charSequence = this.b;
+        if (charSequence != null) {
+            bundle.putCharSequence("android.title.big", charSequence);
+        }
+        String c = c();
+        if (c != null) {
+            bundle.putString("androidx.core.app.extra.COMPAT_TEMPLATE", c);
+        }
+    }
+
+    public abstract void b(w41 w41Var);
+
+    public String c() {
+        return null;
     }
 }

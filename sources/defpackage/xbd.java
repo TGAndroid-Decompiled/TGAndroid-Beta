@@ -1,26 +1,53 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public abstract class xbd extends TLObject {
-    public static xbd a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != 639736408) {
-            if (i != 1987928555) {
-                tLObject = null;
-            } else {
-                ?? tLObject2 = new TLObject();
-                tLObject2.palette_colors = new ArrayList<>();
-                tLObject2.bg_colors = new ArrayList<>();
-                tLObject2.story_colors = new ArrayList<>();
-                tLObject = tLObject2;
-            }
-        } else {
-            ?? tLObject3 = new TLObject();
-            tLObject3.colors = new ArrayList<>();
-            tLObject = tLObject3;
+public final class xbd extends pbd {
+    public String counterparty_address;
+    private int flags;
+    public String offer_address;
+    public long price;
+    public long refund_amount;
+
+    @Override
+    public final String getName() {
+        return "walletOnchainGiftActionOfferExpire";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.offer_address = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.counterparty_address = inputSerializedData.readString(z);
         }
-        return (xbd) TLObject.TLdeserialize("help.PeerColorSet", tLObject, inputSerializedData, i, z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.price = inputSerializedData.readInt64(z);
+        }
+        this.refund_amount = inputSerializedData.readInt64(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-628781360);
+        int i = this.flags;
+        if (this.counterparty_address != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.offer_address);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.counterparty_address);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt64(this.price);
+        }
+        outputSerializedData.writeInt64(this.refund_amount);
     }
 }

@@ -1,39 +1,32 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class q1e extends TLMethod {
-    public int add_offset;
-    public long hash;
-    public int limit;
-    public int max_id;
-    public int min_id;
-    public int offset_date;
-    public int offset_id;
-    public g8c peer;
+    public w7c bot;
+    public String lang_code;
+    public ArrayList<v2c> order;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ifd.TLdeserialize(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "messages.getHistory";
+        return "bots.reorderPreviewMedias";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1143203525);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.offset_id);
-        outputSerializedData.writeInt32(this.offset_date);
-        outputSerializedData.writeInt32(this.add_offset);
-        outputSerializedData.writeInt32(this.limit);
-        outputSerializedData.writeInt32(this.max_id);
-        outputSerializedData.writeInt32(this.min_id);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(-1238895702);
+        this.bot.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.lang_code);
+        Vector.serialize(outputSerializedData, this.order);
     }
 }

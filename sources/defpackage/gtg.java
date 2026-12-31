@@ -1,39 +1,54 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.Messenger;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class gtg implements Parcelable {
-    public static final Parcelable.Creator<gtg> CREATOR = new mfg((byte) 17);
-    public final Messenger a;
+import java.util.Iterator;
+import java.util.Map;
+public final class gtg extends rqg {
+    public final transient xkg h;
+    public final transient Object[] n;
+    public final transient boolean r;
 
-    public gtg(IBinder iBinder) {
-        this.a = new Messenger(iBinder);
+    public gtg(xkg xkgVar, Object[] objArr) {
+        super((byte) 1);
+        this.h = xkgVar;
+        this.n = objArr;
+        this.r = true;
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
+    public final int c(Object[] objArr) {
+        dqg dqgVar = this.f;
+        if (dqgVar == null) {
+            dqgVar = new btg(this);
+            this.f = dqgVar;
+        }
+        return dqgVar.c(objArr);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != null) {
-            try {
-                return this.a.getBinder().equals(((gtg) obj).a.getBinder());
-            } catch (ClassCastException unused) {
-                return false;
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
             }
         }
         return false;
     }
 
-    public final int hashCode() {
-        return this.a.getBinder().hashCode();
+    @Override
+    public final Iterator iterator() {
+        dqg dqgVar = this.f;
+        if (dqgVar == null) {
+            dqgVar = new btg(this);
+            this.f = dqgVar;
+        }
+        return dqgVar.listIterator(0);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeStrongBinder(this.a.getBinder());
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

@@ -1,35 +1,17 @@
 package defpackage;
-public final class hvg extends a8h {
-    private static final hvg zzb;
-    private int zzd;
-    private lwg zze;
-    private lwg zzf;
-    private int zzg;
+public final class hvg implements lw7 {
+    public static final hvg a = new Object();
 
     static {
-        ?? a8hVar = new a8h();
-        zzb = a8hVar;
-        a8h.k(hvg.class, a8hVar);
+        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)), 3)));
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new c6h(zzb);
-                }
-                return new a8h();
-            }
-            return new qgh(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", "zzf", "zzg", wwg.b});
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

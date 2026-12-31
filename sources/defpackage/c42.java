@@ -1,32 +1,75 @@
 package defpackage;
-public final class c42 implements h42 {
-    public final byte a;
-    public final k2d b;
 
-    public c42(k2d k2dVar, byte b) {
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class c42 implements Runnable {
+    public final byte a;
+    public final j42 b;
+
+    public c42(j42 j42Var, byte b) {
         this.a = b;
-        this.b = k2dVar;
+        this.b = j42Var;
     }
 
     @Override
-    public final String run() {
-        kh8 g;
-        StringBuilder sb;
-        String str;
+    public final void run() {
         byte b = this.a;
-        k2d k2dVar = this.b;
+        j42 j42Var = this.b;
         switch (b) {
             case 0:
-                g = kh8.g();
-                sb = new StringBuilder("+");
-                str = k2dVar.phone;
-                break;
+                if (j42Var.Z0 && !j42Var.c0) {
+                    j42Var.p0();
+                    if (j42Var.a1) {
+                        j42Var.q0();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                if (!j42Var.E0) {
+                    j42Var.D0.setVisibility(4);
+                    return;
+                }
+                return;
+            case 2:
+                j42Var.n0();
+                return;
+            case 3:
+                EditTextBoldCursor editTextBoldCursor = j42Var.k0;
+                s12 s12Var = j42Var.d;
+                if (!j42Var.c0 && !j42Var.b1 && !s12Var.Q && j42Var.Z0 && j42Var.h1 == null && editTextBoldCursor.hasFocus() && j42Var.isShown()) {
+                    s12Var.v(editTextBoldCursor);
+                    return;
+                }
+                return;
+            case 4:
+                if (!j42Var.c0 && j42Var.Z0 && j42Var.isShown()) {
+                    j42Var.q0();
+                    return;
+                }
+                return;
+            case 5:
+                if (!j42Var.c0) {
+                    float f = j42Var.B0;
+                    if (f < 1.0f && j42Var.A0 == null) {
+                        ata ataVar = new ata(new dn4(f));
+                        j42Var.A0 = ataVar;
+                        bta btaVar = new bta(1.0f);
+                        btaVar.a(0.55f);
+                        btaVar.b(65.0f);
+                        ataVar.m = btaVar;
+                        j42Var.A0.f(0.001f);
+                        j42Var.A0.b(new e30(j42Var, (byte) 3));
+                        j42Var.A0.a(new nx0(j42Var, (byte) 5));
+                        j42Var.A0.h();
+                        return;
+                    }
+                    return;
+                }
+                return;
             default:
-                g = kh8.g();
-                sb = new StringBuilder("+");
-                str = k2dVar.phone;
-                break;
+                j42Var.k1 = false;
+                return;
         }
-        return mob.l(sb, str, g);
     }
 }

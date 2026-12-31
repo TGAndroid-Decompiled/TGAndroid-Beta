@@ -1,104 +1,41 @@
 package defpackage;
+public final class lof implements Runnable {
+    public final byte a = 0;
+    public final xc9 b;
+    public final long c;
+    public final int d;
 
-import org.telegram.ui.Dictation.DictationAsr;
-public final class lof implements ubf {
-    public final byte a;
-    public final sof b;
-    public final String[] c;
-
-    public lof(sof sofVar, String[] strArr, byte b) {
-        this.a = b;
-        this.b = sofVar;
-        this.c = strArr;
+    public lof(xc9 xc9Var, int i, long j) {
+        this.b = xc9Var;
+        this.d = i;
+        this.c = j;
     }
 
     @Override
-    public final void a(Object obj) {
-        rr3 rr3Var;
-        boolean z;
-        rr3 rr3Var2;
-        vof vofVar;
+    public final void run() {
         byte b = this.a;
-        boolean z2 = true;
-        String[] strArr = this.c;
-        sof sofVar = this.b;
-        Integer num = (Integer) obj;
+        int i = this.d;
+        long j = this.c;
+        xc9 xc9Var = this.b;
         switch (b) {
             case 0:
-                if (num.intValue() == 0) {
-                    DictationAsr.D0(true);
-                    return;
-                }
-                String str = strArr[num.intValue() - 1];
-                yp3 j0 = DictationAsr.j0(str);
-                if (j0 == null || DictationAsr.N(j0)) {
-                    z2 = false;
-                }
-                DictationAsr.C0(str);
-                DictationAsr.E(j0, str);
-                if (z2 && sofVar.c == 2 && sofVar.e0 == null && sofVar.m0 == null) {
-                    sofVar.T.clear();
-                    sofVar.p();
-                }
-                String M = nq3.M(str);
-                sofVar.t0 = M;
-                iof iofVar = sofVar.R;
-                if (iofVar != null) {
-                    iofVar.setLanguage(M);
-                }
-                if (sofVar.c == 2 && (rr3Var = sofVar.f) != null) {
-                    rr3Var.m(str);
-                }
-                sofVar.v();
+                String str = pjf.a;
+                ua3 ua3Var = ((y74) ((nof) xc9Var.c)).a.s;
+                cl R = ua3Var.R((k37) ua3Var.d.e);
+                ua3Var.V(R, 1018, new qa3(R, i, j));
                 return;
             default:
-                sofVar.getClass();
-                if (num.intValue() == 0) {
-                    DictationAsr.D0(true);
-                    return;
-                }
-                String str2 = strArr[num.intValue() - 1];
-                yp3 j02 = DictationAsr.j0(str2);
-                if (j02 != null && !DictationAsr.N(j02)) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                DictationAsr.C0(str2);
-                DictationAsr.E(j02, str2);
-                if (z && sofVar.c == 2 && (vofVar = sofVar.h) != null) {
-                    sofVar.n = "";
-                    if (vofVar.V1) {
-                        vofVar.D1 = null;
-                    }
-                    vofVar.q0 = "";
-                    vofVar.E1 = -1;
-                    vofVar.r0 = null;
-                    vofVar.u0.clear();
-                    vofVar.a1 = true;
-                    vofVar.J0 = 0.0f;
-                    vofVar.I0 = 0.0f;
-                    vofVar.K0 = 0.0f;
-                    vofVar.L0 = 0.0f;
-                    vofVar.N0 = -1.0f;
-                    vofVar.M0 = -1.0f;
-                    vofVar.P0 = -1.0f;
-                    vofVar.R0 = false;
-                    vofVar.Y0 = 0L;
-                    vofVar.Z0 = 0.0f;
-                    vofVar.G0 = true;
-                    vofVar.f1 = true;
-                    vofVar.invalidate();
-                }
-                vof vofVar2 = sofVar.h;
-                if (vofVar2 != null) {
-                    vofVar2.setLanguage(nq3.M(str2));
-                }
-                if (sofVar.c == 2 && (rr3Var2 = sofVar.f) != null) {
-                    rr3Var2.m(str2);
-                }
-                sofVar.v();
+                String str2 = pjf.a;
+                ua3 ua3Var2 = ((y74) ((nof) xc9Var.c)).a.s;
+                cl R2 = ua3Var2.R((k37) ua3Var2.d.e);
+                ua3Var2.V(R2, 1021, new qa3(R2, j, i));
                 return;
         }
+    }
+
+    public lof(xc9 xc9Var, long j, int i) {
+        this.b = xc9Var;
+        this.c = j;
+        this.d = i;
     }
 }

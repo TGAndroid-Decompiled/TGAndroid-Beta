@@ -1,42 +1,20 @@
 package defpackage;
+public enum x54 {
+    L(1),
+    M(0),
+    Q(3),
+    H(2);
+    
+    public static final x54[] e;
+    public final byte a;
 
-import android.app.Activity;
-import android.app.Application;
-import android.os.Bundle;
-public abstract class x54 implements Application.ActivityLifecycleCallbacks {
-    @Override
-    public void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
+    static {
+        x54 x54Var;
+        x54 x54Var2 = L;
+        e = new x54[]{M, x54Var2, H, x54Var};
     }
 
-    @Override
-    public void onActivityDestroyed(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override
-    public void onActivityPaused(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override
-    public void onActivityResumed(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override
-    public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
-        activity.getClass();
-        bundle.getClass();
-    }
-
-    @Override
-    public void onActivityStarted(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override
-    public void onActivityStopped(Activity activity) {
-        activity.getClass();
+    x54(int i) {
+        this.a = i;
     }
 }

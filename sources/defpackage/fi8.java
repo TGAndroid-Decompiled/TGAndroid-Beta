@@ -1,36 +1,73 @@
 package defpackage;
 
-import android.graphics.Path;
-import android.graphics.RectF;
-public class fi8 extends Path {
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.widget.ImageView;
+import org.telegram.ui.PhotoViewer;
+public final class fi8 extends ImageView {
+    public static final int r = 0;
     public int a;
-    public int b;
-    public int c;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public bof e;
+    public final t43 f;
+    public ValueAnimator h;
+    public final PhotoViewer n;
 
-    public final void a(int i, int i2, int i3) {
-        if (this.a == i && this.b == i2 && this.c == i3) {
+    public fi8(Context context, PhotoViewer photoViewer) {
+        super(context);
+        this.n = photoViewer;
+        this.a = 0;
+        this.b = false;
+        this.c = false;
+        this.d = false;
+        this.f = t43.i;
+        setAlpha(0.0f);
+    }
+
+    public final void a() {
+        PhotoViewer photoViewer = this.n;
+        bof bofVar = photoViewer.J2;
+        if (bofVar != null && bofVar.U() != -9223372036854775807L) {
+            long max = Math.max(0L, photoViewer.J2.U() - photoViewer.J2.S());
+            float max2 = 1.0f - Math.max(Math.min(((float) max) / 250.0f, 1.0f), 0.0f);
+            if (max2 <= 0.0f) {
+                ValueAnimator valueAnimator = this.h;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    this.h = null;
+                }
+                setAlpha(0.0f);
+                return;
+            }
+            boolean c0 = photoViewer.J2.c0();
+            ValueAnimator valueAnimator2 = this.h;
+            if (c0) {
+                if (valueAnimator2 == null) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(max2, 1.0f);
+                    this.h = ofFloat;
+                    ofFloat.addUpdateListener(new c76(this, (byte) 21));
+                    this.h.setDuration(max);
+                    this.h.setInterpolator(this.f);
+                    this.h.start();
+                    setAlpha(max2);
+                    return;
+                }
+                return;
+            }
+            if (valueAnimator2 != null) {
+                valueAnimator2.cancel();
+                this.h = null;
+            }
+            setAlpha(max2);
             return;
         }
-        rewind();
-        RectF rectF = nm.P;
-        float f = i - i3;
-        float f2 = i2 + i3;
-        rectF.set(f, i2 - i3, i + i3, f2);
-        arcTo(rectF, -180.0f, 270.0f, false);
-        float f3 = i3 / 81.0f;
-        float f4 = i;
-        float f5 = f2 - (3.0f * f3);
-        cubicTo(f4 - (13.0f * f3), f2, f4 - (25.0f * f3), f5, f4 - (36.0f * f3), f2 - (8.42f * f3));
-        float f6 = f2 - f3;
-        cubicTo(f4 - (52.0f * f3), f6, f4 - (56.5f * f3), f6, f4 - (78.02f * f3), f6);
-        cubicTo(f4 - (80.0f * f3), f6, f4 - (81.0f * f3), f5, f4 - (79.52f * f3), f2 - (4.5f * f3));
-        float f7 = f4 - (63.73f * f3);
-        cubicTo(f4 - (78.0f * f3), f2 - (6.0f * f3), f7, f2 - (15.0f * f3), f7, f2 - (31.0f * f3));
-        float f8 = i2;
-        cubicTo(f4 - (74.5f * f3), f2 - (44.75f * f3), f, (f3 * 18.87f) + f8, f, f8);
-        close();
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+        ValueAnimator valueAnimator3 = this.h;
+        if (valueAnimator3 != null) {
+            valueAnimator3.cancel();
+            this.h = null;
+        }
+        setAlpha(0.0f);
     }
 }

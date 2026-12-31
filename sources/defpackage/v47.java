@@ -1,11 +1,15 @@
 package defpackage;
+public final class v47 extends sq {
+    public final d57 h;
 
-import android.content.Context;
-import android.media.session.MediaSession;
-import android.os.Bundle;
-public class v47 extends t47 {
+    public v47(d57 d57Var, bn3 bn3Var) {
+        super(bn3Var);
+        this.h = d57Var;
+    }
+
     @Override
-    public MediaSession a(Context context, String str, Bundle bundle) {
-        return aw1.f(context, str, bundle);
+    public final void r() {
+        super.r();
+        this.h.D0 = null;
     }
 }

@@ -1,17 +1,6 @@
 package defpackage;
-public final class pvh implements s08 {
-    public static final pvh a = new Object();
-
-    static {
-        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 4)), 5)), 6)));
-    }
-
+public final class pvh extends sig {
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void U() {
     }
 }

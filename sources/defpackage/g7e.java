@@ -1,42 +1,31 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 public final class g7e extends TLMethod {
-    private int flags;
-    public TLRPC.Reaction reaction;
-    public String title;
+    public ArrayList<String> keys = new ArrayList<>();
+    public String lang_code;
+    public String lang_pack;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+        return Vector.TLDeserialize(inputSerializedData, i, z, new nkb((byte) 24));
     }
 
     @Override
     public final String getName() {
-        return "messages.updateSavedReactionTag";
+        return "langpack.getStrings";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(1613331948);
-        int i = this.flags;
-        if (this.title != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.reaction.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.title);
-        }
+        outputSerializedData.writeInt32(-269862909);
+        outputSerializedData.writeString(this.lang_pack);
+        outputSerializedData.writeString(this.lang_code);
+        Vector.serializeString(outputSerializedData, this.keys);
     }
 }

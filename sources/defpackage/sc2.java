@@ -1,73 +1,87 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.ui.Components.RadialProgressView;
-public final class sc2 extends FrameLayout implements rle {
-    public final p8a a;
-    public final RadialProgressView b;
-    public final ule c;
-    public final xia d;
-    public float e;
-    public int f;
+import org.telegram.tgnet.TLRPC;
+public final class sc2 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
 
-    public sc2(Context context, ule uleVar) {
-        super(context);
-        int i;
-        this.c = uleVar;
-        this.d = new xia(uleVar);
-        p8a p8aVar = new p8a(this, context);
-        this.a = p8aVar;
-        p8aVar.setWillNotDraw(false);
-        addView(p8aVar, euh.e(36, 36, 17));
-        RadialProgressView radialProgressView = new RadialProgressView(context, uleVar);
-        this.b = radialProgressView;
-        radialProgressView.setSize(nm.M(28.0f));
-        if (yle.h1(uleVar)) {
-            i = yle.Ea;
-        } else {
-            i = yle.Tc;
-        }
-        radialProgressView.setProgressColor(yle.u0(i, uleVar));
-        p8aVar.addView(radialProgressView, euh.e(32, 32, 17));
+    public sc2(wx5 wx5Var, int i, long j, long j2, wu1 wu1Var, wue wueVar) {
+        this.a = (byte) 0;
+        this.e = wx5Var;
+        this.b = i;
+        this.c = j;
+        this.d = j2;
+        this.f = wu1Var;
+        this.h = wueVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(44.0f), 1073741824));
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sc2.run():void");
     }
 
-    public void setProgressVisible(boolean z) {
-        int i;
-        if (z) {
-            i = 0;
-        } else {
-            i = 4;
-        }
-        this.a.setVisibility(i);
+    public sc2(int i, Object obj, long j, long j2, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = i;
+        this.e = obj;
+        this.c = j;
+        this.d = j2;
+        this.f = obj2;
+        this.h = obj3;
     }
 
-    @Override
-    public final void updateColors() {
-        int i;
-        ule uleVar = this.c;
-        try {
-            RadialProgressView radialProgressView = this.b;
-            if (yle.h1(uleVar)) {
-                i = yle.Ea;
-            } else {
-                i = yle.Tc;
-            }
-            radialProgressView.setProgressColor(yle.u0(i, uleVar));
-            invalidate();
-        } catch (Exception e) {
-            ug4.g(e, true);
-        }
+    public sc2(ad6 ad6Var, int i, jxb jxbVar, long j, long j2, TLRPC.TL_textWithEntities tL_textWithEntities) {
+        this.a = (byte) 1;
+        this.e = ad6Var;
+        this.b = i;
+        this.f = jxbVar;
+        this.c = j;
+        this.d = j2;
+        this.h = tL_textWithEntities;
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public sc2(cw6 cw6Var, long j, long j2, qlb qlbVar, dc7 dc7Var, int i) {
+        this.a = (byte) 2;
+        this.e = cw6Var;
+        this.c = j;
+        this.d = j2;
+        this.f = qlbVar;
+        this.h = dc7Var;
+        this.b = i;
+    }
+
+    public sc2(gg7 gg7Var, long j, long j2, h4c h4cVar, int i, int[] iArr) {
+        this.a = (byte) 3;
+        this.e = gg7Var;
+        this.c = j;
+        this.d = j2;
+        this.f = h4cVar;
+        this.b = i;
+        this.h = iArr;
+    }
+
+    public sc2(wi7 wi7Var, int i, long j, String str, long j2, String str2) {
+        this.a = (byte) 5;
+        this.e = wi7Var;
+        this.b = i;
+        this.c = j;
+        this.f = str;
+        this.d = j2;
+        this.h = str2;
+    }
+
+    public sc2(wi7 wi7Var, long j, String str, long j2, int i, uq7 uq7Var) {
+        this.a = (byte) 4;
+        this.e = wi7Var;
+        this.c = j;
+        this.f = str;
+        this.d = j2;
+        this.b = i;
+        this.h = uq7Var;
     }
 }

@@ -1,17 +1,14 @@
 package defpackage;
-public final class y1i implements s08 {
-    public static final y1i a = new Object();
 
-    static {
-        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)), 4)), 5)), 6)), 7)));
-    }
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+public abstract class y1i {
+    public static boolean a = false;
+    public static Method b = null;
+    public static boolean c = false;
+    public static Field d;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static boolean a(defpackage.b16 r7, android.view.View r8, android.view.Window.Callback r9, android.view.KeyEvent r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y1i.a(b16, android.view.View, android.view.Window$Callback, android.view.KeyEvent):boolean");
     }
 }

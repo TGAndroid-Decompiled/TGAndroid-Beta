@@ -1,25 +1,36 @@
 package defpackage;
 
-import android.view.View;
-import java.util.regex.Pattern;
-public final class a24 extends z6f {
-    public final b24 e;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class a24 extends l04 {
+    public final rzc P1;
+    public final w34 Q1;
 
-    public a24(b24 b24Var, String str) {
-        super(str, (oke) null);
-        this.e = b24Var;
+    public a24(w34 w34Var, e eVar, Context context, wue wueVar, ArrayList arrayList, rzc rzcVar) {
+        super(eVar, context, wueVar, arrayList);
+        this.Q1 = w34Var;
+        this.P1 = rzcVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        b24 b24Var = this.e;
-        f24 f24Var = b24Var.y;
-        Pattern pattern = f24.O1;
-        mk7 w1 = mk7.w1(f24Var.a);
-        String url = getURL();
-        f24 f24Var2 = b24Var.y;
-        w1.M3(url, f24Var2.l1, 1, null);
-        f24Var2.C0();
-        f24Var2.dismiss();
+    public final void A0(boolean z) {
+        w34 w34Var = this.Q1;
+        ArrayList arrayList = w34Var.t1;
+        rzc rzcVar = this.P1;
+        if (z) {
+            if (!arrayList.contains(Long.valueOf(rzcVar.id))) {
+                arrayList.add(Long.valueOf(rzcVar.id));
+            }
+        } else {
+            arrayList.remove(Long.valueOf(rzcVar.id));
+        }
+        w34Var.T();
+    }
+
+    @Override
+    public final void dismiss() {
+        this.Q1.y2 = false;
+        super.dismiss();
     }
 }

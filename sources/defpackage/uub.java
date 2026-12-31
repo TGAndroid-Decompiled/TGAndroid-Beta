@@ -2,25 +2,52 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class uub extends mub {
-    public long new_value;
-    public long prev_value;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public class uub extends rub {
+    public String emoticon;
 
     @Override
     public final String getName() {
-        return "channelAdminLogEventActionChangeLinkedChat";
+        return "dialogFilterChatlist";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.prev_value = inputSerializedData.readInt64(z);
-        this.new_value = inputSerializedData.readInt64(z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.has_my_invites = TLObject.hasFlag(readInt32, 67108864);
+        this.title_noanimate = TLObject.hasFlag(this.flags, 268435456);
+        this.id = inputSerializedData.readInt32(z);
+        this.title = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 33554432)) {
+            this.emoticon = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 134217728)) {
+            this.color = inputSerializedData.readInt32(z);
+        }
+        this.pinned_peers = Vector.deserialize(inputSerializedData, new nkb((byte) 9), z);
+        this.include_peers = Vector.deserialize(inputSerializedData, new nkb((byte) 9), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(84703944);
-        outputSerializedData.writeInt64(this.prev_value);
-        outputSerializedData.writeInt64(this.new_value);
+        outputSerializedData.writeInt32(-1772913705);
+        int flag = TLObject.setFlag(this.flags, 67108864, this.has_my_invites);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 268435456, this.title_noanimate);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt32(this.id);
+        this.title.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 33554432)) {
+            outputSerializedData.writeString(this.emoticon);
+        }
+        if (TLObject.hasFlag(this.flags, 134217728)) {
+            outputSerializedData.writeInt32(this.color);
+        }
+        Vector.serialize(outputSerializedData, this.pinned_peers);
+        Vector.serialize(outputSerializedData, this.include_peers);
     }
 }

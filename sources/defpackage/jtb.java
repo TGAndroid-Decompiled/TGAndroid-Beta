@@ -1,63 +1,52 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class jtb extends btb {
-    public int flags;
-    public boolean force_large_media;
-    public boolean force_small_media;
-    public boolean manual;
-    public boolean safe;
-    public String url;
-
-    @Override
-    public final String getName() {
-        return "botInlineMessageMediaWebPage";
-    }
-
+public final class jtb extends gtb {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
+        int readInt32 = inputSerializedData.readInt32(z) & (-2139095041);
         this.flags = readInt32;
-        this.invert_media = TLObject.hasFlag(readInt32, 8);
-        this.force_large_media = TLObject.hasFlag(this.flags, 16);
-        this.force_small_media = TLObject.hasFlag(this.flags, 32);
-        this.manual = TLObject.hasFlag(this.flags, 128);
-        this.safe = TLObject.hasFlag(this.flags, 256);
-        this.message = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.entities = Vector.deserialize(inputSerializedData, new r67((byte) 28), z);
+        this.creator = TLObject.hasFlag(readInt32, 1);
+        this.left = TLObject.hasFlag(this.flags, 4);
+        this.broadcast = TLObject.hasFlag(this.flags, 32);
+        this.verified = TLObject.hasFlag(this.flags, 128);
+        this.megagroup = TLObject.hasFlag(this.flags, 256);
+        this.restricted = TLObject.hasFlag(this.flags, 512);
+        this.signatures = TLObject.hasFlag(this.flags, 2048);
+        this.min = TLObject.hasFlag(this.flags, 4096);
+        this.scam = TLObject.hasFlag(this.flags, 524288);
+        this.has_link = TLObject.hasFlag(this.flags, 1048576);
+        this.has_geo = TLObject.hasFlag(this.flags, 2097152);
+        this.slowmode_enabled = TLObject.hasFlag(this.flags, 4194304);
+        this.id = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 8192)) {
+            this.access_hash = inputSerializedData.readInt64(z);
         }
-        this.url = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.reply_markup = TLRPC.ReplyMarkup.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.title = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.username = inputSerializedData.readString(z);
         }
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2137335386);
-        int flag = TLObject.setFlag(this.flags, 8, this.invert_media);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 16, this.force_large_media);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 32, this.force_small_media);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 128, this.manual);
-        this.flags = flag4;
-        int flag5 = TLObject.setFlag(flag4, 256, this.safe);
-        this.flags = flag5;
-        outputSerializedData.writeInt32(flag5);
-        outputSerializedData.writeString(this.message);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            Vector.serialize(outputSerializedData, this.entities);
+        this.photo = wsb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.date = inputSerializedData.readInt32(z);
+        inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 512)) {
+            inputSerializedData.readString(z);
+            this.restriction_reason = new ArrayList<>();
         }
-        outputSerializedData.writeString(this.url);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.reply_markup.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 16384)) {
+            this.admin_rights = jqb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 32768)) {
+            this.banned_rights = TLRPC.TL_chatBannedRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 262144)) {
+            this.default_banned_rights = TLRPC.TL_chatBannedRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 131072)) {
+            this.participants_count = inputSerializedData.readInt32(z);
         }
     }
 }

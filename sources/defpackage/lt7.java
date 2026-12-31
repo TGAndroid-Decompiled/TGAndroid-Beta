@@ -1,24 +1,16 @@
 package defpackage;
-public final class lt7 implements Runnable {
-    public final byte a;
-    public final qt7 b;
 
-    public lt7(qt7 qt7Var, byte b) {
-        this.a = b;
-        this.b = qt7Var;
+import android.app.Notification;
+public abstract class lt7 {
+    public static Notification.MessagingStyle a(Notification.MessagingStyle messagingStyle, Notification.MessagingStyle.Message message) {
+        return messagingStyle.addMessage(message);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        qt7 qt7Var = this.b;
-        switch (b) {
-            case 0:
-                nm.x1(qt7Var.k1);
-                return;
-            default:
-                nm.J3(qt7Var.l1.getEditText());
-                return;
-        }
+    public static Notification.MessagingStyle b(CharSequence charSequence) {
+        return new Notification.MessagingStyle(charSequence);
+    }
+
+    public static Notification.MessagingStyle c(Notification.MessagingStyle messagingStyle, CharSequence charSequence) {
+        return messagingStyle.setConversationTitle(charSequence);
     }
 }

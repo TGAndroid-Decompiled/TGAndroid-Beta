@@ -1,38 +1,29 @@
 package defpackage;
-public final class zz4 implements pb7 {
-    public static final zz4 b = new zz4((byte) 0);
+
+import android.view.View;
+public final class zz4 implements View.OnClickListener {
     public final byte a;
+    public final d05 b;
+    public final Runnable c;
 
-    public zz4(byte b2) {
-        this.a = b2;
+    public zz4(d05 d05Var, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = d05Var;
+        this.c = runnable;
     }
 
     @Override
-    public final dd9 a(Class cls) {
-        switch (this.a) {
+    public final void onClick(View view) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        d05 d05Var = this.b;
+        switch (b) {
             case 0:
-                if (c05.class.isAssignableFrom(cls)) {
-                    try {
-                        return (dd9) c05.d(cls.asSubclass(c05.class)).c(3);
-                    } catch (Exception e) {
-                        cze.g("Unable to get message info for ".concat(cls.getName()), e);
-                        return null;
-                    }
-                }
-                ej6.j("Unsupported message type: ".concat(cls.getName()));
-                return null;
+                d05Var.c(runnable);
+                return;
             default:
-                throw new IllegalStateException("This should never be called.");
-        }
-    }
-
-    @Override
-    public final boolean b(Class cls) {
-        switch (this.a) {
-            case 0:
-                return c05.class.isAssignableFrom(cls);
-            default:
-                return false;
+                d05Var.c(runnable);
+                return;
         }
     }
 }

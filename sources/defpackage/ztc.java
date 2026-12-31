@@ -1,34 +1,19 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class ztc extends ytc {
-    private int flags;
-    public d0c json;
-    public String zoom_token;
-
-    @Override
-    public final String getName() {
-        return "statsGraph";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.json = d0c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.zoom_token = inputSerializedData.readString(z);
+public abstract class ztc extends TLObject {
+    public static ztc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != 569137759) {
+            if (i != 2103482845) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
         }
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1901828938);
-        outputSerializedData.writeInt32(this.flags);
-        this.json.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.zoom_token);
-        }
+        return (ztc) TLObject.TLdeserialize("SecurePlainData", tLObject, inputSerializedData, i, z);
     }
 }

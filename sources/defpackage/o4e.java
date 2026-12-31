@@ -3,34 +3,37 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class o4e extends TLMethod {
-    public boolean emojis;
-    private int flags;
-    public boolean masks;
-    public ArrayList<Long> order = new ArrayList<>();
+    public c0c community;
+    public h4c participant;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+        TLObject tLObject;
+        if (-1921494742 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.creator_chat_ids = new ArrayList<>();
+            tLObject2.joined_chat_ids = new ArrayList<>();
+            tLObject2.chats = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (whd) TLObject.TLdeserialize("communities.participantJoinedChats", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.reorderStickerSets";
+        return "communities.getParticipantJoinedChats";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2016638777);
-        int flag = TLObject.setFlag(this.flags, 1, this.masks);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.emojis);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        Vector.serializeLong(outputSerializedData, this.order);
+        outputSerializedData.writeInt32(-125916245);
+        this.community.serializeToStream(outputSerializedData);
+        this.participant.serializeToStream(outputSerializedData);
     }
 }

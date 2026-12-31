@@ -1,40 +1,22 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public class dtb extends btb {
-    public static final int constructor = 416402882;
-    public int flags;
-
-    @Override
-    public String getName() {
-        return "botInlineMessageMediaContact";
-    }
-
-    @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.phone_number = inputSerializedData.readString(z);
-        this.first_name = inputSerializedData.readString(z);
-        this.last_name = inputSerializedData.readString(z);
-        this.vcard = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.reply_markup = TLRPC.ReplyMarkup.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+public abstract class dtb extends TLObject {
+    public static dtb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -1008731132) {
+            if (i != 878246344) {
+                tLObject = null;
+            } else {
+                ?? tLObject2 = new TLObject();
+                tLObject2.theme_settings = new ArrayList<>();
+                tLObject = tLObject2;
+            }
+        } else {
+            tLObject = new TLObject();
         }
-    }
-
-    @Override
-    public void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(416402882);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeString(this.phone_number);
-        outputSerializedData.writeString(this.first_name);
-        outputSerializedData.writeString(this.last_name);
-        outputSerializedData.writeString(this.vcard);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.reply_markup.serializeToStream(outputSerializedData);
-        }
+        return (dtb) TLObject.TLdeserialize("ChatTheme", tLObject, inputSerializedData, i, z);
     }
 }

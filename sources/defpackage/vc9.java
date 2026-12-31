@@ -1,84 +1,134 @@
 package defpackage;
-public final class vc9 {
-    public final long a;
-    public final long b;
-    public final String c;
+
+import android.view.MotionEvent;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class vc9 implements gc9 {
+    public RecyclerView a;
+    public boolean c;
     public int d;
+    public int e;
+    public int f;
+    public boolean g;
+    public boolean h;
+    public int i;
+    public final uc9 k;
+    public int b = -1;
+    public final int j = pm.M(80.0f);
+    public final js6 l = new js6(this, (byte) 19);
 
-    public vc9(long j, long j2, String str) {
-        this.c = str == null ? "" : str;
-        this.a = j;
-        this.b = j2;
+    public vc9(uc9 uc9Var) {
+        this.k = uc9Var;
     }
 
-    public final vc9 a(vc9 vc9Var, String str) {
-        vc9 vc9Var2;
-        long j;
-        String c = b5i.c(str, this.c);
-        if (vc9Var != null) {
-            long j2 = vc9Var.b;
-            if (c.equals(b5i.c(str, vc9Var.c))) {
-                long j3 = this.b;
-                long j4 = -1;
-                if (j3 != -1) {
-                    j = j2;
-                    long j5 = this.a;
-                    vc9Var2 = null;
-                    if (j5 + j3 == vc9Var.a) {
-                        if (j != -1) {
-                            j4 = j3 + j;
+    @Override
+    public final void a(RecyclerView recyclerView, MotionEvent motionEvent) {
+        int i;
+        int i2;
+        View H = recyclerView.H(motionEvent.getX(), motionEvent.getY());
+        if (H != null) {
+            i = RecyclerView.U(H);
+        } else {
+            i = -1;
+        }
+        float y = motionEvent.getY();
+        int action = motionEvent.getAction();
+        uc9 uc9Var = this.k;
+        js6 js6Var = this.l;
+        if (action != 1) {
+            if (action == 2) {
+                if (this.j > -1) {
+                    if (y >= 0.0f && y <= this.d) {
+                        this.h = false;
+                        if (!this.g) {
+                            this.g = true;
+                            pm.r(js6Var);
+                            pm.h3(js6Var);
                         }
-                        return new vc9(j5, j4, c);
-                    }
-                } else {
-                    vc9Var2 = null;
-                    j = j2;
-                }
-                if (j != -1) {
-                    long j6 = vc9Var.a;
-                    if (j6 + j == this.a) {
-                        if (j3 != -1) {
-                            j4 = j + j3;
+                        this.i = ((int) (this.d - (y - 0.0f))) / 2;
+                    } else if (y >= this.e && y <= this.f) {
+                        this.g = false;
+                        if (!this.h) {
+                            this.h = true;
+                            pm.r(js6Var);
+                            pm.h3(js6Var);
                         }
-                        return new vc9(j6, j4, c);
+                        this.i = ((int) ((y + this.f) - (this.e + i2))) / 2;
+                    } else if (this.g || this.h) {
+                        pm.r(js6Var);
+                        this.g = false;
+                        this.h = false;
                     }
                 }
-                return vc9Var2;
+                if (i != -1 && this.b != i) {
+                    this.b = i;
+                    uc9Var.C(H, !uc9Var.o0(i));
+                    return;
+                }
+                return;
             }
-            return null;
+            return;
         }
-        return null;
+        this.c = false;
+        this.g = false;
+        this.h = false;
+        pm.r(js6Var);
+        uc9Var.e(false);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final boolean b(RecyclerView recyclerView, MotionEvent motionEvent) {
+        boolean z;
+        boolean z2;
+        if (recyclerView.getAdapter() != null && recyclerView.getAdapter().b() != 0) {
+            z = false;
+        } else {
+            z = true;
         }
-        if (obj != null && vc9.class == obj.getClass()) {
-            vc9 vc9Var = (vc9) obj;
-            if (this.a == vc9Var.a && this.b == vc9Var.b && this.c.equals(vc9Var.c)) {
-                return true;
+        if (this.c && !z) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z2) {
+            this.a = recyclerView;
+            int i = this.j;
+            if (i > -1) {
+                this.d = i;
+                this.e = recyclerView.getMeasuredHeight() - i;
+                this.f = recyclerView.getMeasuredHeight();
             }
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = this.d;
-        if (i == 0) {
-            int hashCode = this.c.hashCode() + ((((527 + ((int) this.a)) * 31) + ((int) this.b)) * 31);
-            this.d = hashCode;
-            return hashCode;
+        if (z2 && motionEvent.getAction() == 1) {
+            this.c = false;
+            this.g = false;
+            this.h = false;
+            pm.r(this.l);
+            this.k.e(false);
         }
-        return i;
+        return z2;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("RangedUri(referenceUri=");
-        sb.append(this.c);
-        sb.append(", start=");
-        sb.append(this.a);
-        sb.append(", length=");
-        return zt6.r(sb, this.b, ")");
+    public final void d(int i, View view, boolean z) {
+        if (this.c) {
+            return;
+        }
+        this.b = -1;
+        pm.r(this.l);
+        this.g = false;
+        this.h = false;
+        uc9 uc9Var = this.k;
+        if (!uc9Var.j(i)) {
+            this.c = false;
+            return;
+        }
+        uc9Var.e(true);
+        uc9Var.C(view, z);
+        this.c = true;
+        this.b = i;
+    }
+
+    @Override
+    public final void c(boolean z) {
     }
 }

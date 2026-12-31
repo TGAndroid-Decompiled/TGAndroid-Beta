@@ -1,26 +1,38 @@
 package defpackage;
-public final class tii extends phi implements Runnable {
-    public final Runnable n;
 
-    public tii(Runnable runnable) {
-        runnable.getClass();
-        this.n = runnable;
-    }
+import android.os.StrictMode;
+import java.util.concurrent.Callable;
+public abstract class tii {
+    public static gci a;
 
-    @Override
-    public final String a() {
-        return zt6.o("task=[", this.n.toString(), "]");
-    }
-
-    @Override
-    public final void run() {
+    public static Object a(Callable callable) {
+        StrictMode.ThreadPolicy threadPolicy = StrictMode.getThreadPolicy();
         try {
-            this.n.run();
-        } catch (Error | RuntimeException e) {
-            if (phi.f.f(this, null, new ihi(e))) {
-                phi.g(this);
-            }
-            throw e;
+            StrictMode.setThreadPolicy(StrictMode.ThreadPolicy.LAX);
+            return callable.call();
+        } finally {
+            StrictMode.setThreadPolicy(threadPolicy);
         }
+    }
+
+    public static synchronized hhi b(pgi pgiVar) {
+        hhi hhiVar;
+        synchronized (tii.class) {
+            gci gciVar = a;
+            if (gciVar == null) {
+                gciVar = new gci((byte) 2);
+                a = gciVar;
+            }
+            hhiVar = (hhi) gciVar.c(pgiVar);
+        }
+        return hhiVar;
+    }
+
+    public static synchronized hhi c() {
+        hhi b;
+        synchronized (tii.class) {
+            b = b(new Object());
+        }
+        return b;
     }
 }

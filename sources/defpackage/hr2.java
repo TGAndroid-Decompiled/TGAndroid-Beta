@@ -1,70 +1,30 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.Map;
-public final class hr2 extends n3 {
-    public final Object b;
-    public int c;
-    public final ir2 d;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ComposeShader;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.Shader;
+public final class hr2 extends gr2 {
+    public final gga d;
 
-    public hr2(ir2 ir2Var, int i) {
-        super((byte) 0, false);
-        this.d = ir2Var;
-        Object obj = ir2.x;
-        this.b = ir2Var.g(i);
-        this.c = i;
-    }
-
-    public final void a() {
-        int i = this.c;
-        Object obj = this.b;
-        ir2 ir2Var = this.d;
-        if (i != -1 && i < ir2Var.size() && jxh.a(obj, ir2Var.g(this.c))) {
-            return;
-        }
-        Object obj2 = ir2.x;
-        this.c = ir2Var.f(obj);
+    public hr2() {
+        super((byte) 0);
+        this.d = new gga(Shader.TileMode.CLAMP);
     }
 
     @Override
-    public final Object getKey() {
-        return this.b;
-    }
-
-    @Override
-    public final Object getValue() {
-        ir2 ir2Var = this.d;
-        Map d = ir2Var.d();
-        if (d != null) {
-            return d.get(this.b);
+    public final void o0(Canvas canvas, l4g l4gVar) {
+        Paint paint = (Paint) this.a;
+        boolean r = r(l4gVar.c(), l4gVar);
+        Bitmap a = l4gVar.a();
+        gga ggaVar = this.d;
+        boolean c = r | ggaVar.c(a);
+        ggaVar.d.setLocalMatrix(l4gVar.c);
+        if (c || paint.getShader() == null) {
+            paint.setShader(new ComposeShader(ggaVar.d, ((gga) this.b).d, PorterDuff.Mode.SRC_OVER));
         }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            return null;
-        }
-        return ir2Var.l(i);
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        ir2 ir2Var = this.d;
-        Map d = ir2Var.d();
-        Object obj2 = this.b;
-        if (d != null) {
-            return d.put(obj2, obj);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            ir2Var.put(obj2, obj);
-            return null;
-        }
-        Object l = ir2Var.l(i);
-        int i2 = this.c;
-        Object[] objArr = ir2Var.e;
-        Objects.requireNonNull(objArr);
-        objArr[i2] = obj;
-        return l;
+        c(canvas, l4gVar);
     }
 }

@@ -1,77 +1,72 @@
 package defpackage;
-
-import android.os.Bundle;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PrivacyControlActivity;
-public final class bo0 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final long c;
-
-    public bo0(int i, long j, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = j;
-    }
+public final class bo0 implements t06 {
+    public static final bo0 a = new Object();
+    public static final wr8 b = new wr8("kotlin.Boolean", vr8.b);
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        int i = this.b;
-        switch (b) {
-            case 0:
-                e T = LaunchActivity.T();
-                if (T != null) {
-                    T.presentFragment(yv1.qa(i, j));
-                    return;
-                }
-                return;
-            case 1:
-                oha.B(i).q0(mha.c("/privacy", this.c, null, null, null, false, null, null, null, true, 0, 0, null, false));
-                return;
-            case 2:
-                try {
-                    SQLitePreparedStatement executeFast = cn7.c0(i).b.executeFast("REPLACE INTO search_recent VALUES(?, ?)");
-                    executeFast.requery();
-                    executeFast.bindLong(1, j);
-                    executeFast.bindInteger(2, (int) (System.currentTimeMillis() / 1000));
-                    executeFast.step();
-                    executeFast.dispose();
-                    return;
-                } catch (Exception e) {
-                    ug4.g(e, true);
-                    return;
-                }
-            default:
-                e T2 = LaunchActivity.T();
-                if (T2 != null) {
-                    if (j >= 0) {
-                        T2.presentFragment(new PrivacyControlActivity(10, false));
-                        return;
-                    }
-                    long j2 = -j;
-                    if (qe2.V(mk7.w1(i).O0(Long.valueOf(j2)))) {
-                        T2.presentFragment(new nt8(j2));
-                        return;
-                    }
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("chat_id", j2);
-                    bundle.putInt("type", 3);
-                    vh2 vh2Var = new vh2(bundle);
-                    vh2Var.J0(mk7.w1(i).P0(j2));
-                    T2.presentFragment(vh2Var);
-                    return;
-                }
-                return;
+    public final void b(y40 y40Var, Object obj) {
+        boolean booleanValue = ((Boolean) obj).booleanValue();
+        if (y40Var.a) {
+            y40Var.k(String.valueOf(booleanValue));
+        } else {
+            ((tk1) ((t41) y40Var.b).c).c(String.valueOf(booleanValue));
         }
     }
 
-    public bo0(long j, int i, byte b) {
-        this.a = b;
-        this.c = j;
-        this.b = i;
+    @Override
+    public final Object c(nti ntiVar) {
+        boolean z;
+        boolean z2;
+        mo6 mo6Var = (mo6) ntiVar.d;
+        int D = mo6Var.D();
+        String str = (String) mo6Var.f;
+        if (D != str.length()) {
+            if (str.charAt(D) == '\"') {
+                D++;
+                z = true;
+            } else {
+                z = false;
+            }
+            int y = mo6Var.y(D);
+            if (y < str.length() && y != -1) {
+                int i = y + 1;
+                int charAt = str.charAt(y) | ' ';
+                if (charAt != 102) {
+                    if (charAt == 116) {
+                        mo6Var.g(i, "rue");
+                        z2 = true;
+                    } else {
+                        mo6.o(mo6Var, "Expected valid boolean literal prefix, but had '" + mo6Var.l() + '\'', 0, 6);
+                        throw null;
+                    }
+                } else {
+                    mo6Var.g(i, "alse");
+                    z2 = false;
+                }
+                if (z) {
+                    if (mo6Var.b != str.length()) {
+                        if (str.charAt(mo6Var.b) == '\"') {
+                            mo6Var.b++;
+                        } else {
+                            mo6.o(mo6Var, "Expected closing quotation mark", 0, 6);
+                            throw null;
+                        }
+                    } else {
+                        mo6.o(mo6Var, "EOF", 0, 6);
+                        throw null;
+                    }
+                }
+                return Boolean.valueOf(z2);
+            }
+            mo6.o(mo6Var, "EOF", 0, 6);
+            throw null;
+        }
+        mo6.o(mo6Var, "EOF", 0, 6);
+        throw null;
+    }
+
+    @Override
+    public final hca d() {
+        return b;
     }
 }

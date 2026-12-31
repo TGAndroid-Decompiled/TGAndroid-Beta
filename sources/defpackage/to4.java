@@ -1,34 +1,4 @@
 package defpackage;
-
-import android.content.Context;
-import android.view.View;
-public final class to4 extends View {
-    public final byte a;
-    public final byte b;
-
-    public to4(Context context, int i, byte b) {
-        super(context);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = i;
-                super(context);
-                return;
-            default:
-                this.b = i;
-                return;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(this.b), 1073741824));
-                return;
-            default:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(this.b), 1073741824));
-                return;
-        }
-    }
+public interface to4 {
+    Object o(uo4 uo4Var, hx2 hx2Var);
 }

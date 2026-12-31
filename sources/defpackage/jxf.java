@@ -1,29 +1,23 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-public final class jxf implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import android.media.VolumeProvider;
+public final class jxf extends VolumeProvider {
+    public final o04 a;
 
-    public jxf(int[] iArr, ConnectionsManager connectionsManager) {
-        this.a = (byte) 3;
-        this.c = iArr;
-        this.b = connectionsManager;
-    }
-
-    private final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jxf.a():void");
+    public jxf(o04 o04Var, int i, int i2, int i3) {
+        super(i, i2, i3);
+        this.a = o04Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jxf.run():void");
+    public final void onAdjustVolume(int i) {
+        o04 o04Var = this.a;
+        ((t45) ((oh2) o04Var.f).d).a.post(new r45(o04Var, i, (byte) 1));
     }
 
-    public jxf(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    @Override
+    public final void onSetVolumeTo(int i) {
+        o04 o04Var = this.a;
+        ((t45) ((oh2) o04Var.f).d).a.post(new r45(o04Var, i, (byte) 0));
     }
 }

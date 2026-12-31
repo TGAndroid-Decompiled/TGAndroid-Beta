@@ -1,52 +1,47 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class zj6 extends sh9 {
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class zj6 implements te {
     public final byte a;
-    public final lk6 b;
+    public final gk6 b;
 
-    public zj6(lk6 lk6Var, byte b) {
+    public zj6(gk6 gk6Var, byte b) {
         this.a = b;
-        this.b = lk6Var;
+        this.b = gk6Var;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
+    public final void q(bf bfVar, int i) {
         byte b = this.a;
-        boolean z = true;
-        lk6 lk6Var = this.b;
+        gk6 gk6Var = this.b;
         switch (b) {
             case 0:
-                if (i == 1 && lk6Var.x0 && lk6Var.y0) {
-                    nm.x1(lk6Var.getParentActivity().getCurrentFocus());
-                    return;
-                }
+                gk6Var.c(true);
+                gk6Var.U.a2(0, true, null, true);
+                gk6Var.n();
                 return;
-            default:
-                if (i == 0) {
-                    z = false;
-                }
-                lk6Var.Q = z;
-                if (!z && lk6Var.L != null) {
-                    lk6Var.L = null;
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        switch (this.a) {
             case 1:
-                lk6 lk6Var = this.b;
-                lk6Var.V0(false);
-                if (lk6Var.L != null) {
-                    lk6Var.N += i2;
-                    return;
-                }
+                gk6Var.U.y0.popup = false;
+                gk6Var.h(null);
+                return;
+            case 2:
+                tl6 tl6Var = gk6Var.U;
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(tl6Var.getParentActivity());
+                String M0 = rf6.M0(2131743611, "TermsOfService");
+                bf bfVar2 = alertDialog$Builder.a;
+                bfVar2.V = M0;
+                bfVar2.X = rf6.M0(2131743390, "TosDecline");
+                alertDialog$Builder.j(rf6.M0(2131744843, "SignUp"), new zj6(gk6Var, (byte) 3));
+                alertDialog$Builder.g(rf6.M0(2131751527, "Decline"), new zj6(gk6Var, (byte) 4));
+                tl6Var.showDialog(bfVar2);
+                return;
+            case 3:
+                gk6Var.U.y0.popup = false;
+                gk6Var.h(null);
                 return;
             default:
+                gk6Var.c(true);
+                gk6Var.U.a2(0, true, null, true);
                 return;
         }
     }

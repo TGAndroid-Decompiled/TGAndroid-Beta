@@ -1,94 +1,51 @@
 package defpackage;
 
-import android.os.SystemClock;
 import android.view.View;
-public final class rm {
-    public final View a;
-    public final Runnable b;
-    public int c;
-    public int d;
-    public boolean e;
-    public final short f;
-    public final i63 g;
-    public boolean h;
-    public long i;
-    public int j;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
+public final class rm extends FrameLayout {
+    public boolean a;
+    public int b;
+    public xo c;
+    public xo d;
 
-    public rm(View view, long j, i63 i63Var) {
-        this.f = (short) 200;
-        i63 i63Var2 = i63.f;
-        this.a = view;
-        this.f = (int) j;
-        this.g = i63Var;
-        this.e = true;
+    public xo getSubtitleTextView() {
+        return this.d;
     }
 
-    public final int a(int i, boolean z) {
-        long j = this.f;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (!z && j > 0 && !this.e) {
-            if (this.d != i) {
-                this.h = true;
-                this.d = i;
-                this.j = this.c;
-                this.i = elapsedRealtime;
-            }
-        } else {
-            this.d = i;
-            this.c = i;
-            this.h = false;
-            this.e = false;
-        }
-        if (this.h) {
-            float a = mvh.a(((float) (elapsedRealtime - this.i)) / ((float) j), 0.0f, 1.0f);
-            if (elapsedRealtime - this.i >= 0) {
-                int i2 = this.j;
-                int i3 = this.d;
-                i63 i63Var = this.g;
-                if (i63Var == null) {
-                    this.c = so2.f(a, i2, i3);
-                } else {
-                    this.c = so2.f(i63Var.getInterpolation(a), i2, i3);
-                }
-            }
-            if (a >= 1.0f) {
-                this.h = false;
-            } else {
-                View view = this.a;
-                if (view != null) {
-                    view.invalidate();
-                }
-                Runnable runnable = this.b;
-                if (runnable != null) {
-                    runnable.run();
-                }
-            }
-        }
+    public xo getTitle() {
         return this.c;
     }
 
-    public rm(View view) {
-        this.f = (short) 200;
-        this.g = i63.f;
-        this.a = view;
-        this.e = true;
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        xo xoVar = this.d;
+        xo xoVar2 = this.c;
+        int E = qp8.E(42.0f, a.getCurrentActionBarHeight(), 2);
+        if (this.a) {
+            i5 = pm.m;
+        } else {
+            i5 = 0;
+        }
+        int i6 = E + i5;
+        int i7 = this.b;
+        if (xoVar.getVisibility() != 8) {
+            xoVar2.layout(i7, (pm.M(1.0f) + i6) - xoVar2.getPaddingTop(), xoVar2.getMeasuredWidth() + i7, xoVar2.getPaddingBottom() + ((pm.M(1.3f) + (xoVar2.getTextHeight() + i6)) - xoVar2.getPaddingTop()));
+        } else {
+            xoVar2.layout(i7, (pm.M(11.0f) + i6) - xoVar2.getPaddingTop(), xoVar2.getMeasuredWidth() + i7, xoVar2.getPaddingBottom() + ((pm.M(11.0f) + (xoVar2.getTextHeight() + i6)) - xoVar2.getPaddingTop()));
+        }
+        xoVar.layout(i7, pm.M(20.0f) + i6, xoVar.getMeasuredWidth() + i7, pm.M(24.0f) + xoVar.getTextHeight() + i6);
     }
 
-    public rm(View view, long j, i63 i63Var, int i) {
-        this.f = (short) 200;
-        i63 i63Var2 = i63.f;
-        this.a = view;
-        this.f = (int) j;
-        this.g = i63Var;
-        this.e = true;
-    }
-
-    public rm(Runnable runnable, long j, i63 i63Var) {
-        this.f = (short) 200;
-        i63 i63Var2 = i63.f;
-        this.b = runnable;
-        this.f = (int) j;
-        this.g = i63Var;
-        this.e = true;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        xo xoVar = this.c;
+        int paddingRight = xoVar.getPaddingRight() + size;
+        int M = paddingRight - pm.M(16.0f);
+        xoVar.measure(View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(xoVar.getPaddingRight() + pm.M(32.0f), Integer.MIN_VALUE));
+        this.d.measure(View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(pm.M(20.0f), Integer.MIN_VALUE));
+        setMeasuredDimension(paddingRight, View.MeasureSpec.getSize(i2));
     }
 }

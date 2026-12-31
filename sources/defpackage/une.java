@@ -1,116 +1,181 @@
 package defpackage;
 
+import android.graphics.ColorMatrixColorFilter;
 import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.ui.Components.q;
-public final class une implements View.OnClickListener {
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLParseException;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.TimestampAligner;
+public final class une implements Vector.TLDeserializer, xq5, NativeLifecycleLock.NativeDisposer, te {
     public final byte a;
-    public int b = 0;
-    public final ooe c;
 
-    public une(ooe ooeVar, byte b) {
+    public une(byte b) {
         this.a = b;
-        this.c = ooeVar;
+    }
+
+    public static void a() {
+        throw new IllegalStateException();
+    }
+
+    public static void b(String str) {
+        throw new IllegalStateException(str);
+    }
+
+    public static void c(Throwable th) {
+        throw new RuntimeException(th);
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        ooe ooeVar = this.c;
-        switch (b) {
+    public final void T(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        boolean z4;
+        if (!(imageReceiver.n0 instanceof g94) && !(imageReceiver.W instanceof g94) && !(imageReceiver.e0 instanceof g94) && !(imageReceiver.q0 instanceof g94)) {
+            z4 = false;
+        } else {
+            z4 = true;
+        }
+        if (!z4) {
+            return;
+        }
+        imageReceiver.r1 = new ColorMatrixColorFilter(new float[]{-1.0f, 0.0f, 0.0f, 0.0f, 255.0f, 0.0f, -1.0f, 0.0f, 0.0f, 255.0f, 0.0f, 0.0f, -1.0f, 0.0f, 255.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f});
+    }
+
+    @Override
+    public final Object deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject = null;
+        jzb jzbVar = null;
+        TLObject tLObject2 = null;
+        wkb wkbVar = null;
+        switch (this.a) {
             case 0:
-                ooeVar.K0.setRotation(this.b);
-                this.b -= 45;
-                ooeVar.K0.animate().rotationBy(-45.0f).setDuration(300L).setInterpolator(i63.g).start();
-                foe[] foeVarArr = ooeVar.B0;
-                foe foeVar = foeVarArr[0];
-                if (foeVar != null) {
-                    Drawable background = foeVar.getBackground();
-                    if (background instanceof bp7) {
-                        ((bp7) background).y(false);
-                    } else {
-                        wle wleVar = ooeVar.w;
-                        if (ooeVar.b == 2) {
-                            ooeVar.m1 += 45;
-                            while (true) {
-                                int i = ooeVar.m1;
-                                if (i >= 360) {
-                                    ooeVar.m1 = i - 360;
-                                } else {
-                                    ooeVar.n1(ooeVar.e1, 0, true);
-                                }
-                            }
-                        } else if (wleVar != null) {
-                            wleVar.n += 45;
-                            while (true) {
-                                int i2 = wleVar.n;
-                                if (i2 >= 360) {
-                                    wleVar.n = i2 - 360;
-                                } else {
-                                    yle.s1(false, false);
-                                }
-                            }
-                        }
-                    }
+                if (-103410961 != i) {
+                    int i2 = uud.a;
+                } else {
+                    tLObject = new TLObject();
                 }
-                foe foeVar2 = foeVarArr[1];
-                if (foeVar2 != null) {
-                    Drawable background2 = foeVar2.getBackground();
-                    if (background2 instanceof bp7) {
-                        ((bp7) background2).y(false);
-                        return;
-                    }
-                    return;
+                return (uud) TLObject.TLdeserialize("wallet.holderDc", tLObject, inputSerializedData, i, z);
+            case 1:
+                switch (i) {
+                    case -1020528102:
+                        wkbVar = wkb.attachMenuPeerTypeBotPM;
+                        break;
+                    case -247016673:
+                        wkbVar = wkb.attachMenuPeerTypePM;
+                        break;
+                    case 84480319:
+                        wkbVar = wkb.attachMenuPeerTypeChat;
+                        break;
+                    case 2080104188:
+                        wkbVar = wkb.attachMenuPeerTypeBroadcast;
+                        break;
+                    case 2104224014:
+                        wkbVar = wkb.attachMenuPeerTypeSameBotPM;
+                        break;
                 }
+                if (wkbVar == null) {
+                    TLParseException.doThrowOrLog(inputSerializedData, "AttachMenuPeerType", i, z);
+                }
+                return wkbVar;
+            case 2:
+                return okb.a(inputSerializedData, i, z);
+            case 3:
+                return qlb.a(inputSerializedData, i, z);
+            case 4:
+                return rrc.a(inputSerializedData, i, z);
+            case 5:
+                return sad.a(inputSerializedData, i, z);
+            case 6:
+                return ksb.TLdeserialize(inputSerializedData, i, z);
+            case 7:
+                return jvb.TLdeserialize(inputSerializedData, i, z);
+            case 8:
+                return TLRPC.PhotoSize.TLdeserialize(inputSerializedData, i, z);
+            case 9:
+                return TLRPC.Document.TLdeserialize(inputSerializedData, i, z);
+            case 10:
+                return s8d.TLdeserialize(inputSerializedData, i, z);
+            case 11:
+                return rqc.TLdeserialize(inputSerializedData, i, z);
+            case 12:
+                return TL_keyboard.KeyboardInlineButtonRow.TLdeserialize(inputSerializedData, i, z);
+            case 13:
+                if (2002815875 != i) {
+                    int i3 = g9c.a;
+                } else {
+                    ?? tLObject3 = new TLObject();
+                    tLObject3.buttons = new ArrayList<>();
+                    tLObject2 = tLObject3;
+                }
+                return (g9c) TLObject.TLdeserialize("keyboardButtonRow", tLObject2, inputSerializedData, i, z);
+            case 14:
+                return wjc.TLdeserialize(inputSerializedData, i, z);
+            case 15:
+                return TLRPC.Photo.TLdeserialize(inputSerializedData, i, z);
+            case 16:
+                switch (i) {
+                    case -2093215828:
+                        jzbVar = jzb.inlineQueryPeerTypePM;
+                        break;
+                    case -681130742:
+                        jzbVar = jzb.inlineQueryPeerTypeChat;
+                        break;
+                    case 238759180:
+                        jzbVar = jzb.inlineQueryPeerTypeBotPM;
+                        break;
+                    case 813821341:
+                        jzbVar = jzb.inlineQueryPeerTypeSameBotPM;
+                        break;
+                    case 1589952067:
+                        jzbVar = jzb.inlineQueryPeerTypeMegagroup;
+                        break;
+                    case 1664413338:
+                        jzbVar = jzb.inlineQueryPeerTypeBroadcast;
+                        break;
+                }
+                if (jzbVar == null) {
+                    TLParseException.doThrowOrLog(inputSerializedData, "InlineQueryPeerType", i, z);
+                }
+                return jzbVar;
+            case 17:
+                return TL_keyboard.KeyboardInlineButton.TLdeserialize(inputSerializedData, i, z);
+            case 18:
+                return hwc.a(inputSerializedData, i, z);
+            case 19:
+                return xxc.a(inputSerializedData, i, z);
+            case 20:
+                return mfc.TLdeserialize(inputSerializedData, i, z);
+            default:
+                return e0d.a(inputSerializedData, i, z);
+        }
+    }
+
+    @Override
+    public final void dispose(long j) {
+        TimestampAligner.lambda$dispose$1(j);
+    }
+
+    @Override
+    public final void q(bf bfVar, int i) {
+        switch (this.a) {
+            case 27:
+                bfVar.dismiss();
                 return;
             default:
-                mle mleVar = ooeVar.W;
-                ooeVar.L0.setRotation(this.b);
-                this.b -= 45;
-                ooeVar.L0.animate().rotationBy(-45.0f).setDuration(300L).setInterpolator(i63.g).start();
-                wle wleVar2 = ooeVar.w;
-                if (wleVar2.i) {
-                    if (mleVar.j() != null) {
-                        mleVar.j().y(false);
-                        return;
-                    }
-                    return;
-                }
-                int i3 = wleVar2.h;
-                int i4 = wleVar2.e;
-                if (i3 != 0) {
-                    if (i4 == 0) {
-                        i4 = wleVar2.c;
-                    }
-                    wleVar2.e = wleVar2.f;
-                    wleVar2.f = wleVar2.g;
-                    wleVar2.g = i3;
-                    wleVar2.h = i4;
-                    i3 = i4;
-                } else {
-                    if (i4 == 0) {
-                        i4 = wleVar2.c;
-                    }
-                    wleVar2.e = wleVar2.f;
-                    wleVar2.f = wleVar2.g;
-                    wleVar2.g = i4;
-                }
-                ooeVar.a0.e(i3, 3);
-                ooeVar.a0.e(wleVar2.g, 2);
-                ooeVar.a0.e(wleVar2.f, 1);
-                q qVar = ooeVar.a0;
-                int i5 = wleVar2.e;
-                if (i5 == 0) {
-                    i5 = wleVar2.c;
-                }
-                qVar.e(i5, 0);
-                ooeVar.P0[1].b(0, wleVar2.e);
-                ooeVar.P0[1].b(1, wleVar2.f);
-                ooeVar.P0[1].b(2, wleVar2.g);
-                ooeVar.P0[1].b(3, wleVar2.h);
-                yle.s1(true, true);
-                ooeVar.z0.n1();
+                bfVar.dismiss();
                 return;
         }
+    }
+
+    @Override
+    public final void I(ImageReceiver imageReceiver) {
+    }
+
+    @Override
+    public final void t0(int i, Drawable drawable) {
     }
 }

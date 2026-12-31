@@ -1,247 +1,107 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.CornerPathEffect;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PathMeasure;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class ly9 extends FrameLayout {
-    public float H;
-    public final Paint a;
-    public final gf5 b;
-    public final RectF c;
-    public float d;
-    public float e;
-    public float f;
-    public final Paint h;
-    public float n;
-    public boolean r;
-    public float[] s;
-    private final Path w;
-    public final PathMeasure x;
-    private final Path y;
+import android.graphics.drawable.Drawable;
+import android.text.StaticLayout;
+import android.view.View;
+public final class ly9 extends Drawable {
+    public final byte a;
+    public int b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public ly9(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        gf5 gf5Var = new gf5(this, (byte) 2);
-        this.b = gf5Var;
+    public ly9(View view, View view2, qca qcaVar, int i) {
+        this.a = (byte) 1;
+        this.d = view;
+        this.e = view2;
+        this.f = qcaVar;
+        this.b = i;
         this.c = new RectF();
-        this.f = 1.0f;
-        Paint paint2 = new Paint(1);
-        this.h = paint2;
-        this.w = new Path();
-        this.x = new PathMeasure();
-        this.y = new Path();
-        this.H = 1.0f;
-        a(paint, 0.2f);
-        a(gf5Var, 1.0f);
-        paint2.setStyle(Paint.Style.STROKE);
-        paint2.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setStrokeWidth(nm.O(1.5f) + nm.M(4.0f));
-        setWillNotDraw(false);
     }
 
-    public static void a(Paint paint, float f) {
-        paint.setColor(-1);
-        paint.setAlpha(Math.round(f * 255.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(nm.M(4.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-    }
-
-    public final void b(Canvas canvas) {
-        int round;
-        float f;
-        float f2;
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float min = (Math.min(getWidth(), getHeight()) / 2.0f) - this.e;
-        float M = nm.M(20.0f) + min + nm.M(2.0f);
-        float degrees = (float) Math.toDegrees(nm.M(120.0f) / M);
-        float max = Math.max(0.0f, Math.min(1.0f, this.f)) * degrees;
-        if (max > 0.01f) {
-            float[] fArr = this.s;
-            gf5 gf5Var = this.b;
-            Paint paint = this.a;
-            Paint paint2 = this.h;
-            if (fArr != null) {
-                float M2 = nm.M(2.0f) + nm.M(20.0f);
-                float f3 = degrees / 2.0f;
-                float f4 = f3 + 90.0f;
-                float f5 = 90.0f - f3;
-                this.w.rewind();
-                int i = 0;
-                while (i <= 48) {
-                    float f6 = width;
-                    float d = zt6.d(f5 - f4, i, 48.0f, f4);
-                    float f7 = height;
-                    float f8 = min;
-                    double radians = Math.toRadians(d);
-                    int length = fArr.length;
-                    float f9 = length * ((((d % 360.0f) + 360.0f) % 360.0f) / 360.0f);
-                    int i2 = (int) f9;
-                    int i3 = i2 % length;
-                    int i4 = (i3 + 1) % length;
-                    float f10 = fArr[i3];
-                    float f11 = ((((fArr[i4] - f10) * (f9 - i2)) + f10) * f8) + M2;
-                    float cos = (((float) Math.cos(radians)) * f11) + f6;
-                    float sin = (((float) Math.sin(radians)) * f11) + f7;
-                    Path path = this.w;
-                    if (i == 0) {
-                        path.moveTo(cos, sin);
-                    } else {
-                        path.lineTo(cos, sin);
-                    }
-                    i++;
-                    height = f7;
-                    min = f8;
-                    width = f6;
-                }
-                Path path2 = this.w;
-                PathMeasure pathMeasure = this.x;
-                int i5 = 0;
-                pathMeasure.setPath(path2, false);
-                float length2 = pathMeasure.getLength();
-                float f12 = (max * 0.5f) / degrees;
-                float f13 = 0.5f - f12;
-                float f14 = f12 + 0.5f;
-                int alpha = gf5Var.getAlpha();
-                this.y.rewind();
-                float f15 = length2 * f13;
-                pathMeasure.getSegment(f15, length2 * f14, this.y, true);
-                paint2.setColor(-16777216);
-                if (!this.r) {
-                    i5 = Math.round(alpha * 0.06f);
-                }
-                paint2.setAlpha(i5);
-                canvas.drawPath(this.y, paint2);
-                float f16 = alpha;
-                if (this.r) {
-                    f2 = 0.3f;
-                } else {
-                    f2 = 0.25f;
-                }
-                paint.setAlpha(Math.round((f2 - (this.n * 0.1f)) * f16));
-                canvas.drawPath(this.y, paint);
-                float min2 = Math.min(f14, Math.max(f13, this.d));
-                if (min2 > f13) {
-                    this.y.rewind();
-                    pathMeasure.getSegment(f15, length2 * min2, this.y, true);
-                    canvas.drawPath(this.y, gf5Var);
+    @Override
+    public final void draw(Canvas canvas) {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        Object obj4 = this.c;
+        switch (b) {
+            case 0:
+                q96 q96Var = (q96) obj4;
+                if (this.b > 0) {
+                    RectF rectF = pm.P;
+                    rectF.set(getBounds());
+                    float f = rectF.left;
+                    CornerPathEffect cornerPathEffect = q96.w;
+                    rectF.left = f - (pm.M(5.0f) / 2.0f);
+                    canvas.save();
+                    canvas.saveLayerAlpha(rectF, this.b, 31);
+                    int[] iArr = (int[]) obj3;
+                    canvas.translate(iArr[0], iArr[1]);
+                    canvas.drawPath(q96Var, (Paint) obj2);
+                    canvas.clipPath(q96Var);
+                    ((StaticLayout) obj).draw(canvas);
+                    canvas.restore();
                     return;
                 }
                 return;
-            }
-            RectF rectF = this.c;
-            rectF.set(width - M, height - M, width + M, height + M);
-            int alpha2 = gf5Var.getAlpha();
-            paint2.setColor(-16777216);
-            if (this.r) {
-                round = 0;
-            } else {
-                round = Math.round(alpha2 * 0.06f);
-            }
-            paint2.setAlpha(round);
-            float f17 = max / 2.0f;
-            float f18 = f17 + 90.0f;
-            float f19 = -max;
-            canvas.drawArc(rectF, f18, f19, false, paint2);
-            float f20 = alpha2;
-            if (this.r) {
-                f = 0.3f;
-            } else {
-                f = 0.25f;
-            }
-            paint.setAlpha(Math.round((f - (this.n * 0.1f)) * f20));
-            canvas.drawArc(rectF, f18, f19, false, paint);
-            float f21 = this.d * degrees;
-            float f22 = (degrees / 2.0f) + 90.0f;
-            float min3 = Math.min(f18, f22);
-            float max2 = min3 - Math.max(90.0f - f17, f22 - f21);
-            if (max2 > 0.01f) {
-                canvas.drawArc(rectF, min3, -max2, false, gf5Var);
-            }
+            default:
+                Rect bounds = getBounds();
+                RectF rectF2 = (RectF) obj4;
+                rectF2.set(bounds.left, bounds.top, bounds.right, bounds.bottom);
+                qca qcaVar = (qca) obj;
+                ave.H1((View) obj3, (View) obj2, qcaVar);
+                float f2 = this.b;
+                canvas.drawRoundRect(rectF2, f2, f2, qcaVar.b(1.0f, 1));
+                return;
         }
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float f = this.H;
-        if (f <= 0.004f) {
-            return;
+    public final int getOpacity() {
+        byte b = this.a;
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                this.b = i;
+                return;
+            default:
+                return;
         }
-        if (f < 1.0f) {
-            int saveLayerAlpha = canvas.saveLayerAlpha(0.0f, getHeight() / 2.0f, getWidth(), getHeight(), Math.round(this.H * 255.0f));
-            b(canvas);
-            canvas.restoreToCount(saveLayerAlpha);
-            return;
-        }
-        b(canvas);
     }
 
-    public Paint getPaint() {
-        return this.b;
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
     }
 
-    public void setArcFade(float f) {
-        if (this.H == f) {
-            return;
-        }
-        this.H = f;
-        invalidate();
+    public ly9(q96 q96Var, int[] iArr, Paint paint, StaticLayout staticLayout) {
+        this.a = (byte) 0;
+        this.c = q96Var;
+        this.d = iArr;
+        this.e = paint;
+        this.f = staticLayout;
+        this.b = 255;
     }
 
-    public void setArcInset(float f) {
-        this.e = f;
-        invalidate();
+    private final void a(int i) {
     }
 
-    public void setArcReveal(float f) {
-        if (this.f == f) {
-            return;
-        }
-        this.f = f;
-        invalidate();
+    private final void b(ColorFilter colorFilter) {
     }
 
-    public void setDayTheme(boolean z) {
-        if (this.r == z) {
-            return;
-        }
-        this.r = z;
-        invalidate();
-    }
-
-    public void setFlashK(float f) {
-        if (this.n == f) {
-            return;
-        }
-        this.n = f;
-        int f2 = so2.f(f, -1, -16777216);
-        gf5 gf5Var = this.b;
-        gf5Var.setColor(Color.argb(gf5Var.getAlpha(), Color.red(f2), Color.green(f2), Color.blue(f2)));
-        Paint paint = this.a;
-        paint.setColor(Color.argb(paint.getAlpha(), Color.red(f2), Color.green(f2), Color.blue(f2)));
-        invalidate();
-    }
-
-    public void setProgress(float f) {
-        float max = Math.max(0.0f, Math.min(1.0f, f));
-        if (this.d == max) {
-            return;
-        }
-        this.d = max;
-        invalidate();
-    }
-
-    public void setShapeRadii(float[] fArr) {
-        this.s = fArr;
-        invalidate();
+    private final void c(ColorFilter colorFilter) {
     }
 }

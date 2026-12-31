@@ -1,60 +1,72 @@
 package defpackage;
+
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
 public final class mj1 implements Runnable {
     public final byte a;
-    public final vj1 b;
+    public final gk1 b;
 
-    public mj1(vj1 vj1Var, byte b) {
+    public mj1(gk1 gk1Var, byte b) {
         this.a = b;
-        this.b = vj1Var;
+        this.b = gk1Var;
     }
 
     @Override
     public final void run() {
+        boolean z;
         byte b = this.a;
-        vj1 vj1Var = this.b;
+        boolean z2 = false;
+        gk1 gk1Var = this.b;
         switch (b) {
             case 0:
-                vj1Var.y = null;
-                vj1Var.H = null;
-                vj1Var.p0 = null;
-                vj1Var.q0 = null;
-                vj1Var.s0 = null;
-                vj1Var.r0 = null;
-                vj1Var.t0 = 0.0d;
-                vj1Var.q0(false, true);
-                vj1Var.e.m(null, null, vj1Var.s, null);
-                vj1Var.h.setAnimation(vj1Var.N);
-                vj1Var.N.I(0);
+                j4h.u(gk1Var.getContext(), rf6.M0(2131748005, null));
                 return;
             case 1:
-                vj1Var.n0 = true;
-                vj1Var.u0();
+                j4h.u(gk1Var.getContext(), rf6.M0(2131747971, null));
                 return;
             case 2:
-                vj1Var.t0(false);
-                nbf nbfVar = vj1Var.x0;
-                if (nbfVar != null) {
-                    nbfVar.a(vj1Var, Long.valueOf(vj1Var.m0));
+                pgf pgfVar = gk1Var.a1;
+                if (pgfVar != null) {
+                    boolean z3 = gk1Var.i0;
+                    if (gk1Var.U0 != -1) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    kgf kgfVar = pgfVar.j3;
+                    if (z == gk1Var.d1.a()) {
+                        z2 = true;
+                    }
+                    kgfVar.O(z2);
+                    if (z3 && gk1Var.U0 != -1) {
+                        gk1Var.a();
+                        return;
+                    }
                     return;
                 }
                 return;
             case 3:
-                vj1Var.t0(false);
-                nbf nbfVar2 = vj1Var.x0;
-                if (nbfVar2 != null) {
-                    nbfVar2.a(vj1Var, Long.valueOf(vj1Var.m0));
+                int i = gk1Var.r0;
+                pm.r(gk1Var.v1);
+                if (gk1Var.m1 != gk1Var.n1) {
+                    ?? tLMethod = new TLMethod();
+                    tLMethod.channel = gg7.w1(i).j1(-gk1Var.s0);
+                    tLMethod.restricted = gk1Var.m1;
+                    ConnectionsManager.getInstance(i).sendRequest(tLMethod, new qj1(gk1Var, (byte) 0));
                     return;
                 }
                 return;
             case 4:
-                vj1Var.t0(true);
+                gk1Var.n1 = gk1Var.m1;
+                return;
+            case 5:
+                gk1Var.b1.setVisibility(8);
+                return;
+            case 6:
+                gk1Var.M0.setLoading(false);
                 return;
             default:
-                vj1Var.n0 = true;
-                if (vj1Var.x.length() > 0) {
-                    vj1Var.k0(vj1Var.x.getText().toString());
-                }
-                vj1Var.u0();
+                gk1Var.b1.setVisibility(8);
                 return;
         }
     }

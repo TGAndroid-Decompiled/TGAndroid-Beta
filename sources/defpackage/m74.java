@@ -1,30 +1,34 @@
 package defpackage;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 public interface m74 {
-    void A(o74 o74Var);
+    k74 A0(byte[] bArr, List list, int i, HashMap hashMap);
 
-    void B(boolean z);
+    int I0();
 
-    void C();
+    void K0(byte[] bArr, sl8 sl8Var);
 
-    void d(boolean z);
+    void L(byte[] bArr, byte[] bArr2);
 
-    void e(boolean z);
+    void T(byte[] bArr);
 
-    void f();
+    void V(b93 b93Var);
 
-    void g();
+    boolean V0(String str, byte[] bArr);
 
-    boolean i(o74 o74Var);
+    byte[] Z(byte[] bArr, byte[] bArr2);
 
-    void j(boolean z);
+    Map d(byte[] bArr);
 
-    boolean o();
+    l74 e();
 
-    boolean p();
+    void n0(byte[] bArr);
 
-    void u(float f, float f2, float[] fArr);
+    au4 r(byte[] bArr);
 
-    int[] v(o74 o74Var);
+    void release();
 
-    void x();
+    byte[] v();
 }

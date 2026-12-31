@@ -1,73 +1,44 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Wallet.c;
-public final class mi7 implements nbf {
+import org.telegram.tgnet.TLObject;
+public final class mi7 implements Runnable {
     public final byte a = 1;
     public final boolean b;
     public final long c;
-    public final ax7 d;
-    public final Object e;
+    public final int d;
+    public final long e;
     public final Object f;
+    public final Object h;
+    public final Object n;
+    public final Object r;
+    public final Object s;
 
-    public mi7(mk7 mk7Var, long j, e eVar, qzd qzdVar, boolean z) {
-        this.d = mk7Var;
+    public mi7(wi7 wi7Var, long j, boolean z, String str, long j2, int i, String str2, String str3, String str4) {
+        this.f = wi7Var;
         this.c = j;
-        this.e = eVar;
-        this.f = qzdVar;
         this.b = z;
+        this.h = str;
+        this.e = j2;
+        this.d = i;
+        this.n = str2;
+        this.r = str3;
+        this.s = str4;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        Object obj3 = this.f;
-        boolean z = this.b;
-        Object obj4 = this.e;
-        ax7 ax7Var = this.d;
-        switch (b) {
-            case 0:
-                mk7 mk7Var = (mk7) ax7Var;
-                e eVar = (e) obj4;
-                qzd qzdVar = (qzd) obj3;
-                y1d y1dVar = (y1d) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (tL_error == null) {
-                    mk7Var.getClass();
-                    nm.i3(new ki7(mk7Var, this.c, (byte) 20), 1000L);
-                    return;
-                }
-                qk.c0(mk7Var.currentAccount, tL_error, eVar, qzdVar, Boolean.valueOf(z));
-                return;
-            default:
-                gvf gvfVar = (gvf) ax7Var;
-                String str = (String) obj4;
-                c cVar = (c) obj3;
-                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-                String str2 = (String) obj2;
-                if (str2 != null) {
-                    gvfVar.h0.setLoading(false);
-                    v41.b0(gvfVar).f0(str2, false);
-                    return;
-                }
-                wallettransaction.peer = c.i(gvfVar.f, gvfVar.h, gvfVar.n);
-                wallettransaction.comment = str;
-                wallettransaction.comment_encrypted = z;
-                wallettransaction.date = gvfVar.getConnectionsManager().getCurrentTime();
-                nm.x1(gvfVar.L);
-                wrf.V0(gvfVar.getParentActivity(), gvfVar.getCurrentAccount(), wallettransaction, new yuf(gvfVar, cVar, this.c, (byte) 1), new wuf(gvfVar, (byte) 4), gvfVar.v0(), null, gvfVar.getResourceProvider());
-                nm.i3(new uuf(gvfVar, (byte) 3), 1000L);
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mi7.run():void");
     }
 
-    public mi7(gvf gvfVar, String str, boolean z, c cVar, long j) {
-        this.d = gvfVar;
-        this.e = str;
+    public mi7(l0b l0bVar, TLObject tLObject, Runnable runnable, jxb jxbVar, boolean z, long j, int i, z77 z77Var, long j2) {
+        this.f = l0bVar;
+        this.h = tLObject;
+        this.n = runnable;
+        this.r = jxbVar;
         this.b = z;
-        this.f = cVar;
         this.c = j;
+        this.d = i;
+        this.s = z77Var;
+        this.e = j2;
     }
 }

@@ -1,17 +1,31 @@
 package defpackage;
 
-import android.view.MotionEvent;
-import android.view.View;
-public final class ez0 extends View {
-    public int a;
+import android.animation.ValueAnimator;
+public final class ez0 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final mz0 b;
 
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
+    public ez0(mz0 mz0Var, byte b) {
+        this.a = b;
+        this.b = mz0Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        mz0 mz0Var = this.b;
+        switch (b) {
+            case 0:
+                mz0Var.c0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mz0Var.invalidate();
+                return;
+            case 1:
+                mz0Var.P = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                return;
+            default:
+                mz0Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mz0Var.invalidate();
+                return;
+        }
     }
 }

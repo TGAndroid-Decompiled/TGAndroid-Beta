@@ -1,17 +1,28 @@
 package defpackage;
-public abstract class tm5 {
-    public static int[] a() {
-        return new int[]{10000, 3600, 400, 20, -10787210, -8681059, -14341066, 2000, 1800, 280, 10, -2013375, -1482439, -7666429, 500, 900, 200, 7, -1214690, -1214690, -6606592, 250, 600, 150, 4, -1926647, -1926647, -6668800, 100, 300, 110, 3, -12539616, -12539616, -15244800, 50, 120, 80, 2, -12147733, -12147733, -16756594, 10, 60, 60, 1, -6988581, -6988581, -11991141, 0, 30, 30, 0, -6988581, -6988581, -11991141};
+
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public final class tm5 implements vm5, IInterface {
+    public final IBinder a;
+
+    public tm5(IBinder iBinder) {
+        this.a = iBinder;
     }
 
-    public static int b(int i, int i2, int i3) {
-        int[] iArr = mk7.w1(i).Z3;
-        for (int i4 = 0; i4 < iArr.length / 7; i4++) {
-            int i5 = i4 * 7;
-            if (i2 >= iArr[i5]) {
-                return iArr[i5 + 1 + i3];
-            }
+    public final void a(Parcel parcel, int i) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            this.a.transact(i, parcel, obtain, 0);
+            obtain.readException();
+        } finally {
+            parcel.recycle();
+            obtain.recycle();
         }
-        return 0;
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

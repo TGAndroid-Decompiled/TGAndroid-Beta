@@ -1,113 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.tl.TL_chatlists;
-public final class uj4 extends ck4 {
-    public final vj4 I;
-
-    public uj4(vj4 vj4Var, Context context, int i, int i2) {
-        super(context, null, i, i2);
-        this.I = vj4Var;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+public final class uj4 extends ad3 {
+    @Override
+    public final void D(rc9 rc9Var) {
+        View view = rc9Var.a;
+        ViewPropertyAnimator animate = view.animate();
+        this.A.add(rc9Var);
+        animate.setDuration(this.d).alpha(0.0f).scaleX(0.0f).scaleY(0.0f).setListener(new z02(this, rc9Var, animate, view, (byte) 3)).start();
     }
 
     @Override
-    public final void b(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
-        wj4 wj4Var = this.I.d;
-        wj4Var.T1.remove(tL_exportedChatlistInvite);
-        wj4Var.X0();
-        wj4Var.Y0(true);
+    public final long K(long j, long j2, long j3) {
+        return 0L;
     }
 
     @Override
-    public final void c() {
-        h16 I = h16.I(this.I.d.c, null, this);
-        I.b(2131232118, fj6.M0(2131751685, null), new Runnable(this) {
-            public final uj4 b;
+    public final long L() {
+        return 0L;
+    }
 
-            {
-                this.b = this;
-            }
+    @Override
+    public final long h() {
+        return 220L;
+    }
 
-            @Override
-            public final void run() {
-                byte b = r2;
-                uj4 uj4Var = this.b;
-                switch (b) {
-                    case 0:
-                        String str = uj4Var.y;
-                        if (str != null && nm.g(str)) {
-                            new v41(uj4Var.I.d.U1, null).k(false).j();
-                            return;
-                        }
-                        return;
-                    case 1:
-                        uj4Var.d();
-                        return;
-                    default:
-                        uj4Var.a();
-                        return;
-                }
-            }
-        }, false);
-        I.b(2131232335, fj6.M0(2131750352, null), new Runnable(this) {
-            public final uj4 b;
+    @Override
+    public final long j() {
+        return 220L;
+    }
 
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void run() {
-                byte b = r2;
-                uj4 uj4Var = this.b;
-                switch (b) {
-                    case 0:
-                        String str = uj4Var.y;
-                        if (str != null && nm.g(str)) {
-                            new v41(uj4Var.I.d.U1, null).k(false).j();
-                            return;
-                        }
-                        return;
-                    case 1:
-                        uj4Var.d();
-                        return;
-                    default:
-                        uj4Var.a();
-                        return;
-                }
-            }
-        }, false);
-        I.b(2131232123, fj6.M0(2131751457, null), new Runnable(this) {
-            public final uj4 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void run() {
-                byte b = r2;
-                uj4 uj4Var = this.b;
-                switch (b) {
-                    case 0:
-                        String str = uj4Var.y;
-                        if (str != null && nm.g(str)) {
-                            new v41(uj4Var.I.d.U1, null).k(false).j();
-                            return;
-                        }
-                        return;
-                    case 1:
-                        uj4Var.d();
-                        return;
-                    default:
-                        uj4Var.a();
-                        return;
-                }
-            }
-        }, true);
-        if (fj6.a0) {
-            I.i = (byte) 3;
-        }
-        I.c0();
+    @Override
+    public final void p(rc9 rc9Var) {
+        super.p(rc9Var);
+        View view = rc9Var.a;
+        view.setScaleX(0.0f);
+        view.setScaleY(0.0f);
     }
 }

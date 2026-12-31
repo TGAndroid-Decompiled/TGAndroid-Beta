@@ -1,128 +1,105 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Handler;
-import android.os.HandlerThread;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicInteger;
-public final class l5g {
-    public static final HashMap o = new HashMap();
-    public final Context a;
-    public final u6g b;
-    public final String c;
-    public boolean g;
-    public final Intent h;
-    public final c7g i;
-    public wia m;
-    public IInterface n;
-    public final ArrayList d = new ArrayList();
-    public final HashSet e = new HashSet();
-    public final Object f = new Object();
-    public final y6g k = new IBinder.DeathRecipient() {
-        @Override
-        public final void binderDied() {
-            l5g l5gVar = l5g.this;
-            int i = 0;
-            l5gVar.b.b("reportBinderDeath", new Object[0]);
-            if (l5gVar.j.get() == null) {
-                l5gVar.b.b("%s : Binder has died.", l5gVar.c);
-                ArrayList arrayList = l5gVar.d;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((w6g) obj).a(new RemoteException(String.valueOf(l5gVar.c).concat(" : Binder has died.")));
-                }
-                l5gVar.d.clear();
-                synchronized (l5gVar.f) {
-                    l5gVar.e();
-                }
-                return;
+import java.math.RoundingMode;
+public final class l5g implements k5g {
+    public final y94 a;
+    public final m8f b;
+    public final im2 c;
+    public final qq4 d;
+    public final int e;
+    public long f;
+    public int g;
+    public long h;
+
+    public l5g(y94 y94Var, m8f m8fVar, im2 im2Var, String str, int i) {
+        int i2;
+        this.a = y94Var;
+        this.b = m8fVar;
+        this.c = im2Var;
+        int i3 = im2Var.a;
+        int i4 = im2Var.b;
+        int i5 = (im2Var.d * i3) / 8;
+        int i6 = im2Var.c;
+        if (i6 == i5) {
+            int i7 = i4 * i5;
+            int i8 = i7 << 3;
+            int max = Math.max(i5, i7 / 10);
+            this.e = max;
+            pq4 pq4Var = new pq4();
+            pq4Var.r = rj7.n("audio/wav");
+            pq4Var.s = rj7.n(str);
+            pq4Var.i = i8;
+            pq4Var.j = i8;
+            pq4Var.t = max;
+            pq4Var.M = i3;
+            int i9 = im2Var.f;
+            if (i9 == 0) {
+                i2 = -1;
+            } else {
+                i2 = i9 << 2;
             }
-            cze.e();
+            pq4Var.N = i2;
+            pq4Var.O = i4;
+            pq4Var.P = i;
+            this.d = new qq4(pq4Var);
+            return;
         }
-    };
-    public final AtomicInteger l = new AtomicInteger(0);
-    public final WeakReference j = new WeakReference(null);
-
-    public l5g(Context context, u6g u6gVar, String str, Intent intent, c7g c7gVar) {
-        this.a = context;
-        this.b = u6gVar;
-        this.c = str;
-        this.h = intent;
-        this.i = c7gVar;
+        throw k48.a("Expected block size: " + i5 + "; got: " + i6, null);
     }
 
-    public static void b(l5g l5gVar, w6g w6gVar) {
-        IInterface iInterface = l5gVar.n;
-        u6g u6gVar = l5gVar.b;
-        ArrayList arrayList = l5gVar.d;
-        int i = 0;
-        if (iInterface == null && !l5gVar.g) {
-            u6gVar.b("Initiate binding to the service.", new Object[0]);
-            arrayList.add(w6gVar);
-            wia wiaVar = new wia(l5gVar, (byte) 1);
-            l5gVar.m = wiaVar;
-            l5gVar.g = true;
-            if (!l5gVar.a.bindService(l5gVar.h, wiaVar, 1)) {
-                u6gVar.b("Failed to bind to the service.", new Object[0]);
-                l5gVar.g = false;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((w6g) obj).a(new RuntimeException("Failed to bind to the service."));
-                }
-                arrayList.clear();
+    @Override
+    public final boolean a(ec3 ec3Var, long j) {
+        int i;
+        int i2;
+        int i3;
+        long j2 = j;
+        while (true) {
+            i = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
+            if (i <= 0 || (i2 = this.g) >= (i3 = this.e)) {
+                break;
             }
-        } else if (l5gVar.g) {
-            u6gVar.b("Waiting to bind to the service.", new Object[0]);
-            arrayList.add(w6gVar);
-        } else {
-            w6gVar.run();
-        }
-    }
-
-    public final Handler a() {
-        Handler handler;
-        HashMap hashMap = o;
-        synchronized (hashMap) {
-            if (!hashMap.containsKey(this.c)) {
-                HandlerThread handlerThread = new HandlerThread(this.c, 10);
-                handlerThread.start();
-                hashMap.put(this.c, new Handler(handlerThread.getLooper()));
+            int f = this.b.f(ec3Var, (int) Math.min(i3 - i2, j2), true);
+            if (f == -1) {
+                j2 = 0;
+            } else {
+                this.g += f;
+                j2 -= f;
             }
-            handler = (Handler) hashMap.get(this.c);
         }
-        return handler;
+        im2 im2Var = this.c;
+        int i4 = im2Var.c;
+        int i5 = this.g / i4;
+        if (i5 > 0) {
+            long j3 = this.f;
+            long j4 = this.h;
+            long j5 = im2Var.b;
+            String str = pjf.a;
+            int i6 = i5 * i4;
+            int i7 = this.g - i6;
+            this.b.a(j3 + pjf.g0(j4, 1000000L, j5, RoundingMode.DOWN), 1, i6, i7, null);
+            this.h += i5;
+            this.g = i7;
+        }
+        if (i <= 0) {
+            return true;
+        }
+        return false;
     }
 
-    public final void c(w6g w6gVar, TaskCompletionSource taskCompletionSource) {
-        a().post(new a7g(this, w6gVar.c(), taskCompletionSource, w6gVar));
+    @Override
+    public final void b(long j) {
+        this.f = j;
+        this.g = 0;
+        this.h = 0L;
     }
 
-    public final void d(TaskCompletionSource taskCompletionSource) {
-        synchronized (this.f) {
-            this.e.remove(taskCompletionSource);
-        }
-        a().post(new k5g(this, (byte) 1));
-    }
-
-    public final void e() {
-        HashSet hashSet = this.e;
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            ((TaskCompletionSource) it.next()).trySetException(new RemoteException(String.valueOf(this.c).concat(" : Binder has died.")));
-        }
-        hashSet.clear();
+    @Override
+    public final void c(int i, long j) {
+        o5g o5gVar = new o5g(this.c, 1, i, j);
+        this.a.S1(o5gVar);
+        qq4 qq4Var = this.d;
+        m8f m8fVar = this.b;
+        m8fVar.g(qq4Var);
+        m8fVar.d(o5gVar.e);
     }
 }

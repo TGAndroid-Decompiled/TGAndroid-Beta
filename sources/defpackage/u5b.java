@@ -1,71 +1,42 @@
 package defpackage;
-public final class u5b implements ubf {
-    public final byte a = 1;
-    public final h7b b;
-    public final int c;
-    public final ubf d;
-    public final boolean[] e;
-    public final ubf f;
 
-    public u5b(h7b h7bVar, int i, ubf ubfVar, boolean[] zArr, ubf ubfVar2) {
-        this.b = h7bVar;
-        this.c = i;
-        this.d = ubfVar;
-        this.e = zArr;
-        this.f = ubfVar2;
+import org.telegram.messenger.MediaController;
+public final class u5b implements Runnable {
+    public final byte a;
+    public final e6b b;
+
+    public u5b(e6b e6bVar, byte b) {
+        this.a = b;
+        this.b = e6bVar;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        String str = "failed";
-        ubf ubfVar = this.f;
-        boolean[] zArr = this.e;
-        ubf ubfVar2 = this.d;
-        int i = this.c;
-        h7b h7bVar = this.b;
-        Boolean bool = (Boolean) obj;
+        e6b e6bVar = this.b;
         switch (b) {
             case 0:
-                zArr[0] = true;
-                if (i > 0) {
-                    h7bVar.P();
-                }
-                if (ubfVar2 != null) {
-                    if (bool.booleanValue()) {
-                        str = "paid";
-                    }
-                    ubfVar2.a(str);
-                }
-                if (ubfVar != null) {
-                    ubfVar.a(Boolean.TRUE);
+                jue jueVar = e6bVar.W;
+                if (jueVar != null) {
+                    e6bVar.W = null;
+                    e6bVar.removeView(jueVar);
                     return;
                 }
                 return;
             default:
-                if (i > 0) {
-                    h7bVar.P();
-                }
-                if (ubfVar2 != null) {
-                    ubfVar2.a(Boolean.TRUE);
-                }
-                zArr[0] = true;
-                if (ubfVar != null) {
-                    if (bool.booleanValue()) {
-                        str = "paid";
+                c6b c6bVar = e6bVar.d0;
+                if (c6bVar != null) {
+                    if (c6bVar.r != null) {
+                        MediaController.x().c(e6bVar.d0.r);
+                        le4.I(e6bVar.a).b(e6bVar.d0.b, false);
+                        e6bVar.d0.getClass();
                     }
-                    ubfVar.a(str);
-                    return;
+                    e6bVar.d0.a();
+                    e6bVar.d0 = null;
                 }
+                e6bVar.h0.a();
+                e6bVar.h0 = null;
                 return;
         }
-    }
-
-    public u5b(h7b h7bVar, boolean[] zArr, int i, ubf ubfVar, ubf ubfVar2) {
-        this.b = h7bVar;
-        this.e = zArr;
-        this.c = i;
-        this.d = ubfVar;
-        this.f = ubfVar2;
     }
 }

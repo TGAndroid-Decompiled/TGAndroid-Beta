@@ -6,21 +6,30 @@ import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class x4e extends TLMethod {
-    public g8c peer;
+    private int flags;
+    public h4c id;
+    public boolean my_stories_from;
+    public int until_date;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "messages.reportSpam";
+        return "contacts.block";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-820669733);
-        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1959740670);
+        int flag = TLObject.setFlag(this.flags, 1, this.my_stories_from);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.until_date);
+        }
+        this.id.serializeToStream(outputSerializedData);
     }
 }

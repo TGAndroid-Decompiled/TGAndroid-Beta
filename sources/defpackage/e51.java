@@ -1,65 +1,82 @@
 package defpackage;
-public final class e51 implements e0f {
+
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+public final class e51 {
+    public static volatile e51[] g = new e51[4];
+    public static final Object[] h = new Object[4];
     public final int a;
-    public final et4 b;
-    public final fs3 c = new fs3();
-    public et4 d;
-    public e0f e;
-    public long f;
+    public long b;
+    public aed c;
+    public final ArrayList d = new ArrayList();
+    public boolean e;
+    public boolean f;
 
-    public e51(int i, int i2, et4 et4Var) {
-        this.a = i2;
-        this.b = et4Var;
-    }
-
-    @Override
-    public final void a(long j, int i, int i2, int i3, d0f d0fVar) {
-        long j2 = this.f;
-        if (j2 != -9223372036854775807L && j >= j2) {
-            this.e = this.c;
+    static {
+        for (int i = 0; i < 4; i++) {
+            h[i] = new Object();
         }
-        e0f e0fVar = this.e;
-        String str = lbf.a;
-        e0fVar.a(j, i, i2, i3, d0fVar);
     }
 
-    @Override
-    public final void b(r88 r88Var, int i, int i2) {
-        e0f e0fVar = this.e;
-        String str = lbf.a;
-        e0fVar.e(i, r88Var);
+    public e51(int i) {
+        this.a = i;
     }
 
-    @Override
-    public final int c(a93 a93Var, int i, boolean z) {
-        e0f e0fVar = this.e;
-        String str = lbf.a;
-        return e0fVar.f(a93Var, i, z);
-    }
-
-    @Override
-    public final void e(int i, r88 r88Var) {
-        mob.f(this, r88Var, i);
-    }
-
-    @Override
-    public final int f(a93 a93Var, int i, boolean z) {
-        return c(a93Var, i, z);
-    }
-
-    @Override
-    public final void g(et4 et4Var) {
-        et4 et4Var2 = this.b;
-        if (et4Var2 != null) {
-            et4Var = et4Var.e(et4Var2);
+    public static e51 a(int i) {
+        e51 e51Var;
+        e51 e51Var2 = g[i];
+        if (e51Var2 == null) {
+            synchronized (h[i]) {
+                e51Var = g[i];
+                if (e51Var == null) {
+                    e51[] e51VarArr = g;
+                    e51 e51Var3 = new e51(i);
+                    e51VarArr[i] = e51Var3;
+                    e51Var = e51Var3;
+                }
+            }
+            return e51Var;
         }
-        this.d = et4Var;
-        e0f e0fVar = this.e;
-        String str = lbf.a;
-        e0fVar.g(et4Var);
+        return e51Var2;
     }
 
-    @Override
-    public final void d(long j) {
+    public final void b() {
+        this.f = false;
+        c(null);
+    }
+
+    public final void c(yjf yjfVar) {
+        boolean z;
+        if (yjfVar != null) {
+            this.d.add(yjfVar);
+        }
+        if (!this.e) {
+            if (System.currentTimeMillis() - this.b <= 60000 && (z = this.f)) {
+                if (z) {
+                    d();
+                    return;
+                }
+                return;
+            }
+            this.e = true;
+            ConnectionsManager.getInstance(this.a).sendRequest(new ewd((byte) 5), new hg(this, (byte) 8));
+        }
+    }
+
+    public final void d() {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.d;
+            if (i < arrayList.size()) {
+                if (arrayList.get(i) != null) {
+                    ((yjf) arrayList.get(i)).a(this.c);
+                }
+                i++;
+            } else {
+                arrayList.clear();
+                ws7.f(this.a).k(ws7.h4, new Object[0]);
+                return;
+            }
+        }
     }
 }

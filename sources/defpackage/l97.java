@@ -2,497 +2,234 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
 import android.graphics.RectF;
+import android.view.KeyEvent;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public abstract class l97 extends FrameLayout implements ax7 {
-    public final Rect H;
-    private Path I;
-    public Paint J;
-    public Integer K;
-    public boolean L;
-    public boolean M;
-    public boolean N;
-    public final yv6 O;
-    public sza P;
-    public boolean Q;
-    public float R;
-    public boolean S;
-    public int T;
-    public ArrayList U;
-    public final i97 V;
-    public in0 W;
-    public final ule a;
-    private final Path a0;
-    public final k97 b;
-    public final RectF b0;
-    public final jh2 c;
-    public final g97 d;
-    public final h58 e;
-    public final d97 f;
-    public final e h;
-    public float n;
-    public float r;
-    public float s;
-    public float w;
-    public k0 x;
-    public j97 y;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class l97 extends FrameLayout {
+    public final byte a;
+    public final w97 b;
 
-    public l97(Context context, long j, long j2, e eVar, ule uleVar) {
+    public l97(w97 w97Var, Context context, byte b) {
         super(context);
-        this.H = new Rect();
-        this.L = false;
-        this.M = false;
-        this.N = false;
-        this.O = new yv6(this, (byte) 8);
-        this.Q = false;
-        this.R = 0.0f;
-        this.S = false;
-        this.V = new i97(this);
-        this.a0 = new Path();
-        this.b0 = new RectF();
-        this.h = eVar;
-        this.a = uleVar;
-        setVisibility(8);
-        setWillNotDraw(false);
-        setClipToOutline(true);
-        this.w = (int) Math.min(nm.M(126.0f), nm.q.y * 0.22f);
-        k97 k97Var = new k97(this, context, uleVar);
-        this.b = k97Var;
-        jh2 jh2Var = new jh2(this, (byte) 3, false);
-        this.c = jh2Var;
-        jh2Var.i1(1);
-        g97 g97Var = new g97(this);
-        this.d = g97Var;
-        g97Var.O = new h97(this);
-        re3 re3Var = new re3();
-        re3Var.c = (short) 150;
-        re3Var.e = (short) 150;
-        re3Var.f = (short) 150;
-        re3Var.g = (short) 150;
-        re3Var.d = (short) 150;
-        re3Var.o = i63.f;
-        re3Var.C = false;
-        k97Var.setItemAnimator(re3Var);
-        k97Var.setClipToPadding(false);
-        k97Var.setLayoutManager(jh2Var);
-        d97 d97Var = new d97(context, j, j2, new kf4(this, eVar, false, (byte) 15), uleVar, h());
-        this.f = d97Var;
-        ?? gh9Var = new gh9();
-        gh9Var.d = null;
-        gh9Var.f = false;
-        td5 td5Var = new td5(gh9Var, (byte) 1);
-        gh9Var.c = d97Var;
-        d97Var.B(td5Var);
-        this.e = gh9Var;
-        k97Var.setAdapter(gh9Var);
-        k97Var.setTranslationY(nm.M(6.0f));
-        addView(k97Var, euh.c(-1.0f, -1));
-        setReversed(false);
-    }
-
-    public boolean a() {
-        return true;
-    }
-
-    public final void b() {
-        int i;
-        g97 g97Var;
-        d97 d97Var;
-        int height;
-        k97 k97Var = this.b;
-        if (k97Var != null && this.c != null) {
-            boolean g = g();
-            this.s = 0.0f;
-            h58 h58Var = this.e;
-            if (g) {
-                if (h58Var.f) {
-                    height = h58Var.e.getTop();
-                } else {
-                    height = getHeight();
-                }
-                float min = Math.min(Math.max(0.0f, k97Var.getTranslationY() + height) + this.s, (1.0f - this.R) * getHeight());
-                this.n = 0.0f;
-                this.r = min;
-            } else {
-                if (h58Var.f) {
-                    i = h58Var.e.getBottom();
-                } else {
-                    i = 0;
-                }
-                this.n = Math.max(Math.max(0.0f, k97Var.getTranslationY() + i) - this.s, this.R * getHeight());
-                this.r = getMeasuredHeight();
-            }
-            in0 in0Var = this.W;
-            if (in0Var != null) {
-                in0Var.setBounds(0, ((int) this.n) - nm.M(5.0f), getMeasuredWidth(), nm.M(5.0f) + ((int) this.r));
-                this.a0.rewind();
-                Rect rect = this.W.V.m;
-                RectF rectF = this.b0;
-                rectF.set(rect);
-                if (k97Var != null && (g97Var = this.d) != null && k97Var.getLayoutManager() == g97Var && (d97Var = this.f) != null && d97Var.V != null) {
-                    rectF.inset(nm.M(2.0f), nm.M(2.0f));
-                    this.a0.addRoundRect(rectF, nm.M(20.0f), nm.M(20.0f), Path.Direction.CW);
-                } else {
-                    this.a0.addRoundRect(rectF, nm.M(22.0f), nm.M(22.0f), Path.Direction.CW);
-                }
-                this.a0.close();
-                invalidate();
-            }
-        }
-    }
-
-    public final void c() {
-        boolean z;
-        float f;
-        int i;
-        g97 g97Var;
-        d97 d97Var;
-        k97 k97Var = this.b;
-        if (k97Var != null && this.c != null) {
-            int i2 = 0;
-            if (k97Var != null && (g97Var = this.d) != null && k97Var.getLayoutManager() == g97Var && (d97Var = this.f) != null && d97Var.V != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (this.W == null) {
-                k97Var.setPadding(0, 0, 0, 0);
-                return;
-            }
-            float f2 = 5.0f;
-            if (z) {
-                f = 7.0f;
-            } else {
-                f = 5.0f;
-            }
-            int M = nm.M(f);
-            if (z) {
-                i = nm.M(2.0f);
-                f2 = 7.0f;
-            } else {
-                i = 0;
-            }
-            int M2 = nm.M(f2);
-            if (z) {
-                i2 = nm.M(2.0f);
-            }
-            k97Var.setPadding(M, i, M2, i2);
-        }
-    }
-
-    public final float d() {
-        if (getVisibility() != 0 || g()) {
-            return 0.0f;
-        }
-        return getMeasuredHeight() - this.n;
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ex7.r4) {
-            nm.e0(this.b, new ao0((byte) 18));
-        }
+        this.a = b;
+        this.b = w97Var;
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        int i;
-        int i2;
-        float min;
-        int u0;
-        int height;
-        in0 in0Var = this.W;
-        if (in0Var != null) {
-            in0Var.draw(canvas);
-            canvas.save();
-            canvas.clipPath(this.a0);
-            super.dispatchDraw(canvas);
-            canvas.restore();
-            return;
-        }
-        boolean g = g();
-        d97 d97Var = this.f;
-        if ((d97Var.N() || d97Var.V != null) && ((d97Var.B0 || d97Var.E0 != null) && d97Var.I() == null && d97Var.Y == null)) {
-            i = 2;
-        } else {
-            i = 0;
-        }
-        this.s = nm.M(i + 2);
-        canvas.save();
-        float M = nm.M(6.0f);
-        float f = this.n;
-        h58 h58Var = this.e;
-        k97 k97Var = this.b;
-        Rect rect = this.H;
-        if (g) {
-            if (h58Var.f) {
-                height = h58Var.e.getTop();
-            } else {
-                height = getHeight();
-            }
-            float min2 = Math.min(Math.max(0.0f, k97Var.getTranslationY() + height) + this.s, (1.0f - this.R) * getHeight());
-            this.n = 0.0f;
-            int measuredWidth = getMeasuredWidth();
-            this.r = min2;
-            rect.set(0, 0, measuredWidth, (int) min2);
-            min = Math.min(M, Math.abs(getMeasuredHeight() - this.r));
-            if (min > 0.0f) {
-                canvas.clipRect(0, 0, getWidth(), getHeight());
-                rect.top -= (int) min;
-            }
-        } else {
-            if (k97Var.getLayoutManager() == this.d) {
-                this.s += nm.M(2.0f);
-                M += nm.M(2.0f);
-            }
-            if (h58Var.f) {
-                i2 = h58Var.e.getBottom();
-            } else {
-                i2 = 0;
-            }
-            float max = Math.max(0.0f, k97Var.getTranslationY() + i2) - this.s;
-            this.n = max;
-            float max2 = Math.max(max, this.R * getHeight());
-            this.n = max2;
-            int measuredWidth2 = getMeasuredWidth();
-            float measuredHeight = getMeasuredHeight();
-            this.r = measuredHeight;
-            rect.set(0, (int) max2, measuredWidth2, (int) measuredHeight);
-            min = Math.min(M, Math.abs(this.n));
-            if (min > 0.0f) {
-                canvas.clipRect(0, 0, getWidth(), getHeight());
-                rect.bottom += (int) min;
-            }
-        }
-        if (Math.abs(f - this.n) > 0.1f) {
-            i();
-        }
-        if (this.J == null) {
-            Paint paint = new Paint(1);
-            this.J = paint;
-            paint.setShadowLayer(nm.M(4.0f), 0.0f, 0.0f, 503316480);
-        }
-        Paint paint2 = this.J;
-        Integer num = this.K;
-        if (num != null) {
-            u0 = num.intValue();
-        } else {
-            u0 = yle.u0(yle.De, this.a);
-        }
-        paint2.setColor(u0);
-        f(canvas, rect, min);
-        canvas.clipRect(rect);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    public final float e() {
-        if (getVisibility() == 0 && g()) {
-            return this.r;
-        }
-        return 0.0f;
-    }
-
-    public void f(Canvas canvas, Rect rect, float f) {
-        RectF rectF = nm.P;
-        rectF.set(rect);
-        canvas.drawRoundRect(rectF, f, f, this.J);
-    }
-
-    public final boolean g() {
-        nh9 layoutManager = this.b.getLayoutManager();
-        jh2 jh2Var = this.c;
-        if (layoutManager == jh2Var && jh2Var.t) {
-            return true;
-        }
-        return false;
-    }
-
-    public d97 getAdapter() {
-        return this.f;
-    }
-
-    public xb6 getCurrentLayoutManager() {
-        nh9 layoutManager = this.b.getLayoutManager();
-        jh2 jh2Var = this.c;
-        if (layoutManager == jh2Var) {
-            return jh2Var;
-        }
-        return this.d;
-    }
-
-    public k97 getListView() {
-        return this.b;
-    }
-
-    public xb6 getNeededLayoutManager() {
-        d97 d97Var = this.f;
-        if ((!d97Var.N() && d97Var.V == null) || (!d97Var.B0 && d97Var.E0 == null)) {
-            return this.c;
-        }
-        return this.d;
-    }
-
-    public boolean h() {
-        return this instanceof pf8;
-    }
-
-    public final void o(boolean z) {
-        long j;
-        float computeVerticalScrollOffset;
-        int i;
-        if (z) {
-            boolean g = g();
-            if (!this.N) {
-                this.M = true;
-                k97 k97Var = this.b;
-                nh9 layoutManager = k97Var.getLayoutManager();
-                jh2 jh2Var = this.c;
-                if (layoutManager == jh2Var) {
-                    if (g) {
-                        i = -100000;
-                    } else {
-                        i = 100000;
+        Canvas canvas2;
+        byte b = this.a;
+        w97 w97Var = this.b;
+        switch (b) {
+            case 0:
+                super.dispatchDraw(canvas);
+                m97 m97Var = w97Var.d0;
+                m97Var.e(canvas);
+                ArrayList arrayList = m97Var.J;
+                boolean z = true;
+                float f = -1.0f;
+                if (!arrayList.isEmpty()) {
+                    ay3 ay3Var = (ay3) c50.g(1, arrayList);
+                    ImageReceiver imageReceiver = ay3Var.r;
+                    tq5 tq5Var = imageReceiver.j0;
+                    if (tq5Var == null) {
+                        tq5Var = imageReceiver.S;
                     }
-                    jh2Var.g1(0, i);
-                }
-                if (getVisibility() == 8) {
-                    this.R = 1.0f;
-                    if (g) {
-                        computeVerticalScrollOffset = -(this.w + nm.M(12.0f));
-                    } else {
-                        computeVerticalScrollOffset = k97Var.computeVerticalScrollOffset() + this.w;
+                    if (tq5Var == null) {
+                        tq5Var = imageReceiver.a0;
                     }
-                    k97Var.setTranslationY(computeVerticalScrollOffset);
+                    if (tq5Var != null) {
+                        String str = ay3Var.s;
+                        if (str == null) {
+                            TLRPC.Document document = tq5Var.i;
+                            if (document != null) {
+                                str = le4.t("tgs", document);
+                                ay3Var.s = str;
+                            } else {
+                                str = le4.t("tgs", tq5Var.f);
+                                ay3Var.s = str;
+                            }
+                        }
+                        if (str != null) {
+                            Float s = sq5.z().s(ay3Var.s);
+                            if (s == null) {
+                                s = Float.valueOf(1.0f);
+                            }
+                            f = (s.floatValue() * 0.55f) + 0.15f + (s.floatValue() * 0.3f);
+                        }
+                    }
                 }
-            }
-            setVisibility(0);
-        } else {
-            this.M = false;
-        }
-        this.N = z;
-        yv6 yv6Var = this.O;
-        nm.r(yv6Var);
-        sza szaVar = this.P;
-        if (szaVar != null) {
-            szaVar.d();
-        }
-        e eVar = this.h;
-        if (eVar != null && eVar.getFragmentBeginToShow()) {
-            j = 0;
-        } else {
-            j = 100;
-        }
-        nm.i3(yv6Var, j);
-        if (z) {
-            m();
-        } else {
-            j();
+                if (f != -2.0f) {
+                    w97Var.a0.h((f < 0.0f || f >= 1.0f) ? false : false);
+                }
+                if (!m97Var.J.isEmpty()) {
+                    invalidate();
+                    return;
+                }
+                return;
+            default:
+                if (w97Var.H > 0.0f && w97Var.h != null) {
+                    w97Var.n.reset();
+                    float width = getWidth() / w97Var.e.getWidth();
+                    w97Var.n.postScale(width, width);
+                    w97Var.f.setLocalMatrix(w97Var.n);
+                    w97Var.h.setAlpha((int) (w97Var.H * 255.0f));
+                    canvas2 = canvas;
+                    canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), w97Var.h);
+                } else {
+                    canvas2 = canvas;
+                }
+                super.dispatchDraw(canvas2);
+                return;
         }
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ex7.e().b(this, ex7.r4);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ex7.e().n(this, ex7.r4);
+    public final boolean dispatchKeyEventPreIme(KeyEvent keyEvent) {
+        switch (this.a) {
+            case 1:
+                if (keyEvent != null && keyEvent.getKeyCode() == 4 && keyEvent.getAction() == 1) {
+                    this.b.onBackPressed();
+                    return true;
+                }
+                return super.dispatchKeyEventPreIme(keyEvent);
+            default:
+                return super.dispatchKeyEventPreIme(keyEvent);
+        }
     }
 
     @Override
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        b();
+        int i5;
+        float f;
+        int measuredHeight;
+        n97 n97Var;
+        int height;
+        switch (this.a) {
+            case 1:
+                super.onLayout(z, i, i2, i3, i4);
+                w97 w97Var = this.b;
+                if (!w97Var.j0 || w97Var.k0) {
+                    ArrayList arrayList = w97Var.Q;
+                    s97 s97Var = w97Var.N;
+                    if (w97Var.I.getWidth() > 0) {
+                        int[] iArr = new int[2];
+                        w97Var.b(iArr);
+                        w97Var.a0.setScaleX(w97Var.Z.getScaleX());
+                        w97Var.a0.setScaleY(w97Var.Z.getScaleY());
+                        int[] iArr2 = w97Var.u0;
+                        iArr2[0] = iArr[0];
+                        iArr2[1] = iArr[1];
+                        int measuredHeight2 = s97Var.getMeasuredHeight() - w97Var.a0.getHeight();
+                        if (w97Var.h0 != null) {
+                            i5 = pm.M(320.0f);
+                        } else {
+                            i5 = 0;
+                        }
+                        int i6 = measuredHeight2 + i5;
+                        int M = pm.M(8.0f) + w97Var.d.b;
+                        if (arrayList.isEmpty()) {
+                            f = -6.0f;
+                        } else {
+                            f = 48.0f;
+                        }
+                        int M2 = pm.M(f);
+                        ViewGroup viewGroup = w97Var.c0;
+                        if (viewGroup == null) {
+                            measuredHeight = 0;
+                        } else {
+                            measuredHeight = viewGroup.getMeasuredHeight();
+                        }
+                        int i7 = M2 + measuredHeight;
+                        int measuredHeight3 = (w97Var.J.getMeasuredHeight() - pm.M(8.0f)) - w97Var.d.d;
+                        if (iArr[1] + i7 > measuredHeight3) {
+                            iArr[1] = measuredHeight3 - i7;
+                        }
+                        if (iArr[1] - i6 < M) {
+                            iArr[1] = M + i6;
+                        }
+                        if (w97Var.Z.getHeight() + iArr[1] + i7 > measuredHeight3) {
+                            iArr[1] = (measuredHeight3 - i7) - w97Var.Z.getHeight();
+                        }
+                        w97Var.a0.setX(pm.M(6.0f) + (iArr[0] - (n97Var.getWidth() - w97Var.a0.l())));
+                        w97Var.a0.setY(iArr[1]);
+                        if (w97Var.s0) {
+                            iArr[0] = iArr[0] - (w97Var.b0 - w97Var.Z.l());
+                        }
+                        s97Var.setX((pm.M(7.0f) + iArr[0]) - s97Var.getMeasuredWidth());
+                        if (w97Var.j0) {
+                            qp8.u(s97Var.animate().translationY(((w97Var.a0.getHeight() + iArr[1]) - s97Var.getMeasuredHeight()) - s97Var.getTop()), jb2.V, 250L);
+                        } else {
+                            s97Var.setY((w97Var.a0.getHeight() + iArr[1]) - s97Var.getMeasuredHeight());
+                        }
+                        ViewGroup viewGroup2 = w97Var.c0;
+                        if (viewGroup2 != null) {
+                            viewGroup2.setX((pm.M(7.0f) + iArr[0]) - w97Var.c0.getMeasuredWidth());
+                            ViewGroup viewGroup3 = w97Var.c0;
+                            int i8 = iArr[1];
+                            if (arrayList.isEmpty()) {
+                                height = -pm.M(6.0f);
+                            } else {
+                                height = w97Var.a0.getHeight();
+                            }
+                            viewGroup3.setY(i8 + height);
+                        }
+                        FrameLayout frameLayout = w97Var.g0;
+                        if (frameLayout != null) {
+                            frameLayout.setX(c50.d(6.0f, (w97Var.a0.l() + iArr[0]) - w97Var.g0.getMeasuredWidth(), 0));
+                            RectF rectF = w97Var.o0;
+                            if (rectF != null) {
+                                FrameLayout frameLayout2 = w97Var.g0;
+                                float max = Math.max(w97Var.d.b, rectF.top - frameLayout2.getMeasuredWidth());
+                                w97Var.f0 = max;
+                                frameLayout2.setY(max);
+                                o97 o97Var = w97Var.h0;
+                                if (o97Var != null) {
+                                    o97Var.setY(Math.max(w97Var.d.b, (w97Var.o0.top - pm.M(24.0f)) - w97Var.h0.getMeasuredHeight()));
+                                }
+                            } else {
+                                float height2 = (w97Var.a0.getHeight() + iArr[1]) - s97Var.getMeasuredHeight();
+                                FrameLayout frameLayout3 = w97Var.g0;
+                                float max2 = Math.max(w97Var.d.b, height2 - frameLayout3.getMeasuredHeight()) + pm.M(24.0f);
+                                w97Var.f0 = max2;
+                                frameLayout3.setY(max2);
+                                o97 o97Var2 = w97Var.h0;
+                                if (o97Var2 != null) {
+                                    o97Var2.setY(Math.max(0.0f, (height2 - o97Var2.getMeasuredHeight()) - w97Var.f0));
+                                }
+                            }
+                        }
+                    }
+                    w97Var.j0 = true;
+                    return;
+                }
+                return;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+        }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        c();
-        super.onMeasure(i, i2);
-    }
-
-    public final void p(j97 j97Var) {
-        this.y = j97Var;
-        k97 listView = getListView();
-        k0 k0Var = new k0(this, j97Var, (byte) 16);
-        this.x = k0Var;
-        listView.setOnItemClickListener(k0Var);
-        getListView().setOnTouchListener(new b7(this, (byte) 9));
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.L) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    public void setBackgroundDrawable(in0 in0Var) {
-        this.W = in0Var;
-        in0Var.s(nm.M(22.0f));
-        this.W.r(nm.M(5.0f));
-        c();
-    }
-
-    public void setDialogId(long j) {
-        d97 d97Var = this.f;
-        if (d97Var.n != j) {
-            d97Var.n = j;
-        }
-    }
-
-    public void setIgnoreLayout(boolean z) {
-        this.L = z;
-    }
-
-    public void setOverrideColor(int i) {
-        this.K = Integer.valueOf(i);
-        invalidate();
-    }
-
-    public void setReversed(boolean z) {
-        if (z != g()) {
-            this.M = true;
-            this.c.j1(z);
-            d97 d97Var = this.f;
-            if (d97Var.P0 != z) {
-                d97Var.P0 = z;
-                int i = d97Var.Q0;
-                if (i > 0) {
-                    d97Var.g(0);
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 1:
+                super.onSizeChanged(i, i2, i3, i4);
+                w97 w97Var = this.b;
+                pm0.d(w97Var.m0, w97Var.I);
+                ViewGroup viewGroup = w97Var.c0;
+                if (viewGroup != null) {
+                    viewGroup.invalidate();
+                    return;
                 }
-                if (i > 1) {
-                    d97Var.g(i - 1);
-                }
-            }
+                return;
+            default:
+                super.onSizeChanged(i, i2, i3, i4);
+                return;
         }
-    }
-
-    public void i() {
-    }
-
-    public void j() {
-    }
-
-    public void m() {
-    }
-
-    public void k(ntb ntbVar) {
-    }
-
-    public void l(boolean z) {
-    }
-
-    public void n(boolean z) {
     }
 }

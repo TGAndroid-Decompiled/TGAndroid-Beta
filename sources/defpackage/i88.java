@@ -1,105 +1,159 @@
 package defpackage;
 
-import android.graphics.Color;
-import java.util.Arrays;
-public final class i88 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public boolean f;
-    public int g;
-    public int h;
-    public float[] i;
+import android.content.ActivityNotFoundException;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.m;
+public final class i88 extends WebViewClient {
+    public final byte a;
+    public final Context b;
+    public final m c;
 
-    public i88(int i, int i2) {
-        this.a = Color.red(i);
-        this.b = Color.green(i);
-        this.c = Color.blue(i);
-        this.d = i;
-        this.e = i2;
+    public i88(m mVar, Context context, byte b) {
+        this.a = b;
+        this.c = mVar;
+        this.b = context;
     }
 
-    public final void a() {
-        int p;
-        int p2;
-        if (!this.f) {
-            int i = this.d;
-            int i2 = so2.i(4.5f, -1, i);
-            int i3 = so2.i(3.0f, -1, i);
-            if (i2 != -1 && i3 != -1) {
-                this.h = so2.p(-1, i2);
-                this.g = so2.p(-1, i3);
-                this.f = true;
+    @Override
+    public final void onPageFinished(WebView webView, String str) {
+        byte b = this.a;
+        m mVar = this.c;
+        switch (b) {
+            case 0:
+                super.onPageFinished(webView, str);
+                mVar.D0 = false;
+                mVar.V0(true, false);
+                mVar.Y0();
                 return;
-            }
-            int i4 = so2.i(4.5f, -16777216, i);
-            int i5 = so2.i(3.0f, -16777216, i);
-            if (i4 != -1 && i5 != -1) {
-                this.h = so2.p(-16777216, i4);
-                this.g = so2.p(-16777216, i5);
-                this.f = true;
+            default:
+                super.onPageFinished(webView, str);
+                mVar.D0 = false;
+                mVar.V0(true, false);
+                mVar.Y0();
                 return;
-            }
-            if (i2 != -1) {
-                p = so2.p(-1, i2);
-            } else {
-                p = so2.p(-16777216, i4);
-            }
-            this.h = p;
-            if (i3 != -1) {
-                p2 = so2.p(-1, i3);
-            } else {
-                p2 = so2.p(-16777216, i5);
-            }
-            this.g = p2;
-            this.f = true;
         }
     }
 
-    public final float[] b() {
-        float[] fArr = this.i;
-        if (fArr == null) {
-            fArr = new float[3];
-            this.i = fArr;
+    @Override
+    public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
+        byte b = this.a;
+        m mVar = this.c;
+        switch (b) {
+            case 0:
+                try {
+                    if (!pm.O1(mVar.getParentActivity())) {
+                        return true;
+                    }
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, mVar.c1, mVar.getParentActivity());
+                    bf bfVar = alertDialog$Builder.a;
+                    bfVar.V = rf6.M0(2131752027, null);
+                    bfVar.X = pm.S2(rf6.M0(2131752028, null), -1, 0, new sr7(this, (byte) 19), null);
+                    alertDialog$Builder.j(rf6.M0(2131747363, null), null);
+                    alertDialog$Builder.o();
+                    return true;
+                } catch (Exception e) {
+                    qe4.g(e, true);
+                    return false;
+                }
+            default:
+                try {
+                    if (!pm.O1(mVar.getParentActivity())) {
+                        return true;
+                    }
+                    AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, mVar.c1, mVar.getParentActivity());
+                    bf bfVar2 = alertDialog$Builder2.a;
+                    bfVar2.V = rf6.M0(2131752027, null);
+                    bfVar2.X = pm.S2(rf6.M0(2131752028, null), -1, 0, new sr7(this, (byte) 21), null);
+                    alertDialog$Builder2.j(rf6.M0(2131747363, null), null);
+                    alertDialog$Builder2.o();
+                    return true;
+                } catch (Exception e2) {
+                    qe4.g(e2, true);
+                    return false;
+                }
         }
-        so2.c(this.a, this.b, this.c, fArr);
-        return this.i;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final boolean shouldOverrideUrlLoading(WebView webView, String str) {
+        boolean z;
+        Uri parse;
+        byte b = this.a;
+        Context context = this.b;
+        boolean z2 = false;
+        m mVar = this.c;
+        switch (b) {
+            case 0:
+                try {
+                    Uri parse2 = Uri.parse(str);
+                    if ("t.me".equals(parse2.getHost())) {
+                        mVar.p0();
+                    } else if (!m.l1.contains(parse2.getScheme())) {
+                        if (m.k1.contains(parse2.getScheme())) {
+                            return false;
+                        }
+                        try {
+                            if (mVar.getParentActivity() != null) {
+                                z = true;
+                            } else {
+                                z = false;
+                            }
+                            if (z) {
+                                mVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", parse2), 210);
+                            }
+                        } catch (ActivityNotFoundException unused) {
+                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
+                            bf bfVar = alertDialog$Builder.a;
+                            bfVar.V = mVar.t0;
+                            bfVar.X = rf6.M0(2131746961, null);
+                            alertDialog$Builder.j(rf6.M0(2131747363, null), null);
+                            alertDialog$Builder.o();
+                        }
+                    }
+                    return true;
+                } catch (Exception unused2) {
+                    return false;
+                }
+            default:
+                mVar.H = !str.equals(mVar.y);
+                try {
+                    parse = Uri.parse(str);
+                } catch (Exception unused3) {
+                }
+                if ("t.me".equals(parse.getHost())) {
+                    mVar.p0();
+                    return true;
+                } else if (m.l1.contains(parse.getScheme())) {
+                    return true;
+                } else {
+                    if (!m.k1.contains(parse.getScheme())) {
+                        try {
+                            if (mVar.getParentActivity() != null) {
+                                z2 = true;
+                            }
+                            if (!z2) {
+                                return true;
+                            }
+                            mVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", parse), 210);
+                            return true;
+                        } catch (ActivityNotFoundException unused4) {
+                            AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(context);
+                            bf bfVar2 = alertDialog$Builder2.a;
+                            bfVar2.V = mVar.t0;
+                            bfVar2.X = rf6.M0(2131746961, null);
+                            alertDialog$Builder2.j(rf6.M0(2131747363, null), null);
+                            alertDialog$Builder2.o();
+                            return true;
+                        }
+                    }
+                    return super.shouldOverrideUrlLoading(webView, str);
+                }
         }
-        if (obj != null && i88.class == obj.getClass()) {
-            i88 i88Var = (i88) obj;
-            if (this.e == i88Var.e && this.d == i88Var.d) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (this.d * 31) + this.e;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(i88.class.getSimpleName());
-        sb.append(" [RGB: #");
-        sb.append(Integer.toHexString(this.d));
-        sb.append("] [HSL: ");
-        sb.append(Arrays.toString(b()));
-        sb.append("] [Population: ");
-        sb.append(this.e);
-        sb.append("] [Title Text: #");
-        a();
-        sb.append(Integer.toHexString(this.g));
-        sb.append("] [Body Text: #");
-        a();
-        sb.append(Integer.toHexString(this.h));
-        sb.append(']');
-        return sb.toString();
     }
 }

@@ -1,5 +1,17 @@
 package defpackage;
-public abstract class oqh {
-    public static int a = 22336;
-    public static kb5 b;
+public final class oqh implements lw7 {
+    public static final oqh a = new Object();
+
+    static {
+        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

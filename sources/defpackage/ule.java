@@ -1,28 +1,27 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-public interface ule {
-    boolean a();
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class ule extends TLMethod {
+    public q6c stickerset;
+    public String title;
 
-    ColorFilter b();
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return dpd.a(inputSerializedData, i, z);
+    }
 
-    Paint c(String str);
+    @Override
+    public final String getName() {
+        return "stickers.renameStickerSet";
+    }
 
-    via d();
-
-    boolean e();
-
-    int f(int i);
-
-    boolean g();
-
-    Drawable getDrawable(String str);
-
-    int h(int i);
-
-    void i(int i, int i2);
-
-    int j(int i);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(306912256);
+        this.stickerset.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.title);
+    }
 }

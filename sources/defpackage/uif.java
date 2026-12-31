@@ -1,63 +1,24 @@
 package defpackage;
+public final class uif implements Runnable {
+    public final byte a;
+    public final ajf b;
 
-import android.graphics.Canvas;
-import android.graphics.Outline;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.os.Build;
-import android.os.Looper;
-import android.view.ViewOutlineProvider;
-public abstract class uif {
-    public static final hk a = new hk((byte) 23);
-    public static final hk b = new hk((byte) 24);
-    private static Path c;
-    public static Outline d;
-    public static Rect e;
+    public uif(ajf ajfVar, byte b) {
+        this.a = b;
+        this.b = ajfVar;
+    }
 
-    public static void a(Canvas canvas, ae8 ae8Var, mc7 mc7Var) {
-        Path path;
-        Outline outline;
-        Rect rect;
-        ViewOutlineProvider outlineProvider = ae8Var.getOutlineProvider();
-        if (!canvas.isHardwareAccelerated() && Build.VERSION.SDK_INT >= 24 && ae8Var.getClipToOutline() && outlineProvider != null) {
-            if (Looper.myLooper() == Looper.getMainLooper()) {
-                if (c == null) {
-                    c = new Path();
-                    d = new Outline();
-                    e = new Rect();
-                }
-                path = c;
-                outline = d;
-                rect = e;
-                outline.setEmpty();
-                rect.setEmpty();
-            } else {
-                path = new Path();
-                outline = new Outline();
-                rect = new Rect();
-            }
-            Path path2 = path;
-            outlineProvider.getOutline(ae8Var, outline);
-            path2.rewind();
-            if (!outline.isEmpty() && outline.getRect(rect)) {
-                float radius = outline.getRadius();
-                int i = (radius > 0.0f ? 1 : (radius == 0.0f ? 0 : -1));
-                float f = rect.left;
-                float f2 = rect.top;
-                if (i > 0) {
-                    path2.addRoundRect(f, f2, rect.right, rect.bottom, radius, radius, Path.Direction.CW);
-                } else {
-                    path2.addRect(f, f2, rect.right, rect.bottom, Path.Direction.CW);
-                }
-                int save = canvas.save();
-                canvas.clipPath(path2);
-                mc7Var.a(canvas);
-                canvas.restoreToCount(save);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ajf ajfVar = this.b;
+        switch (b) {
+            case 0:
+                ajfVar.S1.O(true);
                 return;
-            }
-            mc7Var.a(canvas);
-            return;
+            default:
+                ajfVar.S1.O(false);
+                return;
         }
-        mc7Var.a(canvas);
     }
 }

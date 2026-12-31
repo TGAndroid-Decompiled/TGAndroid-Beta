@@ -1,22 +1,51 @@
 package defpackage;
-public enum mc9 implements rk {
-    RS256(-257),
-    RS384(-258),
-    RS512(-259),
-    LEGACY_RS1(-262),
-    PS256(-37),
-    PS384(-38),
-    PS512(-39),
-    RS1(-65535);
-    
-    public final int a;
 
-    mc9(int i) {
-        this.a = i;
+import android.util.Log;
+import android.view.animation.Interpolator;
+import androidx.recyclerview.widget.RecyclerView;
+public final class mc9 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public Interpolator e;
+    public boolean f;
+    public int g;
+
+    public final void a(RecyclerView recyclerView) {
+        int i = this.d;
+        if (i >= 0) {
+            this.d = -1;
+            recyclerView.h0(i);
+            this.f = false;
+        } else if (this.f) {
+            Interpolator interpolator = this.e;
+            if (interpolator != null && this.c < 1) {
+                une.b("If you provide an interpolator, you must set a positive duration");
+                return;
+            }
+            int i2 = this.c;
+            if (i2 >= 1) {
+                recyclerView.v0.b(this.a, this.b, i2, interpolator);
+                int i3 = this.g + 1;
+                this.g = i3;
+                if (i3 > 10) {
+                    Log.e("RecyclerView", "Smooth Scroll action is being updated too frequently. Make sure you are not changing it unless necessary");
+                }
+                this.f = false;
+                return;
+            }
+            une.b("Scroll duration must be a positive number");
+        } else {
+            this.g = 0;
+        }
     }
 
-    @Override
-    public final int a() {
-        return this.a;
+    public final void b(int i, int i2, int i3, Interpolator interpolator) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.e = interpolator;
+        this.f = true;
     }
 }

@@ -1,15 +1,24 @@
 package defpackage;
 public final class ln4 implements Runnable {
     public final byte a;
-    public final mn4 b;
+    public final zue b;
 
-    public ln4(mn4 mn4Var, byte b) {
+    public ln4(zue zueVar, byte b) {
         this.a = b;
-        this.b = mn4Var;
+        this.b = zueVar;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ln4.run():void");
+        byte b = this.a;
+        zue zueVar = this.b;
+        switch (b) {
+            case 0:
+                ws7.e().k(280, zueVar, Boolean.TRUE, null, -1);
+                return;
+            default:
+                zueVar.r();
+                return;
+        }
     }
 }

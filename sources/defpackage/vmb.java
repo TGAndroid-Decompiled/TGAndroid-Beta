@@ -1,50 +1,28 @@
 package defpackage;
 
-import android.os.SystemClock;
-public final class vmb {
-    public final short a;
-    public float b;
-    public float c;
-    public long d;
+import org.telegram.tgnet.OutputSerializedData;
+public final class vmb extends tmb {
+    public final byte a;
 
-    public vmb(long j) {
-        this.a = (int) j;
+    @Override
+    public final String getName() {
+        switch (this.a) {
+            case 0:
+                return "botMenuButtonCommands";
+            default:
+                return "botMenuButtonDefault";
+        }
     }
 
-    public final float a() {
-        if (this.d == 0) {
-            return this.c;
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        switch (this.a) {
+            case 0:
+                outputSerializedData.writeInt32(1113113093);
+                return;
+            default:
+                outputSerializedData.writeInt32(1966318984);
+                return;
         }
-        float uptimeMillis = ((float) (SystemClock.uptimeMillis() - this.d)) / this.a;
-        if (uptimeMillis >= 1.0f) {
-            this.d = 0L;
-            return this.c;
-        }
-        float f = this.b;
-        return (i63.h.getInterpolation(uptimeMillis) * (this.c - f)) + f;
-    }
-
-    public final boolean b() {
-        if (this.d != 0 && SystemClock.uptimeMillis() < this.d + this.a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void c(boolean z, float f) {
-        if (f == this.c && (z || this.d == 0)) {
-            return;
-        }
-        if (z && Math.abs(f - a()) > 0.001f) {
-            this.b = a();
-            this.d = SystemClock.uptimeMillis();
-        } else {
-            this.d = 0L;
-        }
-        this.c = f;
-    }
-
-    public vmb() {
-        this(320L);
     }
 }

@@ -1,33 +1,33 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class q9c extends m9c {
+public final class q9c extends TLObject {
+    public int n;
+    public double x;
+    public double y;
+    public double zoom;
+
+    @Override
+    public final String getName() {
+        return "maskCoords";
+    }
+
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z) & (-385);
-        this.reply_to_msg_id = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.top_msg_id = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.reply_to_peer_id = g8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.quote_text = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.quote_entities = Vector.deserialize(inputSerializedData, new r67((byte) 28), z);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.quote_offset = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.monoforum_peer_id = g8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            this.todo_item_id = inputSerializedData.readInt32(z);
-        }
+        this.n = inputSerializedData.readInt32(z);
+        this.x = inputSerializedData.readDouble(z);
+        this.y = inputSerializedData.readDouble(z);
+        this.zoom = inputSerializedData.readDouble(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1361650766);
+        outputSerializedData.writeInt32(this.n);
+        outputSerializedData.writeDouble(this.x);
+        outputSerializedData.writeDouble(this.y);
+        outputSerializedData.writeDouble(this.zoom);
     }
 }

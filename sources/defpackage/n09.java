@@ -1,84 +1,73 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ProfileActivity;
-public final class n09 extends sh9 {
-    public final byte a;
-    public final ProfileActivity b;
+import j$.util.Objects;
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+public final class n09 {
+    public final int a;
+    public final int b;
+    public final long c;
+    public final long d;
 
-    public n09(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
+    public n09(int i, int i2, long j, long j2) {
+        this.a = i;
+        this.b = i2;
+        this.c = j;
+        this.d = j2;
     }
 
-    @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        boolean z;
-        View m;
-        byte b = this.a;
-        boolean z2 = true;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 0:
-                if (i == 1) {
-                    nm.x1(profileActivity.getParentActivity().getCurrentFocus());
-                    return;
-                }
-                return;
-            default:
-                if (i == 1) {
-                    nm.x1(profileActivity.getParentActivity().getCurrentFocus());
-                }
-                if (profileActivity.J0 && i != 2) {
-                    profileActivity.J0 = false;
-                }
-                if (i == 0 && !profileActivity.J1 && (m = profileActivity.c.m(0)) != null) {
-                    profileActivity.X3(m, 0.0f);
-                }
-                nva nvaVar = profileActivity.X0;
-                if (nvaVar != null) {
-                    if (i != 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    profileActivity.C1 = z;
-                    if (z || profileActivity.t2) {
-                        z2 = false;
-                    }
-                    nvaVar.setEnabled(z2);
-                }
-                e09 e09Var = profileActivity.R;
-                boolean z3 = profileActivity.a.M1;
-                e09Var.getClass();
-                return;
+    public static n09 a(File file) {
+        DataInputStream dataInputStream = new DataInputStream(new FileInputStream(file));
+        try {
+            n09 n09Var = new n09(dataInputStream.readInt(), dataInputStream.readInt(), dataInputStream.readLong(), dataInputStream.readLong());
+            dataInputStream.close();
+            return n09Var;
+        } catch (Throwable th) {
+            try {
+                dataInputStream.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+            }
+            throw th;
         }
     }
 
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        switch (this.a) {
-            case 1:
-                ProfileActivity profileActivity = this.b;
-                an5 an5Var = profileActivity.a0;
-                boolean z = true;
-                if (an5Var != null) {
-                    an5Var.f(true);
-                }
-                profileActivity.T1();
-                if (profileActivity.F1 != null && !profileActivity.G1 && profileActivity.c.M0() > profileActivity.G4 - 8) {
-                    profileActivity.n2(false);
-                }
-                e09 e09Var = profileActivity.R;
-                if (e09Var.getY() > 0.0f) {
-                    z = false;
-                }
-                e09Var.setPinnedToTop(z);
-                profileActivity.g4();
-                return;
-            default:
-                return;
+    public final void b(File file) {
+        file.delete();
+        DataOutputStream dataOutputStream = new DataOutputStream(new FileOutputStream(file));
+        try {
+            dataOutputStream.writeInt(this.a);
+            dataOutputStream.writeInt(this.b);
+            dataOutputStream.writeLong(this.c);
+            dataOutputStream.writeLong(this.d);
+            dataOutputStream.close();
+        } catch (Throwable th) {
+            try {
+                dataOutputStream.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+            }
+            throw th;
         }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && (obj instanceof n09)) {
+            n09 n09Var = (n09) obj;
+            if (this.b == n09Var.b && this.c == n09Var.c && this.a == n09Var.a && this.d == n09Var.d) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.b), Long.valueOf(this.c), Integer.valueOf(this.a), Long.valueOf(this.d));
     }
 }

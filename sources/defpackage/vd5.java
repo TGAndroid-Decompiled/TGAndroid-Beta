@@ -1,384 +1,406 @@
 package defpackage;
 
 import android.animation.ValueAnimator;
-import android.view.animation.DecelerateInterpolator;
-public final class vd5 {
-    public final ch9 a;
-    public final ud5 b;
-    public final xd5 c;
-    public final wd5 d;
-    public byte e;
-    public int f;
-    public int g;
-    public boolean h;
-    public float i;
-    public int j;
-    public ValueAnimator k;
-    public final float[] l;
-    public final int[] m;
-    public gh9 n;
-    public boolean o;
-    public boolean p;
-    public boolean q;
-    public boolean r;
-    public int s;
-    public Object t;
-    public final int[] u;
-    public final td5 v;
-    public final s45 w;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+public final class vd5 extends FrameLayout implements tue, mf5 {
+    public int H;
+    public final TextPaint I;
+    public final aj1 J;
+    public float K;
+    public boolean L;
+    public nf5 M;
+    public final uf5 N;
+    public boolean O;
+    public int P;
+    public int Q;
+    public ValueAnimator R;
+    public boolean S;
+    public final wd5 T;
+    public final nd0 a;
+    public s8d b;
+    public iqb c;
+    public final wf0 d;
+    public long e;
+    public fd2 f;
+    public xyb h;
+    public final Paint n;
+    public final Paint r;
+    public float s;
+    public qe5 w;
+    public String x;
+    public String y;
 
-    public vd5(ch9 ch9Var, ud5 ud5Var, xd5 xd5Var) {
-        this.e = (byte) 0;
-        this.l = new float[2];
-        this.m = new int[2];
-        this.s = Integer.MIN_VALUE;
-        this.u = new int[2];
-        this.v = new td5(this, (byte) 0);
-        this.w = new s45(this, (byte) 10);
-        this.a = ch9Var;
-        this.b = ud5Var;
-        this.c = xd5Var;
-        this.d = new wd5(ch9Var, this);
+    public vd5(wd5 wd5Var, Context context) {
+        super(context);
+        this.T = wd5Var;
+        nd0 nd0Var = new nd0((wue) null);
+        this.a = nd0Var;
+        Paint paint = new Paint(1);
+        this.n = paint;
+        Paint paint2 = new Paint(1);
+        this.r = paint2;
+        this.s = 1.0f;
+        TextPaint textPaint = new TextPaint(1);
+        this.I = textPaint;
+        this.N = new uf5(pm.M(26.0f), pm.M(29.0f));
+        nd0Var.s((int) (pm.M(18.0f) / 1.15f));
+        wf0 wf0Var = new wf0(context);
+        this.d = wf0Var;
+        wf0Var.setRoundRadius(pm.M(20.0f));
+        addView(wf0Var, g2i.d(40, 40.0f, 1, 0.0f, 9.0f, 0.0f, 9.0f));
+        setWillNotDraw(false);
+        paint.setColor(ave.v0(null, ave.ch, false));
+        paint2.setColor(ave.v0(null, ave.Zg, false));
+        paint2.setStyle(Paint.Style.STROKE);
+        paint2.setStrokeWidth(pm.M(2.0f));
+        textPaint.setColor(-1);
+        aj1 aj1Var = new aj1((byte) 3, context, this);
+        this.J = aj1Var;
+        aj1Var.setScaleType(ImageView.ScaleType.CENTER);
+        addView(aj1Var, g2i.c(24.0f, 24));
     }
 
-    public final void a(float f, float f2, int i, int i2) {
-        this.r = true;
-        try {
-            this.b.I(f, f2, i, i2);
-        } finally {
-            this.r = false;
+    private void setSelectedProgress(float f) {
+        if (this.K != f) {
+            this.K = f;
+            this.r.setAlpha((int) (f * 255.0f));
         }
     }
 
-    public final boolean b(float r12, float r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vd5.b(float, float):boolean");
+    @Override
+    public final void a() {
+        this.N.e(this, this.M.e);
+        f(true);
     }
 
-    public final void c() {
-        if (this.e != 0) {
-            f();
-            if (this.e == 3) {
-                boolean z = false;
-                this.e = (byte) 0;
-                this.h = false;
-                m();
-                int i = this.j;
-                if (i != this.f) {
-                    z = true;
+    public final void b(boolean z) {
+        wd5 wd5Var = this.T;
+        rd5 rd5Var = wd5Var.r;
+        if (!rd5Var.L) {
+            qe5 qe5Var = this.w;
+            if (z) {
+                if (qe5Var == null) {
+                    this.w = qe5.c(wd5Var.h, wd5Var.n, null, this, null, this.f, wd5Var.c, rd5Var);
+                    return;
                 }
-                this.b.E0(i, z);
-            }
-        }
-    }
-
-    public final void d() {
-        int i;
-        xd5 xd5Var = this.c;
-        if (xd5Var.G > 0.0f) {
-            i = xd5Var.w;
-        } else {
-            i = xd5Var.v;
-        }
-        if (i > this.g) {
-            this.g = i;
-            j();
-        } else if (!this.h) {
-            ch9 ch9Var = this.a;
-            int[] iArr = this.m;
-            if (xd5Var.h(ch9Var.getHeight(), iArr)) {
-                int childCount = ch9Var.getChildCount();
-                int i2 = Integer.MAX_VALUE;
-                int i3 = Integer.MIN_VALUE;
-                for (int i4 = 0; i4 < childCount; i4++) {
-                    int d = this.b.d(ch9Var.getChildAt(i4));
-                    if (d >= 0) {
-                        i2 = Math.min(i2, d);
-                        i3 = Math.max(i3, d);
-                    }
-                }
-                if (i2 > iArr[0] || i3 < iArr[1]) {
-                    j();
-                }
-            }
-        }
-    }
-
-    public final void e() {
-        int i;
-        int i2 = this.j;
-        xd5 xd5Var = this.c;
-        o(false, xd5Var.d[i2]);
-        this.e = (byte) 3;
-        this.g = this.j;
-        if (xd5Var.c(0) == this.j) {
-            i = 0;
-        } else {
-            i = 1;
-        }
-        float a = xd5Var.a(i);
-        ch9 ch9Var = this.a;
-        int[] iArr = this.m;
-        if (xd5Var.h(ch9Var.getHeight(), iArr)) {
-            int i3 = iArr[0];
-            float[] fArr = this.l;
-            xd5Var.l(i, i3, fArr);
-            a(a, fArr[1], this.j, i3);
-        } else {
-            a(a, 0.0f, this.j, Integer.MIN_VALUE);
-        }
-        ch9Var.invalidate();
-    }
-
-    public final void f() {
-        byte b = this.e;
-        if (b == 1) {
-            wd5 wd5Var = this.d;
-            if (wd5Var.e == 2) {
-                wd5Var.e = (byte) 3;
-                wd5Var.g = -1;
-                wd5Var.f = -1;
-            }
-            xd5 xd5Var = this.c;
-            this.j = xd5Var.j(xd5Var.B);
-            this.e = (byte) 2;
-            b = 2;
-        }
-        if (b == 2) {
-            ValueAnimator valueAnimator = this.k;
-            if (valueAnimator != null) {
-                this.k = null;
-                valueAnimator.cancel();
-            }
-            e();
-        }
-    }
-
-    public final boolean g() {
-        if (this.e != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void h() {
-        if (!this.r && this.e != 0) {
-            this.o = true;
-            boolean z = this.p;
-            ch9 ch9Var = this.a;
-            if (!z) {
-                this.p = true;
-                ch9Var.postOnAnimation(this.w);
-            }
-            ch9Var.invalidate();
-        }
-    }
-
-    public final void i() {
-        boolean z = false;
-        this.h = false;
-        if (this.e == 3) {
-            this.e = (byte) 0;
-            m();
-            int i = this.j;
-            if (i != this.f) {
-                z = true;
-            }
-            this.b.E0(i, z);
-        }
-    }
-
-    public final void j() {
-        this.h = true;
-        xd5 xd5Var = this.c;
-        int[] iArr = this.m;
-        int i = 0;
-        if (xd5Var.h(this.a.getHeight(), iArr)) {
-            int i2 = (iArr[0] + iArr[1]) / 2;
-            if (xd5Var.G > 0.0f) {
-                i = 1;
-            }
-            float[] fArr = this.l;
-            xd5Var.l(i, i2, fArr);
-            a(xd5Var.a(i), fArr[1], this.g, i2);
-            return;
-        }
-        a(xd5.i(xd5Var.a(0), xd5Var.a(1), xd5Var.G), 0.0f, this.g, Integer.MIN_VALUE);
-    }
-
-    public final void k() {
-        Object obj;
-        int m;
-        int i;
-        int i2;
-        int i3;
-        if (!this.o) {
-            xd5 xd5Var = this.c;
-            int i4 = Integer.MIN_VALUE;
-            if (xd5Var.v >= 0) {
-                if (xd5Var.G < 0.5f) {
-                    i2 = 0;
-                } else {
-                    i2 = 1;
-                }
-                int c = xd5Var.c(i2);
-                if (i2 == 0) {
-                    i3 = xd5Var.A;
-                } else {
-                    i3 = 0;
-                }
-                int k = xd5Var.k(c, (Math.max(0, (int) Math.floor((xd5Var.s - xd5Var.a(i2)) / xd5Var.F)) * c) + Math.max(0, Math.min(c - 1, ((int) Math.floor((xd5Var.r - xd5Var.H) / xd5Var.E)) - i3)));
-                if (xd5Var.j) {
-                    if (k == 0) {
-                        i4 = -1;
-                    } else {
-                        k--;
-                    }
-                }
-                ?? r6 = xd5Var.k;
-                if (k < r6) {
-                    i4 = (-3) - k;
-                } else {
-                    int i5 = k - (r6 == true ? 1 : 0);
-                    if (i5 >= 0 && i5 < xd5Var.l) {
-                        i4 = i5;
-                    }
-                }
-            }
-            this.s = i4;
-            if (i4 >= 0) {
-                obj = this.b.q(i4);
-            } else {
-                obj = null;
-            }
-            this.t = obj;
-            int i6 = this.s;
-            for (int i7 = 0; i7 <= 1; i7++) {
-                int c2 = xd5Var.c(i7);
-                if (xd5Var.v < 0) {
-                    m = -1;
-                } else {
-                    m = xd5Var.m(c2, i6);
-                }
-                if (m < 0) {
-                    i = -1;
-                } else {
-                    i = m / c2;
-                }
-                this.u[i7] = i;
-            }
-        }
-    }
-
-    public final void l(int i) {
-        this.e = (byte) 2;
-        this.j = i;
-        xd5 xd5Var = this.c;
-        float log = (float) Math.log(xd5Var.B);
-        float log2 = (float) Math.log(xd5Var.d[i]);
-        float abs = Math.abs(log2 - log);
-        if (abs < 0.002f) {
-            e();
-            return;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.k = ofFloat;
-        ofFloat.setDuration(Math.min(280.0f, (abs * 300.0f) + 160.0f));
-        this.k.setInterpolator(new DecelerateInterpolator(1.5f));
-        this.k.addUpdateListener(new jz1(this, log, log2, (byte) 5));
-        this.k.addListener(new ui4(this, (byte) 8));
-        this.k.start();
-    }
-
-    public final void m() {
-        gh9 gh9Var = this.n;
-        if (gh9Var != null) {
-            gh9Var.a.unregisterObserver(this.v);
-            this.n = null;
-        }
-        this.a.removeCallbacks(this.w);
-        this.q = false;
-        this.p = false;
-        this.o = false;
-        this.s = Integer.MIN_VALUE;
-        this.t = null;
-    }
-
-    public final void n() {
-        int i;
-        float f;
-        if (this.o && this.e != 0) {
-            this.o = false;
-            xd5 xd5Var = this.c;
-            boolean z = xd5Var.j;
-            boolean z2 = xd5Var.k;
-            int i2 = xd5Var.m;
-            ud5 ud5Var = this.b;
-            ud5Var.p0(xd5Var);
-            if (xd5Var.l > 0 && xd5Var.j == z && xd5Var.k == z2 && xd5Var.m == i2) {
-                int i3 = this.s;
-                if (i3 >= 0) {
-                    Object obj = this.t;
-                    if (obj != null) {
-                        i3 = ud5Var.d0(obj);
-                    } else {
-                        i3 = Integer.MIN_VALUE;
-                    }
-                    if (i3 == Integer.MIN_VALUE) {
-                        i3 = Math.min(this.s, xd5Var.l - 1);
-                    }
-                }
-                int i4 = xd5Var.v;
-                if (i4 >= 0) {
-                    int i5 = xd5Var.w;
-                    if (!xd5Var.o) {
-                        int[] iArr = this.u;
-                        if (iArr[0] >= 0 && iArr[1] >= 0) {
-                            i = xd5Var.m(i4, i3);
-                        } else {
-                            i = -1;
-                        }
-                        if (i >= 0) {
-                            int i6 = (i / i4) - iArr[0];
-                            int m = (xd5Var.m(i5, i3) / i5) - iArr[1];
-                            xd5Var.x -= xd5Var.n(i4) * i6;
-                            xd5Var.y -= xd5Var.n(i5) * m;
-                            xd5Var.z -= i6 - m;
-                        }
-                        float b = xd5Var.b(xd5Var.x, i4);
-                        float b2 = xd5Var.b(xd5Var.y, i5);
-                        if (b != xd5Var.x || b2 != xd5Var.y) {
-                            xd5Var.x = b;
-                            xd5Var.y = b2;
-                            xd5Var.z = Math.round(((b - b2) * 2.0f) / (xd5Var.n(i5) + xd5Var.n(i4)));
-                        }
-                        if (xd5Var.t == i4) {
-                            f = xd5Var.x;
-                        } else {
-                            f = xd5Var.y;
-                        }
-                        xd5Var.u = f;
-                    }
-                    xd5Var.o(xd5Var.B);
-                }
-                k();
                 return;
             }
-            this.q = true;
+            if (qe5Var != null) {
+                qe5Var.setSecondaryView(null);
+            }
+            this.w = null;
         }
     }
 
-    public final void o(boolean z, float f) {
-        n();
-        this.c.o(f);
-        k();
-        if (z) {
-            d();
+    public final void c(Canvas canvas) {
+        if (this.x != null) {
+            canvas.save();
+            int E = qp8.E(24.0f, getMeasuredWidth() - this.H, 2);
+            int alpha = (int) (getAlpha() * this.s * 255.0f);
+            TextPaint textPaint = this.I;
+            textPaint.setAlpha(alpha);
+            canvas.drawText(this.x, pm.M(22.0f) + E, pm.M(69.0f), textPaint);
+            canvas.restore();
+            canvas.save();
+            canvas.translate(E, pm.M(53.0f));
+            aj1 aj1Var = this.J;
+            if (aj1Var.getDrawable() != null) {
+                aj1Var.getDrawable().setAlpha((int) (getAlpha() * this.s * 255.0f));
+                aj1Var.draw(canvas);
+                aj1Var.getDrawable().setAlpha(255);
+            }
+            canvas.restore();
         }
-        this.a.invalidate();
-        this.b.F();
     }
 
-    public vd5(esa esaVar, ud5 ud5Var, int[] iArr) {
-        this(esaVar, ud5Var, new xd5(iArr));
+    public final void d(android.graphics.Canvas r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vd5.d(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        qe5 qe5Var = this.w;
+        if (qe5Var != null && !qe5Var.b && !qe5Var.r && qe5Var.w && qe5Var.a.d.c.S && qe5Var.getAlpha() == 1.0f && !this.T.r.u4) {
+            d(canvas);
+            return;
+        }
+        if (this.s > 0.0f) {
+            float measuredWidth = (1.0f - this.s) * (getMeasuredWidth() / 2.0f);
+            RectF rectF = pm.P;
+            rectF.set(measuredWidth, measuredWidth, getMeasuredWidth() - measuredWidth, getMeasuredHeight() - measuredWidth);
+            canvas.drawRoundRect(rectF, pm.M(13.0f), pm.M(13.0f), this.n);
+            d(canvas);
+        }
+        wf0 wf0Var = this.d;
+        float x = wf0Var.getX() + (wf0Var.getMeasuredWidth() / 2);
+        float y = wf0Var.getY() + (wf0Var.getMeasuredHeight() / 2);
+        uf5 uf5Var = this.N;
+        uf5Var.f();
+        uf5Var.a(canvas, x, y, this);
+        float M = pm.M(46.0f) / pm.M(40.0f);
+        float f = this.s;
+        float f2 = (f * 1.0f) + ((1.0f - f) * M);
+        wf0Var.setScaleX(uf5Var.b() * f2);
+        wf0Var.setScaleY(uf5Var.b() * f2);
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.J) {
+            return true;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    public final void e(fd2 fd2Var, xyb xybVar) {
+        boolean z;
+        float f;
+        this.f = fd2Var;
+        this.h = xybVar;
+        long j = this.e;
+        long G1 = z77.G1(xybVar.peer);
+        this.e = G1;
+        int i = (G1 > 0L ? 1 : (G1 == 0L ? 0 : -1));
+        wd5 wd5Var = this.T;
+        int i2 = wd5Var.d;
+        wf0 wf0Var = this.d;
+        nd0 nd0Var = this.a;
+        boolean z2 = true;
+        if (i > 0) {
+            s8d b2 = gg7.w1(l5.a(i2).a).b2(Long.valueOf(this.e));
+            this.b = b2;
+            this.c = null;
+            nd0Var.p(b2);
+            this.y = iif.k(this.b, true);
+            wf0Var.getImageReceiver().d = i2;
+            wf0Var.n(tq5.l(zhf.w0, 1, this.b), "50_50", nd0Var, this.b);
+        } else {
+            iqb O0 = gg7.w1(l5.a(i2).a).O0(Long.valueOf(-this.e));
+            this.c = O0;
+            this.b = null;
+            nd0Var.o(O0);
+            iqb iqbVar = this.c;
+            if (iqbVar != null) {
+                this.y = iqbVar.title;
+                wf0Var.getImageReceiver().d = i2;
+                wf0Var.n(tq5.a(1, this.c), "50_50", nd0Var, this.c);
+            }
+        }
+        boolean z3 = false;
+        if (j == this.e) {
+            z = true;
+        } else {
+            z = false;
+        }
+        dc5 dc5Var = wd5Var.n;
+        if (fd2Var == null) {
+            if (dc5Var.d != z77.G1(xybVar.peer)) {
+                z2 = false;
+            }
+            this.L = z2;
+            z3 = z2;
+        } else {
+            fd2 fd2Var2 = dc5Var.e;
+            if (fd2Var2 != null) {
+                z3 = fd2Var2.equals(fd2Var);
+                this.L = z3;
+            } else {
+                this.L = false;
+            }
+        }
+        if (!z) {
+            if (z3) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            setSelectedProgress(f);
+        }
+        nf5 nf5Var = this.M;
+        if (nf5Var != null) {
+            nf5Var.h = xybVar;
+            nf5Var.c(z);
+            f(z);
+        }
+    }
+
+    public final void f(boolean r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vd5.f(boolean):void");
+    }
+
+    public wf0 getAvatarImageView() {
+        return this.d;
+    }
+
+    public xyb getParticipant() {
+        return this.h;
+    }
+
+    public long getPeerId() {
+        return this.e;
+    }
+
+    public float getProgressToFullscreen() {
+        return this.s;
+    }
+
+    public qe5 getRenderer() {
+        return this.w;
+    }
+
+    public fd2 getVideoParticipant() {
+        return this.f;
+    }
+
+    @Override
+    public final void invalidate() {
+        if (this.S) {
+            return;
+        }
+        this.S = true;
+        super.invalidate();
+        qe5 qe5Var = this.w;
+        if (qe5Var != null) {
+            qe5Var.invalidate();
+        } else {
+            this.T.n.invalidate();
+        }
+        this.S = false;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        nf5 nf5Var;
+        super.onAttachedToWindow();
+        wd5 wd5Var = this.T;
+        rd5 rd5Var = wd5Var.r;
+        if (wd5Var.s && this.f != null) {
+            b(true);
+        }
+        this.O = true;
+        if (rd5Var.k4.size() > 0) {
+            nf5Var = (nf5) of4.o(1, rd5Var.k4);
+            this.M = nf5Var;
+        } else {
+            nf5Var = new nf5();
+            this.M = nf5Var;
+        }
+        nf5Var.g = this;
+        nf5Var.c = this.J;
+        nf5Var.c(false);
+        nf5 nf5Var2 = this.M;
+        nf5Var2.h = this.h;
+        nf5Var2.c(false);
+        f(false);
+        boolean z = this.M.e;
+        uf5 uf5Var = this.N;
+        uf5Var.e(this, z);
+        if (!this.M.e) {
+            uf5Var.c(0.0d);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        b(false);
+        this.O = false;
+        nf5 nf5Var = this.M;
+        if (nf5Var != null) {
+            this.T.r.k4.add(nf5Var);
+            nf5 nf5Var2 = this.M;
+            nf5Var2.c = null;
+            nf5Var2.c(false);
+            this.M.b();
+        }
+        this.M = null;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        TextPaint textPaint = this.I;
+        textPaint.setTextSize(pm.M(12.0f));
+        if (this.y != null) {
+            int min = (int) Math.min(pm.M(46.0f), textPaint.measureText(this.y));
+            this.H = min;
+            this.x = TextUtils.ellipsize(this.y, textPaint, min, TextUtils.TruncateAt.END).toString();
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(pm.M(80.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(pm.M(80.0f), 1073741824));
+    }
+
+    @Override
+    public void setAlpha(float f) {
+        super.setAlpha(f);
+    }
+
+    public void setAmplitude(double d) {
+        nf5 nf5Var = this.M;
+        if (nf5Var != null) {
+            nf5Var.a(d);
+        }
+        this.N.c(d);
+    }
+
+    public void setProgressToFullscreen(float f) {
+        if (this.s != f) {
+            this.s = f;
+            int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+            Paint paint = this.n;
+            wf0 wf0Var = this.d;
+            if (i == 0) {
+                wf0Var.setTranslationY(0.0f);
+                wf0Var.setScaleX(1.0f);
+                wf0Var.setScaleY(1.0f);
+                paint.setAlpha(255);
+                invalidate();
+                qe5 qe5Var = this.w;
+                if (qe5Var != null) {
+                    qe5Var.invalidate();
+                    return;
+                }
+                return;
+            }
+            float measuredHeight = ((wf0Var.getMeasuredHeight() / 2.0f) + wf0Var.getTop()) - (getMeasuredHeight() / 2.0f);
+            float f2 = 1.0f - f;
+            float f3 = 1.0f * f;
+            float M = f3 + ((pm.M(46.0f) / pm.M(40.0f)) * f2);
+            wf0Var.setTranslationY((-measuredHeight) * f2);
+            wf0Var.setScaleX(M);
+            wf0Var.setScaleY(M);
+            paint.setAlpha((int) (f * 255.0f));
+            invalidate();
+            qe5 qe5Var2 = this.w;
+            if (qe5Var2 != null) {
+                qe5Var2.invalidate();
+            }
+        }
+    }
+
+    public void setRenderer(qe5 qe5Var) {
+        this.w = qe5Var;
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            this.n.setColor(ave.v0(null, ave.ch, false));
+            invalidate();
+        } catch (Exception e) {
+            qe4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,32 +1,37 @@
 package defpackage;
 
-import java.util.concurrent.ThreadPoolExecutor;
-public final class f14 extends pmh {
-    public final pmh a;
-    public final ThreadPoolExecutor b;
+import android.graphics.Rect;
+import android.text.method.TransformationMethod;
+import android.view.View;
+public final class f14 implements TransformationMethod {
+    public final TransformationMethod a;
 
-    public f14(pmh pmhVar, ThreadPoolExecutor threadPoolExecutor) {
-        this.a = pmhVar;
-        this.b = threadPoolExecutor;
+    public f14(TransformationMethod transformationMethod) {
+        this.a = transformationMethod;
     }
 
     @Override
-    public final void a(Throwable th) {
-        ThreadPoolExecutor threadPoolExecutor = this.b;
-        try {
-            this.a.a(th);
-        } finally {
-            threadPoolExecutor.shutdown();
+    public final CharSequence getTransformation(CharSequence charSequence, View view) {
+        if (view.isInEditMode()) {
+            return charSequence;
         }
+        TransformationMethod transformationMethod = this.a;
+        if (transformationMethod != null) {
+            charSequence = transformationMethod.getTransformation(charSequence, view);
+        }
+        if (charSequence != null && mz3.a().b() == 1) {
+            mz3 a = mz3.a();
+            a.getClass();
+            return a.e(0, charSequence.length(), charSequence);
+        }
+        return charSequence;
     }
 
     @Override
-    public final void b(zia ziaVar) {
-        ThreadPoolExecutor threadPoolExecutor = this.b;
-        try {
-            this.a.b(ziaVar);
-        } finally {
-            threadPoolExecutor.shutdown();
+    public final void onFocusChanged(View view, CharSequence charSequence, boolean z, int i, Rect rect) {
+        TransformationMethod transformationMethod = this.a;
+        if (transformationMethod != null) {
+            transformationMethod.onFocusChanged(view, charSequence, z, i, rect);
         }
     }
 }

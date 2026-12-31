@@ -1,17 +1,24 @@
 package defpackage;
-public final class t9h implements s08 {
-    public static final t9h a = new Object();
 
-    static {
-        zkg.l(mob.q(leg.class, new edg(1)));
+import android.os.Parcel;
+import android.os.ParcelFileDescriptor;
+import android.os.Parcelable;
+public final class t9h extends e4 {
+    public static final Parcelable.Creator<t9h> CREATOR = new d3h((byte) 26);
+    public final int a;
+    public final ParcelFileDescriptor b;
+
+    public t9h(int i, ParcelFileDescriptor parcelFileDescriptor) {
+        this.a = i;
+        this.b = parcelFileDescriptor;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        o8i.k(parcel, 3, this.b, i | 1);
+        o8i.s(parcel, r);
     }
 }

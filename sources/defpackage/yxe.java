@@ -1,21 +1,15 @@
 package defpackage;
+public abstract class yxe {
+    public static final ThreadLocal a = new ThreadLocal();
 
-import java.util.Iterator;
-public final class yxe implements re {
-    public final aye a;
-
-    public yxe(aye ayeVar) {
-        this.a = ayeVar;
-    }
-
-    @Override
-    public final void u(ze zeVar, int i) {
-        dye dyeVar = this.a.a;
-        Iterator it = dyeVar.e.iterator();
-        while (it.hasNext()) {
-            dyeVar.h0(((Integer) it.next()).intValue());
+    public static f64 a() {
+        ThreadLocal threadLocal = a;
+        f64 f64Var = (f64) threadLocal.get();
+        if (f64Var == null) {
+            lm0 lm0Var = new lm0(Thread.currentThread());
+            threadLocal.set(lm0Var);
+            return lm0Var;
         }
-        dyeVar.e.clear();
-        dyeVar.i0();
+        return f64Var;
     }
 }

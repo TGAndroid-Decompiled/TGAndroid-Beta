@@ -1,26 +1,22 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class omd extends TLMethod {
-    public String username;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
-    }
-
-    @Override
-    public final String getName() {
-        return "account.checkUsername";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(655677548);
-        outputSerializedData.writeString(this.username);
+public abstract class omd extends TLObject {
+    public static omd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -2011186869) {
+            if (i != 1874111879) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.groups = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (omd) TLObject.TLdeserialize("messages.EmojiGroups", tLObject, inputSerializedData, i, z);
     }
 }

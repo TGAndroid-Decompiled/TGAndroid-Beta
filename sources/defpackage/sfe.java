@@ -1,46 +1,33 @@
 package defpackage;
-public final class sfe implements bua, lc4 {
-    public final byte a;
-    public final wfe b;
 
-    public sfe(wfe wfeVar, byte b) {
-        this.a = b;
-        this.b = wfeVar;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class sfe extends TLMethod {
+    public boolean enabled;
+    public int flags;
+    public h4c peer;
+    public int request_msg_id;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return g8d.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void G(int i, float f, float f2, mc4 mc4Var) {
-        byte b = this.a;
-        wfe wfeVar = this.b;
-        switch (b) {
-            case 1:
-                wfeVar.P0();
-                return;
-            case 2:
-                wfeVar.P0();
-                return;
-            default:
-                wfeVar.a0.setAlpha(f);
-                return;
+    public final String getName() {
+        return "messages.toggleNoForwards";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1308091851);
+        outputSerializedData.writeInt32(this.flags);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.enabled);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.request_msg_id);
         }
-    }
-
-    @Override
-    public final void V(float f, int i) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final int b() {
-        return this.b.e0;
-    }
-
-    private final void a(float f, int i) {
-    }
-
-    private final void c(float f, int i) {
-    }
-
-    private final void d(float f, int i) {
     }
 }

@@ -1,9 +1,17 @@
 package defpackage;
+public final class akh implements lw7 {
+    public static final akh a = new Object();
 
-import android.content.Context;
-import java.io.File;
-public abstract class akh {
-    public static final File a(Context context, String str) {
-        return new File(context.getApplicationContext().getFilesDir(), "datastore/".concat(str));
+    static {
+        emg.o(emg.h(amg.class, new tkg(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

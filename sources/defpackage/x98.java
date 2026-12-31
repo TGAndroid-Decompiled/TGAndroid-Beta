@@ -1,118 +1,110 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class x98 extends FrameLayout implements rle {
-    public boolean a;
-    public int b;
-    public final int c;
-    public final ule d;
-    public final FrameLayout e;
-    public final cg0 f;
-    public final TextView h;
-    public final TextView n;
-    public final ImageView r;
-    public boolean s;
-    public String w;
+import java.util.List;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+import org.webrtc.RtcCertificatePem;
+import org.webrtc.SessionDescription;
+public final class x98 implements NativeLifecycleLock.NativeCallable, NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativePointerRunnable {
+    public final byte a;
+    public final PeerConnection b;
 
-    public x98(int i, ule uleVar, Context context) {
-        super(context);
-        this.c = i;
-        this.d = uleVar;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.e = frameLayout;
-        addView(frameLayout, euh.d(36, 36.0f, 19, 18.5f, 0.0f, 0.0f, 0.0f));
-        cg0 cg0Var = new cg0(context);
-        this.f = cg0Var;
-        cg0Var.setImageResource(2131232047);
-        a();
-        frameLayout.addView(cg0Var, euh.e(36, 36, 17));
-        TextView b = s3i.b(context, 15.0f, yle.A6, true, null);
-        this.h = b;
-        b.setSingleLine();
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        b.setEllipsize(truncateAt);
-        addView(b, euh.d(-1, -2.0f, 55, 72.0f, 8.0f, 46.0f, 0.0f));
-        int i2 = yle.s6;
-        TextView b2 = s3i.b(context, 13.0f, i2, false, null);
-        this.n = b2;
-        b2.setSingleLine();
-        b2.setEllipsize(truncateAt);
-        addView(b2, euh.d(-1, -2.0f, 55, 72.0f, 31.0f, 46.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.r = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(2131231253);
-        ane.s(imageView, i2, null, PorterDuff.Mode.SRC_IN);
-        int i3 = yle.c6;
-        qw9 d0 = yle.d0(yle.u0(i3, uleVar), 1, -1);
-        wme M = ane.M(i3);
-        imageView.setBackground(d0);
-        ane.j(imageView, d0, null, M, uleVar);
-        addView(imageView, euh.d(32, 32.0f, 21, 0.0f, 0.0f, 13.0f, 0.0f));
-    }
-
-    public final void a() {
-        this.b = yle.q1(0.3f, yle.u0(yle.A6, this.d));
-        this.a = true;
-        this.f.setColorFilter(new PorterDuffColorFilter(this.b, PorterDuff.Mode.SRC_IN));
+    public x98(PeerConnection peerConnection, byte b) {
+        this.a = b;
+        this.b = peerConnection;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        super.onDraw(canvas);
-        if (this.s) {
-            Paint V0 = yle.V0(this.d);
-            if (V0 == null) {
-                V0 = yle.h0;
-            }
-            Paint paint = V0;
-            float f2 = 72.0f;
-            if (fj6.a0) {
-                f = 0.0f;
-            } else {
-                f = 72.0f;
-            }
-            float M = nm.M(f);
-            float measuredHeight = getMeasuredHeight() - 1;
-            int width = getWidth();
-            if (!fj6.a0) {
-                f2 = 0.0f;
-            }
-            canvas.drawRect(M, measuredHeight, width - nm.M(f2), getMeasuredHeight(), paint);
+    public final Object call() {
+        PeerConnection.PeerConnectionState lambda$connectionState$43;
+        PeerConnection.IceConnectionState lambda$iceConnectionState$42;
+        SessionDescription lambda$getRemoteDescription$1;
+        Long lambda$getNativePeerConnection$49;
+        List lambda$getSenders$21;
+        PeerConnection.SignalingState lambda$signalingState$41;
+        List lambda$getTransceivers$23;
+        PeerConnection.IceGatheringState lambda$iceGatheringState$44;
+        List lambda$getReceivers$22;
+        SessionDescription lambda$getLocalDescription$0;
+        RtcCertificatePem lambda$getCertificate$2;
+        byte b = this.a;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 0:
+                lambda$connectionState$43 = peerConnection.lambda$connectionState$43();
+                return lambda$connectionState$43;
+            case 1:
+            case 2:
+            case 6:
+            case 7:
+            default:
+                lambda$getCertificate$2 = peerConnection.lambda$getCertificate$2();
+                return lambda$getCertificate$2;
+            case 3:
+                lambda$iceConnectionState$42 = peerConnection.lambda$iceConnectionState$42();
+                return lambda$iceConnectionState$42;
+            case 4:
+                lambda$getRemoteDescription$1 = peerConnection.lambda$getRemoteDescription$1();
+                return lambda$getRemoteDescription$1;
+            case 5:
+                lambda$getNativePeerConnection$49 = peerConnection.lambda$getNativePeerConnection$49();
+                return lambda$getNativePeerConnection$49;
+            case 8:
+                lambda$getSenders$21 = peerConnection.lambda$getSenders$21();
+                return lambda$getSenders$21;
+            case 9:
+                lambda$signalingState$41 = peerConnection.lambda$signalingState$41();
+                return lambda$signalingState$41;
+            case 10:
+                lambda$getTransceivers$23 = peerConnection.lambda$getTransceivers$23();
+                return lambda$getTransceivers$23;
+            case 11:
+                lambda$iceGatheringState$44 = peerConnection.lambda$iceGatheringState$44();
+                return lambda$iceGatheringState$44;
+            case 12:
+                lambda$getReceivers$22 = peerConnection.lambda$getReceivers$22();
+                return lambda$getReceivers$22;
+            case 13:
+                lambda$getLocalDescription$0 = peerConnection.lambda$getLocalDescription$0();
+                return lambda$getLocalDescription$0;
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(56.0f), 1073741824));
-    }
-
-    @Override
-    public final void updateColors() {
-        cg0 cg0Var;
-        int q1;
-        try {
-            if (this.a && (cg0Var = this.f) != null && (q1 = yle.q1(0.3f, yle.u0(yle.A6, this.d))) != this.b) {
-                this.b = q1;
-                cg0Var.setColorFilter(new PorterDuffColorFilter(q1, PorterDuff.Mode.SRC_IN));
-            }
-        } catch (Exception e) {
-            ug4.g(e, true);
+    public final void run() {
+        byte b = this.a;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 1:
+                peerConnection.lambda$stopRtcEventLog$40();
+                return;
+            case 6:
+                peerConnection.lambda$close$45();
+                return;
+            default:
+                peerConnection.lambda$restartIce$9();
+                return;
         }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void run(long j) {
+        byte b = this.a;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 14:
+                peerConnection.lambda$dispose$46(j);
+                return;
+            default:
+                peerConnection.lambda$removeStream$18(j);
+                return;
+        }
+    }
+
+    @Override
+    public final Object call(long j) {
+        Boolean lambda$removeTrack$26;
+        lambda$removeTrack$26 = this.b.lambda$removeTrack$26(j);
+        return lambda$removeTrack$26;
     }
 }

@@ -1,121 +1,35 @@
 package defpackage;
+public final class zmi extends asi {
+    private static final zmi zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
 
-import sun.misc.Unsafe;
-public final class zmi extends z8f {
-    public final byte b;
-
-    public zmi(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    static {
+        ?? asiVar = new asi();
+        zzb = asiVar;
+        asi.e(zmi.class, asiVar);
     }
 
     @Override
-    public final double k(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                return Double.longBitsToDouble(unsafe.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(unsafe.getLong(obj, j));
-        }
-    }
-
-    @Override
-    public final float p(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                return Float.intBitsToFloat(unsafe.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(unsafe.getInt(obj, j));
-        }
-    }
-
-    @Override
-    public final void s(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (ani.g) {
-                    ani.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    ani.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
+    public final Object h(int i, asi asiVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new zri(zzb);
                 }
-            default:
-                if (ani.g) {
-                    ani.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    ani.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
+                return new asi();
+            }
+            ojh ojhVar = ojh.w;
+            return new xti(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001", new Object[]{"zzd", "zze", ojhVar, "zzf", ojhVar});
         }
-    }
-
-    @Override
-    public final void u(Object obj, long j, byte b) {
-        switch (this.b) {
-            case 0:
-                if (ani.g) {
-                    ani.c(obj, j, b);
-                    return;
-                } else {
-                    ani.d(obj, j, b);
-                    return;
-                }
-            default:
-                if (ani.g) {
-                    ani.c(obj, j, b);
-                    return;
-                } else {
-                    ani.d(obj, j, b);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void v(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-        }
-    }
-
-    @Override
-    public final void w(Object obj, long j, float f) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-            default:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-        }
-    }
-
-    @Override
-    public final boolean x(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                if (ani.g) {
-                    return ani.j(obj, j);
-                }
-                return ani.k(obj, j);
-            default:
-                if (ani.g) {
-                    return ani.j(obj, j);
-                }
-                return ani.k(obj, j);
-        }
+        return (byte) 1;
     }
 }

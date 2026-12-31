@@ -1,20 +1,36 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class t92 extends m8 {
-    public final v92 p;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+public final class t92 extends ClickableSpan {
+    public final byte a;
 
-    public t92(v92 v92Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.p = v92Var;
+    @Override
+    public final void onClick(View view) {
+        switch (this.a) {
+            case 0:
+                j4h.u(view.getContext(), "https://t.me/BotFather");
+                return;
+            default:
+                return;
+        }
     }
 
     @Override
-    public final void dismiss() {
-        d(true);
-        yv1 yv1Var = this.p.K;
-        if (yv1Var != null) {
-            yv1Var.F6(false, true, 0.0f);
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                return;
+            default:
+                textPaint.setUnderlineText(false);
+                textPaint.setColor(-1);
+                return;
         }
+    }
+
+    private final void a(View view) {
     }
 }

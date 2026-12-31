@@ -1,23 +1,18 @@
 package defpackage;
-public final class b99 implements Runnable {
-    public final byte a = 0;
-    public final m99 b;
 
-    public b99(m99 m99Var) {
-        this.b = m99Var;
-    }
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+public interface b99 {
+    boolean C0();
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        m99 m99Var = this.b;
-        switch (b) {
-            case 0:
-                m99Var.e();
-                return;
-            default:
-                m99Var.e();
-                return;
-        }
-    }
+    boolean O1();
+
+    void o0(View view, p99 p99Var, boolean z, boolean z2);
+
+    void o1(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z);
+
+    boolean p0();
+
+    void p1();
 }

@@ -1,48 +1,67 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.SparseArray;
-public final class hl5 extends nsa {
-    public final kl5 n2;
+import android.text.TextUtils;
+public final class hl5 {
+    public final int a;
+    public final int b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
 
-    public hl5(kl5 kl5Var, Context context, gsa gsaVar, kl5 kl5Var2, gl5 gl5Var, ule uleVar) {
-        super(context, 0L, gsaVar, 0, null, null, null, 8, 0, kl5Var2, gl5Var, 0, uleVar, null);
-        this.n2 = kl5Var;
+    public hl5(int i, String str, int i2, String str2, String str3, String str4) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = str2;
+        this.e = str3;
+        this.f = str4;
     }
 
-    @Override
-    public final int getInitialTab() {
-        return 8;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && hl5.class == obj.getClass()) {
+            hl5 hl5Var = (hl5) obj;
+            if (this.a == hl5Var.a && this.b == hl5Var.b && TextUtils.equals(this.c, hl5Var.c) && TextUtils.equals(this.d, hl5Var.d) && TextUtils.equals(this.e, hl5Var.e) && TextUtils.equals(this.f, hl5Var.f)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override
-    public final String getStoriesHashtag() {
-        return this.n2.b;
-    }
-
-    @Override
-    public final String getStoriesHashtagUsername() {
-        return this.n2.c;
-    }
-
-    @Override
-    public final boolean x0() {
-        return true;
-    }
-
-    @Override
-    public final void Q0(SparseArray sparseArray) {
-    }
-
-    @Override
-    public final void Y0(boolean z) {
-    }
-
-    @Override
-    public final void a1(float f) {
-    }
-
-    @Override
-    public final void s1(boolean z) {
+    public final int hashCode() {
+        int i;
+        int i2;
+        int i3;
+        int i4 = ((this.a * 31) + this.b) * 31;
+        int i5 = 0;
+        String str = this.c;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        int i6 = (i4 + i) * 31;
+        String str2 = this.d;
+        if (str2 != null) {
+            i2 = str2.hashCode();
+        } else {
+            i2 = 0;
+        }
+        int i7 = (i6 + i2) * 31;
+        String str3 = this.e;
+        if (str3 != null) {
+            i3 = str3.hashCode();
+        } else {
+            i3 = 0;
+        }
+        int i8 = (i7 + i3) * 31;
+        String str4 = this.f;
+        if (str4 != null) {
+            i5 = str4.hashCode();
+        }
+        return i8 + i5;
     }
 }

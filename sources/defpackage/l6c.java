@@ -1,43 +1,158 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class l6c extends h6c {
-    public y6c call;
+import org.telegram.tgnet.TLParseException;
+import org.telegram.tgnet.Vector;
+public final class l6c extends TLObject {
+    public static final int a = 0;
+    public int active_subscription_count;
+    public boolean ambiguous;
+    public int check_date;
+    public i6c env;
     public int flags;
-    public int scale;
-    public long time_ms;
-    public int video_channel;
-    public int video_quality;
+    public boolean fresh;
+    public String ios_auth_status;
+    public String ios_hint;
+    public int matched_subscription_id;
+    public boolean permission_prompted;
+    public long seq;
+    public ArrayList<k6c> slots;
+    public bwc status;
+    public String trigger;
 
     @Override
     public final String getName() {
-        return "inputGroupCallStream";
+        return "inputSimStatus";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.call = y6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.time_ms = inputSerializedData.readInt64(z);
-        this.scale = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.video_channel = inputSerializedData.readInt32(z);
-            this.video_quality = inputSerializedData.readInt32(z);
+        bwc bwcVar;
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.fresh = TLObject.hasFlag(readInt32, 1);
+        this.ambiguous = TLObject.hasFlag(this.flags, 4);
+        this.permission_prompted = TLObject.hasFlag(this.flags, 256);
+        int readInt322 = inputSerializedData.readInt32(z);
+        TLObject tLObject = null;
+        switch (readInt322) {
+            case -2102227530:
+                bwcVar = bwc.simMatchStatusSimMissing;
+                break;
+            case 49415304:
+                bwcVar = bwc.simMatchStatusNoNumberOnSim;
+                break;
+            case 199010177:
+                bwcVar = bwc.simMatchStatusNoPermission;
+                break;
+            case 924559884:
+                bwcVar = bwc.simMatchStatusUnsupported;
+                break;
+            case 1386872376:
+                bwcVar = bwc.simMatchStatusMatched;
+                break;
+            case 1682022436:
+                bwcVar = bwc.simMatchStatusNumberMismatch;
+                break;
+            default:
+                bwcVar = null;
+                break;
+        }
+        if (bwcVar == null) {
+            TLParseException.doThrowOrLog(inputSerializedData, "SimMatchStatus", readInt322, z);
+        }
+        this.status = bwcVar;
+        this.trigger = inputSerializedData.readString(z);
+        this.seq = inputSerializedData.readInt64(z);
+        this.check_date = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.matched_subscription_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.slots = Vector.deserialize(inputSerializedData, new nkb((byte) 19), z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.active_subscription_count = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            int readInt323 = inputSerializedData.readInt32(z);
+            if (1799126836 == readInt323) {
+                tLObject = new TLObject();
+            }
+            this.env = (i6c) TLObject.TLdeserialize("inputSimEnvironment", tLObject, inputSerializedData, readInt323, z);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.ios_auth_status = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 128)) {
+            this.ios_hint = inputSerializedData.readString(z);
         }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(93890858);
-        outputSerializedData.writeInt32(this.flags);
-        this.call.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.time_ms);
-        outputSerializedData.writeInt32(this.scale);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.video_channel);
-            outputSerializedData.writeInt32(this.video_quality);
+        boolean z;
+        boolean z2;
+        boolean z3;
+        outputSerializedData.writeInt32(-1093926184);
+        boolean z4 = true;
+        int flag = TLObject.setFlag(this.flags, 1, this.fresh);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 4, this.ambiguous);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 256, this.permission_prompted);
+        this.flags = flag3;
+        if (this.slots != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag4 = TLObject.setFlag(flag3, 8, z);
+        this.flags = flag4;
+        if (this.env != null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        int flag5 = TLObject.setFlag(flag4, 32, z2);
+        this.flags = flag5;
+        if (this.ios_auth_status != null) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        int flag6 = TLObject.setFlag(flag5, 64, z3);
+        this.flags = flag6;
+        if (this.ios_hint == null) {
+            z4 = false;
+        }
+        int flag7 = TLObject.setFlag(flag6, 128, z4);
+        this.flags = flag7;
+        outputSerializedData.writeInt32(flag7);
+        this.status.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.trigger);
+        outputSerializedData.writeInt64(this.seq);
+        outputSerializedData.writeInt32(this.check_date);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.matched_subscription_id);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            Vector.serialize(outputSerializedData, this.slots);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            outputSerializedData.writeInt32(this.active_subscription_count);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.env.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            outputSerializedData.writeString(this.ios_auth_status);
+        }
+        if (TLObject.hasFlag(this.flags, 128)) {
+            outputSerializedData.writeString(this.ios_hint);
         }
     }
 }

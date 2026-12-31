@@ -1,151 +1,65 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.util.SparseArray;
-import java.io.Serializable;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class sw2 implements RequestDelegate {
-    public final byte a = 0;
+public final class sw2 implements View.OnClickListener {
+    public final ArrayList a;
     public final boolean b;
-    public final int c;
-    public final Object d;
-    public final Object e;
-    public final Serializable f;
-    public final Object g;
-    public final Serializable h;
-    public final Serializable i;
-    public final Object j;
-    public final Object k;
-    public final Object l;
-    public final Cloneable m;
+    public final ww2 c;
 
-    public sw2(jx2 jx2Var, HashMap hashMap, SparseArray sparseArray, boolean[] zArr, HashMap hashMap2, gwd gwdVar, int i, HashMap hashMap3, boolean z, HashMap hashMap4, ArrayList arrayList, HashMap hashMap5) {
-        this.d = jx2Var;
-        this.e = hashMap;
-        this.j = sparseArray;
-        this.k = zArr;
-        this.f = hashMap2;
-        this.l = gwdVar;
-        this.c = i;
-        this.g = hashMap3;
+    public sw2(ww2 ww2Var, ArrayList arrayList, boolean z) {
+        this.c = ww2Var;
+        this.a = arrayList;
         this.b = z;
-        this.h = hashMap4;
-        this.m = arrayList;
-        this.i = hashMap5;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        int i;
-        boolean z;
-        switch (this.a) {
-            case 0:
-                jx2 jx2Var = (jx2) this.d;
-                HashMap hashMap = (HashMap) this.e;
-                SparseArray sparseArray = (SparseArray) this.j;
-                boolean[] zArr = (boolean[]) this.k;
-                HashMap hashMap2 = (HashMap) this.f;
-                gwd gwdVar = (gwd) this.l;
-                int i2 = this.c;
-                HashMap hashMap3 = (HashMap) this.g;
-                boolean z2 = this.b;
-                HashMap hashMap4 = (HashMap) this.h;
-                ArrayList arrayList = (ArrayList) this.m;
-                HashMap hashMap5 = (HashMap) this.i;
-                boolean z3 = true;
-                jx2Var.q0++;
-                if (tL_error == null) {
-                    if (z21.a) {
-                        ug4.b("contacts imported");
+    public final void onClick(View view) {
+        zw2 zw2Var = this.c.a;
+        if (zw2Var.w != null) {
+            int intValue = ((Integer) view.getTag()).intValue();
+            ArrayList arrayList = this.a;
+            if (((Integer) arrayList.get(intValue)).intValue() != 0 && ((Integer) arrayList.get(intValue)).intValue() != 6) {
+                if (((Integer) arrayList.get(intValue)).intValue() == 1) {
+                    xw2 xw2Var = zw2Var.l;
+                    if (xw2Var != null) {
+                        xw2Var.z(zw2Var.a0, zw2Var.i);
                     }
-                    ead eadVar = (ead) tLObject;
-                    if (!eadVar.retry_contacts.isEmpty()) {
-                        int i3 = 0;
-                        while (i3 < eadVar.retry_contacts.size()) {
-                            hashMap.remove(sparseArray.get((int) eadVar.retry_contacts.get(i3).longValue()));
-                            i3++;
-                            z3 = z3;
-                        }
-                        z = z3;
-                        i = 0;
-                        zArr[0] = z;
-                        if (z21.a) {
-                            ug4.b("result has retry contacts");
-                        }
-                    } else {
-                        z = true;
-                        i = 0;
+                } else if (((Integer) arrayList.get(intValue)).intValue() == 2) {
+                    cw6.e0(zw2Var.r).d(2, zw2Var.b0, zw2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
+                } else if (((Integer) arrayList.get(intValue)).intValue() == 3) {
+                    TLRPC.Document document = zw2Var.W;
+                    Object obj = zw2Var.b0;
+                    String str = zw2Var.Y;
+                    xw2 xw2Var2 = zw2Var.l;
+                    if (xw2Var2 == null) {
+                        return;
                     }
-                    for (int i4 = i; i4 < eadVar.popular_invites.size(); i4++) {
-                        pmc pmcVar = eadVar.popular_invites.get(i4);
-                        gx2 gx2Var = (gx2) hashMap2.get(sparseArray.get((int) pmcVar.client_id));
-                        if (gx2Var != null) {
-                            gx2Var.l = pmcVar.importers;
-                        }
-                    }
-                    boolean z4 = z;
-                    jx2Var.getMessagesStorage().s1(eadVar.users, null, z4, z4);
-                    ArrayList arrayList2 = new ArrayList();
-                    int i5 = i;
-                    while (i5 < eadVar.imported.size()) {
-                        ?? tLObject2 = new TLObject();
-                        tLObject2.user_id = eadVar.imported.get(i5).user_id;
-                        arrayList2.add(tLObject2);
-                        i5++;
-                        jx2Var = jx2Var;
-                    }
-                    nm.h3(new yw2(jx2Var, eadVar.users, 2, arrayList2, (byte) 0));
-                } else {
-                    int i6 = 0;
-                    int i7 = 0;
-                    while (i7 < gwdVar.contacts.size()) {
-                        hashMap.remove(sparseArray.get((int) gwdVar.contacts.get(i7).client_id));
-                        i7++;
-                        i6 = i6;
-                    }
-                    i = i6;
-                    zArr[i] = true;
-                    if (z21.a) {
-                        y69.r(tL_error.text, new StringBuilder("import contacts error "));
-                    }
+                    sk.J(zw2Var.w, xw2Var2.a(), new zu((Object) xw2Var2, (Object) document, str, obj, (byte) 8));
+                } else if (((Integer) arrayList.get(intValue)).intValue() == 4) {
+                    cw6.e0(zw2Var.r).d(0, zw2Var.b0, zw2Var.W, (int) (System.currentTimeMillis() / 1000), true);
+                } else if (((Integer) arrayList.get(intValue)).intValue() == 5) {
+                    zw2Var.l.k1(zw2Var.X);
+                } else if (((Integer) arrayList.get(intValue)).intValue() == 7) {
+                    zw2Var.l.F(zw2Var.W);
+                } else if (((Integer) arrayList.get(intValue)).intValue() == 8) {
+                    zw2Var.l.T0(zw2Var.W);
                 }
-                if (jx2Var.q0 == i2) {
-                    if (!hashMap.isEmpty()) {
-                        boolean z5 = i;
-                        jx2Var.getMessagesStorage().f1(hashMap, z5, z5);
+            } else {
+                xw2 xw2Var3 = zw2Var.l;
+                if (xw2Var3 != null) {
+                    TLRPC.Document document2 = zw2Var.W;
+                    String str2 = zw2Var.Y;
+                    boolean z = true;
+                    Object obj2 = zw2Var.b0;
+                    if (((Integer) arrayList.get(intValue)).intValue() != 0) {
+                        z = false;
                     }
-                    Utilities.d.b(new ay6(jx2Var, hashMap3, hashMap2, z2, hashMap4, arrayList, hashMap5, zArr));
-                    return;
+                    xw2Var3.y(document2, str2, obj2, z, 0, 0);
                 }
-                return;
-            default:
-                int i8 = this.c;
-                Bundle bundle = (Bundle) this.m;
-                String str = LaunchActivity.I1;
-                nm.h3(new i76((LaunchActivity) this.d, (m66) this.e, tLObject, this.b, (Long) this.f, (e21) this.g, (Long) this.h, (Integer) this.i, (Integer) this.j, (byte[]) this.k, (e) this.l, i8, bundle));
-                return;
+            }
+            zw2Var.d();
         }
-    }
-
-    public sw2(LaunchActivity launchActivity, m66 m66Var, boolean z, Long l, e21 e21Var, Long l2, Integer num, Integer num2, byte[] bArr, e eVar, int i, Bundle bundle) {
-        this.d = launchActivity;
-        this.e = m66Var;
-        this.b = z;
-        this.f = l;
-        this.g = e21Var;
-        this.h = l2;
-        this.i = num;
-        this.j = num2;
-        this.k = bArr;
-        this.l = eVar;
-        this.c = i;
-        this.m = bundle;
     }
 }

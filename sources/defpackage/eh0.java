@@ -1,54 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-public final class eh0 extends bwa {
-    public final byte R0;
+import android.animation.ValueAnimator;
+public final class eh0 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final hh0 b;
 
-    public eh0(Context context, byte b) {
-        super(context);
-        this.R0 = b;
+    public eh0(hh0 hh0Var, byte b) {
+        this.a = b;
+        this.b = hh0Var;
     }
 
     @Override
-    public final boolean k(CharSequence charSequence) {
-        switch (this.R0) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        hh0 hh0Var = this.b;
+        switch (b) {
             case 0:
-                return l(oz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+                hh0Var.n0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hh0Var.L = true;
+                hh0Var.invalidate();
+                return;
             case 1:
-            case 2:
-            case 3:
-            default:
-                return super.k(charSequence);
-            case 4:
-                return l(oz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            case 5:
-                return l(oz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            case 6:
-                return l(oz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-        }
-    }
-
-    @Override
-    public final boolean l(CharSequence charSequence, boolean z) {
-        switch (this.R0) {
-            case 1:
-                return super.l(oz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            case 2:
-                return super.l(oz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), z);
-            default:
-                return super.l(charSequence, z);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.R0) {
-            case 3:
-                super.onMeasure(i, i2);
-                setPivotY(getMeasuredHeight() / 2.0f);
+                hh0Var.o0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hh0Var.L = true;
+                hh0Var.invalidate();
                 return;
             default:
-                super.onMeasure(i, i2);
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hh0Var.z0 = floatValue;
+                hh0Var.x0.setAlpha(floatValue);
+                hh0Var.invalidate();
                 return;
         }
     }

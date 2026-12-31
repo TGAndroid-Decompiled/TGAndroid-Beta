@@ -1,42 +1,22 @@
 package defpackage;
 
-import android.util.Pair;
-import java.util.ArrayList;
-import java.util.List;
-public final class nca implements ubf {
-    public final byte a;
-    public final qca b;
-    public final boolean c;
-
-    public nca(qca qcaVar, boolean z, byte b) {
-        this.a = b;
-        this.b = qcaVar;
-        this.c = z;
-    }
-
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        boolean z = this.c;
-        qca qcaVar = this.b;
-        switch (b) {
-            case 0:
-                List list = (List) obj;
-                ArrayList arrayList = qcaVar.a2;
-                if (z) {
-                    qcaVar.b2.addAll(list);
-                }
-                if (qcaVar.l2 == 1) {
-                    arrayList.clear();
-                    arrayList.addAll(list);
-                    qcaVar.e1(true, true);
-                    qcaVar.a1(true);
-                    return;
-                }
-                return;
-            default:
-                qcaVar.V0(z, (Pair) obj);
-                return;
-        }
-    }
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+public final class nca {
+    public float[] a;
+    public Bitmap g;
+    public e45 h;
+    public Bitmap i;
+    public boolean j;
+    public int m;
+    public Bitmap n;
+    public Canvas o;
+    public final f45 b = new f45();
+    public final g45 c = new g45();
+    public final g45 d = new g45();
+    public final Paint e = new Paint(2);
+    public final Paint f = new Paint(5);
+    public float k = 1.0f;
+    public int l = -1;
 }

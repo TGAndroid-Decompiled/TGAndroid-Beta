@@ -2,27 +2,20 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public class psc extends xrc {
-    public TLRPC.Document document;
-
+public final class psc extends urc {
     @Override
     public final String getName() {
-        return "starGiftAttributePattern";
+        return "textMention";
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.name = inputSerializedData.readString(z);
-        this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.rarity = dsc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.text = urc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1315997162);
-        outputSerializedData.writeString(this.name);
-        this.document.serializeToStream(outputSerializedData);
-        this.rarity.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-853225660);
+        this.text.serializeToStream(outputSerializedData);
     }
 }

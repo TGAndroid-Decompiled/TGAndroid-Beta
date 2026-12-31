@@ -1,20 +1,50 @@
 package defpackage;
+public final class ndb implements Runnable {
+    public final byte a = 1;
+    public final odb b;
+    public final Runnable c;
+    public final boolean d;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
-public final class ndb extends CharacterStyle implements UpdateAppearance {
-    public final int a;
-    public final ule b;
-
-    public ndb(int i, ule uleVar) {
-        this.a = i;
-        this.b = uleVar;
+    public ndb(odb odbVar, Runnable runnable, boolean z) {
+        this.b = odbVar;
+        this.c = runnable;
+        this.d = z;
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(yle.u0(this.a, this.b));
-        textPaint.setUnderlineText(true);
+    public final void run() {
+        int i;
+        byte b = this.a;
+        boolean z = this.d;
+        Runnable runnable = this.c;
+        odb odbVar = this.b;
+        switch (b) {
+            case 0:
+                odbVar.g(runnable, z);
+                return;
+            default:
+                runnable.run();
+                neb nebVar = odbVar.a;
+                sj5 sj5Var = nebVar.X0;
+                if (z) {
+                    i = 2131744074;
+                } else {
+                    i = 2131744075;
+                }
+                sj5Var.a.t(rf6.M0(i, null), false, true);
+                sj5Var.invalidate();
+                nebVar.f(true, true);
+                nebVar.d0(true);
+                nebVar.M0.a(false, true);
+                nebVar.N0.b(true, true);
+                nebVar.i0(true, true);
+                return;
+        }
+    }
+
+    public ndb(odb odbVar, boolean z, Runnable runnable) {
+        this.b = odbVar;
+        this.d = z;
+        this.c = runnable;
     }
 }

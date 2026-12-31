@@ -1,70 +1,157 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.widget.TextView;
-public final class xs0 extends TextView {
+import android.animation.AnimatorSet;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
+import android.os.PowerManager;
+import android.util.Log;
+import com.google.firebase.messaging.FirebaseMessaging;
+import java.io.IOException;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import org.telegram.utils.twidget.z;
+public final class xs0 implements Runnable {
     public final byte a;
-    public final Paint b;
-    public final ule c;
+    public final long b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public xs0(Context context, ule uleVar, byte b) {
-        super(context);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.c = uleVar;
-                super(context);
-                this.b = new Paint(1);
-                return;
-            default:
-                this.c = uleVar;
-                this.b = new Paint(1);
-                return;
+    public xs0(FirebaseMessaging firebaseMessaging, long j) {
+        this.a = (byte) 1;
+        this.e = new ThreadPoolExecutor(0, 1, 30L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new yv7("firebase-iid-executor"));
+        this.d = firebaseMessaging;
+        this.b = j;
+        PowerManager.WakeLock newWakeLock = ((PowerManager) firebaseMessaging.b.getSystemService("power")).newWakeLock(1, "fiid-sync");
+        this.c = newWakeLock;
+        newWakeLock.setReferenceCounted(false);
+    }
+
+    public final boolean a() {
+        NetworkInfo networkInfo;
+        ConnectivityManager connectivityManager = (ConnectivityManager) ((FirebaseMessaging) this.d).b.getSystemService("connectivity");
+        if (connectivityManager != null) {
+            networkInfo = connectivityManager.getActiveNetworkInfo();
+        } else {
+            networkInfo = null;
+        }
+        if (networkInfo != null && networkInfo.isConnected()) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean b() {
+        try {
+            if (((FirebaseMessaging) this.d).a() == null) {
+                Log.e("FirebaseMessaging", "Token retrieval failed: null");
+                return false;
+            } else if (Log.isLoggable("FirebaseMessaging", 3)) {
+                Log.d("FirebaseMessaging", "Token successfully retrieved");
+                return true;
+            } else {
+                return true;
+            }
+        } catch (IOException e) {
+            String message = e.getMessage();
+            if (!"SERVICE_NOT_AVAILABLE".equals(message) && !"INTERNAL_SERVER_ERROR".equals(message) && !"InternalServerError".equals(message)) {
+                if (e.getMessage() == null) {
+                    Log.w("FirebaseMessaging", "Token retrieval failed without exception message. Will retry token retrieval");
+                    return false;
+                }
+                throw e;
+            }
+            Log.w("FirebaseMessaging", "Token retrieval failed: " + e.getMessage() + ". Will retry token retrieval");
+            return false;
+        } catch (SecurityException unused) {
+            Log.w("FirebaseMessaging", "Token retrieval failed with SecurityException. Will retry token retrieval");
+            return false;
         }
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        byte b = this.a;
-        ule uleVar = this.c;
-        switch (b) {
+    public final void run() {
+        String str;
+        switch (this.a) {
             case 0:
-                int M = nm.M(1.0f) + (getHeight() / 2);
-                int max = Math.max(1, nm.M(0.66f));
-                Layout layout = getLayout();
-                if (layout != null) {
-                    int q1 = yle.q1(0.45f, yle.u0(yle.s6, uleVar));
-                    Paint paint = this.b;
-                    paint.setColor(q1);
-                    float f = M;
-                    float f2 = max / 2.0f;
-                    float f3 = f - f2;
-                    float f4 = f + f2;
-                    canvas.drawRect(0.0f, f3, (getWidth() - (layout.getLineWidth(0) + nm.M(16.0f))) / 2.0f, f4, paint);
-                    canvas.drawRect(((layout.getLineWidth(0) + getWidth()) + nm.M(16.0f)) / 2.0f, f3, getWidth(), f4, paint);
+                zs0 zs0Var = (zs0) this.e;
+                if (zs0Var.y == ((AnimatorSet) this.c)) {
+                    at0 at0Var = zs0Var.d;
+                    w9g w9gVar = at0Var.w;
+                    if (w9gVar != null && !w9gVar.e()) {
+                        z zVar = at0Var.w.e;
+                        if (zVar == null) {
+                            str = null;
+                        } else {
+                            str = zVar.U;
+                        }
+                        if (str == null && System.currentTimeMillis() - this.b < 250) {
+                            pm.i3(this, 16L);
+                            return;
+                        }
+                    }
+                    ((ft6) this.d).run();
+                    return;
                 }
-                super.dispatchDraw(canvas);
                 return;
             default:
-                int q12 = yle.q1(0.8f, yle.u0(yle.t6, uleVar));
-                Paint paint2 = this.b;
-                paint2.setColor(q12);
-                paint2.setStyle(Paint.Style.STROKE);
-                paint2.setStrokeWidth(1.0f);
-                float height = getHeight() / 2.0f;
-                Layout layout2 = getLayout();
-                int i = 0;
-                for (int i2 = 0; i2 < layout2.getLineCount(); i2++) {
-                    i = Math.max(i, (int) layout2.getLineWidth(i2));
+                PowerManager.WakeLock wakeLock = (PowerManager.WakeLock) this.c;
+                sca p = sca.p();
+                FirebaseMessaging firebaseMessaging = (FirebaseMessaging) this.d;
+                if (p.s(firebaseMessaging.b)) {
+                    wakeLock.acquire();
                 }
-                float f5 = i / 2.0f;
-                canvas.drawLine(0.0f, height, ((getWidth() / 2.0f) - f5) - nm.M(8.0f), height, paint2);
-                canvas.drawLine((getWidth() / 2.0f) + f5 + nm.M(8.0f), height, getWidth(), height, paint2);
-                super.dispatchDraw(canvas);
-                return;
+                try {
+                    try {
+                        synchronized (firebaseMessaging) {
+                            firebaseMessaging.k = true;
+                        }
+                        if (!firebaseMessaging.i.e()) {
+                            firebaseMessaging.f(false);
+                            if (!sca.p().s(firebaseMessaging.b)) {
+                                return;
+                            }
+                        } else if (sca.p().q(firebaseMessaging.b) && !a()) {
+                            sjb sjbVar = new sjb();
+                            sjbVar.c = this;
+                            sjbVar.a();
+                            if (!sca.p().s(firebaseMessaging.b)) {
+                                return;
+                            }
+                        } else {
+                            if (b()) {
+                                firebaseMessaging.f(false);
+                            } else {
+                                firebaseMessaging.i(this.b);
+                            }
+                            if (!sca.p().s(firebaseMessaging.b)) {
+                                return;
+                            }
+                        }
+                    } catch (IOException e) {
+                        Log.e("FirebaseMessaging", "Topic sync or token retrieval failed on hard failure exceptions: " + e.getMessage() + ". Won't retry the operation.");
+                        firebaseMessaging.f(false);
+                        if (!sca.p().s(firebaseMessaging.b)) {
+                            return;
+                        }
+                    }
+                    wakeLock.release();
+                    return;
+                } catch (Throwable th) {
+                    if (sca.p().s(firebaseMessaging.b)) {
+                        wakeLock.release();
+                    }
+                    throw th;
+                }
         }
+    }
+
+    public xs0(zs0 zs0Var, AnimatorSet animatorSet, long j, ft6 ft6Var) {
+        this.a = (byte) 0;
+        this.e = zs0Var;
+        this.c = animatorSet;
+        this.b = j;
+        this.d = ft6Var;
     }
 }

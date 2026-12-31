@@ -1,17 +1,38 @@
 package defpackage;
-public final class goh implements s08 {
-    public static final goh a = new Object();
+public final class goh extends asi {
+    private static final goh zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
+    private hnh zzi;
+    private int zzj;
 
     static {
-        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)));
+        ?? asiVar = new asi();
+        zzb = asiVar;
+        asi.e(goh.class, asiVar);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
+    public final Object h(int i, asi asiVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new zri(zzb);
+                }
+                return new asi();
+            }
+            return new xti(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003င\u0002\u0004င\u0003\u0005ဉ\u0004\u0006᠌\u0005", new Object[]{"zzd", "zze", "zzf", ojh.h, "zzg", "zzh", "zzi", "zzj", fk7.h});
         }
-        throw new ClassCastException();
+        return (byte) 1;
     }
 }

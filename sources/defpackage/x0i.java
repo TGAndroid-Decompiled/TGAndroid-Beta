@@ -1,16 +1,40 @@
 package defpackage;
-public final class x0i implements s08 {
-    public static final x0i a = new Object();
-    public static final lf4 b = new lf4("errorCode", h50.o(zkg.h(gog.class, new bmg(1))));
-    public static final lf4 c = new lf4("durationMs", h50.o(zkg.h(gog.class, new bmg(2))));
-    public static final lf4 d = new lf4("subjectSegmenterOptions", h50.o(zkg.h(gog.class, new bmg(3))));
+public abstract class x0i {
+    public static void a(pre preVar, pre preVar2, int i) {
+        if (preVar != null && preVar2 != null && preVar != preVar2) {
+            StringBuilder sb = new StringBuilder(i);
+            sb.append(preVar.g);
+            an6 an6Var = (an6) preVar2.f;
+            for (an6 an6Var2 = (an6) preVar.f; an6Var2 != an6Var; an6Var2 = (an6) an6Var2.f) {
+                sb.append(((pre) an6Var2).g);
+                an6Var2.g();
+            }
+            preVar.g = sb.toString();
+        }
+    }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        ghi ghiVar = (ghi) obj;
-        t08 t08Var = (t08) obj2;
-        t08Var.a(b, ghiVar.a);
-        t08Var.a(c, ghiVar.b);
-        t08Var.a(d, ghiVar.c);
+    public static void b(an6 an6Var, an6 an6Var2) {
+        pre preVar = null;
+        pre preVar2 = null;
+        int i = 0;
+        while (an6Var != null) {
+            if (an6Var instanceof pre) {
+                preVar2 = (pre) an6Var;
+                if (preVar == null) {
+                    preVar = preVar2;
+                }
+                i = preVar2.g.length() + i;
+            } else {
+                a(preVar, preVar2, i);
+                preVar = null;
+                preVar2 = null;
+                i = 0;
+            }
+            if (an6Var == an6Var2) {
+                break;
+            }
+            an6Var = (an6) an6Var.f;
+        }
+        a(preVar, preVar2, i);
     }
 }

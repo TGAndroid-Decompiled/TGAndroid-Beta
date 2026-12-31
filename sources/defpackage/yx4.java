@@ -1,4 +1,6 @@
 package defpackage;
-public interface yx4 extends fr4 {
-    fr4 l(int i, r21 r21Var);
+public final class yx4 extends by4 {
+    public yx4(CharSequence charSequence) {
+        super(charSequence, "android.credentials.GetCredentialException.TYPE_USER_CANCELED");
+    }
 }

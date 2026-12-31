@@ -1,22 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public abstract class hbd extends TLObject {
-    public static hbd a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1000708810) {
-            if (i != -860107216) {
-                tLObject = null;
-            } else {
-                ?? tLObject2 = new TLObject();
-                tLObject2.entities = new ArrayList<>();
-                tLObject = tLObject2;
-            }
-        } else {
-            tLObject = new TLObject();
-        }
-        return (hbd) TLObject.TLdeserialize("help.AppUpdate", tLObject, inputSerializedData, i, z);
+import org.telegram.tgnet.TLRPC;
+public final class hbd extends TLObject {
+    public static final int a = 0;
+    public TLRPC.Document document;
+    public int version;
+
+    @Override
+    public final String getName() {
+        return "voipModel";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.version = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(389459662);
+        this.document.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.version);
     }
 }

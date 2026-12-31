@@ -1,71 +1,104 @@
 package defpackage;
-public final class ta0 extends g13 {
-    public final int a;
-    public final String b;
-    public final int c;
-    public final long d;
-    public final long e;
-    public final boolean f;
-    public final int g;
-    public final String h;
-    public final String i;
 
-    public ta0(int i, String str, int i2, long j, long j2, boolean z, int i3, String str2, String str3) {
-        this.a = i;
-        this.b = str;
-        this.c = i2;
-        this.d = j;
-        this.e = j2;
-        this.f = z;
-        this.g = i3;
-        this.h = str2;
-        this.i = str3;
+import java.util.List;
+public final class ta0 extends xz2 {
+    public final List a;
+    public final va0 b;
+    public final jz2 c;
+    public final oz2 d;
+    public final wa0 e;
+    public final List f;
+
+    public ta0(List list, va0 va0Var, jz2 jz2Var, oz2 oz2Var, wa0 wa0Var, List list2) {
+        this.a = list;
+        this.b = va0Var;
+        this.c = jz2Var;
+        this.d = oz2Var;
+        this.e = wa0Var;
+        this.f = list2;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof g13) {
-            ta0 ta0Var = (ta0) ((g13) obj);
-            if (this.a == ta0Var.a && this.b.equals(ta0Var.b) && this.c == ta0Var.c && this.d == ta0Var.d && this.e == ta0Var.e && this.f == ta0Var.f && this.g == ta0Var.g && this.h.equals(ta0Var.h) && this.i.equals(ta0Var.i)) {
-                return true;
+        if (obj != this) {
+            if (obj instanceof xz2) {
+                xz2 xz2Var = (xz2) obj;
+                List list = this.a;
+                if (list == null) {
+                    if (((ta0) xz2Var).a != null) {
+                        return false;
+                    }
+                } else if (!list.equals(((ta0) xz2Var).a)) {
+                    return false;
+                }
+                va0 va0Var = this.b;
+                if (va0Var == null) {
+                    if (((ta0) xz2Var).b != null) {
+                        return false;
+                    }
+                } else if (!va0Var.equals(((ta0) xz2Var).b)) {
+                    return false;
+                }
+                jz2 jz2Var = this.c;
+                if (jz2Var == null) {
+                    if (((ta0) xz2Var).c != null) {
+                        return false;
+                    }
+                } else if (!jz2Var.equals(((ta0) xz2Var).c)) {
+                    return false;
+                }
+                oz2 oz2Var = this.d;
+                if (oz2Var == null) {
+                    if (((ta0) xz2Var).d != null) {
+                        return false;
+                    }
+                } else if (!oz2Var.equals(((ta0) xz2Var).d)) {
+                    return false;
+                }
+                ta0 ta0Var = (ta0) xz2Var;
+                if (this.e.equals(ta0Var.e) && this.f.equals(ta0Var.f)) {
+                    return true;
+                }
+                return false;
             }
+            return false;
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        int i;
-        long j = this.d;
-        long j2 = this.e;
-        int hashCode = (((((((((this.a ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003;
-        if (this.f) {
-            i = 1231;
+        int hashCode;
+        int hashCode2;
+        int hashCode3;
+        int i = 0;
+        List list = this.a;
+        if (list == null) {
+            hashCode = 0;
         } else {
-            i = 1237;
+            hashCode = list.hashCode();
         }
-        return ((((((hashCode ^ i) * 1000003) ^ this.g) * 1000003) ^ this.h.hashCode()) * 1000003) ^ this.i.hashCode();
+        int i2 = (hashCode ^ 1000003) * 1000003;
+        va0 va0Var = this.b;
+        if (va0Var == null) {
+            hashCode2 = 0;
+        } else {
+            hashCode2 = va0Var.hashCode();
+        }
+        int i3 = (i2 ^ hashCode2) * 1000003;
+        jz2 jz2Var = this.c;
+        if (jz2Var == null) {
+            hashCode3 = 0;
+        } else {
+            hashCode3 = jz2Var.hashCode();
+        }
+        int i4 = (i3 ^ hashCode3) * 1000003;
+        oz2 oz2Var = this.d;
+        if (oz2Var != null) {
+            i = oz2Var.hashCode();
+        }
+        return ((((i4 ^ i) * 1000003) ^ this.e.hashCode()) * 1000003) ^ this.f.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("Device{arch=");
-        sb.append(this.a);
-        sb.append(", model=");
-        sb.append(this.b);
-        sb.append(", cores=");
-        sb.append(this.c);
-        sb.append(", ram=");
-        sb.append(this.d);
-        sb.append(", diskSpace=");
-        sb.append(this.e);
-        sb.append(", simulator=");
-        sb.append(this.f);
-        sb.append(", state=");
-        sb.append(this.g);
-        sb.append(", manufacturer=");
-        sb.append(this.h);
-        sb.append(", modelClass=");
-        return h50.k(sb, this.i, "}");
+        return "Execution{threads=" + this.a + ", exception=" + this.b + ", appExitInfo=" + this.c + ", profilingManagerInfo=" + this.d + ", signal=" + this.e + ", binaries=" + this.f + "}";
     }
 }

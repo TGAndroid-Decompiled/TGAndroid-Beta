@@ -5,29 +5,25 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class z0e extends TLMethod {
-    public int from_version;
+    public w7c bot;
     public String lang_code;
+    public v2c media;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        y1c y1cVar;
-        if (1556570557 != i) {
-            y1cVar = null;
-        } else {
-            y1cVar = new y1c();
-        }
-        return (y1c) TLObject.TLdeserialize("emojiKeywordsDifference", y1cVar, inputSerializedData, i, z);
+        return wmb.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getEmojiKeywordsDifference";
+        return "bots.addPreviewMedia";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(352892591);
+        outputSerializedData.writeInt32(397326170);
+        this.bot.serializeToStream(outputSerializedData);
         outputSerializedData.writeString(this.lang_code);
-        outputSerializedData.writeInt32(this.from_version);
+        this.media.serializeToStream(outputSerializedData);
     }
 }

@@ -2,27 +2,24 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class fxd extends TLMethod {
-    public y4c channel;
-    public boolean hidden;
+    public long hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+        return qfd.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "feed.setChannelHidden";
+        return "account.getWebBrowserSettings";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(513165041);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.hidden);
+        outputSerializedData.writeInt32(1449482088);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

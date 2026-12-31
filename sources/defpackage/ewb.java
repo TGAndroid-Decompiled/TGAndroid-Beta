@@ -1,23 +1,28 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class ewb extends mub {
-    public boolean new_value;
+public final class ewb extends dwb {
+    public final byte a;
 
     @Override
     public final String getName() {
-        return "channelAdminLogEventActionToggleAntiSpam";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.new_value = inputSerializedData.readBool(z);
+        switch (this.a) {
+            case 0:
+                return "emailVerifyPurposeLoginChange";
+            default:
+                return "emailVerifyPurposePassport";
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1693675004);
-        outputSerializedData.writeBool(this.new_value);
+        switch (this.a) {
+            case 0:
+                outputSerializedData.writeInt32(1383932651);
+                return;
+            default:
+                outputSerializedData.writeInt32(-1141565819);
+                return;
+        }
     }
 }

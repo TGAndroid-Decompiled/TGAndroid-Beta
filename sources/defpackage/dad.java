@@ -1,35 +1,49 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class dad extends TLObject {
-    public ArrayList<bxb> chats;
-    public ArrayList<ukc> my_results;
-    public ArrayList<ukc> results;
-    public ArrayList<k2d> users;
+    public String address;
+    public long balance;
+    private int flags;
+    public byte[] public_key;
+    public byte[] state_init;
 
     @Override
     public final String getName() {
-        return "contacts.found";
+        return "userWallet";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.my_results = Vector.deserialize(inputSerializedData, new r67((byte) 26), z);
-        this.results = Vector.deserialize(inputSerializedData, new r67((byte) 26), z);
-        this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
-        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
+        this.flags = inputSerializedData.readInt32(z);
+        this.address = inputSerializedData.readString(z);
+        this.balance = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.public_key = inputSerializedData.readByteArray(z);
+            this.state_init = inputSerializedData.readByteArray(z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1290580579);
-        Vector.serialize(outputSerializedData, this.my_results);
-        Vector.serialize(outputSerializedData, this.results);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+        boolean z;
+        outputSerializedData.writeInt32(1162684215);
+        int i = this.flags;
+        if (this.public_key != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.address);
+        outputSerializedData.writeInt64(this.balance);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeByteArray(this.public_key);
+            outputSerializedData.writeByteArray(this.state_init);
+        }
     }
 }

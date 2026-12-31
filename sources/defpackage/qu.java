@@ -1,29 +1,41 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.net.Uri;
+import org.telegram.tgnet.TLObject;
 import org.telegram.ui.l;
-public final class qu implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final l b;
+public final class qu implements Runnable {
+    public final byte a = 0;
+    public final TLObject b;
+    public final int c;
+    public final boolean d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
 
-    public qu(l lVar, byte b) {
-        this.a = b;
-        this.b = lVar;
+    public qu(t11 t11Var, bf[] bfVarArr, TLObject tLObject, int i, Uri uri, Context context, boolean z) {
+        this.e = t11Var;
+        this.f = bfVarArr;
+        this.b = tLObject;
+        this.c = i;
+        this.h = uri;
+        this.n = context;
+        this.d = z;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        l lVar = this.b;
-        switch (b) {
-            case 0:
-                lVar.V(((Integer) valueAnimator.getAnimatedValue()).intValue());
-                return;
-            default:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                lVar.d1 = floatValue;
-                lVar.u0.setTranslationY(((1.0f - floatValue) * nm.M(51.0f)) + lVar.t0);
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qu.run():void");
+    }
+
+    public qu(l lVar, TLObject tLObject, int i, tcd tcdVar, z77 z77Var, boolean z, String str) {
+        this.e = lVar;
+        this.b = tLObject;
+        this.c = i;
+        this.f = tcdVar;
+        this.h = z77Var;
+        this.d = z;
+        this.n = str;
     }
 }

@@ -1,43 +1,29 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-public final class j6 extends AnimatorListenerAdapter {
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+public final class j6 implements lx7, te, g35 {
     public final byte a;
-    public final ActionBarLayout b;
+    public final e b;
 
-    public j6(ActionBarLayout actionBarLayout, byte b) {
+    public j6(e eVar, byte b) {
         this.a = b;
-        this.b = actionBarLayout;
+        this.b = eVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ActionBarLayout actionBarLayout = this.b;
-        switch (b) {
-            case 0:
-                Drawable drawable = ActionBarLayout.z1;
-                actionBarLayout.E(false);
-                return;
-            default:
-                Drawable drawable2 = ActionBarLayout.z1;
-                actionBarLayout.E(false);
-                return;
-        }
+    public final qbg V0(View view, qbg qbgVar) {
+        return this.b.onInsetsInternal(view, qbgVar);
     }
 
     @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                this.b.F0 = System.currentTimeMillis();
-                return;
-            default:
-                super.onAnimationStart(animator);
-                return;
-        }
+    public final int h() {
+        e eVar = this.b;
+        return eVar.getThemedColor(eVar.getSimpleGlassBackgroundColorKey());
+    }
+
+    @Override
+    public final void q(defpackage.bf r11, int r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.j6.q(bf, int):void");
     }
 }

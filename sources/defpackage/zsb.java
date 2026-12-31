@@ -2,34 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class zsb extends xsb {
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-769);
-        this.flags = readInt32;
-        this.has_preview_medias = TLObject.hasFlag(readInt32, 64);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.user_id = inputSerializedData.readInt64(z);
+public abstract class zsb extends TLObject {
+    public static zsb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -352570692) {
+            if (i != 1385335754) {
+                if (i != 1713193015) {
+                    tLObject = null;
+                } else {
+                    tLObject = new ctb();
+                }
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
         }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.description = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.description_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.description_document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.commands = Vector.deserialize(inputSerializedData, new rfe((byte) 0), z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.menu_button = rtb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 128)) {
-            this.privacy_policy_url = inputSerializedData.readString(z);
-        }
+        return (zsb) TLObject.TLdeserialize("ChatReactions", tLObject, inputSerializedData, i, z);
     }
 }

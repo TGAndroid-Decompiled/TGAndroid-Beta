@@ -1,60 +1,42 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class icd extends TLObject {
-    public ArrayList<TLRPC.MessageEntity> entities;
-    private int flags;
-    public d0c id;
-    public int min_age_confirm;
-    public boolean popup;
-    public String text;
-
-    public static icd a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (2013922064 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.entities = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (icd) TLObject.TLdeserialize("help.termsOfService", tLObject, inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.TLParseException;
+public class icd extends dcd {
+    public zbd action;
 
     @Override
     public final String getName() {
-        return "help.termsOfService";
+        return "walletTransactionPeerStaking";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        zbd zbdVar;
         int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.popup = TLObject.hasFlag(readInt32, 1);
-        this.id = d0c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.text = inputSerializedData.readString(z);
-        this.entities = Vector.deserialize(inputSerializedData, new r67((byte) 28), z);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.min_age_confirm = inputSerializedData.readInt32(z);
+        if (readInt32 != 253279603) {
+            if (readInt32 != 887385256) {
+                if (readInt32 != 1438248251) {
+                    zbdVar = null;
+                } else {
+                    zbdVar = zbd.walletStakingActionDeposit;
+                }
+            } else {
+                zbdVar = zbd.walletStakingActionWithdrawPending;
+            }
+        } else {
+            zbdVar = zbd.walletStakingActionWithdraw;
         }
+        if (zbdVar == null) {
+            TLParseException.doThrowOrLog(inputSerializedData, "WalletStakingAction", readInt32, z);
+        }
+        this.action = zbdVar;
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2013922064);
-        int flag = TLObject.setFlag(this.flags, 1, this.popup);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.id.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.text);
-        Vector.serialize(outputSerializedData, this.entities);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt32(this.min_age_confirm);
-        }
+        outputSerializedData.writeInt32(-1619557385);
+        this.action.serializeToStream(outputSerializedData);
     }
 }

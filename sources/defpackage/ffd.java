@@ -4,26 +4,24 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 public final class ffd extends TLObject {
-    public boolean caption;
-    private int flags;
+    public String email_pattern;
+    public int length;
 
     @Override
     public final String getName() {
-        return "messages.messageEditData";
+        return "account.sentEmailCode";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.caption = TLObject.hasFlag(readInt32, 1);
+        this.email_pattern = inputSerializedData.readString(z);
+        this.length = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(649453030);
-        int flag = TLObject.setFlag(this.flags, 1, this.caption);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(-2128640689);
+        outputSerializedData.writeString(this.email_pattern);
+        outputSerializedData.writeInt32(this.length);
     }
 }

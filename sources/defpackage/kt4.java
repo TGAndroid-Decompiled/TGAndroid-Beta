@@ -1,58 +1,58 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class kt4 extends Drawable {
-    public Drawable a;
-    public float b;
-    public int c;
+import android.animation.ValueAnimator;
+import android.graphics.drawable.GradientDrawable;
+public final class kt4 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final mt4 b;
 
-    public final void a(int i) {
-        if (this.c != i) {
-            this.c = i;
-            setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
+    public kt4(mt4 mt4Var, byte b) {
+        this.a = b;
+        this.b = mt4Var;
+    }
+
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float floatValue;
+        byte b = this.a;
+        mt4 mt4Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mt4Var.R = floatValue2;
+                mt4Var.d(en2.f(floatValue2, mt4Var.P[2], mt4Var.Q[2]));
+                mt4Var.n.setTextColor(en2.f(mt4Var.R, mt4Var.P[3], mt4Var.Q[3]));
+                int[] iArr = mt4Var.P;
+                int f = en2.f(0.25f, iArr[1], iArr[2]);
+                int[] iArr2 = mt4Var.Q;
+                int f2 = en2.f(mt4Var.R, f, en2.f(0.25f, iArr2[1], iArr2[2]));
+                GradientDrawable gradientDrawable = mt4Var.r;
+                if (gradientDrawable != null) {
+                    gradientDrawable.setColor(f2);
+                }
+                i39[] i39VarArr = mt4Var.I;
+                if (i39VarArr != null) {
+                    for (i39 i39Var : i39VarArr) {
+                        ave.G1(i39Var.getBackground(), f2, false);
+                    }
+                }
+                mt4Var.invalidate();
+                return;
+            case 1:
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mt4Var.y = floatValue3;
+                mt4Var.h.setTranslationY(mt4Var.x + floatValue3);
+                mt4Var.n.setTranslationY(floatValue3);
+                mt4Var.invalidate();
+                return;
+            case 2:
+                mt4Var.b0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mt4Var.invalidate();
+                return;
+            default:
+                mt4Var.c0 = c50.y((float) Math.pow((floatValue * 2.0f) - 2.0f, 2.0d), 0.075f, ((Float) valueAnimator.getAnimatedValue()).floatValue(), 1.0f);
+                mt4Var.invalidate();
+                return;
         }
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        float f = this.b;
-        int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
-        Drawable drawable = this.a;
-        if (i == 0) {
-            drawable.setBounds(bounds);
-        } else {
-            drawable.setBounds((int) mob.x(bounds.width(), 2.0f, f, bounds.centerX()), (int) mob.x(bounds.height(), 2.0f, f, bounds.centerY()), (int) h50.B(bounds.width(), 2.0f, f, bounds.centerX()), (int) h50.B(bounds.height(), 2.0f, f, bounds.centerY()));
-        }
-        drawable.draw(canvas);
-    }
-
-    @Override
-    public final ColorFilter getColorFilter() {
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            return drawable.getColorFilter();
-        }
-        return null;
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
     }
 }

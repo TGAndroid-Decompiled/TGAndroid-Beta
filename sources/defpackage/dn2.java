@@ -1,82 +1,27 @@
 package defpackage;
 
-import android.view.TextureView;
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-public final class dn2 extends VideoPlayerHolderBase {
-    public final byte a;
-    public final Object b;
+import android.content.res.ColorStateList;
+import android.content.res.Resources;
+import android.content.res.XmlResourceParser;
+import android.util.AttributeSet;
+import android.util.Xml;
+import org.xmlpull.v1.XmlPullParserException;
+public abstract class dn2 {
+    public static final ThreadLocal a = new ThreadLocal();
 
-    public dn2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public static ColorStateList a(Resources resources, XmlResourceParser xmlResourceParser, Resources.Theme theme) {
+        int next;
+        AttributeSet asAttributeSet = Xml.asAttributeSet(xmlResourceParser);
+        do {
+            next = xmlResourceParser.next();
+            if (next == 2) {
+                return b(resources, xmlResourceParser, asAttributeSet, theme);
+            }
+        } while (next != 1);
+        throw new XmlPullParserException("No start tag found");
     }
 
-    @Override
-    public final boolean needRepeat() {
-        switch (this.a) {
-            case 0:
-                return !((en2) this.b).p.r0;
-            default:
-                return super.needRepeat();
-        }
-    }
-
-    @Override
-    public final void onRenderedFirstFrame() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                en2 en2Var = (en2) obj;
-                en2Var.f = true;
-                en2Var.p.invalidate();
-                return;
-            default:
-                qgf qgfVar = (qgf) obj;
-                TextureView textureView = qgfVar.R;
-                if (textureView != null && !qgfVar.N) {
-                    textureView.setAlpha(0.0f);
-                    textureView.animate().alpha(1.0f).setListener(new eza(this, (byte) 28)).setDuration(200L);
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void onStateChanged(boolean z, int i) {
-        switch (this.a) {
-            case 1:
-                qgf qgfVar = (qgf) this.b;
-                dn2 dn2Var = qgfVar.P;
-                if (dn2Var != null) {
-                    if (i == 4) {
-                        dn2Var.seekTo(0L);
-                        qgfVar.P.play();
-                        return;
-                    } else if (i == 1) {
-                        dn2Var.play();
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                return;
-            default:
-                super.onStateChanged(z, i);
-                return;
-        }
-    }
-
-    @Override
-    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
-        switch (this.a) {
-            case 0:
-                nm.h3(new cn2(this, i, i2, i3, (byte) 0));
-                return;
-            default:
-                super.onVideoSizeChanged(i, i2, i3, f);
-                return;
-        }
+    public static android.content.res.ColorStateList b(android.content.res.Resources r33, android.content.res.XmlResourceParser r34, android.util.AttributeSet r35, android.content.res.Resources.Theme r36) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dn2.b(android.content.res.Resources, android.content.res.XmlResourceParser, android.util.AttributeSet, android.content.res.Resources$Theme):android.content.res.ColorStateList");
     }
 }

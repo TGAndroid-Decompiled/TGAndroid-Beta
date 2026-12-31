@@ -1,31 +1,51 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class e4e extends TLMethod {
+    public q0c chatlist;
     public int flags;
-    public g8c peer;
-    public int top_msg_id;
+    public ArrayList<h4c> peers = new ArrayList<>();
+    public boolean revoked;
+    public String slug;
+    public String title;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return qcd.a(inputSerializedData, i, z);
+        return oxb.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.readMentions";
+        return "chatlists.editExportedInvite";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(921026381);
-        outputSerializedData.writeInt32(this.flags);
-        this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.top_msg_id);
+        boolean z;
+        outputSerializedData.writeInt32(1698543165);
+        int i = this.flags;
+        if (this.title != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 2, z);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 1, this.revoked);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.chatlist.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.slug);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.title);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            Vector.serialize(outputSerializedData, this.peers);
         }
     }
 }

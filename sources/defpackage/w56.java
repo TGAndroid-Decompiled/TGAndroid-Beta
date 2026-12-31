@@ -1,17 +1,29 @@
 package defpackage;
+public final class w56 implements x19 {
+    public static final Object c = new Object();
+    public volatile Object a = c;
+    public volatile x19 b;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class w56 extends c4 {
-    public static final Parcelable.Creator<w56> CREATOR = new img((byte) 22);
-    public String a;
-    public String b;
+    public w56(x19 x19Var) {
+        this.b = x19Var;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.l(parcel, 2, this.a);
-        n0i.l(parcel, 3, this.b);
-        n0i.s(parcel, r);
+    public final Object get() {
+        Object obj;
+        Object obj2 = this.a;
+        Object obj3 = c;
+        if (obj2 == obj3) {
+            synchronized (this) {
+                obj = this.a;
+                if (obj == obj3) {
+                    obj = this.b.get();
+                    this.a = obj;
+                    this.b = null;
+                }
+            }
+            return obj;
+        }
+        return obj2;
     }
 }

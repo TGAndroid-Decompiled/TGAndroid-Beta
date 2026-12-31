@@ -1,36 +1,69 @@
 package defpackage;
-public final class u1b implements ubf {
-    public final byte a;
-    public final v4b b;
-    public final g35 c;
 
-    public u1b(v4b v4bVar, g35 g35Var, byte b) {
-        this.a = b;
-        this.b = v4bVar;
-        this.c = g35Var;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class u1b extends wf0 {
+    public rsa K;
+    private Path L;
+    public final RectF M;
+    public final Drawable N;
+
+    public u1b(Context context, Context context2) {
+        super(context);
+        this.L = new Path();
+        this.M = new RectF();
+        this.N = c50.e(context2, 2131231620);
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        g35 g35Var = this.c;
-        v4b v4bVar = this.b;
-        Boolean bool = (Boolean) obj;
-        switch (b) {
-            case 0:
-                v4bVar.e2.setLoading(bool.booleanValue());
-                if (g35Var != null) {
-                    g35Var.A0(bool.booleanValue());
-                    return;
-                }
-                return;
-            default:
-                v4bVar.e2.setLoading(bool.booleanValue());
-                if (g35Var != null) {
-                    g35Var.A0(bool.booleanValue());
-                    return;
-                }
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        u1b u1bVar;
+        Canvas canvas2;
+        super.dispatchDraw(canvas);
+        rsa rsaVar = this.K;
+        if (rsaVar == null) {
+            rsaVar = rsa.e(this);
+            this.K = rsaVar;
         }
+        if (rsaVar != null) {
+            RectF rectF = this.M;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            this.L.rewind();
+            this.L.addRoundRect(rectF, pm.M(24.0f), pm.M(24.0f), Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.L);
+            u1bVar = this;
+            canvas2 = canvas;
+            this.K.c(canvas2, u1bVar, getWidth(), getHeight(), 1.0f, false);
+            canvas2.restore();
+        } else {
+            u1bVar = this;
+            canvas2 = canvas;
+        }
+        int width = u1bVar.getWidth();
+        Drawable drawable = u1bVar.N;
+        drawable.setBounds((width - drawable.getIntrinsicWidth()) / 2, (u1bVar.getHeight() - drawable.getIntrinsicHeight()) / 2, (drawable.getIntrinsicWidth() + u1bVar.getWidth()) / 2, (drawable.getIntrinsicHeight() + u1bVar.getHeight()) / 2);
+        drawable.draw(canvas2);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        rsa rsaVar = this.K;
+        if (rsaVar != null) {
+            rsaVar.a(this);
+        }
+        super.onAttachedToWindow();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        rsa rsaVar = this.K;
+        if (rsaVar != null) {
+            rsaVar.b(this);
+        }
+        super.onDetachedFromWindow();
     }
 }

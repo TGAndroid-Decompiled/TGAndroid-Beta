@@ -2,34 +2,33 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class s7e extends TLMethod {
-    public long gift_id;
+    private int flags;
+    public boolean fullscreen;
+    public boolean media;
+    public byte[] random_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -706379148) {
-            if (i != 927967149) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            tLObject = new TLObject();
-        }
-        return (khd) TLObject.TLdeserialize("payments.CheckCanSendGiftResult", tLObject, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "payments.checkCanSendGift";
+        return "messages.clickSponsoredMessage";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1060835895);
-        outputSerializedData.writeInt64(this.gift_id);
+        outputSerializedData.writeInt32(-2110454402);
+        int flag = TLObject.setFlag(this.flags, 1, this.media);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.fullscreen);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeByteArray(this.random_id);
     }
 }

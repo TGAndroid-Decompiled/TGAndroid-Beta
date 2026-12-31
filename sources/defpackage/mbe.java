@@ -1,28 +1,41 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class mbe extends TLMethod {
-    public g8c join_as;
-    public g8c peer;
+    public long hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+        TLObject tLObject;
+        if (i != -963811691) {
+            if (i != 1603398491) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.quick_replies = new ArrayList<>();
+            tLObject2.messages = new ArrayList<>();
+            tLObject2.chats = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (bod) TLObject.TLdeserialize("messages.QuickReplies", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "phone.saveDefaultGroupCallJoinAs";
+        return "messages.getQuickReplies";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1465786252);
-        this.peer.serializeToStream(outputSerializedData);
-        this.join_as.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-729550168);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

@@ -1,29 +1,22 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
-public final class nld extends mld {
-    public int count;
-    public ArrayList<TLRPC.Document> documents;
-
-    @Override
-    public final String getName() {
-        return "users.savedMusic";
-    }
-
+public final class nld extends lld {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.count = inputSerializedData.readInt32(z);
-        this.documents = Vector.deserialize(inputSerializedData, new nfe((byte) 10), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(883094167);
-        outputSerializedData.writeInt32(this.count);
-        Vector.serialize(outputSerializedData, this.documents);
+        int readInt32 = inputSerializedData.readInt32(z) & (-9);
+        this.flags = readInt32;
+        this.gallery = TLObject.hasFlag(readInt32, 1);
+        this.query_id = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.next_offset = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.switch_pm = hzb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.results = Vector.deserialize(inputSerializedData, new mid((byte) 14), z);
+        this.cache_time = inputSerializedData.readInt32(z);
     }
 }

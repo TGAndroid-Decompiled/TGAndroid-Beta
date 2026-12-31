@@ -1,20 +1,26 @@
 package defpackage;
-public final class ky5 implements e46 {
-    public static final ky5 a = new Object();
-    public static final vw8 b = new vw8("kotlin.Int", uw8.d);
+public abstract class ky5 {
+    public static final Integer a;
 
-    @Override
-    public final void b(d50 d50Var, Object obj) {
-        d50Var.d(((Number) obj).intValue());
-    }
-
-    @Override
-    public final Object c(cmi cmiVar) {
-        return Integer.valueOf(cmiVar.d());
-    }
-
-    @Override
-    public final oia d() {
-        return b;
+    static {
+        Integer num;
+        Object obj;
+        Integer num2 = null;
+        try {
+            obj = Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
+        } catch (Throwable unused) {
+        }
+        if (obj instanceof Integer) {
+            num = (Integer) obj;
+            if (num != null && num.intValue() > 0) {
+                num2 = num;
+            }
+            a = num2;
+        }
+        num = null;
+        if (num != null) {
+            num2 = num;
+        }
+        a = num2;
     }
 }

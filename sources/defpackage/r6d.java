@@ -1,14 +1,26 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class r6d extends p6d {
+public final class r6d extends a2d {
+    public int max_id;
+    public bnc peer;
+
     @Override
     public final String getName() {
-        return "account.resetPasswordOk";
+        return "updateReadStories";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.max_id = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-383330754);
+        outputSerializedData.writeInt32(-145845461);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.max_id);
     }
 }

@@ -1,50 +1,42 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.Parcel;
-public final class op5 implements qp5 {
-    public IBinder a;
+import android.graphics.Bitmap;
+import android.os.Build;
+public final class op5 implements jv4 {
+    public final pp5 a;
 
-    public final boolean a(n73 n73Var) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.customtabs.ICustomTabsService");
-            obtain.writeStrongBinder(n73Var);
-            boolean z = false;
-            this.a.transact(3, obtain, obtain2, 0);
-            obtain2.readException();
-            if (obtain2.readInt() != 0) {
-                z = true;
-            }
-            return z;
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
-        }
+    public op5(pp5 pp5Var) {
+        this.a = pp5Var;
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final void o(Throwable th) {
+        this.a.d.a(b94.a(2000, th));
     }
 
-    public final boolean b() {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
+    @Override
+    public final void onSuccess(Object obj) {
+        qq4 qq4Var;
+        Bitmap bitmap = (Bitmap) obj;
+        this.a.i = (byte) 50;
+        pq4 pq4Var = new pq4();
+        pq4Var.A = bitmap.getHeight();
+        pq4Var.z = bitmap.getWidth();
+        pq4Var.s = rj7.n("image/raw");
+        pq4Var.K = jm2.i;
+        qq4 qq4Var2 = new qq4(pq4Var);
+        if (this.a.e && Build.VERSION.SDK_INT >= 34 && bitmap.hasGainmap()) {
+            pq4 a = qq4Var2.a();
+            a.s = rj7.n("image/jpeg_r");
+            qq4Var = new qq4(a);
+        } else {
+            qq4Var = qq4Var2;
+        }
         try {
-            obtain.writeInterfaceToken("android.support.customtabs.ICustomTabsService");
-            obtain.writeLong(0L);
-            boolean z = false;
-            this.a.transact(2, obtain, obtain2, 0);
-            obtain2.readException();
-            if (obtain2.readInt() != 0) {
-                z = true;
-            }
-            return z;
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
+            this.a.d.g(2, qq4Var2);
+            this.a.f.submit(new ih4(this, bitmap, qq4Var, (byte) 26));
+        } catch (RuntimeException e) {
+            this.a.d.a(b94.a(1000, e));
         }
     }
 }

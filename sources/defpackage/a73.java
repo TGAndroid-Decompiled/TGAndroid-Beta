@@ -1,33 +1,43 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.messenger.Utilities;
-public final class a73 extends AnimatorListenerAdapter {
+import org.webrtc.DataChannel;
+import org.webrtc.NativeLifecycleLock;
+public final class a73 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativeCallable {
     public final byte a;
-    public final c73 b;
+    public final DataChannel b;
 
-    public a73(c73 c73Var, byte b) {
+    public a73(DataChannel dataChannel, byte b) {
         this.a = b;
-        this.b = c73Var;
+        this.b = dataChannel;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final Object call() {
         byte b = this.a;
-        c73 c73Var = this.b;
+        DataChannel dataChannel = this.b;
+        switch (b) {
+            case 1:
+                return DataChannel.a(dataChannel);
+            case 2:
+            default:
+                return DataChannel.b(dataChannel);
+            case 3:
+                return DataChannel.i(dataChannel);
+            case 4:
+                return DataChannel.e(dataChannel);
+        }
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        DataChannel dataChannel = this.b;
         switch (b) {
             case 0:
-                c73Var.f();
+                DataChannel.d(dataChannel);
                 return;
             default:
-                c73Var.a(false);
-                c73Var.j = 0.0f;
-                ne9 ne9Var = c73Var.n;
-                ne9Var.setCustomEmojiEnterProgress(Utilities.i(0.0f, 1.0f, 0.0f));
-                ne9Var.setSkipDraw(false);
-                c73Var.c.setVisibility(8);
-                c73Var.f();
+                DataChannel.g(dataChannel);
                 return;
         }
     }

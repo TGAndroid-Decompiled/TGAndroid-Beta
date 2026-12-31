@@ -2,66 +2,80 @@ package defpackage;
 
 import android.app.Activity;
 import android.app.Application;
-import android.os.Bundle;
-import android.util.Log;
-public final class p9 implements Application.ActivityLifecycleCallbacks {
-    public Object a;
-    public Activity b;
-    public final int c;
-    public boolean d = false;
-    public boolean e = false;
-    public boolean f = false;
+import android.os.Build;
+import android.os.Handler;
+import java.lang.reflect.Method;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class p9 implements Runnable {
+    public final byte a;
+    public final Activity b;
 
-    public p9(Activity activity) {
+    public p9(Activity activity, byte b) {
+        this.a = b;
         this.b = activity;
-        this.c = activity.hashCode();
     }
 
     @Override
-    public final void onActivityDestroyed(Activity activity) {
-        if (this.b == activity) {
-            this.b = null;
-            this.e = true;
-        }
-    }
-
-    @Override
-    public final void onActivityPaused(Activity activity) {
-        if (this.e && !this.f && !this.d) {
-            Object obj = this.a;
-            try {
-                Object obj2 = q9.c.get(activity);
-                if (obj2 == obj && activity.hashCode() == this.c) {
-                    q9.g.postAtFrontOfQueue(new trg(q9.b.get(activity), obj2, (byte) 2));
-                    this.f = true;
-                    this.a = null;
+    public final void run() {
+        Object obj;
+        boolean z;
+        byte b = this.a;
+        Activity activity = this.b;
+        switch (b) {
+            case 0:
+                if (!activity.isFinishing()) {
+                    Handler handler = s9.g;
+                    Method method = s9.f;
+                    int i = Build.VERSION.SDK_INT;
+                    if (i >= 28) {
+                        activity.recreate();
+                        return;
+                    }
+                    if (((i != 26 && i != 27) || method != null) && (s9.e != null || s9.d != null)) {
+                        try {
+                            Object obj2 = s9.c.get(activity);
+                            if (obj2 != null && (obj = s9.b.get(activity)) != null) {
+                                Application application = activity.getApplication();
+                                r9 r9Var = new r9(activity);
+                                application.registerActivityLifecycleCallbacks(r9Var);
+                                handler.post(new hzg(r9Var, obj2, (byte) 1));
+                                if (i != 26 && i != 27) {
+                                    z = false;
+                                } else {
+                                    z = true;
+                                }
+                                if (z) {
+                                    Boolean bool = Boolean.FALSE;
+                                    method.invoke(obj, obj2, null, null, 0, bool, null, null, bool, bool);
+                                } else {
+                                    activity.recreate();
+                                }
+                                handler.post(new kv4(application, r9Var, (byte) 2));
+                                return;
+                            }
+                        } catch (Throwable unused) {
+                        }
+                    }
+                    activity.recreate();
+                    return;
                 }
-            } catch (Throwable th) {
-                Log.e("ActivityRecreator", "Exception while fetching field values", th);
-            }
+                return;
+            case 1:
+                float f = ChatActivityEnterView.s9;
+                pm.P3(activity);
+                return;
+            case 2:
+                j4h.u(activity, "https://promote.telegram.org/guidelines");
+                return;
+            case 3:
+                j4h.u(activity, "https://promote.telegram.org/guidelines");
+                return;
+            case 4:
+                j4h.u(activity, "https://promote.telegram.org/guidelines");
+                return;
+            default:
+                j4h.u(activity, rf6.M0(2131744384, null));
+                return;
         }
-    }
-
-    @Override
-    public final void onActivityStarted(Activity activity) {
-        if (this.b == activity) {
-            this.d = true;
-        }
-    }
-
-    @Override
-    public final void onActivityResumed(Activity activity) {
-    }
-
-    @Override
-    public final void onActivityStopped(Activity activity) {
-    }
-
-    @Override
-    public final void onActivityCreated(Activity activity, Bundle bundle) {
-    }
-
-    @Override
-    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
     }
 }

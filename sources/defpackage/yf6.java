@@ -1,109 +1,96 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
-public final class yf6 implements rg9, obf {
-    public final if8 a;
+import android.content.Context;
+import android.util.SparseArray;
+import android.util.SparseIntArray;
+import java.io.BufferedInputStream;
+import java.io.IOException;
+import org.telegram.tgnet.SerializedData;
+public final class yf6 {
+    public static SparseIntArray b;
+    public static final yf6 c = new yf6();
+    public final SparseArray a;
 
-    public yf6(if8 if8Var) {
-        this.a = if8Var;
+    public yf6(xf6 xf6Var) {
+        SparseArray sparseArray = xf6Var.a;
+        this.a = sparseArray == null ? new SparseArray() : sparseArray;
     }
 
-    @Override
-    public final void e(float f, float f2, int i, View view) {
-        long j;
-        int i2;
-        int i3;
-        int i4;
-        if8 if8Var = this.a;
-        ov ovVar = if8Var.c;
-        ArrayList arrayList = if8Var.r;
-        ng6 ng6Var = ((lg6) view).f;
-        int i5 = if8Var.R;
-        int currentTime = ConnectionsManager.getInstance(i5).getCurrentTime();
-        HashSet hashSet = new HashSet();
-        int i6 = 0;
-        int i7 = 0;
-        while (true) {
-            j = 0;
-            if (i7 >= ng6Var.f.size()) {
-                break;
-            }
-            mg6 mg6Var = (mg6) ng6Var.f.get(i7);
-            long j2 = mg6Var.g;
-            if (j2 > 0 && currentTime - mg6Var.d <= tm5.b(i5, (int) j2, 0)) {
-                hashSet.add(Integer.valueOf(mg6Var.a));
-            }
-            i7++;
-        }
-        wg6 wg6Var = if8Var.T;
-        if (wg6Var != null) {
-            j = wg6Var.m();
-        }
-        int i8 = 0;
-        int i9 = 0;
-        while (true) {
-            i2 = -1;
-            if (i8 < arrayList.size()) {
-                mg6 mg6Var2 = (mg6) arrayList.get(i8);
-                if (mg6Var2.b || !mg6Var2.e || mg6Var2.g >= j) {
-                    if (!hashSet.contains(Integer.valueOf(mg6Var2.a)) || (if8Var.x == ng6Var.b && (i4 = if8Var.y) != 0 && mg6Var2.a >= i4)) {
-                        i9++;
-                    }
+    public static SparseArray c(Context context, String str, SparseArray sparseArray) {
+        BufferedInputStream bufferedInputStream = new BufferedInputStream(context.getAssets().open(str));
+        try {
+            SerializedData serializedData = new SerializedData(bufferedInputStream);
+            int readInt32 = serializedData.readInt32(true);
+            int i = 0;
+            if (sparseArray == null) {
+                sparseArray = new SparseArray(readInt32);
+                while (i < readInt32) {
+                    sparseArray.append(serializedData.readInt32(true), serializedData.readString(true));
+                    i++;
                 }
-                i8++;
             } else {
-                i3 = -1;
-                break;
+                while (i < readInt32) {
+                    sparseArray.put(serializedData.readInt32(true), serializedData.readString(true));
+                    i++;
+                }
             }
+            bufferedInputStream.close();
+            return sparseArray;
+        } catch (Throwable th) {
+            try {
+                bufferedInputStream.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+            }
+            throw th;
         }
-        if (i3 < 0) {
-            int i10 = 0;
-            while (true) {
-                if (i6 >= arrayList.size()) {
-                    break;
-                }
-                mg6 mg6Var3 = (mg6) arrayList.get(i6);
-                if (mg6Var3.b || !mg6Var3.e || mg6Var3.g >= j) {
-                    if (hashSet.contains(Integer.valueOf(mg6Var3.a))) {
-                        i2 = mg6Var3.a;
-                        break;
-                    }
-                    i10++;
-                }
-                i6++;
-            }
-            i9 = i10;
+    }
+
+    public final String a(String str) {
+        if (str != null) {
+            return (String) this.a.get(str.hashCode());
+        }
+        return null;
+    }
+
+    public final String b(int i, Context context, String str) {
+        String str2;
+        if (str != null) {
+            str2 = a(str);
         } else {
-            i2 = i3;
+            str2 = null;
         }
-        if (i2 < 0) {
-            return;
+        if (str2 == null && i != 0) {
+            if (context != null && i != 0) {
+                SparseIntArray sparseIntArray = b;
+                if (sparseIntArray == null) {
+                    try {
+                        BufferedInputStream bufferedInputStream = new BufferedInputStream(context.getResources().getAssets().open("string_resource_ids.bin"));
+                        SerializedData serializedData = new SerializedData(bufferedInputStream);
+                        int readInt32 = serializedData.readInt32(true);
+                        SparseIntArray sparseIntArray2 = new SparseIntArray(readInt32);
+                        for (int i2 = 0; i2 < readInt32; i2++) {
+                            sparseIntArray2.append(serializedData.readInt32(true), serializedData.readInt32(true));
+                        }
+                        bufferedInputStream.close();
+                        b = sparseIntArray2;
+                        sparseIntArray = sparseIntArray2;
+                    } catch (IOException e) {
+                        une.c(e);
+                        return null;
+                    }
+                }
+                int i3 = sparseIntArray.get(i);
+                if (i3 != 0) {
+                    return (String) this.a.get(i3);
+                }
+            }
+            return null;
         }
-        if8Var.x = ng6Var.b;
-        if8Var.y = i2;
-        if8Var.H = true;
-        lh9 itemAnimator = ovVar.getItemAnimator();
-        ovVar.setItemAnimator(null);
-        if8Var.d.h1(i9, ovVar.getHeight() / 2, true);
-        if8Var.e.g(i9);
-        ovVar.setItemAnimator(itemAnimator);
+        return str2;
     }
 
-    @Override
-    public final Object h(Integer num, Object obj) {
-        Long l = (Long) num;
-        return this.a.f((Long) obj);
-    }
-
-    @Override
-    public final boolean z(View view) {
-        return false;
-    }
-
-    @Override
-    public final void r(View view, float f, float f2) {
+    public yf6() {
+        this.a = new SparseArray();
     }
 }

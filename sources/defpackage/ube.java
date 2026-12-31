@@ -1,45 +1,42 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class ube extends TLMethod {
-    public y6c call;
-    public int flags;
-    public boolean start;
-    public String title;
-    public boolean video;
-    public boolean video_portrait;
+    private int flags;
+    public ArrayList<h4c> ids = new ArrayList<>();
+    public h4c parent_peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        return kod.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "phone.toggleGroupCallRecord";
+        return "messages.getSavedDialogsByID";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-248985848);
-        boolean z = true;
-        int flag = TLObject.setFlag(this.flags, 1, this.start);
-        this.flags = flag;
-        if (this.title == null) {
+        boolean z;
+        outputSerializedData.writeInt32(1869585558);
+        int i = this.flags;
+        if (this.parent_peer != null) {
+            z = true;
+        } else {
             z = false;
         }
-        int flag2 = TLObject.setFlag(flag, 2, z);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        this.call.serializeToStream(outputSerializedData);
+        int flag = TLObject.setFlag(i, 2, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
         if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.title);
+            this.parent_peer.serializeToStream(outputSerializedData);
         }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeBool(this.video_portrait);
-        }
+        Vector.serialize(outputSerializedData, this.ids);
     }
 }

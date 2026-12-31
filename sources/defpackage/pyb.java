@@ -1,23 +1,32 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public final class pyb extends lyb {
-    @Override
-    public final String getName() {
-        return "chatInvitePeek";
+public final class pyb extends nyb {
+    public final byte a;
+
+    public pyb(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.access_hash = 0L;
+                return;
+            default:
+                return;
+        }
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.chat = bxb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.expires = inputSerializedData.readInt32(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1634294960);
-        this.chat.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.expires);
+        switch (this.a) {
+            case 0:
+                this._long = inputSerializedData.readDouble(z);
+                this.lat = inputSerializedData.readDouble(z);
+                this.access_hash = inputSerializedData.readInt64(z);
+                return;
+            default:
+                this._long = inputSerializedData.readDouble(z);
+                this.lat = inputSerializedData.readDouble(z);
+                return;
+        }
     }
 }

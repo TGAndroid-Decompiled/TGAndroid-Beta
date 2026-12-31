@@ -1,12 +1,210 @@
 package defpackage;
-public final class tt6 {
-    public long a;
-    public long b;
-    public long c;
-    public boolean d;
-    public long e;
-    public String f;
-    public String g;
-    public String h;
-    public String i;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class tt6 implements RequestDelegate {
+    public final byte a;
+    public final cw6 b;
+    public final String c;
+
+    public tt6(cw6 cw6Var, String str, byte b) {
+        this.a = b;
+        this.b = cw6Var;
+        this.c = str;
+    }
+
+    @Override
+    public final void run(final TLObject tLObject, jxb jxbVar) {
+        byte b = this.a;
+        final String str = this.c;
+        final cw6 cw6Var = this.b;
+        switch (b) {
+            case 0:
+                pm.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        char c;
+                        ArrayList arrayList;
+                        switch (r4) {
+                            case 0:
+                                cw6 cw6Var2 = cw6Var;
+                                String str2 = str;
+                                TLObject tLObject2 = tLObject;
+                                ArrayList arrayList2 = (ArrayList) cw6Var2.e0.get(str2);
+                                if (tLObject2 != null) {
+                                    dpd dpdVar = (dpd) tLObject2;
+                                    rzc rzcVar = dpdVar.set;
+                                    if (rzcVar != null) {
+                                        cw6Var2.M.k(rzcVar.id, dpdVar);
+                                        String str3 = dpdVar.set.short_name;
+                                        if (str3 != null) {
+                                            cw6Var2.R.put(str3.toLowerCase(), dpdVar);
+                                        }
+                                    }
+                                    int size = arrayList2.size();
+                                    int i = 0;
+                                    while (i < size) {
+                                        fac facVar = (fac) arrayList2.get(i);
+                                        TLRPC.Document J0 = z77.J0(facVar);
+                                        int size2 = dpdVar.documents.size();
+                                        int i2 = 0;
+                                        while (true) {
+                                            if (i2 < size2) {
+                                                TLRPC.Document document = dpdVar.documents.get(i2);
+                                                arrayList = arrayList2;
+                                                if (document.id == J0.id && document.dc_id == J0.dc_id) {
+                                                    facVar.stickerVerified = 1;
+                                                } else {
+                                                    i2++;
+                                                    arrayList2 = arrayList;
+                                                }
+                                            } else {
+                                                arrayList = arrayList2;
+                                            }
+                                        }
+                                        if (facVar.stickerVerified == 0) {
+                                            facVar.stickerVerified = 2;
+                                        }
+                                        i++;
+                                        arrayList2 = arrayList;
+                                    }
+                                    c = 0;
+                                } else {
+                                    c = 0;
+                                    int size3 = arrayList2.size();
+                                    int i3 = 0;
+                                    while (true) {
+                                        arrayList2 = arrayList2;
+                                        if (i3 < size3) {
+                                            ((fac) arrayList2.get(i3)).stickerVerified = 2;
+                                            i3++;
+                                        }
+                                    }
+                                }
+                                ws7 notificationCenter = cw6Var2.getNotificationCenter();
+                                Object[] objArr = new Object[1];
+                                objArr[c] = arrayList2;
+                                notificationCenter.k(108, objArr);
+                                wi7 messagesStorage = cw6Var2.getMessagesStorage();
+                                messagesStorage.getClass();
+                                Utilities.d.b(new w51(messagesStorage, arrayList2, (byte) 16));
+                                return;
+                            default:
+                                cw6 cw6Var3 = cw6Var;
+                                String str4 = str;
+                                TLObject tLObject3 = tLObject;
+                                HashMap hashMap = cw6Var3.O0;
+                                ArrayList arrayList3 = (ArrayList) hashMap.get(str4);
+                                if (arrayList3 != null) {
+                                    for (int i4 = 0; i4 < arrayList3.size(); i4++) {
+                                        if (tLObject3 != null) {
+                                            ((rjf) arrayList3.get(i4)).a(Boolean.TRUE, (dpd) tLObject3);
+                                        } else {
+                                            ((rjf) arrayList3.get(i4)).a(Boolean.FALSE, null);
+                                        }
+                                    }
+                                }
+                                hashMap.remove(str4);
+                                return;
+                        }
+                    }
+                });
+                return;
+            default:
+                pm.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        char c;
+                        ArrayList arrayList;
+                        switch (r4) {
+                            case 0:
+                                cw6 cw6Var2 = cw6Var;
+                                String str2 = str;
+                                TLObject tLObject2 = tLObject;
+                                ArrayList arrayList2 = (ArrayList) cw6Var2.e0.get(str2);
+                                if (tLObject2 != null) {
+                                    dpd dpdVar = (dpd) tLObject2;
+                                    rzc rzcVar = dpdVar.set;
+                                    if (rzcVar != null) {
+                                        cw6Var2.M.k(rzcVar.id, dpdVar);
+                                        String str3 = dpdVar.set.short_name;
+                                        if (str3 != null) {
+                                            cw6Var2.R.put(str3.toLowerCase(), dpdVar);
+                                        }
+                                    }
+                                    int size = arrayList2.size();
+                                    int i = 0;
+                                    while (i < size) {
+                                        fac facVar = (fac) arrayList2.get(i);
+                                        TLRPC.Document J0 = z77.J0(facVar);
+                                        int size2 = dpdVar.documents.size();
+                                        int i2 = 0;
+                                        while (true) {
+                                            if (i2 < size2) {
+                                                TLRPC.Document document = dpdVar.documents.get(i2);
+                                                arrayList = arrayList2;
+                                                if (document.id == J0.id && document.dc_id == J0.dc_id) {
+                                                    facVar.stickerVerified = 1;
+                                                } else {
+                                                    i2++;
+                                                    arrayList2 = arrayList;
+                                                }
+                                            } else {
+                                                arrayList = arrayList2;
+                                            }
+                                        }
+                                        if (facVar.stickerVerified == 0) {
+                                            facVar.stickerVerified = 2;
+                                        }
+                                        i++;
+                                        arrayList2 = arrayList;
+                                    }
+                                    c = 0;
+                                } else {
+                                    c = 0;
+                                    int size3 = arrayList2.size();
+                                    int i3 = 0;
+                                    while (true) {
+                                        arrayList2 = arrayList2;
+                                        if (i3 < size3) {
+                                            ((fac) arrayList2.get(i3)).stickerVerified = 2;
+                                            i3++;
+                                        }
+                                    }
+                                }
+                                ws7 notificationCenter = cw6Var2.getNotificationCenter();
+                                Object[] objArr = new Object[1];
+                                objArr[c] = arrayList2;
+                                notificationCenter.k(108, objArr);
+                                wi7 messagesStorage = cw6Var2.getMessagesStorage();
+                                messagesStorage.getClass();
+                                Utilities.d.b(new w51(messagesStorage, arrayList2, (byte) 16));
+                                return;
+                            default:
+                                cw6 cw6Var3 = cw6Var;
+                                String str4 = str;
+                                TLObject tLObject3 = tLObject;
+                                HashMap hashMap = cw6Var3.O0;
+                                ArrayList arrayList3 = (ArrayList) hashMap.get(str4);
+                                if (arrayList3 != null) {
+                                    for (int i4 = 0; i4 < arrayList3.size(); i4++) {
+                                        if (tLObject3 != null) {
+                                            ((rjf) arrayList3.get(i4)).a(Boolean.TRUE, (dpd) tLObject3);
+                                        } else {
+                                            ((rjf) arrayList3.get(i4)).a(Boolean.FALSE, null);
+                                        }
+                                    }
+                                }
+                                hashMap.remove(str4);
+                                return;
+                        }
+                    }
+                });
+                return;
+        }
+    }
 }

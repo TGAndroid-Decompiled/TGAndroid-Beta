@@ -1,75 +1,31 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.Selection;
-import android.text.Spannable;
-import android.text.TextWatcher;
-import android.widget.EditText;
-public final class v24 implements TextWatcher {
-    public final EditText a;
-    public u24 b;
-    public boolean c = true;
-
-    public v24(EditText editText) {
-        this.a = editText;
+import android.content.Context;
+import android.view.View;
+public final class v24 extends pgf {
+    public v24(Context context, int i, rjf rjfVar, wjf wjfVar, wue wueVar) {
+        super(context, i, -1, false, rjfVar, wjfVar, null, wueVar, -1, 0);
+        this.C2 = true;
+        setOverScrollMode(2);
     }
 
-    public static void a(EditText editText, int i) {
-        int length;
-        if (i == 1 && editText != null && editText.isAttachedToWindow()) {
-            Editable editableText = editText.getEditableText();
-            int selectionStart = Selection.getSelectionStart(editableText);
-            int selectionEnd = Selection.getSelectionEnd(editableText);
-            d14 a = d14.a();
-            if (editableText == null) {
-                length = 0;
+    public final void U1(View view) {
+        int i;
+        if (view != null) {
+            float M = pm.M(92.0f);
+            float width = getWidth() - M;
+            float x = view.getX();
+            float width2 = view.getWidth() + x;
+            if (x < M) {
+                i = (int) (x - M);
+            } else if (width2 > width) {
+                i = (int) (width2 - width);
             } else {
-                a.getClass();
-                length = editableText.length();
+                i = 0;
             }
-            a.e(0, length, editableText);
-            if (selectionStart >= 0) {
-                if (selectionEnd >= 0) {
-                    Selection.setSelection(editableText, selectionStart, selectionEnd);
-                } else {
-                    Selection.setSelection(editableText, selectionStart);
-                }
-            } else if (selectionEnd >= 0) {
-                Selection.setSelection(editableText, selectionEnd);
+            if (i != 0) {
+                pm.K(this, new rg7(this, view, i, (byte) 29));
             }
         }
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        EditText editText = this.a;
-        if (!editText.isInEditMode() && this.c && d14.j != null && i2 <= i3 && (charSequence instanceof Spannable)) {
-            int b = d14.a().b();
-            if (b != 0) {
-                if (b != 1) {
-                    if (b != 3) {
-                        return;
-                    }
-                } else {
-                    d14.a().e(i, i3 + i, (Spannable) charSequence);
-                    return;
-                }
-            }
-            d14 a = d14.a();
-            u24 u24Var = this.b;
-            if (u24Var == null) {
-                u24Var = new u24(editText);
-                this.b = u24Var;
-            }
-            a.f(u24Var);
-        }
-    }
-
-    @Override
-    public final void afterTextChanged(Editable editable) {
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

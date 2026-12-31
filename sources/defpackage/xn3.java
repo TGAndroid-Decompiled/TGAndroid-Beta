@@ -1,40 +1,30 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class xn3 extends AnimatorListenerAdapter {
+import org.telegram.ui.Dictation.DictationAsr;
+public final class xn3 implements Runnable {
     public final byte a;
-    public final yn3 b;
+    public final oh2 b;
 
-    public xn3(yn3 yn3Var, byte b) {
+    public xn3(oh2 oh2Var, byte b) {
         this.a = b;
-        this.b = yn3Var;
+        this.b = oh2Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
         byte b = this.a;
-        yn3 yn3Var = this.b;
+        oh2 oh2Var = this.b;
         switch (b) {
             case 0:
-                Runnable runnable = yn3Var.b;
-                if (runnable != null) {
-                    runnable.run();
-                }
-                if (animator == yn3Var.e) {
-                    yn3Var.e = null;
+                io3[] io3VarArr = DictationAsr.a;
+                io3 io3Var = (io3) oh2Var.b;
+                if (DictationAsr.o(io3Var) != 0) {
+                    DictationAsr.s0(io3Var);
                     return;
                 }
                 return;
             default:
-                Runnable runnable2 = yn3Var.b;
-                if (runnable2 != null) {
-                    runnable2.run();
-                }
-                if (animator == yn3Var.e) {
-                    yn3Var.e = null;
-                    return;
-                }
+                DictationAsr.O0((io3) oh2Var.b, false, new Object());
                 return;
         }
     }

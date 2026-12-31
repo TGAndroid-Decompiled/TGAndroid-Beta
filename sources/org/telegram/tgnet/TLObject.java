@@ -63,11 +63,11 @@ public class TLObject {
     }
 
     public static boolean hasFlag(int i, int i2) {
-        return uvg.a(i, i2);
+        return o3h.a(i, i2);
     }
 
     public static int setFlag(int i, int i2, boolean z) {
-        return uvg.b(i, i2, z);
+        return o3h.b(i, i2, z);
     }
 
     public String getName() {

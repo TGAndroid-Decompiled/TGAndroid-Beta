@@ -1,70 +1,144 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-public final class fr1 implements View.OnTouchListener {
-    public final byte a;
-    public final int[] b;
-    public final Rect c;
-    public final Object d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.ActionBar.e;
+public final class fr1 extends o82 {
+    public final byte E0 = 1;
+    public final e F0;
 
-    public fr1(og5 og5Var, Rect rect) {
-        this.a = (byte) 1;
-        this.d = og5Var;
-        this.c = rect;
-        this.b = new int[2];
+    public fr1(da7 da7Var, Context context) {
+        super(context, null, false, null);
+        this.F0 = da7Var;
     }
 
     @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        vf5 vf5Var;
-        byte b = this.a;
-        Object obj = this.d;
-        int[] iArr = this.b;
-        Rect rect = this.c;
-        switch (b) {
+    public final boolean a() {
+        boolean z;
+        switch (this.E0) {
             case 0:
-                yv1 yv1Var = (yv1) obj;
-                if (motionEvent.getActionMasked() == 0) {
-                    m8 m8Var = yv1Var.p9;
-                    if (m8Var != null && m8Var.isShowing()) {
-                        View contentView = yv1Var.p9.getContentView();
-                        contentView.getLocationInWindow(iArr);
-                        int i = iArr[0];
-                        rect.set(i, iArr[1], contentView.getMeasuredWidth() + i, contentView.getMeasuredHeight() + iArr[1]);
-                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                            yv1Var.T5(true);
-                        }
+                wu1 wu1Var = (wu1) this.F0;
+                if (!wu1Var.yb && !wu1Var.isInPreviewMode()) {
+                    z = ((e) wu1Var).inBubbleMode;
+                    if (!z && wu1Var.o0 != null && !wu1Var.L3 && ((!wu1Var.u8() || wu1Var.B4) && !iif.B(wu1Var.f))) {
+                        return true;
                     }
-                } else if (motionEvent.getActionMasked() == 4) {
-                    yv1Var.T5(true);
                 }
                 return false;
             default:
-                og5 og5Var = (og5) obj;
-                if (motionEvent.getActionMasked() == 0) {
-                    vf5 vf5Var2 = og5Var.T4;
-                    if (vf5Var2 != null && vf5Var2.isShowing()) {
-                        View contentView2 = og5Var.T4.getContentView();
-                        contentView2.getLocationInWindow(iArr);
-                        int i2 = iArr[0];
-                        rect.set(i2, iArr[1], contentView2.getMeasuredWidth() + i2, contentView2.getMeasuredHeight() + iArr[1]);
-                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                            og5Var.T4.dismiss();
-                        }
-                    }
-                } else if (motionEvent.getActionMasked() == 4 && (vf5Var = og5Var.T4) != null && vf5Var.isShowing()) {
-                    og5Var.T4.dismiss();
-                }
-                return false;
+                return super.a();
         }
     }
 
-    public fr1(yv1 yv1Var, Rect rect) {
-        this.a = (byte) 0;
-        this.d = yv1Var;
-        this.c = rect;
-        this.b = new int[2];
+    @Override
+    public final boolean d() {
+        switch (this.E0) {
+            case 0:
+                wu1 wu1Var = (wu1) this.F0;
+                s8d s8dVar = wu1Var.f;
+                if (s8dVar != null && s8dVar.linked_community_id != 0) {
+                    wu1Var.showDialog(new fp2(wu1Var, wu1Var.f.linked_community_id, null, null));
+                    return true;
+                }
+                iqb iqbVar = wu1Var.e;
+                if (iqbVar != null && iqbVar.linked_community_id != 0) {
+                    wu1Var.showDialog(new fp2(wu1Var, wu1Var.e.linked_community_id, null, null));
+                    return true;
+                }
+                return false;
+            default:
+                return super.d();
+        }
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.E0) {
+            case 1:
+                super.dispatchDraw(canvas);
+                da7 da7Var = (da7) this.F0;
+                da7Var.a0.g0(da7Var.f0.getAvatarImageView().getX(), da7Var.f0.getAvatarImageView().getY(), da7Var.f0.getAvatarImageView().getWidth(), da7Var.f0.getAvatarImageView().getHeight());
+                if (da7Var.c0) {
+                    canvas.save();
+                    canvas.scale(0.9f, 0.9f, da7Var.a0.q(), da7Var.a0.r());
+                    da7Var.a0.g(canvas);
+                    canvas.restore();
+                }
+                if (da7Var.b0) {
+                    int q = (int) (da7Var.a0.q() - (ave.R0.getIntrinsicWidth() / 2));
+                    int r = (int) (da7Var.a0.r() - (ave.R0.getIntrinsicHeight() / 2));
+                    Drawable drawable = ave.R0;
+                    drawable.setBounds(q, r, drawable.getIntrinsicWidth() + q, ave.R0.getIntrinsicHeight() + r);
+                    ave.R0.draw(canvas);
+                    return;
+                }
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final void f() {
+        String str;
+        switch (this.E0) {
+            case 0:
+                wu1 wu1Var = (wu1) this.F0;
+                if (wu1Var.t8()) {
+                    str = "";
+                } else {
+                    str = null;
+                }
+                wu1Var.Ma(str);
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final boolean o() {
+        switch (this.E0) {
+            case 0:
+                if (((wu1) this.F0).k4 == 3) {
+                    return true;
+                }
+                return false;
+            default:
+                return super.o();
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        switch (this.E0) {
+            case 1:
+                super.onAttachedToWindow();
+                ((da7) this.F0).a0.H();
+                return;
+            default:
+                super.onAttachedToWindow();
+                return;
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        switch (this.E0) {
+            case 1:
+                super.onDetachedFromWindow();
+                ((da7) this.F0).a0.J();
+                return;
+            default:
+                super.onDetachedFromWindow();
+                return;
+        }
+    }
+
+    public fr1(wu1 wu1Var, Context context, wu1 wu1Var2, boolean z, wue wueVar) {
+        super(context, wu1Var2, z, wueVar);
+        this.F0 = wu1Var;
     }
 }

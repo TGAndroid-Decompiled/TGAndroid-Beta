@@ -1,23 +1,6 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public class z4c extends y4c {
-    @Override
-    public final String getName() {
-        return "inputChannel";
-    }
-
-    @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.channel_id = inputSerializedData.readInt64(z);
-        this.access_hash = inputSerializedData.readInt64(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-212145112);
-        outputSerializedData.writeInt64(this.channel_id);
-        outputSerializedData.writeInt64(this.access_hash);
-    }
+import org.telegram.tgnet.TLObject;
+public abstract class z4c extends TLObject {
+    public static final int a = 0;
 }

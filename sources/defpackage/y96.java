@@ -1,31 +1,31 @@
 package defpackage;
-public final class y96 {
-    public static final y96 a;
-    public static final y96 b;
-    public static final y96 c;
-    public static final y96 d;
-    public static final y96 e;
-    public static final y96[] f;
 
-    static {
-        ?? r0 = new Enum("DESTROYED", 0);
-        a = r0;
-        ?? r1 = new Enum("INITIALIZED", 1);
-        b = r1;
-        ?? r3 = new Enum("CREATED", 2);
-        c = r3;
-        ?? r5 = new Enum("STARTED", 3);
-        d = r5;
-        ?? r7 = new Enum("RESUMED", 4);
-        e = r7;
-        f = new y96[]{r0, r1, r3, r5, r7};
+import android.content.Context;
+import android.graphics.Canvas;
+public final class y96 extends kpa {
+    public final wue R0;
+    public final x96 S0;
+    public ba6 T0;
+
+    public y96(Context context, wue wueVar) {
+        super(context);
+        this.S0 = new x96(this);
+        this.R0 = wueVar;
     }
 
-    public static y96 valueOf(String str) {
-        return (y96) Enum.valueOf(y96.class, str);
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        canvas.translate(getLayoutX(), getLayoutY());
+        if (this.S0.g(canvas)) {
+            invalidate();
+        }
+        canvas.restore();
     }
 
-    public static y96[] values() {
-        return (y96[]) f.clone();
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y96.onTouchEvent(android.view.MotionEvent):boolean");
     }
 }

@@ -1,86 +1,82 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.view.MotionEvent;
-public final class lz4 extends dz0 {
-    public final kz4 k1;
-    public ValueAnimator l1;
-    public sza m1;
-    public Boolean n1;
-    public ubf o1;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class lz4 extends LinearLayout {
+    public final gz4 a;
+    public final wf0 b;
+    public final bd c;
+    public final TextView d;
+    public final TextView e;
+    public final TextView f;
+    public final nz4 h;
 
-    public lz4(Context context, ule uleVar, String str, float f) {
-        super(1, uleVar, context, false);
-        E(-14737633);
-        kz4 kz4Var = new kz4(t9f.w0, context, new y73(), f, str);
-        this.k1 = kz4Var;
-        kz4Var.K.setVisibility(8);
-        kz4Var.setMultipleOnClick(false);
-        kz4Var.setOnBackClickListener(new iz4(this, (byte) 0));
-        kz4Var.setOnSelectListener(new jz4(this, (byte) 0));
-        uwa uwaVar = new uwa(context, null);
-        this.b = uwaVar;
-        int i = this.v0;
-        uwaVar.setPadding(i, 0, i, 0);
-        this.b.addView(kz4Var);
-    }
-
-    public final void A0() {
-        super.dismiss();
-    }
-
-    @Override
-    public final void dismiss() {
-        z0(false, new iz4(this, (byte) 1));
-        super.dismiss();
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() < this.k1.h()) {
-            dismiss();
-            return true;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void show() {
-        super.show();
-        z0(true, null);
-    }
-
-    @Override
-    public final boolean z() {
-        return !this.k1.x;
-    }
-
-    public final void z0(boolean z, iz4 iz4Var) {
-        float height;
-        kz4 kz4Var = this.k1;
-        float translationY = kz4Var.getTranslationY();
-        if (z) {
-            height = 0.0f;
+    public lz4(nz4 nz4Var, Context context) {
+        super(context);
+        int i;
+        this.h = nz4Var;
+        setOrientation(0);
+        setGravity(16);
+        setOutlineProvider(null);
+        int i2 = nz4.U1;
+        wue wueVar = nz4Var.K0;
+        int i3 = nz4Var.x1;
+        gz4 gz4Var = new gz4(context, wueVar);
+        this.a = gz4Var;
+        addView(gz4Var, g2i.t(18, 18, 16, 20, 0, 0, 0));
+        FrameLayout frameLayout = new FrameLayout(context);
+        wf0 wf0Var = new wf0(context);
+        this.b = wf0Var;
+        byte b = nz4Var.k1;
+        if (b == 3) {
+            i = 24;
         } else {
-            height = (this.b.getHeight() - kz4Var.h()) + (nm.n * 2.5f);
+            i = 28;
         }
-        this.n1 = Boolean.valueOf(z);
-        if (z) {
-            sza szaVar = new sza(kz4Var, sza.p, height);
-            this.m1 = szaVar;
-            szaVar.m.a(0.75f);
-            this.m1.m.b(350.0f);
-            this.m1.a(new ql(this, height, iz4Var));
-            this.m1.h();
-            return;
+        frameLayout.addView(wf0Var, g2i.e(i, i, 17));
+        bd bdVar = new bd(context, (byte) 5);
+        this.c = bdVar;
+        frameLayout.addView(bdVar, g2i.e(24, 24, 17));
+        if (b == 3) {
+            wf0Var.setColorFilter(new PorterDuffColorFilter(i3, PorterDuff.Mode.SRC_IN));
         }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(translationY, height);
-        this.l1 = ofFloat;
-        ofFloat.addUpdateListener(new od4(this, (byte) 12));
-        this.l1.addListener(new u5(this, iz4Var, (byte) 27));
-        this.l1.setDuration(450L);
-        this.l1.setInterpolator(i63.h);
-        this.l1.start();
+        addView(frameLayout, g2i.t(28, 28, 16, 14, 0, 0, 0));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTextSize(1, 15.0f);
+        textView.setTextColor(i3);
+        textView.setSingleLine();
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        if (b == 0) {
+            textView.setTypeface(pm.o());
+        }
+        addView(textView, g2i.q(-2, -2, 0.0f, 16, 10, 0, 0, 0));
+        TextView textView2 = new TextView(context);
+        this.e = textView2;
+        textView2.setTextSize(1, 10.0f);
+        textView2.setTextColor(-14509328);
+        textView2.setGravity(17);
+        textView2.setPadding(pm.M(5.0f), 0, pm.M(5.0f), 0);
+        textView2.setBackground(ave.Z(pm.M(7.0f), ave.q1(0.1f, -14509328)));
+        addView(textView2, g2i.q(-2, 15, 0.0f, 16, 6, 0, 0, 0));
+        addView(new View(context), g2i.l(1.0f, 0, 1));
+        TextView textView3 = new TextView(context);
+        this.f = textView3;
+        textView3.setTextSize(1, 15.0f);
+        textView3.setTypeface(pm.o());
+        textView3.setTextColor(i3);
+        textView3.setSingleLine();
+        Drawable mutate = context.getResources().getDrawable(2131231968).mutate();
+        mutate.setBounds(0, 0, pm.M(13.0f), pm.M(13.0f));
+        textView3.setCompoundDrawables(mutate, null, null, null);
+        textView3.setCompoundDrawablePadding(pm.M(3.0f));
+        addView(textView3, g2i.q(-2, -2, 0.0f, 16, 8, 0, 20, 0));
     }
 }

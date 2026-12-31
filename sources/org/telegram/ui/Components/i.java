@@ -14,6 +14,6 @@ public final class i extends AnimatorListenerAdapter {
         ChatActivityEnterView chatActivityEnterView = this.a;
         chatActivityEnterView.l1.setAllowDraw(true);
         chatActivityEnterView.F2.setTransformToSeekbar(1.0f);
-        chatActivityEnterView.d1();
+        chatActivityEnterView.e1();
     }
 }

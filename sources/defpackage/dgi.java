@@ -1,36 +1,55 @@
 package defpackage;
-public final class dgi extends pki {
-    private static final dgi zzb;
-    private int zzd;
-    private long zze;
-    private boolean zzf;
-    private long zzg;
-    private boolean zzh;
 
-    static {
-        ?? pkiVar = new pki();
-        zzb = pkiVar;
-        pki.e(dgi.class, pkiVar);
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.util.Log;
+import org.telegram.messenger.WearAuthListenerService;
+public final class dgi extends Handler {
+    public boolean a;
+    public final jdi b;
+    public final WearAuthListenerService c;
+
+    public dgi(WearAuthListenerService wearAuthListenerService, Looper looper) {
+        super(looper);
+        this.c = wearAuthListenerService;
+        this.b = new Object();
+    }
+
+    public final synchronized void a(String str) {
+        if (!this.a) {
+            return;
+        }
+        if (Log.isLoggable("WearableLS", 2)) {
+            String valueOf = String.valueOf(this.c.a);
+            Log.v("WearableLS", "unbindService: " + str + ", " + valueOf);
+        }
+        try {
+            this.c.unbindService(this.b);
+        } catch (RuntimeException e) {
+            Log.e("WearableLS", "Exception when unbinding from local service", e);
+        }
+        this.a = false;
     }
 
     @Override
-    public final Object h(int i, pki pkiVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new oki(zzb);
+    public final void dispatchMessage(Message message) {
+        synchronized (this) {
+            if (!this.a) {
+                if (Log.isLoggable("WearableLS", 2)) {
+                    Log.v("WearableLS", "bindService: ".concat(String.valueOf(this.c.a)));
                 }
-                return new pki();
+                WearAuthListenerService wearAuthListenerService = this.c;
+                wearAuthListenerService.bindService(wearAuthListenerService.d, this.b, 1);
+                this.a = true;
             }
-            return new mmi(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဂ\u0000\u0002ဇ\u0001\u0003ဂ\u0002\u0004ဇ\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh"});
         }
-        return (byte) 1;
+        try {
+            super.dispatchMessage(message);
+        } finally {
+            if (!hasMessages(0)) {
+                a("dispatch");
+            }
+        }
     }
 }

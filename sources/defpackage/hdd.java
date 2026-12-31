@@ -3,39 +3,29 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class hdd extends TLObject {
-    private int flags;
-    public String result;
+public class hdd extends tcd {
+    public int cached_page_views;
 
     @Override
     public final String getName() {
-        return "messages.botWidgetQueryAnswer";
+        return "webPageNotModified";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
         if (TLObject.hasFlag(readInt32, 1)) {
-            this.result = inputSerializedData.readString(z);
+            this.cached_page_views = inputSerializedData.readInt32(z);
         }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-1783156701);
-        int i = this.flags;
-        if (this.result != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(1930545681);
+        outputSerializedData.writeInt32(this.flags);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.result);
+            outputSerializedData.writeInt32(this.cached_page_views);
         }
     }
 }

@@ -1,35 +1,20 @@
 package defpackage;
-public final class bk3 implements vm7 {
-    public final byte a;
-    public final an3 b;
 
-    public bk3(an3 an3Var, byte b) {
-        this.a = b;
-        this.b = an3Var;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class bk3 extends ji3 {
+    public final jl3 S0;
+
+    public bk3(jl3 jl3Var, Context context, jl3 jl3Var2, int i, int i2) {
+        super(context, jl3Var2, i, i2);
+        this.S0 = jl3Var;
     }
 
     @Override
-    public final void a(int i) {
-        byte b = this.a;
-        boolean z = true;
-        an3 an3Var = this.b;
-        switch (b) {
-            case 0:
-                if (i == 0) {
-                    z = false;
-                }
-                an3Var.Z1 = z;
-                mk7.h1().edit().putBoolean("askAboutContacts", an3Var.Z1).apply();
-                an3Var.J2(false);
-                return;
-            default:
-                if (i == 0) {
-                    z = false;
-                }
-                an3Var.Z1 = z;
-                mk7.h1().edit().putBoolean("askAboutContacts", an3Var.Z1).commit();
-                an3Var.J2(false);
-                return;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (!jl3.x2(this.S0).D() && super.dispatchTouchEvent(motionEvent)) {
+            return true;
         }
+        return false;
     }
 }

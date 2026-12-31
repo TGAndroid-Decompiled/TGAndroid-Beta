@@ -1,216 +1,135 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import org.telegram.messenger.Utilities;
-public final class u42 extends bh9 {
-    public final byte c;
-    public final Context d;
-    public ArrayList e;
-    public ArrayList f;
-    public Object h;
-    public final Object n;
+public final class u42 extends ii0 {
+    public final byte H;
+    public final ss7 I;
+    public final Context x;
+    public final wue y;
 
-    public u42(h03 h03Var, Context context, HashMap hashMap) {
-        this.c = (byte) 2;
-        this.n = h03Var;
-        this.f = new ArrayList();
-        this.d = context;
-        for (List<d03> list : hashMap.values()) {
-            for (d03 d03Var : list) {
-                this.f.add(d03Var);
-            }
-        }
+    public u42(wue wueVar, Context context, boolean z, boolean z2) {
+        super(z, z2);
+        this.x = context;
+        this.y = wueVar;
+        new zm4(context, null).setIsSingleCell(true);
     }
 
     @Override
-    public final void A(ci9 ci9Var) {
-        switch (this.c) {
-            case 1:
-                View view = ci9Var.a;
-                if (view instanceof fr6) {
-                    ((fr6) view).a();
-                    return;
-                }
-                return;
-            default:
-                return;
-        }
+    public final boolean D(rc9 rc9Var) {
+        return true;
     }
 
-    @Override
-    public final boolean D(ci9 ci9Var) {
-        switch (this.c) {
-            case 0:
-                if (ci9Var.f != 1) {
-                    return false;
-                }
-                return true;
-            case 1:
-                if (ci9Var.f == 1) {
-                    return false;
-                }
-                return true;
-            default:
-                return true;
-        }
-    }
-
-    public final v42 E(int i) {
-        int l;
-        ArrayList arrayList = (ArrayList) this.h;
-        ArrayList arrayList2 = this.e;
-        int size = arrayList2.size();
-        if (i < size) {
-            return (v42) arrayList2.get(i);
-        }
-        if (this.f.isEmpty() && !arrayList.isEmpty() && i != size && i != size + 1 && (l = eu2.l(2, i, arrayList2)) < arrayList.size()) {
-            return (v42) arrayList.get(l);
+    public final mgc H(int i) {
+        int i2;
+        ArrayList arrayList = this.f;
+        if (!arrayList.isEmpty() && i - 1 >= 0 && i2 < arrayList.size()) {
+            return (mgc) arrayList.get(i2);
         }
         return null;
     }
 
-    public final void F(ArrayList arrayList, ArrayList arrayList2) {
-        ec2 ec2Var = (ec2) this.n;
-        if (!ec2Var.R) {
-            return;
-        }
-        this.e = arrayList;
-        this.f = arrayList2;
-        if (ec2Var.b.getAdapter() == ec2Var.e) {
-            ec2Var.d.c();
-        }
-        super.f();
-    }
-
-    public final void G(String str) {
-        if (((dc2) this.h) != null) {
-            Utilities.g.a((dc2) this.h);
-            this.h = null;
-        }
-        if (TextUtils.isEmpty(str)) {
-            this.e.clear();
-            this.f.clear();
-            super.f();
-            return;
-        }
-        js3 js3Var = Utilities.g;
-        dc2 dc2Var = new dc2(this, str, (byte) 0);
-        this.h = dc2Var;
-        js3Var.c(dc2Var, 300L);
-    }
-
     @Override
     public final int b() {
-        switch (this.c) {
-            case 0:
-                ArrayList arrayList = (ArrayList) this.h;
-                int size = this.e.size();
-                if (this.f.isEmpty() && !arrayList.isEmpty()) {
-                    size += arrayList.size() + 2;
-                }
-                return size + 1;
-            case 1:
-                return this.e.size();
-            default:
-                ArrayList arrayList2 = this.e;
-                if (arrayList2 == null) {
-                    return 0;
-                }
-                return arrayList2.size();
+        ArrayList arrayList = this.f;
+        if (arrayList.isEmpty()) {
+            if (this.w) {
+                return 3;
+            }
+            return 0;
         }
+        return arrayList.size() + 1;
     }
 
     @Override
     public final int d(int i) {
-        switch (this.c) {
-            case 0:
-                if (i == b() - 1) {
-                    return 3;
-                }
-                int size = this.e.size();
-                if (i == size) {
-                    return 2;
-                }
-                if (i == size + 1) {
-                    return 0;
-                }
-                return 1;
-            case 1:
-            default:
-                return 0;
+        if (i == 0 && !this.f.isEmpty()) {
+            return 1;
         }
+        return 0;
     }
 
     @Override
     public final void f() {
-        switch (this.c) {
-            case 0:
-                super.f();
-                ((c52) this.n).m0();
-                return;
-            default:
-                super.f();
-                return;
-        }
-    }
-
-    @Override
-    public final void t(defpackage.ci9 r13, int r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u42.t(ci9, int):void");
-    }
-
-    @Override
-    public final ci9 x(ViewGroup viewGroup, int i) {
-        View bm5Var;
-        byte b = this.c;
-        Context context = this.d;
+        byte b = this.H;
+        ss7 ss7Var = this.I;
         switch (b) {
             case 0:
-                ule uleVar = ((c52) this.n).c;
-                if (i != 0) {
-                    if (i != 1) {
-                        if (i != 2) {
-                            bm5Var = new View(context);
-                            bm5Var.setTag(-33024);
-                        } else {
-                            bm5Var = new tma(context, (y69) null);
-                        }
-                    } else {
-                        bm5Var = new cpa(1, uleVar, context);
-                    }
-                } else {
-                    bm5Var = new bm5(context, uleVar);
+                x42 x42Var = (x42) ss7Var;
+                u42 u42Var = x42Var.l0;
+                woa woaVar = x42Var.Q;
+                if (woaVar != null) {
+                    woaVar.setShowSearchProgress(u42Var.w);
                 }
-                return new ci9(bm5Var);
-            case 1:
-                fr6 fr6Var = new fr6(6, 2, null, this.d, false);
-                ane.h(yle.X5, null, fr6Var);
-                return new ci9(fr6Var);
+                TextView textView = x42Var.P;
+                if (textView != null) {
+                    textView.setText(rf6.a0(null, null, 2131747701, u42Var.h));
+                }
+                super.f();
+                return;
             default:
-                return new ci9(h03.h0(context));
+                vg6 vg6Var = (vg6) ss7Var;
+                woa woaVar2 = vg6Var.r;
+                if (woaVar2 != null) {
+                    woaVar2.setShowSearchProgress(vg6Var.W.w);
+                }
+                TextView textView2 = vg6Var.n;
+                if (textView2 != null) {
+                    textView2.setText(rf6.a0(null, null, 2131747701, vg6Var.W.h));
+                }
+                super.f();
+                return;
         }
     }
 
-    public u42(ec2 ec2Var, Context context) {
-        this.c = (byte) 1;
-        this.n = ec2Var;
-        this.e = new ArrayList();
-        this.f = new ArrayList();
-        this.d = context;
+    @Override
+    public final void t(rc9 rc9Var, int i) {
+        int i2;
+        int i3 = rc9Var.f;
+        View view = rc9Var.a;
+        boolean z = true;
+        if (i3 == 0) {
+            mgc H = H(i);
+            yg6 yg6Var = (yg6) view;
+            if (H != null) {
+                i2 = 2;
+            } else {
+                i2 = i;
+            }
+            if (i == b() - 1) {
+                z = false;
+            }
+            yg6Var.a(H, i2, z, false);
+        } else if (i3 == 1) {
+            ((qa5) view).setText(rf6.M0(2131748358, null));
+        }
     }
 
-    public u42(c52 c52Var, Context context) {
-        this.c = (byte) 0;
-        this.n = c52Var;
-        this.e = new ArrayList();
-        this.f = new ArrayList();
-        this.h = new ArrayList();
-        this.d = context;
+    @Override
+    public final rc9 x(ViewGroup viewGroup, int i) {
+        View qa5Var;
+        wue wueVar = this.y;
+        Context context = this.x;
+        if (i == 0) {
+            qa5Var = new yg6(context, wueVar);
+        } else {
+            qa5Var = new qa5(context, wueVar);
+        }
+        return new rc9(qa5Var);
+    }
+
+    public u42(x42 x42Var, Context context, wue wueVar, boolean z) {
+        this(wueVar, context, z, false);
+        this.H = (byte) 0;
+        this.I = x42Var;
+    }
+
+    public u42(vg6 vg6Var, Context context, wue wueVar, boolean z) {
+        this(wueVar, context, false, z);
+        this.H = (byte) 1;
+        this.I = vg6Var;
     }
 }

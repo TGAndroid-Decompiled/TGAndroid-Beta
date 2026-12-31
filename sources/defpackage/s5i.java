@@ -1,10 +1,17 @@
 package defpackage;
-public final class s5i {
-    public static final s5i c = new Object();
-    public volatile Thread a;
-    public volatile s5i b;
+public final class s5i implements lw7 {
+    public static final s5i a = new Object();
 
-    public s5i() {
-        tai.f.b(this, Thread.currentThread());
+    static {
+        emg.o(emg.i(vvg.class, new qtg(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

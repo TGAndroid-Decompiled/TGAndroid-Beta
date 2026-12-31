@@ -7,21 +7,27 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 public final class yee extends TLMethod {
-    public ArrayList<String> msg_hash;
+    public h4c peer;
+    public int shortcut_id;
+    public ArrayList<Integer> id = new ArrayList<>();
+    public ArrayList<Long> random_id = new ArrayList<>();
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return fmd.a(inputSerializedData, i, z);
+        return g8d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "wallet.getTransactionsByMsgHash";
+        return "messages.sendQuickReplyMessages";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1497663139);
-        Vector.serializeString(outputSerializedData, this.msg_hash);
+        outputSerializedData.writeInt32(1819610593);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.shortcut_id);
+        Vector.serializeInt(outputSerializedData, this.id);
+        Vector.serializeLong(outputSerializedData, this.random_id);
     }
 }

@@ -1,6 +1,5 @@
 package defpackage;
-public interface hgf {
-    void g(float f);
-
-    void i(float f);
+public final class hgf {
+    public int a;
+    public int b;
 }

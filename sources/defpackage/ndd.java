@@ -1,31 +1,46 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class ndd extends ldd {
-    public long bot_id;
-    public long query_id;
-    public ArrayList<k2d> users;
-
-    @Override
-    public final String getName() {
-        return "messages.chatInviteJoinResultWebView";
-    }
-
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ndd extends edd {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.bot_id = inputSerializedData.readInt64(z);
-        this.query_id = inputSerializedData.readInt64(z);
-        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1640638931);
-        outputSerializedData.writeInt64(this.bot_id);
-        outputSerializedData.writeInt64(this.query_id);
-        Vector.serialize(outputSerializedData, this.users);
+        this.flags = inputSerializedData.readInt32(z) & (-29697);
+        this.id = inputSerializedData.readInt64(z);
+        this.url = inputSerializedData.readString(z);
+        this.display_url = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.type = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.site_name = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.title = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.description = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.embed_url = inputSerializedData.readString(z);
+            this.embed_type = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.embed_width = inputSerializedData.readInt32(z);
+            this.embed_height = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 128)) {
+            this.duration = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.author = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 512)) {
+            this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 }

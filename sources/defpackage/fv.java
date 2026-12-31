@@ -1,160 +1,112 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.ViewGroup;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.ui.k;
-import org.telegram.ui.l;
-public final class fv extends ryf {
-    public final l F0;
+import android.text.style.CharacterStyle;
+import android.view.View;
+public final class fv extends t11 {
+    public final byte d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
 
-    public fv(l lVar, Activity activity) {
-        super(activity);
-        this.F0 = lVar;
+    public fv(gm5 gm5Var, gx gxVar, ba6 ba6Var) {
+        this.d = (byte) 0;
+        this.e = gm5Var;
+        this.f = gxVar;
+        this.g = ba6Var;
     }
 
     @Override
-    public final dzf getInstantViewLoader() {
-        k kVar = this.F0.y0[0];
-        if (!kVar.e()) {
-            dzf dzfVar = kVar.I;
-            if (dzfVar != null) {
-                dzfVar.a();
-                dzf dzfVar2 = kVar.I;
-                e5d e5dVar = dzfVar2.j;
-                if (e5dVar != null) {
-                    fzf.o(e5dVar);
-                    dzfVar2.j = null;
+    public final void b() {
+        switch (this.d) {
+            case 0:
+                gm5 gm5Var = (gm5) this.e;
+                gm5Var.c.m(gm5Var.w, true);
+                View view = gm5Var.s;
+                if (view != null) {
+                    view.invalidate();
                 }
-                kVar.I = null;
-                return null;
-            }
-        } else {
-            dx0 webView = kVar.getWebView();
-            dzf dzfVar3 = kVar.I;
-            if (webView == null) {
-                if (dzfVar3 != null) {
-                    dzfVar3.a();
-                    dzf dzfVar4 = kVar.I;
-                    e5d e5dVar2 = dzfVar4.j;
-                    if (e5dVar2 != null) {
-                        fzf.o(e5dVar2);
-                        dzfVar4.j = null;
-                    }
-                    kVar.I = null;
-                }
-            } else if (dzfVar3 != null && (dzfVar3.f != kVar.getWebView().b || kVar.I.e != kVar.getWebView().getProgress())) {
-                kVar.I.d(kVar.getWebView());
-                return kVar.I;
-            } else if (kVar.I != null && TextUtils.equals(kVar.getWebView().getUrl(), kVar.I.d)) {
-                return kVar.I;
-            } else {
-                dzf dzfVar5 = kVar.I;
-                if (dzfVar5 != null) {
-                    dzfVar5.a();
-                    dzf dzfVar6 = kVar.I;
-                    e5d e5dVar3 = dzfVar6.j;
-                    if (e5dVar3 != null) {
-                        fzf.o(e5dVar3);
-                        dzfVar6.j = null;
-                    }
-                    kVar.I = null;
-                }
-                dzf dzfVar7 = new dzf(kVar.P.b0);
-                kVar.I = dzfVar7;
-                dx0 webView2 = kVar.getWebView();
-                if (!dzfVar7.b) {
-                    dzfVar7.b = true;
-                    dzfVar7.d = webView2.getUrl();
-                    dzfVar7.e = webView2.getProgress();
-                    dzfVar7.f = webView2.b;
-                    dzfVar7.l = fzf.e(webView2, new czf(dzfVar7, (byte) 0));
-                    ?? tLMethod = new TLMethod();
-                    tLMethod.url = dzfVar7.d;
-                    tLMethod.hash = 0;
-                    dzfVar7.k = ConnectionsManager.getInstance(dzfVar7.a).sendRequest(tLMethod, new dra(dzfVar7, (byte) 26));
-                }
-                return kVar.I;
-            }
-        }
-        return null;
-    }
-
-    public final void j(float f) {
-        int f2 = so2.f(this.e0, this.x, this.H);
-        ff0 ff0Var = this.Q;
-        ff0Var.a(f2);
-        ff0Var.b(so2.f(this.e0, this.x, this.H));
-        this.P.invalidate();
-        l lVar = this.F0;
-        gb gbVar = lVar.m0;
-        if (gbVar != null) {
-            gbVar.setOpenProgress(f);
-        }
-        ay ayVar = lVar.O;
-        if (ayVar != null) {
-            ayVar.u();
-        }
-    }
-
-    public final void k(boolean z) {
-        float f;
-        long j;
-        if (this.d0 != z) {
-            ValueAnimator valueAnimator = this.A0;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            this.d0 = z;
-            wc wcVar = this.f0;
-            if (z) {
-                int i = this.g0;
-                int i2 = apa.k0;
-                if (i != i2) {
-                    this.g0 = i2;
-                    wcVar.setHint(fj6.a0(null, null, 2131754344, a6a.a().a));
-                }
-            }
-            wcVar.setVisibility(0);
-            float f2 = 0.0f;
-            if (!this.y0 && !z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            this.Q.c(true, f);
-            float f3 = this.e0;
-            if (z) {
-                f2 = 1.0f;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f3, f2);
-            this.A0 = ofFloat;
-            ofFloat.addUpdateListener(new mtf(this, (byte) 7));
-            this.A0.addListener(new uqa(this, z, (byte) 15));
-            this.A0.setInterpolator(i63.h);
-            this.A0.setDuration(360L);
-            this.A0.start();
-            nm.r(new lyf(this, (byte) 0));
-            lyf lyfVar = new lyf(this, (byte) 0);
-            if (this.d0) {
-                j = 100;
-            } else {
-                j = 0;
-            }
-            nm.i3(lyfVar, j);
-        }
-        gb gbVar = this.F0.m0;
-        if (gbVar != null) {
-            gbVar.setOpened(z);
+                c(false);
+                return;
+            default:
+                super.b();
+                return;
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        ((ViewGroup.MarginLayoutParams) this.F0.m0.getLayoutParams()).topMargin = getMeasuredHeight();
+    public final void c(boolean z) {
+        switch (this.d) {
+            case 1:
+                if (!z) {
+                    pm.i3(new tp1(((iu1) this.g).a, (byte) 9), 250L);
+                    return;
+                }
+                return;
+            case 2:
+                if (!z) {
+                    pm.i3(new pt6((aa6) this.e, (byte) 28), 240L);
+                    return;
+                }
+                return;
+            default:
+                super.c(z);
+                return;
+        }
+    }
+
+    @Override
+    public final void d() {
+        View view;
+        byte b = this.d;
+        Object obj = this.f;
+        Object obj2 = this.g;
+        Object obj3 = this.e;
+        switch (b) {
+            case 0:
+                ba6 ba6Var = (ba6) obj2;
+                gm5 gm5Var = (gm5) obj3;
+                gm5Var.getClass();
+                x96 x96Var = gm5Var.c;
+                gx gxVar = (gx) obj;
+                if (gxVar != null) {
+                    view = gxVar.b;
+                } else {
+                    view = null;
+                }
+                gm5Var.s = view;
+                ose oseVar = (ose) ba6Var.i;
+                x96Var.m(gm5Var.w, true);
+                if (gxVar != null) {
+                    gm5Var.w = x96.j(gxVar.d, ba6Var.i, 0.0f);
+                    int v0 = ave.v0(null, ave.we, false);
+                    gm5Var.w.g(ave.q1(0.8f, v0), ave.q1(1.3f, v0), ave.q1(1.0f, v0), ave.q1(4.0f, v0));
+                    gm5Var.w.x.setStrokeWidth(pm.O(1.25f));
+                    x96Var.b(gm5Var.w, gxVar);
+                }
+                View view2 = gm5Var.s;
+                if (view2 != null) {
+                    view2.invalidate();
+                }
+                super.d();
+                return;
+            case 1:
+                wu1 wu1Var = ((iu1) obj2).a;
+                wu1Var.Gc = ((z77) obj3).j1();
+                wu1Var.Hc = 0;
+                wu1Var.Ic = null;
+                ((hc2) obj).invalidate();
+                return;
+            default:
+                aa6 aa6Var = (aa6) obj3;
+                aa6Var.setLoading(((sca) obj2).R(aa6Var, (CharacterStyle) obj));
+                return;
+        }
+    }
+
+    public fv(Object obj, Object obj2, Object obj3, byte b) {
+        this.d = b;
+        this.g = obj;
+        this.e = obj2;
+        this.f = obj3;
     }
 }

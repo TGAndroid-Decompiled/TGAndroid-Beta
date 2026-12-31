@@ -1,168 +1,55 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class d15 {
-    public final int a;
-    public final long b;
-    public final long c;
-    public TL_stars.StarGift d;
-    public ysc e;
-    public vsc f;
-    public wsc g;
-    public ArrayList h;
-    public int i;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
+public final class d15 extends ReplacementSpan {
+    public final TextPaint a;
+    public final Paint b;
+    public final RectF c;
+    public final boolean d;
 
-    public d15(int i, TL_stars.StarGift starGift, usc uscVar, ysc yscVar) {
-        long j;
-        this.a = i;
-        this.d = starGift;
-        this.e = yscVar;
-        this.b = starGift.id;
-        TLRPC.Document document = starGift.sticker;
-        if (document != null) {
-            j = document.id;
-        } else {
-            j = 0;
-        }
-        this.c = j;
-        a(uscVar);
+    public d15(int i, boolean z) {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new RectF();
+        this.d = z;
+        textPaint.setTypeface(pm.r1("fonts/rmono.ttf"));
+        textPaint.setTextSize(pm.M(13.0f));
+        textPaint.setColor(i);
+        paint.setColor(ave.q1(0.08f, i));
     }
 
-    public final boolean a(usc uscVar) {
-        int i;
-        if (uscVar instanceof vsc) {
-            vsc vscVar = (vsc) uscVar;
-            if (f()) {
-                i = Integer.MAX_VALUE;
-            } else {
-                vsc vscVar2 = this.f;
-                if (vscVar2 != null) {
-                    i = vscVar2.version;
-                } else {
-                    i = 0;
-                }
-            }
-            if (vscVar.version > i) {
-                this.f = vscVar;
-                h();
-                return true;
-            }
-        } else if ((uscVar instanceof wsc) && !f()) {
-            this.g = (wsc) uscVar;
-            return true;
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        TextPaint textPaint = this.a;
+        float measureText = textPaint.measureText(charSequence, i, i2);
+        float f2 = (i3 + i5) / 2.0f;
+        RectF rectF = this.c;
+        rectF.set(f, f2 - pm.M(9.5f), f + measureText + pm.M(8.0f), pm.M(9.5f) + f2);
+        canvas.drawRoundRect(rectF, pm.M(6.0f), pm.M(6.0f), this.b);
+        if (this.d) {
+            int color = textPaint.getColor();
+            int q1 = ave.q1(0.0f, color);
+            float M = f + pm.M(4.0f);
+            textPaint.setShader(new LinearGradient(M, 0.0f, M + measureText, 0.0f, new int[]{color, q1, q1, color}, new float[]{0.17f, 0.41f, 0.59f, 0.87f}, Shader.TileMode.CLAMP));
         }
-        return false;
+        Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
+        canvas.drawText(charSequence, i, i2, f + pm.M(4.0f), os2.B(fontMetrics.ascent, fontMetrics.descent, 2.0f, f2), textPaint);
+        textPaint.setShader(null);
     }
 
-    public final long b(int i) {
-        ArrayList<hsb> arrayList;
-        vsc vscVar = this.f;
-        if (vscVar != null && (arrayList = vscVar.bid_levels) != null) {
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                hsb hsbVar = arrayList.get(i2);
-                i2++;
-                hsb hsbVar2 = hsbVar;
-                if (i <= hsbVar2.pos) {
-                    return hsbVar2.amount;
-                }
-            }
-            return e();
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            paint.getFontMetricsInt(fontMetricsInt);
         }
-        return e();
-    }
-
-    public final int c(int i, long j) {
-        ArrayList<hsb> arrayList;
-        vsc vscVar = this.f;
-        if (vscVar != null && (arrayList = vscVar.bid_levels) != null) {
-            int size = arrayList.size();
-            int i2 = 0;
-            int i3 = 0;
-            while (i3 < size) {
-                hsb hsbVar = arrayList.get(i3);
-                i3++;
-                hsb hsbVar2 = hsbVar;
-                long j2 = hsbVar2.amount;
-                if (j <= j2 && (j != j2 || i > hsbVar2.date)) {
-                    i2 = hsbVar2.pos;
-                } else {
-                    return hsbVar2.pos;
-                }
-            }
-            return i2 + 1;
-        }
-        return -1;
-    }
-
-    public final int d() {
-        ysc yscVar = this.e;
-        if (yscVar.returned) {
-            return 3;
-        }
-        if (yscVar.bid_amount == 0) {
-            return 4;
-        }
-        if (this.i <= this.d.gifts_per_round) {
-            return 1;
-        }
-        return 2;
-    }
-
-    public final long e() {
-        vsc vscVar = this.f;
-        if (vscVar != null) {
-            long j = this.e.min_bid_amount;
-            if (j > 0) {
-                return Math.max(vscVar.min_bid_amount, j);
-            }
-        }
-        long j2 = this.e.min_bid_amount;
-        if (j2 > 0) {
-            return j2;
-        }
-        if (vscVar == null) {
-            return 0L;
-        }
-        return vscVar.min_bid_amount;
-    }
-
-    public final boolean f() {
-        if (this.g != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean g(int i) {
-        if (this.d.auction_start_date > i) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void h() {
-        vsc vscVar = this.f;
-        int i = -1;
-        if (vscVar != null) {
-            if (vscVar.top_bidders != null) {
-                long e = t9f.h(this.a).e();
-                for (int i2 = 0; i2 < this.f.top_bidders.size(); i2++) {
-                    if (e == this.f.top_bidders.get(i2).longValue()) {
-                        i = i2 + 1;
-                        break;
-                    }
-                }
-            }
-            ysc yscVar = this.e;
-            long j = yscVar.bid_amount;
-            if (j > 0 && !yscVar.returned) {
-                i = c(yscVar.bid_date, j);
-            }
-        }
-        this.i = i;
+        return pm.M(11.0f) + ((int) Math.ceil(this.a.measureText(charSequence, i, i2)));
     }
 }

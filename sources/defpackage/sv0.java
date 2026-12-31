@@ -1,69 +1,107 @@
 package defpackage;
 
-import org.json.JSONObject;
-import org.telegram.ui.LaunchActivity;
-public final class sv0 implements Runnable {
+import android.content.DialogInterface;
+import java.util.Arrays;
+public final class sv0 implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final hx0 b;
+    public final boolean[] b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public sv0(hx0 hx0Var, byte b) {
-        this.a = b;
-        this.b = hx0Var;
+    public sv0(ww0 ww0Var, boolean[] zArr, uw0 uw0Var, String str) {
+        this.a = (byte) 0;
+        this.c = ww0Var;
+        this.b = zArr;
+        this.d = uw0Var;
+        this.e = str;
     }
 
     @Override
-    public final void run() {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        boolean z = false;
-        hx0 hx0Var = this.b;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        boolean[] zArr = this.b;
+        Object obj3 = this.c;
         switch (b) {
             case 0:
-                lw0 lw0Var = hx0Var.c;
-                if (lw0Var != null) {
-                    lw0Var.j();
+                ww0 ww0Var = (ww0) obj3;
+                uw0 uw0Var = (uw0) obj2;
+                String str = (String) obj;
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    ww0Var.u(uw0Var, "requested_chat_failed", ww0.x(str, "req_id"));
+                    return;
                 }
-                LaunchActivity.L();
                 return;
             case 1:
-                if (hx0Var.W) {
-                    hx0Var.W = false;
-                    lw0 lw0Var2 = hx0Var.c;
-                    if (lw0Var2 != null) {
-                        lw0Var2.k0(false);
-                    }
+                v7c[] v7cVarArr = (v7c[]) obj3;
+                sy0[] sy0VarArr = (sy0[]) obj2;
+                sy0[] sy0VarArr2 = (sy0[]) obj;
+                zArr[0] = true;
+                v7c v7cVar = v7cVarArr[0];
+                if (v7cVar != null) {
+                    Arrays.fill(v7cVar.challenge_answer, (byte) 0);
+                    v7cVarArr[0] = null;
                 }
-                hx0Var.a();
-                hx0Var.R = false;
-                hx0Var.T = 0L;
-                hx0Var.a0 = false;
-                dx0 dx0Var = hx0Var.a;
-                if (dx0Var != null) {
-                    dx0Var.onResume();
-                    hx0Var.a.reload();
+                sy0 sy0Var = sy0VarArr[0];
+                if (sy0Var != null) {
+                    sy0Var.dismiss();
+                    sy0VarArr[0] = null;
+                }
+                gw7.a = null;
+                sy0 sy0Var2 = sy0VarArr2[0];
+                if (sy0Var2 != null) {
+                    sy0Var2.dismiss();
+                    sy0VarArr2[0] = null;
+                    return;
+                }
+                return;
+            case 2:
+                yjf yjfVar = (yjf) obj3;
+                boolean[] zArr2 = (boolean[]) obj2;
+                rjf rjfVar = (rjf) obj;
+                if (yjfVar != null && !zArr[0]) {
+                    yjfVar.a(Boolean.FALSE);
+                    if (!zArr2[0]) {
+                        rjfVar.a("cancelled", 0L);
+                        zArr2[0] = true;
+                        return;
+                    }
                     return;
                 }
                 return;
             default:
-                fx0 fx0Var = hx0Var.N0;
-                ps0 ps0Var = hx0Var.o0;
-                ps0Var.getClass();
-                JSONObject jSONObject = new JSONObject();
-                try {
-                    jSONObject.put("available", ps0Var.c());
-                    if (ps0Var.c()) {
-                        jSONObject.put("access_requested", ps0Var.d);
-                        if (ps0Var.d) {
-                            if (ps0Var.e && ps0Var.a()) {
-                                z = true;
-                            }
-                            jSONObject.put("access_granted", z);
-                        }
+                yjf yjfVar2 = (yjf) obj3;
+                boolean[] zArr3 = (boolean[]) obj2;
+                yjf yjfVar3 = (yjf) obj;
+                if (yjfVar2 != null && !zArr[0]) {
+                    yjfVar2.a(Boolean.FALSE);
+                    if (!zArr3[0] && yjfVar3 != null) {
+                        yjfVar3.a("cancelled");
+                        zArr3[0] = true;
+                        return;
                     }
-                } catch (Exception e) {
-                    ug4.g(e, true);
+                    return;
                 }
-                hx0Var.u(fx0Var, "location_checked", jSONObject);
                 return;
         }
+    }
+
+    public sv0(l0b l0bVar, yjf yjfVar, boolean[] zArr, boolean[] zArr2, Object obj, byte b) {
+        this.a = b;
+        this.c = yjfVar;
+        this.b = zArr;
+        this.d = zArr2;
+        this.e = obj;
+    }
+
+    public sv0(boolean[] zArr, v7c[] v7cVarArr, sy0[] sy0VarArr, sy0[] sy0VarArr2) {
+        this.a = (byte) 1;
+        this.b = zArr;
+        this.c = v7cVarArr;
+        this.d = sy0VarArr;
+        this.e = sy0VarArr2;
     }
 }

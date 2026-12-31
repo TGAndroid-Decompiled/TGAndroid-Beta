@@ -1,72 +1,100 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
-import java.util.ArrayList;
-public final class fx7 {
-    public final IconCompat a;
-    public final CharSequence b;
-    public final PendingIntent c;
-    public boolean d;
-    public final Bundle e;
-    public ArrayList f;
-    public byte g;
-    public boolean h;
+import java.util.List;
+public final class fx7 implements w94 {
+    public y94 a;
+    public lfb b;
+    public boolean c;
 
-    public fx7(int i, PendingIntent pendingIntent, String str) {
-        IconCompat e;
-        if (i == 0) {
-            e = null;
-        } else {
-            e = IconCompat.e(null, "", i);
-        }
-        Bundle bundle = new Bundle();
-        this.d = true;
-        this.h = true;
-        this.a = e;
-        this.b = rx7.c(str);
-        this.c = pendingIntent;
-        this.e = bundle;
-        this.f = null;
-        this.d = true;
-        this.g = (byte) 0;
-        this.h = true;
+    @Override
+    public final int b(defpackage.x94 r25, defpackage.d31 r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fx7.b(x94, d31):int");
     }
 
-    public final void a(qj9 qj9Var) {
-        ArrayList arrayList = this.f;
-        if (arrayList == null) {
-            arrayList = new ArrayList();
-            this.f = arrayList;
+    @Override
+    public final boolean c(x94 x94Var) {
+        try {
+            return g((ec3) x94Var);
+        } catch (k48 unused) {
+            return false;
         }
-        arrayList.add(qj9Var);
     }
 
-    public final gx7 b() {
-        qj9[] qj9VarArr;
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        ArrayList arrayList3 = this.f;
-        if (arrayList3 != null) {
-            int size = arrayList3.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList3.get(i);
-                i++;
-                qj9 qj9Var = (qj9) obj;
-                qj9Var.getClass();
-                arrayList2.add(qj9Var);
+    @Override
+    public final void d(long j, long j2) {
+        lfb lfbVar = this.b;
+        if (lfbVar != null) {
+            hx7 hx7Var = lfbVar.a;
+            ix7 ix7Var = hx7Var.a;
+            ix7Var.a = (short) 0;
+            ix7Var.b = 0L;
+            ix7Var.c = (short) 0;
+            ix7Var.d = 0;
+            ix7Var.e = 0;
+            hx7Var.b.K(0);
+            hx7Var.c = -1;
+            hx7Var.e = false;
+            if (j == 0) {
+                lfbVar.d(!lfbVar.l);
+            } else if (lfbVar.h != 0) {
+                long j3 = (lfbVar.i * j2) / 1000000;
+                lfbVar.e = j3;
+                jx7 jx7Var = lfbVar.d;
+                String str = pjf.a;
+                jx7Var.v(j3);
+                lfbVar.h = (byte) 2;
             }
         }
-        if (!arrayList.isEmpty()) {
-            qj9[] qj9VarArr2 = (qj9[]) arrayList.toArray(new qj9[arrayList.size()]);
+    }
+
+    @Override
+    public final List e() {
+        mp4 mp4Var = vr5.b;
+        return wd9.e;
+    }
+
+    @Override
+    public final void f(y94 y94Var) {
+        this.a = y94Var;
+    }
+
+    public final boolean g(ec3 ec3Var) {
+        boolean z;
+        ix7 ix7Var = new ix7();
+        if (ix7Var.a(ec3Var, true) && (ix7Var.a & 2) == 2) {
+            int min = Math.min(ix7Var.e, 8);
+            h48 h48Var = new h48(min);
+            ec3Var.f(h48Var.a, 0, min, false);
+            h48Var.N(0);
+            if (h48Var.a() >= 5 && h48Var.A() == 127 && h48Var.C() == 1179402563) {
+                this.b = new lfb();
+                return true;
+            }
+            h48Var.N(0);
+            try {
+                z = tei.c(1, h48Var, true);
+            } catch (k48 unused) {
+                z = false;
+            }
+            if (z) {
+                this.b = new lfb();
+            } else {
+                h48Var.N(0);
+                if (e08.e(h48Var, e08.o)) {
+                    this.b = new lfb();
+                }
+            }
+            return true;
         }
-        if (arrayList2.isEmpty()) {
-            qj9VarArr = null;
-        } else {
-            qj9VarArr = (qj9[]) arrayList2.toArray(new qj9[arrayList2.size()]);
-        }
-        return new gx7(this.a, this.b, this.c, this.e, qj9VarArr, this.d, this.g, this.h);
+        return false;
+    }
+
+    @Override
+    public final w94 a() {
+        return this;
+    }
+
+    @Override
+    public final void release() {
     }
 }

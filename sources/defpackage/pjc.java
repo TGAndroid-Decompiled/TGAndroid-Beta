@@ -2,22 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class pjc extends mjc {
-    public long community_id;
+public final class pjc extends kjc {
+    public bnc peer;
 
     @Override
     public final String getName() {
-        return "notifyCommunity";
+        return "notifyPeer";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.community_id = inputSerializedData.readInt64(z);
+        this.peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1103664743);
-        outputSerializedData.writeInt64(this.community_id);
+        outputSerializedData.writeInt32(-1613493288);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

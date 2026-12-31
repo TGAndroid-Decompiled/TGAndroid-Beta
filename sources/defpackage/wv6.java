@@ -1,278 +1,701 @@
 package defpackage;
 
-import android.os.Build;
-import android.os.Environment;
 import android.text.TextUtils;
-import java.io.File;
 import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLRPC;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
 public final class wv6 implements Runnable {
     public final byte a;
-    public final xv6 b;
+    public final long b;
+    public final int c;
+    public final long d;
+    public final int e;
+    public final p99 f;
+    public final int h;
+    public final int n;
+    public final boolean r;
+    public final int s;
+    public final cw6 w;
 
-    public wv6(xv6 xv6Var, byte b) {
-        this.a = b;
-        this.b = xv6Var;
+    public wv6(cw6 cw6Var, int i, long j, int i2, long j2, int i3, p99 p99Var, int i4, int i5, int i6, boolean z, int i7) {
+        this.w = cw6Var;
+        this.a = i;
+        this.b = j;
+        this.c = i2;
+        this.d = j2;
+        this.e = i3;
+        this.f = p99Var;
+        this.h = i4;
+        this.n = i5;
+        this.r = i6;
+        this.s = i7;
     }
 
     @Override
     public final void run() {
-        byte b;
-        boolean z;
-        File externalStoragePublicDirectory;
-        File file;
-        File file2;
-        File file3;
-        String str;
-        File file4;
+        rnd rndVar;
+        cw6 cw6Var;
         int i;
-        File file5;
-        String absolutePath;
-        File file6;
-        byte b2 = this.a;
-        xv6 xv6Var = this.b;
-        switch (b2) {
-            case 0:
-                ze zeVar = xv6Var.b;
-                j5 j5Var = xv6Var.a;
-                try {
-                    if (zeVar.isShowing()) {
-                        zeVar.dismiss();
-                        b = 1;
+        int i2;
+        int i3;
+        long j;
+        int i4;
+        int i5;
+        int i6;
+        byte b;
+        long j2;
+        ArrayList arrayList;
+        int i7;
+        ArrayList arrayList2;
+        SQLiteDatabase sQLiteDatabase;
+        boolean B;
+        rnd rndVar2;
+        p99 p99Var;
+        long j3;
+        int i8;
+        int i9;
+        long j4;
+        int i10;
+        SQLiteDatabase sQLiteDatabase2;
+        p99 p99Var2;
+        int i11;
+        SQLiteCursor queryFinalized;
+        boolean z;
+        boolean z2;
+        int i12;
+        HashSet hashSet;
+        rnd rndVar3;
+        ArrayList<fac> arrayList3;
+        long j5;
+        ArrayList arrayList4;
+        ArrayList arrayList5;
+        long j6;
+        String str;
+        String str2;
+        int i13;
+        boolean z3;
+        String str3;
+        String str4;
+        String str5;
+        String str6;
+        int i14;
+        SQLiteCursor queryFinalized2;
+        int i15;
+        int i16;
+        int i17;
+        SQLiteCursor queryFinalized3;
+        int i18;
+        boolean z4;
+        int i19;
+        int i20;
+        SQLiteCursor queryFinalized4;
+        int i21;
+        long j7;
+        int i22;
+        SQLiteCursor queryFinalized5;
+        int i23;
+        SQLiteCursor queryFinalized6;
+        SQLiteCursor sQLiteCursor;
+        int intValue;
+        SQLitePreparedStatement executeFast;
+        int i24;
+        wv6 wv6Var = this;
+        byte b2 = wv6Var.a;
+        int i25 = wv6Var.n;
+        long j8 = wv6Var.b;
+        cw6 cw6Var2 = wv6Var.w;
+        long e = cw6Var2.getUserConfig().e();
+        rnd rndVar4 = new rnd();
+        boolean z5 = false;
+        try {
+            ArrayList arrayList6 = new ArrayList();
+            try {
+                arrayList = new ArrayList();
+                i7 = b2 + 1;
+                arrayList2 = arrayList6;
+                sQLiteDatabase = cw6Var2.getMessagesStorage().b;
+                B = nth.B(j8);
+                rndVar2 = rndVar4;
+                p99Var = wv6Var.f;
+                j3 = e;
+                i8 = wv6Var.h;
+                i9 = wv6Var.c;
+                j4 = wv6Var.d;
+                i10 = wv6Var.e;
+            } catch (Exception e2) {
+                e = e2;
+                rndVar = rndVar4;
+            } catch (Throwable th) {
+                th = th;
+                rndVar = rndVar4;
+            }
+        } catch (Exception e3) {
+            e = e3;
+            rndVar = rndVar4;
+            cw6Var = cw6Var2;
+        } catch (Throwable th2) {
+            th = th2;
+            rndVar = rndVar4;
+            cw6Var = cw6Var2;
+        }
+        try {
+            if (!B) {
+                if (i9 != 0) {
+                    str = " AND m.topic_id = ";
+                    str2 = " AND type = ";
+                    i13 = i8;
+                    z3 = false;
+                } else {
+                    int i26 = (j4 > 0L ? 1 : (j4 == 0L ? 0 : -1));
+                    str = " AND m.topic_id = ";
+                    if (i26 == 0) {
+                        str2 = " AND type = ";
+                        i13 = i8;
+                        Locale locale = Locale.US;
+                        i22 = 0;
+                        queryFinalized5 = sQLiteDatabase.queryFinalized("SELECT start FROM media_holes_v2 WHERE uid = " + j8 + str2 + i10 + " AND start IN (0, 1)", new Object[0]);
                     } else {
-                        b = 1;
-                        xv6Var.h = true;
+                        Locale locale2 = Locale.US;
+                        StringBuilder sb = new StringBuilder("SELECT start FROM media_holes_topics WHERE uid = ");
+                        sb.append(j8);
+                        sb.append(" AND topic_id = ");
+                        sb.append(j4);
+                        str2 = " AND type = ";
+                        sb.append(str2);
+                        sb.append(i10);
+                        sb.append(" AND start IN (0, 1)");
+                        i13 = i8;
+                        queryFinalized5 = sQLiteDatabase.queryFinalized(sb.toString(), new Object[0]);
+                        i22 = 0;
                     }
-                    if (xv6Var.s != null) {
-                        nm.h3(new wv6(xv6Var, b));
+                    if (queryFinalized5.next()) {
+                        if (queryFinalized5.intValue(i22) == 1) {
+                            z3 = true;
+                            queryFinalized5.dispose();
+                        }
+                    } else {
+                        queryFinalized5.dispose();
+                        if (i26 != 0) {
+                            queryFinalized6 = sQLiteDatabase.queryFinalized("SELECT min(mid) FROM media_topics WHERE uid = " + j8 + " AND topic_id = " + j4 + str2 + i10 + " AND mid > 0", new Object[0]);
+                            i23 = 0;
+                        } else {
+                            i23 = 0;
+                            queryFinalized6 = sQLiteDatabase.queryFinalized("SELECT min(mid) FROM media_v4 WHERE uid = " + j8 + str2 + i10 + " AND mid > 0", new Object[0]);
+                        }
+                        SQLiteCursor sQLiteCursor2 = queryFinalized6;
+                        if (sQLiteCursor2.next() && (intValue = sQLiteCursor2.intValue(i23)) != 0) {
+                            if (i26 != 0) {
+                                executeFast = sQLiteDatabase.executeFast("REPLACE INTO media_holes_topics VALUES(?, ?, ?, ?, ?)");
+                            } else {
+                                executeFast = sQLiteDatabase.executeFast("REPLACE INTO media_holes_v2 VALUES(?, ?, ?, ?)");
+                            }
+                            executeFast.requery();
+                            executeFast.bindLong(1, j8);
+                            if (i26 != 0) {
+                                executeFast.bindLong(2, j4);
+                                i24 = 3;
+                            } else {
+                                i24 = 2;
+                            }
+                            executeFast.bindInteger(i24, i10);
+                            sQLiteCursor = sQLiteCursor2;
+                            executeFast.bindInteger(i24 + 1, 0);
+                            executeFast.bindInteger(i24 + 2, intValue);
+                            executeFast.step();
+                            executeFast.dispose();
+                        } else {
+                            sQLiteCursor = sQLiteCursor2;
+                        }
+                        queryFinalized5 = sQLiteCursor;
                     }
-                } catch (Exception e) {
-                    ug4.g(e, true);
+                    z3 = false;
+                    queryFinalized5.dispose();
                 }
-                int i2 = j5Var.a;
-                ex7.f(i2).n(xv6Var, 145);
-                ex7.f(i2).n(xv6Var, 144);
-                ex7.f(i2).n(xv6Var, 146);
-                return;
-            case 1:
-                xv6Var.s.a(xv6Var.n);
-                return;
-            case 2:
-                if (!xv6Var.h) {
-                    xv6Var.b.show();
-                    return;
+                if (p99Var != null) {
+                    if (!TextUtils.isEmpty(p99Var.f)) {
+                        j7 = p99Var.f.hashCode();
+                    } else {
+                        j7 = p99Var.g;
+                    }
+                    str3 = "INNER JOIN tag_message_id t ON m.mid = t.mid";
+                    str4 = "t.tag = " + j7 + " AND";
+                } else {
+                    str3 = "";
+                    str4 = "";
                 }
-                return;
-            case 3:
-                AtomicBoolean atomicBoolean = xv6Var.x;
-                boolean z2 = xv6Var.w;
-                j5 j5Var2 = xv6Var.a;
-                ArrayList arrayList = xv6Var.c;
-                try {
-                    byte b3 = 21;
-                    try {
-                        if (Build.VERSION.SDK_INT >= 29) {
-                            int size = arrayList.size();
-                            int i3 = 0;
-                            while (i3 < size) {
-                                dc7 dc7Var = (dc7) arrayList.get(i3);
-                                if (!xv6Var.b(dc7Var)) {
-                                    String str2 = dc7Var.k.attachPath;
-                                    TLRPC.Document I0 = dc7Var.I0();
-                                    TLRPC.Document document = dc7Var.o3;
-                                    if (document != null) {
-                                        str2 = null;
-                                        I0 = document;
-                                    }
-                                    String D = pg4.D(I0);
-                                    if (str2 != null && str2.length() > 0 && !new File(str2).exists()) {
-                                        str2 = null;
-                                    }
-                                    if (TextUtils.isEmpty(str2)) {
-                                        pg4.I(j5Var2.a);
-                                        TLRPC.MessageMedia r1 = dc7.r1(dc7Var);
-                                        TLRPC.Document document2 = dc7Var.o3;
-                                        if (document2 != null) {
-                                            file6 = pg4.M(document2, null, false, true);
-                                        } else {
-                                            File P = pg4.P(dc7Var.k, false, true);
-                                            if (r1 instanceof TLRPC.TL_messageMediaDocument) {
-                                                TLRPC.TL_messageMediaDocument tL_messageMediaDocument = (TLRPC.TL_messageMediaDocument) r1;
-                                                if (!tL_messageMediaDocument.alt_documents.isEmpty()) {
-                                                    file6 = pg4.M(tL_messageMediaDocument.alt_documents.get(0), null, false, true);
-                                                }
-                                            }
-                                            file6 = P;
-                                        }
-                                        str2 = file6.toString();
-                                    }
-                                    File file7 = new File(str2);
-                                    if (!file7.exists()) {
-                                        xv6Var.r = new CountDownLatch(1);
-                                        nm.h3(new dn6(xv6Var, dc7Var, b3));
-                                        xv6Var.r.await();
-                                    }
-                                    if (!xv6Var.f) {
-                                        if (!file7.exists()) {
-                                            pg4.I(j5Var2.a);
-                                            file7 = pg4.M(dc7Var.k, null, true, true);
-                                            StringBuilder sb = new StringBuilder();
-                                            sb.append("saving file: correcting path from ");
-                                            sb.append(str2);
-                                            sb.append(" to ");
-                                            if (file7 == null) {
-                                                absolutePath = null;
-                                            } else {
-                                                absolutePath = file7.getAbsolutePath();
-                                            }
-                                            sb.append(absolutePath);
-                                            ug4.b(sb.toString());
-                                        }
-                                        if (file7 != null && file7.exists()) {
-                                            if (dc7Var.u4() && dc7Var.p2() != null) {
-                                                file4 = sx9.a(dc7Var, file7, atomicBoolean, new hu4(xv6Var, xv6Var.e, (byte) 1));
-                                            } else {
-                                                file4 = null;
-                                            }
-                                            if (!xv6Var.f) {
-                                                if (z2) {
-                                                    i = 3;
-                                                } else {
-                                                    i = 2;
-                                                }
-                                                if (file4 != null) {
-                                                    file5 = file4;
-                                                } else {
-                                                    file5 = file7;
-                                                }
-                                                if (D == null) {
-                                                    D = file7.getName();
-                                                }
-                                                MediaController.c0(i, file5, D);
-                                                if (file4 != null) {
-                                                    file4.delete();
-                                                }
-                                                xv6Var.n++;
-                                            }
-                                        }
-                                    }
-                                }
-                                i3++;
-                                b3 = 21;
+                z2 = z3;
+                p99Var2 = p99Var;
+                if (i13 != 0) {
+                    int i27 = (j4 > 0L ? 1 : (j4 == 0L ? 0 : -1));
+                    String str7 = str4;
+                    if (i27 != 0) {
+                        Locale locale3 = Locale.US;
+                        StringBuilder sb2 = new StringBuilder("SELECT start, end FROM media_holes_topics WHERE uid = ");
+                        sb2.append(j8);
+                        sb2.append(" AND topic_id = ");
+                        sb2.append(j4);
+                        sb2.append(str2);
+                        sb2.append(i10);
+                        sb2.append(" AND start <= ");
+                        i19 = i13;
+                        sb2.append(i19);
+                        sb2.append(" ORDER BY end DESC LIMIT 1");
+                        queryFinalized4 = sQLiteDatabase.queryFinalized(sb2.toString(), new Object[0]);
+                        i20 = 0;
+                    } else {
+                        i19 = i13;
+                        Locale locale4 = Locale.US;
+                        i20 = 0;
+                        queryFinalized4 = sQLiteDatabase.queryFinalized("SELECT start, end FROM media_holes_v2 WHERE uid = " + j8 + str2 + i10 + " AND start <= " + i19 + " ORDER BY end DESC LIMIT 1", new Object[0]);
+                    }
+                    if (queryFinalized4.next()) {
+                        queryFinalized4.intValue(i20);
+                        i21 = queryFinalized4.intValue(1);
+                    } else {
+                        i21 = 0;
+                    }
+                    queryFinalized4.dispose();
+                    if (i27 != 0) {
+                        if (i21 > 1) {
+                            queryFinalized = sQLiteDatabase.queryFinalized("SELECT m.data, m.mid FROM media_topics m " + str3 + " WHERE " + str7 + " m.uid = " + j8 + str + j4 + " AND +m.mid > 0 AND +m.mid < " + i19 + " AND +m.mid >= " + i21 + " AND m.type = " + i10 + " ORDER BY m.date DESC, m.mid DESC LIMIT " + i7, new Object[0]);
+                            z2 = false;
+                            sQLiteDatabase2 = sQLiteDatabase;
+                        } else {
+                            sQLiteDatabase = sQLiteDatabase;
+                            queryFinalized = sQLiteDatabase.queryFinalized("SELECT m.data, m.mid FROM media_topics m " + str3 + " WHERE " + str7 + " m.uid = " + j8 + str + j4 + " AND +m.mid > 0 AND +m.mid < " + i19 + " AND m.type = " + i10 + " ORDER BY m.date DESC, m.mid DESC LIMIT " + i7, new Object[0]);
+                            sQLiteDatabase2 = sQLiteDatabase;
+                        }
+                    } else if (i21 > 1) {
+                        sQLiteDatabase = sQLiteDatabase;
+                        queryFinalized = sQLiteDatabase.queryFinalized("SELECT m.data, m.mid FROM media_v4 m " + str3 + " WHERE " + str7 + " m.uid = " + j8 + " AND +m.mid > 0 AND +m.mid < " + i19 + " AND +m.mid >= " + i21 + " AND m.type = " + i10 + " ORDER BY m.date DESC, m.mid DESC LIMIT " + i7, new Object[0]);
+                        z2 = false;
+                        sQLiteDatabase2 = sQLiteDatabase;
+                    } else {
+                        sQLiteDatabase = sQLiteDatabase;
+                        queryFinalized = sQLiteDatabase.queryFinalized("SELECT m.data, m.mid FROM media_v4 m " + str3 + " WHERE " + str7 + " m.uid = " + j8 + " AND +m.mid > 0 AND +m.mid < " + i19 + " AND m.type = " + i10 + " ORDER BY m.date DESC, m.mid DESC LIMIT " + i7, new Object[0]);
+                        sQLiteDatabase2 = sQLiteDatabase;
+                    }
+                } else {
+                    String str8 = str4;
+                    if (i9 != 0) {
+                        int i28 = (j4 > 0L ? 1 : (j4 == 0L ? 0 : -1));
+                        if (i28 != 0) {
+                            Locale locale5 = Locale.US;
+                            StringBuilder sb3 = new StringBuilder("SELECT start, end FROM media_holes_topics WHERE uid = ");
+                            sb3.append(j8);
+                            sb3.append(" AND topic_id = ");
+                            sb3.append(j4);
+                            sb3.append(str2);
+                            sb3.append(i10);
+                            sb3.append(" AND end >= ");
+                            i16 = i9;
+                            sb3.append(i16);
+                            sb3.append(" ORDER BY end ASC LIMIT 1");
+                            queryFinalized3 = sQLiteDatabase.queryFinalized(sb3.toString(), new Object[0]);
+                            i17 = 0;
+                        } else {
+                            i16 = i9;
+                            Locale locale6 = Locale.US;
+                            i17 = 0;
+                            queryFinalized3 = sQLiteDatabase.queryFinalized("SELECT start, end FROM media_holes_v2 WHERE uid = " + j8 + str2 + i10 + " AND end >= " + i16 + " ORDER BY end ASC LIMIT 1", new Object[0]);
+                        }
+                        if (queryFinalized3.next()) {
+                            i18 = queryFinalized3.intValue(i17);
+                            queryFinalized3.intValue(1);
+                        } else {
+                            i18 = 0;
+                        }
+                        queryFinalized3.dispose();
+                        if (i28 != 0) {
+                            if (i18 > 1) {
+                                queryFinalized = sQLiteDatabase.queryFinalized("SELECT m.data, m.mid FROM media_topics m " + str3 + " WHERE " + str8 + " m.uid = " + j8 + str + j4 + " AND +m.mid > 0 AND +m.mid >= " + i16 + " AND +m.mid <= " + i18 + " AND m.type = " + i10 + " ORDER BY m.date ASC, m.mid ASC LIMIT " + i7, new Object[0]);
+                                sQLiteDatabase2 = sQLiteDatabase;
+                                i9 = i16;
+                                z4 = true;
+                                z = z4;
+                                i11 = i9;
+                            } else {
+                                sQLiteDatabase2 = sQLiteDatabase;
+                                queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid FROM media_topics m " + str3 + " WHERE " + str8 + " m.uid = " + j8 + str + j4 + " AND +m.mid > 0 AND +m.mid >= " + i16 + " AND m.type = " + i10 + " ORDER BY m.date ASC, m.mid ASC LIMIT " + i7, new Object[0]);
+                                z2 = true;
+                                i9 = i16;
+                                z4 = true;
+                                z = z4;
+                                i11 = i9;
                             }
                         } else {
-                            if (z2) {
-                                externalStoragePublicDirectory = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC);
+                            int i29 = i18;
+                            if (i29 > 1) {
+                                sQLiteDatabase2 = sQLiteDatabase;
+                                queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid FROM media_v4 m " + str3 + " WHERE " + str8 + " m.uid = " + j8 + " AND +m.mid > 0 AND +m.mid >= " + i16 + " AND +m.mid <= " + i29 + " AND m.type = " + i10 + " ORDER BY m.date ASC, m.mid ASC LIMIT " + i7, new Object[0]);
+                                i9 = i16;
+                                z4 = true;
+                                z = z4;
+                                i11 = i9;
                             } else {
-                                externalStoragePublicDirectory = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
-                            }
-                            externalStoragePublicDirectory.mkdir();
-                            int size2 = arrayList.size();
-                            int i4 = 0;
-                            while (true) {
-                                if (i4 < size2) {
-                                    dc7 dc7Var2 = (dc7) arrayList.get(i4);
-                                    if (!xv6Var.b(dc7Var2)) {
-                                        TLRPC.Document I02 = dc7Var2.I0();
-                                        TLRPC.Document document3 = dc7Var2.o3;
-                                        if (document3 != null) {
-                                            I02 = document3;
-                                        }
-                                        String D2 = pg4.D(I02);
-                                        File file8 = new File(externalStoragePublicDirectory, D2);
-                                        if (file8.exists()) {
-                                            int lastIndexOf = D2.lastIndexOf(46);
-                                            for (int i5 = 0; i5 < 10; i5++) {
-                                                if (lastIndexOf != -1) {
-                                                    str = D2.substring(0, lastIndexOf) + "(" + (i5 + 1) + ")" + D2.substring(lastIndexOf);
-                                                } else {
-                                                    str = D2 + "(" + (i5 + 1) + ")";
-                                                }
-                                                file8 = new File(externalStoragePublicDirectory, str);
-                                                if (file8.exists()) {
-                                                }
-                                            }
-                                        }
-                                        if (!file8.exists()) {
-                                            file8.createNewFile();
-                                        }
-                                        String str3 = dc7Var2.k.attachPath;
-                                        if (dc7Var2.o3 != null) {
-                                            str3 = null;
-                                        }
-                                        if (str3 != null && str3.length() > 0 && !new File(str3).exists()) {
-                                            str3 = null;
-                                        }
-                                        if (dc7Var2.o3 != null) {
-                                            pg4.I(j5Var2.a);
-                                            file = null;
-                                            file2 = pg4.M(dc7Var2.o3, null, false, true);
-                                        } else {
-                                            file = null;
-                                            if (str3 == null || str3.length() == 0) {
-                                                pg4.I(j5Var2.a);
-                                                str3 = pg4.P(dc7Var2.k, false, true).toString();
-                                            }
-                                            file2 = new File(str3);
-                                        }
-                                        if (!file2.exists()) {
-                                            xv6Var.r = new CountDownLatch(1);
-                                            nm.h3(new dn6(xv6Var, dc7Var2, (byte) 21));
-                                            xv6Var.r.await();
-                                        }
-                                        if (file2.exists()) {
-                                            if (dc7Var2.u4() && dc7Var2.p2() != null) {
-                                                file3 = sx9.a(dc7Var2, file2, atomicBoolean, new hu4(xv6Var, xv6Var.e, (byte) 1));
-                                            } else {
-                                                file3 = file;
-                                            }
-                                            if (xv6Var.f) {
-                                                file8.delete();
-                                            } else {
-                                                if (file3 != null) {
-                                                    file2 = file3;
-                                                }
-                                                xv6Var.a(file2, file8, dc7Var2.y1());
-                                                if (file3 != null) {
-                                                    file3.delete();
-                                                }
-                                                xv6Var.n++;
-                                            }
-                                        } else {
-                                            continue;
-                                        }
-                                    }
-                                    i4++;
-                                }
+                                sQLiteDatabase2 = sQLiteDatabase;
+                                queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid FROM media_v4 m " + str3 + " WHERE " + str8 + " m.uid = " + j8 + " AND +m.mid > 0 AND +m.mid >= " + i16 + " AND m.type = " + i10 + " ORDER BY m.date ASC, m.mid ASC LIMIT " + i7, new Object[0]);
+                                z2 = true;
+                                i9 = i16;
+                                z4 = true;
+                                z = z4;
+                                i11 = i9;
                             }
                         }
-                        if (xv6Var.d.isEmpty()) {
-                            nm.h3(new wv6(xv6Var, (byte) 0));
-                            return;
+                    } else {
+                        sQLiteDatabase2 = sQLiteDatabase;
+                        String str9 = str;
+                        int i30 = (j4 > 0L ? 1 : (j4 == 0L ? 0 : -1));
+                        if (i30 == 0) {
+                            str5 = " AND m.type = ";
+                            str6 = str9;
+                            Locale locale7 = Locale.US;
+                            i14 = 0;
+                            queryFinalized2 = sQLiteDatabase2.queryFinalized("SELECT max(end) FROM media_holes_v2 WHERE uid = " + j8 + str2 + i10, new Object[0]);
+                        } else {
+                            Locale locale8 = Locale.US;
+                            str5 = " AND m.type = ";
+                            str6 = str9;
+                            queryFinalized2 = sQLiteDatabase2.queryFinalized("SELECT max(end) FROM media_holes_topics WHERE uid = " + j8 + " AND topic_id = " + j4 + str2 + i10, new Object[0]);
+                            i14 = 0;
                         }
-                        return;
-                    } catch (Exception e2) {
-                        e = e2;
-                        z = true;
-                        ug4.g(e, z);
-                        return;
+                        if (queryFinalized2.next()) {
+                            i15 = queryFinalized2.intValue(i14);
+                        } else {
+                            i15 = 0;
+                        }
+                        queryFinalized2.dispose();
+                        if (i30 != 0) {
+                            if (i15 > 1) {
+                                queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid FROM media_topics m " + str3 + " WHERE " + str8 + " m.uid = " + j8 + str6 + j4 + " AND +m.mid >= " + i15 + str5 + i10 + " ORDER BY m.date DESC, m.mid DESC LIMIT " + i7, new Object[0]);
+                            } else {
+                                sQLiteDatabase2 = sQLiteDatabase2;
+                                queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid FROM media_topics m " + str3 + " WHERE " + str8 + " m.uid = " + j8 + str6 + j4 + " AND +m.mid > 0 AND m.type = " + i10 + " ORDER BY m.date DESC, m.mid DESC LIMIT " + i7, new Object[0]);
+                            }
+                        } else {
+                            String str10 = str5;
+                            if (i15 > 1) {
+                                queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid FROM media_v4 m " + str3 + " WHERE " + str8 + " m.uid = " + j8 + " AND +m.mid >= " + i15 + str10 + i10 + " ORDER BY m.date DESC, m.mid DESC LIMIT " + i7, new Object[0]);
+                            } else {
+                                queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid FROM media_v4 m " + str3 + " WHERE " + str8 + " m.uid = " + j8 + " AND +m.mid > 0 AND m.type = " + i10 + " ORDER BY m.date DESC, m.mid DESC LIMIT " + i7, new Object[0]);
+                            }
+                        }
                     }
-                } catch (Exception e3) {
-                    e = e3;
-                    z = true;
                 }
-                break;
-            default:
+                z4 = false;
+                z = z4;
+                i11 = i9;
+            } else {
+                sQLiteDatabase2 = sQLiteDatabase;
+                p99Var2 = p99Var;
+                if (j4 != 0) {
+                    if (i8 != 0) {
+                        Locale locale9 = Locale.US;
+                        queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid, r.random_id FROM media_topics as m LEFT JOIN randoms_v2 as r ON r.mid = m.mid WHERE m.uid = " + j8 + " AND m.topic_id = " + j4 + " AND m.mid > " + i8 + " AND type = " + i10 + " ORDER BY m.mid ASC LIMIT " + i7, new Object[0]);
+                        i11 = i9;
+                    } else {
+                        if (i9 != 0) {
+                            Locale locale10 = Locale.US;
+                            StringBuilder sb4 = new StringBuilder("SELECT m.data, m.mid, r.random_id FROM media_topics as m LEFT JOIN randoms_v2 as r ON r.mid = m.mid WHERE m.uid = ");
+                            sb4.append(j8);
+                            sb4.append(" AND m.topic_id = ");
+                            sb4.append(j4);
+                            sb4.append(" AND m.mid < ");
+                            i12 = i9;
+                            sb4.append(i12);
+                            sb4.append(" AND type = ");
+                            sb4.append(i10);
+                            sb4.append(" ORDER BY m.mid DESC LIMIT ");
+                            sb4.append(i7);
+                            queryFinalized = sQLiteDatabase2.queryFinalized(sb4.toString(), new Object[0]);
+                        } else {
+                            i12 = i9;
+                            Locale locale11 = Locale.US;
+                            queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid, r.random_id FROM media_topics as m LEFT JOIN randoms_v2 as r ON r.mid = m.mid WHERE m.uid = " + j8 + " AND m.topic_id = " + j4 + " AND type = " + i10 + " ORDER BY m.mid ASC LIMIT " + i7, new Object[0]);
+                        }
+                        i11 = i12;
+                    }
+                } else {
+                    i11 = i9;
+                    if (i8 != 0) {
+                        Locale locale12 = Locale.US;
+                        queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid, r.random_id FROM media_v4 as m LEFT JOIN randoms_v2 as r ON r.mid = m.mid WHERE m.uid = " + j8 + " AND m.mid > " + i8 + " AND type = " + i10 + " ORDER BY m.mid ASC LIMIT " + i7, new Object[0]);
+                    } else if (i11 != 0) {
+                        Locale locale13 = Locale.US;
+                        queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid, r.random_id FROM media_v4 as m LEFT JOIN randoms_v2 as r ON r.mid = m.mid WHERE m.uid = " + j8 + " AND m.mid < " + i11 + " AND type = " + i10 + " ORDER BY m.mid DESC LIMIT " + i7, new Object[0]);
+                    } else {
+                        Locale locale14 = Locale.US;
+                        queryFinalized = sQLiteDatabase2.queryFinalized("SELECT m.data, m.mid, r.random_id FROM media_v4 as m LEFT JOIN randoms_v2 as r ON r.mid = m.mid WHERE m.uid = " + j8 + " AND type = " + i10 + " ORDER BY m.mid ASC LIMIT " + i7, new Object[0]);
+                    }
+                }
+                z = false;
+                z2 = true;
+            }
+            if (p99Var2 != null) {
+                hashSet = new HashSet();
+            } else {
+                hashSet = null;
+            }
+            while (queryFinalized.next()) {
                 try {
-                    xv6Var.b.dismiss();
-                    return;
-                } catch (Exception e4) {
-                    ug4.g(e4, true);
-                    return;
+                    NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
+                    if (byteBufferValue != null) {
+                        fac TLdeserialize = fac.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                        j6 = j3;
+                        kvd.b(TLdeserialize, byteBufferValue, j6);
+                        byteBufferValue.reuse();
+                        TLdeserialize.id = queryFinalized.intValue(1);
+                        TLdeserialize.dialog_id = j8;
+                        if (nth.B(j8)) {
+                            TLdeserialize.random_id = queryFinalized.longValue(2);
+                        }
+                        long j9 = TLdeserialize.grouped_id;
+                        if (j9 != 0 && hashSet != null) {
+                            hashSet.add(Long.valueOf(j9));
+                        }
+                        rndVar3 = rndVar2;
+                        try {
+                            ArrayList<fac> arrayList7 = rndVar3.messages;
+                            if (z) {
+                                arrayList7.add(0, TLdeserialize);
+                            } else {
+                                arrayList7.add(TLdeserialize);
+                            }
+                            arrayList4 = arrayList;
+                            arrayList5 = arrayList2;
+                            wi7.d(TLdeserialize, arrayList5, arrayList4, null);
+                        } catch (Exception e4) {
+                            e = e4;
+                            wv6Var = this;
+                            rndVar = rndVar3;
+                            cw6Var = cw6Var2;
+                            i25 = i25;
+                            try {
+                                rndVar.messages.clear();
+                                rndVar.chats.clear();
+                                rndVar.users.clear();
+                                qe4.f(e);
+                                pm.h3(new t85(wv6Var, wv6Var, i25, (byte) 10));
+                                int i31 = wv6Var.n;
+                                int i32 = wv6Var.s;
+                                j2 = wv6Var.b;
+                                byte b3 = wv6Var.a;
+                                int i33 = wv6Var.h;
+                                int i34 = wv6Var.c;
+                                int i35 = wv6Var.e;
+                                long j10 = wv6Var.d;
+                                i2 = i31;
+                                i3 = wv6Var.r ? 1 : 0;
+                                i = i32;
+                                b = b3;
+                                i6 = i33;
+                                i5 = i34;
+                                i4 = i35;
+                                j = j10;
+                                cw6Var.x1(rndVar, j2, b, i6, i5, i4, j, i3, i2, z5, i);
+                            } catch (Throwable th3) {
+                                th = th3;
+                                pm.h3(new t85(wv6Var, wv6Var, i25, (byte) 10));
+                                cw6Var.x1(rndVar, wv6Var.b, wv6Var.a, wv6Var.h, wv6Var.c, wv6Var.e, wv6Var.d, wv6Var.r ? 1 : 0, wv6Var.n, false, wv6Var.s);
+                                throw th;
+                            }
+                        } catch (Throwable th4) {
+                            th = th4;
+                            wv6Var = this;
+                            rndVar = rndVar3;
+                            cw6Var = cw6Var2;
+                            i25 = i25;
+                            pm.h3(new t85(wv6Var, wv6Var, i25, (byte) 10));
+                            cw6Var.x1(rndVar, wv6Var.b, wv6Var.a, wv6Var.h, wv6Var.c, wv6Var.e, wv6Var.d, wv6Var.r ? 1 : 0, wv6Var.n, false, wv6Var.s);
+                            throw th;
+                        }
+                    } else {
+                        arrayList4 = arrayList;
+                        arrayList5 = arrayList2;
+                        rndVar3 = rndVar2;
+                        j6 = j3;
+                    }
+                    rndVar2 = rndVar3;
+                    j3 = j6;
+                    arrayList2 = arrayList5;
+                    arrayList = arrayList4;
+                } catch (Exception e5) {
+                    e = e5;
+                    rndVar3 = rndVar2;
+                    wv6Var = this;
+                    rndVar = rndVar3;
+                    cw6Var = cw6Var2;
+                    i25 = i25;
+                    rndVar.messages.clear();
+                    rndVar.chats.clear();
+                    rndVar.users.clear();
+                    qe4.f(e);
+                    pm.h3(new t85(wv6Var, wv6Var, i25, (byte) 10));
+                    int i312 = wv6Var.n;
+                    int i322 = wv6Var.s;
+                    j2 = wv6Var.b;
+                    byte b32 = wv6Var.a;
+                    int i332 = wv6Var.h;
+                    int i342 = wv6Var.c;
+                    int i352 = wv6Var.e;
+                    long j102 = wv6Var.d;
+                    i2 = i312;
+                    i3 = wv6Var.r ? 1 : 0;
+                    i = i322;
+                    b = b32;
+                    i6 = i332;
+                    i5 = i342;
+                    i4 = i352;
+                    j = j102;
+                    cw6Var.x1(rndVar, j2, b, i6, i5, i4, j, i3, i2, z5, i);
+                } catch (Throwable th5) {
+                    th = th5;
+                    rndVar3 = rndVar2;
+                    wv6Var = this;
+                    rndVar = rndVar3;
+                    cw6Var = cw6Var2;
+                    i25 = i25;
+                    pm.h3(new t85(wv6Var, wv6Var, i25, (byte) 10));
+                    cw6Var.x1(rndVar, wv6Var.b, wv6Var.a, wv6Var.h, wv6Var.c, wv6Var.e, wv6Var.d, wv6Var.r ? 1 : 0, wv6Var.n, false, wv6Var.s);
+                    throw th;
                 }
+            }
+            ArrayList arrayList8 = arrayList;
+            ArrayList arrayList9 = arrayList2;
+            rndVar3 = rndVar2;
+            long j11 = j3;
+            queryFinalized.dispose();
+            if (p99Var2 != null && !hashSet.isEmpty()) {
+                Iterator it = hashSet.iterator();
+                while (it.hasNext()) {
+                    Long l = (Long) it.next();
+                    long longValue = l.longValue();
+                    int i36 = 0;
+                    while (true) {
+                        if (i36 < rndVar3.messages.size()) {
+                            j5 = j8;
+                            if (rndVar3.messages.get(i36).grouped_id == longValue) {
+                                break;
+                            }
+                            i36++;
+                            j8 = j5;
+                        } else {
+                            j5 = j8;
+                            i36 = -1;
+                            break;
+                        }
+                    }
+                    if (i36 < 0) {
+                        j8 = j5;
+                    } else {
+                        SQLiteCursor queryFinalized7 = sQLiteDatabase2.queryFinalized("SELECT data, mid FROM messages_v2 WHERE uid = ? AND group_id = ? ORDER BY mid DESC", Long.valueOf(j5), l);
+                        ArrayList arrayList10 = new ArrayList();
+                        while (queryFinalized7.next()) {
+                            int intValue2 = queryFinalized7.intValue(1);
+                            NativeByteBuffer byteBufferValue2 = queryFinalized7.byteBufferValue(0);
+                            if (byteBufferValue2 != null) {
+                                Iterator it2 = it;
+                                fac TLdeserialize2 = fac.TLdeserialize(byteBufferValue2, byteBufferValue2.readInt32(false), false);
+                                kvd.b(TLdeserialize2, byteBufferValue2, j11);
+                                byteBufferValue2.reuse();
+                                TLdeserialize2.id = intValue2;
+                                long j12 = j5;
+                                TLdeserialize2.dialog_id = j12;
+                                arrayList10.add(TLdeserialize2);
+                                wi7.d(TLdeserialize2, arrayList9, arrayList8, null);
+                                j5 = j12;
+                                it = it2;
+                            }
+                        }
+                        Iterator it3 = it;
+                        long j13 = j5;
+                        if (z) {
+                            Collections.reverse(arrayList10);
+                        }
+                        rndVar3.messages.remove(i36);
+                        rndVar3.messages.addAll(i36, arrayList10);
+                        queryFinalized7.dispose();
+                        j8 = j13;
+                        it = it3;
+                    }
+                }
+            }
+            if (!arrayList9.isEmpty()) {
+                cw6Var2.getMessagesStorage().n0(arrayList9, rndVar3.users);
+            }
+            if (!arrayList8.isEmpty()) {
+                cw6Var2.getMessagesStorage().T(TextUtils.join(",", arrayList8), rndVar3.chats);
+            }
+            if (rndVar3.messages.size() > b2 && i11 == 0) {
+                rndVar3.messages.remove(arrayList3.size() - 1);
+            } else if (i11 != 0) {
+                z5 = false;
+            } else {
+                z5 = z2;
+            }
+            pm.h3(new t85(this, this, i25, (byte) 10));
+            int i37 = this.n;
+            int i38 = this.s;
+            j2 = this.b;
+            byte b4 = this.a;
+            int i39 = this.h;
+            int i40 = this.c;
+            int i41 = this.e;
+            long j14 = this.d;
+            i2 = i37;
+            i3 = this.r ? 1 : 0;
+            i = i38;
+            i6 = i39;
+            i5 = i40;
+            rndVar = rndVar3;
+            i4 = i41;
+            j = j14;
+            cw6Var = cw6Var2;
+            b = b4;
+        } catch (Exception e6) {
+            e = e6;
+            wv6Var = this;
+            cw6Var = cw6Var2;
+            i25 = i25;
+            rndVar = rndVar2;
+            rndVar.messages.clear();
+            rndVar.chats.clear();
+            rndVar.users.clear();
+            qe4.f(e);
+            pm.h3(new t85(wv6Var, wv6Var, i25, (byte) 10));
+            int i3122 = wv6Var.n;
+            int i3222 = wv6Var.s;
+            j2 = wv6Var.b;
+            byte b322 = wv6Var.a;
+            int i3322 = wv6Var.h;
+            int i3422 = wv6Var.c;
+            int i3522 = wv6Var.e;
+            long j1022 = wv6Var.d;
+            i2 = i3122;
+            i3 = wv6Var.r ? 1 : 0;
+            i = i3222;
+            b = b322;
+            i6 = i3322;
+            i5 = i3422;
+            i4 = i3522;
+            j = j1022;
+            cw6Var.x1(rndVar, j2, b, i6, i5, i4, j, i3, i2, z5, i);
+        } catch (Throwable th6) {
+            th = th6;
+            wv6Var = this;
+            cw6Var = cw6Var2;
+            i25 = i25;
+            rndVar = rndVar2;
+            pm.h3(new t85(wv6Var, wv6Var, i25, (byte) 10));
+            cw6Var.x1(rndVar, wv6Var.b, wv6Var.a, wv6Var.h, wv6Var.c, wv6Var.e, wv6Var.d, wv6Var.r ? 1 : 0, wv6Var.n, false, wv6Var.s);
+            throw th;
         }
+        cw6Var.x1(rndVar, j2, b, i6, i5, i4, j, i3, i2, z5, i);
     }
 }

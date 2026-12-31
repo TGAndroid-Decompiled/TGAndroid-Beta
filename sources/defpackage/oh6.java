@@ -1,4 +1,3 @@
 package defpackage;
-public interface oh6 {
-    void c();
+public final class oh6 extends m23 {
 }

@@ -1,19 +1,34 @@
 package defpackage;
-
-import java.util.Comparator;
-public final class lw2 implements Comparator {
+public final class lw2 implements Runnable {
     public final byte a;
-    public final mk7 b;
-    public final int c;
+    public final zw2 b;
 
-    public lw2(mk7 mk7Var, int i, byte b) {
+    public lw2(zw2 zw2Var, byte b) {
         this.a = b;
-        this.b = mk7Var;
-        this.c = i;
+        this.b = zw2Var;
     }
 
     @Override
-    public final int compare(java.lang.Object r10, java.lang.Object r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lw2.compare(java.lang.Object, java.lang.Object):int");
+    public final void run() {
+        byte b = this.a;
+        zw2 zw2Var = this.b;
+        switch (b) {
+            case 0:
+                zw2Var.c0 = null;
+                return;
+            case 1:
+                zw2Var.A.e0(null);
+                t38 t38Var = zw2Var.C;
+                if (t38Var != null) {
+                    t38Var.a();
+                    zw2Var.z.removeView(zw2Var.C);
+                    zw2Var.C = null;
+                    return;
+                }
+                return;
+            default:
+                zw2Var.Q.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(420L).setInterpolator(t43.h).start();
+                return;
+        }
     }
 }

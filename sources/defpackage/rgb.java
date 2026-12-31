@@ -1,107 +1,72 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.media.AudioManager;
-import android.os.Build;
-import android.view.KeyEvent;
-import android.view.View;
-public final class rgb extends View {
-    public Paint a;
-    public boolean b;
-    public oca c;
-    public sn d;
-    public sn e;
-    public float f;
+import android.os.SystemClock;
+import j$.util.Objects;
+public final class rgb {
+    public final int a;
+    public Object b;
+    public int c;
+    public int d;
+    public boolean e;
+    public long f;
+    public final nb0 g;
 
-    public final void a(boolean z) {
-        oca ocaVar = this.c;
-        AudioManager audioManager = (AudioManager) getContext().getSystemService("audio");
-        int streamMaxVolume = audioManager.getStreamMaxVolume(3);
-        int streamVolume = audioManager.getStreamVolume(3);
-        float f = streamMaxVolume;
-        int max = (int) Math.max(1.0f, f / 15.0f);
-        if (z) {
-            int i = streamVolume + max;
-            if (i <= streamMaxVolume) {
-                streamMaxVolume = i;
+    public rgb(nb0 nb0Var, int i) {
+        this.g = nb0Var;
+        this.a = i;
+    }
+
+    public final void a() {
+        Object l;
+        long j;
+        nb0 nb0Var = this.g;
+        wye wyeVar = (wye) nb0Var.e;
+        zjb zjbVar = (zjb) nb0Var.f;
+        e84 e84Var = (e84) nb0Var.a;
+        zye y0 = e84Var.y0();
+        if (y0.p()) {
+            l = null;
+        } else {
+            l = y0.l(e84Var.A());
+        }
+        int k0 = e84Var.k0();
+        int L = e84Var.L();
+        long k = e84Var.k();
+        if (l != null && k0 == -1) {
+            y0.g(l, wyeVar);
+            k -= pjf.n0(wyeVar.e);
+            j = pjf.n0(wyeVar.d);
+        } else if (k0 != -1) {
+            j = e84Var.getDuration();
+        } else {
+            j = -9223372036854775807L;
+        }
+        boolean g = e84Var.g();
+        if (g && j != -9223372036854775807L && k >= j) {
+            ((xjb) nb0Var.d).getClass();
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            boolean z = this.e;
+            int i = this.a;
+            if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d) {
+                if (elapsedRealtime - this.f >= i) {
+                    ((y74) nb0Var.c).a.w1(new n74(2, new tgb(3, i), 1003));
+                    return;
+                }
+                return;
             }
-        } else {
-            streamMaxVolume = streamVolume - max;
-            if (streamMaxVolume < 0) {
-                streamMaxVolume = 0;
-            }
+            this.e = true;
+            this.f = elapsedRealtime;
+            this.b = l;
+            this.c = k0;
+            this.d = L;
+            zjbVar.i(3);
+            zjbVar.k(3, i);
+            return;
         }
-        audioManager.setStreamVolume(3, streamMaxVolume, 0);
-        float f2 = streamMaxVolume / f;
-        this.f = f2;
-        if (!this.b) {
-            this.e.f(true, f2);
+        zjbVar.i(3);
+        if (g && j != -9223372036854775807L) {
+            zjbVar.k(3, (int) Math.ceil(((float) (j - k)) / e84Var.j().a));
         }
-        invalidate();
-        this.b = true;
-        nm.r(ocaVar);
-        nm.i3(ocaVar, 2000L);
-    }
-
-    public final void b() {
-        int i;
-        oca ocaVar = this.c;
-        AudioManager audioManager = (AudioManager) getContext().getSystemService("audio");
-        int streamMaxVolume = audioManager.getStreamMaxVolume(3);
-        if (Build.VERSION.SDK_INT >= 28) {
-            i = audioManager.getStreamMinVolume(3);
-        } else {
-            i = 0;
-        }
-        int streamVolume = audioManager.getStreamVolume(3);
-        if (streamVolume <= i) {
-            a(true);
-        } else if (!this.b) {
-            float f = streamVolume / streamMaxVolume;
-            this.f = f;
-            this.e.f(true, f);
-            this.b = true;
-            invalidate();
-            nm.r(ocaVar);
-            nm.i3(ocaVar, 2000L);
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        Paint paint = this.a;
-        super.onDraw(canvas);
-        sn snVar = this.e;
-        snVar.f(false, this.f);
-        sn snVar2 = this.d;
-        if (this.b) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        snVar2.f(false, f);
-        if (snVar2.c != 0.0f) {
-            float measuredHeight = getMeasuredHeight() / 2.0f;
-            paint.setAlpha((int) (snVar2.c * 255.0f));
-            RectF rectF = nm.P;
-            rectF.set(0.0f, 0.0f, getMeasuredWidth() * snVar.c, getMeasuredHeight());
-            canvas.drawRoundRect(rectF, measuredHeight, measuredHeight, paint);
-        }
-    }
-
-    @Override
-    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
-        if (keyEvent.getAction() == 0 && i == 24) {
-            a(true);
-            return true;
-        } else if (keyEvent.getAction() == 0 && i == 25) {
-            a(false);
-            return true;
-        } else {
-            return super.onKeyDown(i, keyEvent);
-        }
+        this.e = false;
     }
 }

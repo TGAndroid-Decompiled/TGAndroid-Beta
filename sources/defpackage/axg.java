@@ -1,17 +1,19 @@
 package defpackage;
-public final class axg implements s08 {
-    public static final axg a = new Object();
 
-    static {
-        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)), 4)), 5)));
+import java.util.concurrent.Executor;
+public final class axg {
+    public static final axg d = new axg();
+    public final Runnable a;
+    public final Executor b;
+    public axg c;
+
+    public axg() {
+        this.a = null;
+        this.b = null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public axg(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
     }
 }

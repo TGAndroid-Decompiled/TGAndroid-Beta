@@ -1,38 +1,36 @@
 package defpackage;
-public enum tte extends wue {
-    public tte() {
-        super("CommentStart", 44);
+
+import android.text.TextUtils;
+public final class tte implements Runnable {
+    public final byte a;
+    public final ute b;
+
+    public tte(ute uteVar, byte b) {
+        this.a = b;
+        this.b = uteVar;
     }
 
     @Override
-    public final void c(gse gseVar, yl1 yl1Var) {
-        wre wreVar = gseVar.n;
-        char d = yl1Var.d();
-        vte vteVar = wue.n0;
-        if (d != 0) {
-            if (d != '-') {
-                rse rseVar = wue.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        wreVar.e.append(d);
-                        gseVar.c = vteVar;
+    public final void run() {
+        byte b = this.a;
+        ute uteVar = this.b;
+        switch (b) {
+            case 0:
+                uteVar.k0();
+                return;
+            default:
+                for (fcf fcfVar : uteVar.f) {
+                    fcfVar.e();
+                }
+                za zaVar = uteVar.a;
+                if (zaVar != null && zaVar.j3 != null) {
+                    if (uteVar.r != cf6.c() || !TextUtils.equals(uteVar.s, ute.m0())) {
+                        uteVar.a.j3.O(true);
                         return;
                     }
-                    gseVar.l(this);
-                    gseVar.i();
-                    gseVar.c = rseVar;
                     return;
                 }
-                gseVar.m(this);
-                gseVar.i();
-                gseVar.c = rseVar;
                 return;
-            }
-            gseVar.c = wue.m0;
-            return;
         }
-        gseVar.m(this);
-        wreVar.e.append((char) 65533);
-        gseVar.c = vteVar;
     }
 }

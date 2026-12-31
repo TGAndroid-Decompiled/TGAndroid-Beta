@@ -2,23 +2,24 @@ package defpackage;
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public abstract class d6d extends TLObject {
-    public long hash;
-    public ArrayList<TLRPC.EmojiStatus> statuses = new ArrayList<>();
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
+public final class d6d extends a2d {
+    public ArrayList<pqc> quick_replies;
 
-    public static d6d a(InputSerializedData inputSerializedData, int i, boolean z) {
-        d6d d6dVar;
-        if (i != -1866176559) {
-            if (i != -796072379) {
-                d6dVar = null;
-            } else {
-                d6dVar = new d6d();
-            }
-        } else {
-            d6dVar = new d6d();
-        }
-        return (d6d) TLObject.TLdeserialize("account.EmojiStatuses", d6dVar, inputSerializedData, i, z);
+    @Override
+    public final String getName() {
+        return "updateQuickReplies";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.quick_replies = Vector.deserialize(inputSerializedData, new zgc((byte) 25), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-112784718);
+        Vector.serialize(outputSerializedData, this.quick_replies);
     }
 }

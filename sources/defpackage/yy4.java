@@ -1,48 +1,83 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.util.LruCache;
-public final class yy4 extends LruCache {
-    public final byte a;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
+public abstract class yy4 extends qb9 {
+    public final wue c;
+    public boolean d;
+    public e e;
+    public bqd f;
+    public String h;
+    public jy0 n;
 
-    public yy4(int i, byte b) {
-        super(i);
-        this.a = b;
+    public yy4(wue wueVar) {
+        this.c = wueVar;
     }
 
     @Override
-    public final void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
-        switch (this.a) {
-            case 0:
-                String str = (String) obj;
-                Bitmap bitmap = (Bitmap) obj2;
-                Bitmap bitmap2 = (Bitmap) obj3;
-                if (!bitmap.isRecycled() && !zy4.i0.containsKey(str)) {
-                    bitmap.recycle();
-                    return;
+    public final boolean D(rc9 rc9Var) {
+        return false;
+    }
+
+    public abstract void E();
+
+    public abstract void F(TLObject tLObject);
+
+    @Override
+    public final int d(int i) {
+        if (i != 0) {
+            if (i == 1) {
+                return 1;
+            }
+            if (i == 2) {
+                return 2;
+            }
+            if (i == 3) {
+                return 3;
+            }
+            if (i == 4) {
+                return 4;
+            }
+            return 5;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void t(defpackage.rc9 r22, int r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yy4.t(rc9, int):void");
+    }
+
+    @Override
+    public final rc9 x(ViewGroup viewGroup, int i) {
+        View y86Var;
+        Context context = viewGroup.getContext();
+        wue wueVar = this.c;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        if (i != 5) {
+                            y86Var = new wi5(context, wueVar);
+                        } else {
+                            y86Var = new View(context);
+                        }
+                    } else {
+                        y86Var = new p8(context, wueVar);
+                        y86Var.setPadding(0, 0, 0, pm.M(14.0f));
+                    }
+                } else {
+                    y86Var = new gse(context, wueVar);
                 }
-                return;
-            default:
-                super.entryRemoved(z, obj, obj2, obj3);
-                return;
+            } else {
+                y86Var = new ope(context, wueVar);
+            }
+        } else {
+            y86Var = new y86(context, wueVar);
         }
-    }
-
-    @Override
-    public final int sizeOf(Object obj, Object obj2) {
-        switch (this.a) {
-            case 1:
-                Long l = (Long) obj;
-                return ((r65) obj2).d;
-            case 2:
-                Long l2 = (Long) obj;
-                return ((Bitmap) obj2).getByteCount() / 1024;
-            case 3:
-                Long l3 = (Long) obj;
-                to8 to8Var = (to8) obj2;
-                return Math.max(1, yo8.a(to8Var.q) + yo8.a(to8Var.o) + yo8.a(to8Var.n) + yo8.a(to8Var.m) + yo8.a(to8Var.l) + yo8.a(to8Var.k) + yo8.a(to8Var.j));
-            default:
-                return super.sizeOf(obj, obj2);
-        }
+        return zo6.j(y86Var, y86Var, -1, -2);
     }
 }

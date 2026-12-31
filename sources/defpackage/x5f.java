@@ -1,16 +1,17 @@
 package defpackage;
+public final class x5f extends cy5 {
+    public final l6f W;
 
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class x5f extends i6f {
-    public final TwoStepVerificationActivity k0;
-
-    public x5f(TwoStepVerificationActivity twoStepVerificationActivity, int i, j6d j6dVar) {
-        super(i, 4, j6dVar);
-        this.k0 = twoStepVerificationActivity;
+    public x5f(l6f l6fVar, k6f k6fVar) {
+        super(k6fVar);
+        this.W = l6fVar;
     }
 
     @Override
-    public final void J0() {
-        this.k0.M = true;
+    public final boolean r() {
+        if (this.W.y > 0) {
+            return true;
+        }
+        return false;
     }
 }

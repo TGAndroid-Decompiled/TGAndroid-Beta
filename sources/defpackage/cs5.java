@@ -1,16 +1,36 @@
 package defpackage;
 
-import android.os.Build;
-public abstract class cs5 {
-    public static final rv5 a;
+import j$.util.Objects;
+public final class cs5 extends vgf {
+    public int b;
+    public Object c;
+    public final vgf d;
 
-    static {
-        rv5 t;
-        if (Build.VERSION.SDK_INT < 32) {
-            t = rv5.p(4, 12, 252, 6396, 4);
-        } else {
-            t = rv5.t(12, 252, 6396, 4, 3145980, 82172, 737532, 9126140, 33904892, 202070268, 744444, 67108860, 743676, 3152124, 88316, 81980, 205215996, 3890172);
+    public cs5(vgf vgfVar) {
+        super((byte) 0);
+        this.d = vgfVar;
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.b <= 0 && !this.d.hasNext()) {
+            return false;
         }
-        a = t;
+        return true;
+    }
+
+    @Override
+    public final Object next() {
+        int i = this.b;
+        if (i <= 0) {
+            hw7 hw7Var = (hw7) this.d.next();
+            this.c = hw7Var.a;
+            i = hw7Var.a();
+            this.b = i;
+        }
+        this.b = i - 1;
+        Object obj = this.c;
+        Objects.requireNonNull(obj);
+        return obj;
     }
 }

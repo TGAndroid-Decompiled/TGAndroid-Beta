@@ -1,114 +1,354 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.PropertyValuesHolder;
-import android.transition.TransitionValues;
-import android.transition.Visibility;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
-public final class h7 extends Visibility {
-    public final byte a;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.List;
+public final class h7 extends LinearLayout {
+    public final byte a = 2;
+    public Object b;
+    public final Object c;
 
-    public h7(byte b) {
-        this.a = b;
+    public h7(j26 j26Var, Context context) {
+        super(context);
+        this.c = j26Var;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setStrokeWidth(pm.M(2.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        setWillNotDraw(false);
+    }
+
+    public static boolean a(View view, View view2) {
+        if (view != view2) {
+            if (view.getParent() != null) {
+                if (view.getParent() instanceof View) {
+                    return a((View) view.getParent(), view2);
+                }
+                if (view.getParent() == view2 || view.getRootView() == view2) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 
     @Override
-    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
-        switch (this.a) {
-            case 0:
-                if (view instanceof q7) {
-                    AnimatorSet animatorSet = new AnimatorSet();
-                    animatorSet.playTogether(ObjectAnimator.ofFloat(view, View.ALPHA, 0.0f, 1.0f), ObjectAnimator.ofFloat(view, View.SCALE_X, 0.5f, 1.0f), ObjectAnimator.ofFloat(view, View.SCALE_Y, 0.5f, 1.0f));
-                    animatorSet.setInterpolator(i63.f);
-                    return animatorSet;
-                }
-                return ObjectAnimator.ofFloat(view, View.ALPHA, 0.0f, 1.0f);
+    public final void dispatchDraw(Canvas canvas) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
             case 1:
-                if (view instanceof q7) {
-                    AnimatorSet animatorSet2 = new AnimatorSet();
-                    animatorSet2.playTogether(ObjectAnimator.ofFloat(view, View.ALPHA, 0.0f, 1.0f), ObjectAnimator.ofFloat(view, View.SCALE_X, 0.5f, 1.0f), ObjectAnimator.ofFloat(view, View.SCALE_Y, 0.5f, 1.0f));
-                    animatorSet2.setInterpolator(i63.f);
-                    return animatorSet2;
-                }
-                return ObjectAnimator.ofFloat(view, View.ALPHA, 0.0f, 1.0f);
+                super.dispatchDraw(canvas);
+                ((ore) this.b).e(canvas, ((vv7) obj).getX() - pm.M(50.0f), getHeight() / 2.0f);
+                return;
             case 2:
-                AnimatorSet animatorSet3 = new AnimatorSet();
-                animatorSet3.playTogether(ObjectAnimator.ofFloat(view, View.ALPHA, 0.0f, 1.0f), ObjectAnimator.ofFloat(view, View.TRANSLATION_Y, nm.M(20.0f), 0.0f));
-                animatorSet3.setInterpolator(i63.f);
-                return animatorSet3;
-            case 3:
-                AnimatorSet animatorSet4 = new AnimatorSet();
-                animatorSet4.playTogether(ObjectAnimator.ofFloat(view, View.ALPHA, 0.0f, 1.0f), ObjectAnimator.ofFloat(view, View.SCALE_X, 0.5f, 1.0f), ObjectAnimator.ofFloat(view, View.SCALE_Y, 0.5f, 1.0f));
-                animatorSet4.setInterpolator(i63.f);
-                return animatorSet4;
-            case 4:
-                ObjectAnimator ofPropertyValuesHolder = ObjectAnimator.ofPropertyValuesHolder(view, PropertyValuesHolder.ofFloat(View.TRANSLATION_Y, nm.M(100.0f), 0.0f), PropertyValuesHolder.ofFloat(View.SCALE_Y, 0.0f, 1.0f), PropertyValuesHolder.ofFloat(View.SCALE_X, 0.0f, 1.0f));
-                if (view instanceof hnf) {
-                    view.setTranslationY(nm.M(100.0f));
-                    view.setScaleX(0.0f);
-                    view.setScaleY(0.0f);
-                    ofPropertyValuesHolder.setStartDelay(((hnf) view).J);
+                RectF rectF = (RectF) this.b;
+                rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+                ksf ksfVar = (ksf) obj;
+                ksfVar.d(getX(), getY());
+                canvas.drawRoundRect(rectF, pm.M(20.0f), pm.M(20.0f), ksfVar.b());
+                super.dispatchDraw(canvas);
+                return;
+            case 6:
+                canvas.save();
+                y7f y7fVar = (y7f) obj;
+                float e = ((un) this.b).e(y7fVar.y);
+                if (e > 0.0f) {
+                    if (y7fVar.c == null) {
+                        y7fVar.c = new jga(this);
+                    }
+                    canvas.translate(getWidth() / 2.0f, getHeight() / 2.0f);
+                    y7fVar.c.a(canvas, e);
+                    canvas.translate((-getWidth()) / 2.0f, (-getHeight()) / 2.0f);
                 }
-                if (view instanceof bof) {
-                    view.setTranslationY(nm.M(100.0f));
-                    view.setScaleX(0.0f);
-                    view.setScaleY(0.0f);
-                    ofPropertyValuesHolder.setStartDelay(((bof) view).f);
-                }
-                return ofPropertyValuesHolder;
+                super.dispatchDraw(canvas);
+                canvas.restore();
+                return;
             default:
-                AnimatorSet animatorSet5 = new AnimatorSet();
-                view.setAlpha(0.0f);
-                view.setScaleY(0.6f);
-                view.setScaleX(0.6f);
-                animatorSet5.playTogether(ObjectAnimator.ofFloat(view, View.ALPHA, 0.0f, 1.0f), ObjectAnimator.ofFloat(view, View.SCALE_X, 0.6f, 1.0f), ObjectAnimator.ofFloat(view, View.SCALE_Y, 0.6f, 1.0f));
-                animatorSet5.setInterpolator(i63.k);
-                return animatorSet5;
+                super.dispatchDraw(canvas);
+                return;
         }
     }
 
     @Override
-    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 3:
+                int[] iArr = (int[]) this.c;
+                boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
+                if (!dispatchTouchEvent) {
+                    getLocationOnScreen(iArr);
+                    motionEvent.offsetLocation(iArr[0], iArr[1]);
+                    if (motionEvent.getAction() == 0) {
+                        List j = pm.j();
+                        if (j != null && j.size() > 1) {
+                            for (int size = j.size() - 2; size >= 0; size--) {
+                                View view = (View) j.get(size);
+                                if (!a(this, view)) {
+                                    view.getLocationOnScreen(iArr);
+                                    motionEvent.offsetLocation(-iArr[0], -iArr[1]);
+                                    dispatchTouchEvent = view.dispatchTouchEvent(motionEvent);
+                                    if (dispatchTouchEvent) {
+                                        this.b = view;
+                                        return true;
+                                    }
+                                    motionEvent.offsetLocation(iArr[0], iArr[1]);
+                                }
+                            }
+                        }
+                    } else {
+                        View view2 = (View) this.b;
+                        if (view2 != null) {
+                            view2.getLocationOnScreen(iArr);
+                            motionEvent.offsetLocation(-iArr[0], -iArr[1]);
+                            dispatchTouchEvent = view2.dispatchTouchEvent(motionEvent);
+                        }
+                    }
+                }
+                if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                    this.b = null;
+                }
+                return dispatchTouchEvent;
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 7:
+                super.onAttachedToWindow();
+                getViewTreeObserver().addOnPreDrawListener((gc) this.b);
+                getViewTreeObserver().addOnWindowFocusChangeListener(((e3g) this.c).O);
+                return;
+            default:
+                super.onAttachedToWindow();
+                return;
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        switch (this.a) {
+            case 7:
+                getViewTreeObserver().removeOnPreDrawListener((gc) this.b);
+                getViewTreeObserver().removeOnWindowFocusChangeListener(((e3g) this.c).O);
+                super.onDetachedFromWindow();
+                return;
+            default:
+                super.onDetachedFromWindow();
+                return;
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        TextView textView;
+        float interpolation;
+        float f;
+        TextView textView2;
+        float interpolation2;
+        float f2;
+        byte b = this.a;
+        Object obj = this.c;
+        float f3 = 0.0f;
+        Layout layout = null;
+        switch (b) {
+            case 4:
+                Paint paint = (Paint) this.b;
+                super.onDraw(canvas);
+                j26 j26Var = (j26) obj;
+                TextView textView3 = (TextView) getChildAt(j26Var.K0);
+                int i = j26Var.L0;
+                if (i != -1) {
+                    textView = (TextView) getChildAt(i);
+                } else {
+                    textView = null;
+                }
+                paint.setColor(textView3.getCurrentTextColor());
+                float y = ((textView3.getY() + textView3.getHeight()) - textView3.getPaddingBottom()) + pm.M(3.0f);
+                Layout layout2 = textView3.getLayout();
+                if (textView != null) {
+                    layout = textView.getLayout();
+                }
+                if (layout == null) {
+                    interpolation = 0.0f;
+                } else {
+                    interpolation = t43.f.getInterpolation(j26Var.M0);
+                }
+                float primaryHorizontal = layout2.getPrimaryHorizontal(layout2.getLineStart(0)) + textView3.getX();
+                if (textView != null) {
+                    f = layout.getPrimaryHorizontal(layout2.getLineStart(0)) + textView.getX();
+                } else {
+                    f = 0.0f;
+                }
+                float V1 = pm.V1(primaryHorizontal, f, interpolation);
+                float primaryHorizontal2 = layout2.getPrimaryHorizontal(layout2.getLineEnd(0)) - layout2.getPrimaryHorizontal(layout2.getLineStart(0));
+                if (layout != null) {
+                    f3 = layout.getPrimaryHorizontal(layout.getLineEnd(0)) - layout.getPrimaryHorizontal(layout.getLineStart(0));
+                }
+                canvas.drawLine(V1, y, pm.V1(primaryHorizontal2, f3, interpolation) + V1, y, paint);
+                return;
+            case 5:
+                Paint paint2 = (Paint) this.b;
+                super.onDraw(canvas);
+                g38 g38Var = (g38) obj;
+                TextView textView4 = (TextView) getChildAt(g38Var.C0);
+                int i2 = g38Var.D0;
+                if (i2 != -1) {
+                    textView2 = (TextView) getChildAt(i2);
+                } else {
+                    textView2 = null;
+                }
+                paint2.setColor(textView4.getCurrentTextColor());
+                float y2 = ((textView4.getY() + textView4.getHeight()) - textView4.getPaddingBottom()) + pm.M(3.0f);
+                Layout layout3 = textView4.getLayout();
+                if (layout3 != null) {
+                    if (textView2 != null) {
+                        layout = textView2.getLayout();
+                    }
+                    if (layout == null) {
+                        interpolation2 = 0.0f;
+                    } else {
+                        interpolation2 = t43.f.getInterpolation(g38Var.E0);
+                    }
+                    float primaryHorizontal3 = layout3.getPrimaryHorizontal(layout3.getLineStart(0)) + textView4.getX();
+                    if (layout != null) {
+                        f2 = layout.getPrimaryHorizontal(layout3.getLineStart(0)) + textView2.getX();
+                    } else {
+                        f2 = 0.0f;
+                    }
+                    float V12 = pm.V1(primaryHorizontal3, f2, interpolation2);
+                    float primaryHorizontal4 = layout3.getPrimaryHorizontal(layout3.getLineEnd(0)) - layout3.getPrimaryHorizontal(layout3.getLineStart(0));
+                    if (layout != null) {
+                        f3 = layout.getPrimaryHorizontal(layout.getLineEnd(0)) - layout.getPrimaryHorizontal(layout.getLineStart(0));
+                    }
+                    canvas.drawLine(V12, y2, pm.V1(primaryHorizontal4, f3, interpolation2) + V12, y2, paint2);
+                    return;
+                }
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f = 0.0f;
+        float f2 = 14.0f;
+        int i3 = 0;
         switch (this.a) {
             case 0:
-                if (view instanceof q7) {
-                    AnimatorSet animatorSet = new AnimatorSet();
-                    animatorSet.playTogether(ObjectAnimator.ofFloat(view, View.ALPHA, view.getAlpha(), 0.0f), ObjectAnimator.ofFloat(view, View.SCALE_X, view.getScaleX(), 0.5f), ObjectAnimator.ofFloat(view, View.SCALE_Y, view.getScaleX(), 0.5f));
-                    animatorSet.setInterpolator(i63.f);
-                    return animatorSet;
+                t7 t7Var = (t7) this.c;
+                t7Var.b.measure(i, i2);
+                no8 swipeBack = t7Var.b.getSwipeBack();
+                View view = (View) this.b;
+                if (swipeBack != null) {
+                    view.getLayoutParams().width = t7Var.b.getSwipeBack().getChildAt(0).getMeasuredWidth();
+                } else {
+                    view.getLayoutParams().width = t7Var.b.getMeasuredWidth() - pm.M(16.0f);
                 }
-                return ObjectAnimator.ofFloat(view, View.ALPHA, 1.0f, 0.0f);
-            case 1:
-                if (view instanceof q7) {
-                    AnimatorSet animatorSet2 = new AnimatorSet();
-                    animatorSet2.playTogether(ObjectAnimator.ofFloat(view, View.ALPHA, view.getAlpha(), 0.0f), ObjectAnimator.ofFloat(view, View.SCALE_X, view.getScaleX(), 0.5f), ObjectAnimator.ofFloat(view, View.SCALE_Y, view.getScaleX(), 0.5f));
-                    animatorSet2.setInterpolator(i63.f);
-                    return animatorSet2;
-                }
-                return ObjectAnimator.ofFloat(view, View.ALPHA, 1.0f, 0.0f);
-            case 2:
-                AnimatorSet animatorSet3 = new AnimatorSet();
-                animatorSet3.playTogether(ObjectAnimator.ofFloat(view, View.ALPHA, view.getAlpha(), 0.0f), ObjectAnimator.ofFloat(view, View.TRANSLATION_Y, 0.0f, -nm.M(20.0f)));
-                animatorSet3.setInterpolator(i63.f);
-                return animatorSet3;
-            case 3:
-                AnimatorSet animatorSet4 = new AnimatorSet();
-                animatorSet4.playTogether(ObjectAnimator.ofFloat(view, View.ALPHA, view.getAlpha(), 0.0f), ObjectAnimator.ofFloat(view, View.SCALE_X, view.getScaleX(), 0.5f), ObjectAnimator.ofFloat(view, View.SCALE_Y, view.getScaleX(), 0.5f));
-                animatorSet4.setInterpolator(i63.f);
-                return animatorSet4;
+                super.onMeasure(i, i2);
+                return;
             case 4:
-                return ObjectAnimator.ofPropertyValuesHolder(view, PropertyValuesHolder.ofFloat(View.TRANSLATION_Y, view.getTranslationY(), nm.M(100.0f)), PropertyValuesHolder.ofFloat(View.SCALE_Y, view.getScaleY(), 0.0f), PropertyValuesHolder.ofFloat(View.SCALE_X, view.getScaleX(), 0.0f));
-            default:
-                AnimatorSet animatorSet5 = new AnimatorSet();
-                if (view instanceof vlf) {
-                    ((vlf) view).d = true;
+                int size = (View.MeasureSpec.getSize(i) / getChildCount()) - pm.M(8.0f);
+                for (int i4 = 0; i4 < getChildCount(); i4++) {
+                    TextView textView = (TextView) getChildAt(i4);
+                    f = Math.max(f, (qp8.e(textView, textView.getPaint()) / textView.getPaint().getTextSize()) * pm.M(14.0f));
                 }
-                animatorSet5.playTogether(ObjectAnimator.ofFloat(view, View.ALPHA, 0.7f, 0.0f), ObjectAnimator.ofFloat(view, View.SCALE_X, 1.0f, 0.6f), ObjectAnimator.ofFloat(view, View.SCALE_Y, 1.0f, 0.6f));
-                animatorSet5.setInterpolator(i63.f);
-                return animatorSet5;
+                float f3 = size;
+                if (f > f3 && size > 0) {
+                    f2 = (f3 * 14.0f) / f;
+                }
+                while (i3 < getChildCount()) {
+                    ((TextView) getChildAt(i3)).setTextSize(1, f2);
+                    i3++;
+                }
+                super.onMeasure(i, i2);
+                return;
+            case 5:
+                int size2 = (View.MeasureSpec.getSize(i) / getChildCount()) - pm.M(8.0f);
+                for (int i5 = 0; i5 < getChildCount(); i5++) {
+                    TextView textView2 = (TextView) getChildAt(i5);
+                    f = Math.max(f, (qp8.e(textView2, textView2.getPaint()) / textView2.getPaint().getTextSize()) * pm.M(14.0f));
+                }
+                float f4 = size2;
+                if (f > f4 && size2 > 0) {
+                    f2 = (f4 * 14.0f) / f;
+                }
+                while (i3 < getChildCount()) {
+                    ((TextView) getChildAt(i3)).setTextSize(1, f2);
+                    i3++;
+                }
+                super.onMeasure(i, i2);
+                return;
+            case 7:
+                super.onMeasure(i, 0);
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
         }
+    }
+
+    public h7(t7 t7Var, Context context, View view) {
+        super(context);
+        this.c = t7Var;
+        this.b = view;
+    }
+
+    public h7(e3g e3gVar, Context context) {
+        super(context);
+        this.c = e3gVar;
+        this.b = new gc(this, (byte) 16);
+    }
+
+    public h7(y7f y7fVar, Context context) {
+        super(context);
+        this.c = y7fVar;
+        this.b = new un(360L, this, t43.h);
+    }
+
+    public h7(Activity activity, ksf ksfVar) {
+        super(activity);
+        this.b = new RectF();
+        this.c = ksfVar;
+        ksfVar.a(this);
+    }
+
+    public h7(Context context) {
+        super(context);
+        this.c = new int[2];
+        this.b = null;
+    }
+
+    public h7(g38 g38Var, Context context) {
+        super(context);
+        this.c = g38Var;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setStrokeWidth(pm.M(2.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        setWillNotDraw(false);
+    }
+
+    public h7(Context context, ore oreVar, vv7 vv7Var) {
+        super(context);
+        this.b = oreVar;
+        this.c = vv7Var;
     }
 }

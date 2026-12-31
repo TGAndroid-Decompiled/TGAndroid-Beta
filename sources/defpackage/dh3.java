@@ -1,8 +1,14 @@
 package defpackage;
-public interface dh3 extends i26 {
-    Object await(wy2 wy2Var);
+public interface dh3 {
+    void k(hh3 hh3Var);
 
-    Object getCompleted();
+    boolean l();
 
-    Throwable getCompletionExceptionOrNull();
+    void o(hh3 hh3Var);
+
+    void r();
+
+    void u(hh3 hh3Var);
+
+    void v(hh3 hh3Var);
 }

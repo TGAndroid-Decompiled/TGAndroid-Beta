@@ -1,193 +1,158 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.SpannableStringBuilder;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class ih1 extends gh9 {
-    public final Context c;
-    public int d;
-    public int e;
-    public int f;
-    public int h;
-    public final kh1 n;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class ih1 extends zef {
+    public static final int b = 0;
 
-    public ih1(kh1 kh1Var, Context context) {
-        this.n = kh1Var;
-        this.c = context;
-        C(true);
-    }
-
-    public final void D(boolean z) {
-        this.d = 0;
-        kh1 kh1Var = this.n;
-        ArrayList arrayList = kh1Var.t0;
-        if (!arrayList.isEmpty()) {
-            if (!kh1Var.v0) {
-                int i = this.d;
-                this.d = i + 1;
-                this.e = i;
-            } else {
-                this.e = -1;
-            }
-            int i2 = this.d;
-            this.f = i2;
-            int size = arrayList.size() + i2;
-            this.d = size;
-            this.h = size;
-            return;
-        }
-        this.e = -1;
-        this.f = -1;
-        this.h = -1;
+    static {
+        zef.h(new zef());
     }
 
     @Override
-    public final int b() {
-        return this.d;
-    }
-
-    @Override
-    public final long c(int i) {
-        if (i >= this.f && i < this.h) {
-            ArrayList arrayList = this.n.t0;
-            return ((dc7) arrayList.get((arrayList.size() - (i - this.f)) - 1)).m1;
-        } else if (i == this.e) {
-            return 2L;
-        } else {
-            return 5L;
-        }
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i >= this.f && i < this.h) {
-            ArrayList arrayList = this.n.t0;
-            return vb2.c((dc7) arrayList.get((arrayList.size() - (i - this.f)) - 1)).ordinal();
-        }
-        vb2 vb2Var = vb2.a;
-        return 4;
-    }
-
-    @Override
-    public final void f() {
-        D(true);
-        try {
-            super.f();
-        } catch (Exception e) {
-            ug4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void g(int i) {
-        D(false);
-        try {
-            super.g(i);
-        } catch (Exception e) {
-            ug4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void j(int i, int i2) {
-        D(false);
-        try {
-            super.j(i, i2);
-        } catch (Exception e) {
-            ug4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void m(int i, int i2) {
-        D(false);
-        try {
-            super.m(i, i2);
-        } catch (Exception e) {
-            ug4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void p(int i, int i2) {
-        D(false);
-        try {
-            super.p(i, i2);
-        } catch (Exception e) {
-            ug4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void q(int i, int i2) {
-        D(false);
-        try {
-            super.q(i, i2);
-        } catch (Exception e) {
-            ug4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void t(defpackage.ci9 r22, int r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ih1.t(ci9, int):void");
-    }
-
-    @Override
-    public final ci9 x(ViewGroup viewGroup, int i) {
-        ule uleVar;
-        xd2 xd2Var;
+    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+        int i;
         int i2;
-        View pd2Var;
-        kh1 kh1Var = this.n;
-        ArrayList arrayList = kh1Var.h;
-        vb2 vb2Var = vb2.P[i];
-        vb2 vb2Var2 = vb2.a;
-        Context context = this.c;
-        if (vb2Var == vb2Var2) {
-            if (arrayList.isEmpty()) {
-                i2 = ((e) kh1Var).currentAccount;
-                pd2Var = new pd2(context, i2);
-            } else {
-                arrayList.remove(0);
-                pd2Var = (View) arrayList.get(0);
+        int i3;
+        int i4;
+        float f;
+        Object obj = affVar.H;
+        int i5 = 0;
+        if (obj instanceof iub) {
+            jh1 jh1Var = (jh1) view;
+            iub iubVar = (iub) obj;
+            boolean z2 = affVar.s;
+            wue wueVar = jh1Var.b;
+            View view2 = jh1Var.e;
+            ImageView imageView = jh1Var.f;
+            s8d b2 = gg7.w1(jh1Var.a).b2(Long.valueOf(iubVar.bot_id));
+            nd0 nd0Var = new nd0((wue) null);
+            nd0Var.p(b2);
+            jh1Var.c.g(b2, nd0Var);
+            TextView textView = jh1Var.h;
+            textView.setText(wx3.m(iif.r(b2), textView.getPaint().getFontMetricsInt(), false, null, 0));
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            if (iubVar.commission_permille > 0) {
+                spannableStringBuilder.append((CharSequence) " d");
+                wh4 wh4Var = new wh4();
+                int i6 = ave.dk;
+                wh4Var.f = ave.u0(i6, null);
+                wh4Var.r = i6;
+                wh4Var.s = null;
+                wh4Var.n = true;
+                wh4Var.w = fc.R0(iubVar.commission_permille);
+                if (wh4Var.c != null) {
+                    wh4Var.c = null;
+                    wh4Var.a();
+                }
+                spannableStringBuilder.setSpan(wh4Var, 1, 2, 33);
             }
-            pd2 pd2Var2 = (pd2) pd2Var;
-            pd2Var2.setDelegate(new eh1(this));
-            pd2Var2.setAllowAssistant(true);
-            xd2Var = pd2Var;
-        } else if (vb2Var.b()) {
-            pm1 z = pm1.z(context, vb2Var, false, null);
-            z.setAlwaysVisibleToUser(true);
-            z.setDelegate(new gh1(this));
-            xd2Var = z;
-        } else if (vb2Var == vb2.c) {
-            xd2Var = new vg2(context, null);
-        } else if (vb2Var == vb2.s) {
-            uleVar = ((e) kh1Var).resourceProvider;
-            xd2 xd2Var2 = new xd2(context, uleVar);
-            xd2Var2.setDelegate(new oag(this));
-            xd2Var = xd2Var2;
-        } else {
-            xd2Var = new sc2(context, null);
+            int i7 = iubVar.duration_months;
+            if (i7 == 0) {
+                spannableStringBuilder.append((CharSequence) rf6.M0(2131748622, null));
+            } else if (i7 >= 12 && i7 % 12 == 0) {
+                spannableStringBuilder.append((CharSequence) rf6.G(i7 / 12, "Years", new Object[0]));
+            } else {
+                spannableStringBuilder.append((CharSequence) rf6.G(i7, "Months", new Object[0]));
+            }
+            jh1Var.n.setText(spannableStringBuilder);
+            ImageView imageView2 = jh1Var.r;
+            if (z2) {
+                i = 0;
+            } else {
+                i = 8;
+            }
+            imageView2.setVisibility(i);
+            jh1Var.d.setVisibility(0);
+            imageView.setVisibility(0);
+            view2.setVisibility(0);
+            int M = pm.M(9.665f);
+            if (iubVar.revoked) {
+                i2 = ave.fk;
+            } else {
+                i2 = ave.dk;
+            }
+            ShapeDrawable I = ave.I(M, ave.u0(i2, wueVar));
+            if (iubVar.revoked) {
+                i3 = ave.fk;
+            } else {
+                i3 = ave.dk;
+            }
+            xve M2 = bwe.M(i3);
+            view2.setBackground(I);
+            bwe.j(view2, I, M2, null, wueVar);
+            if (iubVar.revoked) {
+                i4 = 2131232221;
+            } else {
+                i4 = 2131232215;
+            }
+            imageView.setImageResource(i4);
+            float f2 = 0.6f;
+            if (iubVar.revoked) {
+                f = 0.8f;
+            } else {
+                f = 0.6f;
+            }
+            imageView.setScaleX(f);
+            if (iubVar.revoked) {
+                f2 = 0.8f;
+            }
+            imageView.setScaleY(f2);
+            jh1Var.s = z;
+            jh1Var.setWillNotDraw(!z);
+        } else if (obj instanceof wxc) {
+            jh1 jh1Var2 = (jh1) view;
+            wxc wxcVar = (wxc) obj;
+            boolean z3 = affVar.s;
+            s8d b22 = gg7.w1(jh1Var2.a).b2(Long.valueOf(wxcVar.bot_id));
+            nd0 nd0Var2 = new nd0((wue) null);
+            nd0Var2.p(b22);
+            jh1Var2.c.g(b22, nd0Var2);
+            jh1Var2.h.setText(iif.r(b22));
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+            if (wxcVar.commission_permille > 0) {
+                spannableStringBuilder2.append((CharSequence) " d");
+                wh4 wh4Var2 = new wh4();
+                int i8 = ave.dk;
+                wh4Var2.f = ave.u0(i8, null);
+                wh4Var2.r = i8;
+                wh4Var2.s = null;
+                wh4Var2.n = true;
+                wh4Var2.w = fc.R0(wxcVar.commission_permille);
+                if (wh4Var2.c != null) {
+                    wh4Var2.c = null;
+                    wh4Var2.a();
+                }
+                spannableStringBuilder2.setSpan(wh4Var2, 1, 2, 33);
+            }
+            int i9 = wxcVar.duration_months;
+            if (i9 == 0) {
+                spannableStringBuilder2.append((CharSequence) rf6.M0(2131748622, null));
+            } else if (i9 >= 12 && i9 % 12 == 0) {
+                spannableStringBuilder2.append((CharSequence) rf6.G(i9 / 12, "Years", new Object[0]));
+            } else {
+                spannableStringBuilder2.append((CharSequence) rf6.G(i9, "Months", new Object[0]));
+            }
+            jh1Var2.n.setText(spannableStringBuilder2);
+            ImageView imageView3 = jh1Var2.r;
+            if (!z3) {
+                i5 = 8;
+            }
+            imageView3.setVisibility(i5);
+            jh1Var2.d.setVisibility(8);
+            jh1Var2.f.setVisibility(8);
+            jh1Var2.e.setVisibility(8);
+            jh1Var2.s = z;
+            jh1Var2.setWillNotDraw(!z);
         }
-        return zt6.i(xd2Var, xd2Var, -1, -2);
     }
 
     @Override
-    public final void y(ci9 ci9Var) {
-        View view = ci9Var.a;
-        if ((view instanceof pd2) || (view instanceof pm1)) {
-            view.getViewTreeObserver().addOnPreDrawListener(new hh1(this, view, ci9Var, (byte) 0));
-        }
-        if (view instanceof pd2) {
-            pd2 pd2Var = (pd2) view;
-            pd2Var.getMessageObject();
-            pd2Var.setBackgroundDrawable(null);
-            pd2Var.C3(true, false);
-            pd2Var.setHighlighted(false);
-        }
+    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+        return new jh1(i, wueVar, context);
     }
 }

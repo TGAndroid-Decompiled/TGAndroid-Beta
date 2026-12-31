@@ -1,24 +1,27 @@
 package defpackage;
-public enum i9i implements tng {
-    UNKNOWN_FORMAT(0),
-    NV16(1),
-    NV21(2),
-    YV12(3),
-    YUV_420_888(7),
-    JPEG(8),
-    BITMAP(4),
-    CM_SAMPLE_BUFFER_REF(5),
-    UI_IMAGE(6),
-    CV_PIXEL_BUFFER_REF(9);
-    
-    public final byte a;
 
-    i9i(int i) {
-        this.a = i;
+import android.content.SharedPreferences;
+public abstract class i9i {
+    public static SharedPreferences a;
+
+    public static void a(int i) {
+        SharedPreferences sharedPreferences = a;
+        if (sharedPreferences != null) {
+            SharedPreferences.Editor edit = sharedPreferences.edit();
+            for (String str : a.getAll().keySet()) {
+                if (str.startsWith("confirm_shown_" + i + "_")) {
+                    edit.remove(str);
+                }
+            }
+            edit.apply();
+        }
     }
 
-    @Override
-    public final int zza() {
-        return this.a;
+    public static boolean b(int i, long j) {
+        return a.getBoolean(String.format("confirm_shown_%d_%d", Integer.valueOf(i), Long.valueOf(j)), false);
+    }
+
+    public static void c(int i, long j) {
+        a.edit().putBoolean(String.format("confirm_shown_%d_%d", Integer.valueOf(i), Long.valueOf(j)), true).apply();
     }
 }

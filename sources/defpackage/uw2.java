@@ -1,30 +1,22 @@
 package defpackage;
 
-import java.text.Collator;
-import java.util.Comparator;
-public final class uw2 implements Comparator {
-    public final byte a;
-    public final Collator b;
-    public final Object c;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class uw2 extends o8 {
+    public final ww2 p;
 
-    public uw2(Object obj, Collator collator, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = collator;
+    public uw2(ww2 ww2Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = ww2Var;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        byte b = this.a;
-        Collator collator = this.b;
-        Object obj3 = this.c;
-        switch (b) {
-            case 0:
-                jx2 jx2Var = (jx2) obj3;
-                return collator.compare(faf.k(jx2Var.getMessagesController().b2(Long.valueOf(((zzb) obj).user_id)), true), faf.k(jx2Var.getMessagesController().b2(Long.valueOf(((zzb) obj2).user_id)), true));
-            default:
-                sp6 sp6Var = (sp6) obj3;
-                return collator.compare(faf.k((k2d) sp6Var.f(((zzb) obj).user_id), true), faf.k((k2d) sp6Var.f(((zzb) obj2).user_id), true));
+    public final void dismiss() {
+        d(true);
+        zw2 zw2Var = this.p.a;
+        zw2Var.k = null;
+        zw2Var.K = false;
+        if (zw2Var.R) {
+            zw2Var.b();
         }
     }
 }

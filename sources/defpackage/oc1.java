@@ -1,9 +1,25 @@
 package defpackage;
-public final class oc1 extends vr2 {
-    public static final long c = ny.a.objectFieldOffset(oc1.class.getDeclaredField("_resumed$volatile"));
-    private volatile int _resumed$volatile;
+public final class oc1 extends wo {
+    public final byte e0;
+    public final pc1 f0;
 
-    public oc1(defpackage.mc1 r3, java.lang.Throwable r4, boolean r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.oc1.<init>(mc1, java.lang.Throwable, boolean):void");
+    public oc1(pc1 pc1Var, byte b) {
+        super(true, false, false);
+        this.e0 = b;
+        this.f0 = pc1Var;
+    }
+
+    @Override
+    public final void invalidateSelf() {
+        byte b = this.e0;
+        pc1 pc1Var = this.f0;
+        switch (b) {
+            case 0:
+                pc1Var.invalidateSelf();
+                return;
+            default:
+                pc1Var.invalidateSelf();
+                return;
+        }
     }
 }

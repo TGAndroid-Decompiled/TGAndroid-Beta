@@ -1,18 +1,39 @@
 package defpackage;
 
-import android.view.ViewGroup;
-public final class jve extends ViewGroup.MarginLayoutParams {
-    public int a;
-    public byte b;
+import android.content.Intent;
+import org.telegram.ui.ThemeActivity;
+public final class jve implements cb9, te {
+    public final byte a;
+    public final ThemeActivity b;
 
-    public jve(jve jveVar) {
-        super((ViewGroup.MarginLayoutParams) jveVar);
-        this.a = 0;
-        this.a = jveVar.a;
+    public jve(ThemeActivity themeActivity, byte b) {
+        this.a = b;
+        this.b = themeActivity;
     }
 
-    public jve(ViewGroup.LayoutParams layoutParams) {
-        super(layoutParams);
-        this.a = 0;
+    @Override
+    public final void q(bf bfVar, int i) {
+        byte b = this.a;
+        ThemeActivity themeActivity = this.b;
+        switch (b) {
+            case 1:
+                sk.T(themeActivity, 0, null, null);
+                return;
+            default:
+                if (themeActivity.getParentActivity() != null) {
+                    try {
+                        themeActivity.getParentActivity().startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
+                        return;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final int run() {
+        return this.b.I0();
     }
 }

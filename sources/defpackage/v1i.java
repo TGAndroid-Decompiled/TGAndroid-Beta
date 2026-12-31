@@ -1,68 +1,44 @@
 package defpackage;
 public abstract class v1i {
-    public static String a(String str) {
-        if (d(str)) {
-            return null;
-        }
-        if ("American Express".equalsIgnoreCase(str)) {
-            return "American Express";
-        }
-        if ("MasterCard".equalsIgnoreCase(str)) {
-            return "MasterCard";
-        }
-        if ("Diners Club".equalsIgnoreCase(str)) {
-            return "Diners Club";
-        }
-        if ("Discover".equalsIgnoreCase(str)) {
-            return "Discover";
-        }
-        if ("JCB".equalsIgnoreCase(str)) {
-            return "JCB";
-        }
-        if ("Visa".equalsIgnoreCase(str)) {
-            return "Visa";
-        }
-        return "Unknown";
+    public static final void a(mo6 mo6Var, String str) {
+        mo6Var.n(mo6Var.b - 1, "Trailing comma before the end of JSON ".concat(str), "Trailing commas are non-complaint JSON and not allowed by default. Use 'allowTrailingCommas = true' in 'Json {}' builder to support them.");
+        throw null;
     }
 
-    public static String b(String str) {
-        if (d(str)) {
-            return null;
-        }
-        if ("credit".equalsIgnoreCase(str)) {
-            return "credit";
-        }
-        if ("debit".equalsIgnoreCase(str)) {
-            return "debit";
-        }
-        if ("prepaid".equalsIgnoreCase(str)) {
-            return "prepaid";
-        }
-        return "unknown";
-    }
-
-    public static boolean c(String str, String... strArr) {
-        if (str != null) {
-            for (String str2 : strArr) {
-                if (str.startsWith(str2)) {
-                    return true;
+    public static final CharSequence b(int i, CharSequence charSequence) {
+        String str;
+        int length;
+        charSequence.getClass();
+        if (charSequence.length() >= 200) {
+            String str2 = ".....";
+            if (i == -1) {
+                if (charSequence.length() - 60 > 0) {
+                    return "....." + charSequence.subSequence(length, charSequence.length()).toString();
                 }
+            } else {
+                int i2 = i - 30;
+                int i3 = i + 30;
+                if (i2 > 0) {
+                    str = ".....";
+                } else {
+                    str = "";
+                }
+                if (i3 >= charSequence.length()) {
+                    str2 = "";
+                }
+                StringBuilder sb = new StringBuilder(str);
+                if (i2 < 0) {
+                    i2 = 0;
+                }
+                int length2 = charSequence.length();
+                if (i3 > length2) {
+                    i3 = length2;
+                }
+                sb.append(charSequence.subSequence(i2, i3).toString());
+                sb.append(str2);
+                return sb.toString();
             }
         }
-        return false;
-    }
-
-    public static boolean d(String str) {
-        if (str != null && str.trim().length() != 0) {
-            return false;
-        }
-        return true;
-    }
-
-    public static String e(String str) {
-        if (d(str)) {
-            return null;
-        }
-        return str;
+        return charSequence;
     }
 }

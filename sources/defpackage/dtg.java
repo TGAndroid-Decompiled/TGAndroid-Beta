@@ -1,16 +1,36 @@
 package defpackage;
 
-import android.os.Build;
-public abstract class dtg {
-    public static final int a;
+import java.io.Serializable;
+import java.util.Comparator;
+public final class dtg extends yyg implements Serializable {
+    public final Comparator a;
 
-    static {
-        int i;
-        if (Build.VERSION.SDK_INT >= 31) {
-            i = 33554432;
-        } else {
-            i = 0;
+    public dtg(Comparator comparator) {
+        comparator.getClass();
+        this.a = comparator;
+    }
+
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj, obj2);
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        a = i;
+        if (obj instanceof dtg) {
+            return this.a.equals(((dtg) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

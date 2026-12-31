@@ -1,56 +1,37 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class ok0 {
-    public final int a;
-    public final CharSequence b;
-
-    public ok0(int i, CharSequence charSequence) {
-        this.a = i;
-        this.b = charSequence;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.hardware.biometrics.BiometricPrompt;
+import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
+import android.os.CancellationSignal;
+import java.util.concurrent.Executor;
+public abstract class ok0 {
+    public static void a(BiometricPrompt biometricPrompt, BiometricPrompt.CryptoObject cryptoObject, CancellationSignal cancellationSignal, Executor executor, BiometricPrompt$AuthenticationCallback biometricPrompt$AuthenticationCallback) {
+        biometricPrompt.authenticate(cryptoObject, cancellationSignal, executor, biometricPrompt$AuthenticationCallback);
     }
 
-    public final boolean equals(Object obj) {
-        String str;
-        if (obj instanceof ok0) {
-            ok0 ok0Var = (ok0) obj;
-            if (this.a == ok0Var.a) {
-                CharSequence charSequence = ok0Var.b;
-                String str2 = null;
-                CharSequence charSequence2 = this.b;
-                if (charSequence2 != null) {
-                    str = charSequence2.toString();
-                } else {
-                    str = null;
-                }
-                if (charSequence != null) {
-                    str2 = charSequence.toString();
-                }
-                if (str == null) {
-                    if (str2 == null) {
-                        return true;
-                    }
-                    return false;
-                } else if (str.equals(str2)) {
-                    return true;
-                } else {
-                    return false;
-                }
-            }
-            return false;
-        }
-        return false;
+    public static void b(BiometricPrompt biometricPrompt, CancellationSignal cancellationSignal, Executor executor, BiometricPrompt$AuthenticationCallback biometricPrompt$AuthenticationCallback) {
+        biometricPrompt.authenticate(cancellationSignal, executor, biometricPrompt$AuthenticationCallback);
     }
 
-    public final int hashCode() {
-        String str;
-        Integer valueOf = Integer.valueOf(this.a);
-        CharSequence charSequence = this.b;
-        if (charSequence != null) {
-            str = charSequence.toString();
-        } else {
-            str = null;
-        }
-        return Arrays.hashCode(new Object[]{valueOf, str});
+    public static BiometricPrompt c(BiometricPrompt.Builder builder) {
+        return builder.build();
+    }
+
+    public static BiometricPrompt.Builder d(Context context) {
+        return new BiometricPrompt.Builder(context);
+    }
+
+    public static void e(BiometricPrompt.Builder builder, CharSequence charSequence) {
+        builder.setDescription(charSequence);
+    }
+
+    public static void f(BiometricPrompt.Builder builder, CharSequence charSequence, Executor executor, DialogInterface.OnClickListener onClickListener) {
+        builder.setNegativeButton(charSequence, executor, onClickListener);
+    }
+
+    public static void g(BiometricPrompt.Builder builder, CharSequence charSequence) {
+        builder.setTitle(charSequence);
     }
 }

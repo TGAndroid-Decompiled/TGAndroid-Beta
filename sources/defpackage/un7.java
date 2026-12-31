@@ -1,26 +1,61 @@
 package defpackage;
 
-import android.util.SparseArray;
+import java.util.Arrays;
 public final class un7 {
-    public final SparseArray a;
-    public m14 b;
+    public final short a;
+    public boolean b;
+    public boolean c;
+    public byte[] d;
+    public int e;
 
     public un7(int i) {
-        this.a = new SparseArray(i);
+        this.a = i;
+        byte[] bArr = new byte[131];
+        this.d = bArr;
+        bArr[2] = 1;
     }
 
-    public final void a(m14 m14Var, int i, int i2) {
-        int a = m14Var.a(i);
-        SparseArray sparseArray = this.a;
-        un7 un7Var = (un7) sparseArray.get(a);
-        if (un7Var == null) {
-            un7Var = new un7(1);
-            sparseArray.put(m14Var.a(i), un7Var);
+    public final void a(int i, int i2, byte[] bArr) {
+        if (!this.b) {
+            return;
         }
-        if (i2 > i) {
-            un7Var.a(m14Var, i + 1, i2);
-        } else {
-            un7Var.b = m14Var;
+        int i3 = i2 - i;
+        byte[] bArr2 = this.d;
+        int length = bArr2.length;
+        int i4 = this.e + i3;
+        if (length < i4) {
+            bArr2 = Arrays.copyOf(bArr2, i4 << 1);
+            this.d = bArr2;
+        }
+        System.arraycopy(bArr, i, bArr2, this.e, i3);
+        this.e += i3;
+    }
+
+    public final boolean b(int i) {
+        if (!this.b) {
+            return false;
+        }
+        this.e -= i;
+        this.b = false;
+        this.c = true;
+        return true;
+    }
+
+    public final void c() {
+        this.b = false;
+        this.c = false;
+    }
+
+    public final void d(int i) {
+        boolean z = true;
+        a7i.q(!this.b);
+        if (i != this.a) {
+            z = false;
+        }
+        this.b = z;
+        if (z) {
+            this.e = 3;
+            this.c = false;
         }
     }
 }

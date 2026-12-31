@@ -1,16 +1,40 @@
 package defpackage;
-public final class j11 {
-    public long a;
-    public long b;
-    public int c;
-    public int d;
-    public Object e;
 
-    public j11(l11 l11Var, long j, int i) {
-        this.a = l11Var.a;
-        this.b = j;
-        this.c = i;
-        this.d = l11Var.e;
-        this.e = l11Var;
+import java.util.Iterator;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+import org.webrtc.VideoSource;
+public final class j11 implements VideoSink {
+    public final byte a;
+    public final Object b;
+
+    public j11(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final void onFrame(VideoFrame videoFrame) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                k11 k11Var = (k11) obj;
+                VideoSink incomingVideoSink = k11Var.v.a.getIncomingVideoSink(k11Var.a);
+                if (incomingVideoSink != null) {
+                    incomingVideoSink.onFrame(videoFrame);
+                    return;
+                }
+                return;
+            case 1:
+                Iterator it = ((rv9) obj).a.iterator();
+                while (it.hasNext()) {
+                    ((VideoSink) it.next()).onFrame(videoFrame);
+                }
+                return;
+            default:
+                ((VideoSource) obj).lambda$setVideoProcessor$3(videoFrame);
+                return;
+        }
     }
 }

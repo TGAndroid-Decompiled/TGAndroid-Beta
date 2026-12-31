@@ -1,34 +1,24 @@
 package defpackage;
+public final class hv5 extends fp5 {
+    public final String b;
+    public final String c;
+    public final String d;
 
-import java.io.Serializable;
-public final class hv5 implements Serializable {
-    public static final hv5 c = new hv5(0, new long[0]);
-    public final long[] a;
-    public final int b;
-
-    public hv5(int i, long[] jArr) {
-        this.a = jArr;
-        this.b = i;
-    }
-
-    public final long a(int i) {
-        wyh.j(i, this.b);
-        return this.a[i];
+    public hv5(String str, String str2, String str3) {
+        super("----");
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof hv5) {
+        if (this != obj) {
+            if (obj != null && hv5.class == obj.getClass()) {
                 hv5 hv5Var = (hv5) obj;
-                int i = hv5Var.b;
-                int i2 = this.b;
-                if (i2 == i) {
-                    for (int i3 = 0; i3 < i2; i3++) {
-                        if (a(i3) == hv5Var.a(i3)) {
-                        }
-                    }
+                if (this.c.equals(hv5Var.c) && this.b.equals(hv5Var.b) && this.d.equals(hv5Var.d)) {
                     return true;
                 }
+                return false;
             }
             return false;
         }
@@ -36,27 +26,11 @@ public final class hv5 implements Serializable {
     }
 
     public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.b; i2++) {
-            i = (i * 31) + yuh.b(this.a[i2]);
-        }
-        return i;
+        return this.d.hashCode() + os2.k(os2.k(527, 31, this.b), 31, this.c);
     }
 
+    @Override
     public final String toString() {
-        int i = this.b;
-        if (i == 0) {
-            return "[]";
-        }
-        StringBuilder sb = new StringBuilder(i * 5);
-        sb.append('[');
-        long[] jArr = this.a;
-        sb.append(jArr[0]);
-        for (int i2 = 1; i2 < i; i2++) {
-            sb.append(", ");
-            sb.append(jArr[i2]);
-        }
-        sb.append(']');
-        return sb.toString();
+        return this.a + ": domain=" + this.b + ", description=" + this.c;
     }
 }

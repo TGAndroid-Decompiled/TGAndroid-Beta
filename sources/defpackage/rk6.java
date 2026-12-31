@@ -1,41 +1,29 @@
 package defpackage;
-
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class rk6 implements RequestDelegate {
+public final class rk6 implements Runnable {
     public final byte a;
-    public final zk6 b;
+    public final yk6 b;
+    public final int c;
 
-    public rk6(zk6 zk6Var, byte b) {
+    public rk6(yk6 yk6Var, int i, byte b) {
         this.a = b;
-        this.b = zk6Var;
+        this.b = yk6Var;
+        this.c = i;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        zk6 zk6Var = this.b;
+        int i = this.c;
+        yk6 yk6Var = this.b;
         switch (b) {
             case 0:
-                if (tL_error == null) {
-                    zk6Var.getMessagesController().d4((y1d) tLObject, false);
-                    return;
-                }
+                pm.h3(new rk6(yk6Var, i, (byte) 1));
                 return;
             case 1:
-                if (tL_error == null) {
-                    zk6Var.getMessagesController().d4((y1d) tLObject, false);
-                    return;
-                }
+                yk6Var.z(i);
                 return;
             default:
-                if (tLObject instanceof rcd) {
-                    rcd rcdVar = (rcd) tLObject;
-                    zk6Var.getMessagesController().b4(rcdVar.pts, -1, rcdVar.pts_count);
-                    return;
-                }
-                zk6Var.getClass();
+                yk6Var.f.f[i].E(1.0f);
                 return;
         }
     }

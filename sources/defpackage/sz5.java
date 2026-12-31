@@ -1,31 +1,31 @@
 package defpackage;
+public final class sz5 implements Runnable {
+    public final byte a;
+    public final wz5 b;
+    public final uld c;
+    public final long d;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
-public final class sz5 extends ClickableSpan {
-    public final dz0[] a;
-    public final myb b;
-
-    public sz5(dz0[] dz0VarArr, myb mybVar) {
-        this.a = dz0VarArr;
-        this.b = mybVar;
+    public sz5(wz5 wz5Var, uld uldVar, long j, byte b) {
+        this.a = b;
+        this.b = wz5Var;
+        this.c = uldVar;
+        this.d = j;
     }
 
     @Override
-    public final void onClick(View view) {
-        this.a[0].dismiss();
-        e T = LaunchActivity.T();
-        if (T != null) {
-            T.presentFragment(ProfileActivity.m3(this.b.user_id));
+    public final void run() {
+        byte b = this.a;
+        uld uldVar = this.c;
+        wz5 wz5Var = this.b;
+        switch (b) {
+            case 0:
+                gg7.w1(wz5Var.a).o4(uldVar.users, false);
+                pr0.b(wz5Var.a).c(this.d, uldVar.bot_id, uldVar.query_id, false);
+                return;
+            default:
+                gg7.w1(wz5Var.a).o4(uldVar.users, false);
+                pr0.b(wz5Var.a).c(this.d, uldVar.bot_id, uldVar.query_id, false);
+                return;
         }
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
     }
 }

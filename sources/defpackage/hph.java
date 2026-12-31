@@ -1,12 +1,17 @@
 package defpackage;
+public final class hph implements lw7 {
+    public static final hph a = new Object();
 
-import java.io.IOException;
-public final class hph extends IOException {
-    public hph(java.lang.String r3, java.lang.IndexOutOfBoundsException r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hph.<init>(java.lang.String, java.lang.IndexOutOfBoundsException):void");
+    static {
+        emg.o(emg.j(yxg.class, emg.n(emg.j(yxg.class, new rwg(1)), 2)));
     }
 
-    public hph(IndexOutOfBoundsException indexOutOfBoundsException) {
-        super("CodedOutputStream was writing to a flat byte array and ran out of space.", indexOutOfBoundsException);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

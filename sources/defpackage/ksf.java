@@ -1,114 +1,157 @@
 package defpackage;
 
-import android.content.Context;
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
-import android.os.Handler;
-import android.os.Looper;
+import android.animation.ValueAnimator;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
 import android.view.View;
-import android.view.WindowManager;
-import java.util.WeakHashMap;
-public final class ksf implements SensorEventListener {
-    public static ksf K;
-    public float H;
-    public float I;
-    public final SensorManager a;
-    public final Sensor b;
-    public final WindowManager c;
-    public boolean r;
-    public boolean s;
-    public float w;
-    public float x;
-    public final Handler d = new Handler(Looper.getMainLooper());
-    public final WeakHashMap e = new WeakHashMap();
-    public final float[] f = new float[9];
-    public final float[] h = new float[9];
-    public final float[] n = new float[3];
-    public int y = -1;
-    public final jsf J = new jsf(this);
+import android.view.animation.LinearInterpolator;
+import java.util.ArrayList;
+public final class ksf {
+    public final sq a;
+    public final sq b;
+    public sq c;
+    public sq d;
+    public boolean e;
+    public int f;
+    public int g;
+    public int h;
+    public boolean i;
+    public final Paint j;
+    public final Paint k;
+    public final Paint l;
+    public final ArrayList m;
 
-    public ksf(Context context) {
-        Sensor defaultSensor;
-        SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
-        this.a = sensorManager;
-        this.c = (WindowManager) context.getSystemService("window");
-        if (sensorManager == null) {
-            defaultSensor = null;
-        } else {
-            defaultSensor = sensorManager.getDefaultSensor(15);
-        }
-        if (defaultSensor == null && sensorManager != null) {
-            defaultSensor = sensorManager.getDefaultSensor(11);
-        }
-        this.b = defaultSensor;
+    public ksf() {
+        sq sqVar = new sq(80, 80);
+        this.a = sqVar;
+        sq sqVar2 = new sq(80, 80);
+        this.b = sqVar2;
+        this.f = 0;
+        this.g = 0;
+        Paint paint = new Paint(1);
+        this.j = paint;
+        Paint paint2 = new Paint(1);
+        this.k = paint2;
+        Paint paint3 = new Paint(1);
+        this.l = paint3;
+        this.m = new ArrayList();
+        sqVar2.m(0.0f, 0.0f, 80.0f, 80.0f);
+        sqVar.m(0.0f, 0.0f, 80.0f, 80.0f);
+        paint.setColor(-1);
+        paint.setAlpha(35);
+        paint2.setColor(-16777216);
+        paint2.setAlpha(102);
+        paint3.setColor(-16777216);
+        paint3.setAlpha(35);
+        ((Paint) sqVar2.a).setAlpha(180);
     }
 
-    public final void a() {
-        if (this.r) {
-            this.a.unregisterListener(this);
-        }
-        this.s = false;
-        this.r = false;
-        this.d.removeCallbacks(this.J);
-        this.I = 0.0f;
-        this.H = 0.0f;
+    public final void a(View view) {
+        this.m.add(view);
     }
 
-    @Override
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        int i;
-        float[] fArr = sensorEvent.values;
-        float[] fArr2 = this.f;
-        SensorManager.getRotationMatrixFromVector(fArr2, fArr);
-        int rotation = this.c.getDefaultDisplay().getRotation();
-        int i2 = this.y;
-        if (i2 != rotation) {
-            this.s = false;
-            this.y = rotation;
-        } else {
-            rotation = i2;
+    public final Paint b() {
+        if (this.i) {
+            return this.k;
         }
-        int i3 = 129;
-        if (rotation == 1) {
-            i = 129;
-            i3 = 2;
-        } else {
-            i = 130;
-            if (rotation != 2) {
-                if (rotation == 3) {
-                    i3 = 130;
-                    i = 1;
-                } else {
-                    i = 2;
-                    i3 = 1;
+        return (Paint) this.b.a;
+    }
+
+    public final void c() {
+        ArrayList arrayList = this.m;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((View) obj).invalidate();
+        }
+    }
+
+    public final void d(float f, float f2) {
+        float f3 = this.g * 1.12f;
+        sq sqVar = this.b;
+        float f4 = -f;
+        float f5 = -f2;
+        sqVar.o(f4 - ((f3 - this.f) / 2.0f), f5 - ((f3 - this.g) / 2.0f), f3 / ((Bitmap) sqVar.c).getHeight(), this.h);
+        this.d.m(f4, f5, this.f - f, this.g - f2);
+    }
+
+    public final void e(boolean z) {
+        if (this.i && !z) {
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
+            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
+                public final ksf b;
+
+                {
+                    this.b = this;
                 }
-            }
-        }
-        float[] fArr3 = this.h;
-        SensorManager.remapCoordinateSystem(fArr2, i3, i, fArr3);
-        float[] fArr4 = this.n;
-        SensorManager.getOrientation(fArr3, fArr4);
-        if (!Float.isNaN(fArr4[1]) && !Float.isNaN(fArr4[2])) {
-            if (!this.s) {
-                this.w = fArr4[1];
-                this.x = fArr4[2];
-                this.s = true;
-            }
-            float z = zt6.z((float) Math.IEEEremainder(fArr4[2] - this.x, 6.283185307179586d), 0.45f, 1.0f, -1.0f);
-            float z2 = zt6.z((float) Math.IEEEremainder(fArr4[1] - this.w, 6.283185307179586d), 0.45f, 1.0f, -1.0f);
-            float f = this.H;
-            this.H = sh4.z(z, f, 0.12f, f);
-            float f2 = this.I;
-            this.I = sh4.z(z2, f2, 0.12f, f2);
-            for (View view : this.e.keySet()) {
-                view.invalidate();
-            }
-        }
-    }
 
-    @Override
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+                @Override
+                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                    byte b = r2;
+                    ksf ksfVar = this.b;
+                    ksfVar.getClass();
+                    switch (b) {
+                        case 0:
+                            float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                            int i = (int) (35.0f * floatValue);
+                            ksfVar.l.setAlpha(i);
+                            ksfVar.k.setAlpha((int) (floatValue * 102.0f));
+                            ksfVar.j.setAlpha(i);
+                            ksfVar.c();
+                            return;
+                        default:
+                            float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                            ((Paint) ksfVar.b.a).setAlpha((int) (180.0f * floatValue2));
+                            ((Paint) ksfVar.a.a).setAlpha((int) (floatValue2 * 255.0f));
+                            ksfVar.c();
+                            return;
+                    }
+                }
+            });
+            ofFloat.setInterpolator(new LinearInterpolator());
+            ofFloat.setDuration(80L);
+            ofFloat.addListener(new jsf(this, (byte) 0));
+            ofFloat.start();
+            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
+            ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
+                public final ksf b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                    byte b = r2;
+                    ksf ksfVar = this.b;
+                    ksfVar.getClass();
+                    switch (b) {
+                        case 0:
+                            float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                            int i = (int) (35.0f * floatValue);
+                            ksfVar.l.setAlpha(i);
+                            ksfVar.k.setAlpha((int) (floatValue * 102.0f));
+                            ksfVar.j.setAlpha(i);
+                            ksfVar.c();
+                            return;
+                        default:
+                            float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                            ((Paint) ksfVar.b.a).setAlpha((int) (180.0f * floatValue2));
+                            ((Paint) ksfVar.a.a).setAlpha((int) (floatValue2 * 255.0f));
+                            ksfVar.c();
+                            return;
+                    }
+                }
+            });
+            ofFloat2.setInterpolator(new LinearInterpolator());
+            ofFloat2.setStartDelay(80L);
+            ofFloat2.setDuration(80L);
+            ofFloat2.start();
+        } else {
+            this.i = z;
+        }
+        c();
     }
 }

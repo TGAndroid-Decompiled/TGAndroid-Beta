@@ -5,23 +5,21 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class m7e extends TLMethod {
-    public dbc purpose;
-    public d0c receipt;
+    public String hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        return bsb.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "payments.assignPlayMarketTransaction";
+        return "messages.checkChatInvite";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-537046829);
-        this.receipt.serializeToStream(outputSerializedData);
-        this.purpose.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1051570619);
+        outputSerializedData.writeString(this.hash);
     }
 }

@@ -1,19 +1,58 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class r6g extends x5g {
-    @Override
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i == 2) {
-            Parcelable.Creator creator = Bundle.CREATOR;
-            c6g.b(parcel);
-            b((Bundle) c6g.a(parcel));
-            return true;
-        }
-        return false;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class r6g extends FrameLayout {
+    public final byte a;
+
+    public r6g(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 
-    public abstract void b(Bundle bundle);
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                return false;
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.a) {
+            case 0:
+                return false;
+            default:
+                return super.drawChild(canvas, view, j);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(pm.M(500.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(pm.M(500.0f), 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                setPivotY(getMeasuredHeight());
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                return false;
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
 }

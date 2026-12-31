@@ -1,30 +1,17 @@
 package defpackage;
+public final class l9i implements lw7 {
+    public static final l9i a = new Object();
 
-import java.util.Arrays;
-public final class l9i {
-    public final i9i a;
-    public final Integer b;
-
-    public l9i(ul9 ul9Var) {
-        this.a = (i9i) ul9Var.b;
-        this.b = (Integer) ul9Var.c;
+    static {
+        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)), 3)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
         }
-        if (!(obj instanceof l9i)) {
-            return false;
-        }
-        l9i l9iVar = (l9i) obj;
-        if (kxh.a(this.a, l9iVar.a) && kxh.a(this.b, l9iVar.b) && kxh.a(null, null) && kxh.a(null, null)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
+        throw new ClassCastException();
     }
 }

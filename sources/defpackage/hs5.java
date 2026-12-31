@@ -1,96 +1,151 @@
 package defpackage;
 
 import j$.util.Objects;
-public final class hs5 implements mn7 {
-    public final int a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final boolean e;
-    public final int f;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Set;
+import java.util.SortedSet;
+public abstract class hs5 extends rr5 implements Set, j$.util.Set {
+    public static final int c = 0;
+    public transient vr5 b;
 
-    public hs5(int i, String str, String str2, String str3, boolean z, int i2) {
-        boolean z2;
-        if (i2 != -1 && i2 <= 0) {
-            z2 = false;
-        } else {
-            z2 = true;
+    public static int o(int i) {
+        int max = Math.max(i, 2);
+        boolean z = true;
+        if (max < 751619276) {
+            int highestOneBit = Integer.highestOneBit(max - 1) << 1;
+            while (highestOneBit * 0.7d < max) {
+                highestOneBit <<= 1;
+            }
+            return highestOneBit;
         }
-        wyh.f(z2);
-        this.a = i;
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
-        this.e = z;
-        this.f = i2;
-    }
-
-    public static defpackage.hs5 d(java.util.Map r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hs5.d(java.util.Map):hs5");
-    }
-
-    @Override
-    public final et4 a() {
-        return null;
-    }
-
-    @Override
-    public final void b(a17 a17Var) {
-        String str = this.c;
-        if (str != null) {
-            a17Var.H = str;
+        if (max >= 1073741824) {
+            z = false;
         }
-        String str2 = this.b;
-        if (str2 != null) {
-            a17Var.F = str2;
-        }
+        a7i.e("collection too large", z);
+        return 1073741824;
     }
 
-    @Override
-    public final byte[] c() {
-        return null;
+    public static hs5 p(int i, Object... objArr) {
+        if (i != 0) {
+            if (i != 1) {
+                int o = o(i);
+                Object[] objArr2 = new Object[o];
+                int i2 = o - 1;
+                int i3 = 0;
+                int i4 = 0;
+                for (int i5 = 0; i5 < i; i5++) {
+                    Object obj = objArr[i5];
+                    if (obj != null) {
+                        int hashCode = obj.hashCode();
+                        int a = vyh.a(hashCode);
+                        while (true) {
+                            int i6 = a & i2;
+                            Object obj2 = objArr2[i6];
+                            if (obj2 == null) {
+                                objArr[i4] = obj;
+                                objArr2[i6] = obj;
+                                i3 += hashCode;
+                                i4++;
+                                break;
+                            } else if (obj2.equals(obj)) {
+                                break;
+                            } else {
+                                a++;
+                            }
+                        }
+                    } else {
+                        scg.i(loa.k(i5, "at index "));
+                        return null;
+                    }
+                }
+                Arrays.fill(objArr, i4, i, (Object) null);
+                if (i4 == 1) {
+                    Object obj3 = objArr[0];
+                    Objects.requireNonNull(obj3);
+                    return new vpa(obj3);
+                } else if (o(i4) < o / 2) {
+                    return p(i4, objArr);
+                } else {
+                    int length = objArr.length;
+                    if (i4 < (length >> 1) + (length >> 2)) {
+                        objArr = Arrays.copyOf(objArr, i4);
+                    }
+                    return new de9(i3, i2, i4, objArr, objArr2);
+                }
+            }
+            Object obj4 = objArr[0];
+            Objects.requireNonNull(obj4);
+            return new vpa(obj4);
+        }
+        return de9.s;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && hs5.class == obj.getClass()) {
-            hs5 hs5Var = (hs5) obj;
-            if (this.a == hs5Var.a && Objects.equals(this.b, hs5Var.b) && Objects.equals(this.c, hs5Var.c) && Objects.equals(this.d, hs5Var.d) && this.e == hs5Var.e && this.f == hs5Var.f) {
-                return true;
+    public static hs5 q(Collection collection) {
+        if ((collection instanceof hs5) && !(collection instanceof SortedSet)) {
+            hs5 hs5Var = (hs5) collection;
+            if (!hs5Var.m()) {
+                return hs5Var;
             }
         }
-        return false;
+        Object[] array = collection.toArray();
+        return p(array.length, array);
     }
 
-    public final int hashCode() {
-        int i;
-        int i2;
-        int i3 = (527 + this.a) * 31;
-        int i4 = 0;
-        String str = this.b;
-        if (str != null) {
-            i = str.hashCode();
+    public static hs5 t(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, Object... objArr) {
+        boolean z;
+        if (objArr.length <= 2147483641) {
+            z = true;
         } else {
-            i = 0;
+            z = false;
         }
-        int i5 = (i3 + i) * 31;
-        String str2 = this.c;
-        if (str2 != null) {
-            i2 = str2.hashCode();
-        } else {
-            i2 = 0;
-        }
-        int i6 = (i5 + i2) * 31;
-        String str3 = this.d;
-        if (str3 != null) {
-            i4 = str3.hashCode();
-        }
-        return ((((i6 + i4) * 31) + (this.e ? 1 : 0)) * 31) + this.f;
+        a7i.e("the total number of elements must fit in an int", z);
+        int length = objArr.length + 6;
+        Object[] objArr2 = new Object[length];
+        objArr2[0] = obj;
+        objArr2[1] = obj2;
+        objArr2[2] = obj3;
+        objArr2[3] = obj4;
+        objArr2[4] = obj5;
+        objArr2[5] = obj6;
+        System.arraycopy(objArr, 0, objArr2, 6, objArr.length);
+        return p(length, objArr2);
     }
 
-    public final String toString() {
-        return "IcyHeaders: name=\"" + this.c + "\", genre=\"" + this.b + "\", bitrate=" + this.a + ", metadataInterval=" + this.f;
+    @Override
+    public vr5 c() {
+        vr5 vr5Var = this.b;
+        if (vr5Var == null) {
+            vr5 r = r();
+            this.b = r;
+            return r;
+        }
+        return vr5Var;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if ((obj instanceof hs5) && s() && ((hs5) obj).s() && hashCode() != obj.hashCode()) {
+            return false;
+        }
+        return d9i.a(this, obj);
+    }
+
+    @Override
+    public int hashCode() {
+        return d9i.c(this);
+    }
+
+    public vr5 r() {
+        Object[] array = toArray(rr5.a);
+        mp4 mp4Var = vr5.b;
+        return vr5.o(array.length, array);
+    }
+
+    public final boolean s() {
+        return this instanceof de9;
     }
 }

@@ -1,107 +1,58 @@
 package defpackage;
 
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
-public final class ou3 implements Runnable {
+import android.view.View;
+public final class ou3 extends bn4 {
     public final byte a;
-    public final cn7 b;
-    public final pu3 c;
 
-    public ou3(cn7 cn7Var, pu3 pu3Var, byte b) {
-        this.a = b;
-        this.b = cn7Var;
-        this.c = pu3Var;
+    @Override
+    public final float a(Object obj) {
+        switch (this.a) {
+            case 0:
+                return ((View) obj).getAlpha();
+            case 1:
+                return ((View) obj).getTranslationX();
+            case 2:
+                return ((View) obj).getTranslationY();
+            case 3:
+                return ((View) obj).getScaleX();
+            case 4:
+                return ((View) obj).getScaleY();
+            case 5:
+                return ((View) obj).getRotation();
+            case 6:
+                return ((View) obj).getRotationX();
+            default:
+                return ((View) obj).getRotationY();
+        }
     }
 
     @Override
-    public final void run() {
-        SQLiteDatabase sQLiteDatabase;
-        SQLiteDatabase sQLiteDatabase2;
-        byte b = this.a;
-        int i = 0;
-        SQLitePreparedStatement sQLitePreparedStatement = null;
-        pu3 pu3Var = this.c;
-        cn7 cn7Var = this.b;
-        switch (b) {
+    public final void b(Object obj, float f) {
+        switch (this.a) {
             case 0:
-                try {
-                    try {
-                        sQLiteDatabase2 = cn7Var.b;
-                    } catch (Exception e) {
-                        ug4.g(e, true);
-                        if (sQLitePreparedStatement == null) {
-                            return;
-                        }
-                    }
-                    if (sQLiteDatabase2 != null) {
-                        sQLitePreparedStatement = sQLiteDatabase2.executeFast("REPLACE INTO story_drafts VALUES (?, ?, ?, ?)");
-                        sQLitePreparedStatement.requery();
-                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(true);
-                        pu3Var.b(nativeByteBuffer);
-                        NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(nativeByteBuffer.length());
-                        pu3Var.b(nativeByteBuffer2);
-                        sQLitePreparedStatement.bindLong(1, pu3Var.a);
-                        sQLitePreparedStatement.bindLong(2, pu3Var.b);
-                        sQLitePreparedStatement.bindByteBuffer(3, nativeByteBuffer2);
-                        if (pu3Var.G) {
-                            i = 1;
-                        } else if (pu3Var.M) {
-                            i = 2;
-                        }
-                        sQLitePreparedStatement.bindInteger(4, i);
-                        sQLitePreparedStatement.step();
-                        nativeByteBuffer2.reuse();
-                        sQLitePreparedStatement.dispose();
-                        sQLitePreparedStatement.dispose();
-                        return;
-                    }
-                    return;
-                } catch (Throwable th) {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
-                    }
-                    throw th;
-                }
+                ((View) obj).setAlpha(f);
+                return;
+            case 1:
+                ((View) obj).setTranslationX(f);
+                return;
+            case 2:
+                ((View) obj).setTranslationY(f);
+                return;
+            case 3:
+                ((View) obj).setScaleX(f);
+                return;
+            case 4:
+                ((View) obj).setScaleY(f);
+                return;
+            case 5:
+                ((View) obj).setRotation(f);
+                return;
+            case 6:
+                ((View) obj).setRotationX(f);
+                return;
             default:
-                try {
-                    try {
-                        sQLiteDatabase = cn7Var.b;
-                    } catch (Exception e2) {
-                        ug4.g(e2, true);
-                        if (sQLitePreparedStatement == null) {
-                            return;
-                        }
-                    }
-                    if (sQLiteDatabase != null) {
-                        sQLitePreparedStatement = sQLiteDatabase.executeFast("INSERT INTO story_drafts VALUES (?, ?, ?, ?)");
-                        sQLitePreparedStatement.requery();
-                        NativeByteBuffer nativeByteBuffer3 = new NativeByteBuffer(true);
-                        pu3Var.b(nativeByteBuffer3);
-                        NativeByteBuffer nativeByteBuffer4 = new NativeByteBuffer(nativeByteBuffer3.length());
-                        pu3Var.b(nativeByteBuffer4);
-                        sQLitePreparedStatement.bindLong(1, pu3Var.a);
-                        sQLitePreparedStatement.bindLong(2, pu3Var.b);
-                        sQLitePreparedStatement.bindByteBuffer(3, nativeByteBuffer4);
-                        if (pu3Var.G) {
-                            i = 1;
-                        } else if (pu3Var.M) {
-                            i = 2;
-                        }
-                        sQLitePreparedStatement.bindInteger(4, i);
-                        sQLitePreparedStatement.step();
-                        nativeByteBuffer4.reuse();
-                        sQLitePreparedStatement.dispose();
-                        sQLitePreparedStatement.dispose();
-                        return;
-                    }
-                    return;
-                } catch (Throwable th2) {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
-                    }
-                    throw th2;
-                }
+                ((View) obj).setRotationY(f);
+                return;
         }
     }
 }

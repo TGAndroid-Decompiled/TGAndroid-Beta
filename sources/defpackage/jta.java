@@ -1,4 +1,5 @@
 package defpackage;
-public interface jta {
-    void a(yk6 yk6Var);
+public final class jta extends ll1 {
+    public long[] l;
+    public k49 m;
 }

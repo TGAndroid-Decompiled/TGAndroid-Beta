@@ -2,31 +2,29 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class yud extends TLMethod {
-    public boolean broadcast_messages_allowed;
-    public y4c channel;
-    private int flags;
-    public long send_paid_messages_stars;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
-    }
+public final class yud extends TLObject {
+    public String domain;
+    public int expires;
+    public String payload;
 
     @Override
     public final String getName() {
-        return "channels.updatePaidMessagesPrice";
+        return "wallet.proofChallenge";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.payload = inputSerializedData.readString(z);
+        this.expires = inputSerializedData.readInt32(z);
+        this.domain = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1259483771);
-        int flag = TLObject.setFlag(this.flags, 1, this.broadcast_messages_allowed);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.send_paid_messages_stars);
+        outputSerializedData.writeInt32(-1713105145);
+        outputSerializedData.writeString(this.payload);
+        outputSerializedData.writeInt32(this.expires);
+        outputSerializedData.writeString(this.domain);
     }
 }

@@ -1,47 +1,26 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class rob {
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class rob extends tnb {
+    public fyb new_topic;
+    public fyb prev_topic;
 
-    public rob(l20 l20Var) {
-        this.a = l20Var.a;
-        this.b = l20Var.b;
-        this.c = l20Var.c;
+    @Override
+    public final String getName() {
+        return "channelAdminLogEventActionEditTopic";
     }
 
-    public final iii a() {
-        vn2 vn2Var = new vn2((byte) 26, false);
-        Boolean bool = Boolean.FALSE;
-        vn2Var.b = bool;
-        vn2Var.c = Boolean.valueOf(this.a);
-        vn2Var.d = Boolean.valueOf(this.b);
-        vn2Var.e = bool;
-        vn2Var.f = Boolean.valueOf(this.c);
-        return new iii(vn2Var);
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.prev_topic = fyb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.new_topic = fyb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof rob) {
-                rob robVar = (rob) obj;
-                if (this.a == robVar.a && this.b == robVar.b && this.c == robVar.c && kxh.a(null, null)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        Boolean valueOf = Boolean.valueOf(this.a);
-        Boolean valueOf2 = Boolean.valueOf(this.b);
-        Boolean valueOf3 = Boolean.valueOf(this.c);
-        Boolean bool = Boolean.FALSE;
-        return Arrays.hashCode(new Object[]{bool, valueOf, valueOf2, bool, valueOf3, null});
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-261103096);
+        this.prev_topic.serializeToStream(outputSerializedData);
+        this.new_topic.serializeToStream(outputSerializedData);
     }
 }

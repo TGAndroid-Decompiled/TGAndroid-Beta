@@ -5,43 +5,46 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class ree extends TLMethod {
-    private int flags;
-    public n5c password;
+    public int button_id;
+    public int flags;
+    public int msg_id;
+    public h4c peer;
+    public ArrayList<h4c> requested_peers = new ArrayList<>();
+    public String webapp_req_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-422514943 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.dcs = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (amd) TLObject.TLdeserialize("wallet.secretPhraseParts", tLObject, inputSerializedData, i, z);
+        return g8d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "wallet.exportSecretPhrase";
+        return "messages.sendBotRequestedPeer";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
         boolean z;
-        outputSerializedData.writeInt32(-1871197780);
+        outputSerializedData.writeInt32(1818030759);
         int i = this.flags;
-        if (this.password != null) {
+        if (this.webapp_req_id != null) {
             z = true;
         } else {
             z = false;
         }
-        int flag = TLObject.setFlag(i, 1, z);
+        int flag = TLObject.setFlag(i, 2, z);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.password.serializeToStream(outputSerializedData);
+            outputSerializedData.writeInt32(this.msg_id);
         }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.webapp_req_id);
+        }
+        outputSerializedData.writeInt32(this.button_id);
+        Vector.serialize(outputSerializedData, this.requested_peers);
     }
 }

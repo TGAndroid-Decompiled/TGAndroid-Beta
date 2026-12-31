@@ -1,28 +1,29 @@
 package defpackage;
+public final class c32 implements Runnable {
+    public final byte a;
+    public final e32 b;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
-public final class c32 extends FragmentContextView {
-    public final FrameLayout a1;
-    public final g32 b1;
-
-    public c32(g32 g32Var, Context context, e eVar, FrameLayout frameLayout, ule uleVar, FrameLayout frameLayout2) {
-        super(context, eVar, frameLayout, false, uleVar);
-        this.b1 = g32Var;
-        this.a1 = frameLayout2;
+    public c32(e32 e32Var, byte b) {
+        this.a = b;
+        this.b = e32Var;
     }
 
     @Override
-    public final void setVisibility(int i) {
-        boolean z;
-        dn3 dn3Var = this.b1.R;
-        if (i == 0) {
-            z = true;
-        } else {
-            z = false;
+    public final void run() {
+        byte b = this.a;
+        e32 e32Var = this.b;
+        switch (b) {
+            case 0:
+                if (e32Var.f != null) {
+                    e32Var.w = loa.m(new StringBuilder("+"), e32Var.f.phone, oc8.g());
+                    e32Var.s = e32Var.f;
+                    pm.h3(new c32(e32Var, (byte) 1));
+                    return;
+                }
+                return;
+            default:
+                e32Var.c.l(e32Var.w, false);
+                return;
         }
-        dn3Var.j(this.a1, z, true);
     }
 }

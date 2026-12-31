@@ -2,25 +2,33 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class nub extends mub {
-    public String new_value;
-    public String prev_value;
+import org.telegram.tgnet.TLObject;
+public final class nub extends TLObject {
+    public String data;
+
+    public static nub a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (2104790276 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (nub) TLObject.TLdeserialize("dataJSON", tLObject, inputSerializedData, i, z);
+    }
 
     @Override
     public final String getName() {
-        return "channelAdminLogEventActionChangeAbout";
+        return "dataJSON";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.prev_value = inputSerializedData.readString(z);
-        this.new_value = inputSerializedData.readString(z);
+        this.data = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1427671598);
-        outputSerializedData.writeString(this.prev_value);
-        outputSerializedData.writeString(this.new_value);
+        outputSerializedData.writeInt32(2104790276);
+        outputSerializedData.writeString(this.data);
     }
 }

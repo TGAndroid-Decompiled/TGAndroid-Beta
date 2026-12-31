@@ -1,142 +1,20 @@
 package defpackage;
+public interface um0 {
+    int C0();
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.a;
-public final class um0 extends Drawable {
-    public final byte a;
-    public final Drawable b;
-    public int c;
-    public int d;
+    float D0();
 
-    public um0() {
-        this.a = (byte) 1;
-        this.d = 255;
-        this.b = h50.e(a.b, 2131232728);
-    }
+    float H0();
 
-    @Override
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        Drawable drawable = this.b;
-        switch (b) {
-            case 0:
-                drawable.draw(canvas);
-                return;
-            default:
-                float exactCenterX = getBounds().exactCenterX();
-                float exactCenterY = getBounds().exactCenterY();
-                int v0 = yle.v0(null, yle.A6, false);
-                int v02 = yle.v0(null, yle.X5, false);
-                if (this.c != v02) {
-                    this.c = v02;
-                    drawable.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.SRC_IN));
-                }
-                canvas.drawCircle(exactCenterX, exactCenterY, nm.M(7.6666665f), yle.k0(so2.p(v02, this.d)));
-                canvas.drawCircle(exactCenterX, exactCenterY, nm.M(6.6666665f), yle.k0(so2.p(v0, this.d)));
-                su3.d(drawable, exactCenterX, exactCenterY, 17);
-                canvas.translate(0.0f, nm.M(0.66f));
-                canvas.save();
-                canvas.rotate(90.0f, exactCenterX, exactCenterY);
-                su3.b(canvas, drawable, 0.8f);
-                canvas.restore();
-                return;
-        }
-    }
+    int a0();
 
-    @Override
-    public final int getAlpha() {
-        switch (this.a) {
-            case 0:
-                return this.b.getAlpha();
-            default:
-                return this.d;
-        }
-    }
+    float c1();
 
-    @Override
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 1:
-                return nm.M(13.333333f);
-            default:
-                return super.getIntrinsicHeight();
-        }
-    }
+    int f1();
 
-    @Override
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 1:
-                return nm.M(13.333333f);
-            default:
-                return super.getIntrinsicWidth();
-        }
-    }
+    int j();
 
-    @Override
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-                return this.b.getOpacity();
-            default:
-                return -3;
-        }
-    }
+    int o1();
 
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        switch (this.a) {
-            case 0:
-                super.onBoundsChange(rect);
-                int width = rect.width();
-                int i = this.c;
-                int i2 = (width - i) / 2;
-                int height = rect.height();
-                int i3 = this.d;
-                int i4 = (height - i3) / 2;
-                this.b.setBounds(i2, i4, i + i2, i3 + i4);
-                return;
-            default:
-                super.onBoundsChange(rect);
-                return;
-        }
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        byte b = this.a;
-        Drawable drawable = this.b;
-        switch (b) {
-            case 0:
-                drawable.setAlpha(i);
-                return;
-            default:
-                this.d = i;
-                drawable.setAlpha(i);
-                return;
-        }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-    }
-
-    public um0(int i, int i2, Drawable drawable) {
-        this.a = (byte) 0;
-        this.c = i;
-        this.d = i2;
-        this.b = drawable;
-    }
-
-    private final void a(ColorFilter colorFilter) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
+    int y0();
 }

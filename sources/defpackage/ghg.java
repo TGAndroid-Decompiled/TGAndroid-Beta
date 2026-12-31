@@ -1,60 +1,80 @@
 package defpackage;
 
-import android.os.Binder;
 import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
-public abstract class ghg extends Binder implements IInterface {
-    @Override
-    public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i > 16777215) {
-            if (super.onTransact(i, parcel, parcel2, i2)) {
-                return true;
-            }
-        } else {
-            parcel.enforceInterface(getInterfaceDescriptor());
-        }
-        ptg ptgVar = (ptg) this;
-        if (i != 1) {
-            boolean z = false;
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        if (i != 5) {
-                            return false;
+import android.os.Parcelable;
+public final class ghg extends e4 {
+    public static final Parcelable.Creator<ghg> CREATOR = new veg((byte) 15);
+    public final int a;
+    public final IBinder b;
+    public final gt2 c;
+    public final boolean d;
+    public final boolean e;
+
+    public ghg(int i, IBinder iBinder, gt2 gt2Var, boolean z, boolean z2) {
+        this.a = i;
+        this.b = iBinder;
+        this.c = gt2Var;
+        this.d = z;
+        this.e = z2;
+    }
+
+    public final boolean equals(Object obj) {
+        Object ycgVar;
+        if (obj != null) {
+            if (this != obj) {
+                if (obj instanceof ghg) {
+                    ghg ghgVar = (ghg) obj;
+                    if (this.c.equals(ghgVar.c)) {
+                        Object obj2 = null;
+                        IBinder iBinder = this.b;
+                        if (iBinder == null) {
+                            ycgVar = null;
+                        } else {
+                            int i = h5.b;
+                            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
+                            if (queryLocalInterface instanceof fm5) {
+                                ycgVar = (fm5) queryLocalInterface;
+                            } else {
+                                ycgVar = new ycg(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
+                            }
                         }
-                        String stringFlagValue = ptgVar.getStringFlagValue(parcel.readString(), parcel.readString(), parcel.readInt());
-                        parcel2.writeNoException();
-                        parcel2.writeString(stringFlagValue);
-                        return true;
+                        IBinder iBinder2 = ghgVar.b;
+                        if (iBinder2 != null) {
+                            int i2 = h5.b;
+                            IInterface queryLocalInterface2 = iBinder2.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
+                            if (queryLocalInterface2 instanceof fm5) {
+                                obj2 = (fm5) queryLocalInterface2;
+                            } else {
+                                obj2 = new ycg(iBinder2, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
+                            }
+                        }
+                        if (t5i.a(ycgVar, obj2)) {
+                            return true;
+                        }
+                        return false;
                     }
-                    long longFlagValue = ptgVar.getLongFlagValue(parcel.readString(), parcel.readLong(), parcel.readInt());
-                    parcel2.writeNoException();
-                    parcel2.writeLong(longFlagValue);
-                    return true;
+                    return false;
                 }
-                int intFlagValue = ptgVar.getIntFlagValue(parcel.readString(), parcel.readInt(), parcel.readInt());
-                parcel2.writeNoException();
-                parcel2.writeInt(intFlagValue);
-                return true;
+                return false;
             }
-            String readString = parcel.readString();
-            int i3 = omg.a;
-            if (parcel.readInt() != 0) {
-                z = true;
-            }
-            boolean booleanFlagValue = ptgVar.getBooleanFlagValue(readString, z, parcel.readInt());
-            parcel2.writeNoException();
-            parcel2.writeInt(booleanFlagValue ? 1 : 0);
             return true;
         }
-        ptgVar.init(u08.T(parcel.readStrongBinder()));
-        parcel2.writeNoException();
-        return true;
+        return false;
     }
 
     @Override
-    public IBinder asBinder() {
-        return this;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        o8i.f(parcel, 2, this.b);
+        o8i.k(parcel, 3, this.c, i);
+        o8i.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        o8i.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        o8i.s(parcel, r);
     }
 }

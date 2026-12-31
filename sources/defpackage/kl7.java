@@ -1,65 +1,52 @@
 package defpackage;
+public final class kl7 implements gj7 {
+    public final float a;
+    public final float b;
 
-import org.telegram.messenger.Utilities;
-public final class kl7 implements Runnable {
-    public final int H;
-    public final boolean I;
-    public final boolean J;
-    public final cn7 a;
-    public final wqe b;
-    public final xqe c;
-    public final long d;
-    public final long e;
-    public final int f;
-    public final int h;
-    public final int n;
-    public final int r;
-    public final int s;
-    public final int w;
-    public final int x;
-    public final long y;
-
-    public kl7(cn7 cn7Var, wqe wqeVar, xqe xqeVar, long j, long j2, int i, int i2, int i3, int i4, int i5, int i6, int i7, long j3, int i8, boolean z, boolean z2) {
-        this.a = cn7Var;
-        this.b = wqeVar;
-        this.c = xqeVar;
-        this.d = j;
-        this.e = j2;
-        this.f = i;
-        this.h = i2;
-        this.n = i3;
-        this.r = i4;
-        this.s = i5;
-        this.w = i6;
-        this.x = i7;
-        this.y = j3;
-        this.H = i8;
-        this.I = z;
-        this.J = z2;
+    public kl7(float f, float f2) {
+        boolean z;
+        if (f >= -90.0f && f <= 90.0f && f2 >= -180.0f && f2 <= 180.0f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        a7i.e("Invalid latitude or longitude", z);
+        this.a = f;
+        this.b = f2;
     }
 
     @Override
-    public final void run() {
-        cn7 cn7Var = this.a;
-        wqe wqeVar = this.b;
-        xqe xqeVar = this.c;
-        long j = this.d;
-        long j2 = this.e;
-        int i = this.f;
-        int i2 = this.h;
-        int i3 = this.n;
-        int i4 = this.r;
-        int i5 = this.s;
-        int i6 = this.w;
-        int i7 = this.x;
-        long j3 = this.y;
-        int i8 = this.H;
-        boolean z = this.I;
-        boolean z2 = this.J;
-        xqe.a(wqeVar);
-        wqe d = xqe.d(xqeVar, "MessagesStorage.getMessages");
-        em7 h0 = cn7Var.h0(j, j2, i, i2, i3, i4, i5, i6, i7, j3, i8, z, z2, xqeVar);
-        xqe.a(d);
-        Utilities.d.b(new fk7(xqe.d(xqeVar, "MessagesStorage.getMessages: stageQueue.postRunnable"), h0, (byte) 9));
+    public final qq4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && kl7.class == obj.getClass()) {
+            kl7 kl7Var = (kl7) obj;
+            if (this.a == kl7Var.a && this.b == kl7Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.floatToIntBits(this.b) + ((Float.floatToIntBits(this.a) + 527) * 31);
+    }
+
+    public final String toString() {
+        return "xyz: latitude=" + this.a + ", longitude=" + this.b;
+    }
+
+    @Override
+    public final void b(cx6 cx6Var) {
     }
 }

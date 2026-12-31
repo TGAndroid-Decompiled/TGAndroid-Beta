@@ -1,46 +1,46 @@
 package defpackage;
-public final class qng extends xng {
-    public final transient int r;
-    public final transient int s;
-    public final xng w;
+public final class qng extends sng {
+    public final transient int h;
+    public final transient int n;
+    public final sng r;
 
-    public qng(xng xngVar, int i, int i2) {
-        super((byte) 4);
-        this.w = xngVar;
-        this.r = i;
-        this.s = i2;
+    public qng(sng sngVar, int i, int i2) {
+        super((byte) 0);
+        this.r = sngVar;
+        this.h = i;
+        this.n = i2;
+    }
+
+    @Override
+    public final int g() {
+        return this.r.h() + this.h + this.n;
     }
 
     @Override
     public final Object get(int i) {
-        q7i.a(i, this.s);
-        return this.w.get(i + this.r);
+        hli.a(i, this.n);
+        return this.r.get(i + this.h);
     }
 
     @Override
-    public final int q() {
-        return this.w.s() + this.r + this.s;
+    public final int h() {
+        return this.r.h() + this.h;
     }
 
     @Override
-    public final int s() {
-        return this.w.s() + this.r;
+    public final Object[] k() {
+        return this.r.k();
+    }
+
+    @Override
+    public final sng subList(int i, int i2) {
+        hli.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
     }
 
     @Override
     public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override
-    public final xng subList(int i, int i2) {
-        q7i.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+        return this.n;
     }
 }

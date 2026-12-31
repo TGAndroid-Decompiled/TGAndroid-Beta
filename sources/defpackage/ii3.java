@@ -1,35 +1,305 @@
 package defpackage;
-public final class ii3 {
-    public static final ii3 c = new ii3(new Object());
-    public static final String d;
-    public static final String e;
-    public final int a = 0;
-    public final int b = 0;
 
-    static {
-        String str = lbf.a;
-        d = "1";
-        e = "2";
-    }
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.a;
+public final class ii3 extends FrameLayout {
+    public kpa H;
+    public long I;
+    public boolean J;
+    public boolean K;
+    public boolean L;
+    public long M;
+    public float N;
+    public float O;
+    public float P;
+    public float Q;
+    public boolean R;
+    public final f9b S;
+    public float T;
+    public float U;
+    public f79 V;
+    public ai3 W;
+    public boolean a;
+    public final float a0;
+    public int b;
+    public boolean b0;
+    public boolean c;
+    public boolean c0;
+    public boolean d;
+    public boolean d0;
+    public uw0 e;
+    public final un e0;
+    public s8d f;
+    public final bk3 f0;
+    public iqb h;
+    public final nd0 n;
+    public final ImageReceiver r;
+    public final ImageReceiver s;
+    public final nd0 w;
+    public boolean x;
+    public final FrameLayout y;
 
-    public ii3(lo7 lo7Var) {
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof ii3) {
-                ii3 ii3Var = (ii3) obj;
-                if (this.a == ii3Var.a && this.b == ii3Var.b) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public ii3(bk3 bk3Var, Context context) {
+        super(context);
+        boolean z;
+        this.f0 = bk3Var;
+        this.n = new nd0((wue) null);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.r = imageReceiver;
+        ImageReceiver imageReceiver2 = new ImageReceiver(this);
+        this.s = imageReceiver2;
+        this.w = new nd0((wue) null);
+        this.x = true;
+        f9b f9bVar = new f9b(null, true);
+        this.S = f9bVar;
+        this.T = 1.0f;
+        this.U = 1.0f;
+        this.a0 = 1.0f;
+        this.e0 = new un(this, 0L, 350L, t43.h);
+        if (bk3Var.b == 1) {
+            z = true;
+        } else {
+            z = false;
         }
-        return true;
+        f9bVar.o = z;
+        f9bVar.D = true;
+        imageReceiver.N0 = true;
+        imageReceiver.C1 = true;
+        FrameLayout frameLayout = new FrameLayout(getContext());
+        this.y = frameLayout;
+        frameLayout.setClipChildren(false);
+        if (!this.R) {
+            setClipChildren(false);
+        }
+        b();
+        addView(frameLayout, g2i.c(-2.0f, -1));
+        imageReceiver.o0(pm.M(48.0f) / 2);
+        imageReceiver2.o0(pm.M(48.0f) / 2);
     }
 
-    public final int hashCode() {
-        return (((16337 + this.a) * 31) + this.b) * 31;
+    public void setClipInParent(boolean z) {
+        if (getParent() != null) {
+            ((ViewGroup) getParent()).setClipChildren(z);
+        }
+        if (getParent() != null && getParent().getParent() != null && getParent().getParent().getParent() != null) {
+            ((ViewGroup) getParent().getParent().getParent()).setClipChildren(z);
+        }
+    }
+
+    public final void b() {
+        int textColor;
+        kpa kpaVar = new kpa(getContext());
+        this.H = kpaVar;
+        kpaVar.setTypeface(pm.o());
+        this.H.setGravity(17);
+        this.H.setTextSize(11);
+        kpa kpaVar2 = this.H;
+        textColor = this.f0.getTextColor();
+        kpaVar2.setTextColor(textColor);
+        ws7.i(this.H);
+        this.H.setMaxLines(1);
+        this.y.addView(this.H, g2i.d(-1, -2.0f, 0, 1.0f, 0.0f, 1.0f, 0.0f));
+        this.r.o0(pm.M(48.0f) / 2);
+        this.s.o0(pm.M(48.0f) / 2);
+    }
+
+    public final void c(Canvas canvas, float f, float f2, float f3) {
+        int i;
+        bk3 bk3Var = this.f0;
+        Paint paint = bk3Var.L;
+        int i2 = bk3Var.b;
+        Paint paint2 = bk3Var.K;
+        t8b t8bVar = bk3Var.s;
+        Drawable drawable = bk3Var.c;
+        if (this.J && !t8bVar.J(this.I) && Utilities.y(t8bVar.E(this.I))) {
+            float M = f + pm.M(16.0f);
+            float M2 = f2 + pm.M(16.0f);
+            paint2.setColor(ave.q1(f3, bk3Var.f(ave.Ql)));
+            if (i2 == 0) {
+                paint.setColor(ave.q1(f3, bk3Var.f(ave.m8)));
+            } else {
+                paint.setColor(ave.q1(f3, bk3Var.f(ave.G8)));
+            }
+            canvas.drawCircle(M, M2, pm.M(11.0f), paint);
+            canvas.drawCircle(M, M2, pm.M(9.0f), paint2);
+            if (i2 == 0) {
+                i = ave.m8;
+            } else {
+                i = ave.G8;
+            }
+            int f4 = bk3Var.f(i);
+            if (f4 != bk3Var.e) {
+                bk3Var.e = f4;
+                drawable.setColorFilter(new PorterDuffColorFilter(f4, PorterDuff.Mode.MULTIPLY));
+            }
+            drawable.setAlpha((int) (f3 * 255.0f));
+            drawable.setBounds((int) (M - (drawable.getIntrinsicWidth() / 2.0f)), (int) (M2 - (drawable.getIntrinsicHeight() / 2.0f)), (int) ((drawable.getIntrinsicWidth() / 2.0f) + M), (int) ((drawable.getIntrinsicHeight() / 2.0f) + M2));
+            drawable.draw(canvas);
+        }
+    }
+
+    public final void d(float f, float f2, float f3, boolean z) {
+        float i;
+        int i2;
+        int i3 = (this.N > f ? 1 : (this.N == f ? 0 : -1));
+        bk3 bk3Var = this.f0;
+        if (i3 != 0 || this.O != f2 || 0.0f != f3 || this.c0 != z) {
+            this.c0 = z;
+            this.N = f;
+            this.O = f2;
+            invalidate();
+            bk3Var.h.invalidate();
+        }
+        if (this.R) {
+            i = 0.0f;
+        } else {
+            i = 1.0f - Utilities.i(bk3Var.R / bk3Var.F0, 1.0f, 0.0f);
+        }
+        this.U = i;
+        float f4 = i * this.T;
+        FrameLayout frameLayout = this.y;
+        frameLayout.setAlpha(f4);
+        if (f4 > 0.0f) {
+            i2 = 0;
+        } else {
+            i2 = 4;
+        }
+        frameLayout.setVisibility(i2);
+    }
+
+    @Override
+    public final void dispatchDraw(android.graphics.Canvas r31) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ii3.dispatchDraw(android.graphics.Canvas):void");
+    }
+
+    public float getCy() {
+        float M = pm.M(26.33f);
+        return pm.V1(pm.M(5.0f), (a.getCurrentActionBarHeight() - M) / 2.0f, this.f0.g0) + (pm.V1(pm.M(48.0f), M, this.N) / 2.0f);
+    }
+
+    @Override
+    public final void invalidate() {
+        if (this.R || (this.a && getParent() != null)) {
+            ViewParent parent = getParent();
+            bk3 bk3Var = this.f0;
+            ci3 ci3Var = bk3Var.r;
+            if (parent == ci3Var) {
+                ci3Var.invalidate();
+            } else {
+                bk3Var.invalidate();
+            }
+        }
+        super.invalidate();
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.r.H();
+        this.s.H();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.r.J();
+        this.s.J();
+        this.S.g();
+        uw0 uw0Var = this.e;
+        if (uw0Var != null) {
+            uw0Var.a();
+            this.e = null;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        if (this.R) {
+            i3 = pm.M(70.0f);
+        } else {
+            i3 = this.f0.Q;
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(i3, 1073741824), View.MeasureSpec.makeMeasureSpec(pm.M(81.0f), 1073741824));
+    }
+
+    public void setCrossfadeTo(long j) {
+        boolean z;
+        s8d s8dVar;
+        if (this.M != j) {
+            this.M = j;
+            if (j != -1) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.L = z;
+            ImageReceiver imageReceiver = this.s;
+            if (z) {
+                int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+                int i2 = this.f0.f;
+                if (i > 0) {
+                    s8d b2 = gg7.w1(i2).b2(Long.valueOf(j));
+                    this.f = b2;
+                    this.h = null;
+                    s8dVar = b2;
+                } else {
+                    iqb O0 = gg7.w1(i2).O0(Long.valueOf(-j));
+                    this.h = O0;
+                    this.f = null;
+                    s8dVar = O0;
+                }
+                if (s8dVar != null) {
+                    nd0 nd0Var = this.w;
+                    nd0Var.q(s8dVar);
+                    imageReceiver.S(s8dVar, nd0Var, null);
+                    return;
+                }
+                return;
+            }
+            imageReceiver.f();
+        }
+    }
+
+    public void setDialogId(long r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ii3.setDialogId(long):void");
+    }
+
+    @Override
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+        f9b f9bVar = this.S;
+        if (z && f9bVar.H == null) {
+            f9bVar.H = new a61(this, 1.5f, 5.0f);
+        }
+        a61 a61Var = f9bVar.H;
+        if (a61Var != null) {
+            a61Var.c(z);
+        }
+    }
+
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (this.R || (this.a && getParent() != null)) {
+            ViewParent parent = getParent();
+            bk3 bk3Var = this.f0;
+            ci3 ci3Var = bk3Var.r;
+            if (parent == ci3Var) {
+                ci3Var.invalidate();
+            }
+            bk3Var.invalidate();
+        }
+        super.invalidate(i, i2, i3, i4);
     }
 }

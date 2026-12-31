@@ -5,23 +5,27 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class tae extends TLMethod {
-    public y6c call;
-    public String title;
+    public int version;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (1567563288 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (p9c) TLObject.TLdeserialize("mapIndex", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "phone.editGroupCallTitle";
+        return "messages.getMapIndex";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(480685066);
-        this.call.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeInt32(-1230682608);
+        outputSerializedData.writeInt32(this.version);
     }
 }

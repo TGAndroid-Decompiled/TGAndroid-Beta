@@ -1,11 +1,6 @@
 package defpackage;
-public final class ma5 implements AutoCloseable {
-    public bfe a;
-    public pa5 b;
-    public byte[] c;
+public interface ma5 {
+    void a();
 
-    @Override
-    public final void close() {
-        this.b.close();
-    }
+    void b();
 }

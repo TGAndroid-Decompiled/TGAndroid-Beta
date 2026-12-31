@@ -1,93 +1,128 @@
 package defpackage;
+
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.LaunchActivity;
 public abstract class l6i {
-    public static final w6i a;
+    public static int a = 1500;
 
-    static {
-        w6i w6iVar;
-        if (d6i.e && d6i.d && !ekh.a()) {
-            w6iVar = new w6i((byte) 1);
-        } else {
-            w6iVar = new w6i((byte) 0);
+    public static boolean a() {
+        Activity activity = LaunchActivity.N1;
+        if (activity == null) {
+            activity = pm.X(a.b);
         }
-        a = w6iVar;
+        if (activity == null) {
+            return false;
+        }
+        return activity.shouldShowRequestPermissionRationale("android.permission.POST_NOTIFICATIONS");
     }
 
-    public static int a(String str) {
-        int length = str.length();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < length && str.charAt(i2) < 128) {
-            i2++;
+    public static void b(String[] strArr, String[] strArr2, yjf yjfVar) {
+        Activity activity = LaunchActivity.N1;
+        if (activity == null) {
+            activity = pm.X(a.b);
         }
-        int i3 = length;
-        while (true) {
-            if (i2 >= length) {
-                break;
-            }
-            char charAt = str.charAt(i2);
-            if (charAt < 2048) {
-                i3 += (127 - charAt) >>> 31;
-                i2++;
-            } else {
-                int length2 = str.length();
-                while (i2 < length2) {
-                    char charAt2 = str.charAt(i2);
-                    if (charAt2 < 2048) {
-                        i += (127 - charAt2) >>> 31;
-                    } else {
-                        i += 2;
-                        if (55296 <= charAt2 && charAt2 <= 57343) {
-                            if (Character.codePointAt(str, i2) >= 65536) {
-                                i2++;
-                            } else {
-                                throw new u6i(i2, length2);
-                            }
-                        }
+        if (activity == null) {
+            return;
+        }
+        for (String str : strArr) {
+            if (activity.checkSelfPermission(str) != 0) {
+                for (String str2 : strArr) {
+                    if (activity.shouldShowRequestPermissionRationale(str2)) {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, activity);
+                        int i = ave.F5;
+                        alertDialog$Builder.l(2131624137, 72, ave.v0(null, i, false), null);
+                        alertDialog$Builder.m(i, null);
+                        alertDialog$Builder.a.X = pm.X2(rf6.M0(2131746841, null));
+                        alertDialog$Builder.j(rf6.M0(2131746832, null), new ig(activity, (byte) 5));
+                        alertDialog$Builder.g(rf6.M0(2131751695, null), null);
+                        alertDialog$Builder.a.show();
+                        yjfVar.a(Boolean.FALSE);
+                        return;
                     }
-                    i2++;
                 }
-                i3 += i;
+                e(strArr2, new hc8(strArr2, activity, yjfVar, (byte) 1));
+                return;
             }
         }
-        if (i3 >= length) {
-            return i3;
-        }
-        StringBuilder sb = new StringBuilder(54);
-        sb.append("UTF-8 length does not fit in int: ");
-        sb.append(i3 + 4294967296L);
-        throw new IllegalArgumentException(sb.toString());
+        yjfVar.a(Boolean.TRUE);
     }
 
-    public static int b(int i, int i2, byte[] bArr) {
-        int i3;
-        int i4 = bArr[i - 1];
-        int i5 = i2 - i;
-        if (i5 != 0) {
-            if (i5 != 1) {
-                if (i5 == 2) {
-                    int i6 = bArr[i];
-                    int i7 = bArr[i + 1];
-                    if (i4 > -12 || i6 > -65 || i7 > -65) {
-                        return -1;
-                    }
-                    i4 ^= i6 << 8;
-                    i3 = i7 << 16;
-                } else {
-                    wa5.i();
-                    return 0;
-                }
-            } else {
-                int i8 = bArr[i];
-                if (i4 > -12 || i8 > -65) {
-                    return -1;
-                }
-                i3 = i8 << 8;
+    public static void c(int i, int i2, String[] strArr, String[] strArr2, yjf yjfVar) {
+        Activity activity = LaunchActivity.N1;
+        if (activity == null) {
+            activity = pm.X(a.b);
+        }
+        if (activity == null) {
+            return;
+        }
+        for (String str : strArr) {
+            if (activity.checkSelfPermission(str) == 0) {
+                yjfVar.a(Boolean.TRUE);
+                return;
             }
-            return i4 ^ i3;
-        } else if (i4 > -12) {
-            return -1;
-        } else {
-            return i4;
+        }
+        for (String str2 : strArr) {
+            if (!activity.shouldShowRequestPermissionRationale(str2)) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, activity);
+                int i3 = ave.F5;
+                alertDialog$Builder.l(i, 72, ave.v0(null, i3, false), null);
+                alertDialog$Builder.m(i3, null);
+                alertDialog$Builder.a.X = pm.X2(rf6.M0(i2, null));
+                alertDialog$Builder.j(rf6.M0(2131746832, null), new ig(activity, (byte) 4));
+                alertDialog$Builder.g(rf6.M0(2131751695, null), null);
+                alertDialog$Builder.a.show();
+                yjfVar.a(Boolean.FALSE);
+                return;
+            }
+        }
+        e(strArr2, new hc8(strArr2, activity, yjfVar, (byte) 0));
+    }
+
+    public static boolean d(String str) {
+        Context context = LaunchActivity.N1;
+        if (context == null) {
+            context = pm.X(a.b);
+        }
+        if (context != null && context.checkSelfPermission(str) == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public static void e(String[] strArr, yjf yjfVar) {
+        Activity activity = LaunchActivity.N1;
+        if (activity == null) {
+            activity = pm.X(a.b);
+        }
+        if (activity == null) {
+            return;
+        }
+        int i = a;
+        a = i + 1;
+        ss7[] ss7VarArr = {new ic8(i, yjfVar, ss7VarArr)};
+        ws7.e().a(ss7VarArr[0], ws7.y5);
+        activity.requestPermissions(strArr, i);
+    }
+
+    public static void f() {
+        Activity activity = LaunchActivity.N1;
+        if (activity == null) {
+            activity = pm.X(a.b);
+        }
+        if (activity == null) {
+            return;
+        }
+        Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+        intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+        try {
+            activity.startActivity(intent);
+        } catch (Exception e) {
+            qe4.g(e, true);
         }
     }
 }

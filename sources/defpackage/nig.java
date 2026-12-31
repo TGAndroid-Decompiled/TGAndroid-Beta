@@ -1,156 +1,168 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-public abstract class nig extends afg implements List, RandomAccess {
-    public static final eig f = new eig(hlg.r, 0);
+import android.location.Location;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import java.util.HashMap;
+public final class nig extends xcg {
+    public final byte b = 1;
+    public final Object c;
 
-    @Override
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
+    public nig(bn3 bn3Var) {
+        super("com.google.android.gms.maps.internal.ICancelableCallback", (byte) 9);
+        this.c = bn3Var;
     }
 
     @Override
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public int c(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
-        }
-        return size;
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) >= 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof List) {
-                List list = (List) obj;
-                int size = size();
-                if (size == list.size()) {
-                    if (list instanceof RandomAccess) {
-                        for (int i = 0; i < size; i++) {
-                            if (tci.a(get(i), list.get(i))) {
-                            }
-                        }
-                        return true;
-                    }
-                    eig listIterator = listIterator(0);
-                    Iterator it = list.iterator();
-                    while (true) {
-                        if (listIterator.hasNext()) {
-                            if (it.hasNext()) {
-                                if (!tci.a(listIterator.next(), it.next())) {
-                                    break;
-                                }
-                            } else {
-                                break;
-                            }
-                        } else if (!it.hasNext()) {
-                            return true;
-                        }
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        byte b = this.b;
+        djg djgVar = null;
+        mjh mjhVar = null;
+        int i2 = 2;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                if (i != 1) {
+                    return false;
+                }
+                IBinder readStrongBinder = parcel.readStrongBinder();
+                if (readStrongBinder != null) {
+                    IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.model.internal.IMarkerDelegate");
+                    if (queryLocalInterface instanceof djg) {
+                        djgVar = (djg) queryLocalInterface;
+                    } else {
+                        djgVar = new ycg(readStrongBinder, "com.google.android.gms.maps.model.internal.IMarkerDelegate", (byte) 6);
                     }
                 }
-            }
-            return false;
+                hug.a(parcel);
+                jp6 jp6Var = new jp6(djgVar);
+                HashMap hashMap = ((p55) ((dz4) obj).b).b;
+                if (((o55) hashMap.get(jp6Var)) == null) {
+                    hashMap.put(jp6Var, new o55(jp6Var));
+                }
+                parcel2.writeNoException();
+                parcel2.writeInt(1);
+                return true;
+            case 1:
+                bn3 bn3Var = (bn3) obj;
+                if (i != 1) {
+                    if (i != 2) {
+                        return false;
+                    }
+                    ((e17) bn3Var.b).g();
+                } else {
+                    ((e17) bn3Var.b).g();
+                }
+                parcel2.writeNoException();
+                return true;
+            case 2:
+                if (i != 1) {
+                    return false;
+                }
+                IBinder readStrongBinder2 = parcel.readStrongBinder();
+                if (readStrongBinder2 != null) {
+                    IInterface queryLocalInterface2 = readStrongBinder2.queryLocalInterface("com.google.android.gms.maps.internal.IGoogleMapDelegate");
+                    if (queryLocalInterface2 instanceof mjh) {
+                        mjhVar = (mjh) queryLocalInterface2;
+                    } else {
+                        mjhVar = new ycg(readStrongBinder2, "com.google.android.gms.maps.internal.IGoogleMapDelegate", (byte) 6);
+                    }
+                }
+                hug.a(parcel);
+                r55 r55Var = (r55) obj;
+                nw3 nw3Var = new nw3(mjhVar);
+                hm2 hm2Var = r55Var.a;
+                ?? r6 = r55Var.b;
+                ?? obj2 = new Object();
+                obj2.b = new HashMap();
+                obj2.c = new HashMap();
+                obj2.a = nw3Var;
+                r6.accept(obj2);
+                hm2Var.r((o2a) hm2Var.b);
+                parcel2.writeNoException();
+                return true;
+            case 3:
+                if (i != 1) {
+                    return false;
+                }
+                jo5 T = nw7.T(parcel.readStrongBinder());
+                hug.a(parcel);
+                ((r42) ((dz4) obj).b).accept((Location) nw7.U(T));
+                parcel2.writeNoException();
+                return true;
+            case 4:
+                if (i != 1) {
+                    return false;
+                }
+                ((l42) ((dz4) obj).b).run();
+                parcel2.writeNoException();
+                return true;
+            case 5:
+                if (i != 1) {
+                    return false;
+                }
+                int readInt = parcel.readInt();
+                hug.a(parcel);
+                kn5 kn5Var = (kn5) ((dz4) obj).b;
+                if (readInt != 2) {
+                    i2 = 3;
+                    if (readInt != 3) {
+                        i2 = 1;
+                    }
+                }
+                kn5Var.c(i2);
+                parcel2.writeNoException();
+                return true;
+            case 6:
+                if (i != 1) {
+                    return false;
+                }
+                ((hg6) ((dz4) obj).b).run();
+                parcel2.writeNoException();
+                return true;
+            default:
+                if (i != 1) {
+                    return false;
+                }
+                ((l42) ((dz4) obj).b).run();
+                parcel2.writeNoException();
+                return true;
         }
-        return true;
     }
 
-    @Override
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
+    public nig(dz4 dz4Var) {
+        super("com.google.android.gms.maps.internal.IOnMarkerClickListener", (byte) 9);
+        this.c = dz4Var;
     }
 
-    @Override
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
-            }
-        }
-        return -1;
+    public nig(dz4 dz4Var, byte b) {
+        super("com.google.android.gms.maps.internal.IOnMyLocationChangeListener", (byte) 9);
+        this.c = dz4Var;
     }
 
-    @Override
-    public final Iterator iterator() {
-        return listIterator(0);
+    public nig(dz4 dz4Var, byte b, boolean z) {
+        super("com.google.android.gms.maps.internal.IOnCameraIdleListener", (byte) 9);
+        this.c = dz4Var;
     }
 
-    @Override
-    public nig subList(int i, int i2) {
-        ldi.b(i, i2, size());
-        int i3 = i2 - i;
-        if (i3 == size()) {
-            return this;
-        }
-        if (i3 == 0) {
-            return hlg.r;
-        }
-        return new kig(this, i, i3);
+    public nig(dz4 dz4Var, char c) {
+        super("com.google.android.gms.maps.internal.IOnMapLoadedCallback", (byte) 9);
+        this.c = dz4Var;
     }
 
-    @Override
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
+    public nig(dz4 dz4Var, int i) {
+        super("com.google.android.gms.maps.internal.IOnCameraMoveStartedListener", (byte) 9);
+        this.c = dz4Var;
     }
 
-    @Override
-    public final ListIterator listIterator() {
-        return listIterator(0);
+    public nig(dz4 dz4Var, short s) {
+        super("com.google.android.gms.maps.internal.IOnCameraMoveListener", (byte) 9);
+        this.c = dz4Var;
     }
 
-    @Override
-    public final eig listIterator(int i) {
-        int size = size();
-        if (i >= 0 && i <= size) {
-            if (isEmpty()) {
-                return f;
-            }
-            return new eig(this, i);
-        }
-        bs3.d(ldi.c(i, size, "index"));
-        return null;
-    }
-
-    @Override
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
+    public nig(r55 r55Var) {
+        super("com.google.android.gms.maps.internal.IOnMapReadyCallback", (byte) 9);
+        this.c = r55Var;
     }
 }

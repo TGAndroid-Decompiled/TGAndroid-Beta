@@ -1,29 +1,38 @@
 package defpackage;
 
-import org.telegram.ui.PrivacyControlActivity;
-public final class mx8 implements re {
-    public final byte a;
-    public final PrivacyControlActivity b;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public final class mx8 implements xq5 {
+    public final Runnable[] a;
 
-    public mx8(PrivacyControlActivity privacyControlActivity, byte b) {
-        this.a = b;
-        this.b = privacyControlActivity;
+    public mx8(Runnable[] runnableArr) {
+        this.a = runnableArr;
     }
 
     @Override
-    public final void u(ze zeVar, int i) {
-        byte b = this.a;
-        PrivacyControlActivity privacyControlActivity = this.b;
-        switch (b) {
-            case 0:
-                privacyControlActivity.R0();
-                return;
-            case 1:
-                privacyControlActivity.finishFragment();
-                return;
-            default:
-                privacyControlActivity.finishFragment();
-                return;
+    public final void T(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        if (imageReceiver.A()) {
+            Runnable[] runnableArr = this.a;
+            if (runnableArr[0] != null) {
+                a79 x = imageReceiver.x();
+                if (x == null) {
+                    runnableArr[0].run();
+                    runnableArr[0] = null;
+                } else if (x.u()) {
+                    x.C0 = new nv8(runnableArr, (byte) 5);
+                } else {
+                    runnableArr[0].run();
+                    runnableArr[0] = null;
+                }
+            }
         }
+    }
+
+    @Override
+    public final void I(ImageReceiver imageReceiver) {
+    }
+
+    @Override
+    public final void t0(int i, Drawable drawable) {
     }
 }

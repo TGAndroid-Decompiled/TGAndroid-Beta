@@ -2,30 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class jqd extends TLMethod {
-    public boolean display_close_button;
-    private int flags;
-    public boolean open_external_browser;
-
+public final class jqd extends hqd {
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return o7d.a(inputSerializedData, i, z);
+    public final String getName() {
+        return "payments.paymentFormStarGift";
     }
 
     @Override
-    public final String getName() {
-        return "account.updateWebBrowserSettings";
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.form_id = inputSerializedData.readInt64(z);
+        this.invoice = p8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1696627970);
-        int flag = TLObject.setFlag(this.flags, 1, this.open_external_browser);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.display_close_button);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt32(-1272590367);
+        outputSerializedData.writeInt64(this.form_id);
+        this.invoice.serializeToStream(outputSerializedData);
     }
 }

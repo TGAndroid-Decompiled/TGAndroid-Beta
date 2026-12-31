@@ -1,35 +1,27 @@
 package defpackage;
 
-import android.view.ViewGroup;
-public final class yge extends ViewGroup.MarginLayoutParams {
-    public ahe a;
-    public ahe b;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class yge extends TLMethod {
+    public ArrayList<y5c> stargift;
 
-    public yge() {
-        super(-2, -2);
-        ahe aheVar = ahe.e;
-        this.a = aheVar;
-        this.b = aheVar;
-        setMargins(Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE);
-        this.a = aheVar;
-        this.b = aheVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return g8d.a(inputSerializedData, i, z);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || yge.class != obj.getClass()) {
-            return false;
-        }
-        yge ygeVar = (yge) obj;
-        if (this.b.equals(ygeVar.b) && this.a.equals(ygeVar.a)) {
-            return true;
-        }
-        return false;
+    @Override
+    public final String getName() {
+        return "payments.craftStarGift";
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1325832113);
+        Vector.serialize(outputSerializedData, this.stargift);
     }
 }

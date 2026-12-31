@@ -1,36 +1,21 @@
 package defpackage;
+public final class jb3 extends ki0 {
+    public final ib3 d;
 
-import android.content.DialogInterface;
-public final class jb3 implements DialogInterface.OnClickListener {
-    public final byte a;
-    public final int b;
-
-    public jb3(int i, byte b) {
-        this.a = b;
-        this.b = i;
+    public jb3(ib3 ib3Var, long j, long j2) {
+        super(j, j2);
+        this.d = ib3Var;
     }
 
     @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        switch (this.a) {
-            case 0:
-                int i2 = 2 - i;
-                if (i2 == this.b) {
-                    apa.v(-1);
-                    return;
-                } else {
-                    apa.v(i2);
-                    return;
-                }
-            default:
-                int i3 = 2 - i;
-                if (i3 == this.b) {
-                    apa.v(-1);
-                    return;
-                } else {
-                    apa.v(i3);
-                    return;
-                }
-        }
+    public final long f() {
+        a();
+        return this.d.e(this.c);
+    }
+
+    @Override
+    public final long z() {
+        a();
+        return this.d.d(this.c);
     }
 }

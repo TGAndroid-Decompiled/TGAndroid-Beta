@@ -1,14 +1,12 @@
 package defpackage;
-public interface wgf {
-    public static final vgf F = new vgf((byte) 0);
 
-    void A0(ygf ygfVar);
-
-    void E0();
-
-    void e(ahf ahfVar);
-
-    void onFirstFrameRendered();
-
-    void p0();
+import android.text.PrecomputedText;
+public final class wgf extends jri {
+    @Override
+    public final boolean L(CharSequence charSequence) {
+        if (!(charSequence instanceof PrecomputedText)) {
+            return false;
+        }
+        return true;
+    }
 }

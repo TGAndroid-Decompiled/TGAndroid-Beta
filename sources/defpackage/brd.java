@@ -1,28 +1,25 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class brd extends TLMethod {
-    public i4c tone;
-    public boolean unsave;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
-    }
+import org.telegram.tgnet.Vector;
+public final class brd extends ard {
+    public ArrayList<kxc> collections;
 
     @Override
     public final String getName() {
-        return "aicompose.saveTone";
+        return "payments.starGiftCollections";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.collections = Vector.deserialize(inputSerializedData, new ppd((byte) 12), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(394447793);
-        this.tone.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.unsave);
+        outputSerializedData.writeInt32(-1977011469);
+        Vector.serialize(outputSerializedData, this.collections);
     }
 }

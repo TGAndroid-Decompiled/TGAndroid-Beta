@@ -1,72 +1,166 @@
 package defpackage;
 
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
-import org.json.JSONObject;
-public final class ot0 implements SensorEventListener {
-    public long a;
-    public float[] b;
-    public float[] c;
-    public final qt0 d;
+import android.content.Context;
+import android.graphics.Canvas;
+public final class ot0 extends hc2 {
+    public final byte Ye;
 
-    public ot0(qt0 qt0Var) {
-        this.d = qt0Var;
-    }
-
-    public final void a() {
-        if (this.b != null && this.c != null) {
-            qt0 qt0Var = this.d;
-            if (qt0Var.k != null) {
-                this.a = System.currentTimeMillis();
-                float[] fArr = new float[9];
-                if (SensorManager.getRotationMatrix(fArr, new float[9], this.b, this.c)) {
-                    float[] fArr2 = new float[3];
-                    SensorManager.getOrientation(fArr, fArr2);
-                    try {
-                        JSONObject jSONObject = new JSONObject();
-                        jSONObject.put("absolute", true);
-                        jSONObject.put("alpha", -fArr2[0]);
-                        jSONObject.put("beta", -fArr2[1]);
-                        jSONObject.put("gamma", fArr2[2]);
-                        dx0 dx0Var = qt0Var.k;
-                        dx0Var.c("window.Telegram.WebView.receiveEvent('device_orientation_changed', " + jSONObject + ");");
-                    } catch (Exception unused) {
-                    }
-                }
-            }
-        }
+    public ot0(Context context, int i, boolean z, f17 f17Var, wue wueVar) {
+        super(context, i, z, f17Var, wueVar);
+        this.Ye = (byte) 1;
     }
 
     @Override
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        qt0 qt0Var = this.d;
-        nt0 nt0Var = qt0Var.q;
-        if (nt0Var != null) {
-            nm.r(nt0Var);
-            qt0Var.q = null;
-        }
-        if (!qt0Var.l && qt0Var.k != null) {
-            long currentTimeMillis = System.currentTimeMillis() - this.a;
-            if (sensorEvent.sensor.getType() == 1) {
-                this.b = sensorEvent.values;
-            }
-            if (sensorEvent.sensor.getType() == 2) {
-                this.c = sensorEvent.values;
-            }
-            long j = qt0Var.h;
-            if (currentTimeMillis < j) {
-                nt0 nt0Var2 = new nt0(this, (byte) 1);
-                qt0Var.q = nt0Var2;
-                nm.i3(nt0Var2, j - currentTimeMillis);
+    public final void A4() {
+        switch (this.Ye) {
+            case 3:
                 return;
-            }
-            a();
+            default:
+                super.A4();
+                return;
         }
     }
 
     @Override
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    public final boolean M2() {
+        switch (this.Ye) {
+            case 0:
+                return false;
+            default:
+                return super.M2();
+        }
+    }
+
+    @Override
+    public final void O3(z77 z77Var, u77 u77Var, boolean z, boolean z2, boolean z3) {
+        switch (this.Ye) {
+            case 2:
+                oia.y();
+                try {
+                    super.O3(z77Var, u77Var, z, z2, z3);
+                    return;
+                } finally {
+                }
+            case 3:
+                oia.y();
+                try {
+                    super.O3(z77Var, u77Var, z, z2, z3);
+                    return;
+                } finally {
+                }
+            default:
+                super.O3(z77Var, u77Var, z, z2, z3);
+                return;
+        }
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        switch (this.Ye) {
+            case 2:
+                oia.y();
+                try {
+                    super.draw(canvas);
+                    return;
+                } finally {
+                }
+            case 3:
+                oia.y();
+                try {
+                    super.draw(canvas);
+                    return;
+                } finally {
+                }
+            default:
+                super.draw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final int getParentWidth() {
+        int i;
+        int M;
+        switch (this.Ye) {
+            case 2:
+                if (getMeasuredWidth() != 0) {
+                    i = getMeasuredWidth();
+                    M = pm.M(24.0f);
+                } else {
+                    i = pm.q.x;
+                    M = pm.M(24.0f);
+                }
+                return i - M;
+            case 3:
+                return qp8.E(128.0f, pm.q.x, 2);
+            default:
+                return super.getParentWidth();
+        }
+    }
+
+    @Override
+    public final boolean isPressed() {
+        switch (this.Ye) {
+            case 1:
+            case 2:
+            case 3:
+                return false;
+            default:
+                return super.isPressed();
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.Ye) {
+            case 2:
+                oia.y();
+                try {
+                    super.onLayout(z, i, i2, i3, i4);
+                    return;
+                } finally {
+                }
+            case 3:
+                oia.y();
+                try {
+                    super.onLayout(z, i, i2, i3, i4);
+                    return;
+                } finally {
+                }
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.Ye) {
+            case 2:
+                oia.y();
+                try {
+                    super.onMeasure(i, i2);
+                    return;
+                } finally {
+                }
+            case 3:
+                oia.y();
+                try {
+                    super.onMeasure(i, i2);
+                    return;
+                } finally {
+                }
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    public ot0(Context context, int i, byte b) {
+        super(context, i);
+        this.Ye = b;
+    }
+
+    private final void E4() {
     }
 }

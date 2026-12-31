@@ -1,17 +1,12 @@
 package defpackage;
-public final class zth implements s08 {
-    public static final zth a = new Object();
-
-    static {
-        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)));
+public abstract class zth {
+    public boolean a(int i, int i2) {
+        return true;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    public abstract boolean b(int i, int i2);
+
+    public abstract int c();
+
+    public abstract int d();
 }

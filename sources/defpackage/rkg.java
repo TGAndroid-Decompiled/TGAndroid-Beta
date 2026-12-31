@@ -1,79 +1,62 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class rkg extends s8f implements ListIterator {
-    public final int b;
-    public int c;
-    public final elg d;
+import android.app.PendingIntent;
+import android.content.ContentProviderClient;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.RemoteException;
+import android.util.Log;
+public abstract class rkg {
+    public static final Uri a = new Uri.Builder().scheme("content").authority("com.google.android.gms.chimera").build();
 
-    public rkg(elg elgVar, int i) {
-        super((byte) 9);
-        int size = elgVar.size();
-        l7i.b(i, size);
-        this.b = size;
-        this.c = i;
-        this.d = elgVar;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
+    public static Intent a(Context context, fgi fgiVar) {
+        Bundle bundle;
+        ContentProviderClient acquireUnstableContentProviderClient;
+        String str = fgiVar.a;
+        Intent intent = null;
+        if (str == null) {
+            return new Intent().setComponent(null);
         }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
+        if (fgiVar.c) {
+            Bundle bundle2 = new Bundle();
+            bundle2.putString("serviceActionBundleKey", str);
+            try {
+                acquireUnstableContentProviderClient = context.getContentResolver().acquireUnstableContentProviderClient(a);
+            } catch (RemoteException | IllegalArgumentException e) {
+                Log.w("ServiceBindIntentUtils", "Dynamic intent resolution failed: ".concat(e.toString()));
+                bundle = null;
+            }
+            if (acquireUnstableContentProviderClient != null) {
+                bundle = acquireUnstableContentProviderClient.call("serviceIntentCall", null, bundle2);
+                acquireUnstableContentProviderClient.release();
+                if (bundle != null) {
+                    Intent intent2 = (Intent) bundle.getParcelable("serviceResponseIntentKey");
+                    if (intent2 != null) {
+                        intent = intent2;
+                    } else {
+                        PendingIntent pendingIntent = (PendingIntent) bundle.getParcelable("serviceMissingResolutionIntentKey");
+                        if (pendingIntent != null) {
+                            StringBuilder sb = new StringBuilder(str.length() + 72);
+                            sb.append("Dynamic lookup for intent failed for action ");
+                            sb.append(str);
+                            sb.append(" but has possible resolution");
+                            Log.w("ServiceBindIntentUtils", sb.toString());
+                            throw new gkg(new gt2(25, pendingIntent, null));
+                        }
+                    }
+                }
+                if (intent == null) {
+                    Log.w("ServiceBindIntentUtils", "Dynamic lookup for intent failed for action: ".concat(str));
+                }
+            } else {
+                throw new RemoteException("Failed to acquire ContentProviderClient");
+            }
         }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
+        if (intent == null) {
+            return new Intent(str).setPackage(fgiVar.b);
         }
-        wa5.o();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        wa5.o();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+        return intent;
     }
 }

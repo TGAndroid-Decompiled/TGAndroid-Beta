@@ -1,22 +1,19 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
 public abstract class acd extends TLObject {
     public static acd a(InputSerializedData inputSerializedData, int i, boolean z) {
         TLObject tLObject;
-        if (i != 16313608) {
-            if (i != 732034510) {
+        if (i != -1782238101) {
+            if (i != -1665551636) {
                 tLObject = null;
             } else {
                 tLObject = new TLObject();
             }
         } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.colors = new ArrayList<>();
-            tLObject = tLObject2;
+            tLObject = new TLObject();
         }
-        return (acd) TLObject.TLdeserialize("help.PeerColors", tLObject, inputSerializedData, i, z);
+        return (acd) TLObject.TLdeserialize("WalletState", tLObject, inputSerializedData, i, z);
     }
 }

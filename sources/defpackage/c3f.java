@@ -1,68 +1,35 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
-public final class c3f implements nbf {
-    public final byte a;
-    public final x3f b;
-    public final rbf c;
-    public final boolean d;
-    public final int e;
-    public final String f;
-    public final long g;
-
-    public c3f(x3f x3fVar, rbf rbfVar, boolean z, int i, String str, long j, byte b) {
-        this.a = b;
-        this.b = x3fVar;
-        this.c = rbfVar;
-        this.d = z;
-        this.e = i;
-        this.f = str;
-        this.g = j;
+public enum c3f extends s3f {
+    public c3f() {
+        super("DoctypePublicIdentifier_doubleQuoted", 56);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        int i = 2131743361;
-        long j = this.g;
-        String str = this.f;
-        int i2 = this.e;
-        boolean z = this.d;
-        rbf rbfVar = this.c;
-        x3f x3fVar = this.b;
-        switch (b) {
-            case 0:
-                String str2 = (String) obj;
-                Boolean bool = (Boolean) obj2;
-                if (str2 != null) {
-                    TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-                    tL_textWithEntities.text = str2;
-                    rbfVar.a(Boolean.valueOf(z), Integer.valueOf(i2), tL_textWithEntities, str);
+    public final void c(c1f c1fVar, fl1 fl1Var) {
+        t0f t0fVar = c1fVar.m;
+        char d = fl1Var.d();
+        if (d != 0) {
+            if (d != '\"') {
+                n1f n1fVar = s3f.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        t0fVar.f.append(d);
+                        return;
+                    }
+                    c1fVar.l(this);
+                    c1fVar.j();
+                    c1fVar.c = n1fVar;
                     return;
                 }
-                x3fVar.U(j, false);
-                ex7 e = ex7.e();
-                if (bool.booleanValue()) {
-                    i = 2131743362;
-                }
-                e.k(302, 1, fj6.M0(i, null));
+                c1fVar.m(this);
+                c1fVar.j();
+                c1fVar.c = n1fVar;
                 return;
-            default:
-                String str3 = (String) obj;
-                Boolean bool2 = (Boolean) obj2;
-                if (str3 != null) {
-                    TLRPC.TL_textWithEntities tL_textWithEntities2 = new TLRPC.TL_textWithEntities();
-                    tL_textWithEntities2.text = str3;
-                    rbfVar.a(Boolean.valueOf(z), Integer.valueOf(i2), tL_textWithEntities2, str);
-                    return;
-                }
-                x3fVar.U(j, false);
-                ex7 e2 = ex7.e();
-                if (bool2.booleanValue()) {
-                    i = 2131743362;
-                }
-                e2.k(302, 1, fj6.M0(i, null));
-                return;
+            }
+            c1fVar.c = s3f.z0;
+            return;
         }
+        c1fVar.m(this);
+        t0fVar.f.append((char) 65533);
     }
 }

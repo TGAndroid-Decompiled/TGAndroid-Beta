@@ -1,3 +1,23 @@
 package defpackage;
-public enum m4g extends o4g {
+
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import java.util.List;
+public final class m4g extends BitmapDrawable {
+    public final List a;
+
+    public m4g(Bitmap bitmap, List list) {
+        super(bitmap);
+        this.a = list;
+    }
+
+    public static BitmapDrawable a(Bitmap bitmap, List list) {
+        if (bitmap == null) {
+            return null;
+        }
+        if (list != null && !list.isEmpty()) {
+            return new m4g(bitmap, list);
+        }
+        return new BitmapDrawable(bitmap);
+    }
 }

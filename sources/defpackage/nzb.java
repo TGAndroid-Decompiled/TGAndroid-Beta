@@ -2,24 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public class nzb extends bxb {
-    public nzb() {
-        this.title = "DELETED";
-    }
+public final class nzb extends lzb {
+    public long access_hash;
+    public long id;
 
     @Override
     public final String getName() {
-        return "chatEmpty";
+        return "inputAiComposeToneID";
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
         this.id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(693512293);
+        outputSerializedData.writeInt32(125026432);
         outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeInt64(this.access_hash);
     }
 }

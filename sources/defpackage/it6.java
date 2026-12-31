@@ -1,157 +1,49 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Shader;
-import android.os.SystemClock;
-import android.view.View;
-import android.widget.TextView;
-public final class it6 extends TextView {
-    public final Matrix a;
-    public LinearGradient b;
-    public int c;
-    public boolean d;
-    public boolean e;
-    public float f;
-    public long h;
-    public final yy5 n;
-    public boolean r;
-    public int s;
+import java.util.ArrayList;
+import org.telegram.messenger.support.LongSparseIntArray;
+public final class it6 implements Runnable {
+    public final byte a = 0;
+    public final long b;
+    public final int c;
+    public final int d;
+    public final boolean e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
 
-    public it6(Context context) {
-        super(context);
-        this.a = new Matrix();
-        this.n = new yy5(this, (byte) 29);
-    }
-
-    public final void a() {
-        float min = Math.min(nm.M(10.0f) / this.c, 0.49f);
-        int currentTextColor = getCurrentTextColor();
-        int i = 1048575 & currentTextColor;
-        this.b = new LinearGradient(0.0f, 0.0f, this.c, 0.0f, new int[]{i, currentTextColor, currentTextColor, i}, new float[]{0.0f, min, 1.0f - min, 1.0f}, Shader.TileMode.CLAMP);
-        if (this.d) {
-            getPaint().setShader(this.b);
-        } else {
-            getPaint().setShader(null);
-        }
-        this.b.setLocalMatrix(this.a);
-        invalidate();
+    public it6(sk2 sk2Var, long j, pk2 pk2Var, int i, int i2, boolean z, oj3 oj3Var) {
+        this.f = sk2Var;
+        this.b = j;
+        this.h = pk2Var;
+        this.c = i;
+        this.d = i2;
+        this.e = z;
+        this.n = oj3Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        boolean z;
-        long j;
-        boolean z2;
-        int measuredWidth = getMeasuredWidth();
-        int M = nm.M(40.0f);
-        float f2 = this.f;
-        float f3 = measuredWidth;
-        if (f2 < f3) {
-            f = mvh.a(f2 / nm.M(10.0f), 0.0f, 1.0f);
-        } else {
-            f = 0.0f;
-        }
-        Matrix matrix = this.a;
-        matrix.reset();
-        float f4 = this.c;
-        matrix.postScale(sh4.z(1.0f, f, nm.M(10.0f) / f4, 1.0f), 1.0f, f4, 0.0f);
-        matrix.postScale(1.0f - (this.s / this.c), 1.0f, 0.0f, 0.0f);
-        matrix.postTranslate(this.f, 0.0f);
-        this.b.setLocalMatrix(matrix);
-        canvas.save();
-        canvas.translate(-this.f, 0.0f);
-        super.onDraw(canvas);
-        canvas.restore();
-        if (measuredWidth > 0) {
-            float f5 = this.f;
-            if (f5 > 0.0f && f5 + getWidth() > f3 && this.d && this.e) {
-                float f6 = -this.f;
-                float f7 = M;
-                matrix.postTranslate(f6 - ((f6 + f3) + f7), 0.0f);
-                this.b.setLocalMatrix(matrix);
-                canvas.save();
-                canvas.translate((-this.f) + f3 + f7, 0.0f);
-                super.onDraw(canvas);
-                canvas.restore();
-            }
-        }
-        if (this.f < 1.0E-4d) {
-            z = true;
-        } else {
-            z = false;
-        }
-        long uptimeMillis = SystemClock.uptimeMillis();
-        long j2 = this.h;
-        if (j2 != 0 && !z) {
-            j = Math.min(uptimeMillis - j2, 120L);
-        } else {
-            j = 16;
-        }
-        this.h = uptimeMillis;
-        boolean z3 = this.d;
-        yy5 yy5Var = this.n;
-        if ((z3 && this.e) || !z) {
-            float B = h50.B((float) j, 1000.0f, nm.M(60.0f), this.f);
-            this.f = B;
-            if (B > measuredWidth + M) {
-                nm.r(yy5Var);
-                this.r = false;
-                this.e = false;
-                this.f = 0.0f;
-            }
-            invalidate();
-        }
-        if (this.d && !this.e && !(z2 = this.r) && !z2) {
-            this.r = true;
-            nm.i3(yy5Var, 1500L);
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.it6.run():void");
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        boolean z = false;
-        super.onMeasure(0, i2);
-        this.c = View.MeasureSpec.getSize(i);
-        if (getMeasuredWidth() > this.c - this.s) {
-            z = true;
-        }
-        this.d = z;
-        a();
+    public it6(cw6 cw6Var, boolean z, ArrayList arrayList, int i, long j, int i2, Runnable runnable) {
+        this.f = cw6Var;
+        this.e = z;
+        this.h = arrayList;
+        this.c = i;
+        this.b = j;
+        this.d = i2;
+        this.n = runnable;
     }
 
-    public void setCustomPaddingRight(int i) {
-        boolean z;
-        this.s = i;
-        if (getMeasuredWidth() > this.c - this.s) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.d = z;
-        if (z) {
-            getPaint().setShader(this.b);
-        } else {
-            getPaint().setShader(null);
-        }
-        invalidate();
-    }
-
-    @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(charSequence, bufferType);
-        nm.r(this.n);
-        this.r = false;
-        this.e = false;
-        this.f = 0.0f;
-    }
-
-    @Override
-    public void setTextColor(int i) {
-        super.setTextColor(i);
-        a();
+    public it6(vu7 vu7Var, LongSparseIntArray longSparseIntArray, ArrayList arrayList, long j, int i, int i2, boolean z) {
+        this.f = vu7Var;
+        this.n = longSparseIntArray;
+        this.h = arrayList;
+        this.b = j;
+        this.c = i;
+        this.d = i2;
+        this.e = z;
     }
 }

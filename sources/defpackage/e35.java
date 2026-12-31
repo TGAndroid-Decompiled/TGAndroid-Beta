@@ -1,17 +1,9 @@
 package defpackage;
-public final class e35 extends f02 {
-    @Override
-    public final boolean b() {
-        return false;
-    }
+public final class e35 {
+    public boolean a;
+    public final j35 b;
 
-    @Override
-    public final boolean f() {
-        return true;
-    }
-
-    @Override
-    public final boolean j() {
-        return true;
+    public e35(j35 j35Var) {
+        this.b = j35Var;
     }
 }

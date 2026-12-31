@@ -1,10 +1,15 @@
 package defpackage;
-public final class j2 {
-    public static final j2 b = new j2(new i2("Failure occurred while trying to finish a future.", (byte) 0));
-    public final Throwable a;
+public final class j2 extends Throwable {
+    public final byte a;
 
-    public j2(Throwable th) {
-        th.getClass();
-        this.a = th;
+    public j2(String str, byte b) {
+        super(str);
+        this.a = b;
+    }
+
+    @Override
+    public final Throwable fillInStackTrace() {
+        byte b = this.a;
+        return this;
     }
 }

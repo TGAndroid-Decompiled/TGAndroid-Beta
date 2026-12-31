@@ -1,71 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.Dictation.DictationAsr;
-public final class dq3 {
-    public boolean a;
-    public boolean b;
-    public long c;
-    public final Object d;
-    public final Object e;
-    public Object f;
-    public Object g;
-    public Object h;
+import android.graphics.Color;
+import android.os.SystemClock;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+public final class dq3 extends CharacterStyle implements UpdateAppearance {
+    public final long a;
+    public long b;
+    public final int c;
+    public final int d;
+    public boolean e;
 
-    public dq3(Context context, ref refVar) {
-        this.d = context.getApplicationContext();
-        this.e = refVar;
-        this.c = 15000L;
-        this.h = new sef();
-        this.g = irb.a;
+    public dq3(long j, int i, int i2) {
+        this.a = j;
+        this.c = i;
+        this.d = i2;
     }
 
-    public static dq3 c(cl2 cl2Var, rf6 rf6Var) {
-        int i;
-        long nativeSessionNew;
-        yp3 yp3Var = (yp3) cl2Var.b;
-        long n = DictationAsr.n(yp3Var);
-        if (n == 0) {
-            return null;
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        long uptimeMillis = SystemClock.uptimeMillis();
+        int f = en2.f(gq3.b(Math.max(0.0f, Math.min(1.0f, ((float) (uptimeMillis - this.a)) / 750.0f))), this.c, this.d);
+        textPaint.setColor(f);
+        long j = this.b;
+        if (j > 0) {
+            float max = 1.0f - Math.max(0.0f, Math.min(1.0f, ((float) (uptimeMillis - j)) / 220.0f));
+            textPaint.setAlpha((int) (Color.alpha(f) * vp1.f(max, max, max, 1.0f)));
         }
-        dq3 dq3Var = new dq3(cl2Var, rf6Var);
-        String a = yp3Var.a((String) cl2Var.c);
-        String str = a.split(",")[0];
-        if (DictationAsr.P()) {
-            i = 4;
-        } else {
-            i = 2;
-        }
-        nativeSessionNew = DictationAsr.nativeSessionNew(n, a, str, i, !DictationAsr.P());
-        dq3Var.c = nativeSessionNew;
-        if (nativeSessionNew == 0) {
-            DictationAsr.s0(yp3Var);
-            return null;
-        }
-        return dq3Var;
-    }
-
-    public final void a() {
-        String nativeSessionFinish;
-        long j = this.c;
-        if (j != 0) {
-            nativeSessionFinish = DictationAsr.nativeSessionFinish(j);
-            b(nativeSessionFinish);
-            DictationAsr.nativeSessionFree(this.c);
-            this.c = 0L;
-            DictationAsr.s0((yp3) this.e);
-        }
-    }
-
-    public final void b(java.lang.String r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dq3.b(java.lang.String):void");
-    }
-
-    public dq3(cl2 cl2Var, rf6 rf6Var) {
-        this.g = new StringBuilder();
-        this.h = "";
-        this.d = cl2Var;
-        this.e = (yp3) cl2Var.b;
-        this.f = rf6Var;
     }
 }

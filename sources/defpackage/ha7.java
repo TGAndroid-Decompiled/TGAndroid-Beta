@@ -1,44 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Build;
-import android.util.Log;
-import android.widget.PopupWindow;
-import java.lang.reflect.Method;
-public final class ha7 extends re6 implements s97 {
-    public static final Method X;
-    public kq6 W;
+import org.telegram.tgnet.TLObject;
+public final class ha7 {
+    public final wk a;
+    public final long b;
 
-    static {
-        try {
-            if (Build.VERSION.SDK_INT <= 28) {
-                X = PopupWindow.class.getDeclaredMethod("setTouchModal", Boolean.TYPE);
-            }
-        } catch (NoSuchMethodException unused) {
-            Log.i("MenuPopupWindow", "Could not find method setTouchModal() on PopupWindow. Oh well.");
-        }
+    public ha7(wk wkVar, long j) {
+        this.a = wkVar;
+        this.b = j;
     }
 
-    @Override
-    public final void c(p97 p97Var, t97 t97Var) {
-        kq6 kq6Var = this.W;
-        if (kq6Var != null) {
-            kq6Var.c(p97Var, t97Var);
-        }
+    public static ha7 a() {
+        return new ha7(wk.h(0L, xk.a), 0L);
     }
 
-    @Override
-    public final void k(p97 p97Var, t97 t97Var) {
-        kq6 kq6Var = this.W;
-        if (kq6Var != null) {
-            kq6Var.k(p97Var, t97Var);
+    public static ha7 b(b1d b1dVar) {
+        if (b1dVar == null) {
+            return a();
         }
+        return new ha7(wk.m(b1dVar.price), b1dVar.schedule_date);
     }
 
-    @Override
-    public final lv3 q(Context context, boolean z) {
-        ga7 ga7Var = new ga7(context, z);
-        ga7Var.setHoverListener(this);
-        return ga7Var;
+    public final b1d c() {
+        ?? tLObject = new TLObject();
+        wk wkVar = this.a;
+        if (wkVar != null && !wkVar.l()) {
+            tLObject.price = wkVar.q();
+        }
+        long j = this.b;
+        if (j > 0) {
+            tLObject.schedule_date = (int) j;
+            tLObject.flags |= 1;
+        }
+        return tLObject;
     }
 }

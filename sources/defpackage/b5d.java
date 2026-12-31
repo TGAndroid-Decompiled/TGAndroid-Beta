@@ -2,27 +2,35 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class b5d extends z4d {
+import org.telegram.tgnet.TLObject;
+public final class b5d extends a2d {
+    public boolean emojis;
+    private int flags;
+    public boolean masks;
+    public long stickerset;
+
     @Override
     public final String getName() {
-        return "webDocumentNoProxy";
+        return "updateMoveStickerSetToTop";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.url = inputSerializedData.readString(z);
-        this.size = inputSerializedData.readInt32(z);
-        this.mime_type = inputSerializedData.readString(z);
-        this.attributes = Vector.deserialize(inputSerializedData, new nfe((byte) 7), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.masks = TLObject.hasFlag(readInt32, 1);
+        this.emojis = TLObject.hasFlag(this.flags, 2);
+        this.stickerset = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-104284986);
-        outputSerializedData.writeString(this.url);
-        outputSerializedData.writeInt32(this.size);
-        outputSerializedData.writeString(this.mime_type);
-        Vector.serialize(outputSerializedData, this.attributes);
+        outputSerializedData.writeInt32(-2030252155);
+        int flag = TLObject.setFlag(this.flags, 1, this.masks);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.emojis);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt64(this.stickerset);
     }
 }

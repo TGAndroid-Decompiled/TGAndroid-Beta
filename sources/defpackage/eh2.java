@@ -1,37 +1,53 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class eh2 extends mf2 {
-    public final boolean[] g1;
-    public final long h1;
-    public final vh2 i1;
+import sun.misc.Unsafe;
+public final class eh2 extends bz5 {
+    public final xb1 e;
 
-    public eh2(vh2 vh2Var, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, TLRPC.TL_chatBannedRights tL_chatBannedRights2, String str, int i, boolean[] zArr, long j3) {
-        super(j, j2, tL_chatAdminRights, tL_chatBannedRights, tL_chatBannedRights2, str, i, true, false, null);
-        this.i1 = vh2Var;
-        this.g1 = zArr;
-        this.h1 = j3;
+    public eh2(xb1 xb1Var) {
+        this.e = xb1Var;
     }
 
     @Override
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        if (!z && z2 && this.g1[0]) {
-            vh2 vh2Var = this.i1;
-            if (v41.a(vh2Var)) {
-                long j = this.h1;
-                if (j > 0) {
-                    k2d b2 = getMessagesController().b2(Long.valueOf(j));
-                    if (b2 != null) {
-                        v41.C(b2.first_name, vh2Var).j();
-                        return;
-                    }
+    public final boolean k() {
+        return true;
+    }
+
+    @Override
+    public final void l(Throwable th) {
+        Unsafe unsafe;
+        Unsafe unsafe2;
+        lz5 j = j();
+        xb1 xb1Var = this.e;
+        Throwable p = xb1Var.p(j);
+        if (xb1Var.w()) {
+            yq3 yq3Var = (yq3) xb1Var.d;
+            long j2 = yq3.n;
+            loop0: while (true) {
+                Object objectVolatile = jy.a.getObjectVolatile(yq3Var, j2);
+                xt2 xt2Var = pef.b;
+                if (lv5.a(objectVolatile, xt2Var)) {
+                    do {
+                        unsafe = jy.a;
+                        if (unsafe.compareAndSwapObject(yq3Var, yq3.n, xt2Var, p)) {
+                            return;
+                        }
+                    } while (unsafe.getObjectVolatile(yq3Var, j2) == xt2Var);
+                } else if (objectVolatile instanceof Throwable) {
                     return;
-                }
-                bxb O0 = getMessagesController().O0(Long.valueOf(-j));
-                if (O0 != null) {
-                    v41.C(O0.title, vh2Var).j();
+                } else {
+                    do {
+                        unsafe2 = jy.a;
+                        if (unsafe2.compareAndSwapObject(yq3Var, yq3.n, objectVolatile, (Object) null)) {
+                            break loop0;
+                        }
+                    } while (unsafe2.getObjectVolatile(yq3Var, j2) == objectVolatile);
                 }
             }
+        }
+        xb1Var.m(p);
+        if (!xb1Var.w()) {
+            xb1Var.n();
         }
     }
 }

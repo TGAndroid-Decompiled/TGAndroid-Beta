@@ -2,28 +2,42 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class pqc extends lqc {
-    public String emoticon;
-    public d0c interaction;
-    public int msg_id;
+import org.telegram.tgnet.TLObject;
+public final class pqc extends TLObject {
+    public int count;
+    public String shortcut;
+    public int shortcut_id;
+    public int top_message;
+
+    public static pqc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (110563371 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (pqc) TLObject.TLdeserialize("quickReply", tLObject, inputSerializedData, i, z);
+    }
 
     @Override
     public final String getName() {
-        return "sendMessageEmojiInteraction";
+        return "quickReply";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.emoticon = inputSerializedData.readString(z);
-        this.msg_id = inputSerializedData.readInt32(z);
-        this.interaction = d0c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.shortcut_id = inputSerializedData.readInt32(z);
+        this.shortcut = inputSerializedData.readString(z);
+        this.top_message = inputSerializedData.readInt32(z);
+        this.count = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(630664139);
-        outputSerializedData.writeString(this.emoticon);
-        outputSerializedData.writeInt32(this.msg_id);
-        this.interaction.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(110563371);
+        outputSerializedData.writeInt32(this.shortcut_id);
+        outputSerializedData.writeString(this.shortcut);
+        outputSerializedData.writeInt32(this.top_message);
+        outputSerializedData.writeInt32(this.count);
     }
 }

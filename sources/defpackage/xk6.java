@@ -1,112 +1,27 @@
 package defpackage;
 
-import android.location.Location;
-import android.location.LocationListener;
-import android.location.LocationManager;
-import android.os.Bundle;
-import android.os.SystemClock;
-import org.telegram.messenger.a;
-import org.telegram.ui.ThemeActivity;
-public final class xk6 implements LocationListener {
+import java.util.TimerTask;
+public final class xk6 extends TimerTask {
     public final byte a;
-    public final Object b;
+    public final yk6 b;
 
-    public xk6(Object obj, byte b) {
+    public xk6(yk6 yk6Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = yk6Var;
     }
 
     @Override
-    public final void onLocationChanged(Location location) {
+    public final void run() {
         switch (this.a) {
             case 0:
-                zk6 zk6Var = (zk6) this.b;
-                if (location != null) {
-                    Location location2 = zk6Var.s;
-                    if (location2 != null && (this == zk6Var.h || this == zk6Var.n)) {
-                        if (!zk6Var.H && location.distanceTo(location2) > 20.0f) {
-                            zk6Var.m(location);
-                            zk6Var.w = SystemClock.elapsedRealtime() - 25000;
-                            return;
-                        }
-                        return;
-                    }
-                    zk6Var.m(location);
-                    return;
-                }
-                return;
-            case 1:
-                qq qqVar = (qq) this.b;
-                if (location != null && ((l8a) qqVar.e) != null) {
-                    if (z21.a) {
-                        ug4.b("found location " + location);
-                    }
-                    qqVar.f = location;
-                    if (location.getAccuracy() < 100.0f) {
-                        ((kha) qqVar.a).Q(location);
-                        l8a l8aVar = (l8a) qqVar.e;
-                        if (l8aVar != null) {
-                            nm.r(l8aVar);
-                        }
-                        qqVar.c();
-                        return;
-                    }
-                    return;
-                }
+                pm.h3(new zv5(this, (byte) 21));
                 return;
             default:
-                ThemeActivity themeActivity = (ThemeActivity) this.b;
-                if (location != null) {
-                    themeActivity.S0 = false;
-                    LocationManager locationManager = (LocationManager) a.b.getSystemService("location");
-                    locationManager.removeUpdates(themeActivity.Y0);
-                    locationManager.removeUpdates(themeActivity.Z0);
-                    themeActivity.P0(location, false);
+                if (this.b.a0 != null) {
+                    pm.h3(new zv5(this, (byte) 22));
                     return;
                 }
                 return;
         }
-    }
-
-    @Override
-    public final void onProviderDisabled(String str) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onProviderEnabled(String str) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onStatusChanged(String str, int i, Bundle bundle) {
-        byte b = this.a;
-    }
-
-    private final void a(String str) {
-    }
-
-    private final void b(String str) {
-    }
-
-    private final void c(String str) {
-    }
-
-    private final void d(String str) {
-    }
-
-    private final void e(String str) {
-    }
-
-    private final void f(String str) {
-    }
-
-    private final void g(String str, int i, Bundle bundle) {
-    }
-
-    private final void h(String str, int i, Bundle bundle) {
-    }
-
-    private final void i(String str, int i, Bundle bundle) {
     }
 }

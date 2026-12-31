@@ -1,39 +1,53 @@
 package defpackage;
 
-import android.location.Address;
-import android.location.Geocoder;
-import java.util.List;
-import java.util.Locale;
-import org.telegram.messenger.a;
-import org.telegram.ui.ThemeActivity;
-public final class gme implements Runnable {
-    public final byte a;
-    public final ThemeActivity b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class gme extends TLMethod {
+    private int flags;
+    public boolean hidden;
+    public boolean next;
+    public String state;
 
-    public gme(ThemeActivity themeActivity, byte b) {
-        this.a = b;
-        this.b = themeActivity;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != 291044926) {
+            if (i != 1862033025) {
+                tLObject = null;
+            } else {
+                tLObject = new dtd();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (btd) TLObject.TLdeserialize("stories.AllStories", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ThemeActivity themeActivity = this.b;
-        switch (b) {
-            case 0:
-                themeActivity.b.k1(new hme(themeActivity, (byte) 0));
-                return;
-            default:
-                String str = null;
-                try {
-                    List<Address> fromLocation = new Geocoder(a.b, Locale.getDefault()).getFromLocation(yle.x, yle.y, 1);
-                    if (fromLocation.size() > 0) {
-                        str = fromLocation.get(0).getLocality();
-                    }
-                } catch (Exception unused) {
-                }
-                nm.h3(new ufb(themeActivity, str, (byte) 28));
-                return;
+    public final String getName() {
+        return "stories.getAllStories";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-290400731);
+        int flag = TLObject.setFlag(this.flags, 2, this.next);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 4, this.hidden);
+        this.flags = flag2;
+        if (this.state != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag3 = TLObject.setFlag(flag2, 1, z);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.state);
         }
     }
 }

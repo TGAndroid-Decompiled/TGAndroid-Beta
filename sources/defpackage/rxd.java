@@ -1,40 +1,26 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class rxd extends TLMethod {
-    public int hash;
-    public String lang_code;
+    public long hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -2016381538) {
-            if (i != -1815339214) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.countries = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (kbd) TLObject.TLdeserialize("help.CountriesList", tLObject, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "help.getCountriesList";
+        return "account.resetAuthorization";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1935116200);
-        outputSerializedData.writeString(this.lang_code);
-        outputSerializedData.writeInt32(this.hash);
+        outputSerializedData.writeInt32(-545786948);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

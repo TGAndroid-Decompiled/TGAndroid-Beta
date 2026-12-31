@@ -2,24 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class mod extends TLMethod {
-    public jac status;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
-    }
+public final class mod extends kod {
+    public int count;
 
     @Override
     public final String getName() {
-        return "account.reportSimStatus";
+        return "messages.savedDialogsNotModified";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.count = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(579297278);
-        this.status.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1071681560);
+        outputSerializedData.writeInt32(this.count);
     }
 }

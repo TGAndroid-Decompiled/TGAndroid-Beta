@@ -1,59 +1,98 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class b21 {
-    public final int a;
-    public final y6c b;
-    public final int c;
-    public final boolean d;
-    public final Executor e;
-    public final o79 f;
+import java.util.Arrays;
+import java.util.List;
+public final class b21 extends c21 {
+    public static final List c = Arrays.asList(new b21((byte) 2), new b21((byte) 3), new b21((byte) 4), new b21((byte) 1), new b21((byte) 0));
+    public final byte b;
 
-    public b21(int i, y6c y6cVar, int i2, boolean z, Executor executor, o79 o79Var) {
-        this.a = i;
-        this.b = y6cVar;
-        this.c = i2;
-        this.d = z;
-        this.e = executor;
-        this.f = o79Var;
+    public b21(byte b) {
+        this.b = b;
     }
 
-    public final oi a(i11 i11Var, h11 h11Var) {
-        int i;
-        ?? tLMethod = new TLMethod();
-        ?? tLObject = new TLObject();
-        tLObject.call = this.b;
-        tLObject.time_ms = i11Var.c;
-        tLObject.scale = 0;
-        int i2 = i11Var.b;
-        if (i2 != 0) {
-            tLObject.flags |= 1;
-            tLObject.video_channel = i2;
-            tLObject.video_quality = i11Var.d;
+    public static b21 o(int i) {
+        List list = c;
+        if (i >= 0 && i <= list.size()) {
+            return (b21) list.get(i);
         }
-        tLMethod.location = tLObject;
-        tLMethod.offset = 0L;
-        if (i2 != 0) {
-            i = 524288;
-        } else {
-            i = 131072;
-        }
-        tLMethod.limit = i;
-        return new oi(this, ConnectionsManager.getInstance(this.a).sendRequest(tLMethod, new z11(this, h11Var, (byte) 0), 2, 2, this.c), (byte) 2);
+        c85.l("Shape type must be in range from 0 to ", list.size() - 1, ", but got ", i);
+        return null;
     }
 
-    public final void b(v01 v01Var) {
-        boolean z = this.d;
-        int i = this.a;
-        if (!z) {
-            this.e.execute(new tu(v01Var, ConnectionsManager.getInstance(i).getCurrentTimeMillis(), (byte) 4));
-            return;
+    @Override
+    public final float a() {
+        return 1.0f;
+    }
+
+    @Override
+    public final int d() {
+        switch (this.b) {
+            case 0:
+                return 2131232550;
+            case 1:
+                return 2131232268;
+            case 2:
+                return 2131232551;
+            case 3:
+                return 2131232556;
+            default:
+                return 2131232558;
         }
-        ?? tLMethod = new TLMethod();
-        tLMethod.call = this.b;
-        ConnectionsManager.getInstance(i).sendRequest(tLMethod, new n(this, v01Var, (byte) 29), 2, 2, this.c);
+    }
+
+    @Override
+    public final String h(int i) {
+        if (i != 0 && i != 1) {
+            if (i != 2) {
+                return null;
+            }
+            return "brush";
+        }
+        return "shape";
+    }
+
+    public final int l() {
+        switch (this.b) {
+            case 0:
+                return 2131232550;
+            case 1:
+                return 2131232269;
+            case 2:
+                return 2131232552;
+            case 3:
+                return 2131232557;
+            default:
+                return 2131232559;
+        }
+    }
+
+    public final String m() {
+        switch (this.b) {
+            case 0:
+                return rf6.M0(2131747208, null);
+            case 1:
+                return rf6.M0(2131747206, null);
+            case 2:
+                return rf6.M0(2131747205, null);
+            case 3:
+                return rf6.M0(2131747194, null);
+            default:
+                return rf6.M0(2131747193, null);
+        }
+    }
+
+    public final int n() {
+        switch (this.b) {
+            case 0:
+                return 4;
+            case 1:
+                return 3;
+            case 2:
+                return 0;
+            case 3:
+                return 1;
+            default:
+                return 2;
+        }
     }
 }

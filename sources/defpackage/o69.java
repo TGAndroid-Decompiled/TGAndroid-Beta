@@ -1,3 +1,9 @@
 package defpackage;
-public abstract class o69 implements le1 {
+
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class o69 extends CharacterStyle {
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+    }
 }

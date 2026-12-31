@@ -1,63 +1,69 @@
 package defpackage;
 
-import java.util.Arrays;
-public abstract class e1h {
-    public static final Class a;
-    public static final h4h b;
-    public static final h4h c;
-    public static final h4h d;
+import android.content.Context;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+public final class e1h extends w45 {
+    public final zoa F;
+    public final zoa G;
+    public final zoa H;
 
-    static {
-        Class<?> cls;
-        try {
-            cls = Class.forName("com.google.protobuf.GeneratedMessage");
-        } catch (Throwable unused) {
-            cls = null;
-        }
-        a = cls;
-        b = b(false);
-        c = b(true);
-        d = new Object();
+    public e1h(xf4 xf4Var, c55 c55Var, d55 d55Var, Context context, Looper looper) {
+        super(23, xf4Var, c55Var, d55Var, context, looper);
+        this.F = new zoa(0);
+        this.G = new zoa(0);
+        this.H = new zoa(0);
     }
 
-    public static void a(h4h h4hVar, vog vogVar, vog vogVar2) {
-        h4hVar.getClass();
-        b4h b4hVar = vogVar.zzjp;
-        b4h b4hVar2 = vogVar2.zzjp;
-        if (!b4hVar2.equals(b4h.e)) {
-            int i = b4hVar.a + b4hVar2.a;
-            int[] copyOf = Arrays.copyOf(b4hVar.b, i);
-            System.arraycopy(b4hVar2.b, 0, copyOf, b4hVar.a, b4hVar2.a);
-            Object[] copyOf2 = Arrays.copyOf(b4hVar.c, i);
-            System.arraycopy(b4hVar2.c, 0, copyOf2, b4hVar.a, b4hVar2.a);
-            b4hVar = new b4h(i, copyOf, copyOf2, true);
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        vogVar.zzjp = b4hVar;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.location.internal.IGoogleLocationManagerService");
+        if (queryLocalInterface instanceof hgi) {
+            return (hgi) queryLocalInterface;
+        }
+        return new ycg(iBinder, "com.google.android.gms.location.internal.IGoogleLocationManagerService", (byte) 5);
     }
 
-    public static h4h b(boolean z) {
-        Class<?> cls;
-        try {
-            cls = Class.forName("com.google.protobuf.UnknownFieldSetSchema");
-        } catch (Throwable unused) {
-            cls = null;
-        }
-        if (cls != null) {
-            try {
-                return (h4h) cls.getConstructor(Boolean.TYPE).newInstance(Boolean.valueOf(z));
-            } catch (Throwable unused2) {
-            }
-        }
-        return null;
+    @Override
+    public final sa4[] f() {
+        return wyg.a;
     }
 
-    public static boolean c(Object obj, Object obj2) {
-        if (obj != obj2) {
-            if (obj == null || !obj.equals(obj2)) {
-                return false;
-            }
-            return true;
+    @Override
+    public final int i() {
+        return 11717000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.location.internal.IGoogleLocationManagerService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.location.internal.GoogleLocationManagerService.START";
+    }
+
+    @Override
+    public final void t(int i) {
+        super.t(i);
+        synchronized (this.F) {
+            this.F.clear();
         }
+        synchronized (this.G) {
+            this.G.clear();
+        }
+        synchronized (this.H) {
+            this.H.clear();
+        }
+    }
+
+    @Override
+    public final boolean x() {
         return true;
     }
 }

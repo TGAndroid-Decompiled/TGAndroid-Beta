@@ -1,36 +1,19 @@
 package defpackage;
-public final class k9i extends pki {
-    private static final k9i zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
 
-    static {
-        ?? pkiVar = new pki();
-        zzb = pkiVar;
-        pki.e(k9i.class, pkiVar);
-    }
-
-    @Override
-    public final Object h(int i, pki pkiVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new oki(zzb);
-                }
-                return new pki();
-            }
-            return new mmi(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဋ\u0000\u0002ဋ\u0001\u0003᠌\u0002\u0004င\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", lo7.r, "zzh"});
+import java.nio.ByteBuffer;
+public abstract class k9i {
+    public final ij7 a(kj7 kj7Var) {
+        boolean z;
+        ByteBuffer byteBuffer = kj7Var.c;
+        byteBuffer.getClass();
+        if (byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        return (byte) 1;
+        a7i.f(z);
+        return b(kj7Var, byteBuffer);
     }
+
+    public abstract ij7 b(kj7 kj7Var, ByteBuffer byteBuffer);
 }

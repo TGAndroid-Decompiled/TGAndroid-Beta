@@ -1,28 +1,38 @@
 package defpackage;
 
-import android.view.Menu;
-public final class wje implements d66, c66 {
-    public final lx3 a;
-    public final Menu b;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class wje extends TLMethod {
+    public c2c call;
+    public int limit;
 
-    public wje(lx3 lx3Var, Menu menu) {
-        this.a = lx3Var;
-        this.b = menu;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-1636664659 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.participants = new ArrayList<>();
+            tLObject2.chats = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (csd) TLObject.TLdeserialize("phone.groupCall", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void a(String str) {
-        lx3 lx3Var = this.a;
-        lx3Var.b = str;
-        lx3Var.b(this.b);
+    public final String getName() {
+        return "phone.getGroupCall";
     }
 
     @Override
-    public final void l(Exception exc) {
-        ug4.d("mlkit: failed to detect language in selection");
-        ug4.g(exc, true);
-        lx3 lx3Var = this.a;
-        lx3Var.b = null;
-        lx3Var.b(this.b);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(68699611);
+        this.call.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

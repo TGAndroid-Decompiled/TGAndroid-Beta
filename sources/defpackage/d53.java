@@ -1,41 +1,78 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class d53 extends c4 {
-    public static final Parcelable.Creator<d53> CREATOR = new mfg((byte) 0);
-    public final String a;
-    public final String b;
+import android.database.DataSetObserver;
+import org.telegram.ui.ProfileActivity;
+public final class d53 extends DataSetObserver {
+    public final byte a;
+    public final Object b;
 
-    public d53(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof d53)) {
-            return false;
-        }
-        d53 d53Var = (d53) obj;
-        if (kxh.a(this.a, d53Var.a) && kxh.a(this.b, d53Var.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
+    public d53(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.l(parcel, 1, this.a);
-        n0i.l(parcel, 2, this.b);
-        n0i.s(parcel, r);
+    public final void onChanged() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                hib hibVar = (hib) obj;
+                hibVar.a = true;
+                hibVar.notifyDataSetChanged();
+                return;
+            case 1:
+                db6 db6Var = (db6) obj;
+                if (db6Var.S.isShowing()) {
+                    db6Var.e();
+                    return;
+                }
+                return;
+            case 2:
+                yw8 yw8Var = (yw8) obj;
+                ProfileActivity profileActivity = yw8Var.n;
+                int realCount = profileActivity.r0.getRealCount();
+                if (profileActivity.E0 == 0 && realCount > 1 && realCount <= 20 && profileActivity.Q.I) {
+                    profileActivity.E0 = (byte) 1;
+                }
+                yw8Var.a(false);
+                yw8Var.b(1.0f);
+                if (profileActivity.u0 != null) {
+                    if (profileActivity.W0.z()) {
+                        pm.i3(new nv8(yw8Var, (byte) 2), 500L);
+                        return;
+                    } else {
+                        yw8Var.c();
+                        return;
+                    }
+                }
+                return;
+            default:
+                ((erf) obj).f();
+                return;
+        }
+    }
+
+    @Override
+    public final void onInvalidated() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                hib hibVar = (hib) obj;
+                hibVar.a = false;
+                hibVar.notifyDataSetInvalidated();
+                return;
+            case 1:
+                ((db6) obj).dismiss();
+                return;
+            case 2:
+            default:
+                super.onInvalidated();
+                return;
+            case 3:
+                ((erf) obj).f();
+                return;
+        }
     }
 }

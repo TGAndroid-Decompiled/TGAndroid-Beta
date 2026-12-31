@@ -1,28 +1,60 @@
 package defpackage;
-public final class qli extends sli {
-    @Override
-    public final void a(long j, Object obj) {
-        fji fjiVar = (fji) ((xki) ani.g(obj, j));
-        if (fjiVar.a) {
-            fjiVar.a = false;
-        }
-    }
 
-    @Override
-    public final void b(long j, Object obj, Object obj2) {
-        xki xkiVar = (xki) ani.g(obj, j);
-        xki xkiVar2 = (xki) ani.g(obj2, j);
-        int size = xkiVar.size();
-        int size2 = xkiVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!((fji) xkiVar).a) {
-                xkiVar = xkiVar.zzg(size2 + size);
+import java.util.logging.Level;
+import java.util.logging.Logger;
+public abstract class qli {
+    public static String a(String str, Object... objArr) {
+        int length;
+        int length2;
+        int indexOf;
+        String sb;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            length = objArr.length;
+            if (i2 >= length) {
+                break;
             }
-            xkiVar.addAll(xkiVar2);
+            Object obj = objArr[i2];
+            if (obj == null) {
+                sb = "null";
+            } else {
+                try {
+                    sb = obj.toString();
+                } catch (Exception e) {
+                    String str2 = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
+                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(str2), (Throwable) e);
+                    StringBuilder p = qp8.p("<", str2, " threw ");
+                    p.append(e.getClass().getName());
+                    p.append(">");
+                    sb = p.toString();
+                }
+            }
+            objArr[i2] = sb;
+            i2++;
         }
-        if (size > 0) {
-            xkiVar2 = xkiVar;
+        StringBuilder sb2 = new StringBuilder(str.length() + (length << 4));
+        int i3 = 0;
+        while (true) {
+            length2 = objArr.length;
+            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
+                break;
+            }
+            sb2.append((CharSequence) str, i3, indexOf);
+            sb2.append(objArr[i]);
+            i++;
+            i3 = indexOf + 2;
         }
-        ani.i(obj, j, xkiVar2);
+        sb2.append((CharSequence) str, i3, str.length());
+        if (i < length2) {
+            sb2.append(" [");
+            sb2.append(objArr[i]);
+            for (int i4 = i + 1; i4 < objArr.length; i4++) {
+                sb2.append(", ");
+                sb2.append(objArr[i4]);
+            }
+            sb2.append(']');
+        }
+        return sb2.toString();
     }
 }

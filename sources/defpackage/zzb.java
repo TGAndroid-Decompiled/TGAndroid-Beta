@@ -3,26 +3,35 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public class zzb extends TLObject {
-    public static final int a = 0;
-    public boolean mutual;
-    public long user_id;
+public final class zzb extends TLObject {
+    public int no_activity_days;
+    public b0c recipients;
+    public int shortcut_id;
 
     @Override
     public final String getName() {
-        return "contact";
+        return "inputBusinessGreetingMessage";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.user_id = inputSerializedData.readInt64(z);
-        this.mutual = inputSerializedData.readBool(z);
+        b0c b0cVar;
+        this.shortcut_id = inputSerializedData.readInt32(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        if (1871393450 != readInt32) {
+            b0cVar = null;
+        } else {
+            b0cVar = new b0c();
+        }
+        this.recipients = (b0c) TLObject.TLdeserialize("inputBusinessRecipients", b0cVar, inputSerializedData, readInt32, z);
+        this.no_activity_days = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(341499403);
-        outputSerializedData.writeInt64(this.user_id);
-        outputSerializedData.writeBool(this.mutual);
+        outputSerializedData.writeInt32(26528571);
+        outputSerializedData.writeInt32(this.shortcut_id);
+        this.recipients.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.no_activity_days);
     }
 }

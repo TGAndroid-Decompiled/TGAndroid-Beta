@@ -1,85 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.ContextWrapper;
-import android.content.res.AssetManager;
-import android.content.res.Resources;
-import android.view.LayoutInflater;
-public final class vy2 extends ContextWrapper {
-    public int a;
-    public Resources.Theme b;
-    public LayoutInflater c;
-    public Resources d;
+import j$.util.function.BiConsumer$CC;
+import java.util.List;
+import java.util.function.BiConsumer;
+public final class vy2 implements BiConsumer {
+    public final byte a;
+    public final sz0 b;
 
-    public vy2(Context context, int i) {
-        super(context);
-        this.a = i;
-    }
-
-    public final void a() {
-        if (this.b == null) {
-            this.b = getResources().newTheme();
-            Resources.Theme theme = getBaseContext().getTheme();
-            if (theme != null) {
-                this.b.setTo(theme);
-            }
-        }
-        this.b.applyStyle(this.a, true);
+    public vy2(sz0 sz0Var, byte b) {
+        this.a = b;
+        this.b = sz0Var;
     }
 
     @Override
-    public final void attachBaseContext(Context context) {
-        super.attachBaseContext(context);
+    public final void accept(Object obj, Object obj2) {
+        byte b = this.a;
+        sz0 sz0Var = this.b;
+        switch (b) {
+            case 0:
+                String str = (String) obj;
+                ((zy2) sz0Var).V1.addAll((List) obj2);
+                return;
+            default:
+                String str2 = (String) obj;
+                ((q6a) sz0Var).e2.addAll((List) obj2);
+                return;
+        }
     }
 
-    @Override
-    public final AssetManager getAssets() {
-        return getResources().getAssets();
-    }
-
-    @Override
-    public final Resources getResources() {
-        Resources resources = this.d;
-        if (resources == null) {
-            Resources resources2 = super.getResources();
-            this.d = resources2;
-            return resources2;
-        }
-        return resources;
-    }
-
-    @Override
-    public final Object getSystemService(String str) {
-        if ("layout_inflater".equals(str)) {
-            LayoutInflater layoutInflater = this.c;
-            if (layoutInflater == null) {
-                LayoutInflater cloneInContext = LayoutInflater.from(getBaseContext()).cloneInContext(this);
-                this.c = cloneInContext;
-                return cloneInContext;
-            }
-            return layoutInflater;
-        }
-        return getBaseContext().getSystemService(str);
-    }
-
-    @Override
-    public final Resources.Theme getTheme() {
-        Resources.Theme theme = this.b;
-        if (theme != null) {
-            return theme;
-        }
-        if (this.a == 0) {
-            this.a = 2131755303;
-        }
-        a();
-        return this.b;
-    }
-
-    @Override
-    public final void setTheme(int i) {
-        if (this.a != i) {
-            this.a = i;
-            a();
-        }
+    public final BiConsumer andThen(BiConsumer biConsumer) {
+        byte b = this.a;
+        return BiConsumer$CC.$default$andThen(this, biConsumer);
     }
 }

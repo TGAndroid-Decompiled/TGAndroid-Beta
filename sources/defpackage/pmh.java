@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class pmh {
-    public abstract void a(Throwable th);
+public final class pmh implements lw7 {
+    public static final pmh a = new Object();
 
-    public abstract void b(zia ziaVar);
+    static {
+        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

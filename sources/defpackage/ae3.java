@@ -1,71 +1,38 @@
 package defpackage;
 
-import androidx.appcompat.widget.ActionBarContextView;
-import java.util.ArrayList;
-public final class ae3 implements xjf {
-    public static final int[] d = {8, 13, 11, 2, 0, 1, 7};
-    public boolean a;
-    public byte b;
-    public Object c;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
+public final class ae3 implements ThreadFactory {
+    public final byte a;
+    public final Object b;
 
-    public static void d(int i, ArrayList arrayList) {
-        int i2 = 0;
-        while (true) {
-            if (i2 < 7) {
-                if (d[i2] == i) {
-                    break;
-                }
-                i2++;
-            } else {
-                i2 = -1;
-                break;
-            }
-        }
-        if (i2 != -1 && !arrayList.contains(Integer.valueOf(i))) {
-            arrayList.add(Integer.valueOf(i));
-        }
+    public ae3() {
+        this.a = (byte) 0;
+        this.b = new AtomicInteger(0);
     }
 
     @Override
-    public final void a() {
-        this.a = true;
-    }
-
-    @Override
-    public final void b() {
-        super/*android.view.ViewGroup*/.setVisibility(0);
-        this.a = false;
-    }
-
-    @Override
-    public final void c() {
-        if (this.a) {
-            return;
+    public final Thread newThread(Runnable runnable) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                Thread thread = new Thread(runnable);
+                thread.setName("arch_disk_io_" + ((AtomicInteger) obj).getAndIncrement());
+                return thread;
+            case 1:
+                Thread newThread = Executors.defaultThreadFactory().newThread(new x64(runnable, (byte) 0));
+                newThread.setName("awaitEvenIfOnMainThread task continuation executor" + ((AtomicLong) obj).getAndIncrement());
+                return newThread;
+            default:
+                return ((ThreadFactory) obj).newThread(new nw9(runnable, (byte) 4));
         }
-        ActionBarContextView actionBarContextView = (ActionBarContextView) this.c;
-        actionBarContextView.f = null;
-        super/*android.view.ViewGroup*/.setVisibility(this.b);
     }
 
-    public final et4 e(et4 et4Var) {
-        String str;
-        if (this.a && ((yji) this.c).h(et4Var)) {
-            dt4 a = et4Var.a();
-            String str2 = et4Var.l;
-            a.s = xn7.n("application/x-media3-cues");
-            a.T = ((yji) this.c).x(et4Var);
-            StringBuilder sb = new StringBuilder();
-            sb.append(et4Var.t);
-            if (str2 != null) {
-                str = " ".concat(str2);
-            } else {
-                str = "";
-            }
-            sb.append(str);
-            a.k = sb.toString();
-            a.x = Long.MAX_VALUE;
-            return new et4(a);
-        }
-        return et4Var;
+    public ae3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

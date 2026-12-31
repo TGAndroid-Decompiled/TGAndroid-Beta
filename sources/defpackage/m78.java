@@ -1,137 +1,161 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.graphics.LinearGradient;
 import android.graphics.Paint;
-import android.view.MotionEvent;
-public final class m78 extends h74 {
-    public final Paint h;
-    public long n;
-    public float r;
-    public float s;
-    public int w;
-    public int x;
-    public final wkb y;
+import android.graphics.RectF;
+import android.text.TextUtils;
+import java.io.File;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.RadialProgress2;
+public final class m78 extends wf0 implements js3 {
+    public RectF K;
+    public RadialProgress2 L;
+    public mbd M;
+    public int N;
+    public LinearGradient O;
+    public int P;
+    public int Q;
+    public int R;
+    public int S;
+    public int T;
+    public Paint U;
+    public vk7 V;
+    public int W;
+    public je8 a0;
+    public int b0;
 
-    public m78(wkb wkbVar, Context context, cf3 cf3Var) {
-        super(context, cf3Var);
-        this.y = wkbVar;
-        Paint paint = new Paint();
-        this.h = paint;
-        setWillNotDraw(false);
-        paint.setStrokeWidth(nm.M(2.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setColor(-1);
+    @Override
+    public final void G(boolean z) {
+        mbd mbdVar = ((ixe) this.a0.b).d.b1;
+        mbd mbdVar2 = this.M;
+        if ((mbdVar2 == null && mbdVar == null) || (mbdVar != null && mbdVar2 != null && mbdVar2.id == mbdVar.id)) {
+            if (z) {
+                this.L.setIcon(4, false, true);
+            } else {
+                v(mbdVar2, true, z);
+            }
+        }
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.y.W1) {
-            return false;
+    public final void S(String str) {
+        this.L.n(true, 1.0f);
+        mbd mbdVar = ((ixe) this.a0.b).d.b1;
+        mbd mbdVar2 = this.M;
+        if ((mbdVar2 == null && mbdVar == null) || (mbdVar != null && mbdVar2 != null && mbdVar2.id == mbdVar.id)) {
+            v(mbdVar2, false, true);
         }
-        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        int i2;
-        Canvas canvas2;
-        int measuredWidth;
-        float measuredWidth2;
-        int measuredHeight;
-        float measuredHeight2;
-        super.onDraw(canvas);
-        long min = Math.min(16L, System.currentTimeMillis() - this.n);
-        this.n = System.currentTimeMillis();
-        wkb wkbVar = this.y;
-        o74 o74Var = wkbVar.n0;
-        if (o74Var != null && !o74Var.r && o74Var.n) {
-            i = o74Var.getStickyX();
-            i2 = wkbVar.n0.getStickyY();
-        } else {
-            i = 0;
-            i2 = 0;
+    public int getObserverTag() {
+        return this.W;
+    }
+
+    @Override
+    public final void i(long j, long j2) {
+        RadialProgress2 radialProgress2 = this.L;
+        radialProgress2.n(true, Math.min(1.0f, ((float) j) / ((float) j2)));
+        mbd mbdVar = ((ixe) this.a0.b).d.b1;
+        mbd mbdVar2 = this.M;
+        if (((mbdVar2 == null && mbdVar == null) || (mbdVar != null && mbdVar2 != null && mbdVar2.id == mbdVar.id)) && radialProgress2.i.q != 10) {
+            v(mbdVar2, false, true);
         }
-        if (i != 0) {
-            this.w = i;
-        }
-        if (i2 != 0) {
-            this.x = i2;
-        }
-        float f = this.r;
-        if (i != 0) {
-            if (f != 1.0f) {
-                this.r = zt6.B((float) min, 150.0f, f, 1.0f);
-                invalidate();
-            }
-        } else if (f != 0.0f) {
-            this.r = oq1.v((float) min, 150.0f, f, 0.0f);
-            invalidate();
-        }
-        float f2 = this.s;
-        if (i2 != 0) {
-            if (f2 != 1.0f) {
-                this.s = zt6.B((float) min, 150.0f, f2, 1.0f);
-                invalidate();
-            }
-        } else if (f2 != 0.0f) {
-            this.s = oq1.v((float) min, 150.0f, f2, 0.0f);
-            invalidate();
-        }
-        float f3 = this.s;
-        int i3 = (f3 > 0.0f ? 1 : (f3 == 0.0f ? 0 : -1));
-        Paint paint = this.h;
-        if (i3 != 0) {
-            paint.setAlpha((int) (f3 * 255.0f));
-            int i4 = this.x;
-            if (i4 == 1) {
-                measuredHeight = nm.M(64.0f);
-            } else if (i4 == 2) {
-                measuredHeight2 = getMeasuredHeight() / 2.0f;
-                float f4 = measuredHeight2;
-                canvas2 = canvas;
-                canvas2.drawLine(0.0f, f4, getMeasuredWidth(), f4, paint);
-            } else {
-                measuredHeight = getMeasuredHeight() - nm.M(64.0f);
-            }
-            measuredHeight2 = measuredHeight;
-            float f42 = measuredHeight2;
-            canvas2 = canvas;
-            canvas2.drawLine(0.0f, f42, getMeasuredWidth(), f42, paint);
-        } else {
-            canvas2 = canvas;
-        }
-        float f5 = this.r;
-        if (f5 != 0.0f) {
-            paint.setAlpha((int) (f5 * 255.0f));
-            int i5 = this.w;
-            if (i5 == 1) {
-                measuredWidth = nm.M(8.0f);
-            } else if (i5 == 2) {
-                measuredWidth2 = getMeasuredWidth() / 2.0f;
-                float f6 = measuredWidth2;
-                canvas2.drawLine(f6, 0.0f, f6, getMeasuredHeight(), paint);
-            } else {
-                measuredWidth = getMeasuredWidth() - nm.M(8.0f);
-            }
-            measuredWidth2 = measuredWidth;
-            float f62 = measuredWidth2;
-            canvas2.drawLine(f62, 0.0f, f62, getMeasuredHeight(), paint);
-        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        w(false);
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m78.onDraw(android.graphics.Canvas):void");
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        wkb wkbVar = this.y;
-        m78 m78Var = wkbVar.v0;
-        if (wkbVar.x1 <= 0) {
-            wkbVar.x1 = m78Var.getMeasuredWidth();
+        setMeasuredDimension(pm.M(100.0f), pm.M(100.0f));
+    }
+
+    public void setPattern(mbd mbdVar) {
+        m78 m78Var;
+        this.M = mbdVar;
+        if (mbdVar != null) {
+            m78Var = this;
+            m78Var.h(1, 0L, tq5.d(le4.y(mbdVar.document.thumbs, pm.M(100.0f), false, null, false), mbdVar.document), null, mbdVar, "100_100", null, "png");
+        } else {
+            m78Var = this;
+            m78Var.setImageDrawable(null);
         }
-        if (wkbVar.y1 <= 0) {
-            wkbVar.y1 = m78Var.getMeasuredHeight();
+        m78Var.w(false);
+    }
+
+    public final void v(Object obj, boolean z, boolean z2) {
+        File M;
+        String str;
+        int i = this.N;
+        RadialProgress2 radialProgress2 = this.L;
+        if (!(obj instanceof mbd)) {
+            if (obj instanceof hs6) {
+                hs6 hs6Var = (hs6) obj;
+                TLRPC.Photo photo = hs6Var.K;
+                if (photo != null) {
+                    TLRPC.PhotoSize y = le4.y(photo.sizes, this.b0, true, null, false);
+                    le4.I(i);
+                    M = le4.M(y, null, true, true);
+                    str = le4.t(null, y);
+                } else {
+                    M = sq5.w(hs6Var.C);
+                    str = M.getName();
+                }
+                if (TextUtils.isEmpty(str)) {
+                    return;
+                }
+            } else {
+                radialProgress2.setIcon(6, z, z2);
+                return;
+            }
+        } else {
+            mbd mbdVar = (mbd) obj;
+            String t = le4.t(null, mbdVar.document);
+            if (TextUtils.isEmpty(t)) {
+                return;
+            }
+            le4.I(i);
+            M = le4.M(mbdVar.document, null, true, true);
+            str = t;
         }
-        wkbVar.B0();
+        if (M.exists()) {
+            ls3.q(i).v(this);
+            radialProgress2.n(z2, 1.0f);
+            radialProgress2.setIcon(6, z, z2);
+            return;
+        }
+        ls3.q(i).a(str, null, this);
+        le4.I(i).V(str);
+        Float s = sq5.z().s(str);
+        if (s != null) {
+            radialProgress2.n(z2, s.floatValue());
+        } else {
+            radialProgress2.n(z2, 0.0f);
+        }
+        radialProgress2.setIcon(10, z, z2);
+    }
+
+    public final void w(boolean z) {
+        mbd mbdVar = ((ixe) this.a0.b).d.b1;
+        mbd mbdVar2 = this.M;
+        if ((mbdVar2 == null && mbdVar == null) || (mbdVar != null && mbdVar2 != null && mbdVar2.id == mbdVar.id)) {
+            v(mbdVar, false, z);
+        } else {
+            this.L.setIcon(4, false, z);
+        }
+        super.invalidate();
+    }
+
+    @Override
+    public final void m(long j, long j2) {
     }
 }

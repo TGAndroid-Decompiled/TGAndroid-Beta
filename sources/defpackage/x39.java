@@ -1,57 +1,128 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class x39 extends noa {
-    public final e T2;
-    public final eqa U2;
+public final class x39 extends View {
+    public final int a;
+    public en b;
+    public final Paint c;
+    public long d;
+    public TLRPC.Document e;
+    public String f;
+    public float h;
+    public float n;
+    public float r;
 
-    public x39(eqa eqaVar, Context context, String str, String str2, ule uleVar, e eVar) {
-        super(context, null, str, false, str2, false, uleVar);
-        this.U2 = eqaVar;
-        this.T2 = eVar;
+    public x39(Context context, int i) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.n = 1.0f;
+        this.r = 1.0f;
+        this.a = i;
+        paint.setColor(738197503);
+    }
+
+    public String getKey() {
+        return this.f;
     }
 
     @Override
-    public final void H0(sp6 sp6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        v41 b0;
-        String str;
-        if (z && (b0 = v41.b0(this.T2)) != null) {
-            if (sp6Var.m() == 1) {
-                long j = sp6Var.j(0);
-                if (j == t9f.h(this.a).n) {
-                    o41 G = b0.G(2131624202, 5000, nm.X2(fj6.a0(null, null, 2131749668, new Object[0])));
-                    G.s = false;
-                    G.j();
-                } else {
-                    int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-                    int i3 = this.a;
-                    if (i2 < 0) {
-                        bxb O0 = mk7.w1(i3).O0(Long.valueOf(-j));
-                        if (tL_forumTopic != null) {
-                            str = tL_forumTopic.title;
-                        } else {
-                            str = O0.title;
-                        }
-                        o41 G2 = b0.G(2131624029, 5000, nm.X2(fj6.a0(null, null, 2131749672, str)));
-                        G2.s = false;
-                        G2.j();
-                    } else {
-                        o41 G3 = b0.G(2131624029, 5000, nm.X2(fj6.a0(null, null, 2131749672, mk7.w1(i3).b2(Long.valueOf(j)).first_name)));
-                        G3.s = false;
-                        G3.j();
-                    }
-                }
-            } else {
-                o41 Q = b0.Q(2131624029, 36, nm.X2(fj6.G(sp6Var.m(), "GiftCollectionSharedToManyChats", Integer.valueOf(sp6Var.m()))));
-                Q.s = false;
-                Q.j();
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        en enVar = this.b;
+        if (enVar != null) {
+            enVar.b(this);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        en enVar = this.b;
+        if (enVar != null) {
+            enVar.o(this);
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        vm vmVar;
+        if (isPressed()) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        float f2 = this.h;
+        if (f2 != f) {
+            if (Math.abs(f2 - f) >= 0.02f) {
+                float f3 = this.h;
+                f = of4.A(f, f3, 0.35f, f3);
             }
-            try {
-                this.U2.performHapticFeedback(3);
-            } catch (Exception unused) {
+            this.h = f;
+            invalidate();
+        }
+        float f4 = (1.0f - (this.h * 0.2f)) * this.n * this.r;
+        if (f4 > 0.01f) {
+            float width = getWidth() * 0.78f * f4;
+            float width2 = getWidth() / 2.0f;
+            float height = getHeight() / 2.0f;
+            en enVar = this.b;
+            if (enVar == null || (vmVar = enVar.k) == null || !vmVar.A()) {
+                canvas.drawCircle(width2, height, 0.42f * width, this.c);
             }
+            en enVar2 = this.b;
+            if (enVar2 != null) {
+                float f5 = width / 2.0f;
+                enVar2.setBounds((int) (width2 - f5), (int) (height - f5), (int) (width2 + f5), (int) (height + f5));
+                d49.b(canvas, this.b);
+            }
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        setMeasuredDimension(size, size);
+    }
+
+    public void set(TLRPC.Document document) {
+        long j = document.id;
+        if (j == 0) {
+            if (this.b != null && isAttachedToWindow()) {
+                this.b.o(this);
+            }
+            this.b = null;
+            this.d = 0L;
+            this.e = document;
+            this.f = null;
+            invalidate();
+        } else if (j == this.d && this.b != null) {
+        } else {
+            if (this.b != null && isAttachedToWindow()) {
+                this.b.o(this);
+            }
+            this.d = document.id;
+            this.e = document;
+            this.f = "c:" + document.id;
+            this.b = en.l(this.a, 2, document);
+            if (isAttachedToWindow()) {
+                this.b.b(this);
+            }
+            setContentDescription(document.id + "");
+            invalidate();
+        }
+    }
+
+    @Override
+    public void setPressed(boolean z) {
+        if (z != isPressed()) {
+            super.setPressed(z);
+            invalidate();
         }
     }
 }

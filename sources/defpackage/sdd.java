@@ -3,42 +3,32 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class sdd extends TLObject {
-    public TLRPC.TL_textWithEntities diff_text;
-    private int flags;
-    public TLRPC.TL_textWithEntities result_text;
+public final class sdd extends pdd {
+    public nub sign_data;
+    public dad wallet;
 
     @Override
     public final String getName() {
-        return "messages.composedMessageWithAI";
+        return "widgetQueryTypeSignData";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.result_text = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.diff_text = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        TLObject tLObject;
+        int readInt32 = inputSerializedData.readInt32(z);
+        if (1162684215 != readInt32) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
         }
+        this.wallet = (dad) TLObject.TLdeserialize("userWallet", tLObject, inputSerializedData, readInt32, z);
+        this.sign_data = nub.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-1864913414);
-        int i = this.flags;
-        if (this.diff_text != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.result_text.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.diff_text.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(421545948);
+        this.wallet.serializeToStream(outputSerializedData);
+        this.sign_data.serializeToStream(outputSerializedData);
     }
 }

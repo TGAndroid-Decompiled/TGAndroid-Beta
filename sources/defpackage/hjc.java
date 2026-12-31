@@ -1,27 +1,26 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public abstract class hjc extends TLObject {
-    public static hjc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        switch (i) {
-            case -2096391452:
-                tLObject = new TLObject();
-                break;
-            case -1746354498:
-                tLObject = new TLObject();
-                break;
-            case -9666487:
-                tLObject = new TLObject();
-                break;
-            case 1863070943:
-                tLObject = new TLObject();
-                break;
-            default:
-                tLObject = null;
-                break;
-        }
-        return (hjc) TLObject.TLdeserialize("NotificationSound", tLObject, inputSerializedData, i, z);
+import org.telegram.tgnet.OutputSerializedData;
+public final class hjc extends fjc {
+    public String data;
+    public String title;
+
+    @Override
+    public final String getName() {
+        return "notificationSoundLocal";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.title = inputSerializedData.readString(z);
+        this.data = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2096391452);
+        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeString(this.data);
     }
 }

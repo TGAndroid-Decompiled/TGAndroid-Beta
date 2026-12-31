@@ -1,30 +1,79 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-public final class li1 {
-    public final mk7 a;
-    public final ConnectionsManager b;
+import android.app.Activity;
+import android.view.MotionEvent;
+import android.view.ViewParent;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
+public final class li1 extends FrameLayout implements tue {
+    public final wue a;
+    public final pve b;
+    public final l86 c;
+    public final int d;
+    public int e;
 
-    public li1(int i) {
-        this.a = mk7.w1(i);
-        this.b = ConnectionsManager.getInstance(i);
+    public li1(int i, wue wueVar, Activity activity) {
+        super(activity);
+        this.d = i;
+        this.a = wueVar;
+        pve pveVar = new pve(activity, wueVar, (byte) 1);
+        this.b = pveVar;
+        pveVar.setPadding(pm.M(6.0f), pm.M(5.0f), pm.M(6.0f), 0);
+        pveVar.setClipToPadding(false);
+        pveVar.setAdapter(new ji1(this, activity, wueVar, i));
+        l86 l86Var = new l86();
+        this.c = l86Var;
+        l86Var.i1(0);
+        pveVar.setLayoutManager(l86Var);
+        addView(pveVar, g2i.c(-1.0f, -1));
     }
 
-    public final void a(long j, ubf ubfVar) {
-        ?? tLMethod = new TLMethod();
-        tLMethod.peer = this.a.n1(j);
-        this.b.sendRequest(tLMethod, new ii1(ubfVar, (byte) 0));
+    public final void a(int i, boolean z) {
+        a01 a01Var = gg7.w1(this.d).K3;
+        int i2 = 0;
+        if (a01Var != null) {
+            ArrayList arrayList = (ArrayList) a01Var.d;
+            int i3 = 0;
+            while (true) {
+                if (i3 >= arrayList.size()) {
+                    break;
+                } else if (((wf7) arrayList.get(i3)).c == i) {
+                    i2 = i3;
+                    break;
+                } else {
+                    i3++;
+                }
+            }
+        }
+        if (i2 != this.e) {
+            this.e = i2;
+            if (!z) {
+                this.c.g1(i2, (pm.q.x - pm.M(56.0f)) / 2);
+            }
+            pm.e0(this.b, new va(this, z, (byte) 1));
+        }
     }
 
-    public final void b(long j, ujd ujdVar, ubf ubfVar) {
-        ki1 ki1Var = new ki1();
-        mk7 mk7Var = this.a;
-        mk7Var.C1(j);
-        ki1Var.j = j;
-        ki1Var.k = mk7Var.O0(Long.valueOf(-j));
-        xi7 xi7Var = new xi7(ki1Var, ujdVar, ubfVar, (byte) 8);
-        x0 x0Var = new x0(ki1Var, ubfVar, (byte) 15);
-        ConnectionsManager.getInstance(t9f.w0).sendRequest(new r0e((byte) 6), new dp0((ubf) x0Var, mk7.w1(t9f.w0), (ubf) xi7Var, (byte) 1));
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (getParent() != null) {
+            ViewParent parent = getParent();
+            boolean z = true;
+            if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
+                z = false;
+            }
+            parent.requestDisallowInterceptTouchEvent(z);
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void updateColors() {
+        pm.e0(this.b, new x0(this, gg7.w1(this.d).K3, (byte) 17));
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,19 +1,17 @@
 package defpackage;
-public abstract class gyg {
-    public static final Object a(jz2 jz2Var, Object obj, Object obj2, lx4 lx4Var, wy2 wy2Var) {
-        Object c = ojg.c(jz2Var, obj2);
-        try {
-            e0b e0bVar = new e0b(wy2Var, jz2Var);
-            k6f.a(2, lx4Var);
-            Object invoke = lx4Var.invoke(obj, e0bVar);
-            ojg.a(jz2Var, c);
-            if (invoke == sz2.a) {
-                wy2Var.getClass();
-            }
-            return invoke;
-        } catch (Throwable th) {
-            ojg.a(jz2Var, c);
-            throw th;
+public final class gyg implements lw7 {
+    public static final gyg a = new Object();
+
+    static {
+        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

@@ -1,16 +1,17 @@
 package defpackage;
-public final class jzg extends a43 {
-    public final do7 b;
+public final class jzg implements lw7 {
+    public static final jzg a = new Object();
 
-    public jzg(do7 do7Var) {
-        super((byte) 4);
-        this.b = do7Var;
+    static {
+        emg.o(emg.h(amg.class, new tkg(1)));
     }
 
     @Override
-    public final Object a(Object obj) {
-        mki b = uki.b();
-        do7 do7Var = this.b;
-        return new qsh(do7Var, (rob) obj, b, new dfi(do7Var.b()));
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

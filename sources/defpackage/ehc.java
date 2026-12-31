@@ -1,21 +1,42 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class ehc extends ugc {
+public class ehc extends dhc {
+    public static final int constructor = 1269016922;
+
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = (inputSerializedData.readInt32(z) & (-1048353)) | 16;
+    public String getName() {
+        return "messageReactor";
+    }
+
+    @Override
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.name_hidden = TLObject.hasFlag(readInt32, 1);
-        this.saved = TLObject.hasFlag(this.flags, 4);
-        this.converted = TLObject.hasFlag(this.flags, 8);
-        this.gift = TL_stars.StarGift.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.message = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.top = TLObject.hasFlag(readInt32, 1);
+        this.my = TLObject.hasFlag(this.flags, 2);
+        this.anonymous = TLObject.hasFlag(this.flags, 4);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.peer_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        this.convert_stars = inputSerializedData.readInt64(z);
+        this.count = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1269016922);
+        int flag = TLObject.setFlag(this.flags, 1, this.top);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.my);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.anonymous);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.peer_id.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeInt32(this.count);
     }
 }

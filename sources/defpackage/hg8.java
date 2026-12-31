@@ -1,26 +1,29 @@
 package defpackage;
-public final class hg8 implements Runnable {
-    public final byte a;
-    public final xjb b;
 
-    public hg8(xjb xjbVar, byte b) {
+import android.net.Uri;
+public final class hg8 implements yjf {
+    public final byte a;
+    public final mg8 b;
+    public final boolean c;
+
+    public hg8(mg8 mg8Var, boolean z, byte b) {
         this.a = b;
-        this.b = xjbVar;
+        this.b = mg8Var;
+        this.c = z;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        xjb xjbVar = this.b;
+        boolean z = this.c;
+        mg8 mg8Var = this.b;
+        Uri uri = (Uri) obj;
         switch (b) {
             case 0:
-                xjbVar.dismiss();
-                return;
-            case 1:
-                xjbVar.dismiss();
+                j41.F(mg8Var.b.i0, z).j();
                 return;
             default:
-                xjbVar.onBackPressed();
+                j41.F(mg8Var.b.i0, z).j();
                 return;
         }
     }

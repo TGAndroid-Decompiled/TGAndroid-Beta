@@ -1,68 +1,130 @@
 package defpackage;
 
-import j$.time.YearMonth;
-public final class wf implements Runnable {
-    public final c08 a;
-    public final int b;
-    public final c08 c;
-    public final c08 d;
-    public final int e;
-    public final int f;
-    public final int h;
+import android.app.Activity;
+import android.content.SharedPreferences;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class wf implements yjf {
+    public final byte a = 0;
+    public final long b;
+    public final int c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
+    public final Serializable h;
 
-    public wf(c08 c08Var, int i, c08 c08Var2, c08 c08Var3, int i2, int i3, int i4) {
-        this.a = c08Var;
-        this.b = i;
-        this.c = c08Var2;
-        this.d = c08Var3;
-        this.e = i2;
-        this.f = i3;
-        this.h = i4;
+    public wf(int i, long j, wue wueVar, yjf yjfVar, Activity activity, ArrayList arrayList, HashMap hashMap) {
+        this.c = i;
+        this.d = arrayList;
+        this.b = j;
+        this.e = activity;
+        this.f = wueVar;
+        this.g = yjfVar;
+        this.h = hashMap;
     }
 
     @Override
-    public final void run() {
-        c08 c08Var = this.a;
-        int value = c08Var.getValue();
-        int i = this.b;
-        c08 c08Var2 = this.c;
-        c08 c08Var3 = this.d;
-        if (value == i) {
-            c08Var2.setMinValue(1);
-            try {
-                c08Var2.setMaxValue(YearMonth.of(2024, c08Var3.getValue() + 1).lengthOfMonth());
-            } catch (Exception e) {
-                ug4.g(e, true);
-                c08Var2.setMaxValue(31);
-            }
-            c08Var3.setMinValue(0);
-            c08Var3.setMaxValue(11);
-        } else if (c08Var.getValue() == this.e) {
-            c08Var3.setMinValue(0);
-            int i2 = this.f;
-            c08Var3.setMaxValue(i2);
-            if (c08Var3.getValue() == i2) {
-                c08Var2.setMinValue(1);
-                c08Var2.setMaxValue(this.h);
+    public final void a(Object obj) {
+        byte b = this.a;
+        boolean z = false;
+        Serializable serializable = this.h;
+        Object obj2 = this.g;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        Object obj5 = this.d;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj5;
+                Activity activity = (Activity) obj4;
+                wue wueVar = (wue) obj3;
+                yjf yjfVar = (yjf) obj2;
+                HashMap hashMap = (HashMap) serializable;
+                boolean booleanValue = ((Boolean) obj).booleanValue();
+                int i = this.c;
+                if (booleanValue) {
+                    SharedPreferences.Editor edit = gg7.w1(i).d4.edit();
+                    int size = arrayList.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        Object obj6 = arrayList.get(i2);
+                        i2++;
+                        Long l = (Long) obj6;
+                        long longValue = l.longValue();
+                        long Q1 = gg7.w1(i).Q1(longValue);
+                        if (Q1 <= 0 && longValue > 0) {
+                            Q1 = nth.j(gg7.w1(i).R2(longValue));
+                        }
+                        edit.putLong(qp8.n(longValue, "ask_paid_message_", "_price"), Q1);
+                        l0b.v(i, false).O.put(l, Long.valueOf(System.currentTimeMillis()));
+                    }
+                    edit.apply();
+                }
+                jg jgVar = new jg(i, this.b, wueVar, yjfVar, activity, arrayList, hashMap);
+                if (!l0b.v(i, false).e) {
+                    l0b v = l0b.v(i, false);
+                    v.e = false;
+                    v.n(jgVar, false, true);
+                    v.e = true;
+                    return;
+                }
+                jgVar.run();
                 return;
-            }
-            c08Var2.setMinValue(1);
-            try {
-                c08Var2.setMaxValue(YearMonth.of(c08Var.getValue(), c08Var3.getValue() + 1).lengthOfMonth());
-            } catch (Exception e2) {
-                ug4.g(e2, true);
-                c08Var2.setMaxValue(31);
-            }
-        } else {
-            c08Var2.setMinValue(1);
-            try {
-                c08Var2.setMaxValue(YearMonth.of(c08Var.getValue(), c08Var3.getValue() + 1).lengthOfMonth());
-            } catch (Exception e3) {
-                ug4.g(e3, true);
-                c08Var2.setMaxValue(31);
-            }
-            c08Var3.setMinValue(0);
-            c08Var3.setMaxValue(11);
+            case 1:
+                ig2 ig2Var = (ig2) obj5;
+                TLObject tLObject = (TLObject) obj4;
+                jqb jqbVar = (jqb) obj3;
+                TLRPC.TL_chatBannedRights tL_chatBannedRights = (TLRPC.TL_chatBannedRights) obj2;
+                String str = (String) serializable;
+                int intValue = ((Integer) obj).intValue();
+                boolean[] zArr = new boolean[1];
+                if ((tLObject instanceof TLRPC.TL_channelParticipantAdmin) || (tLObject instanceof msb)) {
+                    z = true;
+                }
+                long j = ig2Var.Q;
+                TLRPC.TL_chatBannedRights tL_chatBannedRights2 = ig2Var.H;
+                long j2 = this.b;
+                rf2 rf2Var = new rf2(ig2Var, j2, j, jqbVar, tL_chatBannedRights2, tL_chatBannedRights, str, intValue, zArr, j2);
+                rf2Var.b1 = new sf2(ig2Var, intValue, j2, this.c, z, zArr);
+                ig2Var.presentFragment(rf2Var);
+                return;
+            default:
+                Boolean bool = (Boolean) obj;
+                String str2 = LaunchActivity.I1;
+                ?? tLMethod = new TLMethod();
+                int i3 = this.c;
+                tLMethod.bot = gg7.w1(i3).s1(this.b);
+                tLMethod.enabled = true;
+                tLMethod.write_allowed = true;
+                ConnectionsManager.getInstance(i3).sendRequest(tLMethod, new bv((LaunchActivity) obj5, i3, (jl3) obj4, (e) obj3, (s8d) obj2, (String) serializable), 66);
+                return;
         }
+    }
+
+    public wf(ig2 ig2Var, long j, int i, TLObject tLObject, jqb jqbVar, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z) {
+        this.d = ig2Var;
+        this.b = j;
+        this.c = i;
+        this.e = tLObject;
+        this.f = jqbVar;
+        this.g = tL_chatBannedRights;
+        this.h = str;
+    }
+
+    public wf(LaunchActivity launchActivity, int i, long j, jl3 jl3Var, e eVar, s8d s8dVar, String str) {
+        this.d = launchActivity;
+        this.c = i;
+        this.b = j;
+        this.e = jl3Var;
+        this.f = eVar;
+        this.g = s8dVar;
+        this.h = str;
     }
 }

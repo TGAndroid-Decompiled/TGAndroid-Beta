@@ -1,32 +1,21 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public abstract class gdc extends TLObject {
-    public String few_value;
-    public String key;
-    public String many_value;
-    public String one_value;
-    public String other_value;
-    public String two_value;
-    public String value;
-    public String zero_value;
+import org.telegram.tgnet.OutputSerializedData;
+public final class gdc extends gac {
+    @Override
+    public final String getName() {
+        return "messageActionSetSameChatWallPaper";
+    }
 
-    public static gdc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -892239370) {
-            if (i != 695856818) {
-                if (i != 1816636575) {
-                    tLObject = null;
-                } else {
-                    tLObject = new TLObject();
-                }
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            tLObject = new TLObject();
-        }
-        return (gdc) TLObject.TLdeserialize("LangPackString", tLObject, inputSerializedData, i, z);
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.wallpaper = ibd.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1065845395);
+        this.wallpaper.serializeToStream(outputSerializedData);
     }
 }

@@ -1,21 +1,25 @@
 package defpackage;
 
-import android.view.View;
-public final class xh8 extends View {
-    public int a;
+import android.graphics.Paint;
+import android.text.style.LineHeightSpan;
+public final class xh8 implements LineHeightSpan {
+    public final byte a;
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        if (View.MeasureSpec.getMode(i) == 1073741824) {
-            i3 = View.MeasureSpec.getSize(i);
-        } else {
-            i3 = this.a;
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(i3, 1073741824), View.MeasureSpec.makeMeasureSpec(i3, 1073741824));
+    public xh8(byte b) {
+        this.a = b;
     }
 
-    public void setItemSize(int i) {
-        this.a = i;
+    @Override
+    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                fontMetricsInt.descent = pm.M(4.0f) + fontMetricsInt.descent;
+                fontMetricsInt.ascent = fontMetricsInt.ascent;
+                return;
+            default:
+                fontMetricsInt.ascent -= pm.M(2.0f);
+                fontMetricsInt.top -= pm.M(2.0f);
+                return;
+        }
     }
 }

@@ -1,40 +1,58 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MenuItem;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ArrayAdapter;
-public final class wq4 extends ArrayAdapter {
-    public final cr4 a;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class wq4 extends Drawable {
+    public Drawable a;
+    public float b;
+    public int c;
 
-    public wq4(cr4 cr4Var, Context context) {
-        super(context, 0);
-        this.a = cr4Var;
+    public final void a(int i) {
+        if (this.c != i) {
+            this.c = i;
+            setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
+        }
     }
 
     @Override
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        cr4 cr4Var = this.a;
-        br4 br4Var = cr4Var.q;
-        MenuItem menuItem = (MenuItem) getItem(i);
-        int width = cr4Var.I.getWidth();
-        boolean z = false;
-        if (view != null) {
-            int i2 = br4Var.b;
-            if (br4Var.e.Q.j != null) {
-                z = true;
-            }
-            er4.e(view, menuItem, z);
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        float f = this.b;
+        int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+        Drawable drawable = this.a;
+        if (i == 0) {
+            drawable.setBounds(bounds);
         } else {
-            er4 er4Var = br4Var.e.Q;
-            Context context = br4Var.d;
-            qq4 qq4Var = er4.p;
-            view = er4Var.b(context, menuItem, true, false, false);
-            int i3 = br4Var.c;
-            view.setPadding(i3, 0, i3, 0);
+            drawable.setBounds((int) loa.x(bounds.width(), 2.0f, f, bounds.centerX()), (int) loa.x(bounds.height(), 2.0f, f, bounds.centerY()), (int) c50.B(bounds.width(), 2.0f, f, bounds.centerX()), (int) c50.B(bounds.height(), 2.0f, f, bounds.centerY()));
         }
-        view.setMinimumWidth(width);
-        return view;
+        drawable.draw(canvas);
+    }
+
+    @Override
+    public final ColorFilter getColorFilter() {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            return drawable.getColorFilter();
+        }
+        return null;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

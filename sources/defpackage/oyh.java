@@ -1,17 +1,14 @@
 package defpackage;
-public final class oyh implements s08 {
-    public static final oyh a = new Object();
+public abstract class oyh {
+    public static final fyh a = new Object();
+    public static final fyh b;
 
     static {
-        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
+        fyh fyhVar = null;
+        try {
+            fyhVar = (fyh) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        b = fyhVar;
     }
 }

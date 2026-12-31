@@ -1,24 +1,39 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.List;
-public final class die extends c4 {
-    public static final Parcelable.Creator<die> CREATOR = new f7g((byte) 0);
-    public final int a;
-    public List b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class die extends TLMethod {
+    private int flags;
+    public w7c user_id;
 
-    public die(int i, List list) {
-        this.a = i;
-        this.b = list;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserialize(inputSerializedData, i, z, new ctd((byte) 25));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        n0i.p(parcel, 2, this.b);
-        n0i.s(parcel, r);
+    public final String getName() {
+        return "payments.getStarsGiftOptions";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-741774392);
+        int i = this.flags;
+        if (this.user_id != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.user_id.serializeToStream(outputSerializedData);
+        }
     }
 }

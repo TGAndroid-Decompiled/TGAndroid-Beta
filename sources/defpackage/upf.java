@@ -1,42 +1,45 @@
 package defpackage;
 
+import android.os.Build;
 import android.view.View;
-public final class upf implements gw3 {
-    public final byte a;
-    public final aqf b;
+import android.view.ViewTreeObserver;
+import java.util.Map;
+import java.util.WeakHashMap;
+public final class upf implements ViewTreeObserver.OnGlobalLayoutListener, View.OnAttachStateChangeListener {
+    public final WeakHashMap a = new WeakHashMap();
 
-    public upf(aqf aqfVar, byte b) {
-        this.a = b;
-        this.b = aqfVar;
+    @Override
+    public final void onGlobalLayout() {
+        boolean z;
+        int i;
+        if (Build.VERSION.SDK_INT < 28) {
+            for (Map.Entry entry : this.a.entrySet()) {
+                View view = (View) entry.getKey();
+                boolean booleanValue = ((Boolean) entry.getValue()).booleanValue();
+                if (view.isShown() && view.getWindowVisibility() == 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (booleanValue != z) {
+                    if (z) {
+                        i = 16;
+                    } else {
+                        i = 32;
+                    }
+                    fqf.h(i, view);
+                    entry.setValue(Boolean.valueOf(z));
+                }
+            }
+        }
     }
 
     @Override
-    public final void a(sza szaVar, float f, float f2) {
-        byte b = this.a;
-        aqf aqfVar = this.b;
-        switch (b) {
-            case 0:
-                aqfVar.C = f;
-                aqfVar.a.invalidate();
-                return;
-            case 1:
-                aqfVar.c0 = f;
-                xh2 xh2Var = aqfVar.a;
-                xh2Var.invalidate();
-                if (xh2Var.getParent() instanceof View) {
-                    ((View) xh2Var.getParent()).invalidate();
-                    return;
-                }
-                return;
-            default:
-                aqfVar.a0 = f;
-                xh2 xh2Var2 = aqfVar.a;
-                xh2Var2.invalidate();
-                if (xh2Var2.getParent() instanceof View) {
-                    ((View) xh2Var2.getParent()).invalidate();
-                    return;
-                }
-                return;
-        }
+    public final void onViewAttachedToWindow(View view) {
+        view.getViewTreeObserver().addOnGlobalLayoutListener(this);
+    }
+
+    @Override
+    public final void onViewDetachedFromWindow(View view) {
     }
 }

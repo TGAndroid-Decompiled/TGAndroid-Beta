@@ -1,4 +1,3 @@
 package defpackage;
-public interface egb {
-    void c(boolean z);
+public abstract class egb extends dgb {
 }

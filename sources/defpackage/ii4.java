@@ -1,166 +1,73 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.util.SparseArray;
-import android.util.SparseIntArray;
-import java.io.RandomAccessFile;
-import java.util.ArrayList;
-import java.util.Set;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-public final class ii4 {
-    public byte[] A;
-    public final boolean B;
-    public int C;
-    public boolean D;
-    public boolean E;
-    public String F;
-    public long G;
-    public int H;
-    public RandomAccessFile I;
-    public boolean J;
-    public int K;
-    public SharedPreferences L;
-    public final int M;
-    public int N;
-    public long O;
-    public boolean P;
-    public long S;
-    public volatile boolean T;
-    public boolean U;
-    public final int a;
-    public boolean b;
-    public boolean c;
-    public int d;
-    public int e;
-    public boolean i;
-    public ArrayList j;
-    public int k;
-    public final String l;
-    public byte m;
-    public byte[] n;
-    public i64 o;
-    public int r;
-    public long s;
-    public long t;
-    public int u;
-    public long v;
-    public long w;
-    public int x;
-    public byte[] y;
-    public byte[] z;
-    public byte f = 4;
-    public final int[] g = new int[8];
-    public int h = 65536;
-    public final SparseIntArray p = new SparseIntArray();
-    public final ArrayList q = new ArrayList();
-    public final SparseArray Q = new SparseArray();
-    public final boolean[] R = {false, false};
+import android.animation.ValueAnimator;
+import android.view.View;
+public final class ii4 extends ad3 {
+    public final qi4 F;
 
-    public ii4(int i, int i2, long j, String str, boolean z) {
-        boolean z2;
-        this.a = i;
-        this.l = str;
-        this.B = z;
-        this.G = j;
-        this.M = i2;
-        if (j != 0 && !z) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.P = z2;
+    public ii4(qi4 qi4Var) {
+        this.F = qi4Var;
     }
 
-    public final void a() {
-        if (this.P) {
-            boolean z = this.D;
-            long j = this.t;
-            int i = this.h;
-            if (z) {
-                long j2 = i;
-                this.u = ((int) ((((j - j2) + j2) - 1) / j2)) + 1;
-                return;
-            }
-            long j3 = i;
-            this.u = ((int) ((((j - 1024) + j3) - 1) / j3)) + 1;
-            return;
-        }
-        long j4 = this.t;
-        long j5 = this.h;
-        this.u = (int) (((j4 + j5) - 1) / j5);
-    }
-
-    public final void b() {
-        SharedPreferences sharedPreferences = this.L;
-        if (sharedPreferences == null) {
-            sharedPreferences = a.b.getSharedPreferences("uploadinfo", 0);
-            this.L = sharedPreferences;
-        }
-        SharedPreferences.Editor edit = sharedPreferences.edit();
-        SharedPreferences.Editor remove = edit.remove(this.F + "_time");
-        SharedPreferences.Editor remove2 = remove.remove(this.F + "_size");
-        SharedPreferences.Editor remove3 = remove2.remove(this.F + "_uploaded");
-        SharedPreferences.Editor remove4 = remove3.remove(this.F + "_id");
-        SharedPreferences.Editor remove5 = remove4.remove(this.F + "_iv");
-        SharedPreferences.Editor remove6 = remove5.remove(this.F + "_key");
-        remove6.remove(this.F + "_ivc").commit();
-        try {
-            RandomAccessFile randomAccessFile = this.I;
-            if (randomAccessFile != null) {
-                randomAccessFile.close();
-                this.I = null;
-            }
-        } catch (Exception e) {
-            ug4.g(e, true);
-        }
-        String str = this.l;
-        if (str == null) {
-            Set set = v80.a;
-        } else {
-            v80.a.remove(str);
-        }
-    }
-
-    public final void c() {
-        if (this.m != 0) {
-            return;
-        }
-        this.m = (byte) 1;
-        String str = this.l;
-        if (str == null) {
-            Set set = v80.a;
-        } else {
-            v80.a.add(str);
-        }
-        Utilities.d.b(new ei4(this, (byte) 0));
-    }
-
-    public final void d() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ii4.d():void");
-    }
-
-    public final void e() {
-        int i;
-        while (this.m == 1 && (i = this.K) < this.e) {
-            d();
-            if (this.K == i) {
-                return;
+    @Override
+    public final void C(rc9 rc9Var, zc3 zc3Var) {
+        super.C(rc9Var, zc3Var);
+        View view = rc9Var.a;
+        if (view instanceof oi4) {
+            oi4 oi4Var = (oi4) view;
+            if (oi4Var.x) {
+                ValueAnimator valueAnimator = oi4Var.a;
+                if (valueAnimator != null) {
+                    valueAnimator.removeAllListeners();
+                    oi4Var.a.removeAllUpdateListeners();
+                    oi4Var.a.cancel();
+                }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                ofFloat.addUpdateListener(new hi4(oi4Var, (byte) 0));
+                ofFloat.addListener(new qg4(oi4Var, (byte) 1));
+                oi4Var.a = ofFloat;
+                ofFloat.setDuration(this.e);
+                ofFloat.start();
             }
         }
     }
 
-    public final void f() {
-        SharedPreferences.Editor edit = this.L.edit();
-        edit.putInt(h50.k(new StringBuilder(), this.F, "_time"), this.H);
-        edit.putLong(h50.k(new StringBuilder(), this.F, "_size"), this.t);
-        edit.putLong(h50.k(new StringBuilder(), this.F, "_id"), this.s);
-        edit.remove(this.F + "_uploaded");
-        if (this.B) {
-            edit.putString(h50.k(new StringBuilder(), this.F, "_iv"), Utilities.f(this.z));
-            edit.putString(h50.k(new StringBuilder(), this.F, "_ivc"), Utilities.f(this.A));
-            edit.putString(h50.k(new StringBuilder(), this.F, "_key"), Utilities.f(this.y));
+    @Override
+    public final void f(rc9 rc9Var) {
+        super.f(rc9Var);
+        View view = rc9Var.a;
+        view.setTranslationX(0.0f);
+        if (view instanceof oi4) {
+            ((oi4) view).a();
         }
-        edit.commit();
+    }
+
+    @Override
+    public final void m() {
+        boolean isEmpty = this.p.isEmpty();
+        boolean isEmpty2 = this.r.isEmpty();
+        boolean isEmpty3 = this.s.isEmpty();
+        boolean isEmpty4 = this.q.isEmpty();
+        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.1f);
+            ofFloat.addUpdateListener(new nb4(this, (byte) 7));
+            ofFloat.setDuration(this.e);
+            ofFloat.start();
+        }
+        super.m();
+    }
+
+    @Override
+    public final boolean r(defpackage.rc9 r23, defpackage.n59 r24, int r25, int r26, int r27, int r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ii4.r(rc9, n59, int, int, int, int):boolean");
+    }
+
+    @Override
+    public final void x(rc9 rc9Var) {
+        rc9Var.a.setTranslationX(0.0f);
+        View view = rc9Var.a;
+        if (view instanceof oi4) {
+            ((oi4) view).a();
+        }
     }
 }

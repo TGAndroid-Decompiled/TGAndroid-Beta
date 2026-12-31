@@ -1,31 +1,20 @@
 package defpackage;
+public enum xxh implements okg {
+    SOURCE_UNKNOWN(0),
+    BITMAP(1),
+    BYTEARRAY(2),
+    BYTEBUFFER(3),
+    FILEPATH(4),
+    ANDROID_MEDIA_IMAGE(5);
+    
+    public final byte a;
 
-import android.os.Bundle;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class xxh extends ocg {
-    public final byte c;
-    public final TaskCompletionSource d;
-
-    public xxh(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 0);
-        this.c = b;
-        this.d = taskCompletionSource;
+    xxh(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void U(Bundle bundle) {
-        byte b = this.c;
-        TaskCompletionSource taskCompletionSource = this.d;
-        switch (b) {
-            case 0:
-                taskCompletionSource.setResult(bundle);
-                return;
-            case 1:
-                taskCompletionSource.setResult(bundle);
-                return;
-            default:
-                taskCompletionSource.setResult(bundle);
-                return;
-        }
+    public final int zza() {
+        return this.a;
     }
 }

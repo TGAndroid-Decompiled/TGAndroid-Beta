@@ -1,79 +1,88 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-public final class qf4 implements Runnable {
-    public final byte a;
-    public final ag4 b;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Map;
+public final class qf4 extends n26 implements hu4 {
+    public static final qf4 c = new qf4(1, (byte) 0);
+    public static final qf4 d = new qf4(1, (byte) 1);
+    public static final qf4 e = new qf4(1, (byte) 2);
+    public final byte b;
 
-    public qf4(ag4 ag4Var, byte b) {
-        this.a = b;
-        this.b = ag4Var;
+    public qf4(int i, byte b) {
+        super(i);
+        this.b = b;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ag4 ag4Var = this.b;
-        switch (b) {
+    public final Object invoke(Object obj) {
+        String valueOf;
+        byte[] bArr;
+        int i;
+        switch (this.b) {
             case 0:
-                if (ag4Var.X == 1 && !ag4Var.Y) {
-                    ag4Var.s(-1);
-                    return;
-                }
-                return;
+                File file = (File) obj;
+                file.getClass();
+                String absolutePath = file.getCanonicalFile().getAbsolutePath();
+                absolutePath.getClass();
+                return new rpa(absolutePath);
             case 1:
-                if (ag4Var.j) {
-                    if (z21.a) {
-                        ug4.b("debug_loading: " + ag4Var.I0.getName() + " pause operation, clear requests");
-                    }
-                    ag4Var.e(null, false, true);
-                    return;
-                }
-                for (int i = 0; i < ag4Var.D0.size(); i++) {
-                    ConnectionsManager.getInstance(ag4Var.Q).failNotRunningRequest(((zf4) ag4Var.D0.get(i)).a);
-                }
-                return;
-            case 2:
-                if (ag4Var.X == 5) {
-                    ag4Var.j(1, false);
-                    return;
-                }
-                return;
-            case 3:
-                ag4Var.C0.clear();
-                return;
-            case 4:
-                ag4Var.m();
-                pg4.I(ag4Var.Q).e(null, null, null, null, null, ag4Var.r);
-                return;
-            case 5:
-                ag4Var.j(0, false);
-                return;
-            case 6:
-                ag4Var.s(-1);
-                return;
-            default:
-                if (ag4Var.X != 3 && ag4Var.X != 2) {
-                    ag4Var.X = (byte) 5;
-                    qf4 qf4Var = new qf4(ag4Var, (byte) 2);
-                    ug4.b("cancelRequests with callback");
-                    if (ag4Var.D0 != null) {
-                        int[] iArr = new int[1];
-                        for (int i2 = 0; i2 < ag4Var.D0.size(); i2++) {
-                            zf4 zf4Var = (zf4) ag4Var.D0.get(i2);
-                            if (zf4Var.a != 0) {
-                                zf4Var.k = true;
-                                zf4Var.m = new ex2(zf4Var, iArr, qf4Var, (byte) 25);
-                                iArr[0] = iArr[0] + 1;
-                                ug4.b("cancelRequests cancel " + zf4Var.a + " with callback");
-                                ConnectionsManager.getInstance(ag4Var.Q).cancelRequest(zf4Var.a, true, new uf4(zf4Var, (byte) 1));
-                            }
+                Map.Entry entry = (Map.Entry) obj;
+                entry.getClass();
+                Object value = entry.getValue();
+                if (value instanceof byte[]) {
+                    StringBuilder sb = new StringBuilder();
+                    sb.append((CharSequence) "[");
+                    int i2 = 0;
+                    for (byte b : (byte[]) value) {
+                        i2++;
+                        if (i2 > 1) {
+                            sb.append((CharSequence) ", ");
                         }
-                        return;
+                        sb.append((CharSequence) String.valueOf((int) b));
                     }
-                    return;
+                    sb.append((CharSequence) "]");
+                    valueOf = sb.toString();
+                } else {
+                    valueOf = String.valueOf(entry.getValue());
                 }
-                return;
+                return zo6.q(((hp8) entry.getKey()).a, " = ", valueOf, new StringBuilder("  "));
+            default:
+                ArrayList arrayList = ((zdg) obj).a;
+                ArrayList arrayList2 = new ArrayList(bm2.c(arrayList, 10));
+                int size = arrayList.size();
+                int i3 = 0;
+                while (i3 < size) {
+                    Object obj2 = arrayList.get(i3);
+                    i3++;
+                    vdg vdgVar = (vdg) obj2;
+                    int i4 = vdgVar.c;
+                    if (i4 != 0) {
+                        if (i4 != 1) {
+                            i = 2;
+                            if (i4 != 2) {
+                                i = 3;
+                                if (i4 != 3) {
+                                    i = 4;
+                                    if (i4 != 4) {
+                                        scg.f(vdgVar.c, "Unknown capability status: ");
+                                        return null;
+                                    }
+                                } else {
+                                    continue;
+                                }
+                            } else {
+                                continue;
+                            }
+                        } else {
+                            i = 1;
+                        }
+                    } else {
+                        i = 0;
+                    }
+                    arrayList2.add(new glf(vdgVar.a, i, vdgVar.b));
+                }
+                return arrayList2;
         }
     }
 }

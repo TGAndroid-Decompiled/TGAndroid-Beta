@@ -1,43 +1,59 @@
 package defpackage;
-public final class pu2 extends t21 {
-    public final r21 J;
 
-    public pu2(int i, r21 r21Var) {
-        super(i);
-        this.J = r21Var;
-        if (r21Var != r21.a) {
-            if (i >= 1) {
+import android.view.ViewPropertyAnimator;
+import java.util.ArrayList;
+import org.telegram.ui.ContactsActivity;
+public final class pu2 implements Runnable {
+    public final byte a;
+    public final ContactsActivity b;
+
+    public pu2(ContactsActivity contactsActivity, byte b) {
+        this.a = b;
+        this.b = contactsActivity;
+    }
+
+    @Override
+    public final void run() {
+        float f;
+        int i;
+        byte b = this.a;
+        ContactsActivity contactsActivity = this.b;
+        switch (b) {
+            case 0:
+                contactsActivity.i0 = null;
                 return;
-            }
-            xha.n(sh4.p(i, "Buffered channel capacity must be at least 1, but ", " was specified"));
-            throw null;
+            default:
+                la4 la4Var = contactsActivity.a;
+                if (contactsActivity.r) {
+                    f = 0.0f;
+                } else {
+                    f = 1.0f;
+                }
+                la4Var.c(f);
+                tu2 tu2Var = contactsActivity.b;
+                float f2 = la4Var.f;
+                ArrayList arrayList = tu2Var.R;
+                tu2Var.P = f2;
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    ((h66) arrayList.get(i2)).setLetterProgress(f2);
+                }
+                tu2 tu2Var2 = contactsActivity.b;
+                if (contactsActivity.r) {
+                    i = 1;
+                } else {
+                    i = 2;
+                }
+                tu2Var2.Y(i, false);
+                contactsActivity.d.B0(0);
+                ViewPropertyAnimator withEndAction = contactsActivity.d.animate().alpha(1.0f).setDuration(220L).setInterpolator(t43.h).withEndAction(new pu2(contactsActivity, (byte) 0));
+                contactsActivity.i0 = withEndAction;
+                withEndAction.start();
+                if (contactsActivity.r) {
+                    la4Var.e = (byte) 80;
+                    la4Var.a(1.0f);
+                    return;
+                }
+                return;
         }
-        String b = pi9.a(t21.class).b();
-        throw new IllegalArgumentException(("This implementation does not support suspension for senders, use " + b + " instead").toString());
-    }
-
-    public final java.lang.Object G(java.lang.Object r16, boolean r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pu2.G(java.lang.Object, boolean):java.lang.Object");
-    }
-
-    @Override
-    public final Object a(wy2 wy2Var, Object obj) {
-        if (!(G(obj, true) instanceof dl1)) {
-            return a8f.a;
-        }
-        throw n();
-    }
-
-    @Override
-    public final Object d(Object obj) {
-        return G(obj, false);
-    }
-
-    @Override
-    public final boolean u() {
-        if (this.J == r21.b) {
-            return true;
-        }
-        return false;
     }
 }

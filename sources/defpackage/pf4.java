@@ -1,109 +1,44 @@
 package defpackage;
 
-import android.net.Uri;
-import android.system.ErrnoException;
-import android.system.OsConstants;
 import android.text.TextUtils;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.io.RandomAccessFile;
-public final class pf4 extends qh0 {
-    public RandomAccessFile a;
-    public Uri b;
-    public long c;
-    public boolean d;
+import org.telegram.tgnet.TLRPC;
+public final class pf4 {
+    public final int a;
+    public final TLRPC.Document b;
+    public final String c;
+    public final z77 d;
+    public final String e;
+    public boolean f;
+    public boolean g;
 
-    @Override
-    public final void close() {
-        this.b = null;
-        try {
-            try {
-                RandomAccessFile randomAccessFile = this.a;
-                if (randomAccessFile != null) {
-                    randomAccessFile.close();
-                }
-            } catch (IOException e) {
-                throw new l93(e, 2000);
-            }
-        } finally {
-            this.a = null;
-            if (this.d) {
-                this.d = false;
-                transferEnded();
-            }
-        }
+    public pf4(int i, z77 z77Var, TLRPC.Document document, String str) {
+        this.a = i;
+        this.d = z77Var;
+        this.b = document;
+        this.c = str;
+        this.e = TextUtils.isEmpty(str) ? le4.t(null, document) : str;
+        a();
     }
 
-    @Override
-    public final Uri getUri() {
-        return this.b;
-    }
-
-    @Override
-    public final long open(o93 o93Var) {
-        Uri uri = o93Var.a;
-        long j = o93Var.e;
-        this.b = uri;
-        transferInitializing(o93Var);
-        int i = 2006;
-        try {
-            String path = uri.getPath();
-            path.getClass();
-            RandomAccessFile randomAccessFile = new RandomAccessFile(path, "r");
-            this.a = randomAccessFile;
-            try {
-                randomAccessFile.seek(j);
-                long j2 = o93Var.f;
-                if (j2 == -1) {
-                    j2 = this.a.length() - j;
-                }
-                this.c = j2;
-                if (j2 >= 0) {
-                    this.d = true;
-                    transferStarted(o93Var);
-                    return this.c;
-                }
-                throw new l93(null, null, 2008);
-            } catch (IOException e) {
-                throw new l93(e, 2000);
-            }
-        } catch (FileNotFoundException e2) {
-            if (TextUtils.isEmpty(uri.getQuery()) && TextUtils.isEmpty(uri.getFragment())) {
-                throw new l93(e2, ((e2.getCause() instanceof ErrnoException) && ((ErrnoException) e2.getCause()).errno == OsConstants.EACCES) ? 2005 : 2005);
-            }
-            String path2 = uri.getPath();
-            String query = uri.getQuery();
-            String fragment = uri.getFragment();
-            StringBuilder n = mob.n("uri has query and/or fragment, which are not supported. Did you call Uri.parse() on a string containing '?' or '#'? Use Uri.fromFile(new File(path)) to avoid this. path=", path2, ",query=", query, ",fragment=");
-            n.append(fragment);
-            throw new l93(n.toString(), e2, 1004);
-        } catch (SecurityException e3) {
-            throw new l93(e3, 2006);
-        } catch (RuntimeException e4) {
-            throw new l93(e4, 2000);
+    public final void a() {
+        boolean z;
+        boolean z2 = false;
+        String str = this.c;
+        if (str != null) {
+            z = vp1.u(str);
+        } else {
+            z = false;
         }
-    }
-
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
+        int i = this.a;
+        if (!z) {
+            le4.I(i);
+            z = le4.L(this.b).exists();
         }
-        long j = this.c;
-        if (j == 0) {
-            return -1;
+        this.f = z;
+        String str2 = this.e;
+        if (!TextUtils.isEmpty(str2) && le4.I(i).V(str2)) {
+            z2 = true;
         }
-        try {
-            RandomAccessFile randomAccessFile = this.a;
-            String str = lbf.a;
-            int read = randomAccessFile.read(bArr, i, (int) Math.min(j, i2));
-            if (read > 0) {
-                this.c -= read;
-                bytesTransferred(read);
-            }
-            return read;
-        } catch (IOException e) {
-            throw new l93(e, 2000);
-        }
+        this.g = z2;
     }
 }

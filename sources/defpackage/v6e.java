@@ -5,44 +5,31 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class v6e extends TLMethod {
-    public int flags;
-    public int msg_id;
-    public g8c peer;
-    public boolean reject;
-    public String reject_comment;
-    public int schedule_date;
+    public int hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (i != -1600596305) {
+            if (i != -1078332329) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (wjd) TLObject.TLdeserialize("help.PassportConfig", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.toggleSuggestedPostApproval";
+        return "help.getPassportConfig";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-2130229924);
-        int flag = TLObject.setFlag(this.flags, 2, this.reject);
-        this.flags = flag;
-        if (this.reject_comment != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag2 = TLObject.setFlag(flag, 4, z);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.schedule_date);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeString(this.reject_comment);
-        }
+        outputSerializedData.writeInt32(-966677240);
+        outputSerializedData.writeInt32(this.hash);
     }
 }

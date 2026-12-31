@@ -1,19 +1,16 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
 public abstract class iqh {
-    public abstract void b();
+    public static final byte[] a;
 
-    public abstract void c(Canvas canvas);
-
-    public boolean d() {
-        return false;
-    }
-
-    public abstract void e(float f);
-
-    public void a(Rect rect, RectF rectF) {
+    static {
+        Charset.forName("US-ASCII");
+        Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        a = bArr;
+        ByteBuffer.wrap(bArr);
     }
 }

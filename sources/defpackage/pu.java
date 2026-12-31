@@ -1,36 +1,51 @@
 package defpackage;
 
-import android.text.TextUtils;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.LocalTranslate.LocalTranslate;
 import org.telegram.ui.l;
 public final class pu implements Runnable {
     public final byte a;
-    public final l b;
-    public final String c;
+    public final float b;
+    public final Object c;
+    public final Object d;
 
-    public pu(l lVar, String str, byte b) {
+    public pu(Object obj, Object obj2, float f, byte b) {
         this.a = b;
-        this.b = lVar;
-        this.c = str;
+        this.c = obj;
+        this.d = obj2;
+        this.b = f;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        String str = this.c;
-        l lVar = this.b;
+        float f = this.b;
+        Object obj = this.d;
+        Object obj2 = this.c;
         switch (b) {
             case 0:
-                wc wcVar = lVar.l0.f0;
-                if (TextUtils.isEmpty(str)) {
-                    str = "about:blank";
-                }
-                wcVar.setText(str);
-                wc wcVar2 = lVar.l0.f0;
-                wcVar2.setSelection(wcVar2.getText().length());
-                nm.J3(lVar.l0.f0);
+                l lVar = (l) obj2;
+                wx5 wx5Var = (wx5) obj;
+                lVar.l0.Q.c(true, 0.0f);
+                wx5Var.p = new tu(lVar, f, (byte) 0);
+                wx5Var.c0();
+                return;
+            case 1:
+                int i = LocalTranslate.a;
+                ((rjf) obj2).a((String) obj, Float.valueOf(f));
                 return;
             default:
-                f21.o(lVar.P, str, false, null);
+                MediaController mediaController = (MediaController) obj2;
+                z77 z77Var = (z77) obj;
+                ConcurrentHashMap concurrentHashMap = MediaController.N1;
+                if (mediaController.m0 != null && mediaController.y0 != null && !mediaController.k0) {
+                    if (mediaController.K(z77Var)) {
+                        mediaController.f0(mediaController.y0, f);
+                    }
+                    mediaController.m0.g0();
+                    return;
+                }
                 return;
         }
     }

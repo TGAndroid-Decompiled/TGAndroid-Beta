@@ -1,45 +1,28 @@
 package defpackage;
-public final class g5f {
-    public final String a;
-    public final int b;
-    public final short c;
-    public int d;
-    public String e;
+public final class g5f implements Runnable {
+    public final byte a;
+    public final r5f b;
+    public final long c;
 
-    public g5f(int i, int i2, int i3) {
-        String str;
-        if (i == Integer.MIN_VALUE) {
-            str = "";
-        } else {
-            str = oq1.o(i, "/");
-        }
-        this.a = str;
-        this.b = i2;
-        this.c = i3;
-        this.d = Integer.MIN_VALUE;
-        this.e = "";
+    public g5f(r5f r5fVar, long j, byte b) {
+        this.a = b;
+        this.b = r5fVar;
+        this.c = j;
     }
 
-    public final void a() {
-        int i;
-        int i2 = this.d;
-        if (i2 == Integer.MIN_VALUE) {
-            i = this.b;
-        } else {
-            i = i2 + this.c;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        r5f r5fVar = this.b;
+        switch (b) {
+            case 0:
+                r5fVar.c.put(j, 0);
+                r5fVar.getNotificationCenter().k(329, Long.valueOf(j), Boolean.FALSE);
+                return;
+            default:
+                r5fVar.o(0, j, false);
+                return;
         }
-        this.d = i;
-        this.e = this.a + this.d;
-    }
-
-    public final void b() {
-        if (this.d != Integer.MIN_VALUE) {
-            return;
-        }
-        rfe.b("generateNewId() must be called before retrieving ids.");
-    }
-
-    public g5f(int i, int i2) {
-        this(Integer.MIN_VALUE, i, i2);
     }
 }

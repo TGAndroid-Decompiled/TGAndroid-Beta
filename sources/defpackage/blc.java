@@ -1,29 +1,21 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class blc extends alc {
+import org.telegram.tgnet.OutputSerializedData;
+public final class blc extends wjc {
+    @Override
+    public final String getName() {
+        return "pageBlockHeading6";
+    }
+
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-1985);
-        this.flags = readInt32;
-        if (TLObject.hasFlag(readInt32, 1)) {
-            this.show_previews = inputSerializedData.readBool(z);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.silent = inputSerializedData.readBool(z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.mute_until = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.ios_sound = hjc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.android_sound = hjc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.other_sound = hjc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+        this.text = urc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1747599785);
+        this.text.serializeToStream(outputSerializedData);
     }
 }

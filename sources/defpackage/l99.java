@@ -1,117 +1,127 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
-import android.widget.LinearLayout;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class l99 extends HorizontalScrollView {
-    public ve8 a;
-    public u99 b;
-    public final mme c;
-    public final Paint d;
-    public int e;
-    public float f;
-    public final z99 h;
+public final class l99 {
+    public static l99 B;
+    public static l99 C;
+    public static int D;
+    public static long E;
+    public boolean A;
+    public final int a;
+    public final j99 b;
+    public final j99 c;
+    public final j99 d;
+    public final FrameLayout e;
+    public final l99 f;
+    public float g;
+    public float h;
+    public final i99 i;
+    public WindowManager k;
+    public boolean l;
+    public float m;
+    public final int n;
+    public final long o;
+    public final p99 p;
+    public float q;
+    public float r;
+    public boolean s;
+    public final a99 t;
+    public boolean u;
+    public final View v;
+    public boolean w;
+    public long y;
+    public boolean z;
+    public final int[] j = new int[2];
+    public final ArrayList x = new ArrayList();
 
-    public l99(z99 z99Var, Activity activity) {
-        super(activity);
-        this.h = z99Var;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.e = -1;
-        this.f = Float.NaN;
-        setHorizontalScrollBarEnabled(false);
-        setOverScrollMode(2);
-        setFillViewport(true);
-        setWillNotDraw(false);
-        mme mmeVar = new mme((byte) 13, activity, this);
-        this.c = mmeVar;
-        mmeVar.setOrientation(0);
-        mmeVar.setGravity(16);
-        mmeVar.setPadding(nm.M(3.0f), 0, nm.M(3.0f), 0);
-        addView(mmeVar, new FrameLayout.LayoutParams(-2, -1));
-        paint.setColor(1560281087);
+    public l99(android.content.Context r34, org.telegram.ui.ActionBar.e r35, defpackage.c99 r36, android.view.View r37, android.view.View r38, float r39, float r40, defpackage.p99 r41, int r42, int r43, boolean r44) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.l99.<init>(android.content.Context, org.telegram.ui.ActionBar.e, c99, android.view.View, android.view.View, float, float, p99, int, int, boolean):void");
     }
 
-    public final void a(int i, boolean z) {
-        if (i != this.e && i >= 0) {
-            mme mmeVar = this.c;
-            if (i < mmeVar.getChildCount()) {
-                this.e = i;
-                if (!z) {
-                    this.f = Float.NaN;
-                }
-                View childAt = mmeVar.getChildAt(i);
-                int left = childAt.getLeft() - nm.M(30.0f);
-                int M = nm.M(30.0f) + childAt.getRight();
-                if (left < getScrollX()) {
-                    if (z) {
-                        smoothScrollTo(left, 0);
-                    } else {
-                        scrollTo(left, 0);
-                    }
-                } else {
-                    if (M > getWidth() + getScrollX()) {
-                        if (z) {
-                            smoothScrollTo(M - getWidth(), 0);
-                        } else {
-                            scrollTo(M - getWidth(), 0);
-                        }
-                    }
-                }
-                mmeVar.invalidate();
-            }
-        }
+    public static String a() {
+        return e() + "_" + e() + "_nolimit_pcache";
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        ve8 ve8Var = this.a;
-        if (ve8Var != null) {
-            canvas2 = canvas;
-            ((ba9) ve8Var.b).s0(canvas2, (l99) ve8Var.c, getScrollX(), getWidth() + getScrollX(), getHeight());
-        } else {
-            canvas2 = canvas;
-        }
-        super.draw(canvas2);
-        u99 u99Var = this.b;
-        if (u99Var != null) {
-            float width = getWidth() + getScrollX();
-            ba9 ba9Var = u99Var.a;
-            RectF rectF = ba9Var.t0;
-            float f = ba9Var.e0;
-            rectF.set(getScrollX() + f, 0.0f + ba9Var.f0, width - f, getHeight() - ba9Var.g0);
-            ba9Var.s0.a(rectF.height() / 2.0f, 1.0f, 0, canvas2, rectF);
-        }
-    }
-
-    public void setSections(ArrayList<j99> arrayList) {
-        TLRPC.Document document;
-        mme mmeVar = this.c;
-        mmeVar.removeAllViews();
-        for (int i = 0; i < arrayList.size(); i++) {
-            j99 j99Var = arrayList.get(i);
-            Context context = getContext();
-            byte b = j99Var.a;
-            if (b == 2) {
-                document = (TLRPC.Document) j99Var.c.get(0);
+    public static void b(boolean z) {
+        l99 l99Var;
+        for (int i = 0; i < 2; i++) {
+            if (i == 0) {
+                l99Var = B;
             } else {
-                document = null;
+                l99Var = C;
             }
-            k99 k99Var = new k99(this.h, context, b, document);
-            k99Var.setOnClickListener(new v0(this, i, (byte) 22));
-            k99Var.setContentDescription(j99Var.b);
-            mmeVar.addView(k99Var, new LinearLayout.LayoutParams(nm.M(34.0f), nm.M(30.0f)));
+            if (l99Var != null) {
+                if (z) {
+                    l99Var.c();
+                } else {
+                    l99Var.l = true;
+                }
+            }
         }
-        this.e = -1;
-        this.f = Float.NaN;
+        C = null;
+        B = null;
+    }
+
+    public static void d(org.telegram.ui.ActionBar.e r14, defpackage.c99 r15, defpackage.bh0 r16, android.view.View r17, float r18, float r19, defpackage.p99 r20, int r21, int r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.l99.d(org.telegram.ui.ActionBar.e, c99, bh0, android.view.View, float, float, p99, int, int):void");
+    }
+
+    public static int e() {
+        return (int) ((pm.M(40.0f) * 2.0f) / pm.p);
+    }
+
+    public static void f() {
+        l99 l99Var = B;
+        if (l99Var != null) {
+            l99Var.s = true;
+            l99Var.y = System.currentTimeMillis();
+            if (B.a == 0 && System.currentTimeMillis() - E > 200) {
+                E = System.currentTimeMillis();
+                B.v.performHapticFeedback(3);
+                return;
+            }
+            return;
+        }
+        g();
+        l99 l99Var2 = C;
+        if (l99Var2 != null) {
+            View view = l99Var2.v;
+            if (view instanceof hc2) {
+                ((hc2) view).R.b(l99Var2.p);
+            } else if (view instanceof wl1) {
+                ((wl1) view).d0.b(l99Var2.p);
+            }
+        }
+    }
+
+    public static void g() {
+        l99 l99Var = C;
+        if (l99Var != null && !l99Var.s) {
+            l99Var.s = true;
+            l99Var.y = System.currentTimeMillis();
+            if (C.a == 1 && System.currentTimeMillis() - E > 200) {
+                E = System.currentTimeMillis();
+                View view = C.v;
+                if (view != null) {
+                    view.performHapticFeedback(3);
+                }
+            }
+        }
+    }
+
+    public final void c() {
+        try {
+            boolean z = this.w;
+            i99 i99Var = this.i;
+            if (z) {
+                this.k.removeView(i99Var);
+            } else {
+                pm.F2(i99Var);
+            }
+        } catch (Exception unused) {
+        }
     }
 }

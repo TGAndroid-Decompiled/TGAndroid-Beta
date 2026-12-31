@@ -1,31 +1,23 @@
 package defpackage;
-public final class qv2 implements Runnable {
-    public final byte a;
-    public final cw2 b;
 
-    public qv2(cw2 cw2Var, byte b) {
-        this.a = b;
-        this.b = cw2Var;
+import java.text.CollationKey;
+import java.text.Collator;
+public final class qv2 extends Collator {
+    @Override
+    public final int compare(String str, String str2) {
+        if (str != null && str2 != null) {
+            return str.compareTo(str2);
+        }
+        return 0;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        cw2 cw2Var = this.b;
-        switch (b) {
-            case 0:
-                cw2Var.m0();
-                return;
-            case 1:
-                if (cw2Var.N) {
-                    cw2Var.d.d.requestFocus();
-                    nm.J3(cw2Var.d.d);
-                    return;
-                }
-                return;
-            default:
-                cw2Var.presentFragment(yv1.ra(cw2Var.L), true);
-                return;
-        }
+    public final CollationKey getCollationKey(String str) {
+        return null;
+    }
+
+    @Override
+    public final int hashCode() {
+        return 0;
     }
 }

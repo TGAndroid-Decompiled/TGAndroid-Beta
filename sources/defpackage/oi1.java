@@ -1,24 +1,39 @@
 package defpackage;
-public final class oi1 implements Runnable {
-    public final byte a;
-    public final kj1 b;
 
-    public oi1(kj1 kj1Var, byte b) {
+import android.view.View;
+public final class oi1 implements yjf {
+    public final byte a;
+    public final ri1 b;
+
+    public oi1(ri1 ri1Var, byte b) {
         this.a = b;
-        this.b = kj1Var;
+        this.b = ri1Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
+        ibd ibdVar;
         byte b = this.a;
-        kj1 kj1Var = this.b;
+        ri1 ri1Var = this.b;
+        View view = (View) obj;
         switch (b) {
             case 0:
-                kj1Var.getClass();
-                eu2.v(null, 2131752184, v41.b0(kj1Var), 2131624000, 36);
+                if (view instanceof vxe) {
+                    view.setBackgroundColor(ave.u0(ave.c5, ri1Var.b));
+                    return;
+                }
                 return;
             default:
-                kj1Var.g1();
+                if (view instanceof vxe) {
+                    vxe vxeVar = (vxe) view;
+                    if (vxeVar.K.a.b) {
+                        ibdVar = null;
+                    } else {
+                        ibdVar = ri1Var.w;
+                    }
+                    vxeVar.setFallbackWallpaper(ibdVar);
+                    return;
+                }
                 return;
         }
     }

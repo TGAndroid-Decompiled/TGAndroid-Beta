@@ -1,46 +1,26 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.ProfileActivity;
-public final class m19 implements View.OnClickListener {
-    public final byte a;
-    public final z19 b;
+import java.util.HashMap;
+public abstract class m19 {
+    public static final t19 a;
 
-    public m19(z19 z19Var, byte b) {
-        this.a = b;
-        this.b = z19Var;
-    }
-
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        z19 z19Var = this.b;
-        switch (b) {
-            case 0:
-                ProfileActivity profileActivity = z19Var.e;
-                RectF rectF = ProfileActivity.o7;
-                profileActivity.w3();
-                return;
-            case 1:
-                ProfileActivity profileActivity2 = z19Var.e;
-                profileActivity2.getMessagesController().L3(profileActivity2, profileActivity2.getMessagesController().b2(Long.valueOf(profileActivity2.h1)), null, profileActivity2.getClassGuid(), null, false, false);
-                return;
-            default:
-                ProfileActivity profileActivity3 = z19Var.e;
-                profileActivity3.a5 = !profileActivity3.a5;
-                if (!profileActivity3.Z4) {
-                    profileActivity3.Z4 = true;
-                }
-                profileActivity3.G3();
-                view.requestLayout();
-                profileActivity3.d.g(profileActivity3.S3);
-                int i = profileActivity3.F6;
-                if (i >= 0) {
-                    profileActivity3.c.g1(i, profileActivity3.G6 - profileActivity3.a.getPaddingTop());
-                    return;
-                }
-                return;
-        }
+    static {
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        hashMap.put(m19.class, h90.a);
+        hashMap2.remove(m19.class);
+        hashMap.put(pj2.class, a90.a);
+        hashMap2.remove(pj2.class);
+        hashMap.put(tye.class, j90.a);
+        hashMap2.remove(tye.class);
+        hashMap.put(fi6.class, d90.a);
+        hashMap2.remove(fi6.class);
+        hashMap.put(di6.class, c90.a);
+        hashMap2.remove(di6.class);
+        hashMap.put(u45.class, b90.a);
+        hashMap2.remove(u45.class);
+        hashMap.put(t7b.class, i90.a);
+        hashMap2.remove(t7b.class);
+        a = new t19(new HashMap(hashMap), new HashMap(hashMap2));
     }
 }

@@ -1,29 +1,45 @@
 package defpackage;
+public final class hk0 extends y0f {
+    public final int c;
+    public final int d;
 
-import java.util.Arrays;
-public final class hk0 extends ms5 {
-    public final byte[] b;
-
-    public hk0(String str, byte[] bArr) {
-        super(str);
-        this.b = bArr;
+    public hk0(y0f y0fVar, int i, int i2) {
+        super(y0fVar);
+        this.c = i;
+        this.d = i2;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && hk0.class == obj.getClass()) {
-                hk0 hk0Var = (hk0) obj;
-                if (this.a.equals(hk0Var.a) && Arrays.equals(this.b, hk0Var.b)) {
-                    return true;
+    @Override
+    public final void a(hl0 hl0Var, byte[] bArr) {
+        int i = 0;
+        while (true) {
+            int i2 = this.d;
+            if (i < i2) {
+                if (i == 0 || (i == 31 && i2 <= 62)) {
+                    hl0Var.b(31, 5);
+                    if (i2 > 62) {
+                        hl0Var.b(i2 - 31, 16);
+                    } else if (i == 0) {
+                        hl0Var.b(Math.min(i2, 31), 5);
+                    } else {
+                        hl0Var.b(i2 - 31, 5);
+                    }
                 }
-                return false;
+                hl0Var.b(bArr[this.c + i], 8);
+                i++;
+            } else {
+                return;
             }
-            return false;
         }
-        return true;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(this.b) + eu2.k(527, 31, this.a);
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("<");
+        int i = this.c;
+        sb.append(i);
+        sb.append("::");
+        sb.append((i + this.d) - 1);
+        sb.append('>');
+        return sb.toString();
     }
 }

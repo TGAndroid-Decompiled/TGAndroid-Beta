@@ -1,15 +1,19 @@
 package defpackage;
-public final class rq9 {
-    public static final rq9 e = new rq9(-1, 0, 0, -1);
-    public final long a;
-    public final int b;
-    public final int c;
-    public final int d;
 
-    public rq9(int i, int i2, int i3, long j) {
-        this.a = j;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
+import android.graphics.Canvas;
+import android.graphics.drawable.RippleDrawable;
+public final class rq9 extends RippleDrawable {
+    @Override
+    public final void draw(Canvas canvas) {
+        int save = canvas.save();
+        try {
+            try {
+                super.draw(canvas);
+            } catch (Exception e) {
+                qe4.e("probably forgot to put setCallback", e);
+            }
+        } finally {
+            canvas.restoreToCount(save);
+        }
     }
 }

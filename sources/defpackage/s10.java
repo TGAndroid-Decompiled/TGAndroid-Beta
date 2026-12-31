@@ -1,23 +1,32 @@
 package defpackage;
 
-import android.content.ContentResolver;
-import android.database.ContentObserver;
-import android.net.Uri;
-import android.os.Handler;
-public final class s10 extends ContentObserver {
-    public final ContentResolver a;
-    public final Uri b;
-    public final t10 c;
+import android.content.Context;
+public final class s10 implements nib {
+    public final byte a;
+    public final Context b;
 
-    public s10(t10 t10Var, Handler handler, ContentResolver contentResolver, Uri uri) {
-        super(handler);
-        this.c = t10Var;
-        this.a = contentResolver;
-        this.b = uri;
+    public s10(Context context, byte b) {
+        this.a = b;
+        this.b = context;
     }
 
     @Override
-    public final void onChange(boolean z) {
-        this.c.q();
+    public final Object get() {
+        byte b = this.a;
+        Context context = this.b;
+        switch (b) {
+            case 0:
+                return f20.e(context);
+            case 1:
+                return new kd3(context, new fc3());
+            case 2:
+                return new qd3(context);
+            case 3:
+                return new kd3(context, new fc3());
+            case 4:
+                return new qe3(context);
+            default:
+                return fb3.d(context);
+        }
     }
 }

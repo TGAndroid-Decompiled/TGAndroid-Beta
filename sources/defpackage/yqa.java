@@ -1,18 +1,34 @@
 package defpackage;
 
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class yqa extends noa {
-    public final e T2;
+import android.util.DisplayMetrics;
+import android.view.View;
+public final class yqa extends m86 {
+    public final rzf r;
 
-    public yqa(Context context, String str, String str2, ule uleVar, e eVar) {
-        super(context, null, str, false, str2, false, uleVar);
-        this.T2 = eVar;
+    public yqa(rzf rzfVar, Context context) {
+        super(context);
+        this.r = rzfVar;
     }
 
     @Override
-    public final void H0(sp6 sp6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        nm.i3(new n19(this.T2, sp6Var, i, (byte) 11), 100L);
+    public final void g(View view, mc9 mc9Var) {
+        za zaVar = this.r.a;
+        if (zaVar != null) {
+            cc9 layoutManager = zaVar.getLayoutManager();
+            layoutManager.getClass();
+            int[] iArr = {0, cc9.y(view) - layoutManager.E()};
+            int i = iArr[0];
+            int i2 = iArr[1];
+            int m = m(Math.max(Math.abs(i), Math.abs(i2)));
+            if (m > 0) {
+                mc9Var.b(i, i2, m, this.j);
+            }
+        }
+    }
+
+    @Override
+    public final float l(DisplayMetrics displayMetrics) {
+        return 100.0f / displayMetrics.densityDpi;
     }
 }

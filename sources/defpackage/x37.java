@@ -1,265 +1,152 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
 import android.os.Handler;
-import android.os.Looper;
-import android.os.SystemClock;
-import android.support.v4.media.session.MediaSessionCompat$Token;
-import android.util.Log;
-import java.lang.ref.WeakReference;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
 public final class x37 {
-    public static n75 c;
-    public final Context a;
-    public final ArrayList b = new ArrayList();
+    public final sl8 a;
+    public final fb3 b;
+    public final o84 f;
+    public final ua3 i;
+    public final zjb j;
+    public boolean l;
+    public fna k = new fna();
+    public final IdentityHashMap d = new IdentityHashMap();
+    public final HashMap e = new HashMap();
+    public final ArrayList c = new ArrayList();
+    public final HashMap g = new HashMap();
+    public final HashSet h = new HashSet();
 
-    static {
-        Log.isLoggable("AxMediaRouter", 3);
+    public x37(o84 o84Var, ua3 ua3Var, zjb zjbVar, sl8 sl8Var, fb3 fb3Var) {
+        this.a = sl8Var;
+        this.b = fb3Var;
+        this.f = o84Var;
+        this.i = ua3Var;
+        this.j = zjbVar;
     }
 
-    public x37(Context context) {
-        this.a = context;
-    }
-
-    public static void b() {
-        if (Looper.myLooper() == Looper.getMainLooper()) {
-            return;
-        }
-        rfe.b("The media router service must only be accessed on the application's main thread.");
-    }
-
-    public static n75 c() {
-        n75 n75Var = c;
-        if (n75Var != null) {
-            return n75Var;
-        }
-        rfe.b("getGlobalRouter cannot be called when sGlobal is null");
-        return null;
-    }
-
-    public static x37 d(Context context) {
-        if (context != null) {
-            b();
-            n75 n75Var = c;
-            if (n75Var == null) {
-                n75Var = new n75(context.getApplicationContext());
-                c = n75Var;
-            }
-            ArrayList arrayList = n75Var.i;
-            int size = arrayList.size();
-            while (true) {
-                size--;
-                if (size >= 0) {
-                    x37 x37Var = (x37) ((WeakReference) arrayList.get(size)).get();
-                    if (x37Var == null) {
-                        arrayList.remove(size);
-                    } else if (x37Var.a == context) {
-                        return x37Var;
-                    }
+    public final zye a(int i, ArrayList arrayList, fna fnaVar) {
+        if (!arrayList.isEmpty()) {
+            this.k = fnaVar;
+            for (int i2 = i; i2 < arrayList.size() + i; i2++) {
+                w37 w37Var = (w37) arrayList.get(i2 - i);
+                ArrayList arrayList2 = this.c;
+                if (i2 > 0) {
+                    w37 w37Var2 = (w37) arrayList2.get(i2 - 1);
+                    w37Var.d = w37Var2.a.o.e.o() + w37Var2.d;
+                    w37Var.e = false;
+                    w37Var.c.clear();
                 } else {
-                    x37 x37Var2 = new x37(context);
-                    arrayList.add(new WeakReference(x37Var2));
-                    return x37Var2;
+                    w37Var.d = 0;
+                    w37Var.e = false;
+                    w37Var.c.clear();
                 }
-            }
-        } else {
-            ej6.j("context must not be null");
-            return null;
-        }
-    }
-
-    public static MediaSessionCompat$Token e() {
-        n75 n75Var = c;
-        if (n75Var != null) {
-            cl2 cl2Var = n75Var.C;
-            if (cl2Var != null) {
-                d57 d57Var = (d57) cl2Var.b;
-                if (d57Var != null) {
-                    return ((q47) d57Var.b).c;
+                int o = w37Var.a.o.e.o();
+                for (int i3 = i2; i3 < arrayList2.size(); i3++) {
+                    ((w37) arrayList2.get(i3)).d += o;
                 }
-                return null;
-            }
-            d57 d57Var2 = n75Var.D;
-            if (d57Var2 != null) {
-                return ((q47) d57Var2.b).c;
-            }
-            return null;
-        }
-        return null;
-    }
-
-    public static v37 f() {
-        b();
-        return c().e();
-    }
-
-    public static boolean g() {
-        Bundle bundle;
-        if (c == null) {
-            return false;
-        }
-        z37 z37Var = c().u;
-        if (z37Var != null && (bundle = z37Var.e) != null && !bundle.getBoolean("androidx.mediarouter.media.MediaRouterParams.ENABLE_GROUP_VOLUME_UX", true)) {
-            return false;
-        }
-        return true;
-    }
-
-    public static void i(z37 z37Var) {
-        boolean z;
-        b();
-        n75 c2 = c();
-        z37 z37Var2 = c2.u;
-        k75 k75Var = c2.a;
-        c2.u = z37Var;
-        boolean f = c2.f();
-        y17 y17Var = c2.r;
-        if (f) {
-            if (y17Var == null) {
-                y17 y17Var2 = new y17(c2.h, new be3(c2, (byte) 10));
-                c2.r = y17Var2;
-                c2.a(y17Var2, true);
-                c2.k();
-                ji3 ji3Var = c2.c;
-                ((Handler) ji3Var.d).post((hw6) ji3Var.h);
-            }
-            if (z37Var2 != null && z37Var2.d) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (z != z37Var.d) {
-                y17 y17Var3 = c2.r;
-                y17Var3.h = c2.A;
-                if (!y17Var3.b) {
-                    y17Var3.b = true;
-                    ((c1) y17Var3.e).sendEmptyMessage(2);
-                }
-            }
-        } else if (y17Var != null) {
-            u37 d = c2.d(y17Var);
-            if (d != null) {
-                b();
-                y17Var.f = null;
-                y17Var.h(null);
-                c2.m(d, null);
-                k75Var.b(514, d);
-                c2.l.remove(d);
-            }
-            c2.r = null;
-            ji3 ji3Var2 = c2.c;
-            ((Handler) ji3Var2.d).post((hw6) ji3Var2.h);
-        }
-        k75Var.b(769, z37Var);
-    }
-
-    public static void j(int i) {
-        if (i >= 0 && i <= 3) {
-            b();
-            n75 c2 = c();
-            v37 c3 = c2.c();
-            if (c2.e() != c3) {
-                c2.i(c3, i);
-                return;
-            }
-            return;
-        }
-        ej6.j("Unsupported reason to unselect route");
-    }
-
-    public final void a(p37 p37Var, q37 q37Var, int i) {
-        r37 r37Var;
-        if (p37Var != null) {
-            if (q37Var != null) {
-                b();
-                ArrayList arrayList = this.b;
-                int size = arrayList.size();
-                boolean z = false;
-                int i2 = 0;
-                while (true) {
-                    if (i2 < size) {
-                        if (((r37) arrayList.get(i2)).b == q37Var) {
-                            break;
-                        }
-                        i2++;
+                arrayList2.add(i2, w37Var);
+                this.e.put(w37Var.b, w37Var);
+                if (this.l) {
+                    e(w37Var);
+                    if (this.d.isEmpty()) {
+                        this.h.add(w37Var);
                     } else {
-                        i2 = -1;
-                        break;
-                    }
-                }
-                if (i2 < 0) {
-                    r37Var = new r37(this, q37Var);
-                    arrayList.add(r37Var);
-                } else {
-                    r37Var = (r37) arrayList.get(i2);
-                }
-                boolean z2 = true;
-                if (i != r37Var.d) {
-                    r37Var.d = i;
-                    z = true;
-                }
-                long elapsedRealtime = SystemClock.elapsedRealtime();
-                if ((i & 1) != 0) {
-                    z = true;
-                }
-                r37Var.e = elapsedRealtime;
-                p37 p37Var2 = r37Var.c;
-                p37Var2.a();
-                p37Var.a();
-                if (!p37Var2.b.containsAll(p37Var.b)) {
-                    p37 p37Var3 = r37Var.c;
-                    ?? obj = new Object();
-                    if (p37Var3 != null) {
-                        p37Var3.a();
-                        if (!p37Var3.b.isEmpty()) {
-                            obj.a = new ArrayList(p37Var3.b);
+                        v37 v37Var = (v37) this.g.get(w37Var);
+                        if (v37Var != null) {
+                            v37Var.a.d(v37Var.b);
                         }
-                        obj.a(p37Var.c());
-                        r37Var.c = obj.b();
-                    } else {
-                        ej6.j("selector must not be null");
-                        return;
                     }
-                } else {
-                    z2 = z;
                 }
-                if (z2) {
-                    c().k();
-                    return;
-                }
-                return;
             }
-            ej6.j("callback must not be null");
-            return;
         }
-        ej6.j("selector must not be null");
+        return b();
     }
 
-    public final void h(q37 q37Var) {
-        if (q37Var != null) {
-            b();
-            ArrayList arrayList = this.b;
-            int size = arrayList.size();
-            int i = 0;
-            while (true) {
-                if (i < size) {
-                    if (((r37) arrayList.get(i)).b == q37Var) {
-                        break;
-                    }
-                    i++;
-                } else {
-                    i = -1;
-                    break;
-                }
-            }
-            if (i >= 0) {
-                arrayList.remove(i);
-                c().k();
-                return;
-            }
-            return;
+    public final zye b() {
+        ArrayList arrayList = this.c;
+        if (arrayList.isEmpty()) {
+            return zye.a;
         }
-        ej6.j("callback must not be null");
+        int i = 0;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            w37 w37Var = (w37) arrayList.get(i2);
+            w37Var.d = i;
+            i += w37Var.a.o.e.o();
+        }
+        return new bm8(arrayList, this.k);
+    }
+
+    public final void c() {
+        Iterator it = this.h.iterator();
+        while (it.hasNext()) {
+            w37 w37Var = (w37) it.next();
+            if (w37Var.c.isEmpty()) {
+                v37 v37Var = (v37) this.g.get(w37Var);
+                if (v37Var != null) {
+                    v37Var.a.d(v37Var.b);
+                }
+                it.remove();
+            }
+        }
+    }
+
+    public final void d(w37 w37Var) {
+        if (w37Var.e && w37Var.c.isEmpty()) {
+            v37 v37Var = (v37) this.g.remove(w37Var);
+            v37Var.getClass();
+            u37 u37Var = v37Var.c;
+            li0 li0Var = v37Var.a;
+            li0Var.p(v37Var.b);
+            li0Var.s(u37Var);
+            li0Var.r(u37Var);
+            this.h.remove(w37Var);
+        }
+    }
+
+    public final void e(w37 w37Var) {
+        sp6 sp6Var = w37Var.a;
+        ?? r1 = new l37() {
+            @Override
+            public final void a(li0 li0Var, zye zyeVar) {
+                zjb zjbVar = x37.this.f.h;
+                zjbVar.i(2);
+                zjbVar.j(22);
+            }
+        };
+        u37 u37Var = new u37(this, w37Var);
+        this.g.put(w37Var, new v37(sp6Var, r1, u37Var));
+        Handler handler = new Handler(pjf.B(), null);
+        ?? obj = new Object();
+        obj.a = handler;
+        obj.b = u37Var;
+        ((CopyOnWriteArrayList) sp6Var.c.d).add(obj);
+        Handler handler2 = new Handler(pjf.B(), null);
+        CopyOnWriteArrayList copyOnWriteArrayList = sp6Var.d.c;
+        ?? obj2 = new Object();
+        obj2.a = handler2;
+        obj2.b = u37Var;
+        copyOnWriteArrayList.add(obj2);
+        sp6Var.l(r1, this.a, this.b);
+    }
+
+    public final void f(int i, int i2) {
+        for (int i3 = i2 - 1; i3 >= i; i3--) {
+            ArrayList arrayList = this.c;
+            w37 w37Var = (w37) arrayList.remove(i3);
+            this.e.remove(w37Var.b);
+            int i4 = -w37Var.a.o.e.o();
+            for (int i5 = i3; i5 < arrayList.size(); i5++) {
+                ((w37) arrayList.get(i5)).d += i4;
+            }
+            w37Var.e = true;
+            if (this.l) {
+                d(w37Var);
+            }
+        }
     }
 }

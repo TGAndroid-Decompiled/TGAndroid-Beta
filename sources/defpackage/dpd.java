@@ -1,33 +1,31 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class dpd extends TLMethod {
-    public String email;
-    public o1c purpose;
+import org.telegram.tgnet.TLRPC;
+public abstract class dpd extends TLObject {
+    public rzc set;
+    public ArrayList<qzc> packs = new ArrayList<>();
+    public ArrayList<pzc> keywords = new ArrayList<>();
+    public ArrayList<TLRPC.Document> documents = new ArrayList<>();
 
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-2128640689 != i) {
-            tLObject = null;
+    public static dpd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        dpd dpdVar;
+        if (i != -1240849242) {
+            if (i != -738646805) {
+                if (i != 1846886166) {
+                    dpdVar = null;
+                } else {
+                    dpdVar = new dpd();
+                }
+            } else {
+                dpdVar = new dpd();
+            }
         } else {
-            tLObject = new TLObject();
+            dpdVar = new dpd();
+            dpdVar.keywords = new ArrayList<>();
         }
-        return (d7d) TLObject.TLdeserialize("account.sentEmailCode", tLObject, inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "account.sendVerifyEmailCode";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1730136133);
-        this.purpose.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.email);
+        return (dpd) TLObject.TLdeserialize("messages.StickerSet", dpdVar, inputSerializedData, i, z);
     }
 }

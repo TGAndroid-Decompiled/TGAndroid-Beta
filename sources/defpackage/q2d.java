@@ -1,65 +1,88 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class q2d extends m2d {
+public final class q2d extends a2d {
+    public long actor_id;
+    public long channel_id;
+    public int date;
+    private int flags;
+    public kxb invite;
+    public TLRPC.ChannelParticipant new_participant;
+    public TLRPC.ChannelParticipant prev_participant;
+    public int qts;
+    public long user_id;
+    public boolean via_chatlist;
+
+    @Override
+    public final String getName() {
+        return "updateChannelParticipant";
+    }
+
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-2130706433);
+        int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.blocked = TLObject.hasFlag(readInt32, 1);
-        this.phone_calls_available = TLObject.hasFlag(this.flags, 16);
-        this.phone_calls_private = TLObject.hasFlag(this.flags, 32);
-        this.can_pin_message = TLObject.hasFlag(this.flags, 128);
-        this.has_scheduled = TLObject.hasFlag(this.flags, 4096);
-        this.video_calls_available = TLObject.hasFlag(this.flags, 8192);
-        this.voice_messages_forbidden = TLObject.hasFlag(this.flags, 1048576);
-        this.translations_disabled = TLObject.hasFlag(this.flags, 8388608);
-        this.id = inputSerializedData.readInt64(z);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.about = inputSerializedData.readString(z);
+        this.via_chatlist = TLObject.hasFlag(readInt32, 8);
+        this.channel_id = inputSerializedData.readInt64(z);
+        this.date = inputSerializedData.readInt32(z);
+        this.actor_id = inputSerializedData.readInt64(z);
+        this.user_id = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.prev_participant = TLRPC.ChannelParticipant.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        this.settings = clc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 2097152)) {
-            this.personal_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.new_participant = TLRPC.ChannelParticipant.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
         if (TLObject.hasFlag(this.flags, 4)) {
-            this.profile_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.invite = kxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        if (TLObject.hasFlag(this.flags, 4194304)) {
-            this.fallback_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.qts = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        boolean z2;
+        outputSerializedData.writeInt32(-1738720581);
+        int flag = TLObject.setFlag(this.flags, 8, this.via_chatlist);
+        this.flags = flag;
+        boolean z3 = false;
+        if (this.prev_participant != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        this.notify_settings = zkc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.bot_info = wsb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        int flag2 = TLObject.setFlag(flag, 1, z);
+        this.flags = flag2;
+        if (this.new_participant != null) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            this.pinned_msg_id = inputSerializedData.readInt32(z);
+        int flag3 = TLObject.setFlag(flag2, 2, z2);
+        this.flags = flag3;
+        if (this.invite != null) {
+            z3 = true;
         }
-        this.common_chats_count = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 2048)) {
-            this.folder_id = inputSerializedData.readInt32(z);
+        int flag4 = TLObject.setFlag(flag3, 4, z3);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
+        outputSerializedData.writeInt64(this.channel_id);
+        outputSerializedData.writeInt32(this.date);
+        outputSerializedData.writeInt64(this.actor_id);
+        outputSerializedData.writeInt64(this.user_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.prev_participant.serializeToStream(outputSerializedData);
         }
-        if (TLObject.hasFlag(this.flags, 16384)) {
-            this.ttl_period = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.new_participant.serializeToStream(outputSerializedData);
         }
-        if (TLObject.hasFlag(this.flags, 32768)) {
-            this.theme = b3i.a(inputSerializedData.readString(z));
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.invite.serializeToStream(outputSerializedData);
         }
-        if (TLObject.hasFlag(this.flags, 65536)) {
-            this.private_forward_name = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 131072)) {
-            this.bot_group_admin_rights = TLRPC.TL_chatAdminRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 262144)) {
-            this.bot_broadcast_admin_rights = TLRPC.TL_chatAdminRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 524288)) {
-            Vector.deserialize(inputSerializedData, new nfe((byte) 29), z);
-            this.flags &= -524289;
-        }
+        outputSerializedData.writeInt32(this.qts);
     }
 }

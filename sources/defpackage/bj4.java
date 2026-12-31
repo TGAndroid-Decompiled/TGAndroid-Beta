@@ -1,33 +1,27 @@
 package defpackage;
+public final class bj4 {
+    public long a;
+    public int b;
 
-import android.content.DialogInterface;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class bj4 implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final EditTextBoldCursor b;
-
-    public bj4(EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.b = editTextBoldCursor;
+    public bj4(int i, long j) {
+        this.a = j;
+        this.b = i;
     }
 
-    @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        switch (b) {
-            case 0:
-                nm.x1(editTextBoldCursor);
-                return;
-            case 1:
-                nm.x1(editTextBoldCursor);
-                return;
-            case 2:
-                nm.x1(editTextBoldCursor);
-                return;
-            default:
-                nm.x1(editTextBoldCursor);
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && bj4.class == obj.getClass()) {
+            bj4 bj4Var = (bj4) obj;
+            if (this.a == bj4Var.a && this.b == bj4Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.b;
     }
 }

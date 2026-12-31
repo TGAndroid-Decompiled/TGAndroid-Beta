@@ -1,47 +1,16 @@
 package defpackage;
-public abstract class m8i {
-    public static void a(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
-        }
-        if (i >= 0) {
-            if (i2 < 0) {
-                ej6.j(mob.j(i2, "negative size: "));
-                return;
-            }
-            a = n8i.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a = n8i.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-        }
-        throw new IndexOutOfBoundsException(a);
-    }
+public final class m8i implements lw7 {
+    public static final m8i a = new Object();
+    public static final hd4 b = new hd4("errorCode", c50.o(emg.i(vvg.class, new qtg(1))));
+    public static final hd4 c = new hd4("durationMs", c50.o(emg.i(vvg.class, new qtg(2))));
+    public static final hd4 d = new hd4("subjectSegmenterOptions", c50.o(emg.i(vvg.class, new qtg(3))));
 
-    public static void b(int i, int i2, int i3) {
-        String c;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                c = n8i.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                c = c(i2, i3, "end index");
-            }
-        } else {
-            c = c(i, i3, "start index");
-        }
-        throw new IndexOutOfBoundsException(c);
-    }
-
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return n8i.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return n8i.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        ej6.j(mob.j(i2, "negative size: "));
-        return null;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        roi roiVar = (roi) obj;
+        mw7 mw7Var = (mw7) obj2;
+        mw7Var.a(b, roiVar.a);
+        mw7Var.a(c, roiVar.b);
+        mw7Var.a(d, roiVar.c);
     }
 }

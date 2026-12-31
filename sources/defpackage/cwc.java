@@ -1,72 +1,104 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class cwc extends rvc {
-    public long chat_instance;
-    public String chat_type;
-    public byte[] data;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class cwc extends TLObject {
+    public static final int a = 0;
+    public String additional_info;
+    public String button_text;
+    public boolean can_report;
+    public dnc color;
+    public ArrayList<fec> entities;
     private int flags;
-    public int msg_id;
-    public ukc peer;
-    public long query_id;
-    public n5d query_type;
-    public long user_id;
-    public TL_wallet.card wallet_card;
-    public long widget_id;
+    public int max_display_duration;
+    public mfc media;
+    public String message;
+    public int min_display_duration;
+    public TLRPC.Photo photo;
+    public byte[] random_id;
+    public boolean recommended;
+    public String sponsor_info;
+    public String title;
+    public String url;
 
     @Override
     public final String getName() {
-        return "updateBotWidgetQuery";
+        return "sponsoredMessage";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.query_id = inputSerializedData.readInt64(z);
-        this.query_type = n5d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.user_id = inputSerializedData.readInt64(z);
-        this.peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.msg_id = inputSerializedData.readInt32(z);
-        this.chat_instance = inputSerializedData.readInt64(z);
-        this.chat_type = inputSerializedData.readString(z);
-        this.data = inputSerializedData.readByteArray(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.widget_id = inputSerializedData.readInt64(z);
-        }
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.recommended = TLObject.hasFlag(readInt32, 32);
+        this.can_report = TLObject.hasFlag(this.flags, 4096);
+        this.random_id = inputSerializedData.readByteArray(z);
+        this.url = inputSerializedData.readString(z);
+        this.title = inputSerializedData.readString(z);
+        this.message = inputSerializedData.readString(z);
         if (TLObject.hasFlag(this.flags, 2)) {
-            this.wallet_card = TL_wallet.card.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.entities = Vector.deserialize(inputSerializedData, new u27((byte) 28), z);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 16384)) {
+            this.media = mfc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 8192)) {
+            this.color = dnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.button_text = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 128)) {
+            this.sponsor_info = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.additional_info = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 32768)) {
+            this.min_display_duration = inputSerializedData.readInt32(z);
+            this.max_display_duration = inputSerializedData.readInt32(z);
         }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-1284243864);
-        int i = this.flags;
-        if (this.wallet_card != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 2, z);
+        outputSerializedData.writeInt32(2109703795);
+        int flag = TLObject.setFlag(this.flags, 32, this.recommended);
         this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.query_id);
-        this.query_type.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.user_id);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
-        outputSerializedData.writeInt64(this.chat_instance);
-        outputSerializedData.writeString(this.chat_type);
-        outputSerializedData.writeByteArray(this.data);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt64(this.widget_id);
-        }
+        int flag2 = TLObject.setFlag(flag, 4096, this.can_report);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeByteArray(this.random_id);
+        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeString(this.message);
         if (TLObject.hasFlag(this.flags, 2)) {
-            this.wallet_card.serializeToStream(outputSerializedData);
+            Vector.serialize(outputSerializedData, this.entities);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.photo.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 16384)) {
+            this.media.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 8192)) {
+            this.color.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeString(this.button_text);
+        if (TLObject.hasFlag(this.flags, 128)) {
+            outputSerializedData.writeString(this.sponsor_info);
+        }
+        if (TLObject.hasFlag(this.flags, 256)) {
+            outputSerializedData.writeString(this.additional_info);
+        }
+        if (TLObject.hasFlag(this.flags, 32768)) {
+            outputSerializedData.writeInt32(this.min_display_duration);
+            outputSerializedData.writeInt32(this.max_display_duration);
         }
     }
 }

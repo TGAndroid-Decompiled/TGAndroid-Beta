@@ -1,14 +1,12 @@
 package defpackage;
+
+import java.io.IOException;
 public interface wd6 {
-    void B();
+    void A(zd6 zd6Var, long j, long j2);
 
-    void K0();
+    void Q(zd6 zd6Var, long j, long j2, int i);
 
-    void b();
+    xd6 g0(zd6 zd6Var, long j, long j2, IOException iOException, int i);
 
-    void o(boolean z);
-
-    boolean s();
-
-    boolean y(float f);
+    void t(zd6 zd6Var, long j, long j2, boolean z);
 }

@@ -1,22 +1,47 @@
 package defpackage;
-public interface bp9 {
-    void A0(CharSequence charSequence);
 
-    xje E0();
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Region;
+import android.view.View;
+import org.telegram.messenger.Utilities;
+public final class bp9 {
+    public float a;
+    public boolean b;
+    public float c;
+    public float d;
+    public float e;
+    public ValueAnimator f;
+    private final Path g = new Path();
 
-    nm0 L0();
+    public final void a(Canvas canvas) {
+        if (this.a > 0.0f) {
+            this.g.rewind();
+            this.g.addCircle(this.c, this.d, this.e * this.a, Path.Direction.CW);
+            canvas.clipPath(this.g, Region.Op.DIFFERENCE);
+        }
+    }
 
-    void U1();
+    public final boolean b() {
+        if (this.b && this.a >= 1.0f) {
+            return true;
+        }
+        return false;
+    }
 
-    boolean Z0();
-
-    void a(wp9 wp9Var);
-
-    void h1(int i, int i2);
-
-    void l1();
-
-    void s();
-
-    yje z0();
+    public final void c(View view, float f, float f2, float f3, float f4) {
+        if (!this.b && this.f == null) {
+            this.c = f;
+            this.d = f2;
+            this.e = (float) Math.sqrt((f4 * f4) + (f3 * f3));
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.f = ofFloat;
+            ofFloat.setDuration(Utilities.i(this.e * 0.3f, 550.0f, 250.0f));
+            this.f.setInterpolator(t43.j);
+            this.f.addUpdateListener(new tl(this, view, (byte) 29));
+            this.f.addListener(new j68((Object) this, (Object) view, (byte) 13));
+            this.f.start();
+        }
+    }
 }

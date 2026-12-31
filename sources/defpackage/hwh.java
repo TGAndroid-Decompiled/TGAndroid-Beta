@@ -1,14 +1,17 @@
 package defpackage;
+public final class hwh implements lw7 {
+    public static final hwh a = new Object();
 
-import java.math.RoundingMode;
-public abstract class hwh {
-    public static int a(long j, long j2) {
-        if (j > 0 && j2 > 0) {
-            long g0 = lbf.g0(j, 8000000L, j2, RoundingMode.HALF_UP);
-            if (g0 > 0 && g0 <= 2147483647L) {
-                return (int) g0;
-            }
+    static {
+        emg.o(emg.j(yxg.class, new rwg(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
         }
-        return -2147483647;
+        throw new ClassCastException();
     }
 }

@@ -2,34 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class bwd extends TLMethod {
-    public long hash;
+    public String slug;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        aad aadVar;
-        if (i != -1219778094) {
-            if (i != -353862078) {
-                aadVar = null;
-            } else {
-                aadVar = new aad();
-            }
-        } else {
-            aadVar = new aad();
-        }
-        return (aad) TLObject.TLdeserialize("contacts.Contacts", aadVar, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "contacts.getContacts";
+        return "account.deleteBusinessChatLink";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1574346258);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(1611085428);
+        outputSerializedData.writeString(this.slug);
     }
 }

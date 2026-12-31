@@ -1,76 +1,44 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class og9 extends mh9 implements np5 {
-    public final vbf a;
-    public final ch9 b;
-    public final int c;
-    public final boolean d;
+import java.io.BufferedInputStream;
+import java.io.IOException;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.SerializedData;
+public abstract class og9 {
+    public static final long[] a;
 
-    public og9(ch9 ch9Var, vbf vbfVar, int i, boolean z) {
-        this.b = ch9Var;
-        this.a = vbfVar;
-        this.c = i;
-        this.d = z;
-    }
-
-    @Override
-    public final void a(epb epbVar, RectF rectF) {
-        epbVar.b = true;
-    }
-
-    @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, zh9 zh9Var) {
-        int b;
-        boolean z;
-        int M;
-        if (((Boolean) this.a.a(view)).booleanValue()) {
-            int i = this.c;
-            rect.right = i;
-            rect.left = i;
-            ci9 W = recyclerView.W(view);
-            gh9 adapter = recyclerView.getAdapter();
-            if (W != null && adapter != null && (b = W.b()) != -1) {
-                boolean z2 = false;
-                if (b == 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (b == adapter.b() - 1) {
-                    z2 = true;
-                }
-                if (z) {
-                    if (this.d) {
-                        M = i;
-                    } else {
-                        M = nm.M(4.0f);
+    static {
+        try {
+            BufferedInputStream bufferedInputStream = new BufferedInputStream(a.b.getResources().getAssets().open("lottie_meta.bin"));
+            try {
+                int available = bufferedInputStream.available();
+                if (available % 8 == 0) {
+                    int i = available / 8;
+                    long[] jArr = new long[i];
+                    SerializedData serializedData = new SerializedData(bufferedInputStream);
+                    for (int i2 = 0; i2 < i; i2++) {
+                        jArr[i2] = serializedData.readInt64(true);
                     }
-                    rect.top = M;
+                    bufferedInputStream.close();
+                    a = jArr;
+                    return;
                 }
-                if (z2) {
-                    rect.bottom = i;
+                throw new IllegalStateException("lottie_meta.bin has invalid size: " + available);
+            } catch (Throwable th) {
+                try {
+                    bufferedInputStream.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
                 }
+                throw th;
             }
-        }
-    }
-
-    @Override
-    public final void e(Canvas canvas, RectF rectF) {
-        canvas.save();
-        canvas.clipRect(rectF);
-        this.b.X0(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void f(Canvas canvas, RecyclerView recyclerView) {
-        if (recyclerView instanceof ch9) {
-            ((ch9) recyclerView).X0(canvas);
+        } catch (IOException e) {
+            v8f.h("Unable to load lottie_meta.bin", e);
+        } catch (RuntimeException e2) {
+            if (n21.a) {
+                qe4.e("Unable to load lottie_meta.bin", e2);
+            }
+            throw e2;
         }
     }
 }

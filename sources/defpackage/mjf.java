@@ -1,14 +1,6 @@
 package defpackage;
-
-import android.text.TextPaint;
-public final class mjf {
-    public int a;
-    public CharSequence b;
-    public int c;
-
-    public final int a(TextPaint textPaint) {
-        int ceil = (int) Math.ceil(an5.h(this.b, textPaint));
-        this.c = ceil;
-        return Math.max(0, ceil);
+public final class mjf extends IllegalArgumentException {
+    public mjf(int i, int i2) {
+        super(c50.h(i, i2, "Unpaired surrogate at index ", " of "));
     }
 }

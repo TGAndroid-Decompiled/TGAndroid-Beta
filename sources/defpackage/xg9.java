@@ -1,198 +1,169 @@
 package defpackage;
 
-import android.util.SparseIntArray;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
 import android.view.View;
-import j$.util.Objects;
-import java.util.ArrayList;
-public abstract class xg9 extends kg9 {
-    public SparseIntArray c;
-    public SparseIntArray d;
-    public SparseIntArray e;
-    public int f;
-    public int h;
-    public final ArrayList n = new ArrayList();
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Wallet.c;
+public final class xg9 extends FrameLayout implements ss7 {
+    public final int a;
+    public final LinearLayout b;
+    public final xo c;
+    public final xo d;
+    public final fn2[] e;
+    public final fn2[] f;
+    public SpannableString h;
+    public long n;
+    public long r;
+    public long s;
+    public boolean w;
 
-    public xg9() {
-        L();
+    public xg9(int i, wue wueVar, Context context) {
+        super(context);
+        this.e = new fn2[1];
+        this.f = new fn2[1];
+        this.n = -1L;
+        this.a = i;
+        int M = pm.M(6.0f);
+        setPadding(M, M, M, M);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.b = linearLayout;
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(21);
+        linearLayout.setPadding(pm.M(13.0f), 0, pm.M(14.0f), 0);
+        addView(linearLayout, g2i.c(-1.0f, -2));
+        xo a = a(context, wueVar);
+        this.c = a;
+        linearLayout.addView(a, g2i.r(-2, 18, 5));
+        xo a2 = a(context, wueVar);
+        this.d = a2;
+        linearLayout.addView(a2, g2i.r(-2, 18, 5));
+        b(false);
     }
 
-    @Override
-    public final boolean D(ci9 ci9Var) {
-        int b = ci9Var.b();
-        return V(S(b), Q(b), ci9Var);
+    public static xo a(Context context, wue wueVar) {
+        xo xoVar = new xo(context, false, true, false);
+        xoVar.n = true;
+        xoVar.setOnWidthUpdatedListener(new oo(xoVar, (byte) 1));
+        xoVar.setTypeface(pm.o());
+        xoVar.setTextSize(pm.M(14.0f));
+        xoVar.setGravity(5);
+        bwe.U(xoVar, ave.A6, wueVar);
+        return xoVar;
     }
 
-    public final void L() {
-        SparseIntArray sparseIntArray = this.d;
-        if (sparseIntArray == null) {
-            this.d = new SparseIntArray();
-            this.c = new SparseIntArray();
-            this.e = new SparseIntArray();
+    public final void b(boolean z) {
+        l0b l0bVar;
+        wk wkVar;
+        boolean z2;
+        boolean z3;
+        int i = this.a;
+        l0b v = l0b.v(i, false);
+        l0b v2 = l0b.v(i, true);
+        long j = v.m().amount;
+        wk p = v2.p();
+        long j2 = 0;
+        if (q65.c(i)) {
+            l0bVar = v2;
+            wkVar = wk.j(Math.max(0L, c.F(i).C()) + p.b, xk.b);
         } else {
-            sparseIntArray.clear();
-            this.c.clear();
-            this.e.clear();
+            l0bVar = v2;
+            wkVar = p;
         }
-        this.h = -1;
-        this.f = -1;
-    }
-
-    public abstract int M(int i);
-
-    public int N(int i, int i2) {
-        return Objects.hash(Integer.valueOf((-49612) * i), O(i, i2));
-    }
-
-    public Object O(int i, int i2) {
-        return null;
-    }
-
-    public int P(int i, int i2) {
-        if (i == 0) {
-            return 1;
-        }
-        if (i == 2) {
-            return 2;
-        }
-        return 0;
-    }
-
-    public final int Q(int i) {
-        int i2 = this.c.get(i, Integer.MAX_VALUE);
-        if (i2 != Integer.MAX_VALUE) {
-            return i2;
-        }
-        int i3 = this.f;
-        if (i3 < 0) {
-            i3 = R();
-            this.f = i3;
-        }
-        int i4 = 0;
-        int i5 = 0;
-        while (i4 < i3) {
-            int U = U(i4) + i5;
-            if (i >= i5 && i < U) {
-                int i6 = i - i5;
-                this.c.put(i, i6);
-                return i6;
+        boolean z4 = v.e;
+        xo xoVar = this.d;
+        xo xoVar2 = this.c;
+        if (z4 && l0bVar.e) {
+            this.r = Math.max(0L, p.b);
+            if (q65.c(i)) {
+                j2 = Math.max(0L, c.F(i).C());
             }
-            i4++;
-            i5 = U;
-        }
-        return -1;
-    }
-
-    public int R() {
-        return 3;
-    }
-
-    public final int S(int i) {
-        int i2 = this.d.get(i, Integer.MAX_VALUE);
-        if (i2 != Integer.MAX_VALUE) {
-            return i2;
-        }
-        int i3 = this.f;
-        if (i3 < 0) {
-            i3 = R();
-            this.f = i3;
-        }
-        int i4 = 0;
-        int i5 = 0;
-        while (i4 < i3) {
-            int U = U(i4) + i5;
-            if (i >= i5 && i < U) {
-                this.d.put(i, i4);
-                return i4;
-            }
-            i4++;
-            i5 = U;
-        }
-        return -1;
-    }
-
-    public View T(int i, View view) {
-        return null;
-    }
-
-    public final int U(int i) {
-        int i2 = this.e.get(i, Integer.MAX_VALUE);
-        if (i2 != Integer.MAX_VALUE) {
-            return i2;
-        }
-        int M = M(i);
-        this.e.put(i, M);
-        return M;
-    }
-
-    public boolean V(int i, int i2, ci9 ci9Var) {
-        int i3 = ci9Var.f;
-        if (i3 == 1 || i3 == 4) {
-            return true;
-        }
-        return false;
-    }
-
-    public abstract void W(int i, int i2, ci9 ci9Var);
-
-    public final void X(boolean z) {
-        ArrayList arrayList = this.n;
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        L();
-        arrayList.clear();
-        int i = this.f;
-        if (i < 0) {
-            i = R();
-            this.f = i;
-        }
-        for (int i2 = 0; i2 < i; i2++) {
-            int U = U(i2);
-            for (int i3 = 0; i3 < U; i3++) {
-                arrayList.add(Integer.valueOf(N(i2, i3)));
-            }
-        }
-        if (z) {
-            p88.a(new t62(this, arrayList2, (byte) 4), true).c(this);
-        } else {
-            super.f();
-        }
-    }
-
-    @Override
-    public final int b() {
-        int i = this.h;
-        if (i >= 0) {
-            return i;
-        }
-        int i2 = 0;
-        this.h = 0;
-        int i3 = this.f;
-        if (i3 < 0) {
-            i3 = R();
-            this.f = i3;
-        }
-        while (true) {
-            int i4 = this.h;
-            if (i2 < i3) {
-                this.h = U(i2) + i4;
-                i2++;
+            this.s = j2;
+            xoVar2.c(n2b.j1(false, "⭐️".concat(rf6.E(j, ' ')), 0.7f, this.e), z, true);
+            if (wkVar.l()) {
+                xoVar.setVisibility(8);
             } else {
-                return i4;
+                xoVar.setVisibility(0);
+                String concat = "⭐️".concat(wkVar.o(2).d());
+                fn2[] fn2VarArr = this.f;
+                xoVar.c(n2b.j1(true, concat, 0.7f, fn2VarArr), z, true);
+                fn2 fn2Var = fn2VarArr[0];
+                if (fn2Var != null) {
+                    fn2Var.a(ave.Rl);
+                }
             }
+            this.n = j;
+            return;
+        }
+        if (this.h == null) {
+            SpannableString spannableString = new SpannableString("x");
+            this.h = spannableString;
+            z2 = false;
+            z3 = true;
+            spannableString.setSpan(new je6(pm.M(48.0f), xoVar2), 0, 1, 33);
+        } else {
+            z2 = false;
+            z3 = true;
+        }
+        xoVar2.c(this.h, z2, z3);
+        xoVar.setVisibility(8);
+        this.n = -1L;
+        this.s = 0L;
+        this.r = 0L;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i != ws7.E3 && i != ws7.i4) {
+            return;
+        }
+        b(true);
+    }
+
+    public View getContent() {
+        return this.b;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        b(false);
+        int i = this.a;
+        ws7.f(i).a(this, ws7.E3);
+        ws7.f(i).a(this, ws7.i4);
+        if (q65.c(i) && c.F(i).A() == null) {
+            c.F(i).O();
         }
     }
 
     @Override
-    public final int d(int i) {
-        return P(S(i), Q(i));
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        int i = this.a;
+        ws7.f(i).n(this, ws7.E3);
+        ws7.f(i).n(this, ws7.i4);
     }
 
-    @Override
-    public void f() {
-        X(false);
-    }
-
-    @Override
-    public final void t(ci9 ci9Var, int i) {
-        W(S(i), Q(i), ci9Var);
+    public void setSearchCloseMorph(float f) {
+        boolean z;
+        this.b.setAlpha(1.0f - Utilities.l(2.0f * f));
+        int i = 0;
+        if (f > 0.0f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (this.w != z && getBackground() != null) {
+            this.w = z;
+            Drawable background = getBackground();
+            if (!z) {
+                i = 255;
+            }
+            background.setAlpha(i);
+            invalidate();
+        }
     }
 }

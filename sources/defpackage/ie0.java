@@ -1,92 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-public class ie0 extends View {
-    public final he0 a;
-    public gv8 b;
-    public mie c;
-    public Paint d;
+import java.util.ArrayList;
+public final class ie0 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public ArrayList f;
+    public ArrayList g;
+    public boolean h;
+    public int i;
+    public int j;
+    public int k;
+    public ArrayList l;
+    public int m;
+    public int n;
+    public int o;
+    public int p;
+    public int q;
 
-    public ie0(Context context, boolean z) {
-        super(context);
-        this.a = new he0(this, z);
-    }
-
-    public final void a(boolean z) {
-        this.a.a(z, true);
-    }
-
-    public final void b(int i, int i2, TLObject tLObject) {
-        this.a.j(i, i2, tLObject);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.e();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.f();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        this.a.g(canvas);
-        if (this.c != null) {
-            RectF rectF = nm.P;
-            rectF.set(getWidth() - nm.M(22.0f), getHeight() - nm.M(22.0f), getWidth() - nm.M(0.0f), getHeight() - nm.M(0.0f));
-            this.b.e(rectF);
-            canvas.drawCircle(rectF.centerX(), rectF.centerY(), (rectF.width() / 2.0f) + nm.M(1.33f), this.d);
-            canvas.drawCircle(rectF.centerX(), rectF.centerY(), rectF.width() / 2.0f, this.b.f);
-            this.c.c(rectF.centerX() - (this.c.c / 2.0f), rectF.centerY(), 1.0f, -1, canvas);
-        }
-    }
-
-    @Override
-    public void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        int measuredWidth = getMeasuredWidth();
-        he0 he0Var = this.a;
-        he0Var.p = measuredWidth;
-        he0Var.o = getMeasuredHeight();
-    }
-
-    public void setAvatarsTextSize(int i) {
-        this.a.h(i);
-    }
-
-    public void setCentered(boolean z) {
-        this.a.l = z;
-    }
-
-    public void setCount(int i) {
-        this.a.i(i);
-    }
-
-    public void setDelegate(Runnable runnable) {
-        this.a.j = runnable;
-    }
-
-    public void setSize(int i) {
-        this.a.s = i;
-    }
-
-    public void setStepFactor(float f) {
-        this.a.t = f;
-    }
-
-    public void setStyle(int i) {
-        he0 he0Var = this.a;
-        he0Var.k = i;
-        he0Var.d();
+    public final String toString() {
+        return "AvcDecoderConfigurationRecord{configurationVersion=" + this.a + ", avcProfileIndication=" + this.b + ", profileCompatibility=" + this.c + ", avcLevelIndication=" + this.d + ", lengthSizeMinusOne=" + this.e + ", hasExts=" + this.h + ", chromaFormat=" + this.i + ", bitDepthLumaMinus8=" + this.j + ", bitDepthChromaMinus8=" + this.k + ", lengthSizeMinusOnePaddingBits=" + this.m + ", numberOfSequenceParameterSetsPaddingBits=" + this.n + ", chromaFormatPaddingBits=" + this.o + ", bitDepthLumaMinus8PaddingBits=" + this.p + ", bitDepthChromaMinus8PaddingBits=" + this.q + '}';
     }
 }

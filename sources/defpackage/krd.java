@@ -1,33 +1,26 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class krd extends TLMethod {
-    public y7c credential;
-    public int flags;
-    public long from_auth_key_id;
-    public int from_dc_id;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return c8d.a(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class krd extends TLObject {
+    public ArrayList<hwc> attributes;
 
     @Override
     public final String getName() {
-        return "auth.finishPasskeyLogin";
+        return "payments.starGiftUpgradeAttributes";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.attributes = Vector.deserialize(inputSerializedData, new une((byte) 18), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1739084537);
-        outputSerializedData.writeInt32(this.flags);
-        this.credential.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.from_dc_id);
-            outputSerializedData.writeInt64(this.from_auth_key_id);
-        }
+        outputSerializedData.writeInt32(1187439471);
+        Vector.serialize(outputSerializedData, this.attributes);
     }
 }

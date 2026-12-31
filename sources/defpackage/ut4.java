@@ -1,104 +1,27 @@
 package defpackage;
+public final class ut4 {
+    public final qq4 a;
+    public final long b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class ut4 extends FrameLayout implements lc4, rle {
-    public ShapeDrawable a;
-    public final ule b;
-    public final qcb c;
-    public final TextView d;
-    public final fo0 e;
-
-    public ut4(Context context, ule uleVar) {
-        super(context);
-        this.e = new fo0(0, this, i63.h, 380L, false);
-        this.b = uleVar;
-        qcb qcbVar = new qcb(uleVar, context, false);
-        this.c = qcbVar;
-        addView(qcbVar, euh.d(45, 45.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setTextSize(1, 10.0f);
-        textView.setGravity(17);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setSingleLine();
-        addView(textView, euh.d(-1, -2.0f, 80, 6.0f, 0.0f, 6.0f, 5.0f));
-        updateColors();
-    }
-
-    @Override
-    public final void G(int i, float f, float f2, mc4 mc4Var) {
-        ShapeDrawable shapeDrawable = this.a;
-        if (shapeDrawable != null) {
-            shapeDrawable.setAlpha((int) (f * 255.0f));
-        }
-        invalidate();
-    }
-
-    public final void a(boolean z, boolean z2) {
-        if (z && this.a == null) {
-            this.a = yle.Z(nm.M(10.0f), so2.p(yle.u0(yle.Fl, this.b), 25));
-        }
-        fo0 fo0Var = this.e;
-        if (fo0Var.f == z && !z2) {
-            return;
-        }
-        fo0Var.a(z, z2);
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(yle.Fl));
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        ShapeDrawable shapeDrawable = this.a;
-        if (shapeDrawable != null) {
-            fo0 fo0Var = this.e;
-            if (fo0Var.e > 0.0f) {
-                shapeDrawable.setBounds(0, 0, getWidth(), getHeight());
-                su3.b(canvas, this.a, nm.V1(0.9f, 1.0f, fo0Var.e));
-            }
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final boolean isSelected() {
-        return this.e.f;
-    }
-
-    public void setPack(TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
-        TLRPC.Document document;
-        this.d.setText(tL_messages_stickerSet.set.short_name);
-        if (!tL_messages_stickerSet.documents.isEmpty()) {
-            document = tL_messages_stickerSet.documents.get(0);
+    public ut4(qq4 qq4Var, long j) {
+        boolean z;
+        boolean z2;
+        if (qq4Var.L != null) {
+            z = true;
         } else {
-            document = null;
+            z = false;
         }
-        this.c.d(document, null, null, null, false, false);
-    }
-
-    @Override
-    public final void updateColors() {
-        ShapeDrawable shapeDrawable = this.a;
-        ule uleVar = this.b;
-        if (shapeDrawable != null) {
-            yle.B1(so2.p(yle.u0(yle.Fl, uleVar), 25), shapeDrawable);
-            this.a.setAlpha((int) (this.e.e * 255.0f));
-            invalidate();
+        a7i.e("format colorInfo must be set", z);
+        int i = qq4Var.A;
+        if (i > 0) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        this.d.setTextColor(so2.p(yle.u0(yle.Fl, uleVar), 229));
-    }
-
-    @Override
-    public final void V(float f, int i) {
+        a7i.c(i, "format width must be positive, but is: %s", z2);
+        int i2 = qq4Var.B;
+        a7i.c(i2, "format height must be positive, but is: %s", i2 > 0);
+        this.a = qq4Var;
+        this.b = j;
     }
 }

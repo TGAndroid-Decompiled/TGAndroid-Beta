@@ -3,31 +3,36 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public class sgc extends aec {
-    public long auto_setting_from;
-    public int period;
-
+public class sgc extends rgc {
     @Override
     public final String getName() {
-        return "messageActionSetMessagesTTL";
+        return "messagePeerReaction";
     }
 
     @Override
     public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.period = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.auto_setting_from = inputSerializedData.readInt64(z);
-        }
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.big = TLObject.hasFlag(readInt32, 1);
+        this.unread = TLObject.hasFlag(this.flags, 2);
+        this.my = TLObject.hasFlag(this.flags, 4);
+        this.peer_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.date = inputSerializedData.readInt32(z);
+        this.reaction = qqc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1007897979);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeInt32(this.period);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt64(this.auto_setting_from);
-        }
+        outputSerializedData.writeInt32(-1938180548);
+        int flag = TLObject.setFlag(this.flags, 1, this.big);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.unread);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.my);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        this.peer_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.date);
+        this.reaction.serializeToStream(outputSerializedData);
     }
 }

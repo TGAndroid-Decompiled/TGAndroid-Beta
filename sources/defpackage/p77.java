@@ -1,34 +1,47 @@
 package defpackage;
 
-import android.util.Pair;
-public final class p77 implements Runnable {
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class p77 extends jgc {
     public final byte a;
-    public final r77 b;
-    public final Pair c;
-    public final ih6 d;
-    public final y07 e;
 
-    public p77(r77 r77Var, Pair pair, ih6 ih6Var, y07 y07Var, byte b) {
+    public p77(byte b) {
         this.a = b;
-        this.b = r77Var;
-        this.c = pair;
-        this.d = ih6Var;
-        this.e = y07Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        y07 y07Var = this.e;
-        ih6 ih6Var = this.d;
-        Pair pair = this.c;
-        r77 r77Var = this.b;
-        switch (b) {
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        switch (this.a) {
             case 0:
-                r77Var.b.i.s(((Integer) pair.first).intValue(), (h77) pair.second, ih6Var, y07Var);
+                this.user_id = inputSerializedData.readInt64(z);
+                this.id = inputSerializedData.readInt32(z);
+                this.storyItem = e0d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.via_mention = inputSerializedData.readBool(z);
+                this.peer = gg7.w1(zhf.w0).C1(this.user_id);
                 return;
             default:
-                r77Var.b.i.u(((Integer) pair.first).intValue(), (h77) pair.second, ih6Var, y07Var);
+                this.user_id = inputSerializedData.readInt64(z);
+                this.id = inputSerializedData.readInt32(z);
+                this.storyItem = e0d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                return;
+        }
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        switch (this.a) {
+            case 0:
+                outputSerializedData.writeInt32(-946147811);
+                outputSerializedData.writeInt64(this.user_id);
+                outputSerializedData.writeInt32(this.id);
+                this.storyItem.serializeToStream(outputSerializedData);
+                outputSerializedData.writeBool(this.via_mention);
+                return;
+            default:
+                outputSerializedData.writeInt32(-946147809);
+                outputSerializedData.writeInt64(this.user_id);
+                outputSerializedData.writeInt32(this.id);
+                this.storyItem.serializeToStream(outputSerializedData);
                 return;
         }
     }

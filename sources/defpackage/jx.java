@@ -1,145 +1,129 @@
 package defpackage;
 
-import android.graphics.Rect;
+import android.graphics.Bitmap;
+import android.os.Build;
+import android.view.Surface;
+import android.view.TextureView;
 import android.view.View;
-import android.view.ViewConfiguration;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ArticleViewer$WindowView;
+import android.view.ViewGroup;
+import java.util.List;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.l;
-public final class jx implements Runnable {
-    public final byte a;
-    public final l b;
+public final class jx extends ei8 {
+    public final int[] a = new int[2];
+    public final List b;
+    public final l c;
 
-    public jx(l lVar, byte b) {
-        this.a = b;
-        this.b = lVar;
+    public jx(l lVar, List list) {
+        this.c = lVar;
+        this.b = list;
     }
 
     @Override
-    public final void run() {
-        ArticleViewer$WindowView articleViewer$WindowView;
-        yje yjeVar;
-        byte b = this.a;
-        l lVar = this.b;
-        switch (b) {
-            case 0:
-                if (lVar.O0 && (articleViewer$WindowView = lVar.j0) != null) {
-                    lVar.O0 = false;
-                    if (lVar.b != null) {
-                        try {
-                            articleViewer$WindowView.performHapticFeedback(0, 2);
-                        } catch (Exception unused) {
-                        }
-                        lVar.X(((mje) lVar.b.i).b);
-                        lVar.b = null;
-                        lVar.d = null;
-                        View view = lVar.f;
-                        if (view != null) {
-                            view.invalidate();
-                            return;
-                        }
-                        return;
-                    }
-                    View view2 = lVar.f;
-                    if (view2 != null && lVar.T0.e0(view2)) {
-                        if (lVar.f.getTag() != null && lVar.f.getTag() == "bottomSheet" && (yjeVar = lVar.U0) != null) {
-                            yjeVar.k0();
-                        } else {
-                            lVar.T0.k0();
-                        }
-                        if (lVar.T0.w()) {
-                            try {
-                                lVar.j0.performHapticFeedback(0, 2);
-                                return;
-                            } catch (Exception unused2) {
-                                return;
-                            }
-                        }
-                        return;
-                    } else if (lVar.d != null && lVar.f != null) {
-                        try {
-                            lVar.j0.performHapticFeedback(0, 2);
-                        } catch (Exception unused3) {
-                        }
-                        int[] iArr = new int[2];
-                        lVar.f.getLocationInWindow(iArr);
-                        int M = (iArr[1] + lVar.e) - nm.M(54.0f);
-                        if (M < 0) {
-                            M = 0;
-                        }
-                        lVar.f.invalidate();
-                        lVar.h = true;
-                        View view3 = lVar.f;
-                        m8 m8Var = lVar.L;
-                        if (m8Var != null && m8Var.isShowing()) {
-                            lVar.L.d(true);
-                        } else {
-                            if (lVar.F0 == null) {
-                                lVar.H0 = new Rect();
-                                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(lVar.P, null);
-                                lVar.F0 = actionBarPopupWindow$ActionBarPopupWindowLayout;
-                                actionBarPopupWindow$ActionBarPopupWindowLayout.setPadding(nm.M(1.0f), nm.M(1.0f), nm.M(1.0f), nm.M(1.0f));
-                                lVar.F0.setBackgroundDrawable(lVar.P.getResources().getDrawable(2131231794));
-                                lVar.F0.setAnimationEnabled(false);
-                                lVar.F0.setOnTouchListener(new b7(lVar, (byte) 1));
-                                lVar.F0.setDispatchKeyEventListener(new iu(lVar));
-                                lVar.F0.setShownFromBottom(false);
-                                TextView textView = new TextView(lVar.P);
-                                lVar.G0 = textView;
-                                int i = yle.c6;
-                                qw9 d0 = yle.d0(yle.v0(null, i, false), 2, -1);
-                                wme M2 = ane.M(i);
-                                textView.setBackground(d0);
-                                ane.j(textView, d0, null, M2, null);
-                                lVar.G0.setGravity(16);
-                                lVar.G0.setPadding(nm.M(20.0f), 0, nm.M(20.0f), 0);
-                                lVar.G0.setTextSize(1, 15.0f);
-                                lVar.G0.setTypeface(nm.o());
-                                lVar.G0.setText(fj6.M0(2131751690, null).toUpperCase());
-                                lVar.G0.setOnClickListener(new hu(lVar, (byte) 5));
-                                lVar.F0.addView(lVar.G0, euh.c(48.0f, -2));
-                                m8 m8Var2 = new m8(lVar.F0, -2, -2);
-                                lVar.L = m8Var2;
-                                m8Var2.b = false;
-                                m8Var2.setAnimationStyle(2131755192);
-                                lVar.L.setOutsideTouchable(true);
-                                lVar.L.setClippingEnabled(true);
-                                lVar.L.setInputMethodMode(2);
-                                lVar.L.setSoftInputMode(0);
-                                lVar.L.getContentView().setFocusableInTouchMode(true);
-                                lVar.L.setOnDismissListener(new y6(lVar, (byte) 1));
-                            }
-                            ane.X(lVar.G0, yle.y8, null);
-                            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = lVar.F0;
-                            if (actionBarPopupWindow$ActionBarPopupWindowLayout2 != null) {
-                                ane.h(yle.A8, null, actionBarPopupWindow$ActionBarPopupWindowLayout2);
-                            }
-                            lVar.F0.measure(View.MeasureSpec.makeMeasureSpec(nm.M(1000.0f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(nm.M(1000.0f), Integer.MIN_VALUE));
-                            lVar.L.setFocusable(true);
-                            lVar.L.showAtLocation(view3, 48, 0, M);
-                            lVar.L.h();
-                        }
-                        lVar.y0[0].b.setLayoutFrozen(true);
-                        lVar.y0[0].b.setLayoutFrozen(false);
-                        return;
+    public final void C() {
+        this.c.k();
+    }
+
+    @Override
+    public final li8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        if (i >= 0) {
+            List list = this.b;
+            if (i < list.size()) {
+                l lVar = this.c;
+                int[] iArr = this.a;
+                ImageReceiver e0 = e0(lVar.y0[0].b, (wjc) list.get(i), iArr);
+                if (e0 != null) {
+                    li8 li8Var = new li8();
+                    li8Var.b = iArr[0];
+                    li8Var.c = iArr[1];
+                    li8Var.d = lVar.y0[0].b;
+                    li8Var.a = e0;
+                    li8Var.e = e0.o();
+                    li8Var.h = e0.y();
+                    li8Var.j = lVar.N0;
+                    return li8Var;
+                }
+                return null;
+            }
+            return null;
+        }
+        return null;
+    }
+
+    @Override
+    public final void Z(int r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jx.Z(int):void");
+    }
+
+    public final ImageReceiver e0(ViewGroup viewGroup, wjc wjcVar, int[] iArr) {
+        int childCount = viewGroup.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            ImageReceiver f0 = f0(viewGroup.getChildAt(i), wjcVar, iArr);
+            if (f0 != null) {
+                return f0;
+            }
+        }
+        return null;
+    }
+
+    public final ImageReceiver f0(View view, wjc wjcVar, int[] iArr) {
+        bb9 bb9Var;
+        ImageReceiver f0;
+        ImageReceiver f02;
+        VideoPlayerHolderBase videoPlayerHolderBase;
+        if (view instanceof kw) {
+            kw kwVar = (kw) view;
+            if (kwVar.R == wjcVar) {
+                view.getLocationInWindow(iArr);
+                return kwVar.e;
+            }
+            return null;
+        } else if (view instanceof cx) {
+            cx cxVar = (cx) view;
+            ImageReceiver imageReceiver = cxVar.e;
+            TextureView textureView = cxVar.n;
+            if (cxVar.P == wjcVar) {
+                view.getLocationInWindow(iArr);
+                l lVar = this.c;
+                if (cxVar == lVar.y && (videoPlayerHolderBase = lVar.x) != null && videoPlayerHolderBase.firstFrameRendered && textureView.getSurfaceTexture() != null) {
+                    if (Build.VERSION.SDK_INT >= 24) {
+                        Surface surface = new Surface(textureView.getSurfaceTexture());
+                        Bitmap createBitmap = Bitmap.createBitmap(textureView.getMeasuredWidth(), textureView.getMeasuredHeight(), Bitmap.Config.ARGB_8888);
+                        pm.z0(surface, createBitmap);
+                        surface.release();
+                        imageReceiver.d0(createBitmap);
                     } else {
-                        return;
+                        imageReceiver.d0(textureView.getBitmap());
                     }
+                    textureView.setAlpha(0.0f);
                 }
-                return;
-            default:
-                jx jxVar = lVar.P0;
-                if (jxVar == null) {
-                    jxVar = new jx(lVar, (byte) 0);
-                    lVar.P0 = jxVar;
-                }
-                ArticleViewer$WindowView articleViewer$WindowView2 = lVar.j0;
-                if (articleViewer$WindowView2 != null) {
-                    articleViewer$WindowView2.postDelayed(jxVar, ViewConfiguration.getLongPressTimeout() - ViewConfiguration.getTapTimeout());
-                    return;
-                }
-                return;
+                return imageReceiver;
+            }
+            return null;
+        } else if (view instanceof uv) {
+            ImageReceiver e0 = e0(((uv) view).a, wjcVar, iArr);
+            if (e0 != null) {
+                return e0;
+            }
+            return null;
+        } else if (view instanceof vw) {
+            ImageReceiver e02 = e0(((vw) view).b, wjcVar, iArr);
+            if (e02 != null) {
+                return e02;
+            }
+            return null;
+        } else if (view instanceof fw) {
+            bb9 bb9Var2 = ((fw) view).d;
+            if (bb9Var2 != null && (f02 = f0(bb9Var2.a, wjcVar, iArr)) != null) {
+                return f02;
+            }
+            return null;
+        } else if ((view instanceof iw) && (bb9Var = ((iw) view).d) != null && (f0 = f0(bb9Var.a, wjcVar, iArr)) != null) {
+            return f0;
+        } else {
+            return null;
         }
     }
 }

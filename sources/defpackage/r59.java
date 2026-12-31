@@ -1,72 +1,24 @@
 package defpackage;
 
-import android.graphics.RectF;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.Stories.ProfileStoriesView;
-public final class r59 {
-    public final int a;
-    public final ImageReceiver b;
-    public int c;
-    public boolean d;
-    public float e;
-    public final sn f;
-    public final sn g;
-    public final sn h;
-    public float i;
-    public float j;
-    public float k;
-    public final boolean l;
-    public final RectF m;
-    public final RectF n;
+import java.io.File;
+import java.nio.charset.Charset;
+public final class r59 implements re4 {
+    public static final Charset c = Charset.forName("UTF-8");
+    public final File a;
+    public q59 b;
 
-    public r59(ProfileStoriesView profileStoriesView, TL_stories.StoryItem storyItem) {
-        TLRPC.Photo photo;
-        ArrayList<TLRPC.PhotoSize> arrayList;
-        sd0 sd0Var = new sd0((ule) null);
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.b = imageReceiver;
-        this.c = 0;
-        this.d = false;
-        this.e = 1.0f;
-        i63 i63Var = i63.h;
-        this.f = new sn(420L, profileStoriesView, i63Var);
-        this.g = new sn(420L, profileStoriesView, i63Var);
-        this.h = new sn(420L, profileStoriesView, i63Var);
-        this.m = new RectF();
-        this.n = new RectF();
-        this.a = storyItem.id;
-        imageReceiver.o0(nm.M(200.0f));
-        imageReceiver.n0(profileStoriesView);
-        this.l = storyItem.media instanceof TLRPC.TL_messageMediaVideoStream;
-        if (profileStoriesView.y) {
-            imageReceiver.H();
-        }
-        b95[] b95VarArr = mgb.a;
-        TLRPC.MessageMedia messageMedia = storyItem.media;
-        if (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) {
-            TLObject f2 = mk7.w1(imageReceiver.d).f2(storyItem.dialogId);
-            sd0Var.n(f2);
-            imageReceiver.S(f2, sd0Var, null);
-            return;
-        }
-        if (messageMedia != null) {
-            TLRPC.Document document = messageMedia.document;
-            if (document != null) {
-                imageReceiver.X(au5.c(pg4.y(document.thumbs, nm.M(25.0f), false, null, true), storyItem.media.document), "25_25", null, null, zt5.i(storyItem.media.document.thumbs), 0L, null, storyItem, 0);
-                return;
-            }
-            photo = messageMedia.photo;
-        } else {
-            photo = null;
-        }
-        if (photo != null && (arrayList = photo.sizes) != null) {
-            imageReceiver.W(null, null, au5.i(pg4.y(arrayList, nm.M(25.0f), false, null, true), photo), "25_25", null, null, zt5.i(photo.sizes), 0L, null, storyItem, 0);
-        } else {
-            imageReceiver.f();
-        }
+    public r59(File file) {
+        this.a = file;
+    }
+
+    @Override
+    public final void b() {
+        rn2.b(this.b, "There was a problem closing the Crashlytics log file.");
+        this.b = null;
+    }
+
+    @Override
+    public final java.lang.String c() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.r59.c():java.lang.String");
     }
 }

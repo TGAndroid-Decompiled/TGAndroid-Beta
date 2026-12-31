@@ -2,22 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class adc extends wcc {
-    public String url;
+public class adc extends gac {
+    public dtb theme;
 
     @Override
     public final String getName() {
-        return "joinChatBotResultWebView";
+        return "messageActionSetChatTheme";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.url = inputSerializedData.readString(z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.theme = dtb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-689719277);
-        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeInt32(-1189364422);
+        this.theme.serializeToStream(outputSerializedData);
     }
 }

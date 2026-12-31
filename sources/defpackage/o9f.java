@@ -1,44 +1,31 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class o9f extends ms5 {
-    public final String b;
-    public final String c;
+import java.util.Iterator;
+import java.util.Map;
+public abstract class o9f implements Iterator {
+    public final Iterator a;
 
-    public o9f(String str, String str2, String str3) {
-        super(str);
-        this.b = str2;
-        this.c = str3;
+    public o9f(Iterator it) {
+        it.getClass();
+        this.a = it;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && o9f.class == obj.getClass()) {
-                o9f o9fVar = (o9f) obj;
-                if (this.a.equals(o9fVar.a) && Objects.equals(this.b, o9fVar.b) && this.c.equals(o9fVar.c)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i;
-        int k = eu2.k(527, 31, this.a);
-        String str = this.b;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        return this.c.hashCode() + ((k + i) * 31);
+    public Object a(Object obj) {
+        return ((Map.Entry) obj).getValue();
     }
 
     @Override
-    public final String toString() {
-        return this.a + ": url=" + this.c;
+    public final boolean hasNext() {
+        return this.a.hasNext();
+    }
+
+    @Override
+    public final Object next() {
+        return a(this.a.next());
+    }
+
+    @Override
+    public final void remove() {
+        this.a.remove();
     }
 }

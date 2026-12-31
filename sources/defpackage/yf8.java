@@ -1,29 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-public final class yf8 extends yib {
-    public final lmb L;
-    public final tg8 M;
+import android.animation.AnimatorSet;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.ui.PhotoViewer;
+public final class yf8 implements Runnable {
+    public final PhotoViewer a;
+    public final View b;
+    public final bh8 c;
+    public final float d;
+    public final float e;
+    public final AnimatorSet f;
 
-    public yf8(tg8 tg8Var, Context context, ag8 ag8Var, y73 y73Var, lmb lmbVar) {
-        super(context, ag8Var, y73Var);
-        this.M = tg8Var;
-        this.L = lmbVar;
+    public yf8(PhotoViewer photoViewer, View view, bh8 bh8Var, float f, float f2, AnimatorSet animatorSet) {
+        this.a = photoViewer;
+        this.b = view;
+        this.c = bh8Var;
+        this.d = f;
+        this.e = f2;
+        this.f = animatorSet;
     }
 
     @Override
-    public final void b(boolean z) {
-        pg8 pg8Var = this.M.u1;
-        if (pg8Var != null) {
-            lmb lmbVar = ((cmb) pg8Var).d;
-            lmbVar.l1 = z;
-            lmbVar.U();
+    public final void run() {
+        Drawable[] drawableArr = PhotoViewer.m9;
+        View view = this.b;
+        bh8 bh8Var = this.c;
+        view.setOutlineProvider(bh8Var);
+        view.setClipToOutline(true);
+        PhotoViewer photoViewer = this.a;
+        photoViewer.A3.setOutlineProvider(bh8Var);
+        photoViewer.A3.setClipToOutline(true);
+        fi8 fi8Var = photoViewer.I2;
+        if (fi8Var != null) {
+            fi8Var.setOutlineProvider(bh8Var);
+            photoViewer.I2.setClipToOutline(true);
         }
-    }
-
-    @Override
-    public final Bitmap getPlayingBitmap() {
-        return this.M.getPlayingBitmap();
+        photoViewer.A3.setTranslationY(this.d);
+        float f = this.e;
+        view.setTranslationY(f);
+        fi8 fi8Var2 = photoViewer.I2;
+        if (fi8Var2 != null) {
+            fi8Var2.setTranslationY(f);
+        }
+        photoViewer.a6 = 0.0f;
+        photoViewer.i0.invalidate();
+        this.f.start();
     }
 }

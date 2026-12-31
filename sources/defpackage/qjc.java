@@ -1,26 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class qjc extends mjc {
-    public ukc peer;
-    public int top_msg_id;
-
+public final class qjc extends kjc {
     @Override
     public final String getName() {
-        return "notifyForumTopic";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.top_msg_id = inputSerializedData.readInt32(z);
+        return "notifyUsers";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(577659656);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.top_msg_id);
+        outputSerializedData.writeInt32(-1261946036);
     }
 }

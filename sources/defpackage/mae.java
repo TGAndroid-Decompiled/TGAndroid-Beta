@@ -5,21 +5,21 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class mae extends TLMethod {
-    public int msg_id;
+    public long hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        return ymd.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "phone.declineConferenceCallInvite";
+        return "messages.getFeaturedStickers";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1011325297);
-        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeInt32(1685588756);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

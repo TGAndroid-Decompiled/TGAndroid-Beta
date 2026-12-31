@@ -3,7 +3,7 @@ package org.scilab.forge.jlatexmath;
 import java.util.HashMap;
 public class NewEnvironmentMacro extends NewCommandMacro {
     public static void addNewEnvironment(String str, String str2, String str3, int i) {
-        String q = sh4.q(str, "@env");
+        String r = of4.r(str, "@env");
         StringBuilder sb = new StringBuilder();
         sb.append(str2);
         sb.append(" #");
@@ -11,13 +11,13 @@ public class NewEnvironmentMacro extends NewCommandMacro {
         sb.append(i2);
         sb.append(" ");
         sb.append(str3);
-        NewCommandMacro.addNewCommand(q, sb.toString(), i2);
+        NewCommandMacro.addNewCommand(r, sb.toString(), i2);
     }
 
     public static void addReNewEnvironment(String str, String str2, String str3, int i) {
         HashMap<String, String> hashMap = NewCommandMacro.macrocode;
         if (hashMap.get(str + "@env") != null) {
-            String q = sh4.q(str, "@env");
+            String r = of4.r(str, "@env");
             StringBuilder sb = new StringBuilder();
             sb.append(str2);
             sb.append(" #");
@@ -25,9 +25,9 @@ public class NewEnvironmentMacro extends NewCommandMacro {
             sb.append(i2);
             sb.append(" ");
             sb.append(str3);
-            NewCommandMacro.addReNewCommand(q, sb.toString(), i2);
+            NewCommandMacro.addReNewCommand(r, sb.toString(), i2);
             return;
         }
-        pn0.k(zt6.o("Environment ", str, "is not defined ! Use newenvironment instead ..."));
+        jn0.k(zo6.o("Environment ", str, "is not defined ! Use newenvironment instead ..."));
     }
 }

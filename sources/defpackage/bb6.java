@@ -1,59 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class bb6 extends View {
-    public final byte a = 1;
-    public final Paint b;
-    public final Drawable c;
+import java.util.WeakHashMap;
+public final class bb6 implements Runnable {
+    public final byte a;
+    public final db6 b;
 
-    public bb6(Context context, Context context2) {
-        super(context);
-        this.b = new Paint(1);
-        this.c = context2.getDrawable(2131231610).mutate();
+    public bb6(db6 db6Var, byte b) {
+        this.a = b;
+        this.b = db6Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
+    public final void run() {
         byte b = this.a;
-        Paint paint = this.b;
-        Drawable drawable = this.c;
+        db6 db6Var = this.b;
         switch (b) {
             case 0:
-                float measuredWidth = getMeasuredWidth() / 2.0f;
-                float measuredHeight = getMeasuredHeight() / 2.0f;
-                canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, paint);
-                hv8.d().f(-nm.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - nm.M(2.0f), hv8.d().e());
-                float M = nm.M(18.0f) / 2.0f;
-                drawable.setBounds((int) (measuredWidth - M), (int) (measuredHeight - M), (int) (measuredWidth + M), (int) (measuredHeight + M));
-                drawable.draw(canvas);
+                vt3 vt3Var = db6Var.c;
+                if (vt3Var != null) {
+                    vt3Var.setListSelectionHidden(true);
+                    vt3Var.requestLayout();
+                    return;
+                }
                 return;
             default:
-                float width = getWidth();
-                float height = getHeight();
-                if (paint.getShader() == null) {
-                    paint.setShader(new LinearGradient(width, 0.0f, 0.0f, height, -4690704, -9794305, Shader.TileMode.CLAMP));
+                vt3 vt3Var2 = db6Var.c;
+                if (vt3Var2 != null) {
+                    WeakHashMap weakHashMap = fqf.a;
+                    if (vt3Var2.isAttachedToWindow() && db6Var.c.getCount() > db6Var.c.getChildCount() && db6Var.c.getChildCount() <= db6Var.y) {
+                        db6Var.S.setInputMethodMode(2);
+                        db6Var.e();
+                        return;
+                    }
+                    return;
                 }
-                canvas.drawCircle(width / 2.0f, height / 2.0f, Math.min(width, height) / 2.0f, paint);
-                drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-                float min = (int) (Math.min(width, height) * 0.68f);
-                drawable.setBounds(((int) (width - min)) / 2, ((int) (height - min)) / 2, ((int) (width + min)) / 2, ((int) (height + min)) / 2);
-                drawable.draw(canvas);
                 return;
         }
-    }
-
-    public bb6(Context context, Paint paint, Drawable drawable) {
-        super(context);
-        this.b = paint;
-        this.c = drawable;
     }
 }

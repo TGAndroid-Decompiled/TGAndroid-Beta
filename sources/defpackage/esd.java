@@ -1,32 +1,26 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class esd extends TLMethod {
-    public sbc bot;
-    public String lang_code;
-    public TLRPC.InputMedia media;
-    public TLRPC.InputMedia new_media;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return utb.a(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class esd extends TLObject {
+    public ArrayList<czb> channels;
 
     @Override
     public final String getName() {
-        return "bots.editPreviewMedia";
+        return "phone.groupCallStreamChannels";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.channels = Vector.deserialize(inputSerializedData, new ppd((byte) 20), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2061148049);
-        this.bot.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.lang_code);
-        this.media.serializeToStream(outputSerializedData);
-        this.new_media.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-790330702);
+        Vector.serialize(outputSerializedData, this.channels);
     }
 }

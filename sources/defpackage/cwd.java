@@ -1,40 +1,26 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class cwd extends TLMethod {
-    public String q;
+    public String id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -365775695) {
-            if (i != -352114556) {
-                tLObject = null;
-            } else {
-                ?? tLObject2 = new TLObject();
-                tLObject2.peers = new ArrayList<>();
-                tLObject2.chats = new ArrayList<>();
-                tLObject2.users = new ArrayList<>();
-                tLObject = tLObject2;
-            }
-        } else {
-            tLObject = new TLObject();
-        }
-        return (gad) TLObject.TLdeserialize("contacts.SponsoredPeers", tLObject, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "contacts.getSponsoredPeers";
+        return "account.deletePasskey";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1228356717);
-        outputSerializedData.writeString(this.q);
+        outputSerializedData.writeInt32(-172665281);
+        outputSerializedData.writeString(this.id);
     }
 }

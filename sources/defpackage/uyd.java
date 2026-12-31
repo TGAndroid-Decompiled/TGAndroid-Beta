@@ -3,33 +3,30 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 public final class uyd extends TLMethod {
-    public int flags;
-    public String title;
-    public int ttl_period;
-    public ArrayList<sbc> users;
+    public ArrayList<Long> other_uids;
+    public String token;
+    public int token_type;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return efd.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "messages.createChat";
+        return "account.unregisterDevice";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1831936556);
-        outputSerializedData.writeInt32(this.flags);
-        Vector.serialize(outputSerializedData, this.users);
-        outputSerializedData.writeString(this.title);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.ttl_period);
-        }
+        outputSerializedData.writeInt32(1779249670);
+        outputSerializedData.writeInt32(this.token_type);
+        outputSerializedData.writeString(this.token);
+        Vector.serializeLong(outputSerializedData, this.other_uids);
     }
 }

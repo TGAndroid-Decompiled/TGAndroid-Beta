@@ -1,14 +1,14 @@
 package defpackage;
 
 import org.telegram.tgnet.OutputSerializedData;
-public final class uwb extends twb {
+public final class uwb extends rwb {
     @Override
     public final String getName() {
-        return "channelMessagesFilterEmpty";
+        return "emojiStatusEmpty";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1798033689);
+        outputSerializedData.writeInt32(769727150);
     }
 }

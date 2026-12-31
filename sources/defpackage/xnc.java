@@ -1,11 +1,9 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-public abstract class xnc extends TLObject {
-    public static final int a = 0;
-    public long chat_id;
-    public lyb chat_invite;
-    public juc set;
-    public String url;
-    public long user_id;
+import org.telegram.tgnet.InputSerializedData;
+public final class xnc extends wnc {
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt32(z);
+    }
 }

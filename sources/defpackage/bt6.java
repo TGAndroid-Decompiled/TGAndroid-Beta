@@ -1,22 +1,17 @@
 package defpackage;
+public final class bt6 implements Runnable {
+    public final byte a;
+    public final cw6 b;
+    public final boolean c;
 
-import java.util.regex.Pattern;
-public final class bt6 extends ow5 {
-    public static final Pattern e = Pattern.compile("\\$([^\\s\\$][^\\$]*?)(?<!\\s)\\$(?![0-9])");
-
-    @Override
-    public final rq6 b() {
-        String a = a(e);
-        if (a == null) {
-            return null;
-        }
-        ?? rq6Var = new rq6();
-        rq6Var.g = eu2.n(1, 1, a);
-        return rq6Var;
+    public bt6(cw6 cw6Var, boolean z, byte b) {
+        this.a = b;
+        this.b = cw6Var;
+        this.c = z;
     }
 
     @Override
-    public final char c() {
-        return '$';
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bt6.run():void");
     }
 }

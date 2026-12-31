@@ -1,74 +1,94 @@
 package defpackage;
 
-import android.util.DisplayMetrics;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-public final class bq4 extends GestureDetector.SimpleOnGestureListener {
-    public float a;
-    public float b;
-    public final dq4 c;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Handler;
+import j$.util.DesugarCollections;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.concurrent.LinkedBlockingDeque;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public final class bq4 implements lz3 {
+    public final Context a;
+    public final aq4 b;
+    public final Object c = new Object();
+    public Handler d;
+    public ThreadPoolExecutor e;
+    public ThreadPoolExecutor f;
+    public svh g;
 
-    public bq4(dq4 dq4Var) {
-        this.c = dq4Var;
+    public bq4(Context context, aq4 aq4Var) {
+        e7i.a(context, "Context cannot be null");
+        this.a = context.getApplicationContext();
+        this.b = aq4Var;
     }
 
     @Override
-    public final boolean onDown(MotionEvent motionEvent) {
-        return true;
+    public final void a(svh svhVar) {
+        synchronized (this.c) {
+            this.g = svhVar;
+        }
+        c();
     }
 
-    @Override
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        DisplayMetrics displayMetrics;
-        float f3;
-        dq4 dq4Var = this.c;
-        if (dq4Var.f && !dq4Var.n) {
-            tza tzaVar = dq4Var.c.m;
-            if ((f / 7.0f) + ((float) tzaVar.i) >= dq4Var.getWidth() / 2.0f) {
-                displayMetrics = dq4Var.getResources().getDisplayMetrics();
-                f3 = 2.1474836E9f;
-            } else {
-                displayMetrics = dq4Var.getResources().getDisplayMetrics();
-                f3 = -2.1474836E9f;
+    public final void b() {
+        synchronized (this.c) {
+            this.g = null;
+            Handler handler = this.d;
+            if (handler != null) {
+                handler.removeCallbacks(null);
             }
-            tzaVar.i = dq4.a(displayMetrics, f3);
-            dq4Var.d.m.i = dq4.b(dq4Var.getResources().getDisplayMetrics(), (f2 / 10.0f) + ((float) dq4Var.d.m.i));
-            dq4Var.c.h();
-            dq4Var.d.h();
-            dq4Var.h = true;
-            return true;
+            this.d = null;
+            ThreadPoolExecutor threadPoolExecutor = this.f;
+            if (threadPoolExecutor != null) {
+                threadPoolExecutor.shutdown();
+            }
+            this.e = null;
+            this.f = null;
         }
-        return false;
     }
 
-    @Override
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        dq4 dq4Var = this.c;
-        int i = dq4Var.J;
-        if (!dq4Var.n) {
-            nm.r(dq4Var.r);
+    public final void c() {
+        synchronized (this.c) {
+            if (this.g == null) {
+                return;
+            }
+            ThreadPoolExecutor threadPoolExecutor = this.e;
+            if (threadPoolExecutor == null) {
+                ThreadPoolExecutor threadPoolExecutor2 = new ThreadPoolExecutor(0, 1, 15L, TimeUnit.SECONDS, new LinkedBlockingDeque(), new yr2("emojiCompat", (byte) 0));
+                threadPoolExecutor2.allowCoreThreadTimeOut(true);
+                this.f = threadPoolExecutor2;
+                this.e = threadPoolExecutor2;
+                threadPoolExecutor = threadPoolExecutor2;
+            }
+            threadPoolExecutor.execute(new lj4(this, (byte) 11));
         }
-        if (!dq4Var.f && (Math.abs(f) >= i || Math.abs(f2) >= i)) {
-            this.a = (float) dq4Var.c.m.i;
-            this.b = (float) dq4Var.d.m.i;
-            dq4Var.f = true;
-        }
-        if (dq4Var.f && !dq4Var.n) {
-            dq4Var.c.m.i = (motionEvent2.getRawX() + this.a) - motionEvent.getRawX();
-            dq4Var.d.m.i = (motionEvent2.getRawY() + this.b) - motionEvent.getRawY();
-            dq4Var.c.h();
-            dq4Var.d.h();
-        }
-        return dq4Var.f;
     }
 
-    @Override
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        dq4 dq4Var = this.c;
-        if (!dq4Var.n && !dq4Var.s) {
-            dq4Var.c(true);
-            return true;
+    public final mq4 d() {
+        try {
+            Context context = this.a;
+            Object[] objArr = {this.b};
+            ArrayList arrayList = new ArrayList(1);
+            Object obj = objArr[0];
+            Objects.requireNonNull(obj);
+            arrayList.add(obj);
+            lq4 a = zp4.a(context, DesugarCollections.unmodifiableList(arrayList));
+            boolean z = a.c;
+            if (!z) {
+                mq4[] mq4VarArr = (mq4[]) a.b.get(0);
+                if (mq4VarArr != null && mq4VarArr.length != 0) {
+                    return mq4VarArr[0];
+                }
+                tk4.h("fetchFonts failed (empty result)");
+                return null;
+            }
+            tk4.h(of4.q(z ? 1 : 0, "fetchFonts failed (", ")"));
+            return null;
+        } catch (PackageManager.NameNotFoundException e) {
+            v8f.h("provider not found", e);
+            return null;
         }
-        return false;
     }
 }

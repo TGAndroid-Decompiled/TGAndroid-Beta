@@ -1,80 +1,56 @@
 package defpackage;
+public final class ua0 extends sz2 {
+    public final long a;
+    public final long b;
+    public final String c;
+    public final String d;
 
-import java.util.Collections;
-import java.util.List;
-public final class ua0 implements wy {
-    public byte a;
-    public long b;
-    public Object c;
-    public Object d;
-    public Object e;
-    public Object f;
-    public Object g;
-
-    public final va0 a() {
-        String str;
-        xa0 xa0Var;
-        hb0 hb0Var;
-        if (this.a == 1 && (str = (String) this.c) != null && (xa0Var = (xa0) this.d) != null && (hb0Var = (hb0) this.e) != null) {
-            return new va0(this.b, str, xa0Var, hb0Var, (ib0) this.f, (mb0) this.g);
-        }
-        StringBuilder sb = new StringBuilder();
-        if ((this.a & 1) == 0) {
-            sb.append(" timestamp");
-        }
-        if (((String) this.c) == null) {
-            sb.append(" type");
-        }
-        if (((xa0) this.d) == null) {
-            sb.append(" app");
-        }
-        if (((hb0) this.e) == null) {
-            sb.append(" device");
-        }
-        rfe.b(eu2.o("Missing required properties:", sb));
-        return null;
+    public ua0(String str, String str2, long j, long j2) {
+        this.a = j;
+        this.b = j2;
+        this.c = str;
+        this.d = str2;
     }
 
-    @Override
-    public final int b(i50 i50Var) {
-        if (this.a == 2) {
-            long j = this.b / 1000;
-            i50Var.a = lbf.b0(Math.min(((fa4) this.f).k(), j), j);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return this.a;
+        if (obj instanceof sz2) {
+            ua0 ua0Var = (ua0) ((sz2) obj);
+            if (this.a == ua0Var.a && this.b == ua0Var.b && this.c.equals(ua0Var.c)) {
+                String str = ua0Var.d;
+                String str2 = this.d;
+                if (str2 != null ? str2.equals(str) : str == null) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
-    @Override
-    public final jv5 e() {
-        wq wqVar = new wq(4);
-        d57 d57Var = (d57) this.e;
-        String str = (String) d57Var.c;
-        if (str != null) {
-            wqVar.x(1, str);
+    public final int hashCode() {
+        int hashCode;
+        long j = this.a;
+        long j2 = this.b;
+        int hashCode2 = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode()) * 1000003;
+        String str = this.d;
+        if (str == null) {
+            hashCode = 0;
+        } else {
+            hashCode = str.hashCode();
         }
-        String str2 = (String) d57Var.d;
-        if (str2 != null) {
-            wqVar.x(2, str2);
-        }
-        return wqVar.d(true);
+        return hashCode2 ^ hashCode;
     }
 
-    @Override
-    public final void release() {
-        ((fa4) this.f).h1();
-        this.a = (byte) 0;
-    }
-
-    @Override
-    public final void start() {
-        fa4 fa4Var = (fa4) this.f;
-        ri0 d = ((bf3) this.g).d(((ky3) this.d).a);
-        fa4Var.B1();
-        List singletonList = Collections.singletonList(d);
-        fa4Var.B1();
-        fa4Var.B1();
-        fa4Var.p1(-1, -9223372036854775807L, singletonList, true);
-        fa4Var.a();
-        this.a = (byte) 1;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("BinaryImage{baseAddress=");
+        sb.append(this.a);
+        sb.append(", size=");
+        sb.append(this.b);
+        sb.append(", name=");
+        sb.append(this.c);
+        sb.append(", uuid=");
+        return c50.k(sb, this.d, "}");
     }
 }

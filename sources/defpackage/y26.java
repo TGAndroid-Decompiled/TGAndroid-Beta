@@ -1,4 +1,29 @@
 package defpackage;
-public interface y26 {
-    void a(g8c g8cVar, boolean z, boolean z2, boolean z3);
+
+import org.telegram.ui.LanguageSelectActivity;
+public final class y26 implements Runnable {
+    public final byte a;
+    public final LanguageSelectActivity b;
+
+    public y26(LanguageSelectActivity languageSelectActivity, byte b) {
+        this.a = b;
+        this.b = languageSelectActivity;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        LanguageSelectActivity languageSelectActivity = this.b;
+        switch (b) {
+            case 0:
+                languageSelectActivity.n0();
+                return;
+            case 1:
+                languageSelectActivity.a.f();
+                return;
+            default:
+                languageSelectActivity.j0();
+                return;
+        }
+    }
 }

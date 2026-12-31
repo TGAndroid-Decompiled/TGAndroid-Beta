@@ -1,17 +1,25 @@
 package defpackage;
-public final class k3h implements s08 {
-    public static final k3h a = new Object();
 
-    static {
-        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
+import java.util.LinkedHashMap;
+public final class k3h {
+    public static x2h a(Object obj, Object obj2) {
+        x2h x2hVar = (x2h) obj;
+        x2h x2hVar2 = (x2h) obj2;
+        if (!x2hVar2.isEmpty()) {
+            if (!x2hVar.a) {
+                if (x2hVar.isEmpty()) {
+                    x2hVar = new x2h();
+                } else {
+                    ?? linkedHashMap = new LinkedHashMap(x2hVar);
+                    linkedHashMap.a = true;
+                    x2hVar = linkedHashMap;
+                }
+            }
+            x2hVar.b();
+            if (!x2hVar2.isEmpty()) {
+                x2hVar.putAll(x2hVar2);
+            }
         }
-        throw new ClassCastException();
+        return x2hVar;
     }
 }

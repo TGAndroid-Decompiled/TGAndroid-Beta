@@ -1,10 +1,17 @@
 package defpackage;
+public final class li9 implements yjf {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-import java.io.Serializable;
-public final class li9 implements Serializable {
-    public long a;
+    public li9(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+    }
 
-    public final String toString() {
-        return String.valueOf(this.a);
+    @Override
+    public final void a(java.lang.Object r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.li9.a(java.lang.Object):void");
     }
 }

@@ -1,24 +1,36 @@
 package defpackage;
 
-import android.graphics.PointF;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class abg extends c4 {
-    public static final Parcelable.Creator<abg> CREATOR = new img((byte) 4);
-    public final PointF[] a;
-    public final int b;
+import android.view.animation.Interpolator;
+public abstract class abg {
+    public final int a;
+    public float b;
+    public final Interpolator c;
+    public final short d;
 
-    public abg(PointF[] pointFArr, int i) {
-        this.a = pointFArr;
-        this.b = i;
+    public abg(int i, Interpolator interpolator, long j) {
+        this.a = i;
+        this.c = interpolator;
+        this.d = (int) j;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.o(parcel, 2, this.a, i);
-        n0i.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        n0i.s(parcel, r);
+    public long a() {
+        return this.d;
+    }
+
+    public float b() {
+        float f = this.b;
+        Interpolator interpolator = this.c;
+        if (interpolator != null) {
+            return interpolator.getInterpolation(f);
+        }
+        return f;
+    }
+
+    public int c() {
+        return this.a;
+    }
+
+    public void d(float f) {
+        this.b = f;
     }
 }

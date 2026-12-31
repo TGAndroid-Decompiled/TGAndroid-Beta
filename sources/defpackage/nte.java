@@ -1,31 +1,45 @@
 package defpackage;
-public enum nte extends wue {
-    public nte() {
-        super("Rcdata", 2);
+
+import android.animation.ValueAnimator;
+public final class nte implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final ote b;
+
+    public nte(ote oteVar, byte b) {
+        this.a = b;
+        this.b = oteVar;
     }
 
     @Override
-    public final void c(gse gseVar, yl1 yl1Var) {
-        char i = yl1Var.i();
-        if (i != 0) {
-            if (i != '&') {
-                if (i != '<') {
-                    if (i != 65535) {
-                        gseVar.h(yl1Var.g('&', '<', 0));
-                        return;
-                    } else {
-                        gseVar.g(new yre());
-                        return;
-                    }
-                }
-                gseVar.a(wue.s);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ote oteVar = this.b;
+        switch (b) {
+            case 0:
+                oteVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                oteVar.invalidate();
                 return;
-            }
-            gseVar.a(wue.d);
-            return;
+            case 1:
+                oteVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                oteVar.invalidate();
+                return;
+            case 2:
+                oteVar.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                oteVar.invalidate();
+                return;
+            case 3:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                oteVar.s = floatValue;
+                oteVar.x = (int) ((oteVar.h * floatValue) + 0.0f);
+                oteVar.invalidate();
+                return;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                oteVar.w = floatValue2;
+                int i = oteVar.r;
+                oteVar.y = i + ((int) Math.ceil((oteVar.n - i) * floatValue2));
+                oteVar.invalidate();
+                return;
         }
-        gseVar.m(this);
-        yl1Var.a();
-        gseVar.f((char) 65533);
     }
 }

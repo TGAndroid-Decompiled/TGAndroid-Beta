@@ -1,32 +1,85 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class wh6 {
-    public final long a;
-    public final float b;
-    public final long c;
+import sun.misc.Unsafe;
+public class wh6 {
+    public static final long a = jy.a.objectFieldOffset(wh6.class.getDeclaredField("_cur$volatile"));
+    private volatile Object _cur$volatile = new yh6(8, false);
 
-    public wh6(vh6 vh6Var) {
-        this.a = vh6Var.a;
-        this.b = vh6Var.b;
-        this.c = vh6Var.c;
+    public final boolean a(Runnable runnable) {
+        wh6 wh6Var;
+        while (true) {
+            Unsafe unsafe = jy.a;
+            long j = a;
+            yh6 yh6Var = (yh6) unsafe.getObjectVolatile(this, j);
+            int a2 = yh6Var.a(runnable);
+            if (a2 == 0) {
+                return true;
+            }
+            if (a2 != 1) {
+                if (a2 != 2) {
+                    wh6Var = this;
+                } else {
+                    return false;
+                }
+            } else {
+                yh6 c = yh6Var.c();
+                while (true) {
+                    Unsafe unsafe2 = jy.a;
+                    wh6Var = this;
+                    if (!unsafe2.compareAndSwapObject(wh6Var, a, yh6Var, c) && unsafe2.getObjectVolatile(wh6Var, j) == yh6Var) {
+                        this = wh6Var;
+                    }
+                }
+            }
+            this = wh6Var;
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void b() {
+        wh6 wh6Var;
+        while (true) {
+            Unsafe unsafe = jy.a;
+            long j = a;
+            yh6 yh6Var = (yh6) unsafe.getObjectVolatile(this, j);
+            if (yh6Var.b()) {
+                return;
+            }
+            yh6 c = yh6Var.c();
+            while (true) {
+                wh6Var = this;
+                if (!jy.a.compareAndSwapObject(wh6Var, a, yh6Var, c) && jy.a.getObjectVolatile(wh6Var, j) == yh6Var) {
+                    this = wh6Var;
+                }
+            }
+            this = wh6Var;
         }
-        if (!(obj instanceof wh6)) {
-            return false;
-        }
-        wh6 wh6Var = (wh6) obj;
-        if (this.a == wh6Var.a && this.b == wh6Var.b && this.c == wh6Var.c) {
-            return true;
-        }
-        return false;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Float.valueOf(this.b), Long.valueOf(this.c));
+    public final int c() {
+        yh6 yh6Var = (yh6) jy.a.getObjectVolatile(this, a);
+        yh6Var.getClass();
+        long longVolatile = jy.a.getLongVolatile(yh6Var, yh6.g);
+        return (((int) ((longVolatile & 1152921503533105152L) >> 30)) - ((int) (1073741823 & longVolatile))) & 1073741823;
+    }
+
+    public final Object d() {
+        wh6 wh6Var;
+        while (true) {
+            Unsafe unsafe = jy.a;
+            long j = a;
+            yh6 yh6Var = (yh6) unsafe.getObjectVolatile(this, j);
+            Object d = yh6Var.d();
+            if (d != yh6.e) {
+                return d;
+            }
+            yh6 c = yh6Var.c();
+            while (true) {
+                wh6Var = this;
+                if (!jy.a.compareAndSwapObject(wh6Var, a, yh6Var, c) && jy.a.getObjectVolatile(wh6Var, j) == yh6Var) {
+                    this = wh6Var;
+                }
+            }
+            this = wh6Var;
+        }
     }
 }

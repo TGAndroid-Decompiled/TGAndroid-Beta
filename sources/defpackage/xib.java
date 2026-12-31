@@ -1,40 +1,43 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class xib extends FrameLayout {
-    public final mdc a;
-    public final cl6 b;
+import android.view.Surface;
+public final class xib {
+    public final Surface a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final boolean e;
 
-    public xib(Context context, cl6 cl6Var, mdc mdcVar) {
-        super(context);
-        this.a = mdcVar;
-        this.b = cl6Var;
-        addView(cl6Var);
+    public xib(Surface surface, int i, int i2, int i3, boolean z) {
+        boolean z2;
+        if (i3 != 0 && i3 != 90 && i3 != 180 && i3 != 270) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        a7i.e("orientationDegrees must be 0, 90, 180, or 270", z2);
+        this.a = surface;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = z;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        cl6 cl6Var = this.b;
-        cl6Var.measure(i, i2);
-        int measuredWidth = (cl6Var.getMeasuredWidth() - cl6Var.getPaddingLeft()) - cl6Var.getPaddingRight();
-        int measuredHeight = (cl6Var.getMeasuredHeight() - cl6Var.getPaddingTop()) - cl6Var.getPaddingBottom();
-        float f = measuredWidth;
-        float f2 = f / 2.0f;
-        cl6Var.setPivotX(cl6Var.getPaddingLeft() + f2);
-        float f3 = measuredHeight;
-        float f4 = f3 / 2.0f;
-        cl6Var.setPivotY(cl6Var.getPaddingTop() + f4);
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        float f5 = size;
-        float f6 = size2;
-        float min = Math.min(f5 / f, f6 / f3);
-        cl6Var.setTranslationX((f5 / 2.0f) - (f2 + cl6Var.getPaddingLeft()));
-        cl6Var.setTranslationY((f6 / 2.0f) - (f4 + cl6Var.getPaddingTop()));
-        cl6Var.setScaleX(min);
-        cl6Var.setScaleY(min);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof xib) {
+                xib xibVar = (xib) obj;
+                if (this.b == xibVar.b && this.c == xibVar.c && this.d == xibVar.d && this.e == xibVar.e && this.a.equals(xibVar.a)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return (((((((this.a.hashCode() * 31) + this.b) * 31) + this.c) * 31) + this.d) * 31) + (this.e ? 1 : 0);
     }
 }

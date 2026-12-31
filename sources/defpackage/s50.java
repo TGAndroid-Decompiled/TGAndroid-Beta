@@ -1,51 +1,26 @@
 package defpackage;
+public interface s50 {
+    void A0(ojh ojhVar);
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
-public final class s50 extends d4 {
-    public int f;
-    public byte h;
-    public long n;
+    void E();
 
-    @Override
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        writableByteChannel.write(e());
-        ByteBuffer allocate = ByteBuffer.allocate(28);
-        allocate.position(6);
-        fth.d(1, allocate);
-        fth.d(0, allocate);
-        fth.d(0, allocate);
-        allocate.putInt(0);
-        fth.d(this.f, allocate);
-        fth.d(this.h, allocate);
-        fth.d(0, allocate);
-        fth.d(0, allocate);
-        boolean equals = this.e.equals("mlpa");
-        long j = this.n;
-        if (equals) {
-            allocate.putInt((int) j);
-        } else {
-            allocate.putInt((int) (j << 16));
-        }
-        writableByteChannel.write((ByteBuffer) allocate.rewind());
-        d(writableByteChannel);
-    }
+    void H0();
 
-    @Override
-    public final long getSize() {
-        int i;
-        long b = b();
-        long j = 28 + b;
-        if (b + 36 >= 4294967296L) {
-            i = 16;
-        } else {
-            i = 8;
-        }
-        return j + i;
-    }
+    void I();
 
-    @Override
-    public final String toString() {
-        return "AudioSampleEntry{bytesPerSample=0, bytesPerFrame=0, bytesPerPacket=0, samplesPerPacket=0, packetSize=0, compressionId=0, soundVersion=0, sampleRate=" + this.n + ", sampleSize=" + ((int) this.h) + ", channelCount=" + this.f + ", boxes=" + this.b + '}';
-    }
+    void V0(Exception exc);
+
+    void V1();
+
+    void d(int i);
+
+    void f2(long j, int i, long j2);
+
+    void h(boolean z);
+
+    void j(long j);
+
+    void l1();
+
+    void z1(ojh ojhVar);
 }

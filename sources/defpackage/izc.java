@@ -1,25 +1,23 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class izc extends rvc {
-    public ArrayList<wkc> peers;
+public final class izc extends gzc {
+    public String token;
 
     @Override
     public final String getName() {
-        return "updatePeerLocated";
+        return "statsGraphAsync";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peers = Vector.deserialize(inputSerializedData, new wxc((byte) 2), z);
+        this.token = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1263546448);
-        Vector.serialize(outputSerializedData, this.peers);
+        outputSerializedData.writeInt32(1244130093);
+        outputSerializedData.writeString(this.token);
     }
 }

@@ -4,58 +4,27 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 public final class cee extends TLMethod {
-    public int date;
-    public int flags;
-    public int pts;
-    public int pts_limit;
-    public int pts_total_limit;
-    public int qts;
-    public int qts_limit;
+    public byte[] g_a;
+    public int random_id;
+    public w7c user_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        zkd zkdVar;
-        switch (i) {
-            case -1215313344:
-                zkdVar = new zkd();
-                break;
-            case 130363219:
-                zkdVar = new zkd();
-                break;
-            case 1258196845:
-                zkdVar = new zkd();
-                break;
-            case 1567990072:
-                zkdVar = new zkd();
-                break;
-            default:
-                zkdVar = null;
-                break;
-        }
-        return (zkd) TLObject.TLdeserialize("updates.Difference", zkdVar, inputSerializedData, i, z);
+        return TLRPC.EncryptedChat.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "updates.getDifference";
+        return "messages.requestEncryption";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(432207715);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeInt32(this.pts);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt32(this.pts_limit);
-        }
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.pts_total_limit);
-        }
-        outputSerializedData.writeInt32(this.date);
-        outputSerializedData.writeInt32(this.qts);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeInt32(this.qts_limit);
-        }
+        outputSerializedData.writeInt32(-162681021);
+        this.user_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.random_id);
+        outputSerializedData.writeByteArray(this.g_a);
     }
 }

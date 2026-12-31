@@ -1,31 +1,78 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
 import java.util.ArrayList;
-public final class xq8 implements vw4 {
-    public final byte a = 1;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class xq8 extends rb9 {
+    public final Paint i3;
+    private Path j3;
+    public final zq8 k3;
 
-    public xq8() {
+    public xq8(zq8 zq8Var, Context context) {
+        super(context, null);
+        this.k3 = zq8Var;
+        Paint paint = new Paint(1);
+        this.i3 = paint;
+        paint.setColor(ave.v0(null, ave.b5, false));
+        this.j3 = new Path();
     }
 
     @Override
-    public final Object invoke() {
-        oia[] oiaVarArr;
-        switch (this.a) {
-            case 0:
-                ArrayList arrayList = new ArrayList(0);
-                if (arrayList.isEmpty()) {
-                    arrayList = null;
-                }
-                if (arrayList == null || (oiaVarArr = (oia[]) arrayList.toArray(new oia[0])) == null) {
-                    return jig.a;
-                }
-                return oiaVarArr;
-            default:
-                fnb fnbVar = fnb.a;
-                return new td6(jy8.a);
-        }
+    public final void dispatchDraw(Canvas canvas) {
+        this.j3.rewind();
+        RectF rectF = pm.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        this.j3.addRoundRect(rectF, pm.M(16.0f), pm.M(16.0f), Path.Direction.CW);
+        int v0 = ave.v0(null, ave.b5, false);
+        Paint paint = this.i3;
+        paint.setColor(v0);
+        canvas.drawPath(this.j3, paint);
+        canvas.save();
+        canvas.clipPath(this.j3);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
-    public xq8(yq8 yq8Var) {
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.k3.n.u0 >= 1.0f) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (this.k3.n.u0 >= 1.0f) {
+            return false;
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        PremiumPreviewFragment premiumPreviewFragment = this.k3.n;
+        int i5 = 0;
+        int i6 = 0;
+        while (true) {
+            ArrayList arrayList = premiumPreviewFragment.d;
+            if (i5 < arrayList.size()) {
+                premiumPreviewFragment.Q.a((br8) arrayList.get(i5), false);
+                premiumPreviewFragment.Q.measure(View.MeasureSpec.makeMeasureSpec(i, 1073741824), View.MeasureSpec.makeMeasureSpec(i2, Integer.MIN_VALUE));
+                ((br8) arrayList.get(i5)).h = i6;
+                i6 += premiumPreviewFragment.Q.getMeasuredHeight();
+                i5++;
+            } else {
+                premiumPreviewFragment.S = i6;
+                return;
+            }
+        }
     }
 }

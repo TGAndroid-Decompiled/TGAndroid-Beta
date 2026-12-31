@@ -1,68 +1,27 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.IdentityHashMap;
-import org.telegram.tgnet.tl.TL_iv;
-public final class av9 {
-    public final xu9 a;
-    public final ArrayList b;
-    public final int c;
-    public final int d;
-    public final bv9 e;
-    public int f;
-    public int g;
-    public bv9 h;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+public final class av9 extends cn0 {
+    public final RectF m0;
 
-    public av9(xu9 xu9Var, ArrayList arrayList, int i, int i2, bv9 bv9Var, int i3, int i4, bv9 bv9Var2) {
-        this.a = xu9Var;
-        this.b = arrayList;
-        this.c = i;
-        this.d = i2;
-        this.e = bv9Var;
-        this.f = i3;
-        this.g = i4;
-        this.h = bv9Var2;
+    public av9(bv9 bv9Var) {
+        super(bv9Var, bv9Var, bv9Var);
+        this.m0 = new RectF();
     }
 
-    public final TL_iv.RichText a(int i) {
-        int i2;
-        int i3;
-        if (i == this.c) {
-            i2 = this.d;
-        } else {
-            i2 = 0;
+    @Override
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        Rect rect = this.V.m;
+        if (!rect.isEmpty() && this.c != 0) {
+            RectF rectF = this.m0;
+            rectF.set(rect);
+            canvas.save();
+            canvas.clipPath(m());
+            g49.c(canvas, rectF, 0.0f, this.c / 255.0f);
+            canvas.restore();
         }
-        if (i == this.f) {
-            i3 = this.g;
-        } else {
-            i3 = Integer.MAX_VALUE;
-        }
-        if (i2 == 0 && i3 == Integer.MAX_VALUE) {
-            return (TL_iv.RichText) this.b.get(i);
-        }
-        return b(i).b(i2, i3);
-    }
-
-    public final bv9 b(int i) {
-        if (i == this.c) {
-            return this.e;
-        }
-        int i2 = this.f;
-        ArrayList arrayList = this.b;
-        xu9 xu9Var = this.a;
-        if (i == i2) {
-            bv9 bv9Var = this.h;
-            if (bv9Var == null) {
-                TL_iv.RichText richText = (TL_iv.RichText) arrayList.get(i);
-                IdentityHashMap identityHashMap = new IdentityHashMap();
-                bv9 bv9Var2 = new bv9(richText, identityHashMap, xu9Var.o(richText, 0, identityHashMap).length(), 0);
-                this.h = bv9Var2;
-                return bv9Var2;
-            }
-            return bv9Var;
-        }
-        TL_iv.RichText richText2 = (TL_iv.RichText) arrayList.get(i);
-        IdentityHashMap identityHashMap2 = new IdentityHashMap();
-        return new bv9(richText2, identityHashMap2, xu9Var.o(richText2, 0, identityHashMap2).length(), 0);
     }
 }

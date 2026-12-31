@@ -1,27 +1,15 @@
 package defpackage;
-public final class i87 implements Runnable {
+public final class i87 implements yjf {
     public final byte a;
-    public final q87 b;
+    public final Object b;
 
-    public i87(q87 q87Var, byte b) {
+    public i87(Object obj, byte b) {
         this.a = b;
-        this.b = q87Var;
+        this.b = obj;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        q87 q87Var = this.b;
-        switch (b) {
-            case 0:
-                q87Var.e();
-                return;
-            case 1:
-                q87.k(q87Var.q, true, true);
-                return;
-            default:
-                q87Var.e();
-                return;
-        }
+    public final void a(java.lang.Object r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i87.a(java.lang.Object):void");
     }
 }

@@ -1,104 +1,87 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewTreeObserver;
-import android.widget.PopupWindow;
-import java.lang.reflect.Field;
-public final class y04 extends PopupWindow {
-    public static Field f;
-    public static final e8 g = new Object();
-    public ViewTreeObserver.OnScrollChangedListener a;
-    public ViewTreeObserver b;
-    public final x04 c;
-    public boolean d;
-    public final int e;
+import android.text.InputFilter;
+import android.text.method.PasswordTransformationMethod;
+import android.text.method.TransformationMethod;
+import android.util.SparseArray;
+import android.widget.TextView;
+public final class y04 extends xvh {
+    public final TextView a;
+    public final tz3 b;
+    public boolean c = true;
 
-    public y04(x04 x04Var) {
-        super(x04Var);
-        float f2;
-        if (nm.S1()) {
-            f2 = 40.0f;
-        } else {
-            f2 = 32.0f;
-        }
-        this.e = nm.M(f2);
-        this.c = x04Var;
-        setOutsideTouchable(true);
-        setClippingEnabled(true);
-        setInputMethodMode(2);
-        setSoftInputMode(0);
-        x04Var.setFocusableInTouchMode(true);
-        x04Var.setOnKeyListener(new x6(this, (byte) 3));
+    public y04(TextView textView) {
+        this.a = textView;
+        this.b = new tz3(textView);
     }
 
-    public final void a(View view) {
-        ViewTreeObserver viewTreeObserver;
-        if (this.a != null) {
-            if (view.getWindowToken() != null) {
-                viewTreeObserver = view.getViewTreeObserver();
+    @Override
+    public final InputFilter[] a(InputFilter[] inputFilterArr) {
+        if (!this.c) {
+            SparseArray sparseArray = new SparseArray(1);
+            for (int i = 0; i < inputFilterArr.length; i++) {
+                InputFilter inputFilter = inputFilterArr[i];
+                if (inputFilter instanceof tz3) {
+                    sparseArray.put(i, inputFilter);
+                }
+            }
+            if (sparseArray.size() == 0) {
+                return inputFilterArr;
+            }
+            int length = inputFilterArr.length;
+            InputFilter[] inputFilterArr2 = new InputFilter[inputFilterArr.length - sparseArray.size()];
+            int i2 = 0;
+            for (int i3 = 0; i3 < length; i3++) {
+                if (sparseArray.indexOfKey(i3) < 0) {
+                    inputFilterArr2[i2] = inputFilterArr[i3];
+                    i2++;
+                }
+            }
+            return inputFilterArr2;
+        }
+        int length2 = inputFilterArr.length;
+        int i4 = 0;
+        while (true) {
+            tz3 tz3Var = this.b;
+            if (i4 < length2) {
+                if (inputFilterArr[i4] == tz3Var) {
+                    return inputFilterArr;
+                }
+                i4++;
             } else {
-                viewTreeObserver = null;
-            }
-            ViewTreeObserver viewTreeObserver2 = this.b;
-            if (viewTreeObserver != viewTreeObserver2) {
-                if (viewTreeObserver2 != null && viewTreeObserver2.isAlive()) {
-                    this.b.removeOnScrollChangedListener(this.a);
-                }
-                this.b = viewTreeObserver;
-                if (viewTreeObserver != null) {
-                    viewTreeObserver.addOnScrollChangedListener(this.a);
-                }
+                InputFilter[] inputFilterArr3 = new InputFilter[inputFilterArr.length + 1];
+                System.arraycopy(inputFilterArr, 0, inputFilterArr3, 0, length2);
+                inputFilterArr3[length2] = tz3Var;
+                return inputFilterArr3;
             }
         }
     }
 
     @Override
-    public final void dismiss() {
-        ViewTreeObserver viewTreeObserver;
-        setFocusable(false);
-        try {
-            super.dismiss();
-        } catch (Exception unused) {
+    public final void b(boolean z) {
+        if (z) {
+            d();
         }
-        if (this.a != null && (viewTreeObserver = this.b) != null) {
-            if (viewTreeObserver.isAlive()) {
-                this.b.removeOnScrollChangedListener(this.a);
+    }
+
+    @Override
+    public final void c(boolean z) {
+        this.c = z;
+        d();
+        TextView textView = this.a;
+        textView.setFilters(a(textView.getFilters()));
+    }
+
+    public final void d() {
+        TextView textView = this.a;
+        TransformationMethod transformationMethod = textView.getTransformationMethod();
+        if (this.c) {
+            if (!(transformationMethod instanceof f14) && !(transformationMethod instanceof PasswordTransformationMethod)) {
+                transformationMethod = new f14(transformationMethod);
             }
-            this.b = null;
+        } else if (transformationMethod instanceof f14) {
+            transformationMethod = ((f14) transformationMethod).a;
         }
-    }
-
-    @Override
-    public final void showAsDropDown(View view, int i, int i2) {
-        try {
-            super.showAsDropDown(view, i, i2);
-            a(view);
-        } catch (Exception e) {
-            ug4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void showAtLocation(View view, int i, int i2, int i3) {
-        ViewTreeObserver viewTreeObserver;
-        super.showAtLocation(view, i, i2, i3);
-        if (this.a != null && (viewTreeObserver = this.b) != null) {
-            if (viewTreeObserver.isAlive()) {
-                this.b.removeOnScrollChangedListener(this.a);
-            }
-            this.b = null;
-        }
-    }
-
-    @Override
-    public final void update(View view, int i, int i2, int i3, int i4) {
-        super.update(view, i, i2, i3, i4);
-        a(view);
-    }
-
-    @Override
-    public final void update(View view, int i, int i2) {
-        super.update(view, i, i2);
-        a(view);
+        textView.setTransformationMethod(transformationMethod);
     }
 }

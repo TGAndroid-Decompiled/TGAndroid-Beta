@@ -1,78 +1,56 @@
 package defpackage;
 
-import android.webkit.ValueCallback;
-import android.webkit.WebView;
-import java.io.File;
+import android.content.Context;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.InsetDrawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.ui.web.a;
-public final class yyf implements ValueCallback {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class yyf extends mrf {
+    public final ArrayList a;
+    public final Context b;
+    public final wue c;
+    public final Rect d;
+    public final int e;
+    public final ep7[] f;
 
-    public yyf(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+    public yyf(ArrayList arrayList, Context context, wue wueVar, Rect rect, int i, ep7[] ep7VarArr) {
+        this.a = arrayList;
+        this.b = context;
+        this.c = wueVar;
+        this.d = rect;
+        this.e = i;
+        this.f = ep7VarArr;
     }
 
     @Override
-    public final void onReceiveValue(Object obj) {
-        switch (this.a) {
-            case 0:
-                fzf fzfVar = (fzf) this.b;
-                dx0 dx0Var = (dx0) this.c;
-                File file = (File) this.d;
-                String str = (String) obj;
-                dx0Var.saveWebArchive(file.getAbsolutePath(), false, new yyf(fzfVar, dx0Var, file, (a) this.e, (byte) 1));
-                return;
-            case 1:
-                fzf fzfVar2 = (fzf) this.b;
-                File file2 = (File) this.d;
-                a aVar = (a) this.e;
-                String str2 = (String) obj;
-                ((dx0) this.c).evaluateJavascript(nm.z2(null, 2131624130).replace("$OPEN$", "false"), new Object());
-                try {
-                    zia ziaVar = new zia(file2);
-                    fzfVar2.b = ziaVar;
-                    if (!((ArrayList) ziaVar.c).isEmpty()) {
-                        aVar.a(((gq6) ((ArrayList) fzfVar2.b.c).get(0)).a());
-                        return;
-                    }
-                } catch (Exception e) {
-                    ug4.g(e, true);
-                }
-                aVar.a(null);
-                return;
-            default:
-                d0g d0gVar = (d0g) this.b;
-                WebView webView = (WebView) this.d;
-                g26 g26Var = (g26) this.e;
-                String str3 = (String) obj;
-                nm.r((def) this.c);
-                synchronized (d0gVar.a) {
-                    if (!d0gVar.u && d0gVar.o == webView && d0gVar.p == g26Var && !d0gVar.r) {
-                        if (!"true".equals(str3)) {
-                            ug4.d("WEB proxy: Base64 bridge installation failed; transport stopped");
-                            d0gVar.q();
-                            return;
-                        } else if (!d0gVar.j(webView)) {
-                            d0gVar.h();
-                            return;
-                        } else {
-                            d0gVar.s = false;
-                            d0gVar.r = true;
-                            ug4.b("WEB proxy: Base64 bridge ready");
-                            d0gVar.n(16, 0, new byte[]{1});
-                            return;
-                        }
-                    }
-                    return;
-                }
-        }
+    public final void b(View view, int i, int i2) {
+        FrameLayout frameLayout = (FrameLayout) view;
+        frameLayout.removeAllViews();
+        ep7[] ep7VarArr = this.f;
+        frameLayout.addView(wzf.r0(this.b, this.e, (TL_wallet.walletTransaction) this.a.get(i), null, null, null, null, this.c, ep7VarArr, true), g2i.c(-2.0f, -1));
+    }
+
+    @Override
+    public final View d(int i) {
+        FrameLayout frameLayout = new FrameLayout(this.b);
+        int M = pm.M(20.0f);
+        int i2 = ave.X5;
+        wue wueVar = this.c;
+        ShapeDrawable a0 = ave.a0(M, 0, ave.u0(i2, wueVar));
+        Rect rect = this.d;
+        InsetDrawable insetDrawable = new InsetDrawable((Drawable) a0, rect.left, 0, rect.right, 0);
+        xve M2 = bwe.M(i2);
+        frameLayout.setBackground(insetDrawable);
+        bwe.j(frameLayout, insetDrawable, M2, null, wueVar);
+        return frameLayout;
+    }
+
+    @Override
+    public final int e() {
+        return this.a.size();
     }
 }

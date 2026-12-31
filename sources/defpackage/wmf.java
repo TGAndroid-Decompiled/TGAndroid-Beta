@@ -1,28 +1,27 @@
 package defpackage;
 
-import android.media.AudioManager;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoipAudioManager;
-public final class wmf implements Runnable {
-    public final byte a;
-    public final AudioManager b;
+import android.hardware.display.DisplayManager;
+import android.view.Choreographer;
+public abstract class wmf implements DisplayManager.DisplayListener {
+    public final Choreographer a;
+    public final DisplayManager b;
+    public volatile long c = -9223372036854775807L;
+    public volatile long d = -9223372036854775807L;
 
-    public wmf(AudioManager audioManager, byte b) {
-        this.a = b;
-        this.b = audioManager;
+    public wmf(Choreographer choreographer, DisplayManager displayManager) {
+        this.a = choreographer;
+        this.b = displayManager;
+    }
+
+    public abstract void a();
+
+    public abstract void b();
+
+    @Override
+    public final void onDisplayAdded(int i) {
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        AudioManager audioManager = this.b;
-        switch (b) {
-            case 0:
-                VoIPService.lambda$onDestroy$95(audioManager);
-                return;
-            default:
-                VoipAudioManager.a(audioManager);
-                return;
-        }
+    public final void onDisplayRemoved(int i) {
     }
 }

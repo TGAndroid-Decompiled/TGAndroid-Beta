@@ -1,23 +1,14 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import java.util.List;
-public final class swf extends BitmapDrawable {
-    public final List a;
-
-    public swf(Bitmap bitmap, List list) {
-        super(bitmap);
-        this.a = list;
-    }
-
-    public static BitmapDrawable a(Bitmap bitmap, List list) {
-        if (bitmap == null) {
-            return null;
-        }
-        if (list != null && !list.isEmpty()) {
-            return new swf(bitmap, list);
-        }
-        return new BitmapDrawable(bitmap);
-    }
+import java.util.ArrayList;
+public final class swf {
+    public final ArrayList a = new ArrayList();
+    public long b;
+    public float c;
+    public float d;
+    public String e;
+    public String f;
+    public int g;
+    public boolean h;
+    public String i;
 }

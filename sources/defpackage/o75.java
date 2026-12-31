@@ -1,8 +1,11 @@
 package defpackage;
-public final class o75 {
-    public final web a;
 
-    public o75(web webVar) {
-        this.a = webVar;
-    }
+import java.util.ArrayList;
+public final class o75 {
+    public String a;
+    public long b;
+    public byte[] c;
+    public int d;
+    public boolean e;
+    public ArrayList f;
 }

@@ -1,11 +1,9 @@
 package defpackage;
+public final class xt5 implements w19, a6a {
+    public final Object a;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class xt5 {
-    public TLRPC.Document a;
-    public String b;
-    public ArrayList c;
-    public ArrayList d;
-    public boolean e;
+    @Override
+    public final Object mo4get() {
+        return this.a;
+    }
 }

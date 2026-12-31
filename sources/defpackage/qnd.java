@@ -1,46 +1,49 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class qnd extends TLMethod {
-    private int flags;
-    public g8c parent_peer;
-    public sbc user_id;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (504403720 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (g6d) TLObject.TLdeserialize("account.paidMessagesRevenue", tLObject, inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class qnd extends pnd {
+    public boolean inexact;
+    public ArrayList<fyb> topics;
 
     @Override
     public final String getName() {
-        return "account.getPaidMessagesRevenue";
+        return "messages.channelMessages";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.inexact = TLObject.hasFlag(readInt32, 2);
+        this.pts = inputSerializedData.readInt32(z);
+        this.count = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.offset_id_offset = inputSerializedData.readInt32(z);
+        }
+        this.messages = Vector.deserialize(inputSerializedData, new nkb((byte) 11), z);
+        this.topics = Vector.deserialize(inputSerializedData, new mid((byte) 18), z);
+        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(431639143);
-        int i = this.flags;
-        if (this.parent_peer != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
+        outputSerializedData.writeInt32(-948520370);
+        int flag = TLObject.setFlag(this.flags, 2, this.inexact);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.parent_peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.pts);
+        outputSerializedData.writeInt32(this.count);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeInt32(this.offset_id_offset);
         }
-        this.user_id.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.messages);
+        Vector.serialize(outputSerializedData, this.topics);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

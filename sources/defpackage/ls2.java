@@ -1,53 +1,31 @@
 package defpackage;
 
-import android.app.Activity;
-import android.os.Bundle;
-import android.view.KeyEvent;
-import android.view.View;
-public abstract class ls2 extends Activity implements ha6, m46 {
-    public final ja6 a = new ja6(this);
+import android.content.SharedPreferences;
+import java.util.concurrent.CopyOnWriteArrayList;
+public abstract class ls2 {
+    public final String a;
+    public String b;
+    public final CopyOnWriteArrayList c = new CopyOnWriteArrayList();
 
-    @Override
-    public boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        keyEvent.getClass();
-        View decorView = getWindow().getDecorView();
-        decorView.getClass();
-        if (cif.d(decorView, keyEvent)) {
-            return true;
+    public ls2(String str) {
+        this.a = str;
+    }
+
+    public final void a(Runnable runnable) {
+        this.c.addIfAbsent(runnable);
+    }
+
+    public abstract boolean b(SharedPreferences.Editor editor, u8c u8cVar);
+
+    public abstract boolean c(SharedPreferences.Editor editor);
+
+    public abstract void d(SharedPreferences sharedPreferences);
+
+    public final String e() {
+        String str = this.b;
+        if (str != null) {
+            return str;
         }
-        return uth.a(this, decorView, this, keyEvent);
-    }
-
-    @Override
-    public final boolean dispatchKeyShortcutEvent(KeyEvent keyEvent) {
-        keyEvent.getClass();
-        View decorView = getWindow().getDecorView();
-        decorView.getClass();
-        if (cif.d(decorView, keyEvent)) {
-            return true;
-        }
-        return super.dispatchKeyShortcutEvent(keyEvent);
-    }
-
-    @Override
-    public final boolean i(KeyEvent keyEvent) {
-        keyEvent.getClass();
-        return super.dispatchKeyEvent(keyEvent);
-    }
-
-    @Override
-    public void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        int i = pl9.b;
-        nl9.b(this);
-    }
-
-    @Override
-    public void onSaveInstanceState(Bundle bundle) {
-        bundle.getClass();
-        ja6 ja6Var = this.a;
-        ja6Var.d("setCurrentState");
-        ja6Var.f(y96.c);
-        super.onSaveInstanceState(bundle);
+        return this.a;
     }
 }

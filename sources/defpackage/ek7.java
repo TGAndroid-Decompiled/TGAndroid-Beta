@@ -1,9 +1,3 @@
 package defpackage;
-public final class ek7 {
-    public long a;
-    public long b;
-    public long c;
-    public int d;
-    public int e;
-    public long f;
+public abstract class ek7 {
 }

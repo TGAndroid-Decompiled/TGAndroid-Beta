@@ -1,287 +1,212 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.view.ActionMode;
-import android.view.Display;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.MenuItem;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
+import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
 import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.ViewGroup;
-import android.view.ViewParent;
-import android.view.WindowManager;
-import android.widget.PopupMenu;
-import java.util.Arrays;
-public final class up4 extends ActionMode {
-    public final Context a;
-    public final ActionMode.Callback2 b;
-    public final Menu c;
-    public final Rect d;
-    public final Rect e;
-    public final Rect f;
-    public final int[] g;
-    public final int[] h;
-    public final int[] i;
-    public final Rect j;
-    public final Rect k;
-    public final Rect l;
-    public final View m;
-    public final Point n;
-    public final int o;
-    public final sp4 p = new sp4(this, (byte) 0);
-    public final sp4 q = new sp4(this, (byte) 1);
-    public final er4 r;
-    public final tp4 s;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
+public final class up4 extends FrameLayout implements tue {
+    public final boolean a;
+    public final CharSequence b;
+    public final tp4 c;
+    public final on d;
+    public final on e;
+    public final vp4 f;
 
-    public up4(Context context, ActionMode.Callback2 callback2, View view, er4 er4Var) {
-        this.a = context;
-        this.b = callback2;
-        PopupMenu popupMenu = new PopupMenu(context, null);
-        Menu menu = popupMenu.getMenu();
-        this.c = menu;
-        setType(1);
-        popupMenu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
-            @Override
-            public final boolean onMenuItemClick(MenuItem menuItem) {
-                up4 up4Var = up4.this;
-                return up4Var.b.onActionItemClicked(up4Var, menuItem);
-            }
-        });
-        this.d = new Rect();
-        this.e = new Rect();
-        this.f = new Rect();
-        int[] iArr = new int[2];
-        this.g = iArr;
-        this.h = new int[2];
-        this.i = new int[2];
-        this.j = new Rect();
-        this.k = new Rect();
-        this.l = new Rect();
-        this.m = view;
-        view.getLocationOnScreen(iArr);
-        this.o = nm.M(20.0f);
-        this.n = new Point();
-        er4Var.e = menu;
-        er4Var.g = new MenuItem.OnMenuItemClickListener() {
-            @Override
-            public final boolean onMenuItemClick(MenuItem menuItem) {
-                up4 up4Var = up4.this;
-                return up4Var.b.onActionItemClicked(up4Var, menuItem);
-            }
-        };
-        this.r = er4Var;
-        tp4 tp4Var = new tp4(er4Var);
-        this.s = tp4Var;
-        tp4Var.b = false;
-        tp4Var.c = false;
-        tp4Var.d = false;
-        tp4Var.e = true;
-        tp4Var.f = true;
-    }
-
-    public static boolean a(Rect rect, Rect rect2) {
-        if (rect.left <= rect2.right && rect2.left <= rect.right && rect.top <= rect2.bottom && rect2.top <= rect.bottom) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void b() {
-        Rect rect = this.d;
-        Rect rect2 = this.e;
-        rect2.set(rect);
-        View view = this.m;
-        ViewParent parent = view.getParent();
-        if (parent instanceof ViewGroup) {
-            parent.getChildVisibleRect(view, rect2, null);
-            int[] iArr = this.i;
-            rect2.offset(iArr[0], iArr[1]);
+    public up4(vp4 vp4Var, Context context, boolean z, CharSequence charSequence, ArrayList arrayList, boolean z2) {
+        super(context);
+        CharSequence spannableStringBuilder;
+        int i;
+        int i2;
+        this.f = vp4Var;
+        this.a = z;
+        String M0 = rf6.M0(2131750569, null);
+        String M02 = rf6.M0(2131750568, null);
+        if (charSequence == null) {
+            spannableStringBuilder = "";
         } else {
-            int[] iArr2 = this.g;
-            rect2.offset(iArr2[0], iArr2[1]);
+            spannableStringBuilder = new SpannableStringBuilder(charSequence);
         }
-        Display defaultDisplay = ((WindowManager) this.a.getSystemService(WindowManager.class)).getDefaultDisplay();
-        Point point = this.n;
-        defaultDisplay.getRealSize(point);
-        int i = point.x;
-        int i2 = point.y;
-        Rect rect3 = this.l;
-        rect3.set(0, 0, i, i2);
-        boolean a = a(rect2, rect3);
-        tp4 tp4Var = this.s;
-        Rect rect4 = this.f;
-        if (a) {
-            Rect rect5 = this.j;
-            if (a(rect2, rect5)) {
-                tp4Var.d = false;
-                rect2.set(Math.max(rect2.left, rect5.left), Math.max(rect2.top, rect5.top), Math.min(rect2.right, rect5.right), Math.min(rect2.bottom, rect5.bottom + this.o));
-                if (!rect2.equals(rect4)) {
-                    sp4 sp4Var = this.p;
-                    view.removeCallbacks(sp4Var);
-                    tp4Var.getClass();
-                    if (System.currentTimeMillis() - tp4Var.g > 500) {
-                        tp4Var.c = true;
-                    }
-                    view.postDelayed(sp4Var, 50L);
-                    er4 er4Var = this.r;
-                    er4Var.c.set(rect2);
-                    if (er4Var.b.e()) {
-                        er4Var.c();
-                    }
-                }
-                tp4Var.a();
-                rect4.set(rect2);
+        ?? view = new View(context);
+        TextPaint textPaint = new TextPaint(1);
+        view.a = textPaint;
+        TextPaint textPaint2 = new TextPaint(1);
+        view.b = textPaint2;
+        Paint paint = new Paint(1);
+        view.c = paint;
+        view.d = new Path();
+        float[] fArr = new float[8];
+        view.e = fArr;
+        Paint paint2 = new Paint(1);
+        view.w = paint2;
+        Paint paint3 = new Paint(1);
+        view.x = paint3;
+        view.y = new Matrix();
+        view.H = new Matrix();
+        int i3 = ave.ni;
+        textPaint.setColor(ave.q1(0.8f, ave.v0(null, i3, false)));
+        dd8.n(textPaint, pm.M(15.33f));
+        int i4 = ave.i6;
+        textPaint2.setColor(ave.v0(null, i4, false));
+        dd8.n(textPaint2, pm.M(17.0f));
+        paint.setColor(ave.v0(null, ave.Ci, false));
+        wo woVar = new wo(false, true, true);
+        view.I = woVar;
+        woVar.n(0.3f, 250L, t43.h);
+        woVar.setCallback(view);
+        woVar.w(pm.M(11.66f));
+        woVar.u(ave.v0(null, ave.X5, false));
+        woVar.x(pm.o());
+        woVar.b = 1;
+        int q1 = ave.q1(0.8f, ave.v0(null, i3, false));
+        int v0 = ave.v0(null, i4, false);
+        ore oreVar = new ore(tp4.a(M0), 15.33f, pm.o());
+        oreVar.q(view);
+        oreVar.a.setColor(q1);
+        view.f = oreVar;
+        CharSequence a = tp4.a(spannableStringBuilder);
+        ore oreVar2 = new ore(a, 15.33f, pm.o());
+        oreVar2.q(view);
+        TextPaint textPaint3 = oreVar2.a;
+        textPaint3.setColor(v0);
+        view.h = oreVar2;
+        oreVar2.p(z77.Q5(wx3.m(a, textPaint3.getFontMetricsInt(), false, null, 0), arrayList, textPaint3.getFontMetricsInt(), false));
+        if (z2) {
+            i = 26;
+        } else {
+            i = 0;
+        }
+        oreVar2.n(i);
+        ore oreVar3 = new ore(tp4.a(M02), 15.33f, pm.o());
+        oreVar3.q(view);
+        oreVar3.a.setColor(q1);
+        view.n = oreVar3;
+        float M = pm.M(3.0f);
+        fArr[3] = M;
+        fArr[2] = M;
+        fArr[1] = M;
+        fArr[0] = M;
+        float M2 = pm.M(1.0f);
+        fArr[7] = M2;
+        fArr[6] = M2;
+        fArr[5] = M2;
+        fArr[4] = M2;
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, pm.M(80.0f), 0.0f, new int[]{-1, 16777215}, new float[]{0.0f, 1.0f}, tileMode);
+        view.r = linearGradient;
+        paint2.setShader(linearGradient);
+        PorterDuff.Mode mode = PorterDuff.Mode.DST_OUT;
+        paint2.setXfermode(new PorterDuffXfermode(mode));
+        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, pm.M(80.0f), 0.0f, new int[]{16777215, -1}, new float[]{0.0f, 1.0f}, tileMode);
+        view.s = linearGradient2;
+        paint3.setShader(linearGradient2);
+        paint3.setXfermode(new PorterDuffXfermode(mode));
+        this.c = view;
+        addView((View) view, g2i.d(-1, 44.0f, 55, 0.0f, 17.33f, 0.0f, 0.0f));
+        on onVar = new on(context);
+        this.d = onVar;
+        int i5 = ave.A6;
+        bwe.X(onVar, i5, null);
+        onVar.setTextSize(1, 20.0f);
+        onVar.setTypeface(pm.o());
+        onVar.setGravity(17);
+        onVar.setLineSpacing(pm.M(-1.0f), 1.0f);
+        CharSequence n = wx3.n(new SpannableStringBuilder(charSequence), onVar.getPaint().getFontMetricsInt(), false, null, 0, 0.8f, 0);
+        this.b = n;
+        this.b = z77.R5(n, arrayList, onVar.getPaint().getFontMetricsInt(), false, 0.8f, 0);
+        onVar.setText(vp4Var.E0());
+        if (z2) {
+            i2 = 26;
+        } else {
+            i2 = 0;
+        }
+        onVar.setCacheType(i2);
+        onVar.setEmojiColor(ave.u0(ave.xi, vp4Var.K0));
+        addView(onVar, g2i.d(-1, -2.0f, 48, 32.0f, 78.3f, 32.0f, 0.0f));
+        on onVar2 = new on(context);
+        this.e = onVar2;
+        bwe.X(onVar2, i5, null);
+        onVar2.setTextSize(1, 14.0f);
+        onVar2.setLines(2);
+        onVar2.setGravity(17);
+        onVar2.setLineSpacing(0.0f, 1.15f);
+        addView(onVar2, g2i.d(-1, -2.0f, 48, 32.0f, 113.0f, 32.0f, 0.0f));
+        a();
+    }
+
+    public final void a() {
+        int i;
+        String str;
+        int i2;
+        vp4 vp4Var = this.f;
+        ArrayList arrayList = vp4Var.a2;
+        boolean z = vp4Var.V1;
+        CharSequence charSequence = this.b;
+        on onVar = this.e;
+        if (z) {
+            onVar.setText(pm.W2(rf6.V(null, null, 2131750555, charSequence)));
+        } else if (this.a) {
+            if (arrayList != null) {
+                i = arrayList.size();
+            } else {
+                i = 0;
             }
+            tp4 tp4Var = this.c;
+            wo woVar = tp4Var.I;
+            if (i > 0) {
+                str = loa.k(i, "+");
+            } else {
+                str = "";
+            }
+            woVar.t(str, false, true);
+            tp4Var.invalidate();
+            if (arrayList != null && !arrayList.isEmpty()) {
+                if (arrayList != null) {
+                    i2 = arrayList.size();
+                } else {
+                    i2 = 0;
+                }
+                onVar.setText(pm.W2(rf6.F("FolderLinkSubtitleChats", i2, charSequence)));
+                return;
+            }
+            onVar.setText(pm.W2(rf6.V(null, null, 2131750559, charSequence)));
+        } else if (arrayList != null && !arrayList.isEmpty()) {
+            onVar.setText(pm.W2(rf6.V(null, null, 2131750560, charSequence)));
+        } else {
+            onVar.setText(pm.W2(rf6.V(null, null, 2131750559, charSequence)));
         }
-        tp4Var.d = true;
-        rect2.setEmpty();
-        tp4Var.a();
-        rect4.set(rect2);
     }
 
-    public final void c() {
-        View view = this.m;
-        int[] iArr = this.g;
-        view.getLocationOnScreen(iArr);
-        View rootView = view.getRootView();
-        int[] iArr2 = this.i;
-        rootView.getLocationOnScreen(iArr2);
-        Rect rect = this.j;
-        view.getGlobalVisibleRect(rect);
-        rect.offset(iArr2[0], iArr2[1]);
-        int[] iArr3 = this.h;
-        boolean equals = Arrays.equals(iArr, iArr3);
-        Rect rect2 = this.k;
-        if (equals && rect.equals(rect2)) {
-            return;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pm.M(172.0f), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            on onVar = this.d;
+            if (onVar != null) {
+                int i = ave.xi;
+                vp4 vp4Var = this.f;
+                int i2 = vp4.z2;
+                onVar.setEmojiColor(ave.u0(i, vp4Var.K0));
+            }
+        } catch (Exception e) {
+            qe4.g(e, true);
         }
-        b();
-        iArr3[0] = iArr[0];
-        iArr3[1] = iArr[1];
-        rect2.set(rect);
     }
 
     @Override
-    public final void finish() {
-        er4 er4Var = this.r;
-        er4Var.a.removeOnLayoutChangeListener(er4Var.l);
-        cr4 cr4Var = er4Var.b;
-        if (!cr4Var.F) {
-            cr4Var.G = false;
-            cr4Var.F = true;
-            cr4Var.x.cancel();
-            cr4Var.w.start();
-            cr4Var.D.setEmpty();
-        }
-        tp4 tp4Var = this.s;
-        tp4Var.f = false;
-        er4 er4Var2 = tp4Var.a;
-        er4Var2.a.removeOnLayoutChangeListener(er4Var2.l);
-        cr4 cr4Var2 = er4Var2.b;
-        if (!cr4Var2.F) {
-            cr4Var2.G = false;
-            cr4Var2.F = true;
-            cr4Var2.x.cancel();
-            cr4Var2.w.start();
-            cr4Var2.D.setEmpty();
-        }
-        sp4 sp4Var = this.p;
-        View view = this.m;
-        view.removeCallbacks(sp4Var);
-        view.removeCallbacks(this.q);
-        this.b.onDestroyActionMode(this);
-    }
-
-    @Override
-    public final View getCustomView() {
-        return null;
-    }
-
-    @Override
-    public final Menu getMenu() {
-        return this.c;
-    }
-
-    @Override
-    public final MenuInflater getMenuInflater() {
-        return new MenuInflater(this.a);
-    }
-
-    @Override
-    public final CharSequence getSubtitle() {
-        return null;
-    }
-
-    @Override
-    public final CharSequence getTitle() {
-        return null;
-    }
-
-    @Override
-    public final void hide(long j) {
-        if (j == -1) {
-            j = ViewConfiguration.getDefaultActionModeHideDuration();
-        }
-        long min = Math.min(3000L, j);
-        View view = this.m;
-        sp4 sp4Var = this.q;
-        view.removeCallbacks(sp4Var);
-        if (min <= 0) {
-            sp4Var.run();
-            return;
-        }
-        tp4 tp4Var = this.s;
-        tp4Var.b = true;
-        tp4Var.a();
-        view.postDelayed(sp4Var, min);
-    }
-
-    @Override
-    public final void invalidate() {
-        this.b.onPrepareActionMode(this, this.c);
-        invalidateContentRect();
-    }
-
-    @Override
-    public final void invalidateContentRect() {
-        ActionMode.Callback2 callback2 = this.b;
-        View view = this.m;
-        Rect rect = this.d;
-        callback2.onGetContentRect(this, view, rect);
-        if (rect.left == 0 && rect.right == 0) {
-            rect.left = 1;
-            rect.right = 1;
-        }
-        b();
-    }
-
-    @Override
-    public final void onWindowFocusChanged(boolean z) {
-        tp4 tp4Var = this.s;
-        tp4Var.e = z;
-        tp4Var.a();
-    }
-
-    @Override
-    public final void setSubtitle(int i) {
-    }
-
-    @Override
-    public final void setTitle(int i) {
-    }
-
-    @Override
-    public final void setCustomView(View view) {
-    }
-
-    @Override
-    public final void setSubtitle(CharSequence charSequence) {
-    }
-
-    @Override
-    public final void setTitle(CharSequence charSequence) {
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

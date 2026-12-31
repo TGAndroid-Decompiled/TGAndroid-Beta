@@ -1,17 +1,24 @@
 package defpackage;
-public final class b3h implements s08 {
-    public static final b3h a = new Object();
 
-    static {
-        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
+import java.io.File;
+public abstract class b3h {
+    public static boolean a(File file) {
+        if (file.isDirectory()) {
+            File[] listFiles = file.listFiles();
+            if (listFiles == null) {
+                return false;
+            }
+            boolean z = true;
+            for (File file2 : listFiles) {
+                if (a(file2) && z) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+            }
+            return z;
         }
-        throw new ClassCastException();
+        file.delete();
+        return true;
     }
 }

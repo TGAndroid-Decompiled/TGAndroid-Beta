@@ -1,50 +1,36 @@
 package defpackage;
+public final class tdg {
+    public final byte a;
+    public final long b;
 
-import j$.util.Objects;
-public final class tdg extends ddg {
-    public static final tdg w = new tdg(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
-
-    public tdg(int i, Object[] objArr) {
-        super((byte) 3);
-        this.r = objArr;
-        this.s = i;
+    public tdg(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
-    @Override
-    public final Object get(int i) {
-        uci.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof tdg) {
+                tdg tdgVar = (tdg) obj;
+                if (this.a == tdgVar.a && this.b == tdgVar.b) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final Object[] r() {
-        return this.r;
+    public final int hashCode() {
+        long j = this.b;
+        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
     }
 
-    @Override
-    public final int s() {
-        return 0;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final int t() {
-        return this.s;
-    }
-
-    @Override
-    public final int w(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
+        sb.append((int) this.a);
+        sb.append(", eventTimestamp=");
+        return zo6.r(sb, this.b, "}");
     }
 }

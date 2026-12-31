@@ -1,26 +1,37 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public final class x0d extends rvc {
-    public long gift_id;
-    public usc state;
+import org.telegram.tgnet.TLObject;
+public abstract class x0d extends TLObject {
+    public int forwards_count;
+    public boolean has_viewers;
+    public int paid_unlocks_count;
+    public int reactions_count;
+    public int views_count;
+    public ArrayList<rqc> reactions = new ArrayList<>();
+    public ArrayList<dhc> top_reactors = new ArrayList<>();
+    public ArrayList<Long> recent_viewers = new ArrayList<>();
 
-    @Override
-    public final String getName() {
-        return "updateStarGiftAuctionState";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.gift_id = inputSerializedData.readInt64(z);
-        this.state = usc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1222788802);
-        outputSerializedData.writeInt64(this.gift_id);
-        this.state.serializeToStream(outputSerializedData);
+    public static x0d a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject x0dVar;
+        switch (i) {
+            case -1923523370:
+                x0dVar = new x0d();
+                break;
+            case -968094825:
+                x0dVar = new z0d((byte) 1);
+                break;
+            case -748199729:
+                x0dVar = new z0d((byte) 0);
+                break;
+            case 1348157045:
+                x0dVar = new x0d();
+                break;
+            default:
+                x0dVar = null;
+                break;
+        }
+        return (x0d) TLObject.TLdeserialize("StoryViews", x0dVar, inputSerializedData, i, z);
     }
 }

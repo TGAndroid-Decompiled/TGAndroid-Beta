@@ -3,36 +3,32 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class cod extends TLMethod {
-    public long hash;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -842824308) {
-            if (i != 471437699) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.wallpapers = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (k7d) TLObject.TLdeserialize("account.WallPapers", tLObject, inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class cod extends bod {
+    public ArrayList<iqb> chats;
+    public ArrayList<fac> messages;
+    public ArrayList<pqc> quick_replies;
+    public ArrayList<s8d> users;
 
     @Override
     public final String getName() {
-        return "account.getWallPapers";
+        return "messages.quickReplies";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.quick_replies = Vector.deserialize(inputSerializedData, new zgc((byte) 25), z);
+        this.messages = Vector.deserialize(inputSerializedData, new nkb((byte) 11), z);
+        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(127302966);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(-963811691);
+        Vector.serialize(outputSerializedData, this.quick_replies);
+        Vector.serialize(outputSerializedData, this.messages);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

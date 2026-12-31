@@ -1,73 +1,42 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class fb7 extends View {
-    public final byte a = 0;
-    public int b;
-    public final Object c;
-    public Object d;
-    public final Object e;
+import org.telegram.messenger.voip.OpusDred;
+public final class fb7 implements Runnable {
+    public final byte a;
+    public final boolean[] b;
+    public final Runnable[] c;
 
-    public fb7(yba ybaVar, Context context) {
-        super(context);
-        this.e = ybaVar;
-        this.c = new Paint(1);
-        this.b = yle.u0(yle.b5, ybaVar.K0);
-        this.d = new LinearGradient(0.0f, 0.0f, 0.0f, nm.M(68.0f), new int[]{yle.q1(0.0f, this.b), this.b}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
-    }
-
-    public final void a() {
-        yv6 yv6Var = (yv6) this.e;
-        int i = this.b;
-        ArrayList arrayList = (ArrayList) this.c;
-        if (arrayList.isEmpty() && getVisibility() != 8) {
-            ex7.f(i).e.remove(yv6Var);
-            ex7.f(i).d(yv6Var);
-        } else if (!arrayList.isEmpty() && getVisibility() != 0) {
-            ex7.f(i).e.remove(yv6Var);
-            setVisibility(0);
-        }
+    public fb7(boolean[] zArr, Runnable[] runnableArr, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = runnableArr;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
+    public final void run() {
         byte b = this.a;
-        Object obj = this.c;
+        Runnable[] runnableArr = this.c;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                if (!arrayList.isEmpty()) {
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        ((eb7) arrayList.get(i)).a(canvas);
-                    }
+                zArr[0] = true;
+                Runnable runnable = runnableArr[0];
+                if (runnable != null) {
+                    runnable.run();
                     return;
                 }
                 return;
+            case 1:
+                OpusDred.f(zArr, runnableArr);
+                return;
             default:
-                Paint paint = (Paint) obj;
-                int u0 = yle.u0(yle.b5, ((yba) this.e).K0);
-                if (u0 != this.b) {
-                    this.b = u0;
-                    this.d = new LinearGradient(0.0f, 0.0f, 0.0f, nm.M(68.0f), new int[]{yle.q1(0.0f, u0), u0}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
+                zArr[0] = true;
+                Runnable runnable2 = runnableArr[0];
+                if (runnable2 != null) {
+                    runnable2.run();
+                    return;
                 }
-                paint.setShader((LinearGradient) this.d);
-                canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
                 return;
         }
-    }
-
-    public fb7(ViewGroup viewGroup, int i) {
-        super(viewGroup.getContext());
-        this.c = new ArrayList();
-        this.e = new yv6(this, (byte) 9);
-        this.d = viewGroup;
-        this.b = i;
     }
 }

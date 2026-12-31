@@ -1,14 +1,37 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class ki6 {
-    public final String a;
-    public final int b;
-    public final TLRPC.MessageEntity c;
+import android.animation.ValueAnimator;
+public final class ki6 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final tl6 b;
 
-    public ki6(String str, int i, TLRPC.MessageEntity messageEntity) {
-        this.a = str;
-        this.b = i;
-        this.c = messageEntity;
+    public ki6(tl6 tl6Var, byte b) {
+        this.a = b;
+        this.b = tl6Var;
+    }
+
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        tl6 tl6Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tl6Var.c.setAlpha(floatValue);
+                tl6Var.c.setTranslationY((1.0f - floatValue) * pm.M(230.0f));
+                return;
+            case 1:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tl6Var.c.setAlpha(floatValue2);
+                tl6Var.c.setTranslationY((1.0f - floatValue2) * pm.M(230.0f));
+                return;
+            default:
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float f = (0.9f * floatValue3) + 0.1f;
+                tl6Var.Z.setScaleX(f);
+                tl6Var.Z.setScaleY(f);
+                tl6Var.Z.setAlpha(floatValue3);
+                return;
+        }
     }
 }

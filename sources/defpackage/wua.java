@@ -1,55 +1,75 @@
 package defpackage;
-public final class wua implements ubf {
-    public final yua a;
-    public final ubf b;
-    public final long c;
-    public final boolean d;
 
-    public wua(yua yuaVar, ubf ubfVar, long j, boolean z) {
-        this.a = yuaVar;
-        this.b = ubfVar;
-        this.c = j;
-        this.d = z;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class wua implements Runnable {
+    public final byte a = 0;
+    public final zxa b;
+    public final TLObject c;
+    public final TwoStepVerificationActivity d;
+    public final boolean e;
+    public final jxb f;
+
+    public wua(zxa zxaVar, jxb jxbVar, TwoStepVerificationActivity twoStepVerificationActivity, TLObject tLObject, boolean z) {
+        this.b = zxaVar;
+        this.f = jxbVar;
+        this.d = twoStepVerificationActivity;
+        this.c = tLObject;
+        this.e = z;
     }
 
     @Override
-    public final void a(Object obj) {
-        long j;
-        rrc rrcVar;
-        yua yuaVar = this.a;
-        ubf ubfVar = this.b;
-        long j2 = this.c;
-        boolean z = this.d;
-        int i = 2;
-        if (!((Boolean) obj).booleanValue()) {
-            yuaVar.l(2, ubfVar);
-            return;
-        }
-        f7d f7dVar = yuaVar.c;
-        if (!yuaVar.a && !yuaVar.p() && (f7dVar == null || ((rrcVar = f7dVar.prompt) != rrc.simBindPromptBind && rrcVar != rrc.simBindPromptPermission))) {
-            yuaVar.l(0, ubfVar);
-            return;
-        }
-        if (f7dVar != null && f7dVar.last_seq >= j2) {
-            i = 1;
-        } else if (!z) {
-            StringBuilder o = nu8.o(j2, "verify: report ", " not taken, last_seq ");
-            if (f7dVar != null) {
-                j = f7dVar.last_seq;
-            } else {
-                j = 0;
-            }
-            o.append(j);
-            yuaVar.v(o.toString());
-            long d = yuaVar.d("recovery", true);
-            if (d == 0) {
-                yuaVar.l(2, ubfVar);
+    public final void run() {
+        String str;
+        byte b = this.a;
+        jxb jxbVar = this.f;
+        boolean z = this.e;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
+        TLObject tLObject = this.c;
+        zxa zxaVar = this.b;
+        switch (b) {
+            case 0:
+                if (jxbVar == null && twoStepVerificationActivity != null) {
+                    led ledVar = (led) tLObject;
+                    twoStepVerificationActivity.H = ledVar;
+                    TwoStepVerificationActivity.m0(ledVar);
+                    t0c l0 = twoStepVerificationActivity.l0();
+                    ?? tLMethod = new TLMethod();
+                    tLMethod.password = l0;
+                    tLMethod.period = 600;
+                    ConnectionsManager.getInstance(zxaVar.a).sendRequest(tLMethod, new oua(zxaVar, twoStepVerificationActivity, z, (byte) 1));
+                    return;
+                }
+                if (twoStepVerificationActivity != null) {
+                    twoStepVerificationActivity.A0();
+                }
+                if (jxbVar != null) {
+                    str = jxbVar.text;
+                } else {
+                    str = "NULL_ERROR";
+                }
+                j41.d0(str);
                 return;
-            }
-            yuaVar.K = d;
-            yuaVar.L = new wua(yuaVar, ubfVar, d, true);
-            return;
+            default:
+                if (tLObject instanceof lfd) {
+                    lfd lfdVar = (lfd) tLObject;
+                    zhf.h(zxaVar.a).y = lfdVar;
+                    zhf.h(zxaVar.a).u(false);
+                    zxaVar.D1(lfdVar.tmp_password, twoStepVerificationActivity, z, null);
+                    return;
+                }
+                zxaVar.Q1(jxbVar, twoStepVerificationActivity, z);
+                return;
         }
-        yuaVar.l(i, ubfVar);
+    }
+
+    public wua(zxa zxaVar, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, jxb jxbVar) {
+        this.b = zxaVar;
+        this.c = tLObject;
+        this.d = twoStepVerificationActivity;
+        this.e = z;
+        this.f = jxbVar;
     }
 }

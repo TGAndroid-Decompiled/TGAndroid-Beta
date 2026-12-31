@@ -1,68 +1,27 @@
 package defpackage;
+public final class lb8 implements Runnable {
+    public final byte a;
+    public final tcb b;
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class lb8 extends FrameLayout {
-    public TextView a;
-    public TextView b;
-    public ImageView c;
-    public boolean d;
-
-    public final void a(String str, boolean z) {
-        this.a.setText(str);
-        this.b.setText("");
-        this.d = z;
-        setWillNotDraw(!z);
+    public lb8(tcb tcbVar, byte b) {
+        this.a = b;
+        this.b = tcbVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (this.d) {
-            if (fj6.a0) {
-                M = 0.0f;
-            } else {
-                M = nm.M(20.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (fj6.a0) {
-                i = nm.M(20.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, yle.h0);
+    public final void run() {
+        byte b = this.a;
+        tcb tcbVar = this.b;
+        switch (b) {
+            case 0:
+                tcbVar.dismiss();
+                return;
+            case 1:
+                tcbVar.dismiss();
+                return;
+            default:
+                tcbVar.onBackPressed();
+                return;
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(64.0f) + (this.d ? 1 : 0), 1073741824));
-    }
-
-    public void setChecked(boolean z) {
-        int i;
-        ImageView imageView = this.c;
-        if (z) {
-            i = 0;
-        } else {
-            i = 4;
-        }
-        imageView.setVisibility(i);
-    }
-
-    public void setNeedDivider(boolean z) {
-        this.d = z;
-        setWillNotDraw(!z);
-        invalidate();
-    }
-
-    public void setValue(CharSequence charSequence) {
-        this.b.setText(charSequence);
     }
 }

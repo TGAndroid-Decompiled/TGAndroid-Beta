@@ -1,29 +1,41 @@
 package defpackage;
-public final class e0b implements wy2, tz2 {
-    public final wy2 a;
-    public final jz2 b;
 
-    public e0b(wy2 wy2Var, jz2 jz2Var) {
-        this.a = wy2Var;
-        this.b = jz2Var;
+import j$.util.Objects;
+public final class e0b {
+    public final long a;
+    public final int b;
+
+    public e0b(long j, int i) {
+        this.a = j;
+        this.b = i;
     }
 
-    @Override
-    public final tz2 getCallerFrame() {
-        wy2 wy2Var = this.a;
-        if (wy2Var instanceof tz2) {
-            return (tz2) wy2Var;
+    public static e0b a(int i, long j) {
+        return new e0b(j, i);
+    }
+
+    public static e0b b(z77 z77Var) {
+        if (z77Var == null) {
+            return null;
         }
-        return null;
+        fac facVar = z77Var.k;
+        if (facVar != null && ((facVar.isThreadMessage || z77Var.y3()) && z77Var.k.fwd_from != null)) {
+            return new e0b(z77Var.d1(), z77Var.k.fwd_from.saved_from_msg_id);
+        }
+        return new e0b(z77.E0(z77Var.k), z77Var.j1());
     }
 
-    @Override
-    public final jz2 getContext() {
-        return this.b;
+    public final boolean equals(Object obj) {
+        if (obj instanceof e0b) {
+            e0b e0bVar = (e0b) obj;
+            if (e0bVar.a == this.a && e0bVar.b == this.b) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override
-    public final void resumeWith(Object obj) {
-        this.a.resumeWith(obj);
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Integer.valueOf(this.b));
     }
 }

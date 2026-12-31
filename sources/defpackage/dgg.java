@@ -1,163 +1,52 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-public abstract class dgg extends afg implements List, RandomAccess {
-    public static final nfg f = new nfg(sjg.r, 0);
+import android.content.Context;
+import android.os.Bundle;
+import java.util.Set;
+public final class dgg extends teg implements c55, d55 {
+    public static final iv5 l = igg.a;
+    public final Context c;
+    public final od9 d;
+    public final iv5 e;
+    public final Set f;
+    public final xf4 i;
+    public pna j;
+    public qfg k;
 
-    public static sjg m(int i, Object[] objArr) {
-        if (i == 0) {
-            return sjg.r;
-        }
-        return new sjg(i, objArr);
+    public dgg(Context context, od9 od9Var, xf4 xf4Var) {
+        super((byte) 1);
+        this.c = context;
+        this.d = od9Var;
+        this.i = xf4Var;
+        this.f = (Set) xf4Var.b;
+        this.e = l;
     }
 
     @Override
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
+    public final void U(xgg xggVar) {
+        this.d.post(new kv4((Object) this, (Object) xggVar, false, (byte) 16));
     }
 
     @Override
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
+    public final void onConnected(Bundle bundle) {
+        this.j.B(this);
     }
 
     @Override
-    public int c(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
-        }
-        return size;
+    public final void onConnectionFailed(gt2 gt2Var) {
+        this.k.b(gt2Var);
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) >= 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof List) {
-                List list = (List) obj;
-                int size = size();
-                if (size == list.size()) {
-                    if (list instanceof RandomAccess) {
-                        for (int i = 0; i < size; i++) {
-                            if (x8i.a(get(i), list.get(i))) {
-                            }
-                        }
-                        return true;
-                    }
-                    nfg listIterator = listIterator(0);
-                    Iterator it = list.iterator();
-                    while (true) {
-                        if (listIterator.hasNext()) {
-                            if (it.hasNext()) {
-                                if (!x8i.a(listIterator.next(), it.next())) {
-                                    break;
-                                }
-                            } else {
-                                break;
-                            }
-                        } else if (!it.hasNext()) {
-                            return true;
-                        }
-                    }
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
+    public final void onConnectionSuspended(int i) {
+        qfg qfgVar = this.k;
+        ofg ofgVar = (ofg) qfgVar.f.s.get(qfgVar.b);
+        if (ofgVar != null) {
+            if (ofgVar.k) {
+                ofgVar.k(new gt2(17, null, null));
+            } else {
+                ofgVar.onConnectionSuspended(i);
             }
         }
-        return -1;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public dgg subList(int i, int i2) {
-        bci.b(i, i2, size());
-        int i3 = i2 - i;
-        if (i3 == size()) {
-            return this;
-        }
-        if (i3 == 0) {
-            return sjg.r;
-        }
-        return new bgg(this, i, i3);
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public final ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final nfg listIterator(int i) {
-        int size = size();
-        if (i >= 0 && i <= size) {
-            if (isEmpty()) {
-                return f;
-            }
-            return new nfg(this, i);
-        }
-        bs3.d(bci.c(i, size, "index"));
-        return null;
-    }
-
-    @Override
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
     }
 }

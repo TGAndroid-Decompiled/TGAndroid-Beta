@@ -2,26 +2,27 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class vud extends TLMethod {
-    public y4c channel;
-    public boolean enabled;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
-    }
+public final class vud extends TLObject {
+    public static final int a = 0;
+    public String trait_type;
+    public String value;
 
     @Override
     public final String getName() {
-        return "channels.toggleViewForumAsMessages";
+        return "wallet.nftAttribute";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.trait_type = inputSerializedData.readString(z);
+        this.value = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1757889771);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.enabled);
+        outputSerializedData.writeInt32(1277096206);
+        outputSerializedData.writeString(this.trait_type);
+        outputSerializedData.writeString(this.value);
     }
 }

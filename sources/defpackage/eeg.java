@@ -1,50 +1,63 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class eeg extends ucg {
-    public static final eeg w = new eeg(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
-
-    public eeg(int i, Object[] objArr) {
-        super((byte) 2);
-        this.r = objArr;
-        this.s = i;
+import android.os.IBinder;
+import android.os.IInterface;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.util.Set;
+public final class eeg extends w45 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        iBinder.getClass();
+        int i = neg.b;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.firebase.pnv.internal.IFpnvService");
+        if (queryLocalInterface instanceof peg) {
+            return (peg) queryLocalInterface;
+        }
+        return new leg(iBinder);
     }
 
     @Override
-    public final Object get(int i) {
-        ndi.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    public final void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        if (fileDescriptor != null && strArr != null) {
+            super.e(str, fileDescriptor, printWriter, strArr);
+        }
     }
 
     @Override
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    public final sa4[] f() {
+        return trg.b;
     }
 
     @Override
-    public final int q() {
-        return this.s;
+    public final int i() {
+        return 17895000;
     }
 
     @Override
-    public final int s() {
-        return 0;
+    public final void j(fm5 fm5Var, Set set) {
+        if (set != null) {
+            super.j(fm5Var, set);
+        }
     }
 
     @Override
-    public final int size() {
-        return this.s;
+    public final String l() {
+        return "com.google.firebase.pnv.internal.IFpnvService";
     }
 
     @Override
-    public final Object[] v() {
-        return this.r;
+    public final String n() {
+        return "com.google.android.gms.firebase.fpnv.service.START";
+    }
+
+    @Override
+    public final boolean p() {
+        return true;
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class vhi {
+public final class vhi extends zri {
 }

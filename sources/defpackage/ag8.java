@@ -1,103 +1,78 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class ag8 extends hp5 {
-    public final sn d;
-    public final sn e;
-    public final vf1 f;
-    public final sn h;
-    public final sn n;
-    public boolean r;
-    public boolean s;
-    public final rg8 w;
-    public final lmb x;
-    public final tg8 y;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.PhotoViewer;
+public final class ag8 implements jof {
+    public final PhotoViewer a;
 
-    public ag8(tg8 tg8Var, Context context, rg8 rg8Var, lmb lmbVar) {
-        super(context);
-        this.y = tg8Var;
-        this.w = rg8Var;
-        this.x = lmbVar;
-        i63 i63Var = i63.f;
-        this.d = new sn(150L, this, i63Var);
-        this.e = new sn(150L, this, i63Var);
-        this.f = new vf1(32, 102, 240);
-        sn snVar = new sn(this);
-        this.h = snVar;
-        sn snVar2 = new sn(this);
-        this.n = snVar2;
-        snVar.g = 500L;
-        snVar2.g = 100L;
+    public ag8(PhotoViewer photoViewer) {
+        this.a = photoViewer;
     }
 
-    public final void b(android.graphics.Canvas r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ag8.b(android.graphics.Canvas):void");
+    public final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ag8.a():void");
     }
 
     @Override
-    public final void dispatchDraw(android.graphics.Canvas r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ag8.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        wg6 wg6Var;
-        tg8 tg8Var = this.y;
-        d50 d50Var = tg8Var.q2;
-        if (tg8Var.o1 && !tg8Var.G2 && ((ry) d50Var.e) != null && (wg6Var = (wg6) d50Var.b) != null && wg6Var.p() && ((ry) d50Var.e).dispatchTouchEvent(motionEvent)) {
-            return true;
+    public final void g(float f) {
+        uh8 uh8Var;
+        PhotoViewer photoViewer = this.a;
+        if (photoViewer.J2 == null && ((uh8Var = photoViewer.j0) == null || !uh8Var.y)) {
+            return;
         }
-        return super.dispatchTouchEvent(motionEvent);
+        if (!photoViewer.P8 && photoViewer.f8.getVisibility() == 0) {
+            f = ((photoViewer.g8.getRightProgress() - photoViewer.g8.getLeftProgress()) * f) + photoViewer.g8.getLeftProgress();
+        }
+        long y0 = photoViewer.y0();
+        if (y0 == -9223372036854775807L) {
+            photoViewer.d3 = f;
+        } else {
+            photoViewer.D1((int) (f * ((float) y0)));
+        }
+        photoViewer.m2(false);
+        photoViewer.x3 = false;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view != this.y.N0) {
-            if (this.r) {
-                o41 o41Var = o41.x;
-                if (o41Var != null && view == o41Var.e) {
-                    if (this.s) {
-                        return super.drawChild(canvas, view, j);
-                    }
-                    return true;
-                }
-                return super.drawChild(canvas, view, j);
+    public final void h(float f) {
+        gh8 gh8Var;
+        gh8 gh8Var2;
+        PhotoViewer photoViewer = this.a;
+        uh8 uh8Var = photoViewer.j0;
+        if (uh8Var != null && uh8Var.y && (gh8Var2 = photoViewer.v3) != null) {
+            int i = photoViewer.t3.h - kof.S;
+            gh8Var2.R = uh8Var;
+            if (gh8Var2.d0 != 0) {
+                gh8Var2.d0 = 0L;
+                gh8Var2.j0 = null;
+                gh8Var2.i0 = null;
+                gh8Var2.h0 = null;
+                gh8Var2.b(-1);
             }
-            return super.drawChild(canvas, view, j);
+            if (i != 0) {
+                gh8Var2.r = i;
+                int i2 = ((int) (i * f)) / 5;
+                if (gh8Var2.n != i2) {
+                    gh8Var2.n = i2;
+                }
+            }
+            String h0 = pm.h0((int) ((uh8Var.getVideoDuration() * f) / 1000), false, false);
+            gh8Var2.H = h0;
+            gh8Var2.I = (int) Math.ceil(gh8Var2.J.measureText(h0));
+            gh8Var2.invalidate();
+            if (gh8Var2.f != null) {
+                Utilities.e.a(gh8Var2.f);
+            }
+            double videoDuration = (f * uh8Var.getVideoDuration()) / 1000.0d;
+            gh8Var2.S = videoDuration;
+            String b = uh8Var.b((int) videoDuration);
+            if (b != null) {
+                gh8Var2.U.c0(b, null, null, null, 0L);
+            }
+        } else if (photoViewer.J2 != null && (gh8Var = photoViewer.v3) != null) {
+            gh8Var.e(photoViewer.V4, f, photoViewer.t3.h - kof.S);
         }
-        return true;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.y.O0.i();
-        setTag(2131296353, new tz(this, (byte) 16));
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        tg8 tg8Var = this.y;
-        tg8Var.O0.j();
-        setTag(2131296353, null);
-        pg8 pg8Var = tg8Var.u1;
-        if (pg8Var != null) {
-            lmb lmbVar = ((cmb) pg8Var).d;
-            lmbVar.b1 = false;
-            lmbVar.U();
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.y.c0.getLayoutParams();
-        layoutParams.rightMargin = nm.M(42.0f);
-        layoutParams.topMargin = nm.M(15.0f);
-        super.onMeasure(i, i2);
+        this.a.m2(true);
+        this.a.T2();
     }
 }

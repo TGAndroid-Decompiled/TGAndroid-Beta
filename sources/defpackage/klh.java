@@ -1,12 +1,17 @@
 package defpackage;
-public abstract class klh {
-    public boolean a(int i, int i2) {
-        return true;
+public final class klh implements lw7 {
+    public static final klh a = new Object();
+
+    static {
+        emg.o(emg.j(yxg.class, new rwg(1)));
     }
 
-    public abstract boolean b(int i, int i2);
-
-    public abstract int c();
-
-    public abstract int d();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

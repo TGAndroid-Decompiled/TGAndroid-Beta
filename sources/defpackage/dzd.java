@@ -2,28 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class dzd extends TLMethod {
-    public int msg_id;
-    public g8c participant;
-    public g8c peer;
+    public rwb emoji_status;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "messages.deleteParticipantReaction";
+        return "account.updateEmojiStatus";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-474482644);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
-        this.participant.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-70001045);
+        this.emoji_status.serializeToStream(outputSerializedData);
     }
 }

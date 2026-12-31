@@ -1,36 +1,36 @@
 package defpackage;
-public enum mue extends wue {
-    public mue() {
-        super("BeforeDoctypeSystemIdentifier", 61);
+
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class mue extends Drawable {
+    public final int a;
+    public final int b;
+
+    public mue(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
     @Override
-    public final void c(gse gseVar, yl1 yl1Var) {
-        char d = yl1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    rse rseVar = wue.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            gseVar.m(this);
-                            gseVar.c = wue.G0;
-                            return;
-                        }
-                        gseVar.l(this);
-                        gseVar.j();
-                        gseVar.c = rseVar;
-                        return;
-                    }
-                    gseVar.m(this);
-                    gseVar.j();
-                    gseVar.c = rseVar;
-                    return;
-                }
-                gseVar.c = wue.E0;
-                return;
-            }
-            gseVar.c = wue.D0;
-        }
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        int i = this.a;
+        int i2 = this.b;
+        canvas.drawCircle((bounds.centerX() - i) + i2, bounds.centerY(), (Math.max(bounds.width(), bounds.height()) / 2) + i + i2, ave.z);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

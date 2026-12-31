@@ -1,111 +1,40 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.RectF;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-public final class rva extends View {
-    public final ImageReceiver a;
-    public final sd0 b;
-    public final Paint c;
-    public float d;
-    public boolean e;
-    public ValueAnimator f;
+import android.widget.TextView;
+public final class rva implements View.OnLayoutChangeListener {
+    public final byte a;
+    public final TextView b;
+    public final Object c;
 
-    public rva(Context context) {
-        super(context);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.a = imageReceiver;
-        this.b = new sd0((ule) null);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        imageReceiver.o0(nm.M(28.0f));
-        paint.setStrokeWidth(nm.M(2.0f));
-        paint.setStyle(Paint.Style.STROKE);
-    }
-
-    public final void a(boolean z, boolean z2) {
-        ValueAnimator valueAnimator = this.f;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        float f = 0.0f;
-        if (z2) {
-            if (z) {
-                f = 1.0f;
-            }
-            ValueAnimator duration = ValueAnimator.ofFloat(this.d, f).setDuration(200L);
-            duration.setInterpolator(i63.f);
-            duration.addUpdateListener(new f8a(this, (byte) 14));
-            duration.addListener(new by8(this, (byte) 29));
-            duration.start();
-            this.f = duration;
-            return;
-        }
-        if (z) {
-            f = 1.0f;
-        }
-        this.d = f;
-        invalidate();
+    public rva(TextView textView, Object obj, byte b) {
+        this.a = b;
+        this.b = textView;
+        this.c = obj;
     }
 
     @Override
-    public final boolean isSelected() {
-        if (this.d == 1.0f) {
-            return true;
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        byte b = this.a;
+        Object obj = this.c;
+        TextView textView = this.b;
+        switch (b) {
+            case 0:
+                CharSequence charSequence = (CharSequence) obj;
+                if (i3 - i != i7 - i5) {
+                    pm.h3(new jua(textView, charSequence, (byte) 6));
+                    return;
+                }
+                return;
+            default:
+                aa6 aa6Var = (aa6) textView;
+                g61 g61Var = (g61) obj;
+                if (aa6Var.getLayout() != null && aa6Var.getLayout().getLineCount() > 0) {
+                    int left = aa6Var.getLeft();
+                    g61Var.setTranslationX(Math.min(0.0f, ((aa6Var.getLayout().getLineRight(0) + (aa6Var.getPaddingLeft() + left)) + pm.M(6.0f)) - g61Var.getLeft()));
+                    return;
+                }
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.H();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.J();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        float f = (this.d * 0.1f) + 0.9f;
-        canvas.scale(f, f);
-        int v0 = yle.v0(null, yle.g5, false);
-        Paint paint = this.c;
-        paint.setColor(v0);
-        paint.setAlpha((int) (Color.alpha(paint.getColor()) * this.d));
-        float strokeWidth = paint.getStrokeWidth();
-        RectF rectF = nm.P;
-        rectF.set(strokeWidth, strokeWidth, getWidth() - strokeWidth, getHeight() - strokeWidth);
-        canvas.drawArc(rectF, -90.0f, this.d * 360.0f, false, paint);
-        canvas.restore();
-        if (!this.e) {
-            float strokeWidth2 = paint.getStrokeWidth() * 2.5f * this.d;
-            float f2 = 2.0f * strokeWidth2;
-            ImageReceiver imageReceiver = this.a;
-            imageReceiver.g0(strokeWidth2, strokeWidth2, getWidth() - f2, getHeight() - f2);
-            imageReceiver.g(canvas);
-        }
-    }
-
-    public void setAvatar(TLObject tLObject) {
-        sd0 sd0Var = this.b;
-        sd0Var.n(tLObject);
-        this.a.S(tLObject, sd0Var, null);
-    }
-
-    public void setHideAvatar(boolean z) {
-        this.e = z;
-        invalidate();
     }
 }

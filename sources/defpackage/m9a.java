@@ -1,31 +1,34 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class m9a extends l9a {
-    public final ArrayList j;
+import java.util.List;
+public final class m9a implements Runnable {
+    public final byte a;
+    public final hba b;
+    public final String c;
+    public final List d;
 
-    public m9a(vc9 vc9Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, ArrayList arrayList2, long j6, long j7) {
-        super(vc9Var, j, j2, j3, j4, arrayList, j5, j6, j7);
-        this.j = arrayList2;
+    public m9a(hba hbaVar, String str, List list, byte b) {
+        this.a = b;
+        this.b = hbaVar;
+        this.c = str;
+        this.d = list;
     }
 
     @Override
-    public final q9a a() {
-        return new m9a(this.a, this.b, 0L, this.d, this.e, this.f, this.i, this.j, this.g, this.h);
-    }
-
-    @Override
-    public final long e(long j) {
-        return this.j.size();
-    }
-
-    @Override
-    public final vc9 i(rl9 rl9Var, long j) {
-        return (vc9) this.j.get((int) (j - this.d));
-    }
-
-    @Override
-    public final boolean j() {
-        return true;
+    public final void run() {
+        byte b = this.a;
+        List list = this.d;
+        String str = this.c;
+        hba hbaVar = this.b;
+        switch (b) {
+            case 0:
+                hbaVar.r.remove(str);
+                list.remove(str);
+                return;
+            default:
+                hbaVar.r.remove(str);
+                list.remove(str);
+                return;
+        }
     }
 }

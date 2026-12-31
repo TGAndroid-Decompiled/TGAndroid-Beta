@@ -1,26 +1,74 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.identity.intents.model.UserAddress;
-public final class se1 extends c4 {
-    public static final Parcelable.Creator<se1> CREATOR = new pvg((byte) 18);
-    public String a;
-    public String b;
-    public String c;
-    public int d;
-    public UserAddress e;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import java.util.AbstractCollection;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.Random;
+import java.util.regex.Pattern;
+import org.json.JSONObject;
+public abstract class se1 {
+    public static final Pattern a = Pattern.compile("urn:x-cast:[-A-Za-z0-9_]+(\\.[-A-Za-z0-9_]+)*");
+    public static final Random b = new Random(SystemClock.elapsedRealtime());
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.l(parcel, 1, this.a);
-        n0i.l(parcel, 2, this.b);
-        n0i.l(parcel, 3, this.c);
-        int i2 = this.d;
-        n0i.q(parcel, 4, 4);
-        parcel.writeInt(i2);
-        n0i.k(parcel, 5, this.e, i);
-        n0i.s(parcel, r);
+    public static String a(String str, JSONObject jSONObject) {
+        if (jSONObject != null && jSONObject.has(str)) {
+            return jSONObject.optString(str);
+        }
+        return null;
+    }
+
+    public static void b(String str) {
+        if (!TextUtils.isEmpty(str)) {
+            if (str.length() <= 128) {
+                if (str.startsWith("urn:x-cast:")) {
+                    if (str.length() != 11) {
+                        return;
+                    }
+                    qf6.j("Namespace must begin with the prefix \"urn:x-cast:\" and have non-empty suffix");
+                    return;
+                }
+                qf6.j("Namespace must begin with the prefix \"urn:x-cast:\"");
+                return;
+            }
+            qf6.j("Invalid namespace length");
+            return;
+        }
+        qf6.j("Namespace cannot be null or empty");
+    }
+
+    public static ArrayList c(int[] iArr) {
+        ArrayList arrayList = new ArrayList();
+        int length = iArr.length;
+        int i = 0;
+        while (i < length) {
+            i = zo6.h(iArr[i], i, 1, arrayList);
+        }
+        return arrayList;
+    }
+
+    public static boolean d(Object obj, Object obj2) {
+        if (obj == null) {
+            if (obj2 == null) {
+                return true;
+            }
+            return false;
+        } else if (obj2 != null && obj.equals(obj2)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public static int[] e(AbstractCollection abstractCollection) {
+        int[] iArr = new int[abstractCollection.size()];
+        Iterator it = abstractCollection.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            iArr[i] = ((Integer) it.next()).intValue();
+            i++;
+        }
+        return iArr;
     }
 }

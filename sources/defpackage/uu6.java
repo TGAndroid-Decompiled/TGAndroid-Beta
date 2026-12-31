@@ -1,44 +1,36 @@
 package defpackage;
 
-import android.text.TextUtils;
-public final class uu6 {
-    public final String a;
-    public final boolean b;
-    public final boolean c;
+import org.telegram.SQLite.SQLitePreparedStatement;
+public final class uu6 implements Runnable {
+    public final cw6 a;
+    public final long b;
+    public final byte c;
+    public final double d;
 
-    public uu6(String str, boolean z, boolean z2) {
-        this.a = str;
-        this.b = z;
-        this.c = z2;
+    public uu6(cw6 cw6Var, long j, int i, double d) {
+        this.a = cw6Var;
+        this.b = j;
+        this.c = i;
+        this.d = d;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && obj.getClass() == uu6.class) {
-                uu6 uu6Var = (uu6) obj;
-                if (TextUtils.equals(this.a, uu6Var.a) && this.b == uu6Var.b && this.c == uu6Var.c) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    @Override
+    public final void run() {
+        cw6 cw6Var = this.a;
+        long j = this.b;
+        byte b = this.c;
+        double d = this.d;
+        try {
+            SQLitePreparedStatement executeFast = cw6Var.getMessagesStorage().b.executeFast("REPLACE INTO chat_hints VALUES(?, ?, ?, ?)");
+            executeFast.requery();
+            executeFast.bindLong(1, j);
+            executeFast.bindInteger(2, b);
+            executeFast.bindDouble(3, d);
+            executeFast.bindInteger(4, ((int) System.currentTimeMillis()) / 1000);
+            executeFast.step();
+            executeFast.dispose();
+        } catch (Exception e) {
+            qe4.g(e, true);
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i;
-        int k = eu2.k(31, 31, this.a);
-        int i2 = 1237;
-        if (this.b) {
-            i = 1231;
-        } else {
-            i = 1237;
-        }
-        int i3 = (k + i) * 31;
-        if (this.c) {
-            i2 = 1231;
-        }
-        return i3 + i2;
     }
 }

@@ -2,28 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class iyd extends TLMethod {
-    public long chat_id;
-    public int fwd_limit;
-    public sbc user_id;
+    public int authorization_ttl_days;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return efd.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "messages.addChatUser";
+        return "account.setAuthorizationTTL";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-876162809);
-        outputSerializedData.writeInt64(this.chat_id);
-        this.user_id.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.fwd_limit);
+        outputSerializedData.writeInt32(-1081501024);
+        outputSerializedData.writeInt32(this.authorization_ttl_days);
     }
 }

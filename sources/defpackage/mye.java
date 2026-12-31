@@ -1,48 +1,48 @@
 package defpackage;
+public final class mye {
+    public static final lye Companion = new Object();
+    public final long a;
+    public final long b;
+    public final long c;
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class mye extends bh9 {
-    public final ArrayList c = new ArrayList();
-    public String d;
-    public final rye e;
-
-    public mye(rye ryeVar) {
-        this.e = ryeVar;
-    }
-
-    @Override
-    public final boolean D(ci9 ci9Var) {
-        return true;
-    }
-
-    public final void E(ArrayList arrayList, boolean z) {
-        ch9 ch9Var = this.e.r;
-        if (!z) {
-            f();
-            return;
+    public mye(int i, long j, long j2, long j3) {
+        if (1 == (i & 1)) {
+            this.a = j;
+            this.b = (i & 2) == 0 ? j * 1000 : j2;
+            if ((i & 4) == 0) {
+                this.c = j / 1000;
+                return;
+            } else {
+                this.c = j3;
+                return;
+            }
         }
-        boolean canScrollVertically = ch9Var.canScrollVertically(-1);
-        p88.a(new t62(this, arrayList, (byte) 6), true).c(this);
-        if (!canScrollVertically) {
-            ch9Var.B0(0);
+        u6i.a(i, 1, kye.a.d());
+        throw null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if ((obj instanceof mye) && this.a == ((mye) obj).a) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final int b() {
-        return this.c.size();
+    public final int hashCode() {
+        long j = this.a;
+        return (int) (j ^ (j >>> 32));
     }
 
-    @Override
-    public final void t(defpackage.ci9 r34, int r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mye.t(ci9, int):void");
+    public final String toString() {
+        return "Time(ms=" + this.a + ')';
     }
 
-    @Override
-    public final ci9 x(ViewGroup viewGroup, int i) {
-        qye qyeVar = new qye(this.e, viewGroup.getContext());
-        qyeVar.setLayoutParams(new oh9(-1, -2));
-        return new ci9(qyeVar);
+    public mye(long j) {
+        this.a = j;
+        this.b = j * 1000;
+        this.c = j / 1000;
     }
 }

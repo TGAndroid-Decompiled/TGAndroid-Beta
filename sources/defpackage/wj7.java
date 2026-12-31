@@ -1,21 +1,16 @@
 package defpackage;
-public final class wj7 {
-    public final int a;
-    public final int b;
 
-    public wj7(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+import java.util.ArrayList;
+public final class wj7 extends kca {
+    public final ArrayList a;
+
+    public wj7(java.lang.String r3, java.util.ArrayList r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wj7.<init>(java.lang.String, java.util.ArrayList):void");
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof wj7)) {
-            return false;
-        }
-        wj7 wj7Var = (wj7) obj;
-        if (this.a != wj7Var.a || this.b != wj7Var.b) {
-            return false;
-        }
-        return true;
+    public wj7(ArrayList arrayList, String str, wj7 wj7Var) {
+        super(str, wj7Var);
+        arrayList.getClass();
+        this.a = arrayList;
     }
 }

@@ -1,25 +1,43 @@
 package defpackage;
 
-import android.util.Pair;
-import java.lang.reflect.Array;
-import java.util.ArrayList;
-public final class sge extends ArrayList {
-    public final Class a;
-    public final Class b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class sge extends TLMethod {
+    public Boolean canceled;
+    private int flags;
+    public h4c peer;
+    public String subscription_id;
 
-    public sge(Class cls, Class cls2) {
-        this.a = cls;
-        this.b = cls2;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
-    public final cc7 c() {
-        int size = size();
-        Object[] objArr = (Object[]) Array.newInstance(this.a, size);
-        Object[] objArr2 = (Object[]) Array.newInstance(this.b, size);
-        for (int i = 0; i < size; i++) {
-            objArr[i] = ((Pair) get(i)).first;
-            objArr2[i] = ((Pair) get(i)).second;
+    @Override
+    public final String getName() {
+        return "payments.changeStarsSubscription";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-948500360);
+        int i = this.flags;
+        if (this.canceled != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        return new cc7(objArr, objArr2);
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.subscription_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeBool(this.canceled.booleanValue());
+        }
     }
 }

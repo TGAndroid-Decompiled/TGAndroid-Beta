@@ -1,19 +1,12 @@
 package defpackage;
 
-import android.util.Base64;
-import java.util.LinkedHashMap;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.os.Parcel;
+import android.os.Parcelable;
 public abstract class lzh {
-    public static byte[] a(JSONObject jSONObject) {
-        LinkedHashMap linkedHashMap = c89.a;
-        String optString = jSONObject.optString("challenge", "");
-        optString.getClass();
-        if (optString.length() != 0) {
-            byte[] decode = Base64.decode(optString, 11);
-            decode.getClass();
-            return decode;
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
         }
-        throw new JSONException("Challenge not found in request or is unexpectedly empty");
+        return null;
     }
 }

@@ -1,12 +1,19 @@
 package defpackage;
 public final class w9i {
-    public final Long a;
-    public final hbi b;
-    public final Boolean c;
+    public static final ii6 k = new ii6("ApplicationAnalyticsSession", null);
+    public static long l = System.currentTimeMillis();
+    public final hkg a;
+    public String b;
+    public String c;
+    public long d = l;
+    public int e = 1;
+    public String f;
+    public int g;
+    public String h;
+    public boolean i;
+    public int j;
 
-    public w9i(sbg sbgVar) {
-        this.a = (Long) sbgVar.b;
-        this.b = (hbi) sbgVar.c;
-        this.c = (Boolean) sbgVar.d;
+    public w9i(hkg hkgVar) {
+        this.a = hkgVar;
     }
 }

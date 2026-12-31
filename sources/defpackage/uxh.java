@@ -1,21 +1,17 @@
 package defpackage;
+public final class uxh implements lw7 {
+    public static final uxh a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class uxh extends c4 {
-    public static final Parcelable.Creator<uxh> CREATOR = new mnh((byte) 5);
-    public int a;
-    public boolean b;
+    static {
+        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)), 3)), 4)), 5)), 6)));
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        int i2 = this.a;
-        n0i.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        boolean z = this.b;
-        n0i.q(parcel, 3, 4);
-        parcel.writeInt(z ? 1 : 0);
-        n0i.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

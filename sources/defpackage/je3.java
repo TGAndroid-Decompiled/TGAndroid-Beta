@@ -1,26 +1,16 @@
 package defpackage;
+public final class je3 implements Comparable {
+    public final boolean a;
+    public final boolean b;
 
-import android.animation.ValueAnimator;
-public final class je3 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final re3 b;
-
-    public je3(re3 re3Var, ci9 ci9Var, byte b) {
-        this.a = b;
-        this.b = re3Var;
+    public je3(int i, qq4 qq4Var) {
+        this.a = (qq4Var.e & 1) != 0;
+        this.b = dd8.c(i, false);
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        re3 re3Var = this.b;
-        switch (b) {
-            case 0:
-                re3Var.Q();
-                return;
-            default:
-                re3Var.M();
-                return;
-        }
+    public final int compareTo(Object obj) {
+        je3 je3Var = (je3) obj;
+        return wp2.a.d(this.b, je3Var.b).d(this.a, je3Var.a).f();
     }
 }

@@ -1,26 +1,80 @@
 package defpackage;
-public enum qte extends wue {
-    public qte() {
-        super("SelfClosingStartTag", 41);
+
+import android.graphics.Typeface;
+import android.text.TextPaint;
+public final class qte {
+    public int a;
+    public int b;
+    public int c;
+    public fec d;
+    public boolean e;
+
+    public qte(qte qteVar) {
+        this.a = qteVar.a;
+        this.b = qteVar.b;
+        this.c = qteVar.c;
+        this.d = qteVar.d;
+        this.e = qteVar.e;
     }
 
-    @Override
-    public final void c(gse gseVar, yl1 yl1Var) {
-        char d = yl1Var.d();
-        rse rseVar = wue.a;
-        if (d != '>') {
-            if (d != 65535) {
-                gseVar.m(this);
-                yl1Var.q();
-                gseVar.c = wue.a0;
-                return;
-            }
-            gseVar.l(this);
-            gseVar.c = rseVar;
-            return;
+    public final void a(TextPaint textPaint) {
+        Typeface b = b();
+        if (b != null) {
+            textPaint.setTypeface(b);
         }
-        gseVar.i.l = true;
-        gseVar.k();
-        gseVar.c = rseVar;
+        if ((this.a & 16) != 0) {
+            textPaint.setFlags(textPaint.getFlags() | 8);
+        } else {
+            textPaint.setFlags(textPaint.getFlags() & (-9));
+        }
+        int i = this.a;
+        if ((i & 8) == 0 && (i & 8192) == 0) {
+            textPaint.setFlags(textPaint.getFlags() & (-17));
+        } else {
+            textPaint.setFlags(textPaint.getFlags() | 16);
+        }
+        if ((this.a & 512) != 0) {
+            textPaint.bgColor = ave.v0(null, ave.L9, false);
+        }
+        int i2 = this.a;
+        if ((i2 & 8192) != 0) {
+            textPaint.setColor(ave.v0(null, ave.k7, false));
+        } else if ((i2 & 4096) != 0) {
+            textPaint.setColor(ave.v0(null, ave.xi, false));
+        }
+    }
+
+    public final Typeface b() {
+        boolean z = this.e;
+        int i = this.a;
+        if (z) {
+            if ((i & 2) != 0) {
+                return pm.r1("fonts/mw_bolditalic.ttf");
+            }
+            return pm.r1("fonts/mw_bold.ttf");
+        } else if ((i & 4) == 0 && (i & 2048) == 0) {
+            int i2 = i & 1;
+            int i3 = i & 2;
+            if (i2 != 0) {
+                if (i3 != 0) {
+                    return pm.r1("fonts/rmediumitalic.ttf");
+                }
+                return pm.o();
+            } else if (i3 != 0) {
+                return pm.r1("fonts/ritalic.ttf");
+            } else {
+                return null;
+            }
+        } else {
+            return Typeface.MONOSPACE;
+        }
+    }
+
+    public final void c(qte qteVar) {
+        fec fecVar;
+        this.a |= qteVar.a;
+        if (this.d == null && (fecVar = qteVar.d) != null) {
+            this.d = fecVar;
+        }
     }
 }

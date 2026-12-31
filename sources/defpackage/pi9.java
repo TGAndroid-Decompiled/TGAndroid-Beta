@@ -1,21 +1,39 @@
 package defpackage;
-public abstract class pi9 {
-    public static final qi9 a;
 
-    static {
-        ?? r0 = 0;
-        try {
-            r0 = (qi9) Class.forName("kotlin.reflect.jvm.internal.ReflectionFactoryImpl").newInstance();
-        } catch (ClassCastException | ClassNotFoundException | IllegalAccessException | InstantiationException unused) {
+import java.io.Serializable;
+public final class pi9 implements Serializable {
+    public final Object a;
+
+    public static final Throwable a(Object obj) {
+        if (obj instanceof oi9) {
+            return ((oi9) obj).a;
         }
-        if (r0 == 0) {
-            r0 = new Object();
-        }
-        a = r0;
+        return null;
     }
 
-    public static fk2 a(Class cls) {
-        a.getClass();
-        return new fk2(cls);
+    public final boolean equals(Object obj) {
+        if (obj instanceof pi9) {
+            if (!lv5.a(this.a, ((pi9) obj).a)) {
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        Object obj = this.a;
+        if (obj == null) {
+            return 0;
+        }
+        return obj.hashCode();
+    }
+
+    public final String toString() {
+        Object obj = this.a;
+        if (obj instanceof oi9) {
+            return ((oi9) obj).toString();
+        }
+        return "Success(" + obj + ')';
     }
 }

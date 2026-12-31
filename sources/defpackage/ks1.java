@@ -1,87 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class ks1 extends pm1 {
-    public final yv1 B0;
+import android.animation.LayoutTransition;
+import android.view.View;
+import android.view.ViewGroup;
+public final class ks1 implements LayoutTransition.TransitionListener {
+    public gc a;
+    public int b;
+    public final t6 c;
+    public final wu1 d;
 
-    public ks1(yv1 yv1Var, ule uleVar, Context context) {
-        super(uleVar, context, false);
-        this.B0 = yv1Var;
+    public ks1(wu1 wu1Var, t6 t6Var) {
+        this.d = wu1Var;
+        this.c = t6Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        a aVar;
-        yv1 yv1Var = this.B0;
-        if (yv1Var.a9 == null) {
-            float y = ((yv1Var.E0.getY() + yv1Var.Y9) - getY()) - nm.M(4.0f);
-            aVar = ((e) yv1Var).actionBar;
-            if (aVar.getVisibility() == 0 || yv1Var.Ma != null) {
-                y -= a.getCurrentActionBarHeight() / 2.0f;
-            }
-            if (y > 0.0f) {
-                if (y < getMeasuredHeight()) {
-                    canvas.save();
-                    canvas.clipRect(0.0f, y, getMeasuredWidth(), getMeasuredHeight());
-                    super.onDraw(canvas);
-                    canvas.restore();
-                    return;
-                }
-                return;
-            }
-            super.onDraw(canvas);
+    public final void endTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
+        int i2 = this.b - 1;
+        this.b = i2;
+        if (i2 == 0 && this.a != null) {
+            this.c.getViewTreeObserver().removeOnPreDrawListener(this.a);
+            this.a = null;
         }
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        a aVar;
-        if (getAlpha() != 0.0f) {
-            yv1 yv1Var = this.B0;
-            aVar = ((e) yv1Var).actionBar;
-            if (!aVar.D() && !yv1Var.m8()) {
-                return super.onInterceptTouchEvent(motionEvent);
-            }
-            return false;
+    public final void startTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
+        if (this.b == 0 && this.a == null) {
+            this.a = new gc(this, (byte) 3);
+            this.c.getViewTreeObserver().addOnPreDrawListener(this.a);
         }
-        return false;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        a aVar;
-        if (getAlpha() != 0.0f) {
-            yv1 yv1Var = this.B0;
-            aVar = ((e) yv1Var).actionBar;
-            if (!aVar.D() && !yv1Var.m8()) {
-                return super.onTouchEvent(motionEvent);
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final void setAlpha(float f) {
-        int i;
-        super.setAlpha(f);
-        if (f > 0.0f) {
-            i = 0;
-        } else {
-            i = 4;
-        }
-        setVisibility(i);
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            invalidate();
-        }
-        super.setTranslationY(f);
+        this.b++;
     }
 }

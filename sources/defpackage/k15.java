@@ -1,16 +1,39 @@
 package defpackage;
+public final class k15 implements Runnable {
+    public final byte a;
+    public final d25 b;
+    public final yjf c;
 
-import android.graphics.Canvas;
-import android.graphics.RenderNode;
-public final class k15 {
-    public final RenderNode a = aw1.o();
-
-    public final Canvas a(int i, int i2) {
-        this.a.setPosition(0, 0, i, i2);
-        return this.a.beginRecording(i, i2);
+    public k15(d25 d25Var, yjf yjfVar, byte b) {
+        this.a = b;
+        this.b = d25Var;
+        this.c = yjfVar;
     }
 
-    public final void b() {
-        this.a.endRecording();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        yjf yjfVar = this.c;
+        d25 d25Var = this.b;
+        switch (b) {
+            case 0:
+                if (yjfVar != null) {
+                    yjfVar.a(Boolean.FALSE);
+                }
+                d25Var.dismiss();
+                return;
+            case 1:
+                if (yjfVar != null) {
+                    yjfVar.a(Boolean.FALSE);
+                }
+                d25Var.dismiss();
+                return;
+            default:
+                if (yjfVar != null) {
+                    yjfVar.a(Boolean.FALSE);
+                }
+                d25Var.dismiss();
+                return;
+        }
     }
 }

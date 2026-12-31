@@ -1,34 +1,46 @@
 package defpackage;
-public final class ba0 extends al2 {
-    public final y90 a;
 
-    public ba0(y90 y90Var) {
-        this.a = y90Var;
-    }
+import java.util.List;
+public final class ba0 {
+    public int a;
+    public String b;
+    public int c;
+    public int d;
+    public long e;
+    public long f;
+    public long g;
+    public String h;
+    public List i;
+    public byte j;
 
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof al2) {
-                al2 al2Var = (al2) obj;
-                Object obj2 = zk2.a;
-                if (obj2.equals(obj2)) {
-                    if (this.a.equals(((ba0) al2Var).a)) {
-                        return true;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
+    public final ca0 a() {
+        String str;
+        if (this.j == 63 && (str = this.b) != null) {
+            return new ca0(this.a, str, this.c, this.d, this.e, this.f, this.g, this.h, this.i);
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return ((zk2.a.hashCode() ^ 1000003) * 1000003) ^ this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "ClientInfo{clientType=" + zk2.a + ", androidClientInfo=" + this.a + "}";
+        StringBuilder sb = new StringBuilder();
+        if ((this.j & 1) == 0) {
+            sb.append(" pid");
+        }
+        if (this.b == null) {
+            sb.append(" processName");
+        }
+        if ((this.j & 2) == 0) {
+            sb.append(" reasonCode");
+        }
+        if ((this.j & 4) == 0) {
+            sb.append(" importance");
+        }
+        if ((this.j & 8) == 0) {
+            sb.append(" pss");
+        }
+        if ((this.j & 16) == 0) {
+            sb.append(" rss");
+        }
+        if ((this.j & 32) == 0) {
+            sb.append(" timestamp");
+        }
+        une.b(os2.o("Missing required properties:", sb));
+        return null;
     }
 }

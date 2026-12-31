@@ -1,4 +1,3 @@
 package defpackage;
-public interface t9i {
-    void a(cz czVar);
+public final class t9i extends ycg {
 }

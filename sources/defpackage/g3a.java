@@ -1,23 +1,10 @@
 package defpackage;
-public abstract class g3a {
-    public boolean a;
-    public boolean b;
-    public long c = 104857600;
+public final class g3a {
+    public final long a;
+    public final int b;
 
-    public final boolean a() {
-        if (!this.a && !this.b) {
-            return false;
-        }
-        return true;
-    }
-
-    public void b() {
-        if (a()) {
-            this.b = false;
-            this.a = false;
-            return;
-        }
-        this.a = true;
-        this.b = true;
+    public g3a(long j, int i) {
+        this.a = j;
+        this.b = i;
     }
 }

@@ -1,75 +1,56 @@
 package defpackage;
-public abstract class w4g extends et2 {
-    public final ri0 k;
 
-    public w4g(ri0 ri0Var) {
-        this.k = ri0Var;
+import android.content.Context;
+import android.hardware.Sensor;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.view.WindowManager;
+public final class w4g implements SensorEventListener {
+    public final float[] a = new float[3];
+    public final float[] b = new float[3];
+    public int c;
+    public final WindowManager d;
+    public final SensorManager e;
+    public final Sensor f;
+    public boolean h;
+    public v4g n;
+
+    public w4g(Context context) {
+        this.d = (WindowManager) context.getSystemService("window");
+        SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
+        this.e = sensorManager;
+        this.f = sensorManager.getDefaultSensor(1);
     }
 
-    public void A(dqe dqeVar) {
-        n(new vp6(dqeVar, (byte) 0));
+    public static float a(int i, int i2) {
+        float f = i;
+        float M = pm.M(16.0f) << 1;
+        float f2 = (f + M) / f;
+        float f3 = i2;
+        return Math.max(f2, (M + f3) / f3);
     }
 
-    public void B() {
-        y(null, this.k);
-    }
-
-    @Override
-    public boolean a(u07 u07Var) {
-        return this.k.a(u07Var);
-    }
-
-    @Override
-    public dqe h() {
-        return this.k.h();
-    }
-
-    @Override
-    public final u07 i() {
-        return this.k.i();
-    }
-
-    @Override
-    public boolean j() {
-        return this.k.j();
-    }
-
-    @Override
-    public final void m(b1f b1fVar) {
-        this.j = lbf.r(null);
-        B();
-    }
-
-    @Override
-    public void t(u07 u07Var) {
-        this.k.t(u07Var);
-    }
-
-    @Override
-    public final h77 u(Integer num, h77 h77Var) {
-        Void r1 = (Void) num;
-        return z(h77Var);
+    public final void b(boolean z) {
+        if (this.h != z) {
+            this.h = z;
+            Sensor sensor = this.f;
+            if (sensor != null) {
+                SensorManager sensorManager = this.e;
+                if (z) {
+                    sensorManager.registerListener(this, sensor, 1);
+                } else {
+                    sensorManager.unregisterListener(this);
+                }
+            }
+        }
     }
 
     @Override
-    public final long v(long j, Integer num) {
-        Void r3 = (Void) num;
-        return j;
+    public final void onSensorChanged(android.hardware.SensorEvent r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w4g.onSensorChanged(android.hardware.SensorEvent):void");
     }
 
     @Override
-    public final int w(int i, Integer num) {
-        Void r2 = (Void) num;
-        return i;
-    }
-
-    @Override
-    public final void x(Integer num, ri0 ri0Var, dqe dqeVar) {
-        Void r1 = (Void) num;
-        A(dqeVar);
-    }
-
-    public h77 z(h77 h77Var) {
-        return h77Var;
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

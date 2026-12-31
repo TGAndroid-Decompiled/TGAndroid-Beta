@@ -1,77 +1,82 @@
 package defpackage;
+public final class i41 {
+    public static final i41 H;
+    public static final i41 I;
+    public static final i41 J;
+    public static final i41 K;
+    public static final i41 L;
+    public static final i41 M;
+    public static final i41[] N;
+    public static final i41 e;
+    public static final i41 f;
+    public static final i41 h;
+    public static final i41 n;
+    public static final i41 r;
+    public static final i41 s;
+    public static final i41 w;
+    public static final i41 x;
+    public static final i41 y;
+    public final String a;
+    public final int b;
+    public final boolean c;
+    public final h41 d;
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class i41 extends k31 {
-    public final lc9 a;
-    public final vo b;
-    public final vo c;
-    public final LinearLayout d;
-    public final int e;
-    public TextView f;
-
-    public i41(Context context, ule uleVar) {
-        super(context, uleVar);
-        int i = yle.qj;
-        this.e = getThemedColor(i);
-        setBackground(getThemedColor(yle.oj));
-        ?? imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView((View) imageView, euh.h(56.0f, 48.0f, 8388627));
-        getThemedColor(i);
-        getThemedColor(yle.pj);
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.d = linearLayout;
-        linearLayout.setOrientation(1);
-        addView(linearLayout, euh.i(-1.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
-        vo voVar = new vo(context, true, true, true);
-        this.b = voVar;
-        voVar.setPadding(nm.M(4.0f), 0, nm.M(4.0f), 0);
-        ane.U(voVar, i, uleVar);
-        voVar.setTextSize(nm.M(14.0f));
-        voVar.setTypeface(nm.o());
-        voVar.setEllipsizeByGradient(true);
-        linearLayout.addView(voVar, euh.o(-1, 20));
-        vo voVar2 = new vo(context, true, true, true);
-        this.c = voVar2;
-        voVar2.setPadding(nm.M(4.0f), 0, nm.M(4.0f), 0);
-        ane.U(voVar2, i, uleVar);
-        voVar2.setTypeface(Typeface.SANS_SERIF);
-        voVar2.setTextSize(nm.M(13.0f));
-        voVar2.setEllipsizeByGradient(true);
-        linearLayout.addView(voVar2, euh.o(-1, 18));
+    static {
+        h41 h41Var = h41.SAVED_TO_GALLERY;
+        i41 i41Var = new i41("PHOTO", 0, "PhotoSavedHint", 2131746796, h41Var);
+        e = i41Var;
+        i41 i41Var2 = new i41("PHOTOS", 1, "PhotosSavedHint", h41Var);
+        f = i41Var2;
+        i41 i41Var3 = new i41("VIDEO", 2, "VideoSavedHint", 2131742994, h41Var);
+        h = i41Var3;
+        i41 i41Var4 = new i41("VIDEOS", 3, "VideosSavedHint", h41Var);
+        n = i41Var4;
+        i41 i41Var5 = new i41("LIVEPHOTO", 4, "LivePhotoSavedHint", 2131748470, h41Var);
+        r = i41Var5;
+        i41 i41Var6 = new i41("LIVEPHOTOS", 5, "LivePhotosSavedHint", h41Var);
+        s = i41Var6;
+        i41 i41Var7 = new i41("MEDIA", 6, "MediaSavedHint", h41Var);
+        w = i41Var7;
+        h41 h41Var2 = h41.SAVED_TO_DOWNLOADS;
+        i41 i41Var8 = new i41("PHOTO_TO_DOWNLOADS", 7, "PhotoSavedToDownloadsHintLinked", 2131746795, h41Var2);
+        x = i41Var8;
+        i41 i41Var9 = new i41("VIDEO_TO_DOWNLOADS", 8, "VideoSavedToDownloadsHintLinked", 2131742993, h41Var2);
+        y = i41Var9;
+        i41 i41Var10 = new i41("GIF", 9, "GifSavedHint", 2131750350, h41.SAVED_TO_GIFS);
+        H = i41Var10;
+        i41 i41Var11 = new i41("GIF_TO_DOWNLOADS", 10, "GifSavedToDownloadsHintLinked", 2131750349, h41Var2);
+        I = i41Var11;
+        h41 h41Var3 = h41.SAVED_TO_MUSIC;
+        i41 i41Var12 = new i41("AUDIO", 11, "AudioSavedHint", 2131753862, h41Var3);
+        J = i41Var12;
+        i41 i41Var13 = new i41("AUDIOS", 12, "AudiosSavedHint", h41Var3);
+        K = i41Var13;
+        i41 i41Var14 = new i41("UNKNOWN", 13, "FileSavedHintLinked", 2131750751, h41Var2);
+        L = i41Var14;
+        i41 i41Var15 = new i41("UNKNOWNS", 14, "FilesSavedHintLinked", h41Var2);
+        M = i41Var15;
+        N = new i41[]{i41Var, i41Var2, i41Var3, i41Var4, i41Var5, i41Var6, i41Var7, i41Var8, i41Var9, i41Var10, i41Var11, i41Var12, i41Var13, i41Var14, i41Var15};
     }
 
-    @Override
-    public CharSequence getAccessibilityText() {
-        return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
+    public i41(String str, int i, String str2, h41 h41Var) {
+        this.a = str2;
+        this.d = h41Var;
+        this.b = 0;
+        this.c = true;
     }
 
-    @Override
-    public final void onShow() {
-        super.onShow();
-        this.a.d();
+    public static i41 valueOf(String str) {
+        return (i41) Enum.valueOf(i41.class, str);
     }
 
-    public void setMultilineTitle(CharSequence charSequence) {
-        TextView textView = this.f;
-        vo voVar = this.b;
-        if (textView == null) {
-            TextView textView2 = new TextView(getContext());
-            this.f = textView2;
-            textView2.setPadding(nm.M(4.0f), 0, nm.M(4.0f), nm.M(1.0f));
-            this.f.setTextColor(this.e);
-            this.f.setTextSize(1, 14.0f);
-            this.f.setTypeface(nm.o());
-            this.d.addView(this.f, 0, euh.o(-1, -2));
-            voVar.setVisibility(8);
-        }
-        voVar.c(charSequence, false, true);
-        this.f.setText(charSequence);
+    public static i41[] values() {
+        return (i41[]) N.clone();
+    }
+
+    public i41(String str, int i, String str2, int i2, h41 h41Var) {
+        this.a = str2;
+        this.b = i2;
+        this.d = h41Var;
+        this.c = false;
     }
 }

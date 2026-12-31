@@ -3,48 +3,41 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class c5d extends TLObject {
-    public String domain;
-    public long favicon;
+public final class c5d extends a2d {
+    public int date;
+    public String device;
     private int flags;
-    public String title;
-    public String url;
-
-    public static c5d a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-1824741993 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (c5d) TLObject.TLdeserialize("webDomainException", tLObject, inputSerializedData, i, z);
-    }
+    public long hash;
+    public String location;
+    public boolean unconfirmed;
 
     @Override
     public final String getName() {
-        return "webDomainException";
+        return "updateNewAuthorization";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.domain = inputSerializedData.readString(z);
-        this.url = inputSerializedData.readString(z);
-        this.title = inputSerializedData.readString(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.unconfirmed = TLObject.hasFlag(readInt32, 1);
+        this.hash = inputSerializedData.readInt64(z);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.favicon = inputSerializedData.readInt64(z);
+            this.date = inputSerializedData.readInt32(z);
+            this.device = inputSerializedData.readString(z);
+            this.location = inputSerializedData.readString(z);
         }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1824741993);
+        outputSerializedData.writeInt32(-1991136273);
         outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeString(this.domain);
-        outputSerializedData.writeString(this.url);
-        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeInt64(this.hash);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt64(this.favicon);
+            outputSerializedData.writeInt32(this.date);
+            outputSerializedData.writeString(this.device);
+            outputSerializedData.writeString(this.location);
         }
     }
 }

@@ -1,85 +1,102 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
-public abstract class qb7 {
-    public static final char[] a;
+import android.os.SystemClock;
+import java.util.HashMap;
+public final class qb7 implements Runnable {
+    public final byte a = 0;
+    public final int b;
+    public final boolean c;
+    public final int d;
+    public final long e;
+    public final long f;
+    public final long h;
+    public final Object n;
 
-    static {
-        char[] cArr = new char[80];
-        a = cArr;
-        Arrays.fill(cArr, ' ');
+    public qb7(gg7 gg7Var, long j, long j2, long j3, boolean z, int i, int i2) {
+        this.n = gg7Var;
+        this.e = j;
+        this.f = j2;
+        this.h = j3;
+        this.c = z;
+        this.b = i;
+        this.d = i2;
     }
 
-    public static void a(int i, StringBuilder sb) {
-        while (i > 0) {
-            int i2 = 80;
-            if (i <= 80) {
-                i2 = i;
-            }
-            sb.append(a, 0, i2);
-            i -= i2;
-        }
-    }
-
-    public static void b(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            for (Object obj2 : (List) obj) {
-                b(sb, i, str, obj2);
-            }
-        } else if (obj instanceof Map) {
-            for (Map.Entry entry : ((Map) obj).entrySet()) {
-                b(sb, i, str, entry);
-            }
-        } else {
-            sb.append('\n');
-            a(i, sb);
-            if (!str.isEmpty()) {
-                StringBuilder sb2 = new StringBuilder();
-                sb2.append(Character.toLowerCase(str.charAt(0)));
-                for (int i2 = 1; i2 < str.length(); i2++) {
-                    char charAt = str.charAt(i2);
-                    if (Character.isUpperCase(charAt)) {
-                        sb2.append("_");
-                    }
-                    sb2.append(Character.toLowerCase(charAt));
+    @Override
+    public final void run() {
+        yf7 yf7Var;
+        byte b = this.a;
+        long j = this.h;
+        long j2 = this.f;
+        boolean z = this.c;
+        Object obj = this.n;
+        switch (b) {
+            case 0:
+                gg7 gg7Var = (gg7) obj;
+                bm6 bm6Var = gg7Var.O1;
+                HashMap hashMap = gg7Var.Q1;
+                long j3 = this.e;
+                int i = (j3 > 0L ? 1 : (j3 == 0L ? 0 : -1));
+                if (i != 0) {
+                    yf7Var = (yf7) hashMap.get(j2 + "_" + j3);
+                } else {
+                    yf7Var = (yf7) bm6Var.f(j2);
                 }
-                str = sb2.toString();
-            }
-            sb.append(str);
-            if (obj instanceof String) {
-                sb.append(": \"");
-                h71 h71Var = h71.c;
-                sb.append(r3i.a(new h71(((String) obj).getBytes(qy5.a))));
-                sb.append('\"');
-            } else if (obj instanceof h71) {
-                sb.append(": \"");
-                sb.append(r3i.a((h71) obj));
-                sb.append('\"');
-            } else if (obj instanceof c05) {
-                sb.append(" {");
-                c((c05) obj, sb, i + 2);
-                sb.append("\n");
-                a(i, sb);
-                sb.append("}");
-            } else if (obj instanceof Map.Entry) {
-                sb.append(" {");
-                Map.Entry entry2 = (Map.Entry) obj;
-                int i3 = i + 2;
-                b(sb, i3, "key", entry2.getKey());
-                b(sb, i3, "value", entry2.getValue());
-                sb.append("\n");
-                a(i, sb);
-                sb.append("}");
-            } else {
-                sb.append(": ");
-                sb.append(obj);
-            }
+                if (yf7Var == 0) {
+                    yf7Var = new Object();
+                    yf7Var.a = j2;
+                    yf7Var.b = j3;
+                    yf7Var.c = j;
+                    yf7Var.f = SystemClock.elapsedRealtime() + 5000;
+                    if (!z) {
+                        if (i != 0) {
+                            hashMap.put(j2 + "_" + j3, yf7Var);
+                            gg7Var.P1.add(yf7Var);
+                        } else {
+                            bm6Var.k(j2, yf7Var);
+                            gg7Var.N1.add(yf7Var);
+                        }
+                    }
+                }
+                yf7Var.e = this.b;
+                yf7Var.d = this.d;
+                if (z) {
+                    gg7Var.P(yf7Var);
+                    return;
+                }
+                return;
+            default:
+                qab qabVar = (qab) obj;
+                if (!qabVar.i) {
+                    int i2 = qabVar.h;
+                    int i3 = this.b;
+                    if (i3 == i2) {
+                        int i4 = this.d;
+                        if (z) {
+                            if (qabVar.m == i4) {
+                                qabVar.m = -1;
+                            }
+                            qabVar.A = false;
+                            qabVar.q();
+                            return;
+                        }
+                        long j4 = this.e;
+                        qabVar.j(i4, null, null, j4, new long[]{j2}, new long[]{j}, j4, null, i3);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
     }
 
-    public static void c(defpackage.c05 r21, java.lang.StringBuilder r22, int r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qb7.c(c05, java.lang.StringBuilder, int):void");
+    public qb7(qab qabVar, int i, boolean z, int i2, long j, long j2, long j3) {
+        this.n = qabVar;
+        this.b = i;
+        this.c = z;
+        this.d = i2;
+        this.e = j;
+        this.f = j2;
+        this.h = j3;
     }
 }

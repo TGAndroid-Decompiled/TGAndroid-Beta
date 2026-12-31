@@ -1,56 +1,66 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class fg1 implements qg9 {
-    public final ng1 a;
+import j$.util.function.Function$CC;
+import java.util.List;
+import java.util.function.Function;
+public final class fg1 implements Function {
+    public final byte a;
+    public final Object b;
 
-    public fg1(ng1 ng1Var) {
-        this.a = ng1Var;
+    public fg1(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    public final Function andThen(Function function) {
+        byte b = this.a;
+        return Function$CC.$default$andThen(this, function);
     }
 
     @Override
-    public final void f(int i, View view) {
-        int i2;
-        int i3;
-        int i4;
-        boolean z = view instanceof jg1;
-        ng1 ng1Var = this.a;
-        if (z) {
-            jg1 jg1Var = (jg1) view;
-            a4d a4dVar = jg1Var.w;
-            if (a4dVar != null && !jg1Var.r) {
-                if (a4dVar.editable && ng1Var.y == 0) {
-                    ng1Var.b.E0(0);
-                    ng1Var.l0(true);
-                    return;
+    public final Object apply(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                vg1 vg1Var = (vg1) obj2;
+                Long l = (Long) obj;
+                if (l.longValue() < 0) {
+                    iqb O0 = vg1Var.getMessagesController().O0(Long.valueOf(-l.longValue()));
+                    if (O0 == null) {
+                        return null;
+                    }
+                    return O0.title;
                 }
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ng1Var.getResourceProvider(), ng1Var.getParentActivity());
-                if (a4dVar.active) {
-                    i2 = 2131743079;
-                } else {
-                    i2 = 2131743086;
+                return iif.l(vg1Var.getMessagesController().b2(l));
+            default:
+                qa0 qa0Var = (qa0) obj2;
+                oz2 oz2Var = (oz2) obj;
+                pa0 a = qa0Var.a();
+                sa0 sa0Var = qa0Var.c;
+                ra0 a2 = sa0Var.a();
+                ta0 ta0Var = sa0Var.a;
+                List list = ta0Var.a;
+                va0 va0Var = ta0Var.b;
+                jz2 jz2Var = ta0Var.c;
+                wa0 wa0Var = ta0Var.e;
+                List list2 = ta0Var.f;
+                if (list2 == null) {
+                    StringBuilder sb = new StringBuilder();
+                    if (list2 == null) {
+                        sb.append(" binaries");
+                    }
+                    une.b(os2.o("Missing required properties:", sb));
+                    return null;
                 }
-                String M0 = fj6.M0(i2, null);
-                ze zeVar = alertDialog$Builder.a;
-                zeVar.V = M0;
-                if (a4dVar.active) {
-                    i3 = 2131743077;
-                } else {
-                    i3 = 2131743084;
-                }
-                zeVar.X = fj6.M0(i3, null);
-                if (a4dVar.active) {
-                    i4 = 2131748967;
-                } else {
-                    i4 = 2131744876;
-                }
-                alertDialog$Builder.j(fj6.M0(i4, null), new no(this, a4dVar, i, view, (byte) 2));
-                alertDialog$Builder.g(fj6.M0(2131752532, null), new pn0((byte) 22));
-                alertDialog$Builder.o();
-            }
-        } else if (view instanceof hg1) {
-            ng1Var.l0(true);
+                a2.a = new ta0(list, va0Var, jz2Var, oz2Var, wa0Var, list2);
+                a.d = a2.a();
+                return a.a();
         }
+    }
+
+    public final Function compose(Function function) {
+        byte b = this.a;
+        return Function$CC.$default$compose(this, function);
     }
 }

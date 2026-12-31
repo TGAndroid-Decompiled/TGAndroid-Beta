@@ -2,25 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class o6c extends h6c {
-    public oac stickerset;
-    public int thumb_version;
+public final class o6c extends n6c {
+    public long gift_id;
 
     @Override
     public final String getName() {
-        return "inputStickerSetThumb";
+        return "inputStarGiftAuction";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.stickerset = oac.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.thumb_version = inputSerializedData.readInt32(z);
+        this.gift_id = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1652231205);
-        this.stickerset.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.thumb_version);
+        outputSerializedData.writeInt32(48327832);
+        outputSerializedData.writeInt64(this.gift_id);
     }
 }

@@ -1,28 +1,16 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class rkc extends TLObject {
-    public static final int a = 0;
-    public String title;
-    public String url;
-
-    @Override
-    public final String getName() {
-        return "paymentFormMethod";
-    }
-
+import org.telegram.tgnet.Vector;
+public final class rkc extends qkc {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
         this.url = inputSerializedData.readString(z);
-        this.title = inputSerializedData.readString(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1996951013);
-        outputSerializedData.writeString(this.url);
-        outputSerializedData.writeString(this.title);
+        this.webpage_id = inputSerializedData.readInt64(z);
+        this.author_photo_id = inputSerializedData.readInt64(z);
+        this.author = inputSerializedData.readString(z);
+        this.date = inputSerializedData.readInt32(z);
+        this.blocks = Vector.deserialize(inputSerializedData, new une((byte) 14), z);
+        this.caption = qbi.a(urc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z));
     }
 }

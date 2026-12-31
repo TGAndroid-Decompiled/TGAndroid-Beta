@@ -1,99 +1,112 @@
 package defpackage;
-public abstract class k6f {
-    public static final mv2 a = new mv2("UNDEFINED", (byte) 3);
-    public static final mv2 b = new mv2("REUSABLE_CLAIMED", (byte) 3);
 
-    public static void a(int i, Object obj) {
-        if (obj != null && !b(i, obj)) {
-            ClassCastException classCastException = new ClassCastException(zt6.o(obj.getClass().getName(), " cannot be cast to ", mob.j(i, "kotlin.jvm.functions.Function")));
-            vy5.e(classCastException, k6f.class.getName());
-            throw classCastException;
-        }
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+public final class k6f extends zx5 {
+    public boolean e;
+    public final l6f f;
+
+    public k6f(l6f l6fVar) {
+        this.f = l6fVar;
     }
 
-    public static boolean b(int i, Object obj) {
-        int i2;
-        if (obj instanceof mx4) {
-            if (obj instanceof vx4) {
-                i2 = ((vx4) obj).getArity();
-            } else if (obj instanceof vw4) {
-                i2 = 0;
-            } else if (obj instanceof xw4) {
-                i2 = 1;
-            } else if (obj instanceof lx4) {
-                i2 = 2;
-            } else if (obj instanceof nx4) {
-                i2 = 3;
-            } else {
-                i2 = -1;
+    @Override
+    public final void a(RecyclerView recyclerView, rc9 rc9Var) {
+        super.a(recyclerView, rc9Var);
+        rc9Var.a.setPressed(false);
+    }
+
+    @Override
+    public final int f(RecyclerView recyclerView, rc9 rc9Var) {
+        l6f l6fVar = this.f;
+        ArrayList arrayList = l6fVar.b;
+        int m = zx5.m(0, 0);
+        int b = rc9Var.b();
+        if (b >= 0 && b < arrayList.size() && ((g6f) arrayList.get(b)).c != null && gd2.y(15, l6fVar.g())) {
+            fyb fybVar = ((g6f) arrayList.get(b)).c;
+            if (l6fVar.e0.isEmpty()) {
+                View view = rc9Var.a;
+                if ((view instanceof j6f) && fybVar.id == 1) {
+                    this.e = true;
+                    ((j6f) view).setSliding(true);
+                    return zx5.m(0, 4);
+                }
             }
-            if (i2 == i) {
-                return true;
+            if (fybVar.pinned) {
+                return zx5.m(3, 0);
             }
+        }
+        return m;
+    }
+
+    @Override
+    public final boolean l() {
+        return !this.f.e0.isEmpty();
+    }
+
+    @Override
+    public final boolean o(RecyclerView recyclerView, rc9 rc9Var, rc9 rc9Var2) {
+        int b;
+        l6f l6fVar = this.f;
+        ArrayList arrayList = l6fVar.b;
+        if (rc9Var.f == rc9Var2.f && (b = rc9Var2.b()) >= 0 && b < arrayList.size() && ((g6f) arrayList.get(b)).c != null && ((g6f) arrayList.get(b)).c.pinned) {
+            i93 i93Var = l6fVar.r;
+            int b2 = rc9Var.b();
+            int b3 = rc9Var2.b();
+            l6f l6fVar2 = (l6f) i93Var.e;
+            ArrayList arrayList2 = l6fVar2.b;
+            arrayList2.add(b3, (g6f) arrayList2.remove(b2));
+            ac9 itemAnimator = l6fVar2.R.getItemAnimator();
+            e6f e6fVar = l6fVar2.M0;
+            if (itemAnimator != e6fVar) {
+                l6fVar2.R.setItemAnimator(e6fVar);
+            }
+            i93Var.j(b2, b3);
+            return true;
         }
         return false;
     }
 
-    public static final void c(wy2 wy2Var, Object obj) {
-        Object vr2Var;
-        r7f r7fVar;
-        if (wy2Var instanceof os3) {
-            os3 os3Var = (os3) wy2Var;
-            mz2 mz2Var = os3Var.d;
-            xy2 xy2Var = os3Var.e;
-            Throwable a2 = co9.a(obj);
-            if (a2 == null) {
-                vr2Var = obj;
-            } else {
-                vr2Var = new vr2(a2, false);
-            }
-            if (mz2Var.e(xy2Var.getContext())) {
-                os3Var.f = vr2Var;
-                os3Var.c = 1;
-                mz2Var.d(xy2Var.getContext(), os3Var);
-                return;
-            }
-            g84 a3 = cpe.a();
-            if (a3.c >= 4294967296L) {
-                os3Var.f = vr2Var;
-                os3Var.c = 1;
-                vt vtVar = a3.e;
-                if (vtVar == null) {
-                    vtVar = new vt();
-                    a3.e = vtVar;
-                }
-                vtVar.addLast(os3Var);
-                return;
-            }
-            a3.j(true);
-            try {
-                i26 i26Var = (i26) xy2Var.getContext().get(lo7.b);
-                if (i26Var != null && !i26Var.isActive()) {
-                    os3Var.resumeWith(wzh.a(i26Var.getCancellationException()));
-                } else {
-                    Object obj2 = os3Var.h;
-                    jz2 context = xy2Var.getContext();
-                    Object c = ojg.c(context, obj2);
-                    if (c != ojg.a) {
-                        r7fVar = qhh.c(xy2Var, context, c);
-                    } else {
-                        r7fVar = null;
-                    }
-                    xy2Var.resumeWith(obj);
-                    if (r7fVar == null || r7fVar.S()) {
-                        ojg.a(context, c);
-                    }
-                }
-                do {
-                } while (a3.m());
-            } finally {
-                try {
-                    return;
-                } finally {
+    @Override
+    public final void q(rc9 rc9Var, int i) {
+        l6f l6fVar = this.f;
+        if (i == 0) {
+            ArrayList arrayList = l6fVar.b;
+            ArrayList arrayList2 = new ArrayList();
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                fyb fybVar = ((g6f) arrayList.get(i2)).c;
+                if (fybVar != null && fybVar.pinned) {
+                    arrayList2.add(Integer.valueOf(fybVar.id));
                 }
             }
+            l6fVar.getMessagesController().m4.x(arrayList2, l6fVar.a);
             return;
         }
-        wy2Var.resumeWith(obj);
+        l6fVar.R.P0(false);
+        rc9Var.a.setPressed(true);
+    }
+
+    @Override
+    public final void r(rc9 rc9Var) {
+        if (rc9Var != null) {
+            j6f j6fVar = (j6f) rc9Var.a;
+            fyb fybVar = j6fVar.Q;
+            l6f l6fVar = this.f;
+            if (fybVar != null) {
+                r5f r5fVar = l6fVar.getMessagesController().m4;
+                long j = l6fVar.a;
+                fyb fybVar2 = j6fVar.Q;
+                r5fVar.B(fybVar2.id, j, fybVar2.hidden);
+            }
+            l6fVar.g1 = j6fVar;
+            int i = c6f.s3;
+            l6fVar.R.K1(!j6fVar.Q.hidden, j6fVar);
+            l6fVar.h1(true, true);
+            fyb fybVar3 = j6fVar.g5;
+            if (fybVar3 != null) {
+                j6fVar.setTopicIcon(fybVar3);
+            }
+        }
     }
 }

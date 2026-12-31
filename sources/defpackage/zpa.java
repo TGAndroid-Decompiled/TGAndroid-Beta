@@ -1,30 +1,49 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-public final class zpa implements re, an7 {
-    public final nsa a;
-    public final TL_stories.StoryItem b;
+import android.content.Context;
+import android.view.View;
+public final class zpa extends View {
+    public final byte a;
+    public final cqa b;
 
-    public zpa(nsa nsaVar, TL_stories.StoryItem storyItem) {
-        this.a = nsaVar;
-        this.b = storyItem;
+    public zpa(cqa cqaVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = cqaVar;
     }
 
     @Override
-    public final void a(String str) {
-        this.a.F0(this.b, str);
+    public final void invalidate() {
+        switch (this.a) {
+            case 0:
+                super.invalidate();
+                this.b.L();
+                return;
+            default:
+                super.invalidate();
+                return;
+        }
     }
 
     @Override
-    public final void u(ze zeVar, int i) {
-        ArrayList arrayList = new ArrayList(1);
-        arrayList.add(this.b);
-        nsa nsaVar = this.a;
-        e eVar = nsaVar.k1;
-        eVar.getMessagesController().S1().r(arrayList, nsaVar.c1);
-        v41.b0(eVar).Q(2131624068, 36, fj6.G(1, "StoriesDeleted", new Object[0])).j();
-        nsaVar.E(false);
+    public final void onDraw(android.graphics.Canvas r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zpa.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 0:
+                super.setVisibility(i);
+                aqa aqaVar = this.b.Q;
+                if (aqaVar != null) {
+                    aqaVar.b();
+                    return;
+                }
+                return;
+            default:
+                super.setVisibility(i);
+                return;
+        }
     }
 }

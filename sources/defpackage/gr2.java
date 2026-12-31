@@ -1,202 +1,212 @@
 package defpackage;
 
-import java.util.AbstractMap;
-import java.util.Iterator;
-public abstract class gr2 implements Iterator {
-    public final byte a = 0;
-    public int b;
-    public int c;
-    public int d;
-    public final AbstractMap e;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.Surface;
+import com.google.android.gms.tasks.CancellationToken;
+import com.google.android.gms.tasks.CancellationTokenSource;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.android.gms.tasks.Tasks;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
+public abstract class gr2 implements x4g, q25 {
+    public final Object a;
+    public final Object b;
+    public Object c;
 
-    public gr2(ir2 ir2Var, byte b) {
-        int i;
-        this.e = ir2Var;
-        this.b = ir2Var.f;
-        if (ir2Var.isEmpty()) {
-            i = -1;
+    public gr2(byte b) {
+        switch (b) {
+            case 1:
+                this.b = new AtomicInteger(0);
+                this.c = new AtomicBoolean(false);
+                this.a = new gk4((byte) 16);
+                return;
+            case 2:
+            default:
+                this.a = new Paint(2);
+                this.b = new gga(Shader.TileMode.REPEAT);
+                this.c = new float[4];
+                return;
+            case 3:
+                this.a = new Paint(2);
+                this.b = new Paint();
+                this.c = new Paint(2);
+                return;
+        }
+    }
+
+    public final Task a(final Executor executor, Callable callable, final CancellationToken cancellationToken) {
+        boolean z;
+        if (((AtomicInteger) this.b).get() > 0) {
+            z = true;
         } else {
-            i = 0;
+            z = false;
         }
-        this.c = i;
-        this.d = -1;
+        z6i.k(z);
+        if (cancellationToken.isCancellationRequested()) {
+            return Tasks.forCanceled();
+        }
+        final CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
+        final TaskCompletionSource taskCompletionSource = new TaskCompletionSource(cancellationTokenSource.getToken());
+        ((gk4) this.a).Z(new w47(this, cancellationToken, cancellationTokenSource, callable, taskCompletionSource), new Executor() {
+            @Override
+            public final void execute(Runnable runnable) {
+                try {
+                    executor.execute(runnable);
+                } catch (RuntimeException e) {
+                    if (cancellationToken.isCancellationRequested()) {
+                        cancellationTokenSource.cancel();
+                    } else {
+                        taskCompletionSource.setException(e);
+                    }
+                    throw e;
+                }
+            }
+        });
+        return taskCompletionSource.getTask();
     }
 
-    public abstract Object a(int i);
-
-    public abstract Object b(int i);
-
-    @Override
-    public final boolean hasNext() {
-        switch (this.a) {
-            case 0:
-                if (this.c >= 0) {
-                    return true;
-                }
-                return false;
-            case 1:
-                if (this.c >= 0) {
-                    return true;
-                }
-                return false;
-            default:
-                if (this.c >= 0) {
-                    return true;
-                }
-                return false;
-        }
-    }
-
-    @Override
-    public final Object next() {
-        byte b = this.a;
-        int i = -1;
-        AbstractMap abstractMap = this.e;
-        Object obj = null;
-        switch (b) {
-            case 0:
-                ir2 ir2Var = (ir2) abstractMap;
-                if (ir2Var.f == this.b) {
-                    if (hasNext()) {
-                        int i2 = this.c;
-                        this.d = i2;
-                        obj = a(i2);
-                        int i3 = this.c + 1;
-                        if (i3 < ir2Var.h) {
-                            i = i3;
-                        }
-                        this.c = i;
-                    } else {
-                        wa5.o();
-                    }
-                } else {
-                    sh.c();
-                }
-                return obj;
-            case 1:
-                ir2 ir2Var2 = (ir2) abstractMap;
-                if (ir2Var2.f == this.b) {
-                    if (hasNext()) {
-                        int i4 = this.c;
-                        this.d = i4;
-                        obj = b(i4);
-                        int i5 = this.c + 1;
-                        if (i5 < ir2Var2.h) {
-                            i = i5;
-                        }
-                        this.c = i;
-                    } else {
-                        wa5.o();
-                    }
-                } else {
-                    sh.c();
-                }
-                return obj;
-            default:
-                ir2 ir2Var3 = (ir2) abstractMap;
-                if (ir2Var3.f == this.b) {
-                    if (hasNext()) {
-                        int i6 = this.c;
-                        this.d = i6;
-                        obj = b(i6);
-                        int i7 = this.c + 1;
-                        if (i7 < ir2Var3.h) {
-                            i = i7;
-                        }
-                        this.c = i;
-                    } else {
-                        wa5.o();
-                    }
-                } else {
-                    sh.c();
-                }
-                return obj;
+    public final void b(Canvas canvas, Bitmap bitmap, l4g l4gVar) {
+        Paint paint = (Paint) this.c;
+        paint.setShader(null);
+        paint.setColor(-16777216);
+        paint.setAlpha(l4gVar.a);
+        RectF rectF = l4gVar.b;
+        float f = l4gVar.e;
+        float width = bitmap.getWidth() * f;
+        float height = bitmap.getHeight() * f;
+        int floor = (int) Math.floor((rectF.left - l4gVar.f) / width);
+        int ceil = (int) Math.ceil((rectF.right - l4gVar.f) / width);
+        int ceil2 = (int) Math.ceil((rectF.bottom - l4gVar.g) / height);
+        for (int floor2 = (int) Math.floor((rectF.top - l4gVar.g) / height); floor2 < ceil2; floor2++) {
+            for (int i = floor; i < ceil; i++) {
+                canvas.save();
+                canvas.translate((i * width) + l4gVar.f, (floor2 * height) + l4gVar.g);
+                canvas.scale(f, f);
+                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+                canvas.restore();
+            }
         }
     }
 
-    @Override
-    public final void remove() {
-        byte b = this.a;
+    public final void c(Canvas canvas, l4g l4gVar) {
+        int i = l4gVar.a;
+        Paint paint = (Paint) this.a;
+        if (i >= 255) {
+            paint.setXfermode(kr2.a);
+            paint.setAlpha(255);
+        } else {
+            paint.setXfermode(null);
+            paint.setAlpha(l4gVar.a);
+        }
+        canvas.drawRect(l4gVar.b, paint);
+    }
+
+    public void e() {
+        synchronized (this.b) {
+            bf3 bf3Var = (bf3) this.c;
+            if (bf3Var != null) {
+                ((pmf) this.a).g(bf3Var);
+            }
+        }
+    }
+
+    public Surface f() {
+        throw new UnsupportedOperationException();
+    }
+
+    public int g() {
+        return 0;
+    }
+
+    public abstract void h();
+
+    public void i(Bitmap bitmap, ut4 ut4Var, vt2 vt2Var) {
+        throw new UnsupportedOperationException();
+    }
+
+    public void j(int i, long j) {
+        throw new UnsupportedOperationException();
+    }
+
+    public void k(ut4 ut4Var) {
+        throw new UnsupportedOperationException();
+    }
+
+    public final void o(bf3 bf3Var) {
+        synchronized (this.b) {
+            this.c = bf3Var;
+        }
+    }
+
+    public void p(um7 um7Var) {
+        throw new UnsupportedOperationException();
+    }
+
+    public abstract void q(wd3 wd3Var);
+
+    public final boolean r(Bitmap bitmap, l4g l4gVar) {
+        gga ggaVar = (gga) this.b;
+        boolean c = ggaVar.c(bitmap);
+        ggaVar.d.setLocalMatrix(l4gVar.d);
+        Matrix matrix = l4gVar.d;
+        float[] fArr = (float[]) this.c;
+        gga.d(matrix, fArr);
         boolean z = false;
-        AbstractMap abstractMap = this.e;
-        switch (b) {
-            case 0:
-                ir2 ir2Var = (ir2) abstractMap;
-                if (ir2Var.f == this.b) {
-                    if (this.d >= 0) {
-                        z = true;
-                    }
-                    wyh.p("no calls to next() since the last call to remove()", z);
-                    this.b += 32;
-                    int i = this.d;
-                    Object obj = ir2.x;
-                    ir2Var.remove(ir2Var.g(i));
-                    this.c--;
-                    this.d = -1;
-                    return;
-                }
-                sh.c();
-                return;
-            case 1:
-                ir2 ir2Var2 = (ir2) abstractMap;
-                int i2 = ir2Var2.f;
-                int i3 = this.b;
-                if (i2 == i3) {
-                    int i4 = this.d;
-                    if (i4 >= 0) {
-                        z = true;
-                    }
-                    if (z) {
-                        this.b = i3 + 32;
-                        Object[] objArr = ir2Var2.d;
-                        objArr.getClass();
-                        ir2Var2.remove(objArr[i4]);
-                        this.c--;
-                        this.d = -1;
-                        return;
-                    }
-                    rfe.b("no calls to next() since the last call to remove()");
-                    return;
-                }
-                sh.c();
-                return;
-            default:
-                ir2 ir2Var3 = (ir2) abstractMap;
-                int i5 = ir2Var3.f;
-                int i6 = this.b;
-                if (i5 == i6) {
-                    int i7 = this.d;
-                    if (i7 >= 0) {
-                        z = true;
-                    }
-                    if (z) {
-                        this.b = i6 + 32;
-                        Object[] objArr2 = ir2Var3.d;
-                        objArr2.getClass();
-                        ir2Var3.remove(objArr2[i7]);
-                        this.c--;
-                        this.d = -1;
-                        return;
-                    }
-                    rfe.b("no calls to next() since the last call to remove()");
-                    return;
-                }
-                sh.c();
-                return;
+        if (gga.a(fArr[0]) && gga.a(fArr[1])) {
+            z = true;
         }
+        ggaVar.b(z);
+        return c;
     }
 
-    public gr2(ir2 ir2Var, char c) {
-        this.e = ir2Var;
-        this.b = ir2Var.f;
-        this.c = ir2Var.isEmpty() ? -1 : 0;
-        this.d = -1;
+    public void s() {
+        ((pmf) this.a).f(new bf3(this, (byte) 1), true);
     }
 
-    public gr2(ir2 ir2Var) {
-        this.e = ir2Var;
-        this.b = ir2Var.f;
-        this.c = ir2Var.isEmpty() ? -1 : 0;
-        this.d = -1;
+    public final void t(Executor executor) {
+        boolean z;
+        if (((AtomicInteger) this.b).get() > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        z6i.k(z);
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        ((gk4) this.a).Z(new kv4(this, taskCompletionSource, (byte) 22), executor);
+        taskCompletionSource.getTask();
+    }
+
+    @Override
+    public final void t0() {
+        ((pmf) this.a).f(new bf3(this, (byte) 3), true);
+    }
+
+    public void d() {
+    }
+
+    public void l() {
+    }
+
+    public void m() {
+    }
+
+    @Override
+    public void E(t25 t25Var) {
+    }
+
+    public void n(ut4 ut4Var, boolean z) {
+    }
+
+    public gr2(pmf pmfVar) {
+        this.a = pmfVar;
+        this.b = new Object();
     }
 }

@@ -1,21 +1,121 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class xg0 extends c4 {
-    public static final Parcelable.Creator<xg0> CREATOR = new mnh((byte) 27);
-    public String a;
-    public String b;
-    public int c;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+public abstract class xg0 implements l40 {
+    public h40 b;
+    public h40 c;
+    public h40 d;
+    public h40 e;
+    public ByteBuffer f;
+    public ByteBuffer g;
+    public boolean h;
+
+    public xg0() {
+        ByteBuffer byteBuffer = l40.a;
+        this.f = byteBuffer;
+        this.g = byteBuffer;
+        h40 h40Var = h40.e;
+        this.d = h40Var;
+        this.e = h40Var;
+        this.b = h40Var;
+        this.c = h40Var;
+    }
+
+    public h40 a(h40 h40Var) {
+        if (h40Var.c == 2) {
+            if (h40Var.a == -1) {
+                return h40.e;
+            }
+            return h40Var;
+        }
+        throw new k40(h40Var);
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.l(parcel, 2, this.a);
-        n0i.l(parcel, 3, this.b);
-        int i2 = this.c;
-        n0i.q(parcel, 4, 4);
-        parcel.writeInt(i2);
-        n0i.s(parcel, r);
+    public boolean d() {
+        if (this.h && this.g == l40.a) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public ByteBuffer e() {
+        ByteBuffer byteBuffer = this.g;
+        this.g = l40.a;
+        return byteBuffer;
+    }
+
+    @Override
+    public final void f(j40 j40Var) {
+        this.g = l40.a;
+        this.h = false;
+        this.b = this.d;
+        this.c = this.e;
+        b();
+    }
+
+    @Override
+    public final h40 h(h40 h40Var) {
+        this.d = h40Var;
+        this.e = a(h40Var);
+        if (isActive()) {
+            return this.e;
+        }
+        return h40.e;
+    }
+
+    @Override
+    public final void i() {
+        this.h = true;
+        c();
+    }
+
+    @Override
+    public boolean isActive() {
+        if (this.e != h40.e) {
+            return true;
+        }
+        return false;
+    }
+
+    public final ByteBuffer l(int i) {
+        if (this.f.capacity() < i) {
+            this.f = ByteBuffer.allocateDirect(i).order(ByteOrder.nativeOrder());
+        } else {
+            this.f.clear();
+        }
+        ByteBuffer byteBuffer = this.f;
+        this.g = byteBuffer;
+        return byteBuffer;
+    }
+
+    @Override
+    public final void reset() {
+        ByteBuffer byteBuffer = l40.a;
+        this.g = byteBuffer;
+        this.h = false;
+        this.f = byteBuffer;
+        h40 h40Var = h40.e;
+        this.d = h40Var;
+        this.e = h40Var;
+        this.b = h40Var;
+        this.c = h40Var;
+        k();
+    }
+
+    public void b() {
+    }
+
+    public void c() {
+    }
+
+    public void k() {
+    }
+
+    @Override
+    public long j(long j) {
+        return j;
     }
 }

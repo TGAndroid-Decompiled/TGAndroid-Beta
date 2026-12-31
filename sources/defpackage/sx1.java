@@ -1,91 +1,44 @@
 package defpackage;
 
-import android.util.Property;
-import android.view.View;
+import android.content.Context;
+import android.graphics.Paint;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class sx1 extends Property {
-    public final byte a;
-    public final ChatActivityEnterView b;
+public final class sx1 extends oq0 {
+    public boolean s;
+    public final ChatActivityEnterView w;
 
-    public sx1(ChatActivityEnterView chatActivityEnterView, byte b) {
-        super(Float.class, "attach_scale");
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = chatActivityEnterView;
-                super(Float.class, "emoji_button_alpha");
-                return;
-            case 2:
-                this.b = chatActivityEnterView;
-                super(Float.class, "attach_layout_translation_x");
-                return;
-            case 3:
-                this.b = chatActivityEnterView;
-                super(Float.class, "message_text_translation_x");
-                return;
-            case 4:
-                this.b = chatActivityEnterView;
-                super(Float.class, "emoji_button_scale");
-                return;
-            default:
-                this.b = chatActivityEnterView;
-                return;
+    public sx1(ChatActivityEnterView chatActivityEnterView, Context context) {
+        super(context);
+        this.w = chatActivityEnterView;
+        this.a = null;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.f = true;
+        this.b = new n59((byte) 3);
+        pv pvVar = new pv((byte) 1, context, this);
+        this.c = pvVar;
+        pvVar.setOverScrollMode(2);
+        pvVar.setClipToPadding(false);
+        pvVar.setClipToOutline(true);
+        pvVar.l(new x(this, (byte) 8));
+        addView(pvVar);
+        paint.setColor(ave.v0(null, ave.rj, false));
+        cn0 cn0Var = this.r;
+        if (cn0Var != null) {
+            cn0Var.updateColors();
         }
+        invalidate();
+        setClipChildren(false);
+        this.s = false;
     }
 
     @Override
-    public final Object get(Object obj) {
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        switch (b) {
-            case 0:
-                View view = (View) obj;
-                return Float.valueOf(chatActivityEnterView.I);
-            case 1:
-                View view2 = (View) obj;
-                return Float.valueOf(chatActivityEnterView.n);
-            case 2:
-                View view3 = (View) obj;
-                return Float.valueOf(chatActivityEnterView.y);
-            case 3:
-                View view4 = (View) obj;
-                return Float.valueOf(chatActivityEnterView.K);
-            default:
-                View view5 = (View) obj;
-                return Float.valueOf(chatActivityEnterView.h);
-        }
-    }
-
-    @Override
-    public final void set(Object obj, Object obj2) {
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        switch (b) {
-            case 0:
-                View view = (View) obj;
-                chatActivityEnterView.I = ((Float) obj2).floatValue();
-                chatActivityEnterView.z2();
-                return;
-            case 1:
-                View view2 = (View) obj;
-                chatActivityEnterView.n = ((Float) obj2).floatValue();
-                chatActivityEnterView.E2();
-                return;
-            case 2:
-                View view3 = (View) obj;
-                chatActivityEnterView.y = ((Float) obj2).floatValue();
-                chatActivityEnterView.z2();
-                return;
-            case 3:
-                View view4 = (View) obj;
-                chatActivityEnterView.K = ((Float) obj2).floatValue();
-                chatActivityEnterView.I2();
-                return;
-            default:
-                View view5 = (View) obj;
-                chatActivityEnterView.h = ((Float) obj2).floatValue();
-                chatActivityEnterView.E2();
-                return;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (!this.s) {
+            this.s = true;
+            float f = ChatActivityEnterView.s9;
+            this.w.C2();
         }
     }
 }

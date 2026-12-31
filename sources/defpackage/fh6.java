@@ -1,27 +1,46 @@
 package defpackage;
-public final class fh6 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public boolean e;
 
-    public fh6(boolean z, int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = z;
+import android.location.Location;
+import java.io.Serializable;
+import java.util.Locale;
+import java.util.concurrent.CountDownLatch;
+public final class fh6 implements Runnable {
+    public final byte a;
+    public final byte b;
+    public final Object c;
+    public final Serializable d;
+    public final Object e;
+    public final Object f;
+
+    public fh6(wi7 wi7Var, String str, int i, Object[] objArr, CountDownLatch countDownLatch) {
+        this.a = (byte) 2;
+        this.c = wi7Var;
+        this.d = str;
+        this.b = i;
+        this.e = objArr;
+        this.f = countDownLatch;
     }
 
-    public final boolean a(int i) {
-        if (i == 1) {
-            if (this.a - this.b <= 1) {
-                return false;
-            }
-        } else if (this.c - this.d <= 1) {
-            return false;
-        }
-        return true;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fh6.run():void");
+    }
+
+    public fh6(jh0 jh0Var, Serializable serializable, Object obj, int i, Serializable serializable2, byte b) {
+        this.a = b;
+        this.c = jh0Var;
+        this.d = serializable;
+        this.e = obj;
+        this.b = i;
+        this.f = serializable2;
+    }
+
+    public fh6(Locale locale, Location location, int i, Locale locale2, wg6 wg6Var) {
+        this.a = (byte) 0;
+        this.c = locale;
+        this.e = location;
+        this.b = i;
+        this.d = locale2;
+        this.f = wg6Var;
     }
 }

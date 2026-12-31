@@ -1,38 +1,67 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.Context;
-public enum f96 {
-    DEFAULT("DefaultIcon", 2131231499, 2131558426, 2131754190, false),
-    VINTAGE("VintageIcon", 2131231494, 2131558419, 2131754186, false),
-    AQUA("AquaIcon", 2131231488, 2131558426, 2131754192, false),
-    PREMIUM("PremiumIcon", 2131231485, 2131558407, 2131754188, true),
-    TURBO("TurboIcon", 2131231491, 2131558414, 2131754187, true),
-    NOX("NoxIcon", 2131558402, 2131558426, 2131754189, true);
-    
-    public final String a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final boolean e;
-    public ComponentName f;
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class f96 implements TextWatcher {
+    public final byte a;
+    public final i96 b;
 
-    f96(String str, int i, int i2, int i3, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = z;
+    public f96(i96 i96Var, byte b) {
+        this.a = b;
+        this.b = i96Var;
     }
 
-    public final ComponentName a(Context context) {
-        ComponentName componentName = this.f;
-        if (componentName == null) {
-            String packageName = context.getPackageName();
-            ComponentName componentName2 = new ComponentName(packageName, "org.telegram.messenger." + this.a);
-            this.f = componentName2;
-            return componentName2;
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+        i96 i96Var = this.b;
+        switch (b) {
+            case 0:
+                if (!i96Var.R) {
+                    if (editable.toString().equals("0")) {
+                        i96Var.J.setText("");
+                        return;
+                    }
+                    try {
+                        int parseInt = Integer.parseInt(editable.toString());
+                        if (parseInt > 100000) {
+                            i96Var.j0();
+                            return;
+                        } else {
+                            i96Var.i0(parseInt);
+                            return;
+                        }
+                    } catch (NumberFormatException unused) {
+                        i96Var.j0();
+                        return;
+                    }
+                }
+                return;
+            default:
+                wx3.l(editable, i96Var.O.getPaint().getFontMetricsInt(), false);
+                return;
         }
-        return componentName;
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

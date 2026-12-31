@@ -1,7 +1,11 @@
 package defpackage;
-
-import org.telegram.tgnet.tl.TL_iv;
-public final class cy extends TL_iv.PageBlock {
-    public TL_iv.PageBlock a;
-    public TL_iv.PageBlock b;
+public final class cy extends wjc {
+    public boolean a;
+    public boolean b;
+    public dy c;
+    public wjc d;
+    public urc e;
+    public String f;
+    public gx i;
+    public int j = Integer.MAX_VALUE;
 }

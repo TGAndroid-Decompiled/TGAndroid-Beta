@@ -2,57 +2,200 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public abstract class mdc extends TLObject {
-    public ndc coordinates;
-    public boolean dark;
-    public boolean flipped;
-    public TLRPC.Reaction reaction;
+public final class mdc extends ldc {
+    public final byte a;
 
-    public static mdc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tL_mediaAreaWeather2;
-        switch (i) {
-            case -2057362882:
-                tL_mediaAreaWeather2 = new TL_stories.TL_mediaAreaWeather2();
-                break;
-            case -1300094593:
-                tL_mediaAreaWeather2 = new TLObject();
-                break;
-            case -1098720356:
-                tL_mediaAreaWeather2 = new TLObject();
-                break;
-            case -891992787:
-                tL_mediaAreaWeather2 = new TLObject();
-                break;
-            case -544523486:
-                tL_mediaAreaWeather2 = new TLObject();
-                break;
-            case 340088945:
-                tL_mediaAreaWeather2 = new TLObject();
-                break;
-            case 577893055:
-                tL_mediaAreaWeather2 = new TLObject();
-                break;
-            case 926421125:
-                tL_mediaAreaWeather2 = new TLObject();
-                break;
-            case 1132918857:
-                tL_mediaAreaWeather2 = new TL_stories.TL_mediaAreaWeatherOld();
-                break;
-            case 1235637404:
-                tL_mediaAreaWeather2 = new TLObject();
-                break;
-            case 1468491885:
-                tL_mediaAreaWeather2 = new TLObject();
-                break;
-            case 1996756655:
-                tL_mediaAreaWeather2 = new TLObject();
-                break;
+    public mdc(byte b) {
+        this.a = b;
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        switch (this.a) {
+            case 0:
+                int readInt32 = inputSerializedData.readInt32(z) & (-524225);
+                this.flags = readInt32;
+                this.upgrade = TLObject.hasFlag(readInt32, 1);
+                this.transferred = TLObject.hasFlag(this.flags, 2);
+                this.saved = TLObject.hasFlag(this.flags, 4);
+                this.refunded = TLObject.hasFlag(this.flags, 32);
+                this.gift = fwc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                if (TLObject.hasFlag(this.flags, 8)) {
+                    this.can_export_at = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 16)) {
+                    this.transfer_stars = inputSerializedData.readInt64(z);
+                    return;
+                }
+                return;
+            case 1:
+                int readInt322 = inputSerializedData.readInt32(z) & (-524033);
+                this.flags = readInt322;
+                this.upgrade = TLObject.hasFlag(readInt322, 1);
+                this.transferred = TLObject.hasFlag(this.flags, 2);
+                this.saved = TLObject.hasFlag(this.flags, 4);
+                this.refunded = TLObject.hasFlag(this.flags, 32);
+                this.gift = fwc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                if (TLObject.hasFlag(this.flags, 8)) {
+                    this.can_export_at = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 16)) {
+                    this.transfer_stars = inputSerializedData.readInt64(z);
+                }
+                if (TLObject.hasFlag(this.flags, 64)) {
+                    this.from_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                }
+                if (TLObject.hasFlag(this.flags, 128)) {
+                    this.peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                    this.saved_id = inputSerializedData.readInt64(z);
+                    return;
+                }
+                return;
+            case 2:
+                int readInt323 = inputSerializedData.readInt32(z) & (-522241);
+                this.flags = readInt323;
+                this.upgrade = TLObject.hasFlag(readInt323, 1);
+                this.transferred = TLObject.hasFlag(this.flags, 2);
+                this.saved = TLObject.hasFlag(this.flags, 4);
+                this.refunded = TLObject.hasFlag(this.flags, 32);
+                this.gift = fwc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                if (TLObject.hasFlag(this.flags, 8)) {
+                    this.can_export_at = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 16)) {
+                    this.transfer_stars = inputSerializedData.readInt64(z);
+                }
+                if (TLObject.hasFlag(this.flags, 64)) {
+                    this.from_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                }
+                if (TLObject.hasFlag(this.flags, 128)) {
+                    this.peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                    this.saved_id = inputSerializedData.readInt64(z);
+                }
+                if (TLObject.hasFlag(this.flags, 256)) {
+                    this.resale_amount = zbi.b(inputSerializedData.readInt64(z));
+                }
+                if (TLObject.hasFlag(this.flags, 512)) {
+                    this.can_transfer_at = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 1024)) {
+                    this.can_resell_at = inputSerializedData.readInt32(z);
+                    return;
+                }
+                return;
+            case 3:
+                int readInt324 = inputSerializedData.readInt32(z) & (-520193);
+                this.flags = readInt324;
+                this.upgrade = TLObject.hasFlag(readInt324, 1);
+                this.transferred = TLObject.hasFlag(this.flags, 2);
+                this.saved = TLObject.hasFlag(this.flags, 4);
+                this.refunded = TLObject.hasFlag(this.flags, 32);
+                this.prepaid_upgrade = TLObject.hasFlag(this.flags, 2048);
+                this.gift = fwc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                if (TLObject.hasFlag(this.flags, 8)) {
+                    this.can_export_at = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 16)) {
+                    this.transfer_stars = inputSerializedData.readInt64(z);
+                }
+                if (TLObject.hasFlag(this.flags, 64)) {
+                    this.from_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                }
+                if (TLObject.hasFlag(this.flags, 128)) {
+                    this.peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                    this.saved_id = inputSerializedData.readInt64(z);
+                }
+                if (TLObject.hasFlag(this.flags, 256)) {
+                    this.resale_amount = xxc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                }
+                if (TLObject.hasFlag(this.flags, 512)) {
+                    this.can_transfer_at = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 1024)) {
+                    this.can_resell_at = inputSerializedData.readInt32(z);
+                    return;
+                }
+                return;
+            case 4:
+                int readInt325 = inputSerializedData.readInt32(z) & (-491521);
+                this.flags = readInt325;
+                this.upgrade = TLObject.hasFlag(readInt325, 1);
+                this.transferred = TLObject.hasFlag(this.flags, 2);
+                this.saved = TLObject.hasFlag(this.flags, 4);
+                this.refunded = TLObject.hasFlag(this.flags, 32);
+                this.prepaid_upgrade = TLObject.hasFlag(this.flags, 2048);
+                this.assigned = TLObject.hasFlag(this.flags, 8192);
+                this.from_offer = TLObject.hasFlag(this.flags, 16384);
+                this.gift = fwc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                if (TLObject.hasFlag(this.flags, 8)) {
+                    this.can_export_at = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 16)) {
+                    this.transfer_stars = inputSerializedData.readInt64(z);
+                }
+                if (TLObject.hasFlag(this.flags, 64)) {
+                    this.from_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                }
+                if (TLObject.hasFlag(this.flags, 128)) {
+                    this.peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                    this.saved_id = inputSerializedData.readInt64(z);
+                }
+                if (TLObject.hasFlag(this.flags, 256)) {
+                    this.resale_amount = xxc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                }
+                if (TLObject.hasFlag(this.flags, 512)) {
+                    this.can_transfer_at = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 1024)) {
+                    this.can_resell_at = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 4096)) {
+                    this.drop_original_details_stars = inputSerializedData.readInt64(z);
+                    return;
+                }
+                return;
             default:
-                tL_mediaAreaWeather2 = null;
-                break;
+                int readInt326 = inputSerializedData.readInt32(z) & (-393217);
+                this.flags = readInt326;
+                this.upgrade = TLObject.hasFlag(readInt326, 1);
+                this.transferred = TLObject.hasFlag(this.flags, 2);
+                this.saved = TLObject.hasFlag(this.flags, 4);
+                this.refunded = TLObject.hasFlag(this.flags, 32);
+                this.prepaid_upgrade = TLObject.hasFlag(this.flags, 2048);
+                this.assigned = TLObject.hasFlag(this.flags, 8192);
+                this.from_offer = TLObject.hasFlag(this.flags, 16384);
+                this.craft = TLObject.hasFlag(this.flags, 65536);
+                this.gift = fwc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                if (TLObject.hasFlag(this.flags, 8)) {
+                    this.can_export_at = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 16)) {
+                    this.transfer_stars = inputSerializedData.readInt64(z);
+                }
+                if (TLObject.hasFlag(this.flags, 64)) {
+                    this.from_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                }
+                if (TLObject.hasFlag(this.flags, 128)) {
+                    this.peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                    this.saved_id = inputSerializedData.readInt64(z);
+                }
+                if (TLObject.hasFlag(this.flags, 256)) {
+                    this.resale_amount = xxc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                }
+                if (TLObject.hasFlag(this.flags, 512)) {
+                    this.can_transfer_at = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 1024)) {
+                    this.can_resell_at = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 4096)) {
+                    this.drop_original_details_stars = inputSerializedData.readInt64(z);
+                }
+                if (TLObject.hasFlag(this.flags, 32768)) {
+                    this.can_craft_at = inputSerializedData.readInt32(z);
+                    return;
+                }
+                return;
         }
-        return (mdc) TLObject.TLdeserialize("MediaArea", tL_mediaAreaWeather2, inputSerializedData, i, z);
     }
 }

@@ -1,23 +1,31 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public final class rxc extends rvc {
-    public int chat_id;
-
-    @Override
-    public final String getName() {
-        return "updateEncryptedChatTyping";
-    }
-
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class rxc extends mxc {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.chat_id = inputSerializedData.readInt32(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(386986326);
-        outputSerializedData.writeInt32(this.chat_id);
+        int readInt32 = inputSerializedData.readInt32(z) & (-32753);
+        this.flags = readInt32;
+        this.limited = TLObject.hasFlag(readInt32, 1);
+        this.sold_out = TLObject.hasFlag(this.flags, 2);
+        this.birthday = TLObject.hasFlag(this.flags, 4);
+        this.id = inputSerializedData.readInt64(z);
+        this.sticker = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.stars = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.availability_remains = inputSerializedData.readInt32(z);
+            this.availability_total = inputSerializedData.readInt32(z);
+        }
+        this.convert_stars = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.first_sale_date = inputSerializedData.readInt32(z);
+            this.last_sale_date = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.upgrade_stars = inputSerializedData.readInt64(z);
+        }
+        roe.a(this);
     }
 }

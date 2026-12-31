@@ -1,69 +1,65 @@
 package defpackage;
-public final class c2a extends xy2 implements gr4 {
-    public final gr4 a;
-    public final jz2 b;
-    public final int c;
-    public jz2 d;
-    public wy2 e;
 
-    public c2a(gr4 gr4Var, jz2 jz2Var) {
-        super(ur2.c, a64.a);
-        this.a = gr4Var;
-        this.b = jz2Var;
-        this.c = ((Number) jz2Var.fold(0, new uo2((byte) 5))).intValue();
+import org.telegram.messenger.MediaController;
+public final class c2a implements Runnable {
+    public final byte a;
+    public final i2a b;
+
+    public c2a(i2a i2aVar, byte b) {
+        this.a = b;
+        this.b = i2aVar;
     }
 
     @Override
-    public final Object c(Object obj, wy2 wy2Var) {
-        try {
-            Object d = d(wy2Var, obj);
-            if (d == sz2.a) {
-                return d;
-            }
-            return a8f.a;
-        } catch (Throwable th) {
-            this.d = new ku3(wy2Var.getContext(), th);
-            throw th;
+    public final void run() {
+        byte b = this.a;
+        i2a i2aVar = this.b;
+        switch (b) {
+            case 0:
+                c2a c2aVar = i2aVar.e0;
+                bof bofVar = i2aVar.x;
+                if (bofVar != null) {
+                    i2aVar.f0 = ((float) bofVar.S()) / ((float) i2aVar.x.U());
+                    h2a h2aVar = i2aVar.R;
+                    if (h2aVar != null) {
+                        h2aVar.nd = (i2aVar.x.U() - i2aVar.x.S()) / 1000;
+                        i2aVar.R.s4();
+                        y2a seekBarWaveform = i2aVar.R.getSeekBarWaveform();
+                        if (seekBarWaveform != null) {
+                            float f = i2aVar.f0;
+                            seekBarWaveform.J = true;
+                            seekBarWaveform.K = f;
+                            hc2 hc2Var = seekBarWaveform.n;
+                            if (hc2Var != null) {
+                                hc2Var.invalidate();
+                            }
+                        }
+                    }
+                    if (i2aVar.x.c0()) {
+                        pm.r(c2aVar);
+                        pm.i3(c2aVar, 16L);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                i2aVar.c();
+                return;
+            case 2:
+                i2aVar.b();
+                return;
+            default:
+                if (i2aVar.d == null) {
+                    pm.h3(new c2a(i2aVar, (byte) 2));
+                    hc2 hc2Var2 = i2aVar.S;
+                    if (hc2Var2 != null) {
+                        hc2Var2.setVisibility(0);
+                        i2aVar.S.invalidate();
+                    }
+                }
+                MediaController.x().D0();
+                return;
         }
-    }
-
-    public final java.lang.Object d(defpackage.wy2 r14, java.lang.Object r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c2a.d(wy2, java.lang.Object):java.lang.Object");
-    }
-
-    @Override
-    public final tz2 getCallerFrame() {
-        wy2 wy2Var = this.e;
-        if (wy2Var instanceof tz2) {
-            return (tz2) wy2Var;
-        }
-        return null;
-    }
-
-    @Override
-    public final jz2 getContext() {
-        jz2 jz2Var = this.d;
-        if (jz2Var == null) {
-            return a64.a;
-        }
-        return jz2Var;
-    }
-
-    @Override
-    public final StackTraceElement getStackTraceElement() {
-        return null;
-    }
-
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        Throwable a = co9.a(obj);
-        if (a != null) {
-            this.d = new ku3(getContext(), a);
-        }
-        wy2 wy2Var = this.e;
-        if (wy2Var != null) {
-            wy2Var.resumeWith(obj);
-        }
-        return sz2.a;
     }
 }

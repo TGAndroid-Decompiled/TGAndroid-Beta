@@ -1,197 +1,141 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
+import android.content.Context;
+import android.view.ActionMode;
+import android.view.Menu;
 import android.view.View;
-import org.telegram.ui.ActionBar.a;
-public final class dn8 extends View {
-    public final Paint a;
-    public final uo b;
-    public final TextPaint c;
-    public StaticLayout d;
-    public float e;
-    public float f;
-    public final uo h;
-    public String n;
-    public boolean r;
-    public final sn s;
-    public boolean w;
-    public int x;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.Arrays;
+public final class dn8 extends in8 {
+    public final st J;
 
-    public dn8(Activity activity) {
-        super(activity);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        this.r = false;
-        i63 i63Var = i63.h;
-        this.s = new sn(this, 0L, 350L, i63Var);
-        paint.setColor(2130706432);
-        uo uoVar = new uo(false, true, true);
-        this.b = uoVar;
-        uoVar.n(0.3f, 320L, i63Var);
-        uoVar.u(-1);
-        uoVar.w(nm.M(14.0f));
-        uoVar.x(nm.o());
-        uoVar.setCallback(this);
-        uoVar.t("0", true, true);
-        Point point = nm.q;
-        uoVar.N = point.x;
-        textPaint.setColor(-1);
-        textPaint.setTextSize(nm.M(14.0f));
-        textPaint.setTypeface(nm.o());
-        c();
-        uo uoVar2 = new uo(false, true, true);
-        this.h = uoVar2;
-        uoVar2.n(0.3f, 320L, i63Var);
-        uoVar2.u(-1);
-        uoVar2.w(nm.M(14.0f));
-        uoVar2.x(nm.o());
-        uoVar2.setCallback(this);
-        uoVar2.t("0", true, true);
-        uoVar2.N = point.x;
+    public dn8(st stVar, Context context, int i, ln6 ln6Var) {
+        super(context, i, ln6Var, null);
+        this.J = stVar;
     }
 
-    public final void a(int i, int i2) {
-        b(i, i2, true);
-    }
-
-    public final void b(int i, int i2, boolean z) {
-        int i3;
-        boolean z2;
-        boolean z3 = false;
-        int max = Math.max(0, i);
-        int max2 = Math.max(max, i2);
-        if (fj6.D0().B != null && !TextUtils.equals(this.n, fj6.D0().B.c)) {
-            c();
-        }
-        if (fj6.a0) {
-            i3 = max2;
+    @Override
+    public final boolean f() {
+        rc9 W;
+        fn8 fn8Var = (fn8) this.J.e;
+        pve pveVar = fn8Var.c;
+        View I = pveVar.I(this);
+        if (I == null) {
+            W = null;
         } else {
-            i3 = max;
+            W = pveVar.W(I);
         }
-        String format = String.format("%d", Integer.valueOf(i3));
-        if (z && !this.w && !fj6.a0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.b.t(format, z2, true);
-        if (!fj6.a0) {
-            max = max2;
-        }
-        String format2 = String.format("%d", Integer.valueOf(max));
-        if (z && !this.w && !fj6.a0) {
-            z3 = true;
-        }
-        this.h.t(format2, z3, true);
-        this.w = !z;
-    }
-
-    public final void c() {
-        this.n = fj6.D0().B.c;
-        StaticLayout staticLayout = new StaticLayout(fj6.M0(2131747361, null).replace("%1$d", "").replace("%2$d", ""), this.c, nm.M(200.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
-        this.d = staticLayout;
-        if (staticLayout.getLineCount() >= 1) {
-            this.e = this.d.getLineWidth(0);
-            this.f = this.d.getLineDescent(0);
-            return;
-        }
-        this.e = 0.0f;
-        this.f = 0.0f;
-    }
-
-    public final void d(boolean z, boolean z2) {
-        float f;
-        if (this.r != z) {
-            this.r = z;
-            if (!z) {
-                this.w = true;
+        if (W != null) {
+            int b = W.b();
+            int i = fn8Var.H;
+            if (i == fn8Var.n && b == (fn8Var.r0 + i) - 1) {
+                return false;
             }
-            if (!z2) {
-                if (z) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
-                }
-                this.s.f(true, f);
-            }
-            invalidate();
-        }
-    }
-
-    @Override
-    public final boolean isShown() {
-        return this.r;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        super.onDraw(canvas);
-        if (this.r) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        float f2 = this.s.f(false, f);
-        if (f2 <= 0.0f) {
-            return;
-        }
-        uo uoVar = this.b;
-        float c = uoVar.c() + this.e;
-        uo uoVar2 = this.h;
-        float c2 = uoVar2.c() + c + nm.M(18.0f);
-        float f3 = ((1.0f - f2) * (-nm.M(8.0f))) + this.x;
-        RectF rectF = nm.P;
-        rectF.set((getWidth() - c2) / 2.0f, nm.O(10.0f) + f3, (getWidth() + c2) / 2.0f, nm.O(33.0f) + f3);
-        Paint paint = this.a;
-        int alpha = paint.getAlpha();
-        paint.setAlpha((int) (alpha * f2));
-        canvas.drawRoundRect(rectF, nm.O(12.0f), nm.O(12.0f), paint);
-        paint.setAlpha(alpha);
-        canvas.save();
-        canvas.translate(((getWidth() - c2) / 2.0f) + nm.M(9.0f), f3 + nm.M(9.5f));
-        uoVar.setBounds(0, 0, (int) uoVar.c(), nm.M(23.0f));
-        int i = (int) (f2 * 255.0f);
-        uoVar.C = i;
-        uoVar.draw(canvas);
-        canvas.translate(uoVar.c(), 0.0f);
-        canvas.save();
-        canvas.translate((-(this.d.getWidth() - this.e)) / 2.0f, ((this.f / 2.0f) + (nm.M(23.0f) - this.d.getHeight())) / 2.0f);
-        this.c.setAlpha(i);
-        this.d.draw(canvas);
-        canvas.restore();
-        canvas.translate(this.e, 0.0f);
-        uoVar2.setBounds(0, 0, (int) uoVar2.c(), nm.M(23.0f));
-        uoVar2.C = i;
-        uoVar2.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        this.x = a.getCurrentActionBarHeight() + nm.m;
-        this.b.N = size;
-        this.h.N = size;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(43.0f) + this.x, 1073741824));
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (this.b != drawable && this.h != drawable && !super.verifyDrawable(drawable)) {
-            return false;
         }
         return true;
+    }
+
+    @Override
+    public final boolean g(in8 in8Var) {
+        rc9 W;
+        int b;
+        fn8 fn8Var = (fn8) this.J.e;
+        pve pveVar = fn8Var.c;
+        View I = pveVar.I(in8Var);
+        if (I == null) {
+            W = null;
+        } else {
+            W = pveVar.W(I);
+        }
+        if (W != null && (b = W.b()) != -1) {
+            return fn8Var.x[b - fn8Var.r0];
+        }
+        return false;
+    }
+
+    @Override
+    public final void h(l00 l00Var, ActionMode actionMode) {
+        if (l00Var.isFocused() && l00Var.hasSelection()) {
+            Menu menu = actionMode.getMenu();
+            if (menu.findItem(16908321) != null) {
+                wu1.M6(menu, ((fn8) this.J.e).f.h, false, true, true, true);
+            }
+        }
+    }
+
+    @Override
+    public final void i(in8 in8Var, boolean z) {
+        rc9 W;
+        int b;
+        fn8 fn8Var = (fn8) this.J.e;
+        fn8Var.c.getChildCount();
+        if (z && fn8Var.P) {
+            Arrays.fill(fn8Var.x, false);
+            for (int i = fn8Var.r0; i < fn8Var.r0 + fn8Var.H; i++) {
+                rc9 N = fn8Var.c.N(i);
+                if (N != null) {
+                    View view = N.a;
+                    if (view instanceof in8) {
+                        ((in8) view).r.a(false, true);
+                    }
+                }
+            }
+        }
+        super.i(in8Var, z);
+        pve pveVar = fn8Var.c;
+        View I = pveVar.I(in8Var);
+        if (I == null) {
+            W = null;
+        } else {
+            W = pveVar.W(I);
+        }
+        if (W != null && (b = W.b()) != -1) {
+            fn8Var.x[b - fn8Var.r0] = z;
+        }
+        fn8Var.r0();
+    }
+
+    @Override
+    public final void j(boolean z) {
+        ((fn8) this.J.e).v0(this, z);
+    }
+
+    @Override
+    public final void k(in8 in8Var) {
+        ((fn8) this.J.e).w0(in8Var);
+    }
+
+    @Override
+    public final boolean m(ArrayList arrayList) {
+        fn8 fn8Var = (fn8) this.J.e;
+        if (!arrayList.isEmpty()) {
+            fn8Var.c.getClass();
+            int U = RecyclerView.U(this) - fn8Var.r0;
+            if (U >= 0) {
+                l00 l00Var = this.d;
+                l00Var.getText().replace(l00Var.getSelectionStart(), l00Var.getSelectionEnd(), (CharSequence) arrayList.remove(0));
+                int i = U + 1;
+                while (!arrayList.isEmpty() && i < fn8Var.n) {
+                    for (int length = fn8Var.w.length - 1; length > i; length--) {
+                        CharSequence[] charSequenceArr = fn8Var.w;
+                        charSequenceArr[length] = charSequenceArr[length - 1];
+                    }
+                    fn8Var.w[i] = (CharSequence) arrayList.remove(0);
+                    fn8Var.H++;
+                    i++;
+                }
+                fn8Var.C0();
+                fn8Var.k0 = (fn8Var.r0 + i) - 1;
+                fn8Var.b.f();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean p() {
+        return ((fn8) this.J.e).P;
     }
 }

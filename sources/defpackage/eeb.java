@@ -1,238 +1,139 @@
 package defpackage;
 
-import android.content.Context;
+import android.app.Activity;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
-import android.view.MotionEvent;
+import android.text.SpannableStringBuilder;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class eeb extends FrameLayout {
-    public int a;
-    public final RectF b;
-    public boolean c;
-    public Boolean d;
-    public final meb e;
+import org.telegram.messenger.Utilities;
+public final class eeb extends ad1 {
+    private final Path U1;
+    public final neb V1;
 
-    public eeb(meb mebVar, Context context) {
-        super(context);
-        this.e = mebVar;
-        this.b = new RectF();
+    public eeb(neb nebVar, Activity activity, FrameLayout frameLayout, cqa cqaVar, FrameLayout frameLayout2, j63 j63Var, nn0 nn0Var) {
+        super(activity, frameLayout, cqaVar, frameLayout2, j63Var, nn0Var);
+        this.V1 = nebVar;
+        this.U1 = new Path();
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        float f;
-        Paint paint;
-        boolean z;
-        boolean z2;
-        int min;
-        meb mebVar = this.e;
-        int M = nm.M(6.0f) + (mebVar.X1 - mebVar.u0);
-        int M2 = (mebVar.X1 - mebVar.u0) - nm.M(13.0f);
-        int i2 = nm.m;
-        int i3 = M2 + i2;
-        int i4 = M + i2;
-        boolean z3 = true;
-        if (this.c) {
-            int i5 = mebVar.u0;
-            int i6 = i2 << 1;
-            if (i3 + i5 < i6) {
-                i3 -= Math.min(i2, (i6 - i3) - i5);
-                f = 1.0f - Math.min(1.0f, (min << 1) / nm.m);
-            } else {
-                f = 1.0f;
-            }
-            int i7 = mebVar.u0;
-            int i8 = i3 + i7;
-            int i9 = nm.m;
-            if (i8 < i9) {
-                i = Math.min(i9, (i9 - i3) - i7);
-            } else {
-                i = 0;
-            }
-        } else {
-            i = 0;
-            f = 1.0f;
+    public final boolean e() {
+        c41 c41Var;
+        if (gg7.w1(this.b0).R3() || ((c41Var = c41.x) != null && c41Var.a == 2)) {
+            return false;
         }
-        mebVar.t0.setBounds(0, i3, getMeasuredWidth(), getMeasuredHeight());
-        mebVar.t0.draw(canvas);
-        int i10 = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
-        RectF rectF = this.b;
-        if (i10 != 0) {
-            yle.q0.setColor(yle.u0(yle.b5, mebVar.K0));
-            rectF.set(mebVar.v0, mebVar.u0 + i3, getMeasuredWidth() - mebVar.v0, nm.M(24.0f) + mebVar.u0 + i3);
-            canvas.drawRoundRect(rectF, nm.M(12.0f) * f, nm.M(12.0f) * f, yle.q0);
-        }
-        int M3 = nm.M(36.0f);
-        rectF.set((getMeasuredWidth() - M3) / 2, i4, (getMeasuredWidth() + M3) / 2, nm.M(4.0f) + i4);
-        yle.q0.setColor(yle.u0(yle.rj, mebVar.K0));
-        yle.q0.setAlpha((int) (Math.max(0.0f, Math.min(1.0f, (i4 - nm.m) / nm.M(16.0f))) * paint.getAlpha()));
-        canvas.drawRoundRect(rectF, nm.M(2.0f), nm.M(2.0f), yle.q0);
-        if (i > nm.m / 2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        Boolean bool = this.d;
-        if (bool == null || bool.booleanValue() != z) {
-            if (nm.B(yle.u0(yle.b5, mebVar.K0)) > 0.721f) {
-                z2 = true;
-            } else {
-                z2 = false;
+        int f = gg7.w1(this.b0).r4.B1.f();
+        SpannableStringBuilder X2 = pm.X2(rf6.G(Math.round(f / gg7.w1(this.b0).r4.A1.f()), "CaptionPremiumSubtitle", String.valueOf(f)));
+        int indexOf = X2.toString().indexOf("__");
+        if (indexOf >= 0) {
+            X2.replace(indexOf, indexOf + 2, (CharSequence) "");
+            int indexOf2 = X2.toString().indexOf("__");
+            if (indexOf2 >= 0) {
+                X2.replace(indexOf2, indexOf2 + 2, (CharSequence) "");
+                X2.setSpan(new nq4(ave.Rc, this.a), indexOf, indexOf2, 33);
+                X2.setSpan(new g41(this, (byte) 14), indexOf, indexOf2, 33);
             }
-            if (nm.B(yle.s(yle.u0(yle.m8, mebVar.K0), 855638016)) <= 0.721f) {
-                z3 = false;
-            }
-            this.d = Boolean.valueOf(z);
-            if (!z) {
-                z2 = z3;
-            }
-            nm.s3(mebVar.getWindow(), z2);
         }
-        if (i > 0) {
-            yle.q0.setColor(yle.u0(yle.b5, mebVar.K0));
-            canvas.drawRect(mebVar.v0, nm.m - i, getMeasuredWidth() - mebVar.v0, nm.m, yle.q0);
-        }
+        c41 I = new j41(this.V1.p0, this.a).I(2131623970, rf6.M0(2131752499, null), X2);
+        I.a = 2;
+        I.j = 5000;
+        I.k(false);
+        return true;
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            meb mebVar = this.e;
-            if (mebVar.X1 != 0 && motionEvent.getY() < mebVar.X1) {
-                mebVar.dismiss();
-                return true;
-            }
-        }
-        return super.onInterceptTouchEvent(motionEvent);
+    public final boolean g() {
+        return this.V1.v0.c();
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5 = this.a;
-        int i6 = i3 - i;
-        meb mebVar = this.e;
-        if (i5 != i6) {
-            this.a = i6;
-            ieb iebVar = mebVar.m1;
-            if (iebVar != null && mebVar.P1 != null) {
-                iebVar.f();
-            }
+    public final int getTimelineHeight() {
+        oze ozeVar;
+        neb nebVar = this.V1;
+        if (nebVar.c1 != null && (ozeVar = nebVar.d1) != null && ozeVar.getVisibility() == 0) {
+            return nebVar.d1.getTimelineHeight();
         }
-        super.onLayout(z, i, i2, i3, i4);
-        mebVar.Q0();
+        return 0;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet;
-        int i3;
-        int max;
-        int i4;
-        int i5;
-        int i6;
-        float f;
-        int size = View.MeasureSpec.getSize(i2);
-        meb mebVar = this.e;
-        ArrayList arrayList = mebVar.Q1;
-        boolean z = true;
-        mebVar.Z1 = true;
-        int i7 = mebVar.v0;
-        setPadding(i7, nm.m, i7, 0);
-        mebVar.Z1 = false;
-        if (mebVar.G0()) {
-            int measuredWidth = mebVar.l1.getMeasuredWidth();
-            if (measuredWidth == 0) {
-                measuredWidth = nm.q.x;
-            }
-            ieb iebVar = mebVar.m1;
-            if (nm.S1()) {
-                f = 60.0f;
-            } else {
-                f = 45.0f;
-            }
-            iebVar.d = Math.max(1, measuredWidth / nm.M(f));
-            int size2 = (View.MeasureSpec.getSize(i) - nm.M(36.0f)) / mebVar.m1.d;
-            mebVar.H1 = size2;
-            mebVar.I1 = size2;
-        } else {
-            mebVar.m1.d = 5;
-            mebVar.H1 = (View.MeasureSpec.getSize(i) - nm.M(36.0f)) / mebVar.m1.d;
-            mebVar.I1 = nm.M(82.0f);
+    public final void h(rn0 rn0Var, Canvas canvas, RectF rectF, float f, boolean z, float f2, float f3, boolean z2) {
+        if (!canvas.isHardwareAccelerated()) {
+            return;
         }
-        float f2 = mebVar.m1.d;
-        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) mebVar.l1.getLayoutParams();
-        int i8 = 3;
-        if (arrayList != null) {
-            i5 = (Math.max(3, (int) Math.ceil(arrayList.size() / f2)) * mebVar.I1) + nm.M(48.0f) + marginLayoutParams.bottomMargin + mebVar.u0 + nm.m;
-        } else {
-            if (mebVar.P1 != null) {
-                i4 = (mebVar.m1.n * mebVar.I1) + (mebVar.P1.size() * nm.M(60.0f)) + nm.M(8.0f) + marginLayoutParams.bottomMargin + mebVar.u0;
-                max = nm.M(24.0f);
-            } else {
-                int M = nm.M(48.0f) + marginLayoutParams.bottomMargin;
-                if (mebVar.G0()) {
-                    i8 = 2;
+        canvas.save();
+        this.U1.rewind();
+        this.U1.addRoundRect(rectF, f, f, Path.Direction.CW);
+        canvas.clipPath(this.U1);
+        canvas.translate(f2, f3);
+        rn0Var.b(canvas, true);
+        canvas.restore();
+    }
+
+    @Override
+    public final void i(Bitmap bitmap) {
+        this.V1.n.R(12.0f, bitmap);
+        Utilities.stackBlurBitmap(bitmap, 12);
+    }
+
+    @Override
+    public final boolean l(float f, float f2) {
+        neb nebVar = this.V1;
+        sdb sdbVar = nebVar.z1;
+        if (sdbVar != null && sdbVar.v0 != null) {
+            eeb eebVar = nebVar.g1;
+            if (!eebVar.s0) {
+                float x = eebVar.getX() + f;
+                float y = nebVar.g1.getY() + f2;
+                float x2 = nebVar.p0.getX() + x;
+                float y2 = nebVar.p0.getY() + y;
+                float x3 = x2 - nebVar.l0.getX();
+                float y3 = y2 - nebVar.l0.getY();
+                for (int i = 0; i < nebVar.z1.v0.getChildCount(); i++) {
+                    View childAt = nebVar.z1.v0.getChildAt(i);
+                    if (childAt instanceof p54) {
+                        pa9 selectionBounds = ((p54) childAt).getSelectionBounds();
+                        RectF rectF = pm.P;
+                        float f3 = selectionBounds.a;
+                        float f4 = selectionBounds.b;
+                        rectF.set(f3, f4, selectionBounds.c + f3, selectionBounds.d + f4);
+                        if (rectF.contains(x3, y3)) {
+                            return true;
+                        }
+                    }
                 }
-                if (mebVar.L1 != null) {
-                    i3 = (int) Math.ceil(tL_messages_stickerSet.documents.size() / f2);
-                } else {
-                    i3 = 0;
-                }
-                max = (Math.max(i8, i3) * mebVar.I1) + M + mebVar.u0;
-                i4 = nm.m;
             }
-            i5 = i4 + max;
-        }
-        if (mebVar.G0()) {
-            i5 = (int) ((mebVar.I1 * 0.15f) + i5);
-        }
-        float f3 = size / 5.0f;
-        if (i5 < f3 * 3.2d) {
-            i6 = 0;
-        } else {
-            i6 = (int) (f3 * 2.0f);
-        }
-        if (i6 != 0 && i5 < size) {
-            i6 -= size - i5;
-        }
-        if (i6 == 0) {
-            i6 = mebVar.u0;
-        }
-        if (mebVar.P1 != null) {
-            i6 += nm.M(8.0f);
-        }
-        if (mebVar.l1.getPaddingTop() != i6) {
-            mebVar.Z1 = true;
-            mebVar.l1.setPadding(nm.M(10.0f), i6, nm.M(10.0f), nm.M(8.0f));
-            mebVar.D1.setPadding(0, i6, 0, 0);
-            mebVar.Z1 = false;
-        }
-        if (i5 < size) {
-            z = false;
-        }
-        this.c = z;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(i5, size), 1073741824));
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.e.L && super.onTouchEvent(motionEvent)) {
-            return true;
         }
         return false;
     }
 
     @Override
-    public final void requestLayout() {
-        if (this.e.Z1) {
-            return;
+    public final void n() {
+        ti8 ti8Var = this.V1.x0;
+        if (ti8Var != null) {
+            ti8Var.invalidate();
         }
-        super.requestLayout();
+    }
+
+    @Override
+    public final void q(boolean z) {
+        boolean z2;
+        bbb bbbVar;
+        neb nebVar = this.V1;
+        qr8 qr8Var = nebVar.f1;
+        if (!nebVar.R1 && !z) {
+            t8b S1 = gg7.w1(this.b0).S1();
+            int A = nebVar.A();
+            ez n = S1.n();
+            if (n == null || !n.a(S1.a, A) || ((bbbVar = nebVar.O1) != null && bbbVar.g)) {
+                z2 = true;
+                qr8Var.setShareEnabled(z2);
+            }
+        }
+        z2 = false;
+        qr8Var.setShareEnabled(z2);
     }
 }

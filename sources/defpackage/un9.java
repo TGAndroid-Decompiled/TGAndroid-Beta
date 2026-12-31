@@ -1,5 +1,11 @@
 package defpackage;
 
-import android.content.res.Resources;
-public abstract class un9 extends Resources {
+import android.text.StaticLayout;
+public final class un9 {
+    public StaticLayout a;
+    public int b;
+    public int c;
+    public int d;
+    public float e;
+    public float f;
 }

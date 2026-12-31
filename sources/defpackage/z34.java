@@ -1,12 +1,42 @@
 package defpackage;
-public final class z34 extends yv1 {
+
+import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
+public abstract class z34 implements Application.ActivityLifecycleCallbacks {
     @Override
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        ts1 ts1Var;
-        super.onTransitionAnimationEnd(z, z2);
-        if (z && (ts1Var = this.e0) != null) {
-            ts1Var.n2();
-            this.e0.postDelayed(new xy3(this, (byte) 10), 100L);
-        }
+    public void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
+    }
+
+    @Override
+    public void onActivityDestroyed(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public void onActivityPaused(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public void onActivityResumed(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+        activity.getClass();
+        bundle.getClass();
+    }
+
+    @Override
+    public void onActivityStarted(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public void onActivityStopped(Activity activity) {
+        activity.getClass();
     }
 }

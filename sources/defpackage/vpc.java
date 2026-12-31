@@ -1,25 +1,30 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class vpc extends tpc {
-    public ArrayList<tpc> types;
+public final class vpc extends upc {
+    public int date;
+    public int months;
 
     @Override
     public final String getName() {
-        return "secureRequiredTypeOneOf";
+        return "prepaidGiveaway";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.types = Vector.deserialize(inputSerializedData, new xrb((byte) 23), z);
+        this.id = inputSerializedData.readInt64(z);
+        this.months = inputSerializedData.readInt32(z);
+        this.quantity = inputSerializedData.readInt32(z);
+        this.date = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(41187252);
-        Vector.serialize(outputSerializedData, this.types);
+        outputSerializedData.writeInt32(-1303143084);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeInt32(this.months);
+        outputSerializedData.writeInt32(this.quantity);
+        outputSerializedData.writeInt32(this.date);
     }
 }

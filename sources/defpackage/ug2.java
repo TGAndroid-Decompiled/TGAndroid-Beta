@@ -1,56 +1,32 @@
 package defpackage;
+public final class ug2 extends mi2 {
+    public final byte i = 1;
 
-import org.telegram.messenger.ImageReceiver;
-public final class ug2 extends aa2 {
-    public x4b H0;
-
-    @Override
-    public ImageReceiver getAvatarImage() {
-        return null;
+    public ug2(float f, float f2, int i) {
+        super(f, f2, i);
     }
 
     @Override
-    public float getCheckBoxTranslation() {
-        return 0.0f;
-    }
-
-    @Override
-    public ub7 getCurrentPosition() {
-        return null;
-    }
-
-    @Override
-    public vb2 getItemType() {
-        return vb2.K;
-    }
-
-    @Override
-    public int getLayoutHeight() {
-        return getMeasuredHeight();
-    }
-
-    @Override
-    public float getSlidingOffsetX() {
-        return 0.0f;
-    }
-
-    @Override
-    public final o8 k0(dc7 dc7Var, boolean z) {
-        x4b x4bVar = this.H0;
-        if (x4bVar == null) {
-            x4bVar = new x4b(getCurrentAccount(), getResourcesProvider(), this);
-            this.H0 = x4bVar;
+    public final int getIntrinsicHeight() {
+        switch (this.i) {
+            case 0:
+                return (int) ((this.b * 2.0f) + this.a);
+            default:
+                return pm.M(26.0f);
         }
-        x4bVar.a(dc7Var, !z);
-        return this.H0;
     }
 
     @Override
-    public final void u(dc7 dc7Var, boolean z, boolean z2) {
-        x4b x4bVar;
-        if (!z && (x4bVar = this.H0) != null) {
-            x4bVar.a(null, false);
+    public final int getIntrinsicWidth() {
+        switch (this.i) {
+            case 0:
+                return (int) ((this.b * 2.0f) + this.a);
+            default:
+                return pm.M(26.0f);
         }
-        super.u(dc7Var, z, z2);
+    }
+
+    public ug2(int i) {
+        super(i);
     }
 }

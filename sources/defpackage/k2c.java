@@ -1,53 +1,34 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_ephemeral;
-public abstract class k2c extends TLObject {
-    public int anchor_msg_id;
-    public long chat_instance;
-    public int date;
-    public ArrayList<TLRPC.MessageEntity> entities;
-    public int flags;
-    public ukc from_id;
-    public int id;
-    public boolean invert_media;
-    public TLRPC.MessageMedia media;
-    public String message;
-    public boolean noforwards;
-    public boolean out;
-    public ukc peer_id;
-    public long receiver_id;
-    public TLRPC.ReplyMarkup reply_markup;
-    public TLRPC.MessageReplyHeader reply_to;
-    public qoc rich_message;
-    public int top_msg_id;
-    public boolean transcribed;
-    public ArrayList<qvc> transcription_timestamps;
-    public long via_bot_id;
-    public boolean welcome;
+public final class k2c extends g2c {
+    public qpc option;
+    public h7c purpose;
 
-    public static k2c TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tL_ephemeralMessage_layer229_old;
-        switch (i) {
-            case -1896618863:
-                tL_ephemeralMessage_layer229_old = new TL_ephemeral.TL_ephemeralMessage_layer229_old();
-                break;
-            case -641278950:
-                tL_ephemeralMessage_layer229_old = new TLObject();
-                break;
-            case -584597783:
-                tL_ephemeralMessage_layer229_old = new TLObject();
-                break;
-            case -73705384:
-                tL_ephemeralMessage_layer229_old = new TLObject();
-                break;
-            default:
-                tL_ephemeralMessage_layer229_old = null;
-                break;
+    @Override
+    public final String getName() {
+        return "inputInvoicePremiumGiftCode";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        TLObject tLObject;
+        this.purpose = h7c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        if (629052971 != readInt32) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
         }
-        return (k2c) TLObject.TLdeserialize("EphemeralMessage", tL_ephemeralMessage_layer229_old, inputSerializedData, i, z);
+        this.option = (qpc) TLObject.TLdeserialize("premiumGiftCodeOption", tLObject, inputSerializedData, readInt32, z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1734841331);
+        this.purpose.serializeToStream(outputSerializedData);
+        this.option.serializeToStream(outputSerializedData);
     }
 }

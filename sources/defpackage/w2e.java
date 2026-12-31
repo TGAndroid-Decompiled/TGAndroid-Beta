@@ -5,36 +5,39 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class w2e extends TLMethod {
-    private int flags;
+    public c0c channel;
+    public cqb filter;
     public long hash;
-    public g8c peer;
+    public int limit;
+    public int offset;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return igd.a(inputSerializedData, i, z);
+        hhd hhdVar;
+        if (i != -1699676497) {
+            if (i != -266911767) {
+                hhdVar = null;
+            } else {
+                hhdVar = new hhd();
+            }
+        } else {
+            hhdVar = new hhd();
+        }
+        return (hhd) TLObject.TLdeserialize("channels.ChannelParticipants", hhdVar, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getSavedReactionTags";
+        return "channels.getParticipants";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(909631579);
-        int i = this.flags;
-        if (this.peer != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.peer.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(2010044880);
+        this.channel.serializeToStream(outputSerializedData);
+        this.filter.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.offset);
+        outputSerializedData.writeInt32(this.limit);
         outputSerializedData.writeInt64(this.hash);
     }
 }

@@ -2,25 +2,26 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class nzc extends rvc {
-    public byte[] data;
-    public long phone_call_id;
+import org.telegram.tgnet.TLObject;
+public final class nzc extends TLObject {
+    public double part;
+    public double total;
 
     @Override
     public final String getName() {
-        return "updatePhoneCallSignalingData";
+        return "statsPercentValue";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.phone_call_id = inputSerializedData.readInt64(z);
-        this.data = inputSerializedData.readByteArray(z);
+        this.part = inputSerializedData.readDouble(z);
+        this.total = inputSerializedData.readDouble(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(643940105);
-        outputSerializedData.writeInt64(this.phone_call_id);
-        outputSerializedData.writeByteArray(this.data);
+        outputSerializedData.writeInt32(-875679776);
+        outputSerializedData.writeDouble(this.part);
+        outputSerializedData.writeDouble(this.total);
     }
 }

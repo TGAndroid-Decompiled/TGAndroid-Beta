@@ -1,21 +1,14 @@
 package defpackage;
+public final class a20 {
+    public final tw3 a;
+    public final long b;
+    public final qq4 c;
+    public final boolean d;
 
-import android.media.AudioManager;
-import android.os.Handler;
-import android.os.Looper;
-public final class a20 implements AudioManager.OnAudioFocusChangeListener {
-    public final Handler a;
-    public final AudioManager.OnAudioFocusChangeListener b;
-
-    public a20(AudioManager.OnAudioFocusChangeListener onAudioFocusChangeListener, Handler handler) {
-        this.b = onAudioFocusChangeListener;
-        Looper looper = handler.getLooper();
-        String str = lbf.a;
-        this.a = new Handler(looper, null);
-    }
-
-    @Override
-    public final void onAudioFocusChange(int i) {
-        lbf.c0(this.a, new xe(this, i, (byte) 4));
+    public a20(tw3 tw3Var, long j, qq4 qq4Var, boolean z) {
+        this.a = tw3Var;
+        this.b = j;
+        this.c = qq4Var;
+        this.d = z;
     }
 }

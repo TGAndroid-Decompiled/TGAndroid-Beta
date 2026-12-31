@@ -1,31 +1,32 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class n6d extends m6d {
+import org.telegram.tgnet.OutputSerializedData;
+public final class n6d extends a2d {
+    public int max_id;
+    public bnc peer;
+    public int pts;
+    public int pts_count;
+
+    @Override
+    public final String getName() {
+        return "updateReadHistoryOutbox";
+    }
+
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-65);
-        this.flags = readInt32;
-        this.has_recovery = TLObject.hasFlag(readInt32, 1);
-        this.has_secure_values = TLObject.hasFlag(this.flags, 2);
-        this.has_password = TLObject.hasFlag(this.flags, 4);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.current_algo = nkc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.srp_B = inputSerializedData.readByteArray(z);
-            this.srp_id = inputSerializedData.readInt64(z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.hint = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.email_unconfirmed_pattern = inputSerializedData.readString(z);
-        }
-        this.new_algo = nkc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.new_secure_algo = mpc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.secure_random = inputSerializedData.readByteArray(z);
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.pending_reset_date = inputSerializedData.readInt32(z);
-        }
+        this.peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.max_id = inputSerializedData.readInt32(z);
+        this.pts = inputSerializedData.readInt32(z);
+        this.pts_count = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(791617983);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.max_id);
+        outputSerializedData.writeInt32(this.pts);
+        outputSerializedData.writeInt32(this.pts_count);
     }
 }

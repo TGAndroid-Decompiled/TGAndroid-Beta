@@ -1,24 +1,30 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-public class np extends Exception {
-    @Deprecated
-    protected final Status mStatus;
+import android.window.BackEvent;
+public final class np {
+    public static final np a = new Object();
 
-    public np(com.google.android.gms.common.api.Status r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.np.<init>(com.google.android.gms.common.api.Status):void");
+    public final BackEvent a(float f, float f2, float f3, int i) {
+        return new BackEvent(f, f2, f3, i);
     }
 
-    public Status getStatus() {
-        return this.mStatus;
+    public final float b(BackEvent backEvent) {
+        backEvent.getClass();
+        return backEvent.getProgress();
     }
 
-    public int getStatusCode() {
-        return this.mStatus.a;
+    public final int c(BackEvent backEvent) {
+        backEvent.getClass();
+        return backEvent.getSwipeEdge();
     }
 
-    @Deprecated
-    public String getStatusMessage() {
-        return this.mStatus.b;
+    public final float d(BackEvent backEvent) {
+        backEvent.getClass();
+        return backEvent.getTouchX();
+    }
+
+    public final float e(BackEvent backEvent) {
+        backEvent.getClass();
+        return backEvent.getTouchY();
     }
 }

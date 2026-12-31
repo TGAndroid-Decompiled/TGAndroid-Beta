@@ -1,107 +1,52 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.Bundle;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-public final class q27 {
-    public final Bundle a;
+import java.util.List;
+public final class q27 implements c37, d37 {
+    public final byte a;
+    public final i37 b;
+    public final int c;
 
-    public q27(Bundle bundle) {
-        this.a = bundle;
+    public q27(i37 i37Var, int i, byte b) {
+        this.a = b;
+        this.b = i37Var;
+        this.c = i;
     }
 
-    public final HashSet a() {
-        Bundle bundle = this.a;
-        if (!bundle.containsKey("allowedPackages")) {
-            return new HashSet();
+    @Override
+    public final void a(yl8 yl8Var, l07 l07Var, List list) {
+        byte b = this.a;
+        int i = this.c;
+        i37 i37Var = this.b;
+        switch (b) {
+            case 1:
+                yl8Var.Z(i37Var.f(l07Var, yl8Var, i), list);
+                return;
+            case 2:
+                if (list.size() == 1) {
+                    yl8Var.A0(i37Var.f(l07Var, yl8Var, i), (ww6) list.get(0));
+                    return;
+                } else {
+                    yl8Var.r0(list, i37Var.f(l07Var, yl8Var, i), i37Var.f(l07Var, yl8Var, i + 1));
+                    return;
+                }
+            default:
+                yl8Var.Z(i37Var.f(l07Var, yl8Var, i), list);
+                return;
         }
-        return new HashSet(bundle.getStringArrayList("allowedPackages"));
     }
 
-    public final ArrayList b() {
-        Bundle bundle = this.a;
-        if (!bundle.containsKey("controlFilters")) {
-            return new ArrayList();
+    @Override
+    public final void g(yl8 yl8Var, l07 l07Var) {
+        byte b = this.a;
+        int i = this.c;
+        i37 i37Var = this.b;
+        switch (b) {
+            case 0:
+                yl8Var.W(i37Var.f(l07Var, yl8Var, i));
+                return;
+            default:
+                yl8Var.O(i37Var.f(l07Var, yl8Var, i));
+                return;
         }
-        return new ArrayList(bundle.getParcelableArrayList("controlFilters"));
-    }
-
-    public final ArrayList c() {
-        Bundle bundle = this.a;
-        if (!bundle.containsKey("groupMemberIds")) {
-            return new ArrayList();
-        }
-        return new ArrayList(bundle.getStringArrayList("groupMemberIds"));
-    }
-
-    public final String d() {
-        return this.a.getString("id");
-    }
-
-    public final boolean e() {
-        if (!TextUtils.isEmpty(d()) && !TextUtils.isEmpty(this.a.getString("name")) && !b().contains(null)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final String toString() {
-        Uri parse;
-        StringBuilder sb = new StringBuilder("MediaRouteDescriptor{ id=");
-        sb.append(d());
-        sb.append(", groupMemberIds=");
-        sb.append(c());
-        sb.append(", name=");
-        Bundle bundle = this.a;
-        sb.append(bundle.getString("name"));
-        sb.append(", description=");
-        sb.append(bundle.getString("status"));
-        sb.append(", iconUri=");
-        String string = bundle.getString("iconUri");
-        if (string == null) {
-            parse = null;
-        } else {
-            parse = Uri.parse(string);
-        }
-        sb.append(parse);
-        sb.append(", isEnabled=");
-        sb.append(bundle.getBoolean("enabled", true));
-        sb.append(", isSystemRoute=");
-        sb.append(bundle.getBoolean("isSystemRoute", false));
-        sb.append(", connectionState=");
-        sb.append(bundle.getInt("connectionState", 0));
-        sb.append(", controlFilters=");
-        sb.append(Arrays.toString(b().toArray()));
-        sb.append(", playbackType=");
-        sb.append(bundle.getInt("playbackType", 1));
-        sb.append(", playbackStream=");
-        sb.append(bundle.getInt("playbackStream", -1));
-        sb.append(", deviceType=");
-        sb.append(bundle.getInt("deviceType"));
-        sb.append(", volume=");
-        sb.append(bundle.getInt("volume"));
-        sb.append(", volumeMax=");
-        sb.append(bundle.getInt("volumeMax"));
-        sb.append(", volumeHandling=");
-        sb.append(bundle.getInt("volumeHandling", 0));
-        sb.append(", presentationDisplayId=");
-        sb.append(bundle.getInt("presentationDisplayId", -1));
-        sb.append(", extras=");
-        sb.append(bundle.getBundle("extras"));
-        sb.append(", isValid=");
-        sb.append(e());
-        sb.append(", minClientVersion=");
-        sb.append(bundle.getInt("minClientVersion", 1));
-        sb.append(", maxClientVersion=");
-        sb.append(bundle.getInt("maxClientVersion", Integer.MAX_VALUE));
-        sb.append(", isVisibilityPublic=");
-        sb.append(bundle.getBoolean("isVisibilityPublic", true));
-        sb.append(", allowedPackages=");
-        sb.append(Arrays.toString(a().toArray()));
-        sb.append(" }");
-        return sb.toString();
     }
 }

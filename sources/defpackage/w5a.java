@@ -1,13 +1,13 @@
 package defpackage;
+public final class w5a extends ad3 {
+    public final y5a F;
 
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-public final class w5a extends FrameLayout {
-    public cpa a;
+    public w5a(y5a y5aVar) {
+        this.F = y5aVar;
+    }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        this.a.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+    public final void P(rc9 rc9Var) {
+        this.F.W0();
     }
 }

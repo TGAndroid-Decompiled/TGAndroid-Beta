@@ -1,325 +1,195 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.os.Handler;
-import android.view.Gravity;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import android.widget.HeaderViewListAdapter;
-import android.widget.ListAdapter;
-import android.widget.PopupWindow;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.StyleSpan;
+import android.text.style.UnderlineSpan;
 import java.util.ArrayList;
-import java.util.WeakHashMap;
-public final class we1 extends z97 implements View.OnKeyListener, PopupWindow.OnDismissListener {
-    public View H;
-    public View I;
-    public int J;
-    public boolean K;
-    public boolean L;
-    public int M;
-    public int N;
-    public boolean P;
-    public ia7 Q;
-    public ViewTreeObserver R;
-    public aa7 S;
-    public boolean T;
-    public final Context b;
-    public final int c;
-    public final int d;
-    public final boolean e;
-    public final Handler f;
-    public final ArrayList h = new ArrayList();
-    public final ArrayList n = new ArrayList();
-    public final gr r = new gr(this, (byte) 2);
-    public final ge s = new ge(this, (byte) 5);
-    public final kq6 w = new kq6(this, (byte) 13);
-    public int x = 0;
-    public int y = 0;
-    public boolean O = false;
+public final class we1 {
+    public final ArrayList a;
+    public final ArrayList b;
+    public final StringBuilder c;
+    public int d;
+    public int e;
+    public int f;
+    public byte g;
+    public byte h;
 
-    public we1(Context context, View view, int i, boolean z) {
-        this.b = context;
-        this.H = view;
-        this.d = i;
-        this.e = z;
-        WeakHashMap weakHashMap = cif.a;
-        this.J = view.getLayoutDirection() != 1 ? 1 : 0;
-        Resources resources = context.getResources();
-        this.c = Math.max(resources.getDisplayMetrics().widthPixels / 2, resources.getDimensionPixelSize(2131165207));
-        this.f = new Handler();
+    public we1(int i, int i2) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        ArrayList arrayList2 = new ArrayList();
+        this.b = arrayList2;
+        StringBuilder sb = new StringBuilder();
+        this.c = sb;
+        this.g = i;
+        arrayList.clear();
+        arrayList2.clear();
+        sb.setLength(0);
+        this.d = 15;
+        this.e = 0;
+        this.f = 0;
+        this.h = i2;
     }
 
-    @Override
-    public final boolean a() {
-        ArrayList arrayList = this.n;
-        if (arrayList.size() <= 0 || !((ve1) arrayList.get(0)).a.S.isShowing()) {
-            return false;
+    public final void a(char c) {
+        StringBuilder sb = this.c;
+        if (sb.length() < 32) {
+            sb.append(c);
         }
-        return true;
     }
 
-    @Override
-    public final boolean b(nob nobVar) {
-        ArrayList arrayList = this.n;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ve1 ve1Var = (ve1) obj;
-            if (nobVar == ve1Var.b) {
-                ve1Var.a.c.requestFocus();
-                return true;
-            }
-        }
-        if (!nobVar.hasVisibleItems()) {
-            return false;
-        }
-        l(nobVar);
-        ia7 ia7Var = this.Q;
-        if (ia7Var != null) {
-            ia7Var.z0(nobVar);
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean c() {
-        return false;
-    }
-
-    @Override
-    public final void dismiss() {
-        ArrayList arrayList = this.n;
-        int size = arrayList.size();
-        if (size > 0) {
-            ve1[] ve1VarArr = (ve1[]) arrayList.toArray(new ve1[size]);
-            for (int i = size - 1; i >= 0; i--) {
-                ve1 ve1Var = ve1VarArr[i];
-                if (ve1Var.a.S.isShowing()) {
-                    ve1Var.a.dismiss();
+    public final void b() {
+        StringBuilder sb = this.c;
+        int length = sb.length();
+        if (length > 0) {
+            sb.delete(length - 1, length);
+            ArrayList arrayList = this.a;
+            for (int size = arrayList.size() - 1; size >= 0; size--) {
+                ve1 ve1Var = (ve1) arrayList.get(size);
+                int i = ve1Var.c;
+                if (i == length) {
+                    ve1Var.c = i - 1;
+                } else {
+                    return;
                 }
             }
         }
     }
 
-    @Override
-    public final void e(p97 p97Var, boolean z) {
-        int i;
-        ArrayList arrayList = this.n;
-        int size = arrayList.size();
+    public final v43 c(int i) {
+        float f;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         int i2 = 0;
         while (true) {
-            if (i2 < size) {
-                if (p97Var == ((ve1) arrayList.get(i2)).b) {
-                    break;
-                }
-                i2++;
-            } else {
-                i2 = -1;
+            ArrayList arrayList = this.b;
+            if (i2 >= arrayList.size()) {
                 break;
             }
+            spannableStringBuilder.append((CharSequence) arrayList.get(i2));
+            spannableStringBuilder.append('\n');
+            i2++;
         }
-        if (i2 >= 0) {
-            int i3 = i2 + 1;
-            if (i3 < arrayList.size()) {
-                ((ve1) arrayList.get(i3)).b.c(false);
-            }
-            ve1 ve1Var = (ve1) arrayList.remove(i2);
-            p97 p97Var2 = ve1Var.b;
-            ha7 ha7Var = ve1Var.a;
-            zq zqVar = ha7Var.S;
-            p97Var2.r(this);
-            if (this.T) {
-                da7.b(zqVar, null);
-                zqVar.setAnimationStyle(0);
-            }
-            ha7Var.dismiss();
-            int size2 = arrayList.size();
-            if (size2 > 0) {
-                this.J = ((ve1) arrayList.get(size2 - 1)).c;
-            } else {
-                View view = this.H;
-                WeakHashMap weakHashMap = cif.a;
-                if (view.getLayoutDirection() == 1) {
-                    i = 0;
-                } else {
-                    i = 1;
-                }
-                this.J = i;
-            }
-            if (size2 == 0) {
-                dismiss();
-                ia7 ia7Var = this.Q;
-                if (ia7Var != null) {
-                    ia7Var.e(p97Var, true);
-                }
-                ViewTreeObserver viewTreeObserver = this.R;
-                if (viewTreeObserver != null) {
-                    if (viewTreeObserver.isAlive()) {
-                        this.R.removeGlobalOnLayoutListener(this.r);
-                    }
-                    this.R = null;
-                }
-                this.I.removeOnAttachStateChangeListener(this.s);
-                this.S.onDismiss();
-            } else if (z) {
-                ((ve1) arrayList.get(0)).b.c(false);
-            }
-        }
-    }
-
-    @Override
-    public final lv3 f() {
-        ArrayList arrayList = this.n;
-        if (arrayList.isEmpty()) {
+        spannableStringBuilder.append((CharSequence) d());
+        if (spannableStringBuilder.length() == 0) {
             return null;
         }
-        return ((ve1) h50.g(1, arrayList)).a.c;
-    }
-
-    @Override
-    public final void g() {
-        if (!a()) {
-            ArrayList arrayList = this.h;
-            int size = arrayList.size();
-            boolean z = false;
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                u((p97) obj);
-            }
-            arrayList.clear();
-            View view = this.H;
-            this.I = view;
-            if (view != null) {
-                if (this.R == null) {
-                    z = true;
-                }
-                ViewTreeObserver viewTreeObserver = view.getViewTreeObserver();
-                this.R = viewTreeObserver;
-                if (z) {
-                    viewTreeObserver.addOnGlobalLayoutListener(this.r);
-                }
-                this.I.addOnAttachStateChangeListener(this.s);
-            }
-        }
-    }
-
-    @Override
-    public final void h(ia7 ia7Var) {
-        this.Q = ia7Var;
-    }
-
-    @Override
-    public final void j() {
-        ArrayList arrayList = this.n;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ListAdapter adapter = ((ve1) obj).a.c.getAdapter();
-            if (adapter instanceof HeaderViewListAdapter) {
-                adapter = ((HeaderViewListAdapter) adapter).getWrappedAdapter();
-            }
-            ((m97) adapter).notifyDataSetChanged();
-        }
-    }
-
-    @Override
-    public final void l(p97 p97Var) {
-        p97Var.b(this, this.b);
-        if (a()) {
-            u(p97Var);
-        } else {
-            this.h.add(p97Var);
-        }
-    }
-
-    @Override
-    public final void n(View view) {
-        if (this.H != view) {
-            this.H = view;
-            int i = this.x;
-            WeakHashMap weakHashMap = cif.a;
-            this.y = Gravity.getAbsoluteGravity(i, view.getLayoutDirection());
-        }
-    }
-
-    @Override
-    public final void o(boolean z) {
-        this.O = z;
-    }
-
-    @Override
-    public final void onDismiss() {
-        ve1 ve1Var;
-        ArrayList arrayList = this.n;
-        int size = arrayList.size();
-        int i = 0;
-        while (true) {
-            if (i < size) {
-                ve1Var = (ve1) arrayList.get(i);
-                if (!ve1Var.a.S.isShowing()) {
-                    break;
-                }
-                i++;
+        int i3 = this.e + this.f;
+        int length = (32 - i3) - spannableStringBuilder.length();
+        int i4 = i3 - length;
+        int i5 = i;
+        if (i5 == Integer.MIN_VALUE) {
+            if (this.g == 2 && (Math.abs(i4) < 3 || length < 0)) {
+                i5 = 1;
+            } else if (this.g == 2 && i4 > 0) {
+                i5 = 2;
             } else {
-                ve1Var = null;
+                i5 = 0;
+            }
+        }
+        if (i5 != 1) {
+            if (i5 != 2) {
+                f = c50.B(i3, 32.0f, 0.8f, 0.1f);
+            } else {
+                f = c50.B(32 - length, 32.0f, 0.8f, 0.1f);
+            }
+        } else {
+            f = 0.5f;
+        }
+        int i6 = this.d;
+        if (i6 > 7) {
+            i6 -= 17;
+        } else if (this.g == 1) {
+            i6 -= this.h - 1;
+        }
+        return new v43(spannableStringBuilder, Layout.Alignment.ALIGN_NORMAL, null, null, i6, 1, Integer.MIN_VALUE, f, i5, Integer.MIN_VALUE, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, Integer.MIN_VALUE, 0.0f, 0);
+    }
+
+    public final SpannableString d() {
+        int i;
+        int i2;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.c);
+        int length = spannableStringBuilder.length();
+        int i3 = -1;
+        int i4 = -1;
+        int i5 = -1;
+        int i6 = -1;
+        int i7 = 0;
+        int i8 = 0;
+        boolean z = false;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i7 >= arrayList.size()) {
                 break;
             }
+            ve1 ve1Var = (ve1) arrayList.get(i7);
+            boolean z2 = ve1Var.b;
+            int i9 = ve1Var.a;
+            if (i9 != 8) {
+                if (i9 == 7) {
+                    z = true;
+                } else {
+                    i6 = xe1.B[i9];
+                    z = false;
+                }
+            }
+            int i10 = ve1Var.c;
+            i7++;
+            if (i7 < arrayList.size()) {
+                i = ((ve1) arrayList.get(i7)).c;
+            } else {
+                i = length;
+            }
+            if (i10 != i) {
+                if (i3 != -1) {
+                    if (!z2) {
+                        i2 = 33;
+                        spannableStringBuilder.setSpan(new UnderlineSpan(), i3, i10, 33);
+                        i3 = -1;
+                    } else {
+                        i2 = 33;
+                    }
+                } else {
+                    i2 = 33;
+                    if (z2) {
+                        i3 = i10;
+                    }
+                }
+                if (i4 != -1) {
+                    if (!z) {
+                        spannableStringBuilder.setSpan(new StyleSpan(2), i4, i10, i2);
+                        i4 = -1;
+                    }
+                } else if (z) {
+                    i4 = i10;
+                }
+                if (i6 != i5) {
+                    if (i5 != -1) {
+                        spannableStringBuilder.setSpan(new ForegroundColorSpan(i5), i8, i10, 33);
+                    }
+                    i5 = i6;
+                    i8 = i10;
+                }
+            }
         }
-        if (ve1Var != null) {
-            ve1Var.b.c(false);
+        if (i3 != -1 && i3 != length) {
+            spannableStringBuilder.setSpan(new UnderlineSpan(), i3, length, 33);
         }
+        if (i4 != -1 && i4 != length) {
+            spannableStringBuilder.setSpan(new StyleSpan(2), i4, length, 33);
+        }
+        if (i8 != length && i5 != -1) {
+            spannableStringBuilder.setSpan(new ForegroundColorSpan(i5), i8, length, 33);
+        }
+        return new SpannableString(spannableStringBuilder);
     }
 
-    @Override
-    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
-        if (keyEvent.getAction() == 1 && i == 82) {
-            dismiss();
+    public final boolean e() {
+        if (this.a.isEmpty() && this.b.isEmpty() && this.c.length() == 0) {
             return true;
         }
         return false;
-    }
-
-    @Override
-    public final void p(int i) {
-        if (this.x != i) {
-            this.x = i;
-            View view = this.H;
-            WeakHashMap weakHashMap = cif.a;
-            this.y = Gravity.getAbsoluteGravity(i, view.getLayoutDirection());
-        }
-    }
-
-    @Override
-    public final void q(int i) {
-        this.K = true;
-        this.M = i;
-    }
-
-    @Override
-    public final void r(PopupWindow.OnDismissListener onDismissListener) {
-        this.S = (aa7) onDismissListener;
-    }
-
-    @Override
-    public final void s(boolean z) {
-        this.P = z;
-    }
-
-    @Override
-    public final void t(int i) {
-        this.L = true;
-        this.N = i;
-    }
-
-    public final void u(defpackage.p97 r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.we1.u(p97):void");
     }
 }

@@ -1,46 +1,80 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.Map;
-import org.telegram.messenger.secretmedia.ExtendedDefaultDataSource;
-public final class uff implements i93 {
-    public final ExtendedDefaultDataSource a;
-    public final long b;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.widget.TextView;
+public final class uff extends TextView {
+    public boolean a;
+    public final un b;
+    public mi2 c;
 
-    public uff(ExtendedDefaultDataSource extendedDefaultDataSource, long j) {
-        this.a = extendedDefaultDataSource;
-        this.b = j;
+    public uff(Activity activity) {
+        super(activity);
+        this.b = new un(this, 0L, 350L, t43.h);
+    }
+
+    public final void a(boolean z, boolean z2) {
+        this.a = z;
+        boolean z3 = true;
+        if (!z2) {
+            this.b.g(z, true);
+        }
+        if (!isPressed() && !z) {
+            z3 = false;
+        }
+        super.setPressed(z3);
+        invalidate();
     }
 
     @Override
-    public final void addTransferListener(b1f b1fVar) {
-        this.a.addTransferListener(b1fVar);
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float e = this.b.e(this.a);
+        if (e > 0.0f) {
+            if (e < 1.0f) {
+                canvas2 = canvas;
+                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - e) * 255.0f), 31);
+                float f = 1.0f - (0.2f * e);
+                canvas2.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
+                canvas2.translate(0.0f, pm.M(-12.0f) * e);
+                super.onDraw(canvas2);
+                canvas2.restore();
+            } else {
+                canvas2 = canvas;
+            }
+            if (this.c == null) {
+                mi2 mi2Var = new mi2(pm.M(16.0f), pm.M(2.0f), getCurrentTextColor());
+                this.c = mi2Var;
+                mi2Var.setCallback(this);
+            }
+            this.c.b(getCurrentTextColor());
+            float f2 = 1.0f - e;
+            this.c.setBounds(getWidth() / 2, (getHeight() / 2) + ((int) (pm.M(12.0f) * f2)), getWidth() / 2, (getHeight() / 2) + ((int) (f2 * pm.M(12.0f))));
+            this.c.setAlpha((int) (e * 255.0f));
+            this.c.draw(canvas2);
+            invalidate();
+            return;
+        }
+        super.onDraw(canvas);
     }
 
     @Override
-    public final void close() {
-        this.a.close();
+    public final void setPressed(boolean z) {
+        boolean z2;
+        if (!z && !this.a) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        super.setPressed(z2);
     }
 
     @Override
-    public final Map getResponseHeaders() {
-        return this.a.getResponseHeaders();
-    }
-
-    @Override
-    public final Uri getUri() {
-        return this.a.getUri();
-    }
-
-    @Override
-    public final long open(o93 o93Var) {
-        n93 a = o93Var.a();
-        a.e = o93Var.e + this.b;
-        return this.a.open(a.a());
-    }
-
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        return this.a.read(bArr, i, i2);
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (this.c != drawable && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

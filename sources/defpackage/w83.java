@@ -1,48 +1,55 @@
 package defpackage;
+public final class w83 extends ajb implements hu4 {
+    public final byte a = 1;
+    public byte b;
+    public final a93 c;
+    public Object d;
+    public final Object e;
+    public final Object f;
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
-public final class w83 extends a2 {
-    public final byte f;
-
-    public w83(String str, byte b) {
-        super(str);
-        this.f = b;
+    public w83(cd9 cd9Var, a93 a93Var, ad9 ad9Var, hx2 hx2Var) {
+        super(1, hx2Var);
+        this.e = cd9Var;
+        this.c = a93Var;
+        this.f = ad9Var;
     }
 
     @Override
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        switch (this.f) {
-            case 1:
-                writableByteChannel.write(e());
-                ByteBuffer allocate = ByteBuffer.allocate(8);
-                fth.f(0, allocate);
-                fth.e(0, allocate);
-                allocate.putInt(this.b.size());
-                writableByteChannel.write((ByteBuffer) allocate.rewind());
-                d(writableByteChannel);
-                return;
+    public final hx2 create(hx2 hx2Var) {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        a93 a93Var = this.c;
+        switch (b) {
+            case 0:
+                return new w83((cd9) obj2, a93Var, (ad9) obj, hx2Var);
             default:
-                super.getBox(writableByteChannel);
-                return;
+                return new w83(a93Var, (ux2) obj2, (vu4) obj, hx2Var);
         }
     }
 
     @Override
-    public final long getSize() {
-        int i;
-        switch (this.f) {
-            case 1:
-                long b = b();
-                long j = 8 + b;
-                if (b + 16 >= 4294967296L) {
-                    i = 16;
-                } else {
-                    i = 8;
-                }
-                return j + i;
+    public final Object invoke(Object obj) {
+        byte b = this.a;
+        fgf fgfVar = fgf.a;
+        hx2 hx2Var = (hx2) obj;
+        switch (b) {
+            case 0:
+                return ((w83) create(hx2Var)).invokeSuspend(fgfVar);
             default:
-                return super.getSize();
+                return ((w83) create(hx2Var)).invokeSuspend(fgfVar);
         }
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w83.invokeSuspend(java.lang.Object):java.lang.Object");
+    }
+
+    public w83(a93 a93Var, ux2 ux2Var, vu4 vu4Var, hx2 hx2Var) {
+        super(1, hx2Var);
+        this.c = a93Var;
+        this.e = ux2Var;
+        this.f = vu4Var;
     }
 }

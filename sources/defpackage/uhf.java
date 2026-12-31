@@ -1,73 +1,44 @@
 package defpackage;
 
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
-public abstract class uhf {
-    public static void a(WindowInsets windowInsets, View view) {
-        View.OnApplyWindowInsetsListener onApplyWindowInsetsListener = (View.OnApplyWindowInsetsListener) view.getTag(2131296700);
-        if (onApplyWindowInsetsListener != null) {
-            onApplyWindowInsetsListener.onApplyWindowInsets(view, windowInsets);
+import j$.util.Objects;
+public final class uhf extends fp5 {
+    public final String b;
+    public final String c;
+
+    public uhf(String str, String str2, String str3) {
+        super(str);
+        this.b = str2;
+        this.c = str3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && uhf.class == obj.getClass()) {
+                uhf uhfVar = (uhf) obj;
+                if (this.a.equals(uhfVar.a) && Objects.equals(this.b, uhfVar.b) && this.c.equals(uhfVar.c)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
+        return true;
     }
 
-    public static b4g b(View view, b4g b4gVar, Rect rect) {
-        WindowInsets g = b4gVar.g();
-        if (g != null) {
-            return b4g.h(view, view.computeSystemWindowInsets(g, rect));
-        }
-        rect.setEmpty();
-        return b4gVar;
-    }
-
-    public static ColorStateList c(View view) {
-        return view.getBackgroundTintList();
-    }
-
-    public static PorterDuff.Mode d(View view) {
-        return view.getBackgroundTintMode();
-    }
-
-    public static float e(View view) {
-        return view.getElevation();
-    }
-
-    public static void f(View view, ColorStateList colorStateList) {
-        view.setBackgroundTintList(colorStateList);
-    }
-
-    public static void g(View view, PorterDuff.Mode mode) {
-        view.setBackgroundTintMode(mode);
-    }
-
-    public static void h(View view, float f) {
-        view.setElevation(f);
-    }
-
-    public static void i(View view, t18 t18Var) {
-        View.OnApplyWindowInsetsListener onApplyWindowInsetsListener;
-        if (t18Var != null) {
-            onApplyWindowInsetsListener = new thf(view, t18Var);
+    public final int hashCode() {
+        int i;
+        int k = os2.k(527, 31, this.a);
+        String str = this.b;
+        if (str != null) {
+            i = str.hashCode();
         } else {
-            onApplyWindowInsetsListener = null;
+            i = 0;
         }
-        if (Build.VERSION.SDK_INT < 30) {
-            view.setTag(2131296689, onApplyWindowInsetsListener);
-        }
-        if (view.getTag(2131296688) != null) {
-            return;
-        }
-        if (onApplyWindowInsetsListener != null) {
-            view.setOnApplyWindowInsetsListener(onApplyWindowInsetsListener);
-        } else {
-            view.setOnApplyWindowInsetsListener((View.OnApplyWindowInsetsListener) view.getTag(2131296700));
-        }
+        return this.c.hashCode() + ((k + i) * 31);
     }
 
-    public static void j(View view) {
-        view.stopNestedScroll();
+    @Override
+    public final String toString() {
+        return this.a + ": url=" + this.c;
     }
 }

@@ -1,3 +1,9 @@
 package defpackage;
-public final class jsh extends i5g implements c2i {
+
+import android.content.Context;
+import java.io.File;
+public abstract class jsh {
+    public static final File a(Context context, String str) {
+        return new File(context.getApplicationContext().getFilesDir(), "datastore/".concat(str));
+    }
 }

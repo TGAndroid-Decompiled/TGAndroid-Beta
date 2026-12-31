@@ -1,14 +1,23 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class nqc extends lqc {
+public final class nqc extends mqc {
+    public fac message;
+
     @Override
     public final String getName() {
-        return "sendMessageChooseContactAction";
+        return "publicForwardMessage";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.message = fac.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1653390447);
+        outputSerializedData.writeInt32(32685898);
+        this.message.serializeToStream(outputSerializedData);
     }
 }

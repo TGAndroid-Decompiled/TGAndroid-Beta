@@ -1,43 +1,42 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class hie implements re {
-    public final byte a;
-    public final jie b;
+import org.telegram.tgnet.TLObject;
+public final class hie extends TLMethod {
+    public long amount;
+    public int flags;
+    public r0c password;
+    public h4c peer;
+    public boolean ton;
 
-    public hie(jie jieVar, byte b) {
-        this.a = b;
-        this.b = jieVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (497778871 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (srd) TLObject.TLdeserialize("payments.starsRevenueWithdrawalUrl", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void u(ze zeVar, int i) {
-        byte b = this.a;
-        jie jieVar = this.b;
-        switch (b) {
-            case 0:
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(jieVar.getContext());
-                String M0 = fj6.M0(2131743391, null);
-                ze zeVar2 = alertDialog$Builder.a;
-                zeVar2.X = M0;
-                zeVar2.V = fj6.M0(2131689472, null);
-                alertDialog$Builder.j(fj6.M0(2131751575, null), new hie(jieVar, (byte) 2));
-                alertDialog$Builder.g(fj6.M0(2131752532, null), null);
-                alertDialog$Builder.o();
-                return;
-            case 1:
-                jieVar.a();
-                return;
-            default:
-                ze zeVar3 = new ze(3, null, jieVar.getContext());
-                zeVar3.m0 = false;
-                ?? tLMethod = new TLMethod();
-                tLMethod.reason = "Decline ToS update";
-                ConnectionsManager.getInstance(jieVar.e).sendRequest(tLMethod, new sua(jieVar, zeVar3, (byte) 16));
-                zeVar3.show();
-                return;
+    public final String getName() {
+        return "payments.getStarsRevenueWithdrawalUrl";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(607378578);
+        int flag = TLObject.setFlag(this.flags, 1, this.ton);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt64(this.amount);
         }
+        this.password.serializeToStream(outputSerializedData);
     }
 }

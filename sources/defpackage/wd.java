@@ -1,3 +1,3 @@
 package defpackage;
-public interface wd {
+public abstract class wd {
 }

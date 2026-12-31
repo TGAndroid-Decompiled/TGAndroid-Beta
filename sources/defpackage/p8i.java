@@ -1,55 +1,17 @@
 package defpackage;
+public final class p8i implements lw7 {
+    public static final p8i a = new Object();
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import android.util.Log;
-import org.telegram.messenger.WearAuthListenerService;
-public final class p8i extends Handler {
-    public boolean a;
-    public final v5i b;
-    public final WearAuthListenerService c;
-
-    public p8i(WearAuthListenerService wearAuthListenerService, Looper looper) {
-        super(looper);
-        this.c = wearAuthListenerService;
-        this.b = new Object();
-    }
-
-    public final synchronized void a(String str) {
-        if (!this.a) {
-            return;
-        }
-        if (Log.isLoggable("WearableLS", 2)) {
-            String valueOf = String.valueOf(this.c.a);
-            Log.v("WearableLS", "unbindService: " + str + ", " + valueOf);
-        }
-        try {
-            this.c.unbindService(this.b);
-        } catch (RuntimeException e) {
-            Log.e("WearableLS", "Exception when unbinding from local service", e);
-        }
-        this.a = false;
+    static {
+        emg.o(emg.i(vvg.class, new qtg(1)));
     }
 
     @Override
-    public final void dispatchMessage(Message message) {
-        synchronized (this) {
-            if (!this.a) {
-                if (Log.isLoggable("WearableLS", 2)) {
-                    Log.v("WearableLS", "bindService: ".concat(String.valueOf(this.c.a)));
-                }
-                WearAuthListenerService wearAuthListenerService = this.c;
-                wearAuthListenerService.bindService(wearAuthListenerService.d, this.b, 1);
-                this.a = true;
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
         }
-        try {
-            super.dispatchMessage(message);
-        } finally {
-            if (!hasMessages(0)) {
-                a("dispatch");
-            }
-        }
+        throw new ClassCastException();
     }
 }

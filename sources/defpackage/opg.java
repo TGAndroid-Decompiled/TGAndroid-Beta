@@ -1,17 +1,4 @@
 package defpackage;
-public final class opg implements s08 {
-    public static final opg a = new Object();
-
-    static {
-        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public abstract class opg {
+    public static final xt2 a = new xt2("NULL", (byte) 4);
 }

@@ -2,59 +2,32 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class wwb extends vwb {
-    public final byte a;
-
-    public wwb(byte b) {
-        this.a = b;
-    }
+import org.telegram.tgnet.TLObject;
+public final class wwb extends rwb {
+    public long collectible_id;
+    public int flags;
 
     @Override
     public final String getName() {
-        switch (this.a) {
-            case 0:
-                return "channelParticipantsAdmins";
-            case 1:
-                return "channelParticipantsBanned";
-            case 2:
-                return "channelParticipantsKicked";
-            default:
-                return "channelParticipantsRecent";
-        }
+        return "inputEmojiStatusCollectible";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        switch (this.a) {
-            case 1:
-                this.q = inputSerializedData.readString(z);
-                return;
-            case 2:
-                this.q = inputSerializedData.readString(z);
-                return;
-            default:
-                super.readParams(inputSerializedData, z);
-                return;
+        this.flags = inputSerializedData.readInt32(z);
+        this.collectible_id = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.until = inputSerializedData.readInt32(z);
         }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        switch (this.a) {
-            case 0:
-                outputSerializedData.writeInt32(-1268741783);
-                return;
-            case 1:
-                outputSerializedData.writeInt32(338142689);
-                outputSerializedData.writeString(this.q);
-                return;
-            case 2:
-                outputSerializedData.writeInt32(-1548400251);
-                outputSerializedData.writeString(this.q);
-                return;
-            default:
-                outputSerializedData.writeInt32(-566281095);
-                return;
+        outputSerializedData.writeInt32(118758847);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt64(this.collectible_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.until);
         }
     }
 }

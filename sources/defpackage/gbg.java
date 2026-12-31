@@ -1,56 +1,77 @@
 package defpackage;
-
-import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
 public abstract class gbg {
-    public static final zl6 a = new zl6("MetadataUtils", null);
-    public static final String[] b;
-    public static final String c;
+    public final qbg a;
+    public ut5[] b;
 
-    static {
-        String[] strArr = {"Z", "+hh", "+hhmm", "+hh:mm"};
-        b = strArr;
-        c = "yyyyMMdd'T'HHmmss".concat(String.valueOf(strArr[0]));
+    public gbg() {
+        this(new qbg());
     }
 
-    public static java.util.Calendar a(java.lang.String r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gbg.a(java.lang.String):java.util.Calendar");
-    }
-
-    public static JSONArray b(ArrayList arrayList) {
-        arrayList.getClass();
-        JSONArray jSONArray = new JSONArray();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            xyf xyfVar = (xyf) obj;
-            xyfVar.getClass();
-            JSONObject jSONObject = new JSONObject();
-            try {
-                jSONObject.put("url", xyfVar.b.toString());
-                jSONObject.put("width", xyfVar.c);
-                jSONObject.put("height", xyfVar.d);
-            } catch (JSONException unused) {
+    public final void a() {
+        ut5[] ut5VarArr = this.b;
+        if (ut5VarArr != null) {
+            ut5 ut5Var = ut5VarArr[0];
+            ut5 ut5Var2 = ut5VarArr[1];
+            qbg qbgVar = this.a;
+            if (ut5Var2 == null) {
+                ut5Var2 = qbgVar.a.f(2);
             }
-            jSONArray.put(jSONObject);
+            if (ut5Var == null) {
+                ut5Var = qbgVar.a.f(1);
+            }
+            h(ut5.a(ut5Var, ut5Var2));
+            ut5 ut5Var3 = this.b[afi.a(16)];
+            if (ut5Var3 != null) {
+                g(ut5Var3);
+            }
+            ut5 ut5Var4 = this.b[afi.a(32)];
+            if (ut5Var4 != null) {
+                e(ut5Var4);
+            }
+            ut5 ut5Var5 = this.b[afi.a(64)];
+            if (ut5Var5 != null) {
+                i(ut5Var5);
+            }
         }
-        return jSONArray;
     }
 
-    public static void c(ArrayList arrayList, JSONArray jSONArray) {
-        try {
-            arrayList.clear();
-            for (int i = 0; i < jSONArray.length(); i++) {
-                try {
-                    arrayList.add(new xyf(jSONArray.getJSONObject(i)));
-                } catch (IllegalArgumentException unused) {
-                }
-            }
-        } catch (JSONException unused2) {
+    public abstract qbg b();
+
+    public void c(int i, ut5 ut5Var) {
+        if (this.b == null) {
+            this.b = new ut5[10];
         }
+        for (int i2 = 1; i2 <= 512; i2 <<= 1) {
+            if ((i & i2) != 0) {
+                this.b[afi.a(i2)] = ut5Var;
+            }
+        }
+    }
+
+    public void d(int i, ut5 ut5Var) {
+        if (i != 8) {
+            return;
+        }
+        qf6.j("Ignoring visibility inset not available for IME");
+    }
+
+    public abstract void f(ut5 ut5Var);
+
+    public abstract void h(ut5 ut5Var);
+
+    public gbg(qbg qbgVar) {
+        this.a = qbgVar;
+    }
+
+    public void e(ut5 ut5Var) {
+    }
+
+    public void g(ut5 ut5Var) {
+    }
+
+    public void i(ut5 ut5Var) {
+    }
+
+    public void j(int i, boolean z) {
     }
 }

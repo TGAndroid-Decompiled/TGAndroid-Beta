@@ -1,57 +1,51 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class qhd extends phd {
-    public long admin_disallowed_chat_id;
-    public String disallowed_country;
-    private int flags;
-    public int joined_too_early_date;
-    public boolean participating;
-    public boolean preparing_results;
-    public int start_date;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public class qhd extends phd {
+    public String emoticon;
+    public int flags;
+    public boolean title_noanimate;
+    public TLRPC.TL_textWithEntities title = new TLRPC.TL_textWithEntities();
+    public ArrayList<bnc> peers = new ArrayList<>();
+    public ArrayList<iqb> chats = new ArrayList<>();
+    public ArrayList<s8d> users = new ArrayList<>();
 
     @Override
     public final String getName() {
-        return "payments.giveawayInfo";
+        return "chatlists.chatlistInvite";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.participating = TLObject.hasFlag(readInt32, 1);
-        this.preparing_results = TLObject.hasFlag(this.flags, 8);
-        this.start_date = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.joined_too_early_date = inputSerializedData.readInt32(z);
+        this.title_noanimate = TLObject.hasFlag(readInt32, 2);
+        this.title = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.emoticon = inputSerializedData.readString(z);
         }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.admin_disallowed_chat_id = inputSerializedData.readInt64(z);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.disallowed_country = inputSerializedData.readString(z);
-        }
+        this.peers = Vector.deserialize(inputSerializedData, new u27((byte) 26), z);
+        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1130879648);
-        int flag = TLObject.setFlag(this.flags, 1, this.participating);
+        outputSerializedData.writeInt32(-250687953);
+        int flag = TLObject.setFlag(this.flags, 2, this.title_noanimate);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 8, this.preparing_results);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        outputSerializedData.writeInt32(this.start_date);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt32(this.joined_too_early_date);
+        outputSerializedData.writeInt32(flag);
+        this.title.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.emoticon);
         }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeInt64(this.admin_disallowed_chat_id);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            outputSerializedData.writeString(this.disallowed_country);
-        }
+        Vector.serialize(outputSerializedData, this.peers);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

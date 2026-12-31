@@ -2,23 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class e6d extends d6d {
+public final class e6d extends a2d {
+    public fac message;
+
     @Override
     public final String getName() {
-        return "account.emojiStatuses";
+        return "updateQuickReplyMessage";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.hash = inputSerializedData.readInt64(z);
-        this.statuses = Vector.deserialize(inputSerializedData, new wxc((byte) 14), z);
+        this.message = fac.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1866176559);
-        outputSerializedData.writeInt64(this.hash);
-        Vector.serialize(outputSerializedData, this.statuses);
+        outputSerializedData.writeInt32(1040518415);
+        this.message.serializeToStream(outputSerializedData);
     }
 }

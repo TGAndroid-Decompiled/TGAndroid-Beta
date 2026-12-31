@@ -1,4 +1,6 @@
 package defpackage;
+
+import android.view.MotionEvent;
 public interface keb {
-    void a();
+    boolean h(MotionEvent motionEvent);
 }

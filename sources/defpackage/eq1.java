@@ -1,41 +1,23 @@
 package defpackage;
+public final class eq1 extends ei8 {
+    public final wu1 a;
 
-import org.telegram.tgnet.TLRPC;
-public final class eq1 implements Runnable {
-    public final byte a = 1;
-    public final yv1 b;
-    public final TLRPC.TL_error c;
-    public final wrb d;
-    public final k2d e;
-
-    public eq1(yv1 yv1Var, wrb wrbVar, TLRPC.TL_error tL_error, k2d k2dVar) {
-        this.b = yv1Var;
-        this.d = wrbVar;
-        this.c = tL_error;
-        this.e = k2dVar;
+    public eq1(wu1 wu1Var) {
+        this.a = wu1Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        k2d k2dVar = this.e;
-        wrb wrbVar = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        yv1 yv1Var = this.b;
-        switch (b) {
-            case 0:
-                yv1Var.t9(wrbVar, k2dVar, tL_error);
-                return;
-            default:
-                yv1Var.v9(wrbVar, k2dVar, tL_error);
-                return;
+    public final void L(int i, bmf bmfVar, boolean z, int i2, int i3, boolean z2) {
+        if (i >= 0) {
+            wu1 wu1Var = this.a;
+            if (i < wu1Var.rb.size()) {
+                wu1Var.Kb((pmb) wu1Var.rb.get(i), z, i2, 0L);
+            }
         }
     }
 
-    public eq1(yv1 yv1Var, TLRPC.TL_error tL_error, wrb wrbVar, k2d k2dVar) {
-        this.b = yv1Var;
-        this.c = tL_error;
-        this.d = wrbVar;
-        this.e = k2dVar;
+    @Override
+    public final defpackage.li8 M(defpackage.z77 r4, org.telegram.tgnet.TLRPC.FileLocation r5, int r6, boolean r7, boolean r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.eq1.M(z77, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):li8");
     }
 }

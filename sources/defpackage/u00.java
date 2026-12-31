@@ -1,23 +1,27 @@
 package defpackage;
+
+import android.content.Context;
 public final class u00 implements Runnable {
     public final byte a;
-    public final e10 b;
+    public final Context b;
+    public final wue c;
+    public final fwc d;
 
-    public u00(e10 e10Var, byte b) {
+    public u00(Context context, wue wueVar, fwc fwcVar, byte b) {
         this.a = b;
-        this.b = e10Var;
+        this.b = context;
+        this.c = wueVar;
+        this.d = fwcVar;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        e10 e10Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                e10Var.onBackPressed();
+                a10.X0(this.d, this.c, this.b);
                 return;
             default:
-                e10Var.W0();
+                a10.X0(this.d, this.c, this.b);
                 return;
         }
     }

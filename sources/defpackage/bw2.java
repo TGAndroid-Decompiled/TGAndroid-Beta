@@ -1,4 +1,3 @@
 package defpackage;
-public interface bw2 {
-    void b();
+public final class bw2 extends w73 {
 }

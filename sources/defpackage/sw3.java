@@ -1,78 +1,11 @@
 package defpackage;
-
-import android.hardware.Sensor;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
-import android.media.AudioManager;
-import android.os.PowerManager;
-import org.telegram.messenger.a;
-public final class sw3 implements SensorEventListener {
-    public byte H;
-    public int I;
-    public int J;
-    public long K;
-    public boolean M;
-    public boolean N;
-    public float P;
-    public final SensorManager a;
-    public final AudioManager b;
-    public final Sensor c;
-    public final Sensor d;
-    public final Sensor e;
-    public final Sensor f;
-    public final PowerManager.WakeLock h;
-    public boolean n;
-    public boolean r;
-    public yff s;
-    public boolean w;
-    public long x;
-    public int y;
-    public long L = 0;
-    public float O = -100.0f;
-    public final float[] Q = new float[3];
-    public final float[] R = new float[3];
-    public final float[] S = new float[3];
-
-    public sw3() {
-        SensorManager sensorManager = (SensorManager) a.b.getSystemService("sensor");
-        this.a = sensorManager;
-        this.c = sensorManager.getDefaultSensor(8);
-        Sensor defaultSensor = sensorManager.getDefaultSensor(10);
-        this.e = defaultSensor;
-        Sensor defaultSensor2 = sensorManager.getDefaultSensor(9);
-        this.f = defaultSensor2;
-        if (defaultSensor == null || defaultSensor2 == null) {
-            if (z21.a) {
-                ug4.b("gravity or linear sensor not found");
-            }
-            this.d = sensorManager.getDefaultSensor(1);
-            this.e = null;
-            this.f = null;
-        }
-        this.h = ((PowerManager) a.b.getSystemService("power")).newWakeLock(32, "telegram:proximity_lock2");
-        this.b = (AudioManager) a.b.getSystemService("audio");
-    }
-
-    public final void a() {
-        int i;
-        yff yffVar = this.s;
-        if (yffVar == null) {
-            return;
-        }
-        if (this.r) {
-            i = 0;
-        } else {
-            i = 3;
-        }
-        yffVar.w0(i);
-    }
-
-    @Override
-    public final void onSensorChanged(android.hardware.SensorEvent r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sw3.onSensorChanged(android.hardware.SensorEvent):void");
-    }
-
-    @Override
-    public final void onAccuracyChanged(Sensor sensor, int i) {
-    }
+public final class sw3 {
+    public ww6 a;
+    public boolean b;
+    public boolean c;
+    public long d;
+    public int e;
+    public ax3 f;
+    public bj5 g;
+    public vr5 h;
 }

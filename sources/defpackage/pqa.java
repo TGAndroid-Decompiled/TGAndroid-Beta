@@ -1,46 +1,40 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class pqa extends sh9 {
-    public final hqa a;
-    public final iqa b;
-    public final nsa c;
+import org.telegram.tgnet.TLRPC;
+public final class pqa implements Runnable {
+    public final byte a;
+    public final TLRPC.Document b;
+    public final int c;
+    public final z77 d;
+    public final hc2 e;
+    public final dpd f;
 
-    public pqa(nsa nsaVar, hqa hqaVar, iqa iqaVar) {
-        this.c = nsaVar;
-        this.a = hqaVar;
-        this.b = iqaVar;
+    public pqa(TLRPC.Document document, int i, z77 z77Var, hc2 hc2Var, dpd dpdVar, byte b) {
+        this.a = b;
+        this.b = document;
+        this.c = i;
+        this.d = z77Var;
+        this.e = hc2Var;
+        this.f = dpdVar;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        boolean z;
-        if (i != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.c.U0 = z;
-    }
-
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        int i3;
-        int i4;
-        nsa nsaVar = this.c;
-        dsa[] dsaVarArr = nsaVar.i1;
-        iqa iqaVar = this.b;
-        hqa hqaVar = this.a;
-        nsaVar.A(hqaVar, (ch9) recyclerView, iqaVar);
-        if (i2 != 0 && ((i4 = nsaVar.b0[0].y) == 0 || i4 == 5)) {
-            dsaVarArr[0].a.isEmpty();
-        }
-        if (i2 != 0 && ((i3 = hqaVar.y) == 0 || nsa.n0(i3))) {
-            nsa.t1(hqaVar, dsaVarArr, true);
-        }
-        hqaVar.h.S0(true);
-        if (hqaVar.H != null) {
-            hqaVar.invalidate();
+    public final void run() {
+        byte b = this.a;
+        dpd dpdVar = this.f;
+        hc2 hc2Var = this.e;
+        z77 z77Var = this.d;
+        int i = this.c;
+        TLRPC.Document document = this.b;
+        switch (b) {
+            case 0:
+                ls3.q(i).a(le4.t(null, document), z77Var, hc2Var);
+                le4.I(i).a0(document, dpdVar, 1, 1);
+                return;
+            default:
+                ls3.q(i).a(le4.t(null, document), z77Var, hc2Var);
+                le4.I(i).a0(document, dpdVar, 1, 1);
+                return;
         }
     }
 }

@@ -1,35 +1,30 @@
 package defpackage;
+public final class gg1 implements Runnable {
+    public final byte a;
+    public final vg1 b;
 
-import android.app.Activity;
-import android.content.Context;
-public final class gg1 extends jg1 {
-    public final byte O = 0;
-    public final bh9 P;
-
-    public gg1(vc vcVar, Activity activity, ule uleVar) {
-        super(activity, uleVar);
-        this.P = vcVar;
-        this.a = true;
+    public gg1(vg1 vg1Var, byte b) {
+        this.a = b;
+        this.b = vg1Var;
     }
 
     @Override
-    public final String getUsernameEditable() {
-        byte b = this.O;
-        bh9 bh9Var = this.P;
+    public final void run() {
+        byte b = this.a;
+        vg1 vg1Var = this.b;
         switch (b) {
             case 0:
-                return ((ng1) ((vc) bh9Var).d).r;
+                vg1Var.i1(false);
+                vg1Var.I.f();
+                return;
+            case 1:
+                vg1Var.L0 = Integer.MAX_VALUE;
+                vg1Var.q1();
+                vg1Var.M0 = null;
+                return;
             default:
-                l7 l7Var = ((nb2) ((vc) bh9Var).d).l3.b;
-                if (l7Var == null) {
-                    return null;
-                }
-                return l7Var.getText().toString();
+                vg1Var.h1();
+                return;
         }
-    }
-
-    public gg1(vc vcVar, Context context, ule uleVar) {
-        super(context, uleVar);
-        this.P = vcVar;
     }
 }

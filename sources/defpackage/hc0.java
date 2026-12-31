@@ -1,49 +1,61 @@
 package defpackage;
-public final class hc0 extends ht7 {
-    public final gt7 a;
-    public final ft7 b;
+public final class hc0 extends sq9 {
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final long f;
 
-    public hc0(gt7 gt7Var, ft7 ft7Var) {
-        this.a = gt7Var;
-        this.b = ft7Var;
+    public hc0(String str, String str2, String str3, String str4, long j) {
+        if (str != null) {
+            this.b = str;
+            if (str2 != null) {
+                this.c = str2;
+                this.d = str3;
+                if (str4 != null) {
+                    this.e = str4;
+                    this.f = j;
+                    return;
+                }
+                scg.i("Null variantId");
+                throw null;
+            }
+            scg.i("Null parameterKey");
+            throw null;
+        }
+        scg.i("Null rolloutId");
+        throw null;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof ht7) {
-            ht7 ht7Var = (ht7) obj;
-            gt7 gt7Var = this.a;
-            if (gt7Var != null ? gt7Var.equals(((hc0) ht7Var).a) : ((hc0) ht7Var).a == null) {
-                ft7 ft7Var = this.b;
-                hc0 hc0Var = (hc0) ht7Var;
-                if (ft7Var != null ? ft7Var.equals(hc0Var.b) : hc0Var.b == null) {
+        if (obj != this) {
+            if (obj instanceof sq9) {
+                hc0 hc0Var = (hc0) ((sq9) obj);
+                if (this.b.equals(hc0Var.b) && this.c.equals(hc0Var.c) && this.d.equals(hc0Var.d) && this.e.equals(hc0Var.e) && this.f == hc0Var.f) {
                     return true;
                 }
+                return false;
             }
+            return false;
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        gt7 gt7Var = this.a;
-        if (gt7Var == null) {
-            hashCode = 0;
-        } else {
-            hashCode = gt7Var.hashCode();
-        }
-        int i2 = (hashCode ^ 1000003) * 1000003;
-        ft7 ft7Var = this.b;
-        if (ft7Var != null) {
-            i = ft7Var.hashCode();
-        }
-        return i2 ^ i;
+        long j = this.f;
+        return ((((((((this.b.hashCode() ^ 1000003) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e.hashCode()) * 1000003) ^ ((int) ((j >>> 32) ^ j));
     }
 
     public final String toString() {
-        return "NetworkConnectionInfo{networkType=" + this.a + ", mobileSubtype=" + this.b + "}";
+        StringBuilder sb = new StringBuilder("RolloutAssignment{rolloutId=");
+        sb.append(this.b);
+        sb.append(", parameterKey=");
+        sb.append(this.c);
+        sb.append(", parameterValue=");
+        sb.append(this.d);
+        sb.append(", variantId=");
+        sb.append(this.e);
+        sb.append(", templateVersion=");
+        return zo6.r(sb, this.f, "}");
     }
 }

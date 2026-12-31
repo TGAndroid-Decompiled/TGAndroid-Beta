@@ -1,17 +1,11 @@
 package defpackage;
-public final class nhh implements s08 {
-    public static final nhh a = new Object();
 
-    static {
-        zkg.l(zkg.i(kqg.class, new cpg(1)));
-    }
+import java.io.Serializable;
+public final class nhh extends shh implements Serializable {
+    public final byte[] b;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public nhh(byte[] bArr) {
+        bArr.getClass();
+        this.b = bArr;
     }
 }

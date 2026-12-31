@@ -1,188 +1,279 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.os.ResultReceiver;
-import java.util.ArrayList;
-import java.util.Arrays;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class d89 extends c4 {
-    public static final Parcelable.Creator<d89> CREATOR = new zag((byte) 23);
-    public final g89 a;
-    public final j89 b;
-    public final byte[] c;
-    public final ArrayList d;
-    public final Double e;
-    public final ArrayList f;
-    public final g70 h;
-    public final Integer n;
-    public final fse r;
-    public final d00 s;
-    public final z60 w;
-    public final String x;
-    public final ResultReceiver y;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public class d89 extends FrameLayout implements tue {
+    public static final c97 L;
+    public static final c97 M;
+    public static final c97 N;
+    public static final c97 O;
+    public long H;
+    public final k82 I;
+    public float J;
+    public ValueAnimator K;
+    public boolean a;
+    public final int b;
+    public final c89 c;
+    public final yg0 d;
+    public final kpa e;
+    public final wf0 f;
+    public final wf0 h;
+    public int n;
+    public final nd0 r;
+    public final View s;
+    public final k49 w;
+    public final wue x;
+    public final boolean y;
 
-    public d89(g89 g89Var, j89 j89Var, byte[] bArr, ArrayList arrayList, Double d, ArrayList arrayList2, g70 g70Var, Integer num, fse fseVar, String str, z60 z60Var, String str2, ResultReceiver resultReceiver) {
-        this.y = resultReceiver;
-        if (str2 != null) {
-            try {
-                d89 b = b(new JSONObject(str2));
-                this.a = b.a;
-                this.b = b.b;
-                this.c = b.c;
-                this.d = b.d;
-                this.e = b.e;
-                this.f = b.f;
-                this.h = b.h;
-                this.n = b.n;
-                this.r = b.r;
-                this.s = b.s;
-                this.w = b.w;
-                this.x = str2;
-                return;
-            } catch (JSONException e) {
-                throw new IllegalArgumentException(e);
-            }
-        }
-        ryh.h(g89Var);
-        this.a = g89Var;
-        ryh.h(j89Var);
-        this.b = j89Var;
-        ryh.h(bArr);
-        this.c = bArr;
-        ryh.h(arrayList);
-        this.d = arrayList;
-        this.e = d;
-        this.f = arrayList2;
-        this.h = g70Var;
-        this.n = num;
-        this.r = fseVar;
-        if (str != null) {
-            try {
-                this.s = d00.a(str);
-            } catch (c00 e2) {
-                throw new IllegalArgumentException(e2);
-            }
+    static {
+        int i = ave.s6;
+        L = new c97(2131232249, i);
+        c97 c97Var = new c97(2131232338, i);
+        c97Var.g = 16;
+        c97Var.h = 16;
+        c97Var.i = 5.66f;
+        M = c97Var;
+        int i2 = ave.Qk;
+        N = new c97(2131231985, i2);
+        O = new c97(2131231958, i2);
+    }
+
+    public d89(int i, int i2, wue wueVar, Context context, boolean z, boolean z2) {
+        super(context);
+        int i3;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        this.r = new nd0((wue) null);
+        this.J = 1.0f;
+        this.y = i;
+        this.b = i2;
+        this.x = wueVar;
+        this.I = new k82(this, wueVar);
+        setLayoutParams(new dc9(-1, pm.M(50.0f)));
+        if (i == 1) {
+            i3 = 48;
         } else {
-            this.s = null;
+            i3 = 34;
         }
-        this.w = z60Var;
-        this.x = null;
-    }
-
-    public static defpackage.d89 b(org.json.JSONObject r32) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d89.b(org.json.JSONObject):d89");
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof d89) {
-            d89 d89Var = (d89) obj;
-            ArrayList arrayList = d89Var.f;
-            ArrayList arrayList2 = d89Var.d;
-            if (kxh.a(this.a, d89Var.a) && kxh.a(this.b, d89Var.b) && Arrays.equals(this.c, d89Var.c) && kxh.a(this.e, d89Var.e)) {
-                ArrayList arrayList3 = this.d;
-                if (arrayList3.containsAll(arrayList2) && arrayList2.containsAll(arrayList3)) {
-                    ArrayList arrayList4 = this.f;
-                    if (arrayList4 == null) {
-                        if (arrayList != null) {
-                            return false;
-                        }
-                    } else if (arrayList == null || !arrayList4.containsAll(arrayList) || !arrayList.containsAll(arrayList4)) {
-                        return false;
-                    }
-                    if (kxh.a(this.h, d89Var.h) && kxh.a(this.n, d89Var.n) && kxh.a(this.r, d89Var.r) && kxh.a(this.s, d89Var.s) && kxh.a(this.w, d89Var.w) && kxh.a(this.x, d89Var.x)) {
-                        return true;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
+        c89 c89Var = new c89(this, context, i);
+        this.c = c89Var;
+        float f5 = i3;
+        c89Var.setRoundRadius(pm.M(f5));
+        addView(c89Var, g2i.i(f5, f5, 8388627, 10.0f, 0.0f, 0.0f, 0.0f));
+        if (i == 1) {
+            setClipChildren(false);
         }
-        return false;
+        yg0 yg0Var = new yg0(context, (byte) 4);
+        this.d = yg0Var;
+        ws7.i(yg0Var);
+        yg0Var.setTextSize(16);
+        bwe.W(yg0Var, ave.y8, wueVar);
+        yg0Var.setEllipsizeByGradient(true);
+        yg0Var.setImportantForAccessibility(2);
+        yg0Var.setRightPadding(pm.M(30.0f));
+        if (rf6.a0) {
+            f = pm.M(30.0f);
+        } else {
+            f = 0.0f;
+        }
+        yg0Var.setTranslationX(f);
+        yg0Var.setRightDrawableOutside(true);
+        if (i == 1) {
+            f2 = 7.66f;
+            f3 = 73.0f;
+        } else {
+            f2 = 5.33f;
+            f3 = 55.0f;
+        }
+        float f6 = f3;
+        addView(yg0Var, g2i.i(-1.0f, -2.0f, 55, f6, f2, 12.0f, 0.0f));
+        k49 k49Var = new k49(this);
+        this.w = k49Var;
+        yg0Var.setDrawablePadding(pm.M(3.0f));
+        yg0Var.i((cn) k49Var.b);
+        kpa kpaVar = new kpa(context);
+        this.e = kpaVar;
+        kpaVar.setTextSize(13);
+        bwe.W(kpaVar, ave.s6, wueVar);
+        kpaVar.setEllipsizeByGradient(true);
+        kpaVar.setImportantForAccessibility(2);
+        kpaVar.setTranslationX(rf6.a0 ? pm.M(30.0f) : 0.0f);
+        if (i == 1) {
+            f4 = 24.0f;
+        } else {
+            f4 = 19.0f;
+        }
+        addView(kpaVar, g2i.i(-1.0f, -2.0f, 55, f6, f4, 20.0f, 0.0f));
+        if (z2) {
+            wf0 wf0Var = new wf0(context);
+            this.f = wf0Var;
+            addView(wf0Var, g2i.i(24.0f, 24.0f, 8388629, 0.0f, 0.0f, 12.0f, 0.0f));
+            wf0 wf0Var2 = new wf0(context);
+            this.h = wf0Var2;
+            addView(wf0Var2, g2i.i(22.0f, 35.0f, 8388629, 0.0f, 0.0f, 12.0f, 0.0f));
+        }
+        if (z) {
+            View view = new View(context);
+            this.s = view;
+            view.setBackground(ave.L0(false));
+            addView(view, g2i.c(-1.0f, -1));
+        }
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, Integer.valueOf(Arrays.hashCode(this.c)), this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w, this.x});
+    public final void a(boolean z, float f) {
+        ValueAnimator valueAnimator = this.K;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.K = null;
+        }
+        if (z) {
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.J, f);
+            this.K = ofFloat;
+            ofFloat.addUpdateListener(new gv8(this, (byte) 9));
+            this.K.addListener(new v7(this, f, (byte) 6));
+            this.K.setInterpolator(t43.h);
+            this.K.setDuration(420L);
+            this.K.start();
+            return;
+        }
+        this.J = f;
+        invalidate();
     }
 
-    public final String toString() {
-        String valueOf = String.valueOf(this.a);
-        String valueOf2 = String.valueOf(this.b);
-        String b = xug.b(this.c);
-        String valueOf3 = String.valueOf(this.d);
-        String valueOf4 = String.valueOf(this.f);
-        String valueOf5 = String.valueOf(this.h);
-        String valueOf6 = String.valueOf(this.r);
-        String valueOf7 = String.valueOf(this.s);
-        String valueOf8 = String.valueOf(this.w);
-        StringBuilder n = mob.n("PublicKeyCredentialCreationOptions{\n rp=", valueOf, ", \n user=", valueOf2, ", \n challenge=");
-        zt6.x(n, b, ", \n parameters=", valueOf3, ", \n timeoutSeconds=");
-        n.append(this.e);
-        n.append(", \n excludeList=");
-        n.append(valueOf4);
-        n.append(", \n authenticatorSelection=");
-        n.append(valueOf5);
-        n.append(", \n requestId=");
-        n.append(this.n);
-        n.append(", \n tokenBinding=");
-        n.append(valueOf6);
-        n.append(", \n attestationConveyancePreference=");
-        n.append(valueOf7);
-        n.append(", \n authenticationExtensions=");
-        n.append(valueOf8);
-        n.append("}");
-        return n.toString();
+    public final void c(defpackage.s8d r20, defpackage.iqb r21, defpackage.qqc r22, boolean r23, long r24, defpackage.e0d r26, boolean r27, boolean r28, boolean r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d89.c(s8d, iqb, qqc, boolean, long, e0d, boolean, boolean, boolean):void");
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        String str;
-        int r = n0i.r(parcel, 20293);
-        n0i.k(parcel, 2, this.a, i);
-        n0i.k(parcel, 3, this.b, i);
-        n0i.c(parcel, 4, this.c);
-        n0i.p(parcel, 5, this.d);
-        Double d = this.e;
-        if (d != null) {
-            n0i.q(parcel, 6, 8);
-            parcel.writeDouble(d.doubleValue());
-        }
-        n0i.p(parcel, 7, this.f);
-        n0i.k(parcel, 8, this.h, i);
-        n0i.i(parcel, 9, this.n);
-        n0i.k(parcel, 10, this.r, i);
-        d00 d00Var = this.s;
-        if (d00Var == null) {
-            str = null;
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z;
+        float f;
+        if (this.J < 1.0f) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (this.J * 255.0f), 31);
+            z = true;
         } else {
-            str = d00Var.a;
+            z = false;
         }
-        n0i.l(parcel, 11, str);
-        n0i.k(parcel, 12, this.w, i);
-        n0i.l(parcel, 13, this.x);
-        n0i.k(parcel, 14, this.y, i);
-        n0i.s(parcel, r);
+        super.dispatchDraw(canvas);
+        if (this.a) {
+            if (this.y) {
+                f = 73.0f;
+            } else {
+                f = 55.0f;
+            }
+            float M2 = pm.M(f);
+            boolean z2 = rf6.a0;
+            wue wueVar = this.x;
+            if (z2) {
+                canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth() - M2, getMeasuredHeight() - 1, ave.V0(wueVar));
+            } else {
+                canvas.drawLine(M2, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, ave.V0(wueVar));
+            }
+        }
+        if (z) {
+            canvas.restore();
+        }
     }
 
-    public d89(String str) {
-        try {
-            d89 b = b(new JSONObject(str));
-            this.a = b.a;
-            this.b = b.b;
-            this.c = b.c;
-            this.d = b.d;
-            this.e = b.e;
-            this.f = b.f;
-            this.h = b.h;
-            this.n = b.n;
-            this.r = b.r;
-            this.s = b.s;
-            this.w = b.w;
-            this.x = str;
-        } catch (JSONException e) {
-            throw new IllegalArgumentException(e);
+    public float getAlphaInternal() {
+        return this.J;
+    }
+
+    public wue getResourcesProvider() {
+        return this.x;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ((cn) this.w.b).a();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ((cn) this.w.b).b();
+        this.I.g();
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setEnabled(true);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        if (!this.y) {
+            i3 = 50;
+        } else {
+            i3 = 58;
         }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(i3), 1073741824));
+    }
+
+    public void setUserReaction(rgc rgcVar) {
+        iqb O0;
+        s8d s8dVar;
+        if (rgcVar == null) {
+            return;
+        }
+        long G1 = z77.G1(rgcVar.peer_id);
+        int i = (G1 > 0L ? 1 : (G1 == 0L ? 0 : -1));
+        int i2 = this.b;
+        if (i > 0) {
+            s8dVar = gg7.w1(i2).b2(Long.valueOf(G1));
+            O0 = null;
+        } else {
+            O0 = gg7.w1(i2).O0(Long.valueOf(-G1));
+            s8dVar = null;
+        }
+        c(s8dVar, O0, rgcVar.reaction, false, rgcVar.date, null, false, rgcVar.dateIsSeen, false);
+    }
+
+    @Override
+    public final void updateColors() {
+        boolean z;
+        int i;
+        k49 k49Var = this.w;
+        if (k49Var != null) {
+            try {
+                cn cnVar = (cn) k49Var.b;
+                if (cnVar != null) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (z && cnVar.J != null) {
+                    if (this.y) {
+                        i = ave.A6;
+                    } else {
+                        i = ave.t9;
+                    }
+                    cnVar.k(Integer.valueOf(ave.u0(i, this.x)));
+                    yg0 yg0Var = this.d;
+                    if (yg0Var != null) {
+                        yg0Var.invalidate();
+                    }
+                }
+            } catch (Exception e) {
+                qe4.g(e, true);
+            }
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    public void b(long j) {
     }
 }

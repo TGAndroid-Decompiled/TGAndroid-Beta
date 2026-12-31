@@ -1,93 +1,175 @@
 package defpackage;
-public final class e77 extends dqe {
-    public final dqe e;
-    public final wu5 f;
-    public final wu5 g;
 
-    public e77(dqe dqeVar, wu5 wu5Var, wu5 wu5Var2) {
-        this.e = dqeVar;
-        this.f = wu5Var;
-        this.g = wu5Var2;
+import android.app.Activity;
+import android.content.Context;
+import android.content.res.Configuration;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+public final class e77 extends View {
+    public final byte a = 1;
+    public final Object b;
+    public int c;
+    public Object d;
+    public final Object e;
+
+    public e77(y5a y5aVar, Context context) {
+        super(context);
+        this.e = y5aVar;
+        this.b = new Paint(1);
+        this.c = ave.u0(ave.b5, y5aVar.K0);
+        this.d = new LinearGradient(0.0f, 0.0f, 0.0f, pm.M(68.0f), new int[]{ave.q1(0.0f, this.c), this.c}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
     }
 
-    @Override
-    public final int a(boolean z) {
-        return this.e.a(z);
-    }
-
-    @Override
-    public final int b(Object obj) {
-        Object obj2;
-        boolean z = obj instanceof String;
-        dqe dqeVar = this.e;
-        if (z && (obj2 = ((fj9) this.g).n.get(obj)) != null) {
-            return dqeVar.b(obj2);
+    public static String c(hc2 hc2Var) {
+        z77 messageObject = hc2Var.getMessageObject();
+        if (messageObject == null) {
+            return null;
         }
-        return dqeVar.b(obj);
+        return messageObject.y0() + "_" + messageObject.j1();
     }
 
-    @Override
-    public final int c(boolean z) {
-        return this.e.c(z);
+    public final void a() {
+        pt6 pt6Var = (pt6) this.e;
+        int i = this.c;
+        ArrayList arrayList = (ArrayList) this.b;
+        if (arrayList.isEmpty() && getVisibility() != 8) {
+            ws7.f(i).e.remove(pt6Var);
+            ws7.f(i).d(pt6Var);
+        } else if (!arrayList.isEmpty() && getVisibility() != 0) {
+            ws7.f(i).e.remove(pt6Var);
+            setVisibility(0);
+        }
     }
 
-    @Override
-    public final int e(int i, int i2, boolean z) {
-        return this.e.e(i, i2, z);
-    }
-
-    @Override
-    public final aqe f(int i, aqe aqeVar, boolean z) {
-        String str;
-        String str2;
-        this.e.f(i, aqeVar, z);
-        if (z) {
-            Object obj = aqeVar.a;
-            wu5 wu5Var = this.g;
-            if (obj != null && (str2 = (String) wu5Var.get(obj)) != null) {
-                aqeVar.a = str2;
+    public final boolean b() {
+        for (Map.Entry entry : ((HashMap) this.d).entrySet()) {
+            if (!((i69) entry.getValue()).S) {
+                return true;
             }
-            Object obj2 = aqeVar.b;
-            if (obj2 != null && (str = (String) wu5Var.get(obj2)) != null) {
-                aqeVar.b = str;
-            }
         }
-        return aqeVar;
+        return false;
     }
 
     @Override
-    public final int h() {
-        return this.e.h();
-    }
-
-    @Override
-    public final int k(int i, int i2, boolean z) {
-        return this.e.k(i, i2, z);
-    }
-
-    @Override
-    public final Object l(int i) {
-        Object l = this.e.l(i);
-        String str = (String) this.g.get(l);
-        if (str == null) {
-            return l;
+    public final void invalidateDrawable(Drawable drawable) {
+        switch (this.a) {
+            case 1:
+                super.invalidateDrawable(drawable);
+                if (drawable instanceof i69) {
+                    invalidate();
+                    return;
+                }
+                return;
+            default:
+                super.invalidateDrawable(drawable);
+                return;
         }
-        return str;
     }
 
     @Override
-    public final cqe m(int i, cqe cqeVar, long j) {
-        String str;
-        this.e.m(i, cqeVar, j);
-        Object obj = cqeVar.a;
-        if (obj != null && (str = (String) this.f.get(obj)) != null) {
-            cqeVar.a = str;
+    public final void onConfigurationChanged(Configuration configuration) {
+        switch (this.a) {
+            case 1:
+                super.onConfigurationChanged(configuration);
+                HashMap hashMap = (HashMap) this.d;
+                for (Map.Entry entry : hashMap.entrySet()) {
+                    ((i69) entry.getValue()).e();
+                }
+                hashMap.clear();
+                ((ArrayList) this.b).clear();
+                return;
+            default:
+                super.onConfigurationChanged(configuration);
+                return;
         }
-        return cqeVar;
     }
 
     @Override
-    public final int o() {
-        return this.e.o();
+    public final void onDraw(Canvas canvas) {
+        byte b = this.a;
+        int i = 0;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                if (!arrayList.isEmpty()) {
+                    while (i < arrayList.size()) {
+                        ((d77) arrayList.get(i)).a(canvas);
+                        i++;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                ArrayList arrayList2 = (ArrayList) obj;
+                super.onDraw(canvas);
+                HashMap hashMap = (HashMap) this.d;
+                for (Map.Entry entry : hashMap.entrySet()) {
+                    ((i69) entry.getValue()).draw(canvas);
+                }
+                if (!arrayList2.isEmpty()) {
+                    int size = arrayList2.size();
+                    while (i < size) {
+                        Object obj2 = arrayList2.get(i);
+                        i++;
+                        i69 i69Var = (i69) hashMap.remove((String) obj2);
+                        if (i69Var != null) {
+                            i69Var.e();
+                        }
+                    }
+                    arrayList2.clear();
+                    return;
+                }
+                return;
+            default:
+                Paint paint = (Paint) obj;
+                int u0 = ave.u0(ave.b5, ((y5a) this.e).K0);
+                if (u0 != this.c) {
+                    this.c = u0;
+                    this.d = new LinearGradient(0.0f, 0.0f, 0.0f, pm.M(68.0f), new int[]{ave.q1(0.0f, u0), u0}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
+                }
+                paint.setShader((LinearGradient) this.d);
+                canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+                return;
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 1:
+                super.onLayout(z, i, i2, i3, i4);
+                for (Map.Entry entry : ((HashMap) this.d).entrySet()) {
+                    ((i69) entry.getValue()).setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+                }
+                return;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+        }
+    }
+
+    public e77(Activity activity) {
+        super(activity);
+        this.d = new HashMap();
+        this.b = new ArrayList();
+        this.e = new ArrayList();
+        this.c = zhf.w0;
+    }
+
+    public e77(ViewGroup viewGroup, int i) {
+        super(viewGroup.getContext());
+        this.b = new ArrayList();
+        this.e = new pt6(this, (byte) 6);
+        this.d = viewGroup;
+        this.c = i;
     }
 }

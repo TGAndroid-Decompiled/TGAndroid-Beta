@@ -1,53 +1,71 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class fwf extends FrameLayout implements rle {
-    public final ule a;
-    public final cg0 b;
-    public final TextView c;
-    public final TextView d;
+import android.graphics.Rect;
+import java.util.Arrays;
+public final class fwf {
+    public boolean d;
+    public boolean e;
+    public int[] f;
+    public int g;
+    public int h;
+    public Rect i;
+    public long b = -9223372036854775807L;
+    public long c = -9223372036854775807L;
+    public final int[] a = new int[4];
+    public int j = -1;
+    public int k = -1;
 
-    public fwf(Context context, ule uleVar) {
-        super(context);
-        this.a = uleVar;
-        cg0 cg0Var = new cg0(context);
-        this.b = cg0Var;
-        cg0Var.setRoundRadius(nm.M(10.0f));
-        addView(cg0Var, euh.d(28, 28.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, euh.d(-1, -2.0f, 23, 62.0f, 0.0f, 20.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 16.0f);
-        TextView l = y69.l(linearLayout, textView, euh.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2), context);
-        this.d = l;
-        l.setTextSize(1, 14.0f);
-        linearLayout.addView(l, euh.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
-        updateColors();
+    public static int a(int[] iArr, int i) {
+        if (i >= 0 && i < iArr.length) {
+            return iArr[i];
+        }
+        return iArr[0];
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(yle.A6));
-        hashSet.add(Integer.valueOf(yle.t6));
+    public static int c(int i, int i2) {
+        return (i & 16777215) | ((i2 * 17) << 24);
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(58.0f), 1073741824));
-    }
-
-    @Override
-    public final void updateColors() {
-        int i = yle.A6;
-        ule uleVar = this.a;
-        this.c.setTextColor(yle.u0(i, uleVar));
-        this.d.setTextColor(yle.u0(yle.t6, uleVar));
+    public final void b(af1 af1Var, boolean z, Rect rect, int[] iArr) {
+        int i;
+        int i2;
+        int width = rect.width();
+        int height = rect.height();
+        int i3 = !z ? 1 : 0;
+        int i4 = i3 * width;
+        while (true) {
+            int i5 = 0;
+            do {
+                int i6 = 0;
+                for (int i7 = 1; i6 < i7 && i7 <= 64; i7 <<= 2) {
+                    if (af1Var.b() < 4) {
+                        i = -1;
+                        i2 = 0;
+                        break;
+                    }
+                    i6 = (i6 << 4) | af1Var.f(4);
+                }
+                i = i6 & 3;
+                if (i6 < 4) {
+                    i2 = width;
+                } else {
+                    i2 = i6 >> 2;
+                }
+                int min = Math.min(i2, width - i5);
+                if (min > 0) {
+                    int i8 = i4 + min;
+                    Arrays.fill(iArr, i4, i8, this.a[i]);
+                    i5 += min;
+                    i4 = i8;
+                    continue;
+                }
+            } while (i5 < width);
+            i3 += 2;
+            if (i3 >= height) {
+                return;
+            }
+            i4 = i3 * width;
+            af1Var.c();
+        }
     }
 }

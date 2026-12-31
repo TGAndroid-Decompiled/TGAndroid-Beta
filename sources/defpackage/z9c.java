@@ -1,23 +1,10 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public final class z9c extends w9c {
-    public int msg_id;
-
-    @Override
-    public final String getName() {
-        return "inputSavedStarGiftUser";
-    }
-
+public final class z9c extends y9c {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.msg_id = inputSerializedData.readInt32(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1764202389);
-        outputSerializedData.writeInt32(this.msg_id);
+        this.coordinates = s9c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.geo = lyb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 }

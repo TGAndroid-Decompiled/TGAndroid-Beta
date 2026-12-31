@@ -1,25 +1,35 @@
 package defpackage;
+public final class ki3 implements pi7 {
+    public final byte a;
+    public final jl3 b;
 
-import java.util.TreeMap;
-public final class ki3 {
-    public final String a;
-    public final String b;
-    public final long c;
-    public long d = 0;
-    public int e;
-    public final int f;
-    public final int g;
-    public int[] h;
-    public final TreeMap i;
+    public ki3(jl3 jl3Var, byte b) {
+        this.a = b;
+        this.b = jl3Var;
+    }
 
-    public ki3(String str, String str2, long j, int i, int i2, int i3, int[] iArr, TreeMap treeMap) {
-        this.a = str;
-        this.b = str2;
-        this.c = j;
-        this.e = i;
-        this.f = i2;
-        this.g = i3;
-        this.h = iArr;
-        this.i = treeMap;
+    @Override
+    public final void a(int i) {
+        byte b = this.a;
+        boolean z = true;
+        jl3 jl3Var = this.b;
+        switch (b) {
+            case 0:
+                if (i == 0) {
+                    z = false;
+                }
+                jl3Var.Z1 = z;
+                gg7.h1().edit().putBoolean("askAboutContacts", jl3Var.Z1).apply();
+                jl3Var.J2(false);
+                return;
+            default:
+                if (i == 0) {
+                    z = false;
+                }
+                jl3Var.Z1 = z;
+                gg7.h1().edit().putBoolean("askAboutContacts", jl3Var.Z1).commit();
+                jl3Var.J2(false);
+                return;
+        }
     }
 }

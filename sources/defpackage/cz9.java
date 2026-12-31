@@ -1,22 +1,12 @@
 package defpackage;
-public final class cz9 {
-    public static final cz9 a;
-    public static final cz9 b;
-    public static final cz9[] c;
 
-    static {
-        ?? r0 = new Enum("FRONT", 0);
-        a = r0;
-        ?? r1 = new Enum("BACK", 1);
-        b = r1;
-        c = new cz9[]{r0, r1};
-    }
+import android.view.View;
+public interface cz9 {
+    boolean O1(int i, View view);
 
-    public static cz9 valueOf(String str) {
-        return (cz9) Enum.valueOf(cz9.class, str);
-    }
+    void a(float f);
 
-    public static cz9[] values() {
-        return (cz9[]) c.clone();
-    }
+    void b(int i, boolean z);
+
+    void f();
 }

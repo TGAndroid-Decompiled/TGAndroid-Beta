@@ -2,27 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class jud extends TLMethod {
-    public y4c channel;
-    public pnc tab;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
-    }
+public final class jud extends hud {
+    public int count;
 
     @Override
     public final String getName() {
-        return "channels.setMainProfileTab";
+        return "users.savedMusicNotModified";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.count = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(897842353);
-        this.channel.serializeToStream(outputSerializedData);
-        this.tab.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-477656412);
+        outputSerializedData.writeInt32(this.count);
     }
 }

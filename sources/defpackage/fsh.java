@@ -1,17 +1,13 @@
 package defpackage;
-public final class fsh implements s08 {
-    public static final fsh a = new Object();
 
-    static {
-        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
+import java.io.IOException;
+public abstract class fsh {
+    public static void a(t73 t73Var) {
+        if (t73Var != null) {
+            try {
+                t73Var.close();
+            } catch (IOException unused) {
+            }
         }
-        throw new ClassCastException();
     }
 }

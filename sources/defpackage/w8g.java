@@ -1,135 +1,644 @@
 package defpackage;
 
-import android.os.DeadObjectException;
-import android.os.RemoteException;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class w8g extends g8g {
-    public final TaskCompletionSource b;
-    public final byte c;
-    public final Object d;
+import android.text.SpannableStringBuilder;
+import android.text.SpannedString;
+import android.text.TextUtils;
+import android.text.style.AbsoluteSizeSpan;
+import android.text.style.BackgroundColorSpan;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.RelativeSizeSpan;
+import android.text.style.StrikethroughSpan;
+import android.text.style.StyleSpan;
+import android.text.style.TypefaceSpan;
+import android.text.style.UnderlineSpan;
+import j$.util.DesugarCollections;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public abstract class w8g {
+    public static final Pattern a = Pattern.compile("^(\\S+)\\s+-->\\s+(\\S+)((?:.|\\f)*+)?$");
+    public static final Pattern b = Pattern.compile("(\\S+?):(\\S+)");
+    public static final Map c;
+    public static final Map d;
 
-    public w8g(xe6 xe6Var, TaskCompletionSource taskCompletionSource) {
-        this(4, taskCompletionSource);
-        this.c = (byte) 1;
-        this.d = xe6Var;
+    static {
+        HashMap hashMap = new HashMap();
+        hashMap.put("white", -1);
+        hashMap.put("lime", -16711936);
+        hashMap.put("cyan", -16711681);
+        hashMap.put("red", -65536);
+        hashMap.put("yellow", -256);
+        hashMap.put("magenta", -65281);
+        hashMap.put("blue", -16776961);
+        hashMap.put("black", -16777216);
+        c = DesugarCollections.unmodifiableMap(hashMap);
+        HashMap hashMap2 = new HashMap();
+        hashMap2.put("bg_white", -1);
+        hashMap2.put("bg_lime", -16711936);
+        hashMap2.put("bg_cyan", -16711681);
+        hashMap2.put("bg_red", -65536);
+        hashMap2.put("bg_yellow", -256);
+        hashMap2.put("bg_magenta", -65281);
+        hashMap2.put("bg_blue", -16776961);
+        hashMap2.put("bg_black", -16777216);
+        d = DesugarCollections.unmodifiableMap(hashMap2);
     }
 
-    @Override
-    public final void a(Status status) {
-        this.b.trySetException(new np(status));
+    public static void a(String str, t8g t8gVar, List list, SpannableStringBuilder spannableStringBuilder, List list2) {
+        char c2;
+        char c3;
+        char c4;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6 = t8gVar.b;
+        int length = spannableStringBuilder.length();
+        String str2 = t8gVar.a;
+        str2.getClass();
+        int i7 = -1;
+        switch (str2.hashCode()) {
+            case 0:
+                if (str2.equals("")) {
+                    c2 = 0;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 98:
+                if (str2.equals("b")) {
+                    c2 = 1;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 99:
+                if (str2.equals("c")) {
+                    c2 = 2;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 105:
+                if (str2.equals("i")) {
+                    c2 = 3;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 117:
+                if (str2.equals("u")) {
+                    c2 = 4;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 118:
+                if (str2.equals("v")) {
+                    c2 = 5;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 3314158:
+                if (str2.equals("lang")) {
+                    c2 = 6;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            case 3511770:
+                if (str2.equals("ruby")) {
+                    c2 = 7;
+                    break;
+                }
+                c2 = 65535;
+                break;
+            default:
+                c2 = 65535;
+                break;
+        }
+        switch (c2) {
+            case 0:
+            case 6:
+                break;
+            case 1:
+                spannableStringBuilder.setSpan(new StyleSpan(1), i6, length, 33);
+                break;
+            case 2:
+                for (String str3 : t8gVar.d) {
+                    Map map = c;
+                    if (map.containsKey(str3)) {
+                        spannableStringBuilder.setSpan(new ForegroundColorSpan(((Integer) map.get(str3)).intValue()), i6, length, 33);
+                    } else {
+                        Map map2 = d;
+                        if (map2.containsKey(str3)) {
+                            spannableStringBuilder.setSpan(new BackgroundColorSpan(((Integer) map2.get(str3)).intValue()), i6, length, 33);
+                        }
+                    }
+                }
+                break;
+            case 3:
+                spannableStringBuilder.setSpan(new StyleSpan(2), i6, length, 33);
+                break;
+            case 4:
+                spannableStringBuilder.setSpan(new UnderlineSpan(), i6, length, 33);
+                break;
+            case 5:
+                spannableStringBuilder.setSpan(new dxf(t8gVar.c), i6, length, 33);
+                break;
+            case 7:
+                int c5 = c(list2, str, t8gVar);
+                ArrayList arrayList = new ArrayList(list.size());
+                arrayList.addAll(list);
+                Collections.sort(arrayList, s8g.c);
+                int i8 = t8gVar.b;
+                int i9 = 0;
+                int i10 = 0;
+                while (i9 < arrayList.size()) {
+                    if ("rt".equals(((s8g) arrayList.get(i9)).a.a)) {
+                        s8g s8gVar = (s8g) arrayList.get(i9);
+                        int c6 = c(list2, str, s8gVar.a);
+                        if (c6 == i7) {
+                            if (c5 != i7) {
+                                c6 = c5;
+                            } else {
+                                c6 = 1;
+                            }
+                        }
+                        int i11 = s8gVar.a.b - i10;
+                        int i12 = s8gVar.b - i10;
+                        CharSequence subSequence = spannableStringBuilder.subSequence(i11, i12);
+                        spannableStringBuilder.delete(i11, i12);
+                        spannableStringBuilder.setSpan(new vv9(subSequence.toString(), c6), i8, i11, 33);
+                        i10 = subSequence.length() + i10;
+                        i8 = i11;
+                    }
+                    i9++;
+                    i7 = -1;
+                }
+                break;
+            default:
+                return;
+        }
+        ArrayList b2 = b(list2, str, t8gVar);
+        for (int i13 = 0; i13 < b2.size(); i13++) {
+            q8g q8gVar = ((u8g) b2.get(i13)).b;
+            int i14 = q8gVar.l;
+            if (i14 == -1 && q8gVar.m == -1) {
+                i = -1;
+            } else {
+                if (i14 == 1) {
+                    c3 = 1;
+                } else {
+                    c3 = 0;
+                }
+                if (q8gVar.m == 1) {
+                    c4 = 2;
+                } else {
+                    c4 = 0;
+                }
+                i = c4 | c3;
+            }
+            if (i != -1) {
+                int i15 = q8gVar.l;
+                if (i15 == -1 && q8gVar.m == -1) {
+                    i5 = -1;
+                    i2 = 1;
+                } else {
+                    i2 = 1;
+                    if (i15 == 1) {
+                        i3 = 1;
+                    } else {
+                        i3 = 0;
+                    }
+                    if (q8gVar.m == 1) {
+                        i4 = 2;
+                    } else {
+                        i4 = 0;
+                    }
+                    i5 = i3 | i4;
+                }
+                hai.a(spannableStringBuilder, new StyleSpan(i5), i6, length);
+            } else {
+                i2 = 1;
+            }
+            if (q8gVar.j == i2) {
+                spannableStringBuilder.setSpan(new StrikethroughSpan(), i6, length, 33);
+            }
+            if (q8gVar.k == i2) {
+                spannableStringBuilder.setSpan(new UnderlineSpan(), i6, length, 33);
+            }
+            if (q8gVar.g) {
+                if (q8gVar.g) {
+                    hai.a(spannableStringBuilder, new ForegroundColorSpan(q8gVar.f), i6, length);
+                } else {
+                    une.b("Font color not defined");
+                    return;
+                }
+            }
+            if (q8gVar.i) {
+                if (q8gVar.i) {
+                    hai.a(spannableStringBuilder, new BackgroundColorSpan(q8gVar.h), i6, length);
+                } else {
+                    une.b("Background color not defined.");
+                    return;
+                }
+            }
+            if (q8gVar.e != null) {
+                hai.a(spannableStringBuilder, new TypefaceSpan(q8gVar.e), i6, length);
+            }
+            int i16 = q8gVar.n;
+            if (i16 != 1) {
+                if (i16 != 2) {
+                    if (i16 == 3) {
+                        hai.a(spannableStringBuilder, new RelativeSizeSpan(q8gVar.o / 100.0f), i6, length);
+                    }
+                } else {
+                    hai.a(spannableStringBuilder, new RelativeSizeSpan(q8gVar.o), i6, length);
+                }
+            } else {
+                hai.a(spannableStringBuilder, new AbsoluteSizeSpan((int) q8gVar.o, true), i6, length);
+            }
+            if (q8gVar.q) {
+                spannableStringBuilder.setSpan(new Object(), i6, length, 33);
+            }
+        }
     }
 
-    @Override
-    public final void b(RuntimeException runtimeException) {
-        this.b.trySetException(runtimeException);
+    public static ArrayList b(List list, String str, t8g t8gVar) {
+        int i;
+        ArrayList arrayList = new ArrayList();
+        for (int i2 = 0; i2 < list.size(); i2++) {
+            q8g q8gVar = (q8g) list.get(i2);
+            String str2 = t8gVar.a;
+            Set set = t8gVar.d;
+            String str3 = t8gVar.c;
+            if (q8gVar.a.isEmpty() && q8gVar.b.isEmpty() && q8gVar.c.isEmpty() && q8gVar.d.isEmpty()) {
+                i = TextUtils.isEmpty(str2);
+            } else {
+                int a2 = q8g.a(q8g.a(q8g.a(0, 1073741824, q8gVar.a, str), 2, q8gVar.b, str2), 4, q8gVar.d, str3);
+                if (a2 != -1 && set.containsAll(q8gVar.c)) {
+                    i = a2 + (q8gVar.c.size() << 2);
+                } else {
+                    i = 0;
+                }
+            }
+            if (i > 0) {
+                arrayList.add(new u8g(i, q8gVar));
+            }
+        }
+        Collections.sort(arrayList);
+        return arrayList;
     }
 
-    @Override
-    public final void c(uk9 uk9Var, boolean z) {
-        byte b = this.c;
+    public static int c(List list, String str, t8g t8gVar) {
+        ArrayList b2 = b(list, str, t8gVar);
+        for (int i = 0; i < b2.size(); i++) {
+            int i2 = ((u8g) b2.get(i)).b.p;
+            if (i2 != -1) {
+                return i2;
+            }
+        }
+        return -1;
     }
 
-    @Override
-    public final void d(y7g y7gVar) {
+    public static r8g d(String str, Matcher matcher, h48 h48Var, ArrayList arrayList) {
+        v8g v8gVar = new v8g();
         try {
-            k(y7gVar);
-        } catch (DeadObjectException e) {
-            a(b9g.e(e));
-            throw e;
-        } catch (RemoteException e2) {
-            a(b9g.e(e2));
-        } catch (RuntimeException e3) {
-            this.b.trySetException(e3);
+            String group = matcher.group(1);
+            group.getClass();
+            v8gVar.a = y8g.c(group);
+            String group2 = matcher.group(2);
+            group2.getClass();
+            v8gVar.b = y8g.c(group2);
+            String group3 = matcher.group(3);
+            group3.getClass();
+            e(group3, v8gVar);
+            StringBuilder sb = new StringBuilder();
+            String n = h48Var.n(StandardCharsets.UTF_8);
+            while (!TextUtils.isEmpty(n)) {
+                if (sb.length() > 0) {
+                    sb.append("\n");
+                }
+                sb.append(n.trim());
+                n = h48Var.n(StandardCharsets.UTF_8);
+            }
+            v8gVar.c = f(str, sb.toString(), arrayList);
+            return new r8g(v8gVar.a().a(), v8gVar.a, v8gVar.b);
+        } catch (IllegalArgumentException unused) {
+            log.g("WebvttCueParser", "Skipping cue with bad header: " + matcher.group());
+            return null;
         }
     }
 
-    @Override
-    public final tc4[] f(y7g y7gVar) {
-        byte b = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                return ((k8g) obj).a.b;
-            default:
-                k8g k8gVar = (k8g) y7gVar.f.get((xe6) obj);
-                if (k8gVar == null) {
-                    return null;
+    public static void e(java.lang.String r18, defpackage.v8g r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w8g.e(java.lang.String, v8g):void");
+    }
+
+    public static SpannedString f(String str, String str2, List list) {
+        boolean z;
+        boolean z2;
+        int i;
+        char c2;
+        char c3;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        ArrayDeque arrayDeque = new ArrayDeque();
+        ArrayList arrayList = new ArrayList();
+        int i2 = 0;
+        while (true) {
+            String str3 = "";
+            if (i2 < str2.length()) {
+                char charAt = str2.charAt(i2);
+                char c4 = 65535;
+                if (charAt != '&') {
+                    if (charAt != '<') {
+                        spannableStringBuilder.append(charAt);
+                        i2++;
+                    } else {
+                        int i3 = i2 + 1;
+                        if (i3 < str2.length()) {
+                            if (str2.charAt(i3) == '/') {
+                                z = true;
+                            } else {
+                                z = false;
+                            }
+                            int indexOf = str2.indexOf(62, i3);
+                            if (indexOf == -1) {
+                                i3 = str2.length();
+                            } else {
+                                i3 = indexOf + 1;
+                            }
+                            int i4 = i3 - 2;
+                            if (str2.charAt(i4) == '/') {
+                                z2 = true;
+                            } else {
+                                z2 = false;
+                            }
+                            if (z) {
+                                i = 2;
+                            } else {
+                                i = 1;
+                            }
+                            int i5 = i2 + i;
+                            if (!z2) {
+                                i4 = i3 - 1;
+                            }
+                            String substring = str2.substring(i5, i4);
+                            if (!substring.trim().isEmpty()) {
+                                String trim = substring.trim();
+                                a7i.f(!trim.isEmpty());
+                                String str4 = pjf.a;
+                                String str5 = trim.split("[ \\.]", 2)[0];
+                                str5.getClass();
+                                switch (str5.hashCode()) {
+                                    case 98:
+                                        if (str5.equals("b")) {
+                                            c2 = 0;
+                                            break;
+                                        }
+                                        c2 = 65535;
+                                        break;
+                                    case 99:
+                                        if (str5.equals("c")) {
+                                            c2 = 1;
+                                            break;
+                                        }
+                                        c2 = 65535;
+                                        break;
+                                    case 105:
+                                        if (str5.equals("i")) {
+                                            c2 = 2;
+                                            break;
+                                        }
+                                        c2 = 65535;
+                                        break;
+                                    case 117:
+                                        if (str5.equals("u")) {
+                                            c2 = 3;
+                                            break;
+                                        }
+                                        c2 = 65535;
+                                        break;
+                                    case 118:
+                                        if (str5.equals("v")) {
+                                            c2 = 4;
+                                            break;
+                                        }
+                                        c2 = 65535;
+                                        break;
+                                    case 3650:
+                                        if (str5.equals("rt")) {
+                                            c2 = 5;
+                                            break;
+                                        }
+                                        c2 = 65535;
+                                        break;
+                                    case 3314158:
+                                        if (str5.equals("lang")) {
+                                            c2 = 6;
+                                            break;
+                                        }
+                                        c2 = 65535;
+                                        break;
+                                    case 3511770:
+                                        if (str5.equals("ruby")) {
+                                            c2 = 7;
+                                            break;
+                                        }
+                                        c2 = 65535;
+                                        break;
+                                    default:
+                                        c2 = 65535;
+                                        break;
+                                }
+                                switch (c2) {
+                                    case 0:
+                                    case 1:
+                                    case 2:
+                                    case 3:
+                                    case 4:
+                                    case 5:
+                                    case 6:
+                                    case 7:
+                                        if (z) {
+                                            while (!arrayDeque.isEmpty()) {
+                                                t8g t8gVar = (t8g) arrayDeque.pop();
+                                                a(str, t8gVar, arrayList, spannableStringBuilder, list);
+                                                if (!arrayDeque.isEmpty()) {
+                                                    arrayList.add(new s8g(t8gVar, spannableStringBuilder.length()));
+                                                } else {
+                                                    arrayList.clear();
+                                                }
+                                                if (t8gVar.a.equals(str5)) {
+                                                    break;
+                                                }
+                                            }
+                                            break;
+                                        } else if (!z2) {
+                                            int length = spannableStringBuilder.length();
+                                            String trim2 = substring.trim();
+                                            a7i.f(!trim2.isEmpty());
+                                            int indexOf2 = trim2.indexOf(" ");
+                                            if (indexOf2 == -1) {
+                                                c3 = 0;
+                                            } else {
+                                                str3 = trim2.substring(indexOf2).trim();
+                                                c3 = 0;
+                                                trim2 = trim2.substring(0, indexOf2);
+                                            }
+                                            String[] split = trim2.split("\\.", -1);
+                                            String str6 = split[c3];
+                                            HashSet hashSet = new HashSet();
+                                            for (int i6 = 1; i6 < split.length; i6++) {
+                                                hashSet.add(split[i6]);
+                                            }
+                                            arrayDeque.push(new t8g(str6, length, str3, hashSet));
+                                            break;
+                                        }
+                                        break;
+                                }
+                            }
+                        }
+                        i2 = i3;
+                    }
+                } else {
+                    i2++;
+                    int indexOf3 = str2.indexOf(59, i2);
+                    int indexOf4 = str2.indexOf(32, i2);
+                    if (indexOf3 == -1) {
+                        indexOf3 = indexOf4;
+                    } else if (indexOf4 != -1) {
+                        indexOf3 = Math.min(indexOf3, indexOf4);
+                    }
+                    if (indexOf3 != -1) {
+                        String substring2 = str2.substring(i2, indexOf3);
+                        switch (substring2.hashCode()) {
+                            case 3309:
+                                if (substring2.equals("gt")) {
+                                    c4 = 0;
+                                    break;
+                                }
+                                break;
+                            case 3464:
+                                if (substring2.equals("lt")) {
+                                    c4 = 1;
+                                    break;
+                                }
+                                break;
+                            case 96708:
+                                if (substring2.equals("amp")) {
+                                    c4 = 2;
+                                    break;
+                                }
+                                break;
+                            case 3374865:
+                                if (substring2.equals("nbsp")) {
+                                    c4 = 3;
+                                    break;
+                                }
+                                break;
+                        }
+                        switch (c4) {
+                            case 0:
+                                spannableStringBuilder.append('>');
+                                break;
+                            case 1:
+                                spannableStringBuilder.append('<');
+                                break;
+                            case 2:
+                                spannableStringBuilder.append('&');
+                                break;
+                            case 3:
+                                spannableStringBuilder.append(' ');
+                                break;
+                            default:
+                                log.g("WebvttCueParser", "ignoring unsupported entity: '&" + substring2 + ";'");
+                                break;
+                        }
+                        if (indexOf3 == indexOf4) {
+                            spannableStringBuilder.append((CharSequence) " ");
+                        }
+                        i2 = indexOf3 + 1;
+                    } else {
+                        spannableStringBuilder.append(charAt);
+                    }
                 }
-                return k8gVar.a.b;
+            } else {
+                while (!arrayDeque.isEmpty()) {
+                    a(str, (t8g) arrayDeque.pop(), arrayList, spannableStringBuilder, list);
+                }
+                a(str, new t8g("", 0, "", Collections.EMPTY_SET), Collections.EMPTY_LIST, spannableStringBuilder, list);
+                return SpannedString.valueOf(spannableStringBuilder);
+            }
         }
     }
 
-    @Override
-    public final boolean g(y7g y7gVar) {
-        byte b = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                return ((k8g) obj).a.c;
-            default:
-                k8g k8gVar = (k8g) y7gVar.f.get((xe6) obj);
-                if (k8gVar != null && k8gVar.a.c) {
-                    return true;
-                }
-                return false;
+    public static void g(String str, v8g v8gVar) {
+        int indexOf = str.indexOf(44);
+        char c2 = 65535;
+        if (indexOf != -1) {
+            String substring = str.substring(indexOf + 1);
+            int i = 2;
+            switch (substring.hashCode()) {
+                case -1364013995:
+                    if (substring.equals("center")) {
+                        c2 = 0;
+                        break;
+                    }
+                    break;
+                case -1074341483:
+                    if (substring.equals("middle")) {
+                        c2 = 1;
+                        break;
+                    }
+                    break;
+                case 100571:
+                    if (substring.equals("end")) {
+                        c2 = 2;
+                        break;
+                    }
+                    break;
+                case 109757538:
+                    if (substring.equals("start")) {
+                        c2 = 3;
+                        break;
+                    }
+                    break;
+            }
+            switch (c2) {
+                case 0:
+                case 1:
+                    i = 1;
+                    break;
+                case 2:
+                    break;
+                case 3:
+                    i = 0;
+                    break;
+                default:
+                    log.g("WebvttCueParser", "Invalid anchor value: ".concat(substring));
+                    i = Integer.MIN_VALUE;
+                    break;
+            }
+            v8gVar.g = i;
+            str = str.substring(0, indexOf);
         }
-    }
-
-    @Override
-    public final int h(y7g y7gVar) {
-        byte b = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                return ((k8g) obj).a.d;
-            default:
-                k8g k8gVar = (k8g) y7gVar.f.get((xe6) obj);
-                if (k8gVar != null) {
-                    return k8gVar.a.d;
-                }
-                return -1;
+        if (str.endsWith("%")) {
+            v8gVar.e = y8g.b(str);
+            v8gVar.f = false;
+            return;
         }
-    }
-
-    public final void k(y7g y7gVar) {
-        switch (this.c) {
-            case 0:
-                k8g k8gVar = (k8g) this.d;
-                l8g l8gVar = k8gVar.a;
-                l8gVar.e.a.accept(y7gVar.b, this.b);
-                xe6 xe6Var = l8gVar.a.b;
-                if (xe6Var != null) {
-                    y7gVar.f.put(xe6Var, k8gVar);
-                    return;
-                }
-                return;
-            default:
-                k8g k8gVar2 = (k8g) y7gVar.f.remove((xe6) this.d);
-                if (k8gVar2 != null) {
-                    ((dj9) k8gVar2.b.c).b.accept(y7gVar.b, this.b);
-                    k8gVar2.a.a.b = null;
-                    return;
-                }
-                this.b.trySetResult(Boolean.FALSE);
-                return;
-        }
-    }
-
-    public w8g(int i, TaskCompletionSource taskCompletionSource) {
-        super(i);
-        this.b = taskCompletionSource;
-    }
-
-    public w8g(k8g k8gVar, TaskCompletionSource taskCompletionSource) {
-        this(3, taskCompletionSource);
-        this.c = (byte) 0;
-        this.d = k8gVar;
-    }
-
-    private final void i(uk9 uk9Var, boolean z) {
-    }
-
-    private final void j(uk9 uk9Var, boolean z) {
+        v8gVar.e = Integer.parseInt(str);
+        v8gVar.f = true;
     }
 }

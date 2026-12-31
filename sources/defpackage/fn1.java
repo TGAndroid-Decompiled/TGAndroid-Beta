@@ -1,39 +1,39 @@
 package defpackage;
-public final class fn1 implements Runnable {
-    public final byte a = 1;
-    public final yv1 b;
-    public final int c;
-    public final dc7 d;
 
-    public fn1(yv1 yv1Var, int i, dc7 dc7Var) {
-        this.b = yv1Var;
-        this.c = i;
-        this.d = dc7Var;
+import android.view.View;
+import java.util.ArrayList;
+public final class fn1 implements View.OnClickListener {
+    public final byte a;
+    public final wu1 b;
+    public final ArrayList c;
+
+    public fn1(wu1 wu1Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = wu1Var;
+        this.c = arrayList;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        dc7 dc7Var = this.d;
-        int i = this.c;
-        yv1 yv1Var = this.b;
-        switch (b) {
+    public final void onClick(View view) {
+        switch (this.a) {
             case 0:
-                yv1Var.H4 = null;
-                dc7Var.k.replies.read_max_id = i;
+                wu1 wu1Var = this.b;
+                if (wu1Var.getParentActivity() != null && wu1Var.getParentActivity() != null) {
+                    new l04(wu1Var, wu1Var.getParentActivity(), wu1Var.Na, this.c).show();
+                    wu1Var.T5(true);
+                    return;
+                }
                 return;
             default:
-                v41.b0(yv1Var).c(fj6.M0(2131754481, null)).j();
-                mk7.w1(i).o0(false);
-                yv1Var.lb(dc7Var);
-                yv1Var.nb(dc7Var);
+                wu1 wu1Var2 = this.b;
+                iq1 iq1Var = new iq1(wu1Var2, wu1Var2, wu1Var2.getParentActivity(), wu1Var2.Na, this.c, (byte) 1);
+                boolean g8 = wu1Var2.g8();
+                iq1Var.j0 = g8;
+                iq1Var.h = g8;
+                iq1Var.q0 = false;
+                wu1Var2.T5(false);
+                wu1Var2.showDialog(iq1Var);
                 return;
         }
-    }
-
-    public fn1(yv1 yv1Var, dc7 dc7Var, int i) {
-        this.b = yv1Var;
-        this.d = dc7Var;
-        this.c = i;
     }
 }

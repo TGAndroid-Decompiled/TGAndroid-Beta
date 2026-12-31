@@ -1,10 +1,9 @@
 package defpackage;
 
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-@Retention(RetentionPolicy.RUNTIME)
-public @interface ei3 {
-    int objectTypeIndication() default -1;
-
-    int[] tags();
+import android.view.View;
+public final class ei3 extends ad3 {
+    @Override
+    public final float A(View view) {
+        return 0.6f;
+    }
 }

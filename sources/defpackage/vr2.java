@@ -1,15 +1,41 @@
 package defpackage;
-public class vr2 {
-    public static final long b = ny.a.objectFieldOffset(vr2.class.getDeclaredField("_handled$volatile"));
-    private volatile int _handled$volatile;
-    public final Throwable a;
 
-    public vr2(Throwable th, boolean z) {
-        this.a = th;
-        this._handled$volatile = z ? 1 : 0;
+import android.util.SparseArray;
+import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class vr2 {
+    public static final SparseArray e = new SparseArray();
+    public static final ArrayList f = new ArrayList();
+    public final int a;
+    public final boolean b;
+    public final int c;
+    public final boolean d;
+
+    public vr2(int i, int i2) {
+        if (i == -2) {
+            this.d = true;
+            i = -1;
+        }
+        this.a = i;
+        Integer valueOf = Integer.valueOf(i);
+        this.b = i2;
+        this.c = Objects.hash(0, valueOf, Integer.valueOf(i2));
     }
 
-    public final String toString() {
-        return getClass().getSimpleName() + '[' + this.a + ']';
+    public final void a() {
+        if (e.indexOfKey(this.c) >= 0) {
+            return;
+        }
+        ArrayList arrayList = f;
+        if (arrayList.contains(Integer.valueOf(this.c))) {
+            return;
+        }
+        arrayList.add(Integer.valueOf(this.c));
+        Utilities.e.b(new p92(this, (byte) 18));
+    }
+
+    public final int hashCode() {
+        return this.c;
     }
 }

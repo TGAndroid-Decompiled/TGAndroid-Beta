@@ -1,82 +1,79 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-public final class xba implements ax7 {
-    public final int a;
-    public final bxb b;
-    public vwb c;
-    public boolean f;
-    public boolean h;
-    public boolean r;
-    public boolean s;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public int n = -1;
+import android.graphics.Bitmap;
+import android.view.Surface;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class xba implements sw9 {
+    public final sw9 a;
+    public final int b;
+    public long c;
+    public final yba d;
 
-    public xba(int i, long j, vwb vwbVar) {
-        this.a = i;
-        this.b = mk7.w1(i).O0(Long.valueOf(j));
-        dxb P0 = mk7.w1(i).P0(j);
-        this.c = vwbVar;
-        if (P0 == null) {
-            if (!this.s) {
-                this.s = true;
-                ex7.f(i).b(this, ex7.V);
-            }
-            mk7.w1(i).h3(0, j, false);
-        }
+    public xba(yba ybaVar, sw9 sw9Var, int i) {
+        this.d = ybaVar;
+        this.a = sw9Var;
+        this.b = i;
     }
 
-    public final void a() {
-        if (!this.s) {
-            return;
-        }
-        this.s = false;
-        int i = this.a;
-        ex7.f(i).n(this, ex7.V);
-        if (this.n >= 0) {
-            ConnectionsManager.getInstance(i).cancelRequest(this.n, true);
-            this.n = -1;
-        }
-        this.f = false;
+    @Override
+    public final Surface a() {
+        return this.a.a();
     }
 
-    public final void b() {
-        int size;
-        if (!this.f && !this.h) {
-            vwb vwbVar = this.c;
-            if (!(vwbVar instanceof axb) || !TextUtils.isEmpty(vwbVar.q)) {
-                this.f = true;
-                bxb bxbVar = this.b;
-                if (qe2.T(bxbVar)) {
-                    ?? tLMethod = new TLMethod();
-                    tLMethod.channel = mk7.k1(bxbVar);
-                    tLMethod.filter = this.c;
-                    tLMethod.limit = 30;
-                    if (this.r) {
-                        size = 0;
-                    } else {
-                        size = this.d.size();
-                    }
-                    tLMethod.offset = size;
-                    ConnectionsManager.getInstance(this.a).sendRequestTyped(tLMethod, new lc((byte) 0), new ps8(this, (byte) 19));
-                }
-            }
+    @Override
+    public final ia3 b() {
+        return this.a.b();
+    }
+
+    @Override
+    public final int d() {
+        return this.a.d();
+    }
+
+    @Override
+    public final int e(Bitmap bitmap, vt2 vt2Var) {
+        return this.a.e(bitmap, vt2Var.a());
+    }
+
+    @Override
+    public final void f() {
+        yba ybaVar = this.d;
+        AtomicInteger atomicInteger = ybaVar.k;
+        atomicInteger.decrementAndGet();
+        if (ybaVar.j()) {
+            this.a.f();
+        } else if (atomicInteger.get() == 0) {
+            ybaVar.f.f(new d5a(this, (byte) 13));
         }
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ex7.V) {
-            long j = ((dxb) objArr[0]).id;
-            bxb bxbVar = this.b;
-            if (j == bxbVar.id && !qe2.T(bxbVar) && this.f) {
-                this.f = false;
-                b();
+    public final boolean g() {
+        sw9 sw9Var = this.a;
+        ia3 b = sw9Var.b();
+        b.getClass();
+        if (b.isEndOfStream()) {
+            yba ybaVar = this.d;
+            ybaVar.k.decrementAndGet();
+            if (!ybaVar.j()) {
+                if (this.b == 1 && ybaVar.p) {
+                    a7i.q(sw9Var.g());
+                } else {
+                    b.clear();
+                    b.e = 0L;
+                }
+                if (ybaVar.k.get() == 0) {
+                    ybaVar.f.f(new d5a(this, (byte) 13));
+                }
+                return true;
             }
         }
+        a7i.q(sw9Var.g());
+        return true;
+    }
+
+    @Override
+    public final boolean h(long j) {
+        return this.a.h(j);
     }
 }

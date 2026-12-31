@@ -1,384 +1,304 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.AbstractCollection;
-import java.util.AbstractMap;
 import java.util.AbstractSet;
-import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Iterator;
 import java.util.List;
+import java.util.ListIterator;
 import java.util.Map;
 import java.util.RandomAccess;
-import java.util.Set;
-public class e3 extends AbstractMap {
+public class e3 implements Iterator {
     public final byte a;
-    public transient AbstractSet b;
-    public transient AbstractCollection c;
-    public final transient Map d;
-    public final Serializable e;
+    public final Iterator b;
+    public Object c;
+    public final Object d;
 
-    public e3(Serializable serializable, Map map, byte b) {
-        this.a = b;
-        this.e = serializable;
-        this.d = map;
-    }
-
-    public final bv5 b(Map.Entry entry) {
-        m3 m3Var;
-        Object key = entry.getKey();
-        z2 z2Var = (z2) this.e;
-        List list = (List) ((Collection) entry.getValue());
-        if (list instanceof RandomAccess) {
-            m3Var = new m3(z2Var, key, list, (m3) null);
+    public e3(n3 n3Var, byte b) {
+        Iterator it;
+        this.a = (byte) 3;
+        this.d = n3Var;
+        Collection collection = n3Var.c;
+        this.c = collection;
+        if (collection instanceof List) {
+            it = ((List) collection).listIterator();
         } else {
-            m3Var = new m3(z2Var, key, list, (m3) null);
+            it = collection.iterator();
         }
-        return new bv5(key, m3Var);
+        this.b = it;
     }
 
-    @Override
-    public final void clear() {
+    public final void a() {
+        n3 n3Var = (n3) this.d;
+        n3Var.g();
+        if (n3Var.c == ((Collection) this.c)) {
+            return;
+        }
+        uh.c();
+    }
+
+    public final void b() {
         byte b = this.a;
-        Serializable serializable = this.e;
-        Map map = this.d;
+        Object obj = this.d;
         switch (b) {
-            case 0:
-                z2 z2Var = (z2) serializable;
-                if (map == z2Var.e) {
-                    z2Var.b();
+            case 3:
+                n3 n3Var = (n3) obj;
+                n3Var.zzb();
+                if (n3Var.c != ((Collection) this.c)) {
+                    uh.c();
                     return;
-                }
-                d3 d3Var = new d3(this);
-                while (d3Var.hasNext()) {
-                    d3Var.next();
-                    d3Var.remove();
-                }
-                return;
-            case 1:
-                ir2 ir2Var = (ir2) map;
-                ir2 ir2Var2 = ((pni) serializable).c;
-                if (ir2Var == ir2Var2) {
-                    for (Collection collection : ir2Var2.values()) {
-                        collection.clear();
-                    }
-                    ir2Var2.clear();
-                    return;
-                }
-                d3 d3Var2 = new d3(this, (byte) 0);
-                while (d3Var2.hasNext()) {
-                    d3Var2.next();
-                    d3Var2.remove();
                 }
                 return;
             default:
-                ir2 ir2Var3 = (ir2) map;
-                mdg mdgVar = (mdg) serializable;
-                ir2 ir2Var4 = mdgVar.c;
-                if (ir2Var3 == ir2Var4) {
-                    for (Collection collection2 : ir2Var4.values()) {
-                        collection2.clear();
-                    }
-                    ir2Var4.clear();
-                    mdgVar.d = 0;
+                n3 n3Var2 = (n3) obj;
+                n3Var2.zzb();
+                if (n3Var2.c != ((Collection) this.c)) {
+                    uh.c();
                     return;
-                }
-                d3 d3Var3 = new d3(this, (char) 0);
-                while (d3Var3.hasNext()) {
-                    d3Var3.next();
-                    d3Var3.remove();
                 }
                 return;
         }
     }
 
     @Override
-    public final boolean containsKey(Object obj) {
-        byte b = this.a;
-        Map map = this.d;
-        switch (b) {
-            case 0:
-                map.getClass();
-                try {
-                    return map.containsKey(obj);
-                } catch (ClassCastException | NullPointerException unused) {
-                    return false;
-                }
-            case 1:
-                ir2 ir2Var = (ir2) map;
-                ir2Var.getClass();
-                try {
-                    return ir2Var.containsKey(obj);
-                } catch (ClassCastException | NullPointerException unused2) {
-                    return false;
-                }
-            default:
-                ir2 ir2Var2 = (ir2) map;
-                ir2Var2.getClass();
-                try {
-                    return ir2Var2.containsKey(obj);
-                } catch (ClassCastException | NullPointerException unused3) {
-                    return false;
-                }
-        }
-    }
-
-    @Override
-    public final Set entrySet() {
+    public final boolean hasNext() {
         switch (this.a) {
             case 0:
-                c3 c3Var = (c3) this.b;
-                if (c3Var == null) {
-                    c3 c3Var2 = new c3(this, (byte) 0);
-                    this.b = c3Var2;
-                    return c3Var2;
-                }
-                return c3Var;
+                return this.b.hasNext();
             case 1:
-                r5i r5iVar = (r5i) this.b;
-                if (r5iVar == null) {
-                    r5i r5iVar2 = new r5i(this);
-                    this.b = r5iVar2;
-                    return r5iVar2;
-                }
-                return r5iVar;
+                return this.b.hasNext();
+            case 2:
+                a();
+                return this.b.hasNext();
+            case 3:
+                b();
+                return this.b.hasNext();
+            case 4:
+                return this.b.hasNext();
+            case 5:
+                b();
+                return this.b.hasNext();
+            case 6:
+                return this.b.hasNext();
             default:
-                qmi qmiVar = (qmi) this.b;
-                if (qmiVar == null) {
-                    qmi qmiVar2 = new qmi(this);
-                    this.b = qmiVar2;
-                    return qmiVar2;
-                }
-                return qmiVar;
+                return this.b.hasNext();
         }
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        switch (this.a) {
-            case 0:
-                if (this != obj && !this.d.equals(obj)) {
-                    return false;
-                }
-                return true;
-            case 1:
-                if (this != obj && !((ir2) this.d).equals(obj)) {
-                    return false;
-                }
-                return true;
-            default:
-                if (this != obj && !((ir2) this.d).equals(obj)) {
-                    return false;
-                }
-                return true;
-        }
-    }
-
-    @Override
-    public final Object get(Object obj) {
-        Object obj2;
-        m3 m3Var;
-        Object obj3;
-        m3 m3Var2;
-        Object obj4;
-        m3 m3Var3;
+    public final Object next() {
+        n3 n3Var;
+        n3 n3Var2;
         byte b = this.a;
-        Serializable serializable = this.e;
-        Map map = this.d;
+        Object obj = this.d;
+        Iterator it = this.b;
         switch (b) {
             case 0:
-                map.getClass();
-                try {
-                    obj2 = map.get(obj);
-                } catch (ClassCastException | NullPointerException unused) {
-                    obj2 = null;
-                }
-                Collection collection = (Collection) obj2;
-                if (collection == null) {
-                    return null;
-                }
-                z2 z2Var = (z2) serializable;
-                List list = (List) collection;
+                Map.Entry entry = (Map.Entry) it.next();
+                this.c = (Collection) entry.getValue();
+                return ((f3) obj).b(entry);
+            case 1:
+                Map.Entry entry2 = (Map.Entry) it.next();
+                this.c = entry2;
+                return entry2.getKey();
+            case 2:
+                a();
+                return it.next();
+            case 3:
+                b();
+                return it.next();
+            case 4:
+                Map.Entry entry3 = (Map.Entry) it.next();
+                this.c = (Collection) entry3.getValue();
+                Object key = entry3.getKey();
+                avi aviVar = (avi) ((f3) obj).e;
+                List list = (List) ((Collection) entry3.getValue());
                 if (list instanceof RandomAccess) {
-                    m3Var = new m3(z2Var, obj, list, (m3) null);
+                    n3Var = new n3(aviVar, key, list, (n3) null);
                 } else {
-                    m3Var = new m3(z2Var, obj, list, (m3) null);
+                    n3Var = new n3(aviVar, key, list, (n3) null);
                 }
-                return m3Var;
-            case 1:
-                ir2 ir2Var = (ir2) map;
-                ir2Var.getClass();
-                try {
-                    obj3 = ir2Var.get(obj);
-                } catch (ClassCastException | NullPointerException unused2) {
-                    obj3 = null;
-                }
-                Collection collection2 = (Collection) obj3;
-                if (collection2 == null) {
-                    return null;
-                }
-                pni pniVar = (pni) serializable;
-                List list2 = (List) collection2;
+                return new smg(key, n3Var);
+            case 5:
+                b();
+                return it.next();
+            case 6:
+                Map.Entry entry4 = (Map.Entry) it.next();
+                this.c = (Collection) entry4.getValue();
+                Object key2 = entry4.getKey();
+                blg blgVar = (blg) ((f3) obj).e;
+                List list2 = (List) ((Collection) entry4.getValue());
                 if (list2 instanceof RandomAccess) {
-                    m3Var2 = new m3(pniVar, obj, list2, (m3) null);
+                    n3Var2 = new n3(blgVar, key2, list2, (n3) null);
                 } else {
-                    m3Var2 = new m3(pniVar, obj, list2, (m3) null);
+                    n3Var2 = new n3(blgVar, key2, list2, (n3) null);
                 }
-                return m3Var2;
+                return new kpg(key2, n3Var2);
             default:
-                ir2 ir2Var2 = (ir2) map;
-                ir2Var2.getClass();
-                try {
-                    obj4 = ir2Var2.get(obj);
-                } catch (ClassCastException | NullPointerException unused3) {
-                    obj4 = null;
-                }
-                Collection collection3 = (Collection) obj4;
-                if (collection3 == null) {
-                    return null;
-                }
-                mdg mdgVar = (mdg) serializable;
-                List list3 = (List) collection3;
-                if (list3 instanceof RandomAccess) {
-                    m3Var3 = new m3(mdgVar, obj, list3, (m3) null);
-                } else {
-                    m3Var3 = new m3(mdgVar, obj, list3, (m3) null);
-                }
-                return m3Var3;
+                Map.Entry entry5 = (Map.Entry) it.next();
+                this.c = entry5;
+                return entry5.getKey();
         }
     }
 
     @Override
-    public final int hashCode() {
-        switch (this.a) {
-            case 0:
-                return this.d.hashCode();
-            case 1:
-                return ((ir2) this.d).hashCode();
-            default:
-                return ((ir2) this.d).hashCode();
-        }
-    }
-
-    @Override
-    public Set keySet() {
+    public final void remove() {
         byte b = this.a;
-        Serializable serializable = this.e;
+        boolean z = false;
+        Object obj = this.d;
+        Iterator it = this.b;
         switch (b) {
             case 0:
-                return ((z2) serializable).j();
+                if (((Collection) this.c) != null) {
+                    z = true;
+                }
+                a7i.p("no calls to next() since the last call to remove()", z);
+                it.remove();
+                ((a3) ((f3) obj).e).f -= ((Collection) this.c).size();
+                ((Collection) this.c).clear();
+                this.c = null;
+                return;
             case 1:
-                pni pniVar = (pni) serializable;
-                r5i r5iVar = pniVar.a;
-                if (r5iVar == null) {
-                    r5i r5iVar2 = new r5i(pniVar, pniVar.c);
-                    pniVar.a = r5iVar2;
-                    return r5iVar2;
+                if (((Map.Entry) this.c) != null) {
+                    z = true;
                 }
-                return r5iVar;
-            default:
-                mdg mdgVar = (mdg) serializable;
-                ibg ibgVar = mdgVar.a;
-                if (ibgVar == null) {
-                    ibg ibgVar2 = new ibg(mdgVar, mdgVar.c);
-                    mdgVar.a = ibgVar2;
-                    return ibgVar2;
-                }
-                return ibgVar;
-        }
-    }
-
-    @Override
-    public final Object remove(Object obj) {
-        byte b = this.a;
-        Serializable serializable = this.e;
-        Map map = this.d;
-        switch (b) {
-            case 0:
-                z2 z2Var = (z2) serializable;
-                Collection collection = (Collection) map.remove(obj);
-                if (collection == null) {
-                    return null;
-                }
-                Collection m = z2Var.m();
-                m.addAll(collection);
-                z2Var.f -= collection.size();
+                a7i.p("no calls to next() since the last call to remove()", z);
+                Collection collection = (Collection) ((Map.Entry) this.c).getValue();
+                it.remove();
+                ((g3) obj).c.f -= collection.size();
                 collection.clear();
-                return m;
-            case 1:
-                Collection collection2 = (Collection) ((ir2) map).remove(obj);
-                if (collection2 == null) {
-                    return null;
+                this.c = null;
+                return;
+            case 2:
+                it.remove();
+                n3 n3Var = (n3) obj;
+                ((a3) n3Var.f).f--;
+                n3Var.h();
+                return;
+            case 3:
+                it.remove();
+                n3 n3Var2 = (n3) obj;
+                blg blgVar = (blg) n3Var2.f;
+                blgVar.d--;
+                n3Var2.l();
+                return;
+            case 4:
+                if (((Collection) this.c) != null) {
+                    z = true;
                 }
-                ArrayList arrayList = new ArrayList(3);
-                arrayList.addAll(collection2);
-                collection2.size();
-                collection2.clear();
-                return arrayList;
+                if (z) {
+                    it.remove();
+                    ((Collection) this.c).size();
+                    ((Collection) this.c).clear();
+                    this.c = null;
+                    return;
+                }
+                une.b("no calls to next() since the last call to remove()");
+                return;
+            case 5:
+                it.remove();
+                ((n3) obj).l();
+                return;
+            case 6:
+                if (((Collection) this.c) != null) {
+                    z = true;
+                }
+                if (z) {
+                    it.remove();
+                    ((blg) ((f3) obj).e).d -= ((Collection) this.c).size();
+                    ((Collection) this.c).clear();
+                    this.c = null;
+                    return;
+                }
+                une.b("no calls to next() since the last call to remove()");
+                return;
             default:
-                mdg mdgVar = (mdg) serializable;
-                Collection collection3 = (Collection) ((ir2) map).remove(obj);
-                if (collection3 == null) {
-                    return null;
+                Map.Entry entry = (Map.Entry) this.c;
+                if (entry != null) {
+                    z = true;
                 }
-                ArrayList arrayList2 = new ArrayList(3);
-                arrayList2.addAll(collection3);
-                mdgVar.d -= collection3.size();
-                collection3.clear();
-                return arrayList2;
+                if (z) {
+                    Collection collection2 = (Collection) entry.getValue();
+                    it.remove();
+                    ((yig) obj).c.d -= collection2.size();
+                    collection2.clear();
+                    this.c = null;
+                    return;
+                }
+                une.b("no calls to next() since the last call to remove()");
+                return;
         }
     }
 
-    @Override
-    public final int size() {
-        switch (this.a) {
-            case 0:
-                return this.d.size();
-            case 1:
-                return ((ir2) this.d).size();
-            default:
-                return ((ir2) this.d).size();
-        }
+    public e3(n3 n3Var, ListIterator listIterator, char c) {
+        this.a = (byte) 5;
+        this.d = n3Var;
+        this.c = n3Var.c;
+        this.b = listIterator;
     }
 
-    @Override
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                return this.d.toString();
-            case 1:
-                return ((ir2) this.d).toString();
-            default:
-                return ((ir2) this.d).toString();
-        }
+    public e3(AbstractSet abstractSet, Iterator it, byte b) {
+        this.a = b;
+        this.b = it;
+        this.d = abstractSet;
     }
 
-    @Override
-    public final Collection values() {
-        switch (this.a) {
-            case 0:
-                q3 q3Var = (q3) this.c;
-                if (q3Var == null) {
-                    q3 q3Var2 = new q3((AbstractMap) this, (byte) 3);
-                    this.c = q3Var2;
-                    return q3Var2;
-                }
-                return q3Var;
-            case 1:
-                q3 q3Var3 = (q3) this.c;
-                if (q3Var3 == null) {
-                    q3 q3Var4 = new q3((AbstractMap) this, (byte) 6);
-                    this.c = q3Var4;
-                    return q3Var4;
-                }
-                return q3Var3;
-            default:
-                q3 q3Var5 = (q3) this.c;
-                if (q3Var5 == null) {
-                    q3 q3Var6 = new q3((AbstractMap) this, (byte) 7);
-                    this.c = q3Var6;
-                    return q3Var6;
-                }
-                return q3Var5;
+    public e3(f3 f3Var, byte b) {
+        this.a = (byte) 4;
+        this.d = f3Var;
+        this.b = ((sp2) f3Var.d).entrySet().iterator();
+    }
+
+    public e3(f3 f3Var, char c) {
+        this.a = (byte) 6;
+        this.d = f3Var;
+        this.b = ((sp2) f3Var.d).entrySet().iterator();
+    }
+
+    public e3(n3 n3Var, ListIterator listIterator, byte b) {
+        this.a = (byte) 3;
+        this.d = n3Var;
+        this.c = n3Var.c;
+        this.b = listIterator;
+    }
+
+    public e3(n3 n3Var, char c) {
+        Iterator it;
+        this.a = (byte) 5;
+        this.d = n3Var;
+        Collection collection = n3Var.c;
+        this.c = collection;
+        if (collection instanceof List) {
+            it = ((List) collection).listIterator();
+        } else {
+            it = collection.iterator();
         }
+        this.b = it;
+    }
+
+    public e3(n3 n3Var) {
+        Iterator it;
+        this.a = (byte) 2;
+        this.d = n3Var;
+        Collection collection = n3Var.c;
+        this.c = collection;
+        if (collection instanceof List) {
+            it = ((List) collection).listIterator();
+        } else {
+            it = collection.iterator();
+        }
+        this.b = it;
+    }
+
+    public e3(n3 n3Var, ListIterator listIterator) {
+        this.a = (byte) 2;
+        this.d = n3Var;
+        this.c = n3Var.c;
+        this.b = listIterator;
+    }
+
+    public e3(f3 f3Var) {
+        this.a = (byte) 0;
+        this.d = f3Var;
+        this.b = f3Var.d.entrySet().iterator();
     }
 }

@@ -1,41 +1,39 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class kae extends TLMethod {
-    public byte[] block;
-    private int flags;
-    public boolean muted;
-    public d0c params;
-    public byte[] public_key;
-    public int random_id;
-    public boolean video_stopped;
+    public long hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (i != -1634752813) {
+            if (i != 750063767) {
+                tLObject = null;
+            } else {
+                ?? tLObject2 = new TLObject();
+                tLObject2.packs = new ArrayList<>();
+                tLObject2.stickers = new ArrayList<>();
+                tLObject = tLObject2;
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (vmd) TLObject.TLdeserialize("messages.FavedStickers", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "phone.createConferenceCall";
+        return "messages.getFavedStickers";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2097431739);
-        int flag = TLObject.setFlag(this.flags, 1, this.muted);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 4, this.video_stopped);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        outputSerializedData.writeInt32(this.random_id);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeBytes(this.public_key);
-            outputSerializedData.writeByteArray(this.block);
-            this.params.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(82946729);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

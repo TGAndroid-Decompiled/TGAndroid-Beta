@@ -4,7 +4,7 @@ import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import java.io.File;
 import org.telegram.ui.Components.ThemeEditorView;
-public final class u implements fxf {
+public final class u implements y4g {
     public final ThemeEditorView a;
 
     public u(ThemeEditorView themeEditorView) {
@@ -17,9 +17,9 @@ public final class u implements fxf {
         while (true) {
             ThemeEditorView themeEditorView = this.a;
             if (i < themeEditorView.e.size()) {
-                cne cneVar = (cne) themeEditorView.e.get(i);
-                int v0 = yle.v0(cneVar.i, cneVar.e, false);
-                cneVar.h = v0;
+                dwe dweVar = (dwe) themeEditorView.e.get(i);
+                int v0 = ave.v0(dweVar.i, dweVar.e, false);
+                dweVar.h = v0;
                 if (i == 0) {
                     themeEditorView.n.k1.c(v0);
                 }
@@ -27,40 +27,40 @@ public final class u implements fxf {
             } else {
                 ThemeEditorView.EditorAlert editorAlert = themeEditorView.n;
                 int i2 = ThemeEditorView.EditorAlert.F1;
-                editorAlert.B0(true);
+                editorAlert.A0(true);
                 return;
             }
         }
     }
 
     @Override
-    public final void b(File file, Bitmap bitmap, boolean z) {
-        xle xleVar = this.a.o;
-        yle.dm.delete(yle.ye);
-        yle.dm.delete(yle.ze);
-        yle.dm.delete(yle.Ae);
-        yle.dm.delete(yle.Be);
-        yle.dm.delete(yle.Ce);
-        yle.e0 = null;
-        xleVar.v(null);
+    public final void h(File file, Bitmap bitmap, boolean z) {
+        zue zueVar = this.a.o;
+        ave.dm.delete(ave.ye);
+        ave.dm.delete(ave.ze);
+        ave.dm.delete(ave.Ae);
+        ave.dm.delete(ave.Be);
+        ave.dm.delete(ave.Ce);
+        ave.e0 = null;
+        zueVar.v(null);
         if (bitmap != null) {
-            yle.c0 = new BitmapDrawable(bitmap);
-            yle.w1(xleVar, false, false, false);
-            int[] q = nm.q(yle.c0);
+            ave.c0 = new BitmapDrawable(bitmap);
+            ave.w1(zueVar, false, false, false);
+            int[] q = pm.q(ave.c0);
             int i = q[0];
-            yle.Z = i;
-            yle.W = i;
+            ave.Z = i;
+            ave.W = i;
             int i2 = q[1];
-            yle.a0 = i2;
-            yle.Y = i2;
-            yle.h();
-            yle.g(yle.b0);
-            ex7.e().k(ex7.I4, new Object[0]);
+            ave.a0 = i2;
+            ave.Y = i2;
+            ave.h();
+            ave.g(ave.b0);
+            ws7.e().k(ws7.I4, new Object[0]);
             return;
         }
-        yle.c0 = null;
-        yle.b0 = null;
-        yle.w1(xleVar, false, false, false);
-        yle.t1(true);
+        ave.c0 = null;
+        ave.b0 = null;
+        ave.w1(zueVar, false, false, false);
+        ave.t1(true);
     }
 }

@@ -1,31 +1,30 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class k09 implements RequestDelegate {
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.Stories.ProfileStoriesView;
+public final class k09 implements Runnable {
     public final byte a;
-    public final m09 b;
+    public final qv8 b;
 
-    public k09(m09 m09Var, byte b) {
+    public k09(qv8 qv8Var, byte b) {
         this.a = b;
-        this.b = m09Var;
+        this.b = qv8Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        m09 m09Var = this.b;
+        qv8 qv8Var = this.b;
         switch (b) {
             case 0:
-                ?? tLMethod = new TLMethod();
-                tLMethod.suggestion = "VALIDATE_PASSWORD";
-                tLMethod.peer = new TLObject();
-                m09Var.c.getConnectionsManager().sendRequest(tLMethod, new k09(m09Var, (byte) 1));
+                int i = ProfileStoriesView.w0;
+                ProfileActivity profileActivity = qv8Var.y0;
+                RectF rectF = ProfileActivity.o7;
+                profileActivity.x3(false);
                 return;
             default:
-                m09Var.c.getMessagesController().c3(true);
+                qv8Var.invalidate();
                 return;
         }
     }

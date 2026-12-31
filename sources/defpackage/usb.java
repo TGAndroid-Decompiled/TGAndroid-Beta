@@ -1,32 +1,28 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public class usb extends tsb {
-    int flags;
+public final class usb extends tsb {
+    public final byte a;
 
-    @Override
-    public final String getName() {
-        return "botCommand";
+    public usb(byte b) {
+        this.a = b;
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.ephemeral = TLObject.hasFlag(readInt32, 1);
-        this.command = inputSerializedData.readString(z);
-        this.description = inputSerializedData.readString(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1739401518);
-        int flag = TLObject.setFlag(this.flags, 1, this.ephemeral);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeString(this.command);
-        outputSerializedData.writeString(this.description);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        switch (this.a) {
+            case 0:
+                this.flags = inputSerializedData.readInt32(z);
+                this.chat_id = inputSerializedData.readInt32(z);
+                if (TLObject.hasFlag(this.flags, 1)) {
+                    this.self_participant = ksb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                    return;
+                }
+                return;
+            default:
+                this.chat_id = inputSerializedData.readInt32(z);
+                return;
+        }
     }
 }

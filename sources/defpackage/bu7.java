@@ -1,33 +1,81 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class bu7 implements RequestDelegate {
-    public final byte a;
-    public final xu7 b;
+import android.app.AppOpsManager;
+import android.app.Notification;
+import android.app.NotificationManager;
+import android.content.Context;
+import android.content.pm.ApplicationInfo;
+import android.os.Build;
+import android.os.Bundle;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.HashSet;
+public final class bu7 {
+    public static String d;
+    public static au7 g;
+    public final Context a;
+    public final NotificationManager b;
+    public static final Object c = new Object();
+    public static HashSet e = new HashSet();
+    public static final Object f = new Object();
 
-    public bu7(xu7 xu7Var, byte b) {
-        this.a = b;
-        this.b = xu7Var;
+    public bu7(Context context) {
+        this.a = context;
+        this.b = (NotificationManager) context.getSystemService("notification");
     }
 
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        xu7 xu7Var = this.b;
-        switch (b) {
-            case 0:
-                nm.h3(new fk7(xu7Var, tLObject, (byte) 24));
-                return;
-            default:
-                if (tLObject instanceof y1d) {
-                    xu7Var.getMessagesController().d4((y1d) tLObject, false);
-                    return;
-                } else {
-                    xu7Var.getClass();
-                    return;
-                }
+    public static bu7 c(Context context) {
+        return new bu7(context);
+    }
+
+    public final boolean a() {
+        Method method;
+        Integer num;
+        if (Build.VERSION.SDK_INT >= 24) {
+            return ej0.a(this.b);
         }
+        Context context = this.a;
+        AppOpsManager appOpsManager = (AppOpsManager) context.getSystemService("appops");
+        ApplicationInfo applicationInfo = context.getApplicationInfo();
+        String packageName = context.getApplicationContext().getPackageName();
+        int i = applicationInfo.uid;
+        try {
+            Class<?> cls = Class.forName(AppOpsManager.class.getName());
+            Class<?> cls2 = Integer.TYPE;
+            method = cls.getMethod("checkOpNoThrow", cls2, cls2, String.class);
+            num = (Integer) cls.getDeclaredField("OP_POST_NOTIFICATION").get(Integer.class);
+            num.getClass();
+        } catch (ClassNotFoundException | IllegalAccessException | NoSuchFieldException | NoSuchMethodException | RuntimeException | InvocationTargetException unused) {
+        }
+        if (((Integer) method.invoke(appOpsManager, num, Integer.valueOf(i), packageName)).intValue() == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void b(int i, String str) {
+        this.b.cancel(str, i);
+    }
+
+    public final void d(int i, Notification notification) {
+        e(null, i, notification);
+    }
+
+    public final void e(String str, int i, Notification notification) {
+        Bundle bundle = notification.extras;
+        if (bundle != null && bundle.getBoolean("android.support.useSideChannel")) {
+            xt7 xt7Var = new xt7(this.a.getPackageName(), i, str, notification);
+            synchronized (f) {
+                au7 au7Var = g;
+                if (au7Var == null) {
+                    au7Var = new au7(this.a.getApplicationContext());
+                    g = au7Var;
+                }
+                au7Var.b.obtainMessage(0, xt7Var).sendToTarget();
+            }
+            this.b.cancel(str, i);
+            return;
+        }
+        this.b.notify(str, i, notification);
     }
 }

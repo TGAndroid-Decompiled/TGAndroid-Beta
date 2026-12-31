@@ -1,6 +1,32 @@
 package defpackage;
-public abstract class w60 {
-    public abstract void a(int i, CharSequence charSequence);
 
-    public abstract void b(el0 el0Var);
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class w60 extends e4 {
+    public static final Parcelable.Creator<w60> CREATOR = new d3h((byte) 13);
+    public final boolean a;
+
+    public w60(boolean z) {
+        this.a = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof w60) || this.a != ((w60) obj).a) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        o8i.s(parcel, r);
+    }
 }

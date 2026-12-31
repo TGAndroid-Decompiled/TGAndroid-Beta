@@ -1,29 +1,31 @@
 package defpackage;
+public final class kk1 extends lk1 {
+    public final Throwable a;
 
-import org.telegram.tgnet.TLRPC;
-public final class kk1 implements Runnable {
-    public final byte a;
-    public final TLRPC.TL_error b;
+    public kk1(Throwable th) {
+        this.a = th;
+    }
 
-    public kk1(TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = tL_error;
+    public final boolean equals(Object obj) {
+        if (obj instanceof kk1) {
+            if (lv5.a(this.a, ((kk1) obj).a)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        Throwable th = this.a;
+        if (th != null) {
+            return th.hashCode();
+        }
+        return 0;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.b;
-        switch (b) {
-            case 0:
-                v41.e0(tL_error);
-                return;
-            default:
-                if (tL_error != null) {
-                    v41.e0(tL_error);
-                    return;
-                }
-                return;
-        }
+    public final String toString() {
+        return "Closed(" + this.a + ')';
     }
 }

@@ -4,24 +4,20 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class hwd extends TLMethod {
-    public String token;
-    public sbc user_id;
-
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return k2d.TLdeserialize(inputSerializedData, i, z);
+        return Vector.TLDeserialize(inputSerializedData, i, z, new ddd((byte) 1));
     }
 
     @Override
     public final String getName() {
-        return "contacts.importNoPaidMessagesToken";
+        return "account.getAllSecureValues";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(900187850);
-        this.user_id.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.token);
+        outputSerializedData.writeInt32(-1299661699);
     }
 }

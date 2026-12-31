@@ -1,5 +1,18 @@
 package defpackage;
+public enum mxh {
+    BROADCAST_ACTION_UNSPECIFIED(0),
+    PURCHASES_UPDATED_ACTION(1),
+    LOCAL_PURCHASES_UPDATED_ACTION(2),
+    ALTERNATIVE_BILLING_ACTION(3);
+    
+    public final byte a;
 
-import java.util.RandomAccess;
-public abstract class mxh extends jkh implements s1i, RandomAccess {
+    mxh(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final String toString() {
+        return Integer.toString(this.a);
+    }
 }

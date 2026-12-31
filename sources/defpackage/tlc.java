@@ -1,14 +1,21 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class tlc extends plc {
+public final class tlc extends wjc {
     @Override
     public final String getName() {
-        return "phoneCallDiscardReasonMissed";
+        return "pageBlockThinking";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.text = urc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2048646399);
+        outputSerializedData.writeInt32(1009361890);
+        this.text.serializeToStream(outputSerializedData);
     }
 }

@@ -1,35 +1,49 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class t9d extends TLObject {
-    public ArrayList<bxb> chats;
-    public ArrayList<Long> creator_chat_ids;
-    public ArrayList<Long> joined_chat_ids;
-    public ArrayList<k2d> users;
+import org.telegram.tgnet.TLRPC;
+public abstract class t9d extends TLObject {
+    public boolean by_me;
+    public int expires;
 
-    @Override
-    public final String getName() {
-        return "communities.participantJoinedChats";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.creator_chat_ids = Vector.deserializeLong(inputSerializedData, z);
-        this.joined_chat_ids = Vector.deserializeLong(inputSerializedData, z);
-        this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
-        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1921494742);
-        Vector.serializeLong(outputSerializedData, this.creator_chat_ids);
-        Vector.serializeLong(outputSerializedData, this.joined_chat_ids);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+    public static t9d TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tL_userStatusHidden;
+        switch (i) {
+            case -813865807:
+                tL_userStatusHidden = new TLRPC.TL_userStatusHidden();
+                break;
+            case -496024847:
+                tL_userStatusHidden = new TLObject();
+                break;
+            case -306628279:
+                tL_userStatusHidden = new TLObject();
+                break;
+            case 9203775:
+                tL_userStatusHidden = new TLObject();
+                break;
+            case 129960444:
+                tL_userStatusHidden = new TLObject();
+                break;
+            case 164646985:
+                tL_userStatusHidden = new TLObject();
+                break;
+            case 1410997530:
+                tL_userStatusHidden = new TLObject();
+                break;
+            case 1703516023:
+                tL_userStatusHidden = new TLObject();
+                break;
+            case 2011940674:
+                tL_userStatusHidden = new TLObject();
+                break;
+            case 2065268168:
+                tL_userStatusHidden = new TLObject();
+                break;
+            default:
+                tL_userStatusHidden = null;
+                break;
+        }
+        return (t9d) TLObject.TLdeserialize("UserStatus", tL_userStatusHidden, inputSerializedData, i, z);
     }
 }

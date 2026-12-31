@@ -2,29 +2,23 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class ged extends TLObject {
-    public byte[] seed;
-    public long stake_ton_amount;
-    public long ton_amount;
-
+import org.telegram.tgnet.Vector;
+public final class ged extends fed {
     @Override
     public final String getName() {
-        return "messages.emojiGameOutcome";
+        return "account.emojiStatuses";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.seed = inputSerializedData.readByteArray(z);
-        this.stake_ton_amount = inputSerializedData.readInt64(z);
-        this.ton_amount = inputSerializedData.readInt64(z);
+        this.hash = inputSerializedData.readInt64(z);
+        this.statuses = Vector.deserialize(inputSerializedData, new ddd((byte) 7), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-634726841);
-        outputSerializedData.writeByteArray(this.seed);
-        outputSerializedData.writeInt64(this.stake_ton_amount);
-        outputSerializedData.writeInt64(this.ton_amount);
+        outputSerializedData.writeInt32(-1866176559);
+        outputSerializedData.writeInt64(this.hash);
+        Vector.serialize(outputSerializedData, this.statuses);
     }
 }

@@ -1,20 +1,12 @@
 package defpackage;
+public final class g8f {
+    public final boolean a;
+    public final String b;
+    public final l8f c;
+    public final short d;
+    public final byte[] e;
 
-import android.view.View;
-import java.io.Serializable;
-public final class g8f implements sbf, tbf {
-    public final i8f a;
-
-    @Override
-    public final Boolean f(v6f v6fVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.k0(v6fVar, view));
-    }
-
-    @Override
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.j0((v6f) obj, (View) obj2);
+    public g8f(boolean r5, java.lang.String r6, int r7, byte[] r8, int r9, int r10, byte[] r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g8f.<init>(boolean, java.lang.String, int, byte[], int, int, byte[]):void");
     }
 }

@@ -1,18 +1,19 @@
 package defpackage;
-public final class xja extends xy2 {
-    public Object a;
-    public final yja b;
-    public int c;
 
-    public xja(yja yjaVar, xy2 xy2Var) {
-        super(xy2Var);
-        this.b = yjaVar;
+import android.view.ViewGroup;
+public final class xja extends mq {
+    public final byte c;
+    public final Object d;
+    public final ViewGroup e;
+
+    public xja(ViewGroup viewGroup, Object obj, byte b) {
+        this.c = b;
+        this.e = viewGroup;
+        this.d = obj;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.c |= Integer.MIN_VALUE;
-        return this.b.a(this);
+    public final int i(int r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xja.i(int):int");
     }
 }

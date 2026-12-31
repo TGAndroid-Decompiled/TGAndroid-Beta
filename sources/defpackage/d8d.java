@@ -3,51 +3,31 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public class d8d extends c8d {
-    int flags;
-    public byte[] future_auth_token;
-    public int otherwise_relogin_days;
-    public boolean setup_password_required;
-    public int tmp_sessions;
-    public k2d user;
+public final class d8d extends a2d {
+    public boolean display_close_button;
+    private int flags;
+    public boolean open_external_browser;
 
     @Override
     public final String getName() {
-        return "auth.authorization";
+        return "updateWebBrowserSettings";
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.setup_password_required = TLObject.hasFlag(readInt32, 2);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.otherwise_relogin_days = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.tmp_sessions = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.future_auth_token = inputSerializedData.readByteArray(z);
-        }
-        this.user = k2d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.open_external_browser = TLObject.hasFlag(readInt32, 1);
+        this.display_close_button = TLObject.hasFlag(this.flags, 2);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(782418132);
-        int flag = TLObject.setFlag(this.flags, 2, this.setup_password_required);
+        outputSerializedData.writeInt32(-1013306658);
+        int flag = TLObject.setFlag(this.flags, 1, this.open_external_browser);
         this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt32(this.otherwise_relogin_days);
-        }
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.tmp_sessions);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeByteArray(this.future_auth_token);
-        }
-        this.user.serializeToStream(outputSerializedData);
+        int flag2 = TLObject.setFlag(flag, 2, this.display_close_button);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
     }
 }

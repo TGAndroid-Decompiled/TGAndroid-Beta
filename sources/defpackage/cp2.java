@@ -1,31 +1,50 @@
 package defpackage;
+public final class cp2 extends ad3 {
+    public final dp2 F;
 
-import android.content.res.Resources;
-import android.graphics.drawable.AdaptiveIconDrawable;
-import android.os.Build;
-import android.os.SystemClock;
-import android.util.Log;
-import java.util.concurrent.atomic.AtomicInteger;
-public abstract class cp2 {
-    public static final AtomicInteger a = new AtomicInteger((int) SystemClock.elapsedRealtime());
-
-    public static defpackage.gj2 a(com.google.firebase.messaging.FirebaseMessagingService r18, defpackage.d17 r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cp2.a(com.google.firebase.messaging.FirebaseMessagingService, d17):gj2");
+    public cp2(dp2 dp2Var) {
+        this.F = dp2Var;
     }
 
-    public static boolean b(Resources resources, int i) {
-        if (Build.VERSION.SDK_INT != 26) {
-            return true;
-        }
-        try {
-            if (!(resources.getDrawable(i, null) instanceof AdaptiveIconDrawable)) {
-                return true;
-            }
-            Log.e("FirebaseMessaging", "Adaptive icons cannot be used in notifications. Ignoring icon id: " + i);
-            return false;
-        } catch (Resources.NotFoundException unused) {
-            Log.e("FirebaseMessaging", "Couldn't find resource " + i + ", treating it as an invalid icon");
-            return false;
-        }
+    @Override
+    public final void M() {
+        dp2 dp2Var = this.F;
+        fp2 fp2Var = dp2Var.f;
+        int i = fp2.O1;
+        fp2Var.b.invalidate();
+        dp2Var.c.invalidate();
+    }
+
+    @Override
+    public final void O() {
+        dp2 dp2Var = this.F;
+        fp2 fp2Var = dp2Var.f;
+        int i = fp2.O1;
+        fp2Var.b.invalidate();
+        dp2Var.c.invalidate();
+    }
+
+    @Override
+    public final void P(rc9 rc9Var) {
+        dp2 dp2Var = this.F;
+        fp2 fp2Var = dp2Var.f;
+        int i = fp2.O1;
+        fp2Var.b.invalidate();
+        dp2Var.c.invalidate();
+        dp2Var.d.invalidate();
+    }
+
+    @Override
+    public final void Q() {
+        dp2 dp2Var = this.F;
+        fp2 fp2Var = dp2Var.f;
+        int i = fp2.O1;
+        fp2Var.b.invalidate();
+        dp2Var.c.invalidate();
+    }
+
+    @Override
+    public final boolean t(rc9 rc9Var) {
+        return true;
     }
 }

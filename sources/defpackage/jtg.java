@@ -1,13 +1,17 @@
 package defpackage;
-public final class jtg {
-    public final izg a;
-    public final x84 b;
-    public final v9i c;
+public final class jtg implements lw7 {
+    public static final jtg a = new Object();
 
-    public jtg(izg izgVar, x84 x84Var) {
-        v9i c = gbi.c();
-        this.a = izgVar;
-        this.b = x84Var;
-        this.c = c;
+    static {
+        emg.o(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, new tkg(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

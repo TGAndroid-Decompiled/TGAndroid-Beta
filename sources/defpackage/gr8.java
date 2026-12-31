@@ -1,139 +1,167 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.net.Uri;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
+import android.content.Context;
 import android.view.View;
-import java.io.File;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
-public final class gr8 extends dr8 {
-    public final String b;
-    public final Uri c;
-    public final String d;
-    public final long e;
-    public final String f;
-    public final Drawable h;
-    public final StaticLayout n;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class gr8 extends sq8 {
+    public final ArrayList K2;
 
-    public gr8(String str) {
-        long j;
-        String str2;
-        this.b = str;
-        this.c = null;
-        File file = new File(str);
-        try {
-            j = file.length();
-        } catch (Throwable unused) {
-            j = 0;
-        }
-        this.e = j;
-        String name = file.getName();
-        this.d = name;
-        String[] split = name.split("\\.");
-        if (split.length > 1) {
-            str2 = split[split.length - 1];
+    public gr8(e eVar, int i, ArrayList arrayList, wue wueVar) {
+        super(eVar, i, null, null, null, wueVar);
+        ArrayList arrayList2 = new ArrayList();
+        this.K2 = arrayList2;
+        arrayList2.addAll(arrayList);
+        b1();
+        this.U0 = false;
+        this.w0 = false;
+        this.u0 = 0;
+        p8 p8Var = new p8(getContext(), this.K0);
+        p8Var.setOnClickListener(new bo8(this, (byte) 4));
+        p8Var.setCloseStyle(true);
+        this.b.addView(p8Var, g2i.d(-1, 64.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+        rb9 rb9Var = this.m1;
+        int i2 = this.v0;
+        rb9Var.setPadding(i2, 0, i2, pm.M(64.0f));
+        Context context = getContext();
+        int i3 = g34.h;
+        FrameLayout frameLayout = new FrameLayout(context);
+        frameLayout.setClipChildren(false);
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        frameLayout2.setClipChildren(false);
+        if (arrayList2.size() == 1) {
+            frameLayout.addView(frameLayout2, g2i.d(-1, 94.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
+            g34 g34Var = new g34(context, 47.0f);
+            g34Var.b = false;
+            s8d s8dVar = (s8d) arrayList2.get(0);
+            nd0 nd0Var = (nd0) g34Var.f;
+            nd0Var.p(s8dVar);
+            ((wf0) g34Var.c).g(s8dVar, nd0Var);
+            frameLayout2.addView(g34Var, 0, g2i.e(94, 94, 17));
         } else {
-            str2 = "?";
-        }
-        this.f = str2;
-        int p1 = nm.p1(name, false);
-        if (p1 != 0) {
-            this.h = a.b.getResources().getDrawable(p1);
-        } else {
-            this.h = null;
-        }
-        if (!TextUtils.isEmpty(str2)) {
-            TextPaint textPaint = new TextPaint(1);
-            y69.o(textPaint, nm.M(13.0f));
-            textPaint.setColor(yle.v0(null, yle.kj, false));
-            this.n = new StaticLayout(TextUtils.ellipsize(str2, textPaint, nm.M(34.0f), TextUtils.TruncateAt.END), textPaint, nm.M(34.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
-            return;
-        }
-        this.n = null;
-    }
-
-    public static fr8 d(View view, String str, String str2, TLRPC.Document document, dc7 dc7Var) {
-        fr8 fr8Var = new fr8();
-        fr8Var.a.setColor(yle.v0(null, yle.A6, false));
-        fr8Var.b.setColor(yle.v0(null, yle.s6, false));
-        fr8Var.d = true;
-        RadialProgress2 radialProgress2 = new RadialProgress2(view, null);
-        fr8Var.c = radialProgress2;
-        radialProgress2.setCircleRadius(nm.M(21.0f));
-        fr8Var.c.f(yle.Te, yle.Ue, yle.fd, yle.gd);
-        if (dc7.X3(document)) {
-            if (dc7.k3(document)) {
-                TLRPC.PhotoSize y = pg4.y(document.thumbs, nm.M(22.0f), true, null, false);
-                fr8Var.c.i(pg4.y(document.thumbs, nm.M(44.0f), true, y, true), y, document, dc7Var);
-            } else {
-                String u0 = dc7.u0(document, true);
-                boolean isEmpty = TextUtils.isEmpty(u0);
-                RadialProgress2 radialProgress22 = fr8Var.c;
-                if (!isEmpty) {
-                    radialProgress22.g(u0);
-                } else {
-                    radialProgress22.h(null, null, null);
+            frameLayout.addView(frameLayout2, g2i.d(-1, 83.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
+            int i4 = 0;
+            for (int i5 = 0; i5 < arrayList2.size(); i5++) {
+                s8d s8dVar2 = (s8d) arrayList2.get(i5);
+                g34 g34Var2 = new g34(context, 41.5f);
+                fr8 fr8Var = (fr8) g34Var2.d;
+                nd0 nd0Var2 = (nd0) g34Var2.f;
+                nd0Var2.p(s8dVar2);
+                ((wf0) g34Var2.c).g(s8dVar2, nd0Var2);
+                frameLayout2.addView(g34Var2, 0, g2i.e(83, 83, 17));
+                g34Var2.setTranslationX(pm.M(29.0f) * (-i5));
+                if (i5 == 0 && arrayList2.size() > 3) {
+                    fr8Var.setAlpha(1.0f);
+                    fr8Var.b = arrayList2.size() - 3;
+                }
+                i4++;
+                if (i5 == 2) {
+                    break;
                 }
             }
-            fr8Var.c.setIcon(0, false, false);
-        } else {
-            fr8Var.c.setIcon(5, false, false);
+            frameLayout.setTranslationX((i4 - 1) * pm.M(14.5f));
         }
-        if (str == null) {
-            str = "";
+        this.v2 = frameLayout;
+        D();
+    }
+
+    public static void c1(ArrayList arrayList) {
+        e R = LaunchActivity.R();
+        if (R == null) {
+            return;
         }
-        fr8Var.e = str;
-        fr8Var.f = str2;
-        fr8Var.m = -1;
-        fr8Var.g = null;
-        fr8Var.h = null;
-        fr8Var.invalidateSelf();
-        view.addOnAttachStateChangeListener(new er8(fr8Var));
-        return fr8Var;
+        gr8 gr8Var = new gr8(R, zhf.w0, arrayList, R.getResourceProvider());
+        gr8Var.D2 = true;
+        gr8Var.E2 = true;
+        gr8Var.show();
     }
 
     @Override
-    public final void c(Canvas canvas, int i, int i2) {
-        Drawable drawable = this.h;
-        if (drawable != null) {
-            drawable.setBounds(0, 0, i, i2);
-            drawable.draw(canvas);
-            canvas.save();
-            canvas.translate((i - nm.M(34.0f)) / 2.0f, nm.M(15.0f));
-            this.n.draw(canvas);
-            canvas.restore();
+    public final void U0(int i, View view) {
+        if (i == 0) {
+            view.setOutlineProvider(new jk((byte) 10));
+            view.setClipToOutline(true);
+            bwe.h(ave.U6, this.K0, view);
+            ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).topMargin = -pm.M(6.0f);
         }
     }
 
-    public gr8(Uri uri) {
-        this.b = null;
-        this.c = uri;
-        String w = MediaController.w(uri);
-        this.d = w;
-        String[] split = w.split("\\.");
-        String str = split.length > 1 ? split[split.length - 1] : "?";
-        this.f = str;
-        this.e = 0L;
-        int p1 = nm.p1(w, false);
-        if (p1 != 0) {
-            this.h = a.b.getResources().getDrawable(p1);
+    @Override
+    public final void V0(nve nveVar) {
+        int i;
+        float f;
+        float f2;
+        View view = this.v2;
+        ArrayList arrayList = this.K2;
+        if (arrayList.size() == 1) {
+            i = 94;
         } else {
-            this.h = null;
+            i = 83;
         }
-        if (!TextUtils.isEmpty(str)) {
-            TextPaint textPaint = new TextPaint(1);
-            y69.o(textPaint, nm.M(13.0f));
-            textPaint.setColor(yle.v0(null, yle.kj, false));
-            this.n = new StaticLayout(TextUtils.ellipsize(str, textPaint, nm.M(34.0f), TextUtils.TruncateAt.END), textPaint, nm.M(34.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
-            return;
+        int i2 = i;
+        if (arrayList.size() == 1) {
+            f = 28.0f;
+        } else {
+            f = 34.0f;
         }
-        this.n = null;
+        float f3 = f;
+        if (arrayList.size() == 1) {
+            f2 = 9.0f;
+        } else {
+            f2 = 14.0f;
+        }
+        nveVar.addView(view, g2i.k(0.0f, f3, 0.0f, f2, -1, i2));
+    }
+
+    @Override
+    public final void a1(boolean z) {
+        String a0;
+        this.I2[0].setTextSize(1, 20.0f);
+        this.J2.setPadding(pm.M(30.0f), 0, pm.M(30.0f), 0);
+        this.J2.setLineSpacing(pm.M(2.0f), 1.0f);
+        aa6 aa6Var = this.I2[0];
+        ArrayList arrayList = this.K2;
+        aa6Var.setText(rf6.J0(arrayList.size(), "GiftPremiumGiftsSent"));
+        ((ViewGroup.MarginLayoutParams) this.J2.getLayoutParams()).bottomMargin = pm.M(16.0f);
+        ((ViewGroup.MarginLayoutParams) this.J2.getLayoutParams()).topMargin = pm.M(4.0f);
+        int size = arrayList.size();
+        if (size != 1) {
+            if (size != 2) {
+                if (size != 3) {
+                    a0 = rf6.G(arrayList.size() - 3, "GiftPremiumUsersPurchasedMany", rf6.a0("GiftPremiumUsersThree", null, 2131749338, iif.k((s8d) arrayList.get(0), true), iif.k((s8d) arrayList.get(1), true), iif.k((s8d) arrayList.get(2), true)));
+                } else {
+                    a0 = rf6.a0("GiftPremiumUsersPurchasedManyZero", null, 2131749342, rf6.a0("GiftPremiumUsersThree", null, 2131749338, iif.k((s8d) arrayList.get(0), true), iif.k((s8d) arrayList.get(1), true), iif.k((s8d) arrayList.get(2), true)));
+                }
+            } else {
+                a0 = rf6.a0("GiftPremiumUsersPurchasedManyZero", null, 2131749342, rf6.a0("GiftPremiumUsersTwo", null, 2131749337, iif.k((s8d) arrayList.get(0), true), iif.k((s8d) arrayList.get(1), true)));
+            }
+        } else {
+            a0 = rf6.a0(null, null, 2131749342, rf6.a0(null, null, 2131749344, iif.k((s8d) arrayList.get(0), true)));
+        }
+        this.J2.setText(pm.X2(a0));
+        this.J2.append("\n");
+        this.J2.append("\n");
+        int size2 = arrayList.size();
+        aa6 aa6Var2 = this.J2;
+        if (size2 == 1) {
+            aa6Var2.append(pm.X2(rf6.a0("GiftPremiumGiftsSentStatusForUser", null, 2131749357, iif.k((s8d) arrayList.get(0), true))));
+        } else {
+            aa6Var2.append(pm.X2(rf6.M0(2131749358, "GiftPremiumGiftsSentStatus")));
+        }
+    }
+
+    @Override
+    public final void b1() {
+        this.Z1 = 1;
+        this.a2 = 0;
+        this.d2 = 1;
+        int size = this.R1.size();
+        int i = 1 + size;
+        this.e2 = i;
+        this.Z1 = size + 2;
+        this.h2 = i;
     }
 }

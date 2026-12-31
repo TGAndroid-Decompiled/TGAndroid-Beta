@@ -1,38 +1,32 @@
 package defpackage;
-public final class rj0 {
-    public static final byte[] e = new byte[1792];
-    public final CharSequence a;
-    public final int b;
-    public int c;
-    public char d;
 
-    static {
-        for (int i = 0; i < 1792; i++) {
-            e[i] = Character.getDirectionality(i);
-        }
+import java.util.Collections;
+public final class rj0 implements Runnable {
+    public final byte a;
+    public final wj0 b;
+
+    public rj0(wj0 wj0Var, byte b) {
+        this.a = b;
+        this.b = wj0Var;
     }
 
-    public rj0(CharSequence charSequence) {
-        this.a = charSequence;
-        this.b = charSequence.length();
-    }
-
-    public final byte a() {
-        CharSequence charSequence = this.a;
-        char charAt = charSequence.charAt(this.c - 1);
-        this.d = charAt;
-        boolean isLowSurrogate = Character.isLowSurrogate(charAt);
-        int i = this.c;
-        if (isLowSurrogate) {
-            int codePointBefore = Character.codePointBefore(charSequence, i);
-            this.c -= Character.charCount(codePointBefore);
-            return Character.getDirectionality(codePointBefore);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        wj0 wj0Var = this.b;
+        switch (b) {
+            case 0:
+                wj0Var.getClass();
+                try {
+                    wj0Var.o(Collections.singletonList(wj0.k), new sj0(wj0Var, (byte) 0));
+                    return;
+                } catch (Exception e) {
+                    qe4.g(e, true);
+                    return;
+                }
+            default:
+                wj0Var.q();
+                return;
         }
-        this.c = i - 1;
-        char c = this.d;
-        if (c < 1792) {
-            return e[c];
-        }
-        return Character.getDirectionality(c);
     }
 }

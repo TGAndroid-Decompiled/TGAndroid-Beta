@@ -2,32 +2,20 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class n4c extends TLObject {
-    public pcc data;
-    public long peer;
-    public double time;
-    public String type;
-
+public class n4c extends h4c {
     @Override
     public final String getName() {
-        return "inputAppEvent";
+        return "inputPeerChat";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.time = inputSerializedData.readDouble(z);
-        this.type = inputSerializedData.readString(z);
-        this.peer = inputSerializedData.readInt64(z);
-        this.data = pcc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.chat_id = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(488313413);
-        outputSerializedData.writeDouble(this.time);
-        outputSerializedData.writeString(this.type);
-        outputSerializedData.writeInt64(this.peer);
-        this.data.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(900291769);
+        outputSerializedData.writeInt64(this.chat_id);
     }
 }

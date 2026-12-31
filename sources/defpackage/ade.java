@@ -1,29 +1,32 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class ade extends TLMethod {
-    public ArrayList<Integer> id = new ArrayList<>();
-    public g8c peer;
+    public boolean good;
+    public int msg_id;
+    public h4c peer;
+    public long transcription_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserializeInt(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "stories.deleteStories";
+        return "messages.rateTranscribedAudio";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1369842849);
+        outputSerializedData.writeInt32(2132608815);
         this.peer.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.id);
+        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeInt64(this.transcription_id);
+        outputSerializedData.writeBool(this.good);
     }
 }

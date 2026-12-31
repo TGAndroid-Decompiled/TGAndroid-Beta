@@ -1,57 +1,25 @@
 package defpackage;
 
-import java.math.RoundingMode;
-public final class vxf implements b9a {
-    public final wn2 a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final long e;
+import java.util.Arrays;
+public final class vxf implements lp {
+    public final byte a;
 
-    public vxf(wn2 wn2Var, int i, long j, long j2) {
-        this.a = wn2Var;
-        this.b = i;
-        this.c = j;
-        long j3 = (j2 - j) / wn2Var.c;
-        this.d = j3;
-        this.e = i(j3);
+    public vxf(u10 u10Var) {
+        this.a = u10Var.a;
     }
 
-    @Override
-    public final boolean d() {
-        return true;
-    }
-
-    @Override
-    public final boolean e() {
+    public final boolean equals(Object obj) {
+        if ((obj instanceof vxf) && t5i.a(Integer.valueOf(this.a), Integer.valueOf(((vxf) obj).a)) && t5i.a(1, 1) && t5i.a(null, null)) {
+            Boolean bool = Boolean.TRUE;
+            if (t5i.a(bool, bool)) {
+                return true;
+            }
+            return false;
+        }
         return false;
     }
 
-    @Override
-    public final a9a f(long j) {
-        wn2 wn2Var = this.a;
-        long j2 = (wn2Var.b * j) / (this.b * 1000000);
-        long j3 = this.d - 1;
-        long k = lbf.k(j2, 0L, j3);
-        int i = wn2Var.c;
-        long j4 = this.c;
-        long i2 = i(k);
-        d9a d9aVar = new d9a(i2, (i * k) + j4);
-        if (i2 < j && k != j3) {
-            long j5 = k + 1;
-            return new a9a(d9aVar, new d9a(i(j5), (i * j5) + j4));
-        }
-        return new a9a(d9aVar, d9aVar);
-    }
-
-    @Override
-    public final long h() {
-        return this.e;
-    }
-
-    public final long i(long j) {
-        long j2 = this.a.b;
-        String str = lbf.a;
-        return lbf.g0(j * this.b, 1000000L, j2, RoundingMode.DOWN);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), 1, null, Boolean.TRUE});
     }
 }

@@ -1,99 +1,148 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.Html;
-import java.util.ArrayDeque;
-import org.xml.sax.Attributes;
-import org.xml.sax.ContentHandler;
-import org.xml.sax.Locator;
-import org.xml.sax.XMLReader;
-public final class cz2 implements Html.TagHandler, ContentHandler {
-    public ContentHandler a;
-    public Editable b;
-    public final ArrayDeque c = new ArrayDeque();
+import android.content.res.ColorStateList;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.InsetDrawable;
+import android.graphics.drawable.RippleDrawable;
+import android.os.ProfilingResult;
+import android.util.Log;
+import android.view.View;
+import j$.util.function.Consumer$CC;
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.CopyOption;
+import java.nio.file.Files;
+import java.nio.file.LinkOption;
+import java.nio.file.Path;
+import java.util.WeakHashMap;
+import java.util.function.Consumer;
+import org.telegram.messenger.FilesMigrationService;
+public final class cz2 implements Consumer {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public cz2(jbi jbiVar) {
+    public cz2(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    public static String a(String str, Attributes attributes) {
-        int length = attributes.getLength();
-        for (int i = 0; i < length; i++) {
-            if (str.equals(attributes.getLocalName(i))) {
-                return attributes.getValue(i);
-            }
+    @Override
+    public final void accept(Object obj) {
+        int i;
+        y39 y39Var;
+        float f;
+        float f2;
+        float[] fArr;
+        byte b = this.a;
+        int i2 = 0;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
+        switch (b) {
+            case 0:
+                ((fz2) obj3).g((String) obj2, (ProfilingResult) obj);
+                return;
+            case 1:
+                FilesMigrationService filesMigrationService = (FilesMigrationService) obj3;
+                Path path = (Path) obj;
+                boolean z = FilesMigrationService.c;
+                File file = new File((File) obj2, path.getFileName().toString());
+                if (Files.isDirectory(path, new LinkOption[0])) {
+                    filesMigrationService.c(path.toFile(), file);
+                    return;
+                }
+                try {
+                    Files.move(path, file.toPath(), new CopyOption[0]);
+                } catch (Exception e) {
+                    qe4.g(e, false);
+                    try {
+                        path.toFile().delete();
+                    } catch (Exception e2) {
+                        qe4.g(e2, true);
+                    }
+                }
+                filesMigrationService.b++;
+                if (System.currentTimeMillis() > 20 || filesMigrationService.b >= filesMigrationService.a - 1) {
+                    pm.h3(new w03(filesMigrationService, filesMigrationService.b, (byte) 9));
+                    return;
+                }
+                return;
+            case 2:
+                t49 t49Var = (t49) obj3;
+                y39 y39Var2 = (y39) obj2;
+                Canvas canvas = (Canvas) obj;
+                n04 n04Var = t49Var.y;
+                RectF rectF = n04Var.Q;
+                WeakHashMap weakHashMap = n04Var.R;
+                Paint paint = n04Var.c;
+                long currentTimeMillis = System.currentTimeMillis() - n04.j0;
+                while (i2 < y39Var2.getChildCount()) {
+                    View childAt = y39Var2.getChildAt(i2);
+                    if ((childAt instanceof x39) && childAt.getVisibility() == 0) {
+                        if (!weakHashMap.containsKey(childAt)) {
+                            weakHashMap.put(childAt, Boolean.TRUE);
+                            GradientDrawable gradientDrawable = new GradientDrawable();
+                            gradientDrawable.setColor(-1);
+                            gradientDrawable.setCornerRadius(pm.M(10.0f));
+                            f2 = 2.5f;
+                            f = 10.0f;
+                            childAt.setBackground(new RippleDrawable(ColorStateList.valueOf(788529151), null, new InsetDrawable((Drawable) gradientDrawable, (int) pm.O(2.5f))));
+                        } else {
+                            f = 10.0f;
+                            f2 = 2.5f;
+                        }
+                        String key = ((x39) childAt).getKey();
+                        if (key != null && (fArr = (float[]) n04Var.n.get(key)) != null) {
+                            float b2 = n04.b(currentTimeMillis, fArr);
+                            if (b2 > 0.004f) {
+                                float translationX = childAt.getTranslationX() + childAt.getLeft();
+                                float translationY = childAt.getTranslationY() + childAt.getTop();
+                                i = i2;
+                                float O = (int) pm.O(f2);
+                                y39Var = y39Var2;
+                                rectF.set(translationX + O, translationY + O, (translationX + childAt.getWidth()) - O, (translationY + childAt.getHeight()) - O);
+                                if (!childAt.isPressed()) {
+                                    paint.setColor(788529151);
+                                    paint.setAlpha((int) (46.0f * b2));
+                                    canvas.drawRoundRect(rectF, pm.M(f), pm.M(f), paint);
+                                }
+                                i2 = i + 1;
+                                y39Var2 = y39Var;
+                            }
+                        }
+                    }
+                    i = i2;
+                    y39Var = y39Var2;
+                    i2 = i + 1;
+                    y39Var2 = y39Var;
+                }
+                if (!t49Var.d.M.isEmpty()) {
+                    t49Var.y.invalidate();
+                    return;
+                }
+                return;
+            default:
+                String str = (String) obj2;
+                n03 n03Var = ((xda) obj3).b;
+                ha0 ha0Var = new ha0(new ia0(((Integer) obj).intValue()));
+                try {
+                    n03.g.getClass();
+                    n03.g(n03Var.b.b(str, "profiling-manager-info"), l03.a.m(ha0Var));
+                    return;
+                } catch (IOException e3) {
+                    Log.w("FirebaseCrashlytics", "Could not persist Profiling Manager info " + str, e3);
+                    return;
+                }
         }
-        return null;
     }
 
-    @Override
-    public final void characters(char[] cArr, int i, int i2) {
-        this.a.characters(cArr, i, i2);
-    }
-
-    @Override
-    public final void endDocument() {
-        this.a.endDocument();
-    }
-
-    @Override
-    public final void endElement(String str, String str2, String str3) {
-        if (!((Boolean) this.c.removeLast()).booleanValue()) {
-            this.a.endElement(str, str2, str3);
-        }
-        jbi.H1(false, str2, this.b, null);
-    }
-
-    @Override
-    public final void endPrefixMapping(String str) {
-        this.a.endPrefixMapping(str);
-    }
-
-    @Override
-    public final void handleTag(boolean z, String str, Editable editable, XMLReader xMLReader) {
-        if (this.a == null) {
-            this.b = editable;
-            this.a = xMLReader.getContentHandler();
-            xMLReader.setContentHandler(this);
-            this.c.addLast(Boolean.FALSE);
-        }
-    }
-
-    @Override
-    public final void ignorableWhitespace(char[] cArr, int i, int i2) {
-        this.a.ignorableWhitespace(cArr, i, i2);
-    }
-
-    @Override
-    public final void processingInstruction(String str, String str2) {
-        this.a.processingInstruction(str, str2);
-    }
-
-    @Override
-    public final void setDocumentLocator(Locator locator) {
-        this.a.setDocumentLocator(locator);
-    }
-
-    @Override
-    public final void skippedEntity(String str) {
-        this.a.skippedEntity(str);
-    }
-
-    @Override
-    public final void startDocument() {
-        this.a.startDocument();
-    }
-
-    @Override
-    public final void startElement(String str, String str2, String str3, Attributes attributes) {
-        boolean H1 = jbi.H1(true, str2, this.b, attributes);
-        this.c.addLast(Boolean.valueOf(H1));
-        if (!H1) {
-            this.a.startElement(str, str2, str3, attributes);
-        }
-    }
-
-    @Override
-    public final void startPrefixMapping(String str, String str2) {
-        this.a.startPrefixMapping(str, str2);
+    public final Consumer andThen(Consumer consumer) {
+        byte b = this.a;
+        return Consumer$CC.$default$andThen(this, consumer);
     }
 }

@@ -1,67 +1,64 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Build;
-import android.view.Surface;
-public final class wef {
-    public final Context a;
-    public boolean b;
-    public tef c;
-    public boolean d;
-    public Surface e;
-    public float f;
-    public float g;
-    public float h = 1.0f;
-    public int i = 0;
-    public long j;
-    public long k;
-    public long l;
-    public long m;
-    public long n;
-    public long o;
-    public long p;
-    public long q;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Typeface;
+import android.text.style.ReplacementSpan;
+public final class wef extends ReplacementSpan {
+    public final vz3 b;
+    public final Paint.FontMetricsInt a = new Paint.FontMetricsInt();
+    public float c = 1.0f;
 
-    public wef(Context context) {
-        this.a = context;
+    public wef(vz3 vz3Var) {
+        e7i.a(vz3Var, "metadata cannot be null");
+        this.b = vz3Var;
     }
 
-    public final void a() {
-        Surface surface;
-        if (Build.VERSION.SDK_INT >= 30 && (surface = this.e) != null && this.i != Integer.MIN_VALUE && this.g != 0.0f && surface.isValid()) {
-            this.g = 0.0f;
-            tta.x(this.e, 0.0f);
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        mz3.a().getClass();
+        vz3 vz3Var = this.b;
+        sca scaVar = vz3Var.b;
+        Typeface typeface = paint.getTypeface();
+        paint.setTypeface((Typeface) scaVar.e);
+        int i6 = vz3Var.a << 1;
+        canvas.drawText((char[]) scaVar.c, i6, 2, f, i4, paint);
+        paint.setTypeface(typeface);
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        short s;
+        Paint.FontMetricsInt fontMetricsInt2 = this.a;
+        paint.getFontMetricsInt(fontMetricsInt2);
+        float abs = Math.abs(fontMetricsInt2.descent - fontMetricsInt2.ascent) * 1.0f;
+        vz3 vz3Var = this.b;
+        lj7 b = vz3Var.b();
+        int a = b.a(14);
+        short s2 = 0;
+        if (a != 0) {
+            s = b.b.getShort(a + b.a);
+        } else {
+            s = 0;
         }
-    }
-
-    public final void b() {
-        this.o = -1L;
-        this.l = -1L;
-        this.n = -9223372036854775807L;
-        this.j = 0L;
-        this.k = 0L;
-    }
-
-    public final void c(boolean z) {
-        Surface surface;
-        float f;
-        if (Build.VERSION.SDK_INT >= 30 && (surface = this.e) != null && this.i != Integer.MIN_VALUE && surface.isValid()) {
-            if (this.d) {
-                float f2 = this.f;
-                if (f2 != -1.0f) {
-                    f = f2 * this.h;
-                    if (!z || this.g != f) {
-                        this.g = f;
-                        tta.x(this.e, f);
-                    }
-                    return;
-                }
-            }
-            f = 0.0f;
-            if (!z) {
-            }
-            this.g = f;
-            tta.x(this.e, f);
+        this.c = abs / s;
+        lj7 b2 = vz3Var.b();
+        int a2 = b2.a(14);
+        if (a2 != 0) {
+            b2.b.getShort(a2 + b2.a);
         }
+        lj7 b3 = vz3Var.b();
+        int a3 = b3.a(12);
+        if (a3 != 0) {
+            s2 = b3.b.getShort(a3 + b3.a);
+        }
+        short s3 = (short) (s2 * this.c);
+        if (fontMetricsInt != null) {
+            fontMetricsInt.ascent = fontMetricsInt2.ascent;
+            fontMetricsInt.descent = fontMetricsInt2.descent;
+            fontMetricsInt.top = fontMetricsInt2.top;
+            fontMetricsInt.bottom = fontMetricsInt2.bottom;
+        }
+        return s3;
     }
 }

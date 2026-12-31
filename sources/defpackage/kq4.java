@@ -1,26 +1,16 @@
 package defpackage;
+public final class kq4 implements hq4 {
+    public final aq4 a;
+    public final aq4 b;
+    public final int c;
+    public final int d;
+    public final String e;
 
-import java.util.ArrayList;
-public final class kq4 implements fw3 {
-    public final ArrayList a;
-    public final k53 b;
-
-    public kq4(k53 k53Var, ArrayList arrayList) {
-        this.b = k53Var;
-        this.a = arrayList;
-    }
-
-    @Override
-    public final void a(sza szaVar, boolean z, float f, float f2) {
-        ArrayList arrayList = szaVar.k;
-        int indexOf = arrayList.indexOf(this);
-        if (indexOf >= 0) {
-            arrayList.set(indexOf, null);
-        }
-        ArrayList arrayList2 = this.a;
-        arrayList2.add(szaVar);
-        if (arrayList2.size() == 2) {
-            this.b.b();
-        }
+    public kq4(aq4 aq4Var, aq4 aq4Var2, int i, int i2, String str) {
+        this.a = aq4Var;
+        this.b = aq4Var2;
+        this.d = i;
+        this.c = i2;
+        this.e = str;
     }
 }

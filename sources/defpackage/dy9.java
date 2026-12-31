@@ -1,24 +1,23 @@
 package defpackage;
 
-import android.opengl.GLES20;
-public class dy9 extends qe0 {
-    public final int d;
+import org.telegram.tgnet.TLObject;
+public final class dy9 {
+    public final String a;
+    public final byte b;
+    public final TLObject c;
 
-    public dy9(String str, byte b) {
-        super("uniform mat4 uTextureMatrix;\nattribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvarying vec2 vScreenTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = (uTextureMatrix * vec4(aTextureCoord.xy, 0.0, 1.0)).xy;\n    vScreenTextureCoord = aPosition.xy * 0.5 + 0.5;\n}\n", str);
-        switch (b) {
-            case 1:
-                super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", str);
-                this.d = GLES20.glGetUniformLocation(this.a, "texOffset");
-                return;
-            default:
-                this.d = GLES20.glGetUniformLocation(this.a, "uTextureMatrix");
-                return;
-        }
+    public dy9(String str, TLObject tLObject, byte b) {
+        this.b = b;
+        this.c = tLObject;
+        this.a = str;
     }
 
-    public dy9() {
-        super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", hy9.M);
-        this.d = GLES20.glGetUniformLocation(this.a, "texOffset");
+    public final String a() {
+        switch (this.b) {
+            case 0:
+                return rf6.M0(2131742955, null);
+            default:
+                return rf6.M0(2131754814, null);
+        }
     }
 }

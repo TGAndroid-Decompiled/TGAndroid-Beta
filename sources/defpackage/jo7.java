@@ -1,34 +1,124 @@
 package defpackage;
-public enum jo7 {
-    TERMINATOR(new int[]{0, 0, 0}, 0),
-    NUMERIC(new int[]{10, 12, 14}, 1),
-    ALPHANUMERIC(new int[]{9, 11, 13}, 2),
-    STRUCTURED_APPEND(new int[]{0, 0, 0}, 3),
-    BYTE(new int[]{8, 16, 16}, 4),
-    ECI(new int[]{0, 0, 0}, 7),
-    KANJI(new int[]{8, 10, 12}, 8),
-    FNC1_FIRST_POSITION(new int[]{0, 0, 0}, 5),
-    FNC1_SECOND_POSITION(new int[]{0, 0, 0}, 9),
-    HANZI(new int[]{8, 10, 12}, 13);
-    
-    public final int[] a;
-    public final byte b;
 
-    jo7(int[] iArr, int i) {
-        this.a = iArr;
-        this.b = i;
+import android.os.Build;
+public abstract class jo7 {
+    public static volatile boolean a = false;
+    public static final StringBuilder b = new StringBuilder();
+    public static final int[] c = {2002, 2000, 1920, 1601, 1600, 1001, 1000, 960, 800, 800, 480, 400, 400, 2048};
+
+    public static String a() {
+        String str = "mips";
+        String str2 = "armeabi";
+        try {
+            String str3 = Build.CPU_ABI;
+            if (str3.equalsIgnoreCase("x86_64")) {
+                str = "x86_64";
+            } else if (str3.equalsIgnoreCase("arm64-v8a")) {
+                str = "arm64-v8a";
+            } else if (str3.equalsIgnoreCase("armeabi-v7a")) {
+                str = "armeabi-v7a";
+            } else {
+                if (!str3.equalsIgnoreCase("armeabi")) {
+                    if (str3.equalsIgnoreCase("x86")) {
+                        str = "x86";
+                    } else if (!str3.equalsIgnoreCase("mips")) {
+                        if (n21.a) {
+                            qe4.d("Unsupported arch: ".concat(str3));
+                        }
+                    }
+                }
+                str = "armeabi";
+            }
+            str2 = str;
+        } catch (Exception e) {
+            qe4.g(e, true);
+        }
+        String property = System.getProperty("os.arch");
+        if (property != null && property.contains("686")) {
+            return "x86";
+        }
+        return str2;
     }
 
-    public final int a(fdf fdfVar) {
-        char c;
-        byte b = fdfVar.a;
-        if (b <= 9) {
-            c = 0;
-        } else if (b <= 26) {
-            c = 1;
-        } else {
-            c = 2;
+    public static void b(int i, h48 h48Var) {
+        h48Var.K(7);
+        byte[] bArr = h48Var.a;
+        bArr[0] = -84;
+        bArr[1] = 64;
+        bArr[2] = -1;
+        bArr[3] = -1;
+        bArr[4] = (byte) ((i >> 16) & 255);
+        bArr[5] = (byte) ((i >> 8) & 255);
+        bArr[6] = (byte) (i & 255);
+    }
+
+    public static synchronized void c(android.content.Context r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jo7.c(android.content.Context):void");
+    }
+
+    public static boolean d(android.content.Context r6, java.io.File r7, java.io.File r8, java.lang.String r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jo7.d(android.content.Context, java.io.File, java.io.File, java.lang.String):boolean");
+    }
+
+    public static defpackage.l4 e(defpackage.af1 r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jo7.e(af1):l4");
+    }
+
+    public static void f(af1 af1Var, k4 k4Var) {
+        int f = af1Var.f(5);
+        af1Var.n(2);
+        if (af1Var.e()) {
+            af1Var.n(5);
         }
-        return this.a[c];
+        if (f >= 7 && f <= 10) {
+            af1Var.m();
+        }
+        if (af1Var.e()) {
+            int f2 = af1Var.f(3);
+            if (k4Var.b == -1 && f >= 0 && f <= 15 && (f2 == 0 || f2 == 1)) {
+                k4Var.b = f;
+            }
+            if (af1Var.e()) {
+                h(af1Var);
+            }
+        }
+    }
+
+    public static void g(af1 af1Var, k4 k4Var) {
+        af1Var.n(2);
+        boolean e = af1Var.e();
+        int f = af1Var.f(8);
+        for (int i = 0; i < f; i++) {
+            af1Var.n(2);
+            if (af1Var.e()) {
+                af1Var.n(5);
+            }
+            if (e) {
+                af1Var.n(24);
+            } else {
+                if (af1Var.e()) {
+                    if (!af1Var.e()) {
+                        af1Var.n(4);
+                    }
+                    k4Var.c = af1Var.f(6) + 1;
+                }
+                af1Var.n(4);
+            }
+        }
+        if (af1Var.e()) {
+            af1Var.n(3);
+            if (af1Var.e()) {
+                h(af1Var);
+            }
+        }
+    }
+
+    public static void h(af1 af1Var) {
+        int f = af1Var.f(6);
+        if (f >= 2 && f <= 42) {
+            af1Var.n(f << 3);
+            return;
+        }
+        throw k48.d(String.format("Invalid language tag bytes number: %d. Must be between 2 and 42.", Integer.valueOf(f)));
     }
 }

@@ -1,54 +1,8 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.text.Layout;
-public final class kv9 implements ike {
-    public final Layout a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final ikc e;
+import java.util.ArrayList;
+public interface kv9 {
+    void onRejoinRequested();
 
-    public kv9(Layout layout, int i, int i2, int i3, ikc ikcVar) {
-        this.a = layout;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = ikcVar;
-    }
-
-    @Override
-    public final Layout a() {
-        return this.a;
-    }
-
-    @Override
-    public final Rect c() {
-        return null;
-    }
-
-    @Override
-    public final CharSequence getPrefix() {
-        return null;
-    }
-
-    @Override
-    public final int getRow() {
-        return this.d;
-    }
-
-    @Override
-    public final CharSequence getText() {
-        return dhe.h(this.e);
-    }
-
-    @Override
-    public final int getX() {
-        return this.b;
-    }
-
-    @Override
-    public final int getY() {
-        return this.c;
-    }
+    void onStreamChannels(ArrayList arrayList);
 }

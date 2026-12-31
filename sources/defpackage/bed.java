@@ -1,53 +1,33 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class bed extends ydd {
+public final class bed extends TLObject {
     private int flags;
-    public ArrayList<TLRPC.ForumTopic> topics;
+    public boolean sensitive_can_change;
+    public boolean sensitive_enabled;
 
     @Override
     public final String getName() {
-        return "messages.dialogsSlice";
+        return "account.contentSettings";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.count = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.topics = Vector.deserialize(inputSerializedData, new u9d((byte) 23), z);
-        }
-        this.dialogs = Vector.deserialize(inputSerializedData, new u9d((byte) 24), z);
-        this.messages = Vector.deserialize(inputSerializedData, new nfe((byte) 22), z);
-        this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
-        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.sensitive_enabled = TLObject.hasFlag(readInt32, 1);
+        this.sensitive_can_change = TLObject.hasFlag(this.flags, 2);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-780898236);
-        int i = this.flags;
-        if (this.topics != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
+        outputSerializedData.writeInt32(1474462241);
+        int flag = TLObject.setFlag(this.flags, 1, this.sensitive_enabled);
         this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt32(this.count);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            Vector.serialize(outputSerializedData, this.topics);
-        }
-        Vector.serialize(outputSerializedData, this.dialogs);
-        Vector.serialize(outputSerializedData, this.messages);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+        int flag2 = TLObject.setFlag(flag, 2, this.sensitive_can_change);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
     }
 }

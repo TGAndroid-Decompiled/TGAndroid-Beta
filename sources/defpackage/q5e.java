@@ -1,50 +1,26 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class q5e extends TLMethod {
-    public int button_id;
-    public int flags;
-    public int msg_id;
-    public g8c peer;
-    public ArrayList<g8c> requested_peers = new ArrayList<>();
-    public String webapp_req_id;
+    public boolean enabled;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "messages.sendBotRequestedPeer";
+        return "contacts.toggleTopPeers";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(1818030759);
-        int i = this.flags;
-        if (this.webapp_req_id != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 2, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.msg_id);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.webapp_req_id);
-        }
-        outputSerializedData.writeInt32(this.button_id);
-        Vector.serialize(outputSerializedData, this.requested_peers);
+        outputSerializedData.writeInt32(-2062238246);
+        outputSerializedData.writeBool(this.enabled);
     }
 }

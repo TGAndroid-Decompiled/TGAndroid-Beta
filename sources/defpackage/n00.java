@@ -1,94 +1,109 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
-import android.text.InputFilter;
-import android.view.MotionEvent;
+import android.graphics.Canvas;
 import android.view.View;
 import android.widget.LinearLayout;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class n00 extends z9b {
-    public final t00 q0;
+public final class n00 extends LinearLayout implements ss7 {
+    public final wf0 a;
+    public final xo b;
+    public final xo c;
+    public final xo d;
+    public final fn2[] e;
+    public boolean f;
 
-    public n00(t00 t00Var, Context context, ule uleVar) {
-        super(context, uleVar);
-        this.q0 = t00Var;
+    public n00(Context context, wue wueVar) {
+        super(context);
+        this.e = new fn2[1];
+        setOrientation(0);
+        xo xoVar = new xo(context, false, false, false);
+        this.c = xoVar;
+        int i = ave.A6;
+        bwe.U(xoVar, i, wueVar);
+        xoVar.setTextSize(pm.M(15.0f));
+        xoVar.setPadding(pm.M(12.0f), 0, pm.M(12.0f), 0);
+        xoVar.setEllipsizeByGradient(true);
+        xo xoVar2 = new xo(context, false, false, false);
+        this.d = xoVar2;
+        bwe.U(xoVar2, ave.s6, wueVar);
+        xoVar2.setTextSize(pm.M(15.0f));
+        wf0 wf0Var = new wf0(context);
+        this.a = wf0Var;
+        xo xoVar3 = new xo(context, false, false, false);
+        this.b = xoVar3;
+        xoVar3.setTextSize(pm.M(15.0f));
+        xoVar3.setPadding(pm.M(20.0f), 0, 0, 0);
+        bwe.U(xoVar3, i, wueVar);
+        xoVar3.setTypeface(pm.o());
+        xoVar3.setGravity(17);
+        addView(xoVar3, g2i.p(66, -2, 0.0f, 16));
+        addView(wf0Var, g2i.p(32, 32, 0.0f, 16));
+        addView(xoVar, g2i.p(0, -2, 1.0f, 16));
+        addView(xoVar2, g2i.q(-2, -2, 0.0f, 16, 0, 0, 20, 0));
+    }
+
+    public final void a(int i, boolean z, boolean z2) {
+        xo xoVar = this.b;
+        if (z && i <= 3) {
+            if (i == 1) {
+                xoVar.c(wx3.p("🥇", xoVar.getPaint().getFontMetricsInt(), 20, null), z2, true);
+                return;
+            } else if (i == 2) {
+                xoVar.c(wx3.p("🥈", xoVar.getPaint().getFontMetricsInt(), 20, null), z2, true);
+                return;
+            } else if (i == 3) {
+                xoVar.c(wx3.p("🥉", xoVar.getPaint().getFontMetricsInt(), 20, null), z2, true);
+                return;
+            } else {
+                return;
+            }
+        }
+        if (i >= 10000) {
+            xoVar.setTextSize(pm.M(12.0f));
+        } else if (i >= 1000) {
+            xoVar.setTextSize(pm.M(14.0f));
+        } else {
+            xoVar.setTextSize(pm.M(15.0f));
+        }
+        xoVar.c(Integer.toString(i), z2, true);
+    }
+
+    public final void b(s8d s8dVar) {
+        nd0 nd0Var = new nd0((wue) null);
+        nd0Var.p(s8dVar);
+        wf0 wf0Var = this.a;
+        wf0Var.g(s8dVar, nd0Var);
+        wf0Var.setRoundRadius(pm.M(16.0f));
+        this.c.setText(iif.r(s8dVar));
     }
 
     @Override
-    public final boolean d(float f) {
-        if (getProgress() <= 0.99d && f <= getMeasuredWidth() * 0.9f) {
-            return false;
-        }
-        t00 t00Var = this.q0;
-        Context context = t00Var.getContext();
-        Activity X = nm.X(context);
-        e R = LaunchActivity.R();
-        if (X != null) {
-            X.getCurrentFocus();
-        }
-        View[] viewArr = new View[1];
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, t00Var.K0, context);
-        String M0 = fj6.M0(2131750223, null);
-        ze zeVar = alertDialog$Builder.a;
-        zeVar.V = M0;
-        zeVar.X = fj6.a0(null, null, 2131750222, Integer.valueOf(t00Var.f2.d.gifts_per_round));
-        p00 p00Var = new p00(context, t00Var.K0, h50.e(context, 2131232791));
-        p00Var.setTextSize(1, 18.0f);
-        ane.X(p00Var, yle.d5, t00Var.K0);
-        ane.l(p00Var, 34, yle.Gi, t00Var.K0);
-        p00Var.setHintText(fj6.M0(2131750221, null));
-        p00Var.setFocusable(true);
-        p00Var.setInputType(2);
-        p00Var.setFilters(new InputFilter[]{new InputFilter.LengthFilter(9)});
-        ane.F(p00Var, yle.e6, yle.f6, yle.j7, t00Var.K0);
-        p00Var.setImeOptions(268435462);
-        p00Var.setBackgroundDrawable(null);
-        p00Var.o1 = nm.M(24.0f);
-        p00Var.setPadding(nm.M(24.0f), nm.M(6.0f), 0, nm.M(6.0f));
-        p00Var.addTextChangedListener(new q00(t00Var, viewArr, (byte) 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.addView(p00Var, euh.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
-        alertDialog$Builder.b();
-        alertDialog$Builder.n(linearLayout);
-        zeVar.a = nm.M(300.0f);
-        alertDialog$Builder.j(fj6.M0(2131750225, null), new n(t00Var, p00Var, (byte) 15));
-        alertDialog$Builder.g(fj6.M0(2131752532, null), new jz((byte) 1));
-        ze[] zeVarArr = {zeVar};
-        if (R != null) {
-            nm.Z2(X, R.getClassGuid());
-        }
-        zeVarArr[0].setOnDismissListener(new ug(p00Var, R, X, (byte) 2));
-        zeVarArr[0].setOnShowListener(new ci(p00Var, (byte) 1));
-        zeVarArr[0].show();
-        View d = zeVarArr[0].d(-1);
-        viewArr[0] = d;
-        d.setAlpha(0.6f);
-        zeVarArr[0].n0 = false;
-        p00Var.setSelection(p00Var.getText().length());
-        return true;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        this.b.invalidate();
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() > getMeasuredHeight() - nm.M(48.0f)) {
-            return false;
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.f) {
+            canvas.drawLine(pm.M(112.0f), getMeasuredHeight() - 1, getMeasuredWidth() - pm.M(16.0f), getMeasuredHeight(), ave.h0);
         }
-        super.dispatchTouchEvent(motionEvent);
-        return true;
     }
 
     @Override
-    public final void e(int i) {
-        this.q0.W0(i);
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ws7.e().b(this, ws7.r4);
     }
 
     @Override
-    public final void setValue(int i) {
-        super.setValue(i);
-        this.q0.W0(i);
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ws7.e().n(this, ws7.r4);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(52.0f), 1073741824));
     }
 }

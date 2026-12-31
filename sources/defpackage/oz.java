@@ -1,40 +1,33 @@
 package defpackage;
 
-import android.os.Build;
-public final class oz extends j4g {
-    public final byte M;
-    public final Object N;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.ResultReceiver;
+import java.lang.ref.WeakReference;
+public final class oz extends ResultReceiver {
+    public final WeakReference a;
+    public final int b;
 
-    public oz(Object obj, Runnable runnable, byte b) {
-        super(runnable);
-        this.M = b;
-        this.N = obj;
+    public oz(tz tzVar, int i) {
+        super(new Handler(Looper.getMainLooper()));
+        this.a = new WeakReference(tzVar);
+        this.b = i;
     }
 
     @Override
-    public final b4g b(b4g b4gVar) {
-        r3g n3gVar;
-        byte b = this.M;
-        Object obj = this.N;
-        switch (b) {
-            case 0:
-                if (b4gVar != null && !((xz) obj).i(b4gVar)) {
-                    int i = Build.VERSION.SDK_INT;
-                    if (i >= 34) {
-                        n3gVar = new q3g(b4gVar);
-                    } else if (i >= 30) {
-                        n3gVar = new p3g(b4gVar);
-                    } else if (i >= 29) {
-                        n3gVar = new o3g(b4gVar);
-                    } else {
-                        n3gVar = new n3g(b4gVar);
-                    }
-                    n3gVar.c(8, ex5.e);
-                    return n3gVar.b();
+    public final void onReceiveResult(int i, Bundle bundle) {
+        tz tzVar = (tz) this.a.get();
+        if (tzVar != null && !tzVar.Q) {
+            if (this.b == tzVar.f0 && tzVar.e0 >= 0) {
+                if (i == 0) {
+                    tzVar.t();
+                } else if ((i == 3 || i == 1) && !tzVar.g0) {
+                    jz jzVar = tzVar.h0;
+                    pm.r(jzVar);
+                    pm.i3(jzVar, 2500L);
                 }
-                return b4gVar;
-            default:
-                return ((yv1) obj).a7(b4gVar);
+            }
         }
     }
 }

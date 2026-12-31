@@ -2,26 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class e7d extends TLObject {
-    public int expires;
-    public String nonce;
+public final class e7d extends a2d {
+    public String job_id;
 
     @Override
     public final String getName() {
-        return "account.simBindNonce";
+        return "updateSmsJob";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.nonce = inputSerializedData.readString(z);
-        this.expires = inputSerializedData.readInt32(z);
+        this.job_id = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-531519848);
-        outputSerializedData.writeString(this.nonce);
-        outputSerializedData.writeInt32(this.expires);
+        outputSerializedData.writeInt32(-245208620);
+        outputSerializedData.writeString(this.job_id);
     }
 }

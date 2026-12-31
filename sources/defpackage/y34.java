@@ -1,26 +1,31 @@
 package defpackage;
+public final class y34 implements ps5 {
+    public final boolean a;
 
-import android.content.Context;
-public final class y34 extends yb6 {
-    public final int r;
-
-    public y34(Context context, int i) {
-        super(context);
-        this.r = i;
+    public y34(boolean z) {
+        this.a = z;
     }
 
     @Override
-    public final int i(int i, int i2, int i3, int i4, int i5) {
-        return super.i(i, i2, i3, i4, i5) + this.r;
+    public final cs7 b() {
+        return null;
     }
 
     @Override
-    public final int m(int i) {
-        return super.m(i) << 4;
+    public final boolean isActive() {
+        return this.a;
     }
 
-    @Override
-    public final int p() {
-        return -1;
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder("Empty{");
+        if (this.a) {
+            str = "Active";
+        } else {
+            str = "New";
+        }
+        sb.append(str);
+        sb.append('}');
+        return sb.toString();
     }
 }

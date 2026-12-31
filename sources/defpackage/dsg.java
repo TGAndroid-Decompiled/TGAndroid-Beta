@@ -1,126 +1,60 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.nio.charset.Charset;
-import java.util.AbstractList;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
-public final class dsg extends ggg implements osg, RandomAccess {
-    public final ArrayList b;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class dsg extends e4 implements Parcelable {
+    public static final Parcelable.Creator<dsg> CREATOR = new bng((byte) 25);
+    public final String a;
+    public final String b;
+    public final String c;
 
-    static {
-        new dsg(10).a = false;
+    public dsg(String str, String str2, String str3) {
+        z6i.h(str);
+        this.a = str;
+        z6i.h(str2);
+        this.b = str2;
+        z6i.h(str3);
+        this.c = str3;
     }
 
-    public dsg(int i) {
-        this(new ArrayList(i));
-    }
-
-    @Override
-    public final void add(int i, Object obj) {
-        c();
-        this.b.add(i, (String) obj);
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override
-    public final boolean addAll(int i, Collection collection) {
-        c();
-        if (collection instanceof osg) {
-            collection = ((osg) collection).d();
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        boolean addAll = this.b.addAll(i, collection);
-        ((AbstractList) this).modCount++;
-        return addAll;
-    }
-
-    @Override
-    public final void clear() {
-        c();
-        this.b.clear();
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override
-    public final List d() {
-        return DesugarCollections.unmodifiableList(this.b);
-    }
-
-    @Override
-    public final java.lang.Object get(int r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dsg.get(int):java.lang.Object");
-    }
-
-    @Override
-    public final mqg i(int i) {
-        ArrayList arrayList = this.b;
-        if (i >= arrayList.size()) {
-            ArrayList arrayList2 = new ArrayList(i);
-            arrayList2.addAll(arrayList);
-            return new dsg(arrayList2);
+        if (!(obj instanceof dsg)) {
+            return false;
         }
-        s98.d();
-        return null;
+        dsg dsgVar = (dsg) obj;
+        if (this.a.equals(dsgVar.a) && t5i.a(dsgVar.b, this.b) && t5i.a(dsgVar.c, this.c)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        String str = this.a;
+        int i = 0;
+        for (char c : str.toCharArray()) {
+            i += c;
+        }
+        String trim = str.trim();
+        int length = trim.length();
+        if (length > 25) {
+            trim = trim.substring(0, 10) + "..." + trim.substring(length - 10, length) + "::" + i;
+        }
+        return c50.k(loa.o("Channel{token=", trim, ", nodeId=", this.b, ", path="), this.c, "}");
     }
 
     @Override
-    public final osg j() {
-        if (this.a) {
-            return new c5h(this);
-        }
-        return this;
-    }
-
-    @Override
-    public final Object remove(int i) {
-        c();
-        Object remove = this.b.remove(i);
-        ((AbstractList) this).modCount++;
-        if (remove instanceof String) {
-            return (String) remove;
-        }
-        if (remove instanceof cjg) {
-            cjg cjgVar = (cjg) remove;
-            Charset charset = epg.a;
-            if (cjgVar.size() == 0) {
-                return "";
-            }
-            return new String(cjgVar.b, cjgVar.c(), cjgVar.size(), charset);
-        }
-        return new String((byte[]) remove, epg.a);
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        c();
-        Object obj2 = this.b.set(i, (String) obj);
-        if (obj2 instanceof String) {
-            return (String) obj2;
-        }
-        if (obj2 instanceof cjg) {
-            cjg cjgVar = (cjg) obj2;
-            Charset charset = epg.a;
-            if (cjgVar.size() == 0) {
-                return "";
-            }
-            return new String(cjgVar.b, cjgVar.c(), cjgVar.size(), charset);
-        }
-        return new String((byte[]) obj2, epg.a);
-    }
-
-    @Override
-    public final int size() {
-        return this.b.size();
-    }
-
-    public dsg(ArrayList arrayList) {
-        this.b = arrayList;
-    }
-
-    @Override
-    public final boolean addAll(Collection collection) {
-        return addAll(this.b.size(), collection);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.l(parcel, 2, this.a);
+        o8i.l(parcel, 3, this.b);
+        o8i.l(parcel, 4, this.c);
+        o8i.s(parcel, r);
     }
 }

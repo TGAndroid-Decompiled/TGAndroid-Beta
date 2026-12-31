@@ -1,5 +1,10 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_iv;
-public final class dy extends TL_iv.pageBlockEmbedPost {
+import java.util.ArrayList;
+public final class dy extends wjc {
+    public final ArrayList a = new ArrayList();
+    public int b;
+    public int c;
+    public int d;
+    public int e;
 }

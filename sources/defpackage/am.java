@@ -1,68 +1,44 @@
 package defpackage;
 
-import android.content.Context;
 import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.messenger.a;
-public final class am extends ClickableSpan {
+import android.text.style.CharacterStyle;
+public final class am extends CharacterStyle {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+    public int b;
 
-    public am(ze[] zeVarArr, Context context, String str) {
+    public am() {
         this.a = (byte) 2;
-        this.b = zeVarArr;
-        this.d = context;
-        this.c = str;
-    }
-
-    @Override
-    public final void onClick(View view) {
-        switch (this.a) {
-            case 0:
-                wj0 wj0Var = (wj0) this.b;
-                if (wj0Var != null) {
-                    wj0Var.run();
-                }
-                f21.u(a.b, (String) this.c);
-                return;
-            case 1:
-                ((mp5) this.b).a((my) this.c, (mje) this.d);
-                return;
-            default:
-                ze zeVar = ((ze[]) this.b)[0];
-                if (zeVar != null) {
-                    zeVar.dismiss();
-                }
-                f21.u((Context) this.d, "https://t.me/" + ((String) this.c));
-                return;
-        }
+        this.b = 0;
     }
 
     @Override
     public final void updateDrawState(TextPaint textPaint) {
         switch (this.a) {
             case 0:
-                textPaint.setColor(yle.u0(yle.Rc, (ule) this.d));
                 textPaint.setUnderlineText(false);
+                textPaint.setTypeface(pm.o());
+                textPaint.setColor(this.b);
                 return;
             case 1:
-            default:
-                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                textPaint.setColor(this.b);
                 return;
             case 2:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
+                textPaint.setAlpha((int) ((this.b / 255.0f) * textPaint.getAlpha()));
+                return;
+            default:
+                textPaint.setColor(ave.q1(textPaint.getAlpha() / 255.0f, this.b));
                 return;
         }
     }
 
-    public am(Object obj, Object obj2, Object obj3, byte b) {
+    public am(int i, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+        this.b = i;
+    }
+
+    public am(byte b, int i, boolean z) {
+        this.a = b;
+        this.b = i;
     }
 }

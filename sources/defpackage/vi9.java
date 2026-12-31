@@ -1,36 +1,25 @@
 package defpackage;
+public final class vi9 extends bz5 {
+    public final cz5 e;
 
-import android.util.SparseArray;
-public final class vi9 implements Runnable {
-    public final byte a;
-    public final wi9 b;
-
-    public vi9(wi9 wi9Var, byte b) {
-        this.a = b;
-        this.b = wi9Var;
+    public vi9(cz5 cz5Var) {
+        this.e = cz5Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        wi9 wi9Var = this.b;
-        switch (b) {
-            case 0:
-                SparseArray sparseArray = wi9Var.n;
-                int size = sparseArray.size();
-                for (int i = 0; i < size; i++) {
-                    ((zi9) sparseArray.valueAt(i)).getClass();
-                    zi9.a(null, null);
-                }
-                sparseArray.clear();
-                return;
-            default:
-                cj9 cj9Var = wi9Var.r;
-                if (cj9Var.H == wi9Var) {
-                    cj9Var.p();
-                    return;
-                }
-                return;
+    public final boolean k() {
+        return false;
+    }
+
+    @Override
+    public final void l(Throwable th) {
+        Object v = j().v();
+        boolean z = v instanceof fq2;
+        cz5 cz5Var = this.e;
+        if (z) {
+            cz5Var.resumeWith(x7i.a(((fq2) v).a));
+        } else {
+            cz5Var.resumeWith(hog.a(v));
         }
     }
 }

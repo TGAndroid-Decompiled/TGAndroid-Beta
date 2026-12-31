@@ -1,14 +1,14 @@
 package defpackage;
 
 import org.telegram.tgnet.OutputSerializedData;
-public final class wqc extends lqc {
+public final class wqc extends qqc {
     @Override
     public final String getName() {
-        return "sendMessageRecordVideoAction";
+        return "reactionEmpty";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1584933265);
+        outputSerializedData.writeInt32(2046153753);
     }
 }

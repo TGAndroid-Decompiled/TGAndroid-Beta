@@ -1,3 +1,3 @@
 package defpackage;
-public final class qx2 extends l93 {
+public interface qx2 extends sx2 {
 }

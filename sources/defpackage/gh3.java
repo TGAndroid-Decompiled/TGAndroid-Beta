@@ -1,299 +1,162 @@
 package defpackage;
-public abstract class gh3 {
-    public static final int[] a = {16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15};
-    public static final int[] b = {1, 2, 3, 6};
-    public static final int[] c = {48000, 44100, 32000};
-    public static final int[] d = {24000, 22050, 16000};
-    public static final int[] e = {2, 1, 2, 3, 3, 4, 4, 5};
-    public static final int[] f = {32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 384, 448, 512, 576, 640};
-    public static final int[] g = {69, 87, 104, 121, 139, 174, 208, 243, 278, 348, 417, 487, 557, 696, 835, 975, 1114, 1253, 1393};
 
-    public static int a(int i, int i2) {
-        int i3 = i2 / 2;
-        if (i >= 0 && i < 3 && i2 >= 0 && i3 < 19) {
-            int i4 = c[i];
-            if (i4 == 44100) {
-                return ((i2 % 2) + g[i3]) << 1;
-            }
-            int i5 = f[i3];
-            if (i4 == 32000) {
-                return i5 * 6;
-            }
-            return i5 << 2;
-        }
-        return -1;
+import android.graphics.Typeface;
+import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+import j$.util.Comparator$CC;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+public final class gh3 {
+    public final hh3 a;
+    public int b;
+    public int c;
+    public boolean d;
+    public boolean e;
+    public HashMap f;
+    public CharSequence g;
+
+    public gh3(hh3 hh3Var) {
+        this.a = hh3Var;
     }
 
-    public static void b(ne neVar, int[] iArr, int[] iArr2, ur urVar) {
-        int i;
-        int Q;
-        int Q2;
-        int i2 = 0;
-        while (i2 < iArr2.length) {
-            int q = urVar.q(neVar, iArr);
-            if (q >= 0 && q <= 15) {
-                iArr2[i2] = q;
-            } else {
-                switch (q) {
-                    case 16:
-                        i = iArr2[i2 - 1];
-                        Q = neVar.Q(iArr, 2) + 3;
-                        break;
-                    case 17:
-                        Q2 = neVar.Q(iArr, 3) + 3;
-                        Q = Q2;
-                        i = 0;
-                        break;
-                    case 18:
-                        Q2 = neVar.Q(iArr, 7) + 11;
-                        Q = Q2;
-                        i = 0;
-                        break;
-                    default:
-                        throw new Exception(String.format("[%s] Bad code length '%d' at the bit index '%d'.", gh3.class.getSimpleName(), Integer.valueOf(q), iArr));
-                }
-                for (int i3 = 0; i3 < Q; i3++) {
-                    iArr2[i2 + i3] = i;
-                }
-                i2 += Q - 1;
-            }
-            i2++;
-        }
-    }
-
-    public static int c(ne neVar, int[] iArr, ur urVar) {
-        int i;
-        int q = urVar.q(neVar, iArr);
-        int i2 = 2;
-        int i3 = 5;
-        switch (q) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-                return q + 1;
-            case 4:
-                i2 = 1;
-                break;
-            case 5:
-                i2 = 1;
-                i3 = 7;
-                break;
-            case 6:
-                i3 = 9;
-                break;
-            case 7:
-                i3 = 13;
-                break;
-            case 8:
-                i3 = 17;
-                i2 = 3;
-                break;
-            case 9:
-                i3 = 25;
-                i2 = 3;
-                break;
-            case 10:
-                i3 = 33;
-                i2 = 4;
-                break;
-            case 11:
-                i3 = 49;
-                i2 = 4;
-                break;
-            case 12:
-                i = 65;
-                i2 = 5;
-                i3 = i;
-                break;
-            case 13:
-                i = 97;
-                i2 = 5;
-                i3 = i;
-                break;
-            case 14:
-                i3 = 129;
-                i2 = 6;
-                break;
-            case 15:
-                i3 = 193;
-                i2 = 6;
-                break;
-            case 16:
-                i3 = 257;
-                i2 = 7;
-                break;
-            case 17:
-                i3 = 385;
-                i2 = 7;
-                break;
-            case 18:
-                i3 = 513;
-                i2 = 8;
-                break;
-            case 19:
-                i3 = 769;
-                i2 = 8;
-                break;
-            case 20:
-                i3 = 1025;
-                i2 = 9;
-                break;
-            case 21:
-                i3 = 1537;
-                i2 = 9;
-                break;
-            case 22:
-                i3 = 2049;
-                i2 = 10;
-                break;
-            case 23:
-                i3 = 3073;
-                i2 = 10;
-                break;
-            case 24:
-                i3 = 4097;
-                i2 = 11;
-                break;
-            case 25:
-                i3 = 6145;
-                i2 = 11;
-                break;
-            case 26:
-                i3 = 8193;
-                i2 = 12;
-                break;
-            case 27:
-                i3 = 12289;
-                i2 = 12;
-                break;
-            case 28:
-                i3 = 16385;
-                i2 = 13;
-                break;
-            case 29:
-                i3 = 24577;
-                i2 = 13;
-                break;
-            default:
-                throw new Exception(String.format("[%s] Bad distance code '%d' at the bit index '%d'.", gh3.class.getSimpleName(), Integer.valueOf(q), Integer.valueOf(iArr[0])));
-        }
-        return neVar.Q(iArr, i2) + i3;
-    }
-
-    public static void d(ne neVar, int[] iArr, ur[] urVarArr) {
-        int Q = neVar.Q(iArr, 5) + 257;
-        int Q2 = neVar.Q(iArr, 5) + 1;
-        int Q3 = neVar.Q(iArr, 4) + 4;
-        int[] iArr2 = new int[19];
-        for (int i = 0; i < Q3; i++) {
-            iArr2[a[i]] = (byte) neVar.Q(iArr, 3);
-        }
-        ur urVar = new ur(iArr2);
-        int[] iArr3 = new int[Q];
-        b(neVar, iArr, iArr3, urVar);
-        ur urVar2 = new ur(iArr3);
-        int[] iArr4 = new int[Q2];
-        b(neVar, iArr, iArr4, urVar);
-        ur urVar3 = new ur(iArr4);
-        urVarArr[0] = urVar2;
-        urVarArr[1] = urVar3;
-    }
-
-    public static int e(ne neVar, int[] iArr, int i) {
+    public final void a(int i, z77 z77Var, iqb iqbVar) {
         int i2;
-        int i3 = 1;
-        switch (i) {
-            case 257:
-            case 258:
-            case 259:
-            case 260:
-            case 261:
-            case 262:
-            case 263:
-            case 264:
-                return i - 254;
-            case 265:
-                i2 = 11;
-                break;
-            case 266:
-                i2 = 13;
-                break;
-            case 267:
-                i2 = 15;
-                break;
-            case 268:
-                i2 = 17;
-                break;
-            case 269:
-                i2 = 19;
-                i3 = 2;
-                break;
-            case 270:
-                i2 = 23;
-                i3 = 2;
-                break;
-            case 271:
-                i2 = 27;
-                i3 = 2;
-                break;
-            case 272:
-                i2 = 31;
-                i3 = 2;
-                break;
-            case 273:
-                i2 = 35;
-                i3 = 3;
-                break;
-            case 274:
-                i2 = 43;
-                i3 = 3;
-                break;
-            case 275:
-                i2 = 51;
-                i3 = 3;
-                break;
-            case 276:
-                i2 = 59;
-                i3 = 3;
-                break;
-            case 277:
-                i2 = 67;
-                i3 = 4;
-                break;
-            case 278:
-                i2 = 83;
-                i3 = 4;
-                break;
-            case 279:
-                i2 = 99;
-                i3 = 4;
-                break;
-            case 280:
-                i2 = 115;
-                i3 = 4;
-                break;
-            case 281:
-                i2 = 131;
-                i3 = 5;
-                break;
-            case 282:
-                i2 = 163;
-                i3 = 5;
-                break;
-            case 283:
-                i2 = 195;
-                i3 = 5;
-                break;
-            case 284:
-                i2 = 227;
-                i3 = 5;
-                break;
-            case 285:
-                return 258;
-            default:
-                throw new Exception(String.format("[%s] Bad literal/length code '%d' at the bit index '%d'.", gh3.class.getSimpleName(), Integer.valueOf(i), Integer.valueOf(iArr[0])));
+        int i3;
+        int i4;
+        ArrayList arrayList;
+        long j;
+        boolean z;
+        int i5;
+        boolean z2;
+        if (z77Var != null && iqbVar != null) {
+            i2 = z77Var.j1();
+        } else {
+            i2 = 0;
         }
-        return neVar.Q(iArr, i3) + i2;
+        if (this.b != i2 || this.e) {
+            this.f = null;
+            this.c = 0;
+            this.d = false;
+            this.e = false;
+            this.b = i2;
+            TextPaint textPaint = ave.C0[0];
+            if (iqbVar != null) {
+                ArrayList m = gg7.w1(i).m4.m(iqbVar.id);
+                if (m != null && !m.isEmpty()) {
+                    ArrayList arrayList2 = new ArrayList(m);
+                    Collections.sort(arrayList2, Comparator$CC.comparingInt(new vn((byte) 4)));
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+                    if (z77Var != null && !gd2.p0(iqbVar)) {
+                        j = z77.j2(i, z77Var.k, true, false);
+                        i4 = 1;
+                        arrayList = arrayList2;
+                        fyb g = gg7.w1(i).m4.g(iqbVar.id, j);
+                        if (g != null) {
+                            CharSequence j2 = xq4.j(g, textPaint, null);
+                            spannableStringBuilder.append(j2);
+                            if (g.unread_count > 0) {
+                                i5 = j2.length();
+                            } else {
+                                i5 = 0;
+                            }
+                            this.c = j2.length();
+                            if (z77Var.c4()) {
+                                this.d = false;
+                                z2 = false;
+                            } else {
+                                if (g.unread_count > 0) {
+                                    z2 = true;
+                                } else {
+                                    z2 = false;
+                                }
+                                this.d = z2;
+                            }
+                        } else {
+                            this.d = false;
+                            z2 = false;
+                            i5 = 0;
+                        }
+                        if (z2) {
+                            spannableStringBuilder.append((CharSequence) " ");
+                            spannableStringBuilder.setSpan(new fh3(pm.M(3.0f)), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                    } else {
+                        i4 = 1;
+                        arrayList = arrayList2;
+                        j = 0;
+                        z = false;
+                        i5 = 0;
+                    }
+                    if (gd2.p0(iqbVar)) {
+                        this.f = new HashMap();
+                        int i6 = 0;
+                        while (i6 < Math.min(4, arrayList.size())) {
+                            if (spannableStringBuilder.length() != 0) {
+                                spannableStringBuilder.append((CharSequence) "  ");
+                            }
+                            ArrayList arrayList3 = arrayList;
+                            long n = nth.n(((fyb) arrayList3.get(i6)).from_id);
+                            ae0 ae0Var = new ae0(i, this.a);
+                            ae0Var.h = false;
+                            ae0Var.c(n);
+                            this.f.put(Long.valueOf(n), ae0Var);
+                            SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(nth.k(zhf.w0, n));
+                            valueOf.insert(0, (CharSequence) "  ");
+                            valueOf.setSpan(ae0Var, 0, i4, 33);
+                            spannableStringBuilder.append((CharSequence) valueOf);
+                            i6++;
+                            arrayList = arrayList3;
+                            i4 = 1;
+                        }
+                    } else {
+                        ArrayList arrayList4 = arrayList;
+                        boolean z3 = true;
+                        for (int i7 = 0; i7 < Math.min(4, arrayList4.size()); i7++) {
+                            TextPaint textPaint2 = textPaint;
+                            if (((fyb) arrayList4.get(i7)).id == j) {
+                                textPaint = textPaint2;
+                            } else {
+                                if (spannableStringBuilder.length() != 0) {
+                                    if (z3 && z) {
+                                        spannableStringBuilder.append((CharSequence) " ");
+                                    } else {
+                                        spannableStringBuilder.append((CharSequence) ", ");
+                                    }
+                                }
+                                textPaint = textPaint2;
+                                spannableStringBuilder.append(xq4.j((fyb) arrayList4.get(i7), textPaint, null));
+                                z3 = false;
+                            }
+                        }
+                    }
+                    if (i5 > 0) {
+                        Typeface o = pm.o();
+                        int i8 = ave.R8;
+                        ?? metricAffectingSpan = new MetricAffectingSpan();
+                        metricAffectingSpan.a = o;
+                        metricAffectingSpan.c = i8;
+                        metricAffectingSpan.b = ave.v0(null, i8, false);
+                        spannableStringBuilder.setSpan(metricAffectingSpan, 0, Math.min(spannableStringBuilder.length(), i5 + 2), 0);
+                    }
+                    this.g = spannableStringBuilder;
+                } else if (!gg7.w1(i).m4.f(iqbVar.id)) {
+                    gg7.w1(i).m4.o(0, iqbVar.id, true);
+                    this.g = rf6.M0(2131748415, null);
+                    this.e = true;
+                } else {
+                    if (gd2.p0(iqbVar)) {
+                        i3 = 2131747726;
+                    } else {
+                        i3 = 2131747673;
+                    }
+                    this.g = rf6.M0(i3, null);
+                }
+            }
+        }
     }
 }

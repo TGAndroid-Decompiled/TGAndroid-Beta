@@ -1,107 +1,66 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import java.util.ArrayList;
-public final class o59 extends ijf {
-    public boolean a;
-    public final gqa b;
+import java.io.InputStream;
+import java.io.RandomAccessFile;
+public final class o59 extends InputStream {
+    public int a;
+    public int b;
+    public final q59 c;
 
-    public o59(gqa gqaVar) {
-        this.b = gqaVar;
+    public o59(q59 q59Var, n59 n59Var) {
+        this.c = q59Var;
+        this.a = q59Var.e(n59Var.b + 4);
+        this.b = n59Var.c;
     }
 
     @Override
-    public final void a(ArrayList arrayList) {
-        gqa gqaVar = this.b;
-        pjf pjfVar = gqaVar.b;
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            Integer num = (Integer) obj;
-            int intValue = num.intValue();
-            if (intValue != -1 && intValue != -2 && intValue != 0) {
-                arrayList2.add(num);
+    public final int read(byte[] bArr, int i, int i2) {
+        if (bArr != null) {
+            if ((i | i2) >= 0 && i2 <= bArr.length - i) {
+                int i3 = this.b;
+                if (i3 > 0) {
+                    if (i2 > i3) {
+                        i2 = i3;
+                    }
+                    int i4 = this.a;
+                    q59 q59Var = this.c;
+                    int e = q59Var.e(i4);
+                    int i5 = e + i2;
+                    int i6 = q59Var.b;
+                    RandomAccessFile randomAccessFile = q59Var.a;
+                    if (i5 <= i6) {
+                        randomAccessFile.seek(e);
+                        randomAccessFile.readFully(bArr, i, i2);
+                    } else {
+                        int i7 = i6 - e;
+                        randomAccessFile.seek(e);
+                        randomAccessFile.readFully(bArr, i, i7);
+                        randomAccessFile.seek(16L);
+                        randomAccessFile.readFully(bArr, i + i7, i2 - i7);
+                    }
+                    this.a = q59Var.e(this.a + i2);
+                    this.b -= i2;
+                    return i2;
+                }
+                return -1;
             }
+            throw new ArrayIndexOutOfBoundsException();
         }
-        int f = f(pjfVar.getCurrentPosition());
-        gqaVar.c.e(arrayList2);
-        if (f >= 0) {
-            int i2 = i(f);
-            pjfVar.g(0.0f, i2, i2);
-        }
+        scg.i("buffer");
+        return 0;
     }
 
     @Override
-    public final boolean c(int i) {
-        if (i == 0) {
-            return false;
-        }
-        if (this.a && i == e() - 1) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final View d(int i) {
-        if (i == -1) {
-            return null;
-        }
-        return new View(this.b.getContext());
-    }
-
-    @Override
-    public final int e() {
-        return this.b.c.h.size() + 1 + (this.a ? 1 : 0);
-    }
-
-    @Override
-    public final int f(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        if (this.a && i == e() - 1) {
+    public final int read() {
+        q59 q59Var = this.c;
+        RandomAccessFile randomAccessFile = q59Var.a;
+        if (this.b == 0) {
             return -1;
         }
-        return ((qfb) this.b.c.h.get(i - 1)).a;
-    }
-
-    @Override
-    public final CharSequence g(int i) {
-        if (i == 0) {
-            return fj6.M0(2131744206, null);
-        }
-        if (this.a && i == e() - 1) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("+ ");
-            spannableStringBuilder.append((CharSequence) fj6.M0(2131744227, null));
-            to2 to2Var = new to2(2131232591, 0);
-            to2Var.K = 0.8f;
-            spannableStringBuilder.setSpan(to2Var, 0, 1, 33);
-            return spannableStringBuilder;
-        }
-        return ((qfb) this.b.c.h.get(i - 1)).b;
-    }
-
-    @Override
-    public final int h(int i) {
-        if (this.a && i == e() - 1) {
-            return -1;
-        }
-        return i;
-    }
-
-    public final int i(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        int c = this.b.c.c(i);
-        if (c == -1) {
-            return -1;
-        }
-        return c + 1;
+        randomAccessFile.seek(this.a);
+        int read = randomAccessFile.read();
+        this.a = q59Var.e(this.a + 1);
+        this.b--;
+        return read;
     }
 }

@@ -1,34 +1,45 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-public final class u9a implements re, gg9 {
-    public final qba a;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+public final class u9a implements RequestDelegate {
+    public final byte a;
+    public final hba b;
+    public final v2c c;
+    public final waa d;
 
-    public u9a(qba qbaVar) {
-        this.a = qbaVar;
+    public u9a(hba hbaVar, v2c v2cVar, waa waaVar, byte b) {
+        this.a = b;
+        this.b = hbaVar;
+        this.c = v2cVar;
+        this.d = waaVar;
     }
 
     @Override
-    public final void c() {
-        this.a.k();
-    }
-
-    @Override
-    public final void u(ze zeVar, int i) {
-        qba qbaVar = this.a;
-        int i2 = qbaVar.c0;
-        ConnectionsManager.getInstance(i2).sendRequest(new TLMethod<>(), null);
-        zz6 e0 = zz6.e0(i2);
-        ArrayList[] arrayListArr = e0.I0;
-        ArrayList arrayList = arrayListArr[0];
-        if (arrayList != null) {
-            arrayList.clear();
+    public final void run(final TLObject tLObject, jxb jxbVar) {
+        switch (this.a) {
+            case 0:
+                final hba hbaVar = this.b;
+                final v2c v2cVar = this.c;
+                final waa waaVar = this.d;
+                pm.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        throw new UnsupportedOperationException("Method not decompiled: defpackage.haa.run():void");
+                    }
+                });
+                return;
+            default:
+                final hba hbaVar2 = this.b;
+                final v2c v2cVar2 = this.c;
+                final waa waaVar2 = this.d;
+                pm.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        throw new UnsupportedOperationException("Method not decompiled: defpackage.haa.run():void");
+                    }
+                });
+                return;
         }
-        e0.H0[0] = 0;
-        e0.getMessagesStorage().a.b(new mz6(e0, (byte) 8));
-        ArrayList arrayList2 = arrayListArr[0];
-        qbaVar.A(false, true, true);
     }
 }

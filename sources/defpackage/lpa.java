@@ -1,30 +1,21 @@
 package defpackage;
-public final class lpa implements Runnable {
-    public final byte a;
-    public final lra b;
-    public final int c;
+public final class lpa extends y0f {
+    public final short c;
+    public final short d;
 
-    public lpa(lra lraVar, int i, byte b) {
-        this.a = b;
-        this.b = lraVar;
-        this.c = i;
+    public lpa(y0f y0fVar, int i, int i2) {
+        super(y0fVar);
+        this.c = (short) i;
+        this.d = (short) i2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        lra lraVar = this.b;
-        switch (b) {
-            case 0:
-                lraVar.h.scrollBy(0, i);
-                return;
-            case 1:
-                lraVar.h.scrollBy(0, i);
-                return;
-            default:
-                lraVar.h.scrollBy(0, i);
-                return;
-        }
+    public final void a(hl0 hl0Var, byte[] bArr) {
+        hl0Var.b(this.c, this.d);
+    }
+
+    public final String toString() {
+        short s = this.d;
+        return "<" + Integer.toBinaryString((this.c & ((1 << s) - 1)) | (1 << s) | (1 << s)).substring(1) + '>';
     }
 }

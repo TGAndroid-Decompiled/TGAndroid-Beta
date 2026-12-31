@@ -7,37 +7,35 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 public final class zee extends TLMethod {
-    private int flags;
-    public boolean force;
-    public ArrayList<sbc> id = new ArrayList<>();
-    public ArrayList<String> addresses = new ArrayList<>();
+    public boolean add_to_recent;
+    public boolean big;
+    public int flags;
+    public int msg_id;
+    public h4c peer;
+    public ArrayList<qqc> reaction;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-1836156075 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.addresses = new ArrayList<>();
-            tLObject2.users = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (gmd) TLObject.TLdeserialize("wallet.userAddresses", tLObject, inputSerializedData, i, z);
+        return g8d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "wallet.getUserAddresses";
+        return "messages.sendReaction";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1383456733);
-        int flag = TLObject.setFlag(this.flags, 1, this.force);
+        outputSerializedData.writeInt32(-754091820);
+        int flag = TLObject.setFlag(this.flags, 2, this.big);
         this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        Vector.serialize(outputSerializedData, this.id);
-        Vector.serializeString(outputSerializedData, this.addresses);
+        int flag2 = TLObject.setFlag(flag, 4, this.add_to_recent);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            Vector.serialize(outputSerializedData, this.reaction);
+        }
     }
 }

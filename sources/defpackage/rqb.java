@@ -1,222 +1,89 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import org.xml.sax.Attributes;
-import org.xml.sax.helpers.DefaultHandler;
-public final class rqb extends DefaultHandler {
-    public final HashMap H;
-    public boolean I;
-    public boolean J;
-    public StringBuilder K;
-    public boolean L;
-    public int M;
-    public ArrayList N;
-    public Canvas a;
-    public Bitmap b;
-    public final tqb c;
-    public final int d;
-    public final int e;
-    public float f;
-    public final Paint h;
-    public final RectF n;
-    public final RectF r;
-    public final Integer s;
-    public final float w;
-    public final int x;
-    public boolean y;
-
-    public rqb(int i, int i2, Integer num, boolean z, float f, int i3) {
-        this.f = 1.0f;
-        this.h = new Paint(1);
-        this.n = new RectF();
-        this.r = new RectF();
-        this.w = 1.0f;
-        this.y = false;
-        this.H = new HashMap();
-        this.L = false;
-        this.M = 0;
-        this.w = f;
-        this.d = i;
-        this.e = i2;
-        this.s = num;
-        this.x = i3;
-        if (z) {
-            this.c = new tqb();
-        }
-    }
-
-    public final void a(defpackage.ul9 r2, java.lang.Integer r3, boolean r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rqb.a(ul9, java.lang.Integer, boolean):void");
-    }
-
-    public final boolean b(ul9 ul9Var) {
-        if (!"none".equals(ul9Var.f("display"))) {
-            String f = ul9Var.f("fill");
-            if (f != null && f.startsWith("url(#")) {
-                f.substring(5, f.length() - 1);
-                return false;
-            }
-            Integer g = ul9Var.g("fill");
-            Paint paint = this.h;
-            if (g != null) {
-                a(ul9Var, g, true);
-                paint.setStyle(Paint.Style.FILL);
-                return true;
-            } else if (ul9Var.f("fill") == null && ul9Var.f("stroke") == null) {
-                paint.setStyle(Paint.Style.FILL);
-                Integer num = this.s;
-                if (num != null) {
-                    paint.setColor(num.intValue());
-                    return true;
-                }
-                paint.setColor(-16777216);
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final boolean c(defpackage.ul9 r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rqb.c(ul9):boolean");
-    }
-
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class rqb extends mqb {
     @Override
-    public final void characters(char[] cArr, int i, int i2) {
-        StringBuilder sb = this.K;
-        if (sb != null) {
-            sb.append(cArr, i, i2);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z) & (-2013265921);
+        this.flags = readInt32;
+        this.can_view_participants = TLObject.hasFlag(readInt32, 8);
+        this.can_set_username = TLObject.hasFlag(this.flags, 64);
+        this.can_set_stickers = TLObject.hasFlag(this.flags, 128);
+        this.hidden_prehistory = TLObject.hasFlag(this.flags, 1024);
+        this.can_set_location = TLObject.hasFlag(this.flags, 65536);
+        this.has_scheduled = TLObject.hasFlag(this.flags, 524288);
+        this.can_view_stats = TLObject.hasFlag(this.flags, 1048576);
+        this.blocked = TLObject.hasFlag(this.flags, 4194304);
+        this.id = inputSerializedData.readInt32(z);
+        this.about = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.participants_count = inputSerializedData.readInt32(z);
         }
-    }
-
-    public final Bitmap d() {
-        return this.b;
-    }
-
-    public final List e() {
-        return this.N;
-    }
-
-    @Override
-    public final void endElement(String str, String str2, String str3) {
-        int indexOf;
-        if (this.L) {
-            int i = this.M - 1;
-            this.M = i;
-            if (i == 0) {
-                this.L = false;
-                return;
-            }
-            return;
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.admins_count = inputSerializedData.readInt32(z);
         }
-        str2.getClass();
-        char c = 65535;
-        switch (str2.hashCode()) {
-            case 103:
-                if (str2.equals("g")) {
-                    c = 0;
-                    break;
-                }
-                break;
-            case 3079438:
-                if (str2.equals("defs")) {
-                    c = 1;
-                    break;
-                }
-                break;
-            case 109780401:
-                if (str2.equals("style")) {
-                    c = 2;
-                    break;
-                }
-                break;
-            case 917656469:
-                if (str2.equals("clipPath")) {
-                    c = 3;
-                    break;
-                }
-                break;
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.kicked_count = inputSerializedData.readInt32(z);
+            this.banned_count = inputSerializedData.readInt32(z);
         }
-        switch (c) {
-            case 0:
-            case 1:
-            case 3:
-                this.J = false;
-                return;
-            case 2:
-                StringBuilder sb = this.K;
-                if (sb != null) {
-                    String[] split = sb.toString().split("\\}");
-                    for (int i2 = 0; i2 < split.length; i2++) {
-                        String replace = split[i2].trim().replace("\t", "").replace("\n", "");
-                        split[i2] = replace;
-                        if (replace.length() != 0 && split[i2].charAt(0) == '.' && (indexOf = split[i2].indexOf(123)) >= 0) {
-                            this.H.put(split[i2].substring(1, indexOf).trim(), new sqb(split[i2].substring(indexOf + 1)));
-                        }
-                    }
-                    this.K = null;
-                    return;
-                }
-                return;
-            default:
-                return;
+        if (TLObject.hasFlag(this.flags, 8192)) {
+            this.online_count = inputSerializedData.readInt32(z);
         }
-    }
-
-    public final void f() {
-        if (this.y) {
-            tqb tqbVar = this.c;
-            if (tqbVar != null) {
-                int[] iArr = tqb.t;
-                tqbVar.a.add(null);
-                return;
-            }
-            this.a.restore();
+        this.read_inbox_max_id = inputSerializedData.readInt32(z);
+        this.read_outbox_max_id = inputSerializedData.readInt32(z);
+        this.unread_count = inputSerializedData.readInt32(z);
+        this.chat_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.notify_settings = knc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 8388608)) {
+            this.exported_invite = kxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-    }
-
-    public final void g(Attributes attributes) {
-        boolean z;
-        String k = uqb.k("transform", attributes);
-        if (k != null) {
-            z = true;
-        } else {
-            z = false;
+        this.bot_info = Vector.deserialize(inputSerializedData, new une((byte) 3), z);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.migrated_from_chat_id = inputSerializedData.readInt32(z);
+            this.migrated_from_max_id = inputSerializedData.readInt32(z);
         }
-        this.y = z;
-        if (z) {
-            Matrix n = uqb.n(k);
-            tqb tqbVar = this.c;
-            if (tqbVar != null) {
-                int[] iArr = tqb.t;
-                tqbVar.a.add(n);
-                return;
-            }
-            this.a.save();
-            this.a.concat(n);
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.pinned_msg_id = inputSerializedData.readInt32(z);
         }
-    }
-
-    @Override
-    public final void startElement(java.lang.String r27, java.lang.String r28, java.lang.String r29, org.xml.sax.Attributes r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rqb.startElement(java.lang.String, java.lang.String, java.lang.String, org.xml.sax.Attributes):void");
-    }
-
-    @Override
-    public final void endDocument() {
-    }
-
-    @Override
-    public final void startDocument() {
-    }
-
-    public rqb(int i, int i2, Integer num, boolean z) {
-        this(i, i2, num, z, 1.0f, 1);
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.stickerset = rzc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 512)) {
+            this.available_min_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            this.folder_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16384)) {
+            this.linked_chat_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 32768)) {
+            this.location = xpb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 131072)) {
+            this.slowmode_seconds = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 262144)) {
+            this.slowmode_next_send_date = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4096)) {
+            this.stats_dc = inputSerializedData.readInt32(z);
+        }
+        this.pts = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 2097152)) {
+            this.call = c2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 16777216)) {
+            this.ttl_period = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 33554432)) {
+            this.pending_suggestions = Vector.deserializeString(inputSerializedData, z);
+        }
+        if (TLObject.hasFlag(this.flags, 67108864)) {
+            this.groupcall_default_join_as = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 }

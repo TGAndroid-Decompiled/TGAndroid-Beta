@@ -1,35 +1,21 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class x34 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final u54 c;
-
-    public x34(u54 u54Var, boolean z, byte b) {
-        this.a = b;
-        this.c = u54Var;
-        this.b = z;
-    }
+public final class x34 extends an6 {
+    public final byte g;
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        u54 u54Var = this.c;
-        boolean z = this.b;
-        switch (b) {
+    public final void a(mzg mzgVar) {
+        switch (this.g) {
             case 0:
-                if (!z) {
-                    u54Var.y.setVisibility(4);
-                    return;
-                }
+                mzgVar.e(this);
+                return;
+            case 1:
+                mzgVar.r(this);
+                return;
+            case 2:
+                mzgVar.t(this);
                 return;
             default:
-                if (!z) {
-                    u54Var.H.setVisibility(4);
-                    return;
-                }
+                mzgVar.u(this);
                 return;
         }
     }

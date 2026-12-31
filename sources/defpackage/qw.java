@@ -2,244 +2,150 @@ package defpackage;
 
 import android.app.Activity;
 import android.graphics.Canvas;
-import android.text.SpannableStringBuilder;
+import android.text.Layout;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.l;
-public final class qw extends View implements xje, mx {
-    public final mp5 a;
-    public final my b;
-    public kx c;
-    public kx d;
+public final class qw extends View implements zse, ix {
+    public final gm5 a;
+    public final iy b;
+    public gx c;
+    public final int d;
     public int e;
-    public int f;
-    public int h;
-    public TL_iv.pageBlockPullquote n;
+    public nlc f;
 
-    public qw(Activity activity, mp5 mp5Var, my myVar) {
+    public qw(Activity activity, gm5 gm5Var, iy iyVar) {
         super(activity);
-        this.a = mp5Var;
-        this.b = myVar;
+        this.d = pm.M(18.0f);
+        this.a = gm5Var;
+        this.b = iyVar;
+    }
+
+    @Override
+    public final void f(ArrayList arrayList) {
+        gx gxVar = this.c;
+        if (gxVar != null) {
+            arrayList.add(gxVar);
+        }
     }
 
     @Override
     public int getBoundLeft() {
-        int i;
-        kx kxVar = this.c;
-        if (kxVar != null) {
-            i = Math.min(Integer.MAX_VALUE, kxVar.m() + kxVar.s);
-        } else {
-            i = Integer.MAX_VALUE;
-        }
-        kx kxVar2 = this.d;
-        if (kxVar2 != null) {
-            i = Math.min(i, kxVar2.m() + kxVar2.s);
-        }
-        if (i == Integer.MAX_VALUE) {
+        gx gxVar = this.c;
+        if (gxVar == null) {
             return -1;
         }
-        return nu8.i(this.a, 18.0f, i);
+        int i = gxVar.s;
+        return qp8.i(this.a, 18.0f, gxVar.m() + i);
     }
 
     @Override
     public int getBoundRight() {
-        int i;
-        kx kxVar = this.c;
-        if (kxVar != null) {
-            i = Math.max(Integer.MIN_VALUE, kxVar.n() + kxVar.s);
-        } else {
-            i = Integer.MIN_VALUE;
-        }
-        kx kxVar2 = this.d;
-        if (kxVar2 != null) {
-            i = Math.max(i, kxVar2.n() + kxVar2.s);
-        }
-        if (i == Integer.MIN_VALUE) {
+        gx gxVar = this.c;
+        if (gxVar == null) {
             return -1;
         }
-        return nu8.D(this.a, 18.0f, i);
+        int i = gxVar.s;
+        return qp8.D(this.a, 18.0f, gxVar.n() + i);
     }
 
     @Override
     public int getLastLineBoundRight() {
-        kx kxVar = this.d;
-        mp5 mp5Var = this.a;
-        if (kxVar != null) {
-            int o = kxVar.o() + kxVar.s;
-            mp5Var.getClass();
-            return nm.M(18.0f) + o;
+        gx gxVar = this.c;
+        if (gxVar == null) {
+            return -1;
         }
-        kx kxVar2 = this.c;
-        if (kxVar2 != null) {
-            int o2 = kxVar2.o() + kxVar2.s;
-            mp5Var.getClass();
-            return nm.M(18.0f) + o2;
-        }
-        return -1;
+        int i = gxVar.s;
+        return qp8.D(this.a, 18.0f, gxVar.o() + i);
     }
 
     public int getMinWidth() {
-        return nu8.a(this);
-    }
-
-    @Override
-    public final void h(ArrayList arrayList) {
-        kx kxVar = this.c;
-        if (kxVar != null) {
-            arrayList.add(kxVar);
-        }
-        kx kxVar2 = this.d;
-        if (kxVar2 != null) {
-            arrayList.add(kxVar2);
-        }
+        return qp8.a(this);
     }
 
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        kx kxVar = this.c;
-        if (kxVar != null) {
-            kxVar.k(this);
-        }
-        kx kxVar2 = this.d;
-        if (kxVar2 != null) {
-            kxVar2.k(this);
+        gx gxVar = this.c;
+        if (gxVar != null) {
+            gxVar.k(this);
         }
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        kx kxVar = this.c;
-        if (kxVar != null) {
-            kxVar.h(this);
-        }
-        kx kxVar2 = this.d;
-        if (kxVar2 != null) {
-            kxVar2.h(this);
+        gx gxVar = this.c;
+        if (gxVar != null) {
+            gxVar.h(this);
         }
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        if (this.n != null) {
-            kx kxVar = this.c;
-            mp5 mp5Var = this.a;
-            int i = 0;
-            if (kxVar != null) {
-                canvas.save();
-                canvas.translate(this.f, this.h);
-                l.s(mp5Var, canvas, this, 0);
-                this.c.d(canvas, this);
-                canvas.restore();
-                i = 1;
-            }
-            if (this.d != null) {
-                canvas.save();
-                canvas.translate(this.f, this.e);
-                l.s(mp5Var, canvas, this, i);
-                this.d.d(canvas, this);
-                canvas.restore();
-            }
+        if (this.f != null && this.c != null) {
+            canvas.save();
+            canvas.translate(this.d, this.e);
+            l.s(this.a, canvas, this, 0);
+            this.c.d(canvas, this);
+            canvas.restore();
         }
     }
 
     @Override
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        CharSequence g;
-        CharSequence g2;
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setClassName("android.widget.TextView");
         accessibilityNodeInfo.setEnabled(true);
         accessibilityNodeInfo.setClickable(false);
         accessibilityNodeInfo.setLongClickable(false);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        kx kxVar = this.c;
-        my myVar = this.b;
-        mp5 mp5Var = this.a;
-        if (kxVar != null && (g2 = l.g(mp5Var, myVar, kxVar)) != null) {
-            spannableStringBuilder.append(g2);
-        }
-        kx kxVar2 = this.d;
-        if (kxVar2 != null && (g = l.g(mp5Var, myVar, kxVar2)) != null) {
-            if (spannableStringBuilder.length() > 0) {
-                spannableStringBuilder.append((CharSequence) ", ");
-            }
-            spannableStringBuilder.append(g);
-        }
-        if (spannableStringBuilder.length() == 0) {
+        gx gxVar = this.c;
+        if (gxVar == null) {
             return;
         }
-        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) fj6.M0(2131754854, null));
-        accessibilityNodeInfo.setText(spannableStringBuilder);
+        accessibilityNodeInfo.setText(l.f(2131754852, l.g(this.a, this.b, gxVar)));
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
         qw qwVar;
-        int i3;
-        int i4;
         int size = View.MeasureSpec.getSize(i);
-        mp5 mp5Var = this.a;
-        mp5Var.getClass();
-        this.f = nm.M(18.0f);
-        mp5Var.getClass();
-        this.h = nm.M(8.0f);
-        TL_iv.pageBlockPullquote pageblockpullquote = this.n;
-        if (pageblockpullquote != null) {
-            TL_iv.RichText richText = pageblockpullquote.text;
-            mp5 mp5Var2 = this.a;
+        nlc nlcVar = this.f;
+        if (nlcVar != null) {
+            nlc nlcVar2 = this.f;
+            Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+            iy iyVar = this.b;
             qwVar = this;
-            kx m = l.m(mp5Var2, qwVar, null, richText, nu8.i(mp5Var2, 36.0f, size), this.h, this.n, this.b);
-            qwVar.c = m;
-            if (m != null) {
-                mp5Var.getClass();
-                i4 = qwVar.c.d.getHeight() + nm.M(8.0f);
-                kx kxVar = qwVar.c;
-                kxVar.s = qwVar.f;
-                kxVar.w = qwVar.h;
-            } else {
-                i4 = 0;
-            }
-            i3 = i4;
-            qwVar.e = nm.M(2.0f) + i3;
-            TL_iv.RichText richText2 = qwVar.n.caption;
-            mp5 mp5Var3 = qwVar.a;
-            kx m2 = l.m(mp5Var3, qwVar, null, richText2, nu8.i(mp5Var3, 36.0f, size), qwVar.e, qwVar.n, qwVar.b);
-            qwVar.d = m2;
-            if (m2 != null) {
-                mp5Var.getClass();
-                i3 += qwVar.d.d.getHeight() + nm.M(8.0f);
-                kx kxVar2 = qwVar.d;
-                kxVar2.s = qwVar.f;
-                kxVar2.w = qwVar.e;
-            }
-            if (i3 != 0) {
-                i3 = nu8.D(mp5Var, 8.0f, i3);
+            gx n = l.n(this.a, qwVar, null, nlcVar.title, size - pm.M(52.0f), 0, nlcVar2, alignment, 1, iyVar);
+            qwVar.c = n;
+            if (n != null) {
+                qwVar.e = ((pm.M(32.0f) - qwVar.c.d.getHeight()) / 2) + pm.M(6.0f);
             }
         } else {
             qwVar = this;
-            i3 = 1;
         }
-        qwVar.setMeasuredDimension(size, i3);
+        if (qwVar.c != null) {
+            qwVar.setMeasuredDimension(size, pm.M(38.0f));
+            gx gxVar = qwVar.c;
+            gxVar.s = qwVar.d;
+            gxVar.w = qwVar.e;
+            return;
+        }
+        qwVar.setMeasuredDimension(size, 1);
     }
 
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!l.i(this.a, this.b, motionEvent, this, this.c, this.f, this.h)) {
-            if (!l.i(this.a, this.b, motionEvent, this, this.d, this.f, this.e) && !super.onTouchEvent(motionEvent)) {
-                return false;
-            }
-            return true;
+        if (!l.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) && !super.onTouchEvent(motionEvent)) {
+            return false;
         }
         return true;
     }
 
-    public void setBlock(TL_iv.pageBlockPullquote pageblockpullquote) {
-        this.n = pageblockpullquote;
+    public void setBlock(nlc nlcVar) {
+        this.f = nlcVar;
         requestLayout();
     }
 }

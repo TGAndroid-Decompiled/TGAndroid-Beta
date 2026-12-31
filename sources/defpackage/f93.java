@@ -1,48 +1,54 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-public final class f93 implements View.OnClickListener {
-    public final byte a;
-    public final boolean b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+import android.text.TextUtils;
+public final class f93 extends na {
+    public final int c;
+    public final int d;
+    public final int e;
+    public final CharSequence f;
+    public final String g;
+    public final int h;
 
-    public f93(h16 h16Var, boolean z, uv7 uv7Var, String str) {
-        this.a = (byte) 1;
-        this.d = h16Var;
-        this.b = z;
-        this.e = uv7Var;
-        this.c = str;
+    public f93(int i, int i2, int i3, int i4, CharSequence charSequence, String str) {
+        super(2, false);
+        this.h = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = charSequence;
+        this.g = str;
     }
 
-    @Override
-    public final void onClick(android.view.View r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f93.onClick(android.view.View):void");
+    public static f93 b(CharSequence charSequence, String str) {
+        return new f93(-1, 0, 0, 0, charSequence, str);
     }
 
-    public f93(mb8 mb8Var, upc upcVar, ArrayList arrayList, boolean z) {
-        this.a = (byte) 2;
-        this.d = mb8Var;
-        this.c = arrayList;
-        this.e = upcVar;
-        this.b = z;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof f93)) {
+            return false;
+        }
+        f93 f93Var = (f93) obj;
+        CharSequence charSequence = f93Var.f;
+        int i = f93Var.a;
+        int i2 = this.a;
+        if (i != i2) {
+            return false;
+        }
+        CharSequence charSequence2 = this.f;
+        if (i2 != 1 && i2 != 4 && i2 != 3 && i2 != 5) {
+            if (i2 != 2) {
+                return true;
+            }
+            if (f93Var.h != this.h || !TextUtils.equals(charSequence2, charSequence) || f93Var.d != this.d || f93Var.e != this.e || f93Var.c != this.c) {
+                return false;
+            }
+            return true;
+        }
+        return TextUtils.equals(charSequence2, charSequence);
     }
 
-    public f93(zbb zbbVar, k2d k2dVar, int i, ule uleVar) {
-        this.a = (byte) 7;
-        this.d = zbbVar;
-        this.c = k2dVar;
-        this.b = i;
-        this.e = uleVar;
-    }
-
-    public f93(Object obj, Object obj2, boolean z, Object obj3, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = obj2;
-        this.b = z;
-        this.e = obj3;
+    public f93(int i, String str) {
+        super(i, false);
+        this.f = str;
     }
 }

@@ -1,20 +1,47 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class shc extends rhc {
+public final class shc extends TLObject {
+    public static final int a = 0;
+    public int flags;
+    public int forwards;
+    public fhc replies;
+    public int views;
+
+    @Override
+    public final String getName() {
+        return "messageViews";
+    }
+
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-9);
+        int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
         if (TLObject.hasFlag(readInt32, 1)) {
-            this.title = inputSerializedData.readString(z);
+            this.views = inputSerializedData.readInt32(z);
         }
         if (TLObject.hasFlag(this.flags, 2)) {
-            this.icon_emoji_id = inputSerializedData.readInt64(z);
+            this.forwards = inputSerializedData.readInt32(z);
         }
         if (TLObject.hasFlag(this.flags, 4)) {
-            this.closed = inputSerializedData.readBool(z);
+            this.replies = fhc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1163625789);
+        outputSerializedData.writeInt32(this.flags);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.views);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.forwards);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.replies.serializeToStream(outputSerializedData);
         }
     }
 }

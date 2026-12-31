@@ -1,4 +1,50 @@
 package defpackage;
-public abstract class czg {
-    public static final mp a = new mp("AppDataSearch.LIGHTWEIGHT_API", new sy5((byte) 15), new Object());
+
+import j$.util.Objects;
+public final class czg extends mvg {
+    public static final czg w = new czg(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
+
+    public czg(int i, Object[] objArr) {
+        super((byte) 4);
+        this.r = objArr;
+        this.s = i;
+    }
+
+    @Override
+    public final Object get(int i) {
+        rgi.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override
+    public final int q() {
+        return this.s;
+    }
+
+    @Override
+    public final int s() {
+        return 0;
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final Object[] v() {
+        return this.r;
+    }
 }

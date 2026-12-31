@@ -1,25 +1,101 @@
 package defpackage;
 
-import android.content.Context;
-public final class izg extends a43 {
-    public final do7 b;
+import java.util.Iterator;
+public final class izg extends bwg {
+    public static final Object[] I;
+    public static final izg J;
+    public final transient int H;
+    public final transient Object[] s;
+    public final transient int w;
+    public final transient Object[] x;
+    public final transient int y;
 
-    public izg(do7 do7Var) {
+    static {
+        Object[] objArr = new Object[0];
+        I = objArr;
+        J = new izg(0, 0, 0, objArr, objArr);
+    }
+
+    public izg(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
         super((byte) 4);
-        this.b = do7Var;
+        this.s = objArr;
+        this.w = i;
+        this.x = objArr2;
+        this.y = i2;
+        this.H = i3;
     }
 
     @Override
-    public final Object a(Object obj) {
-        phg i51Var;
-        dt5 dt5Var = (dt5) obj;
-        Context b = this.b.b();
-        w75.b.getClass();
-        if (p85.a(b) >= 204700000) {
-            i51Var = new qpf(b, dt5Var);
+    public final mvg B() {
+        return mvg.A(this.H, this.s);
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj != null) {
+            Object[] objArr = this.x;
+            if (objArr.length != 0) {
+                int rotateLeft = (int) (Integer.rotateLeft((int) (obj.hashCode() * (-862048943)), 15) * 461845907);
+                while (true) {
+                    int i = rotateLeft & this.y;
+                    Object obj2 = objArr[i];
+                    if (obj2 != null) {
+                        if (obj2.equals(obj)) {
+                            return true;
+                        }
+                        rotateLeft = i + 1;
+                    } else {
+                        return false;
+                    }
+                }
+            } else {
+                return false;
+            }
         } else {
-            i51Var = new i51(b, dt5Var);
+            return false;
         }
-        return new fih(dt5Var, i51Var, gbi.c());
+    }
+
+    @Override
+    public final int hashCode() {
+        return this.w;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return A().listIterator(0);
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.s;
+        int i = this.H;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override
+    public final int q() {
+        return this.H;
+    }
+
+    @Override
+    public final int s() {
+        return 0;
+    }
+
+    @Override
+    public final int size() {
+        return this.H;
+    }
+
+    @Override
+    public final vgf u() {
+        return A().listIterator(0);
+    }
+
+    @Override
+    public final Object[] v() {
+        return this.s;
     }
 }

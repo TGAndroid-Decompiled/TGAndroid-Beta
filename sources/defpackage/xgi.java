@@ -1,25 +1,30 @@
 package defpackage;
 
-import android.util.LruCache;
-import java.util.ArrayList;
-public final class xgi extends LruCache {
-    public final h07 a;
+import java.util.Arrays;
+public final class xgi {
+    public final ugi a;
+    public final Integer b;
 
-    public xgi(h07 h07Var) {
-        super(20);
-        this.a = h07Var;
+    public xgi(mqg mqgVar) {
+        this.a = (ugi) mqgVar.a;
+        this.b = (Integer) mqgVar.b;
     }
 
-    @Override
-    public final void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
-        ArrayList arrayList = (ArrayList) this.a.g;
-        Integer num = (Integer) obj;
-        s17 s17Var = (s17) obj2;
-        s17 s17Var2 = (s17) obj3;
-        if (!z) {
-            return;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        ryh.h(arrayList);
-        arrayList.add(num);
+        if (!(obj instanceof xgi)) {
+            return false;
+        }
+        xgi xgiVar = (xgi) obj;
+        if (t5i.a(this.a, xgiVar.a) && t5i.a(this.b, xgiVar.b) && t5i.a(null, null) && t5i.a(null, null)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

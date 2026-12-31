@@ -1,40 +1,33 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class u3e extends TLMethod {
-    public boolean archived;
-    public oac stickerset;
+    public c0c channel;
+    private int flags;
+    public boolean profiles_enabled;
+    public boolean signatures_enabled;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != 904138920) {
-            if (i != 946083368) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.sets = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (ugd) TLObject.TLdeserialize("messages.StickerSetInstallResult", tLObject, inputSerializedData, i, z);
+        return g8d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.installStickerSet";
+        return "channels.toggleSignatures";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-946871200);
-        this.stickerset.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.archived);
+        outputSerializedData.writeInt32(1099781276);
+        int flag = TLObject.setFlag(this.flags, 1, this.signatures_enabled);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.profiles_enabled);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.channel.serializeToStream(outputSerializedData);
     }
 }

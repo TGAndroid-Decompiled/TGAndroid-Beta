@@ -1,99 +1,109 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public abstract class b6a extends FrameLayout implements rle {
-    public final View a;
-    public final ImageView b;
-    public final d7 c;
-    public final wc d;
-    public final ule e;
+import org.telegram.tgnet.TLObject;
+public final class b6a implements Runnable {
+    public final byte a = 0;
+    public final c8 b;
+    public final c8 c;
+    public final c8 d;
+    public final c8 e;
+    public final c8 f;
+    public final boolean h;
+    public final c8 n;
+    public final c8 r;
+    public final Object s;
 
-    public b6a(Context context, float f, ule uleVar) {
-        super(context);
-        this.e = uleVar;
-        View view = new View(context);
-        this.a = view;
-        view.setBackgroundDrawable(yle.Z(nm.M(18.0f), yle.u0(yle.I5, uleVar)));
-        addView(view, euh.i(-1.0f, 36.0f, 8388659, f, 11.0f, f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        imageView.setImageResource(2131232769);
-        ane.s(imageView, yle.K5, uleVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, euh.i(36.0f, 36.0f, 8388659, f + 2.0f, 11.0f, 0.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.b = imageView2;
-        imageView2.setScaleType(scaleType);
-        d7 d7Var = new d7(this, (byte) 4);
-        this.c = d7Var;
-        imageView2.setImageDrawable(d7Var);
-        d7Var.f = nm.M(7.0f);
-        imageView2.setScaleX(0.1f);
-        imageView2.setScaleY(0.1f);
-        imageView2.setAlpha(0.0f);
-        addView(imageView2, euh.i(36.0f, 36.0f, 8388661, f, 11.0f, f, 0.0f));
-        imageView2.setOnClickListener(new xs8(this, (byte) 22));
-        wc wcVar = new wc(this, context);
-        this.d = wcVar;
-        wcVar.setTextSize(1, 16.0f);
-        ane.D(wcVar, yle.J5, uleVar);
-        ane.X(wcVar, yle.L5, uleVar);
-        wcVar.setBackgroundDrawable(null);
-        wcVar.setPadding(0, 0, 0, 0);
-        wcVar.setMaxLines(1);
-        wcVar.setLines(1);
-        wcVar.setSingleLine(true);
-        wcVar.setGravity(euh.y() | 16);
-        wcVar.setImeOptions(268435459);
-        ane.l(wcVar, 30, yle.vi, uleVar);
-        wcVar.setCursorSize(nm.M(20.0f));
-        wcVar.setCursorWidth(1.5f);
-        float f2 = f + 2.0f;
-        addView(wcVar, euh.i(-1.0f, 40.0f, 8388659, f2 + 38.0f, 9.0f, f2 + 30.0f, 0.0f));
-        wcVar.addTextChangedListener(new i25(this, (byte) 17));
-        wcVar.setOnEditorActionListener(new s6(this, (byte) 24));
-    }
-
-    public abstract void a(String str);
-
-    public ml2 getProgressDrawable() {
-        return this.c;
-    }
-
-    public View getSearchBackground() {
-        return this.a;
-    }
-
-    public EditTextBoldCursor getSearchEditText() {
-        return this.d;
-    }
-
-    public void setHint(String str) {
-        this.d.setHint(str);
+    public b6a(c8 c8Var, c0b c0bVar, c8 c8Var2, c8 c8Var3, c8 c8Var4, c8 c8Var5, boolean z, c8 c8Var6, c8 c8Var7) {
+        this.b = c8Var;
+        this.s = c0bVar;
+        this.c = c8Var2;
+        this.d = c8Var3;
+        this.e = c8Var4;
+        this.f = c8Var5;
+        this.h = z;
+        this.n = c8Var6;
+        this.r = c8Var7;
     }
 
     @Override
-    public final void updateColors() {
-        View view = this.a;
-        if (view != null) {
-            try {
-                yle.B1(yle.u0(yle.I5, this.e), view.getBackground());
-                view.invalidate();
-            } catch (Exception e) {
-                ug4.g(e, true);
+    public final void run() {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        byte b = this.a;
+        c8 c8Var = this.r;
+        c8 c8Var2 = this.n;
+        boolean z = this.h;
+        c8 c8Var3 = this.f;
+        c8 c8Var4 = this.e;
+        c8 c8Var5 = this.d;
+        c8 c8Var6 = this.c;
+        Object obj = this.s;
+        c8 c8Var7 = this.b;
+        switch (b) {
+            case 0:
+                c0b c0bVar = ((c6a) obj).c.S1;
+                if (c0bVar.e) {
+                    i = 2131750075;
+                } else {
+                    i = 2131750076;
+                }
+                String M0 = rf6.M0(i, null);
+                if (c0bVar.e) {
+                    i2 = 2131231903;
+                } else {
+                    i2 = 2131231901;
+                }
+                c8Var7.k(M0, i2, null);
+                c8Var6.setChecked(TLObject.hasFlag(c0bVar.g, 1));
+                c8Var5.setChecked(TLObject.hasFlag(c0bVar.g, 2));
+                c8Var4.setChecked(TLObject.hasFlag(c0bVar.g, 4));
+                c8Var3.setChecked(TLObject.hasFlag(c0bVar.g, 8));
+                if (z) {
+                    c8Var2.setChecked(TLObject.hasFlag(c0bVar.g, 256));
+                    c8Var.setChecked(TLObject.hasFlag(c0bVar.g, 512));
+                    return;
+                }
                 return;
-            }
+            default:
+                c0b c0bVar2 = (c0b) obj;
+                if (c8Var7 != null) {
+                    if (c0bVar2.e) {
+                        i3 = 2131750075;
+                    } else {
+                        i3 = 2131750076;
+                    }
+                    String M02 = rf6.M0(i3, null);
+                    if (c0bVar2.e) {
+                        i4 = 2131231903;
+                    } else {
+                        i4 = 2131231901;
+                    }
+                    c8Var7.k(M02, i4, null);
+                }
+                c8Var6.setChecked(TLObject.hasFlag(c0bVar2.g, 1));
+                c8Var5.setChecked(TLObject.hasFlag(c0bVar2.g, 2));
+                c8Var4.setChecked(TLObject.hasFlag(c0bVar2.g, 4));
+                c8Var3.setChecked(TLObject.hasFlag(c0bVar2.g, 8));
+                if (z) {
+                    c8Var2.setChecked(TLObject.hasFlag(c0bVar2.g, 256));
+                    c8Var.setChecked(TLObject.hasFlag(c0bVar2.g, 512));
+                    return;
+                }
+                return;
         }
-        invalidate();
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public b6a(c6a c6aVar, c8 c8Var, c8 c8Var2, c8 c8Var3, c8 c8Var4, c8 c8Var5, boolean z, c8 c8Var6, c8 c8Var7) {
+        this.s = c6aVar;
+        this.b = c8Var;
+        this.c = c8Var2;
+        this.d = c8Var3;
+        this.e = c8Var4;
+        this.f = c8Var5;
+        this.h = z;
+        this.n = c8Var6;
+        this.r = c8Var7;
     }
 }

@@ -1,17 +1,12 @@
 package defpackage;
-public final class zyh implements s08 {
-    public static final zyh a = new Object();
 
-    static {
-        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
+import android.content.SharedPreferences;
+public abstract class zyh {
+    public static void a() {
+        SharedPreferences.Editor edit = gg7.g1().edit();
+        for (yj5 yj5Var : yj5.values()) {
+            edit.remove(yj5Var.a);
         }
-        throw new ClassCastException();
+        edit.apply();
     }
 }

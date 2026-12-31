@@ -1,9 +1,21 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-public abstract class aad extends TLObject {
-    public int saved_count;
-    public ArrayList<zzb> contacts = new ArrayList<>();
-    public ArrayList<k2d> users = new ArrayList<>();
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class aad extends t9d {
+    @Override
+    public final String getName() {
+        return "userStatusOnline";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.expires = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-306628279);
+        outputSerializedData.writeInt32(this.expires);
+    }
 }

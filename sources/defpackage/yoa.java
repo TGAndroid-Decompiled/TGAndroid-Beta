@@ -1,702 +1,506 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.os.Bundle;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.os.Build;
+import android.provider.Settings;
+import android.view.KeyEvent;
+import android.view.View;
 import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.messenger.MediaController;
+import java.util.ArrayList;
+import java.util.WeakHashMap;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
-public class yoa extends FrameLayout implements zt3, ax7, rle {
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class yoa extends FrameLayout {
     public int H;
-    public jn I;
-    public float J;
-    public float K;
-    public StaticLayout L;
-    public int M;
-    public jn N;
+    public final Paint I;
+    public final Paint J;
+    public final Paint K;
+    public boolean L;
+    public boolean M;
+    public boolean N;
     public float O;
-    public float P;
-    public StaticLayout Q;
-    public dc7 R;
-    public boolean S;
-    public final int T;
-    public final int U;
-    public byte V;
-    public int W;
-    public final SpannableStringBuilder a;
-    public final RadialProgress2 a0;
-    public final ki2 b;
-    public final boolean b0;
-    public boolean c;
-    public StaticLayout c0;
-    public boolean d;
-    public int d0;
-    public boolean e;
-    public final TextPaint e0;
-    public byte f;
-    public final TextPaint f0;
-    public final ule g0;
-    public int h;
-    public boolean h0;
-    public float i0;
-    public boolean j0;
-    public float k0;
-    public final TextPaint l0;
-    public vbf m0;
-    public int n;
+    public boolean P;
+    public long Q;
+    public Runnable R;
+    public yjf S;
+    public boolean T;
+    public long U;
+    public float V;
+    public float W;
+    public float a;
+    public float a0;
+    public no8 b;
+    public float b0;
+    public final je8 c;
+    public boolean c0;
+    public y57 d;
+    public final ep d0;
+    public t7 e;
+    public final RectF e0;
+    public ActionBarPopupWindow$ActionBarPopupWindowLayout f;
+    public final RectF f0;
+    public final RectF g0;
+    public cn0 h;
+    public final RectF h0;
+    public final RectF i0;
+    public final float[] j0;
+    private final Path k0;
+    private final Path l0;
+    public final ArrayList m0;
+    public y57 n;
     public float n0;
-    public lp4 o0;
-    public final int r;
-    public StaticLayout s;
-    public float w;
-    public float x;
-    public jn y;
+    public float o0;
+    public float p0;
+    public int q0;
+    public final WeakHashMap r;
+    public int r0;
+    public boolean s;
+    public final int[] s0;
+    public final float[] t0;
+    public final RectF u0;
+    public boolean w;
+    public boolean x;
+    public int y;
 
-    public yoa(int i, ule uleVar, Context context) {
+    public yoa(Context context) {
         super(context);
-        float f;
-        this.r = nm.M(9.0f);
-        this.H = nm.M(29.0f);
-        this.M = nm.M(29.0f);
-        int i2 = t9f.w0;
-        this.T = i2;
-        this.j0 = true;
-        this.k0 = 0.0f;
-        this.n0 = 1.0f;
-        this.g0 = uleVar;
-        this.b0 = i;
-        setFocusable(true);
-        setImportantForAccessibility(1);
-        RadialProgress2 radialProgress2 = new RadialProgress2(this, uleVar);
-        this.a0 = radialProgress2;
-        radialProgress2.f(yle.Te, yle.Ue, yle.fd, yle.gd);
-        this.U = bu3.q(i2).k();
+        this.a = 1.0f;
+        this.c = new je8(this, (byte) 19);
+        this.r = new WeakHashMap();
+        this.I = new Paint(1);
+        this.J = new Paint(1);
+        Paint paint = new Paint();
+        this.K = paint;
+        this.d0 = new ep((int[]) null);
+        this.e0 = new RectF();
+        this.f0 = new RectF();
+        this.g0 = new RectF();
+        this.h0 = new RectF();
+        this.i0 = new RectF();
+        this.j0 = new float[8];
+        this.k0 = new Path();
+        this.l0 = new Path();
+        this.m0 = new ArrayList();
+        this.s0 = new int[2];
+        this.t0 = new float[2];
+        this.u0 = new RectF();
         setWillNotDraw(false);
-        ki2 ki2Var = new ki2(22, uleVar, context);
-        this.b = ki2Var;
-        ki2Var.setVisibility(4);
-        ki2Var.b(-1, yle.X5, yle.e7);
-        ki2Var.setDrawUnchecked(false);
-        ki2Var.setDrawBackgroundAsArc(3);
-        boolean z = fj6.a0;
-        int i3 = (z ? 5 : 3) | 48;
-        if (z) {
-            f = 0.0f;
-        } else {
-            f = 38.1f;
+        setClipChildren(false);
+        setVisibility(8);
+        paint.setColor(-16777216);
+    }
+
+    private float getAnimatorDurationScale() {
+        if (Build.VERSION.SDK_INT >= 33) {
+            return ValueAnimator.getDurationScale();
         }
-        addView(ki2Var, euh.d(24, 24.0f, i3, f, 32.1f, z ? 6.0f : 0.0f, 0.0f));
-        if (i == 1) {
-            TextPaint textPaint = new TextPaint(1);
-            this.e0 = textPaint;
-            textPaint.setTextSize(nm.M(13.0f));
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(".");
-            this.a = spannableStringBuilder;
-            spannableStringBuilder.setSpan(new dt3(), 0, 1, 0);
-        }
-        TextPaint textPaint2 = new TextPaint(1);
-        this.f0 = textPaint2;
-        textPaint2.setTextSize(nm.M(13.0f));
-        if (uleVar != null) {
-            TextPaint textPaint3 = new TextPaint(1);
-            this.l0 = textPaint3;
-            textPaint3.setTypeface(nm.o());
-            textPaint3.setTextSize(nm.M(15.0f));
-            textPaint3.setColor(yle.u0(yle.A6, uleVar));
+        try {
+            return Settings.Global.getFloat(getContext().getContentResolver(), "animator_duration_scale", 1.0f);
+        } catch (Exception unused) {
+            return 1.0f;
         }
     }
 
-    private int getIconForCurrentState() {
-        byte b = this.V;
-        if (b == 1) {
-            return 1;
-        }
-        if (b == 2) {
-            return 2;
-        }
-        if (b == 4) {
-            return 3;
-        }
-        return 0;
-    }
-
-    private int getMiniIconForCurrentState() {
-        int i = this.W;
-        if (i < 0) {
-            return 4;
-        }
-        if (i == 0) {
-            return 2;
-        }
-        return 3;
-    }
-
-    @Override
-    public final void H(boolean z) {
-        g(true, z);
-    }
-
-    @Override
-    public final void T(String str) {
-        this.a0.n(true, 1.0f);
-        g(false, true);
-    }
-
-    public void a() {
-        byte b = this.V;
-        int i = this.T;
-        RadialProgress2 radialProgress2 = this.a0;
-        if (b == 0) {
-            if (this.W == 0) {
-                this.R.P = true;
-                pg4.I(i).a0(this.R.I0(), this.R, 1, 0);
-            }
-            if (d(this.R)) {
-                if (this.f == 2 && this.W != 1) {
-                    this.W = 1;
-                    radialProgress2.n(false, 0.0f);
-                    radialProgress2.j(getMiniIconForCurrentState(), false, true);
-                }
-                this.V = (byte) 1;
-                radialProgress2.setIcon(getIconForCurrentState(), false, true);
-                invalidate();
-            }
-        } else if (b == 1) {
-            if (MediaController.x().P(this.R, true)) {
-                this.V = (byte) 0;
-                radialProgress2.setIcon(getIconForCurrentState(), false, true);
-                invalidate();
-            }
-        } else if (b == 2) {
-            radialProgress2.n(false, 0.0f);
-            this.R.P = true;
-            pg4.I(i).a0(this.R.I0(), this.R, 1, 0);
-            this.V = (byte) 4;
-            radialProgress2.setIcon(getIconForCurrentState(), false, true);
-            invalidate();
-        } else if (b == 4) {
-            pg4.I(i).g(this.R.I0());
-            this.V = (byte) 2;
-            radialProgress2.setIcon(getIconForCurrentState(), false, true);
-            invalidate();
-        }
-    }
-
-    public final void b(Canvas canvas) {
+    private int getRawContentBottom() {
         int i;
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        StaticLayout staticLayout;
-        float f5;
-        float f6;
-        int i2;
-        ule uleVar = this.g0;
-        if (this.b0) {
-            this.e0.setColor(yle.u0(yle.u6, uleVar));
-        }
-        StaticLayout staticLayout2 = this.c0;
-        int i3 = this.r;
-        int i4 = 0;
-        float f7 = 24.0f;
-        if (staticLayout2 != null) {
-            canvas.save();
-            if (fj6.a0) {
-                f6 = 24.0f;
-            } else {
-                f6 = nm.C;
-            }
-            int M = nm.M(f6);
-            if (fj6.a0) {
-                i2 = 0;
-            } else {
-                i2 = this.d0;
-            }
-            canvas.translate(M + i2, i3);
-            this.c0.draw(canvas);
-            canvas.restore();
-        }
-        float f8 = 0.0f;
-        if (this.s != null) {
-            int alpha = yle.Z2.getAlpha();
-            float f9 = this.k0;
-            if (f9 != 1.0f) {
-                yle.Z2.setAlpha((int) (alpha * f9));
-            }
-            canvas.save();
-            if (fj6.a0) {
-                f3 = 24.0f;
-            } else {
-                f3 = nm.C;
-            }
-            int M2 = nm.M(f3);
-            if (fj6.a0 && (staticLayout = this.c0) != null) {
-                int width = staticLayout.getWidth();
-                if (fj6.a0) {
-                    f5 = 12.0f;
-                } else {
-                    f5 = 4.0f;
-                }
-                i4 = width + nm.M(f5);
-            }
-            float f10 = M2 + i4;
-            if (fj6.a0) {
-                f4 = this.s.getWidth() - this.x;
-            } else {
-                f4 = 0.0f;
-            }
-            canvas.translate((f10 + f4) - this.w, i3);
-            this.s.draw(canvas);
-            nn.drawAnimatedEmojis(canvas, this.s, this.y, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f);
-            canvas.restore();
-            if (this.k0 != 1.0f) {
-                yle.Z2.setAlpha(alpha);
-            }
-        }
-        if (this.Q != null) {
-            this.f0.setColor(yle.u0(yle.A6, uleVar));
-            canvas.save();
-            if (fj6.a0) {
-                f = 24.0f;
-            } else {
-                f = nm.C;
-            }
-            float M3 = nm.M(f);
-            if (fj6.a0) {
-                f2 = this.Q.getWidth() - this.P;
-            } else {
-                f2 = 0.0f;
-            }
-            canvas.translate((M3 + f2) - this.O, this.M);
-            this.Q.draw(canvas);
-            canvas.restore();
-        }
-        if (this.L != null) {
-            yle.a3.setColor(yle.u0(yle.t6, uleVar));
-            int alpha2 = yle.a3.getAlpha();
-            float f11 = this.k0;
-            if (f11 != 1.0f) {
-                yle.a3.setAlpha((int) (alpha2 * f11));
-            }
-            canvas.save();
-            if (!fj6.a0) {
-                f7 = nm.C;
-            }
-            float M4 = nm.M(f7);
-            if (fj6.a0) {
-                f8 = this.L.getWidth() - this.K;
-            }
-            canvas.translate((M4 + f8) - this.J, this.H);
-            this.L.draw(canvas);
-            nn.drawAnimatedEmojis(canvas, this.L, this.I, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f);
-            canvas.restore();
-            if (this.k0 != 1.0f) {
-                yle.a3.setAlpha(alpha2);
-            }
-        }
-        if (this.d) {
-            i = yle.Ud;
+        int i2 = (int) this.e0.bottom;
+        if (this.d.d()) {
+            i = pm.M(6.0f);
         } else {
-            i = yle.Td;
+            i = 0;
         }
-        int u0 = yle.u0(i, uleVar);
-        RadialProgress2 radialProgress2 = this.a0;
-        radialProgress2.d = u0;
-        radialProgress2.H = this.k0;
-        radialProgress2.draw(canvas);
-        if (this.c) {
-            if (fj6.a0) {
-                canvas.drawLine(0.0f, getHeight() - 1, (getWidth() - nm.M(72.0f)) - getPaddingRight(), getHeight() - 1, yle.V0(uleVar));
-            } else {
-                canvas.drawLine(nm.M(72.0f), getHeight() - 1, getWidth() - getPaddingRight(), getHeight() - 1, yle.V0(uleVar));
-            }
+        return this.d.getMenuExtraBelow() + i2 + i;
+    }
+
+    private int getRawContentTop() {
+        int menuShiftY = this.d.getMenuShiftY() + ((int) this.e0.top);
+        return Math.max(Math.min(menuShiftY, 0), menuShiftY - this.d.getMenuRise());
+    }
+
+    public static void i(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
+        if (f5 >= 1.0f) {
+            canvas.save();
+        } else {
+            canvas.saveLayerAlpha(f, f2, f3, f4, (int) (f5 * 255.0f));
         }
     }
 
-    public final void c(Canvas canvas) {
-        boolean z = this.h0;
-        float f = this.i0;
-        if (!z) {
-            if (f != 0.0f) {
-                if (f != 0.0f) {
-                    this.i0 = f - 0.10666667f;
-                    invalidate();
-                }
-            } else {
+    public static float j(float f, float f2, float f3) {
+        float l = Utilities.l((f3 - f) / (f2 - f));
+        return loa.B(l, 2.0f, 3.0f, l * l);
+    }
+
+    public static double k(double d, double d2, double d3) {
+        if (d <= 0.0d) {
+            return 0.0d;
+        }
+        double d4 = 6.283185307179586d / d3;
+        double d5 = 1.0d - (d2 * d2);
+        double sqrt = Math.sqrt(d5) * d4;
+        double d6 = sqrt * d;
+        return 1.0d - (((Math.sin(d6) * (d2 / Math.sqrt(d5))) + Math.cos(d6)) * Math.exp(((-d2) * d4) * d));
+    }
+
+    private void setAnimating(boolean z) {
+        if (this.c0 == z) {
+            return;
+        }
+        this.c0 = z;
+        ep epVar = this.d0;
+        if (z) {
+            epVar.d();
+        } else {
+            epVar.e();
+        }
+    }
+
+    public final void a(boolean z) {
+        if (!this.L) {
+            if (!this.c0) {
                 return;
             }
-        } else if (f != 1.0f) {
-            this.i0 = f + 0.10666667f;
-            invalidate();
+        } else {
+            this.L = false;
+            if (z && isAttachedToWindow() && isLaidOut()) {
+                l();
+                return;
+            }
         }
-        this.i0 = Utilities.i(this.i0, 1.0f, 0.0f);
-        int measuredWidth = (getMeasuredWidth() - nm.M(12.0f)) - yle.W0.getIntrinsicWidth();
-        int measuredHeight = (getMeasuredHeight() - yle.W0.getIntrinsicHeight()) >> 1;
-        canvas.save();
-        float f2 = this.i0;
-        canvas.scale(f2, f2, (yle.W0.getIntrinsicWidth() / 2.0f) + measuredWidth, (yle.W0.getIntrinsicHeight() / 2.0f) + measuredHeight);
-        Drawable drawable = yle.W0;
-        drawable.setBounds(measuredWidth, measuredHeight, drawable.getIntrinsicWidth() + measuredWidth, yle.W0.getIntrinsicHeight() + measuredHeight);
-        yle.W0.draw(canvas);
-        canvas.restore();
+        e();
     }
 
-    public boolean d(dc7 dc7Var) {
-        vbf vbfVar = this.m0;
-        if (vbfVar != null && ((Boolean) vbfVar.a(dc7Var)).booleanValue()) {
+    public final void b(View view) {
+        RectF rectF = this.u0;
+        boolean c = xrf.c(view, this, rectF);
+        float[] fArr = this.t0;
+        if (c) {
+            fArr[0] = rectF.left;
+            fArr[1] = rectF.top;
+            return;
+        }
+        fArr[1] = 0.0f;
+        fArr[0] = 0.0f;
+    }
+
+    public final void c(int i) {
+        View rootView = getRootView();
+        WeakHashMap weakHashMap = fqf.a;
+        qbg a = ypf.a(this);
+        if (rootView != null && a != null) {
+            nbg nbgVar = a.a;
+            int[] iArr = this.s0;
+            getLocationInWindow(iArr);
+            int i2 = nbgVar.f(1).b;
+            int i3 = nbgVar.f(10).d;
+            this.q0 = pm.M(8.0f) + Math.max(0, i2 - iArr[1]);
+            this.r0 = Math.min(i, (rootView.getHeight() - i3) - iArr[1]) - pm.M(16.0f);
+            return;
+        }
+        this.q0 = pm.M(8.0f);
+        this.r0 = (i - pm.M(16.0f)) - pm.n;
+    }
+
+    public final void d() {
+        boolean z;
+        y57 y57Var = this.d;
+        if (y57Var == null) {
+            return;
+        }
+        t7 t7Var = this.e;
+        RectF rectF = this.e0;
+        boolean c = y57Var.c(t7Var, rectF);
+        this.M = c;
+        if (c && this.d.l(this.e)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.N = z;
+        b(this.d.getMenuHostView());
+        float[] fArr = this.t0;
+        rectF.offset(fArr[0], fArr[1]);
+    }
+
+    @Override
+    public final void dispatchDraw(android.graphics.Canvas r39) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yoa.dispatchDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        if (this.L && keyEvent.getAction() == 1 && keyEvent.getRepeatCount() == 0 && (keyEvent.getKeyCode() == 82 || keyEvent.getKeyCode() == 4)) {
+            a(true);
             return true;
+        }
+        return super.dispatchKeyEvent(keyEvent);
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(android.view.MotionEvent r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yoa.dispatchTouchEvent(android.view.MotionEvent):boolean");
+    }
+
+    public final void e() {
+        ArrayList arrayList;
+        cn0 cn0Var = this.h;
+        if (cn0Var != null) {
+            cn0Var.a.setEmpty();
+        }
+        setAnimating(false);
+        this.L = false;
+        this.x = false;
+        this.b0 = 0.0f;
+        this.a0 = 0.0f;
+        this.W = 0.0f;
+        clearFocus();
+        setVisibility(8);
+        int i = 0;
+        while (true) {
+            arrayList = this.m0;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            xoa xoaVar = (xoa) arrayList.get(i);
+            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = xoaVar.a;
+            actionBarPopupWindow$ActionBarPopupWindowLayout.setBackground(xoaVar.b);
+            Drawable drawable = xoaVar.c;
+            actionBarPopupWindow$ActionBarPopupWindowLayout.setBackgroundDrawable(drawable);
+            if (drawable != null) {
+                actionBarPopupWindow$ActionBarPopupWindowLayout.setBackgroundColor(xoaVar.d);
+            }
+            actionBarPopupWindow$ActionBarPopupWindowLayout.setPadding(xoaVar.e, xoaVar.f, xoaVar.g, xoaVar.h);
+            actionBarPopupWindow$ActionBarPopupWindowLayout.setEdgeRowsInset(0);
+            i++;
+        }
+        arrayList.clear();
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = this.f;
+        if (actionBarPopupWindow$ActionBarPopupWindowLayout2 != null && actionBarPopupWindow$ActionBarPopupWindowLayout2.getSwipeBack() != null) {
+            this.f.getSwipeBack().setForegroundOnGlass(false);
+        }
+        t7 t7Var = this.e;
+        y57 y57Var = this.d;
+        this.e = null;
+        this.d = null;
+        if (y57Var != null) {
+            y57Var.b(null, null);
+        }
+        if (t7Var != null) {
+            t7Var.getIconView().setAlpha(1.0f);
+            q7 q7Var = t7Var.U;
+            if (q7Var != null) {
+                q7Var.x();
+            }
+        }
+        if (this.T) {
+            this.T = false;
+            yjf yjfVar = this.S;
+            if (yjfVar != null) {
+                yjfVar.a(Boolean.FALSE);
+            }
+        }
+        Runnable runnable = this.R;
+        if (runnable != null) {
+            this.R = null;
+            runnable.run();
+        }
+    }
+
+    public final boolean f(t7 t7Var) {
+        if (this.e == t7Var) {
+            if (this.L || this.c0) {
+                return true;
+            }
+            return false;
         }
         return false;
     }
 
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        g(false, true);
+    public final boolean g(y57 y57Var) {
+        if (this.d == y57Var && this.e == null) {
+            if (this.L || this.c0) {
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        boolean z = this.j0;
+    public float getGlassAlpha() {
+        if (this.h == null) {
+            return 1.0f;
+        }
+        return this.O;
+    }
+
+    public t7 getItem() {
+        return this.e;
+    }
+
+    public final void h(defpackage.y57 r11, defpackage.t7 r12, org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yoa.h(y57, t7, org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout):void");
+    }
+
+    public final void l() {
+        this.V = Math.max(this.W, this.a0);
+        this.n0 = this.a0;
+        this.p0 = 0.0f;
+        this.U = 0L;
+        setAnimating(true);
+        invalidate();
+    }
+
+    public final float m(um0 um0Var, boolean z) {
+        float f;
+        um0 um0Var2;
+        if (um0Var == this.c) {
+            y57 y57Var = this.d;
+            if (y57Var != null) {
+                um0Var2 = y57Var.getMenuGlassColorProvider();
+            } else {
+                um0Var2 = null;
+            }
+            um0Var = um0Var2;
+        }
+        if (um0Var instanceof hn0) {
+            hn0 hn0Var = (hn0) um0Var;
+            if (z) {
+                return hn0Var.f;
+            }
+            return hn0Var.h;
+        }
         if (z) {
-            float f = this.k0;
-            if (f != 1.0f) {
-                this.k0 = f + 0.10666667f;
-                invalidate();
-                this.k0 = Utilities.i(this.k0, 1.0f, 0.0f);
-                if (this.n0 == 1.0f && this.o0 != null) {
-                    canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), (int) ((1.0f - this.n0) * 255.0f), 31);
-                    this.o0.setViewType(4);
-                    this.o0.updateColors();
-                    this.o0.f();
-                    this.o0.draw(canvas);
-                    canvas.restore();
-                    canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), (int) (this.n0 * 255.0f), 31);
-                    b(canvas);
-                    super.dispatchDraw(canvas);
-                    c(canvas);
-                    canvas.restore();
-                    return;
+            f = 1.0f;
+        } else {
+            f = 0.6666667f;
+        }
+        return pm.O(f);
+    }
+
+    public final void n(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int i) {
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.m0;
+            if (i2 < arrayList.size()) {
+                if (((xoa) arrayList.get(i2)).a == actionBarPopupWindow$ActionBarPopupWindowLayout) {
+                    break;
                 }
-                b(canvas);
-                c(canvas);
-                super.dispatchDraw(canvas);
-            }
-        }
-        if (!z) {
-            float f2 = this.k0;
-            if (f2 != 0.0f) {
-                this.k0 = f2 - 0.10666667f;
-                invalidate();
-            }
-        }
-        this.k0 = Utilities.i(this.k0, 1.0f, 0.0f);
-        if (this.n0 == 1.0f) {
-        }
-        b(canvas);
-        c(canvas);
-        super.dispatchDraw(canvas);
-    }
-
-    public final void e(boolean z, boolean z2) {
-        ki2 ki2Var = this.b;
-        if (ki2Var.getVisibility() != 0) {
-            ki2Var.setVisibility(0);
-        }
-        ki2Var.a(z, z2);
-    }
-
-    public final void f(dc7 dc7Var, boolean z) {
-        TLRPC.PhotoSize photoSize;
-        this.c = z;
-        this.R = dc7Var;
-        TLRPC.Document I0 = dc7Var.I0();
-        if (I0 != null) {
-            photoSize = pg4.y(I0.thumbs, 360, false, null, false);
-        } else {
-            photoSize = null;
-        }
-        boolean z2 = photoSize instanceof TLRPC.TL_photoSize;
-        RadialProgress2 radialProgress2 = this.a0;
-        if (!z2 && !(photoSize instanceof TLRPC.TL_photoSizeProgressive)) {
-            Bitmap bitmap = dc7Var.J1;
-            if (bitmap == null) {
-                bitmap = null;
-            }
-            if (bitmap != null) {
-                radialProgress2.w.d0(bitmap);
+                i2++;
             } else {
-                String v0 = dc7Var.v0(true);
-                if (!TextUtils.isEmpty(v0)) {
-                    radialProgress2.g(v0);
-                } else {
-                    radialProgress2.h(null, null, null);
-                }
+                arrayList.add(new xoa(actionBarPopupWindow$ActionBarPopupWindowLayout));
+                break;
             }
-        } else {
-            radialProgress2.h(photoSize, I0, dc7Var);
         }
-        g(false, false);
-        requestLayout();
-    }
-
-    public final void g(boolean z, boolean z2) {
-        boolean z3;
-        byte b;
-        int i;
-        String W0 = this.R.W0();
-        if (TextUtils.isEmpty(W0)) {
-            return;
-        }
-        dc7 dc7Var = this.R;
-        if (!dc7Var.y0 && !dc7Var.z0) {
-            z3 = false;
-        } else {
-            z3 = true;
-        }
-        if (apa.v0 && dc7Var.W3() && ((int) dc7.E0(this.R.k)) != 0) {
-            if (z3) {
-                b = 1;
-            } else {
-                b = 2;
-            }
-            this.f = b;
-            z3 = true;
-        } else {
-            this.f = (byte) 0;
-            this.W = -1;
-            b = 0;
-        }
-        int i2 = this.T;
-        RadialProgress2 radialProgress2 = this.a0;
-        if (b != 0) {
-            if (this.R.c4()) {
-                i = yle.yc;
-            } else {
-                i = yle.Te;
-            }
-            radialProgress2.k(yle.u0(i, this.g0));
-            boolean H = MediaController.x().H(this.R);
-            if (H && (!H || !MediaController.x().G())) {
-                this.V = (byte) 1;
-            } else {
-                this.V = (byte) 0;
-            }
-            radialProgress2.setIcon(getIconForCurrentState(), z, z2);
-            if (this.f == 1) {
-                bu3.q(i2).v(this);
-                this.W = -1;
-                radialProgress2.j(getMiniIconForCurrentState(), z, z2);
-                return;
-            }
-            bu3.q(i2).a(W0, this.R, this);
-            if (!pg4.I(i2).V(W0)) {
-                this.W = 0;
-                radialProgress2.j(getMiniIconForCurrentState(), z, z2);
-                return;
-            }
-            this.W = 1;
-            radialProgress2.j(getMiniIconForCurrentState(), z, z2);
-            Float s = zt5.z().s(W0);
-            if (s != null) {
-                radialProgress2.n(z2, s.floatValue());
-            } else {
-                radialProgress2.n(z2, 0.0f);
-            }
-        } else if (z3) {
-            bu3.q(i2).v(this);
-            boolean H2 = MediaController.x().H(this.R);
-            if (H2 && (!H2 || !MediaController.x().G())) {
-                this.V = (byte) 1;
-            } else {
-                this.V = (byte) 0;
-            }
-            radialProgress2.n(z2, 1.0f);
-            radialProgress2.setIcon(getIconForCurrentState(), z, z2);
-            invalidate();
-        } else {
-            bu3.q(i2).a(W0, this.R, this);
-            if (!pg4.I(i2).V(W0)) {
-                this.V = (byte) 2;
-                radialProgress2.n(z2, 0.0f);
-            } else {
-                this.V = (byte) 4;
-                Float s2 = zt5.z().s(W0);
-                if (s2 != null) {
-                    radialProgress2.n(z2, s2.floatValue());
-                } else {
-                    radialProgress2.n(z2, 0.0f);
-                }
-            }
-            radialProgress2.setIcon(getIconForCurrentState(), z, z2);
-            invalidate();
-        }
-    }
-
-    public dc7 getMessage() {
-        return this.R;
-    }
-
-    @Override
-    public int getObserverTag() {
-        return this.U;
-    }
-
-    @Override
-    public final void j(long j, long j2) {
-        this.a0.n(true, Math.min(1.0f, ((float) j) / ((float) j2)));
-        if (this.f != 0) {
-            if (this.W != 1) {
-                g(false, true);
-            }
-        } else if (this.V != 4) {
-            g(false, true);
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a0.d();
-        g(false, false);
-        int i = this.T;
-        ex7.f(i).b(this, ex7.h2);
-        ex7.f(i).b(this, ex7.i2);
-        ex7.f(i).b(this, ex7.j2);
-        this.y = nn.update(0, this, this.y, this.s);
-        this.I = nn.update(0, this, this.I, this.L);
-        this.N = nn.update(0, this, this.N, this.Q);
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setBackground(null);
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setBackgroundDrawable(null);
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setPadding(0, 0, 0, 0);
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setEdgeRowsInset(i);
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        int i = this.T;
-        bu3.q(i).v(this);
-        this.a0.e();
-        ex7.f(i).n(this, ex7.h2);
-        ex7.f(i).n(this, ex7.i2);
-        ex7.f(i).n(this, ex7.j2);
-        nn.release(this, this.y);
-        nn.release(this, this.I);
-        nn.release(this, this.N);
+        if (!this.L && !this.c0) {
+            return;
+        }
+        e();
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        String M0;
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setEnabled(true);
-        if (this.R.W3()) {
-            accessibilityNodeInfo.setText(fj6.a0("AccDescrMusicInfo", null, 2131754827, this.R.B1(true), this.R.D1(true)));
-        } else if (this.s != null && this.L != null) {
-            accessibilityNodeInfo.setText(((Object) this.s.getText()) + ", " + ((Object) this.L.getText()));
-        }
-        if (this.b.a.q) {
-            accessibilityNodeInfo.setCheckable(true);
-            accessibilityNodeInfo.setChecked(true);
-        }
-        int iconForCurrentState = getIconForCurrentState();
-        if (iconForCurrentState != 1) {
-            if (iconForCurrentState != 2) {
-                if (iconForCurrentState != 3) {
-                    M0 = fj6.M0(2131754925, "AccActionPlay");
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout;
+        float f;
+        float M;
+        float f2;
+        if (this.d != null && (actionBarPopupWindow$ActionBarPopupWindowLayout = this.f) != null && actionBarPopupWindow$ActionBarPopupWindowLayout.getParent() == this) {
+            d();
+            int measuredWidth = this.f.getMeasuredWidth();
+            int measuredHeight = this.f.getMeasuredHeight();
+            boolean z2 = this.s;
+            RectF rectF = this.e0;
+            if (z2) {
+                if (!this.d.d()) {
+                    f2 = rectF.centerX() - (measuredWidth / 2.0f);
                 } else {
-                    M0 = fj6.M0(2131754937, "AccActionCancelDownload");
+                    if (rf6.a0) {
+                        f = rectF.right + pm.M(6.0f);
+                        M = measuredWidth;
+                    } else {
+                        f = rectF.left;
+                        M = pm.M(6.0f);
+                    }
+                    f2 = f - M;
                 }
+                int max = (int) Math.max(pm.M(8.0f), Math.min(zo6.A(8.0f, getWidth(), measuredWidth), f2));
+                int rawContentBottom = getRawContentBottom();
+                if (rawContentBottom - measuredHeight < this.q0) {
+                    rawContentBottom = Math.min(Math.max(rawContentBottom, this.r0), this.q0 + measuredHeight);
+                }
+                this.f.layout(max, rawContentBottom - measuredHeight, measuredWidth + max, rawContentBottom);
+            } else if (this.w) {
+                if (!this.x) {
+                    this.x = true;
+                    int rawContentTop = getRawContentTop();
+                    if (rawContentTop + measuredHeight > this.r0) {
+                        rawContentTop = Math.max(Math.min(rawContentTop, this.q0), this.r0 - measuredHeight);
+                    }
+                    this.H = rawContentTop;
+                    this.y = (int) Math.max(pm.M(8.0f), Math.min(zo6.A(8.0f, getWidth(), measuredWidth), rectF.centerX() - (measuredWidth / 2.0f)));
+                }
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = this.f;
+                int i5 = this.y;
+                int i6 = this.H;
+                actionBarPopupWindow$ActionBarPopupWindowLayout2.layout(i5, i6, measuredWidth + i5, measuredHeight + i6);
             } else {
-                M0 = fj6.M0(2131754934, "AccActionDownload");
-            }
-        } else {
-            M0 = fj6.M0(2131754926, "AccActionPause");
-        }
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, M0));
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return onTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onMeasure(int r26, int r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yoa.onMeasure(int, int):void");
-    }
-
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yoa.onTouchEvent(android.view.MotionEvent):boolean");
-    }
-
-    @Override
-    public final boolean performAccessibilityAction(int i, Bundle bundle) {
-        if (i == 16) {
-            a();
-            return true;
-        }
-        return super.performAccessibilityAction(i, bundle);
-    }
-
-    public void setCheckForButtonPress(boolean z) {
-        this.S = z;
-    }
-
-    public void setEnterAnimationAlpha(float f) {
-        if (this.n0 != f) {
-            this.n0 = f;
-            invalidate();
-        }
-    }
-
-    public void setGlobalGradientView(lp4 lp4Var) {
-        this.o0 = lp4Var;
-    }
-
-    public void setNeedPlayMessageListener(vbf vbfVar) {
-        this.m0 = vbfVar;
-    }
-
-    @Override
-    public final void updateColors() {
-        dc7 dc7Var;
-        int i;
-        try {
-            TextPaint textPaint = this.l0;
-            ule uleVar = this.g0;
-            if (textPaint != null) {
-                textPaint.setColor(yle.u0(yle.A6, uleVar));
-            }
-            RadialProgress2 radialProgress2 = this.a0;
-            if (radialProgress2 != null && this.f != 0 && (dc7Var = this.R) != null) {
-                if (dc7Var.c4()) {
-                    i = yle.yc;
-                } else {
-                    i = yle.Te;
+                int menuShiftX = this.d.getMenuShiftX() + ((int) rectF.right);
+                int rawContentTop2 = getRawContentTop();
+                if (rawContentTop2 + measuredHeight > this.r0) {
+                    rawContentTop2 = Math.max(Math.min(rawContentTop2, this.q0), this.r0 - measuredHeight);
                 }
-                radialProgress2.k(yle.u0(i, uleVar));
+                int max2 = Math.max(pm.M(8.0f), menuShiftX - measuredWidth);
+                this.f.layout(max2, rawContentTop2, measuredWidth + max2, measuredHeight + rawContentTop2);
             }
-            invalidate();
-        } catch (Exception e) {
-            ug4.g(e, true);
         }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void onMeasure(int i, int i2) {
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout;
+        int min;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        if (this.d != null && (actionBarPopupWindow$ActionBarPopupWindowLayout = this.f) != null && actionBarPopupWindow$ActionBarPopupWindowLayout.getParent() == this) {
+            d();
+            c(size2);
+            boolean z = this.s;
+            int i3 = this.r0;
+            if (z) {
+                min = Math.max(i3, getRawContentBottom()) - this.q0;
+            } else {
+                min = i3 - Math.min(getRawContentTop(), this.q0);
+            }
+            int menuMaxHeight = this.d.getMenuMaxHeight();
+            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = this.f;
+            int g = qp8.g(16.0f, size, Integer.MIN_VALUE);
+            int M = pm.M(48.0f);
+            if (menuMaxHeight > 0) {
+                min = Math.min(menuMaxHeight, min);
+            }
+            actionBarPopupWindow$ActionBarPopupWindowLayout2.measure(g, View.MeasureSpec.makeMeasureSpec(Math.max(M, min), Integer.MIN_VALUE));
+        }
     }
 
-    @Override
-    public final void n(long j, long j2) {
+    public void setOnClosed(Runnable runnable) {
+        this.R = runnable;
+    }
+
+    public void setOnShownChanged(yjf yjfVar) {
+        this.S = yjfVar;
     }
 }

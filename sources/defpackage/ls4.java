@@ -1,9 +1,6 @@
 package defpackage;
 
-import android.database.Cursor;
-import android.net.Uri;
+import java.util.ArrayList;
 public interface ls4 {
-    Cursor O(Uri uri, String[] strArr, String[] strArr2);
-
-    void close();
+    boolean a(ArrayList arrayList, ArrayList arrayList2);
 }

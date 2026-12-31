@@ -1,4 +1,4 @@
 package defpackage;
-public final class dng {
-    public int a;
+public abstract class dng extends xcg implements rng {
+    public static final int b = 0;
 }

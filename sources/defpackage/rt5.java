@@ -1,36 +1,69 @@
 package defpackage;
-public final class rt5 implements Runnable {
-    public final byte a;
-    public final ut5 b;
 
-    public rt5(ut5 ut5Var, byte b) {
-        this.a = b;
-        this.b = ut5Var;
+import android.graphics.Bitmap;
+import android.os.SystemClock;
+import com.google.android.gms.tasks.Task;
+import java.util.HashMap;
+public final class rt5 {
+    public volatile Bitmap a;
+    public final int b;
+    public final int c;
+    public final int d;
+
+    public rt5(int i, Bitmap bitmap) {
+        z6i.h(bitmap);
+        this.a = bitmap;
+        this.b = bitmap.getWidth();
+        this.c = bitmap.getHeight();
+        boolean z = true;
+        if (i != 0 && i != 90 && i != 180 && i != 270) {
+            z = false;
+        }
+        z6i.a("Invalid rotation. Only 0, 90, 180, 270 are supported currently.", z);
+        this.d = i;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ut5 ut5Var = this.b;
-        switch (b) {
-            case 0:
-                zt5 zt5Var = ut5Var.h;
-                ThreadLocal threadLocal = zt5.I;
-                zt5Var.R(true);
-                return;
-            case 1:
-                ut5Var.h.u.remove(ut5Var.a.e);
-                nm.h3(new rt5(ut5Var, (byte) 3));
-                return;
-            case 2:
-                zt5 zt5Var2 = ut5Var.h;
-                ThreadLocal threadLocal2 = zt5.I;
-                zt5Var2.R(true);
-                return;
-            default:
-                nt5 nt5Var = ut5Var.a;
-                ex7.f(nt5Var.o).k(146, nt5Var.e, 1);
-                return;
+    public static rt5 a(int i, Bitmap bitmap) {
+        nei b;
+        String a;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        rt5 rt5Var = new rt5(i, bitmap);
+        int height = bitmap.getHeight();
+        int width = bitmap.getWidth();
+        int allocationByteCount = bitmap.getAllocationByteCount();
+        synchronized (ifi.class) {
+            b = ifi.b(new Object());
         }
+        long elapsedRealtime2 = SystemClock.elapsedRealtime() - elapsedRealtime;
+        dzh dzhVar = dzh.INPUT_IMAGE_CONSTRUCTION;
+        Task task = b.e;
+        long elapsedRealtime3 = SystemClock.elapsedRealtime();
+        HashMap hashMap = b.i;
+        if (hashMap.get(dzhVar) != null && elapsedRealtime3 - ((Long) hashMap.get(dzhVar)).longValue() <= 30000) {
+            return rt5Var;
+        }
+        hashMap.put(dzhVar, Long.valueOf(elapsedRealtime3));
+        ?? obj = new Object();
+        obj.c = wwh.BITMAP;
+        obj.b = xxh.BITMAP;
+        obj.d = Integer.valueOf(allocationByteCount & Integer.MAX_VALUE);
+        obj.f = Integer.valueOf(height & Integer.MAX_VALUE);
+        obj.e = Integer.valueOf(width & Integer.MAX_VALUE);
+        obj.a = Long.valueOf(elapsedRealtime2 & Long.MAX_VALUE);
+        obj.h = Integer.valueOf(i & Integer.MAX_VALUE);
+        gyh gyhVar = new gyh(obj);
+        qqf qqfVar = new qqf((byte) 23);
+        qqfVar.d = gyhVar;
+        ?? obj2 = new Object();
+        obj2.b = new Object();
+        obj2.a = qqfVar;
+        rfi.k();
+        if (task.isSuccessful()) {
+            a = (String) task.getResult();
+        } else {
+            a = j66.c.a(b.g);
+        }
+        emg.a(1, new ty1(b, obj2, a));
+        return rt5Var;
     }
 }

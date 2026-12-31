@@ -1,26 +1,48 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class ird extends TLMethod {
-    public String code;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
-    }
+import org.telegram.tgnet.Vector;
+public final class ird extends hrd {
+    private int flags;
+    public ArrayList<grd> gasless_messages;
+    public ArrayList<grd> messages;
+    public String sale_address;
 
     @Override
     public final String getName() {
-        return "auth.checkRecoveryPassword";
+        return "payments.starGiftOnchainFixedSalePayload";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.sale_address = inputSerializedData.readString(z);
+        this.messages = Vector.deserialize(inputSerializedData, new ppd((byte) 13), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.gasless_messages = Vector.deserialize(inputSerializedData, new ppd((byte) 13), z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(221691769);
-        outputSerializedData.writeString(this.code);
+        boolean z;
+        outputSerializedData.writeInt32(-2097560905);
+        int i = this.flags;
+        if (this.gasless_messages != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.sale_address);
+        Vector.serialize(outputSerializedData, this.messages);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            Vector.serialize(outputSerializedData, this.gasless_messages);
+        }
     }
 }

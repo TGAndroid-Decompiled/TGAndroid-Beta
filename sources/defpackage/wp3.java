@@ -1,27 +1,65 @@
 package defpackage;
-
-import android.text.TextUtils;
 public final class wp3 {
-    public final String a;
-    public final String b;
-    public final String c;
+    public final byte a;
+    public final bq3 b;
 
-    public wp3(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = str2.isEmpty() ? str : zt6.o(str, "/", str2);
+    public wp3(bq3 bq3Var, byte b) {
+        this.a = b;
+        this.b = bq3Var;
     }
 
-    public final boolean a() {
-        if (TextUtils.isEmpty(this.a) && TextUtils.isEmpty(this.b) && TextUtils.isEmpty(this.c)) {
-            return true;
+    public final void a(final float f) {
+        byte b = this.a;
+        final bq3 bq3Var = this.b;
+        switch (b) {
+            case 0:
+                bq3Var.f.post(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        float f2 = f;
+                        bq3 bq3Var2 = bq3Var;
+                        switch (b2) {
+                            case 0:
+                                if (!bq3Var2.i) {
+                                    bq3Var2.d.h(f2);
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (!bq3Var2.i) {
+                                    bq3Var2.d.h(f2);
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
+            default:
+                bq3Var.f.post(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        float f2 = f;
+                        bq3 bq3Var2 = bq3Var;
+                        switch (b2) {
+                            case 0:
+                                if (!bq3Var2.i) {
+                                    bq3Var2.d.h(f2);
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (!bq3Var2.i) {
+                                    bq3Var2.d.h(f2);
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
         }
-        return false;
-    }
-
-    public wp3(String str, String str2, String str3) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
     }
 }

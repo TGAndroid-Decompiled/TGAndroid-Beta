@@ -1,240 +1,128 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
+import android.content.Context;
 import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
 import android.widget.TextView;
+import org.telegram.ui.Components.RadioButton;
 public final class i79 extends FrameLayout {
-    public int H;
-    public boolean I;
-    public i63 J;
-    public c08 K;
-    public c08 L;
-    public uj6 M;
-    public r87 N;
-    public TextView O;
-    public boolean P;
-    public k2d Q;
-    public int R;
-    public boolean S;
-    public bk T;
-    public vj6 U;
-    public VelocityTracker a;
-    public int b;
-    public int c;
-    public int d;
-    public boolean e;
-    public boolean f;
-    public AnimatorSet h;
-    public Rect n;
-    public boolean r;
-    public AnimatorSet s;
-    public sn8 w;
-    public boolean x;
-    public int y;
+    public final TextView a;
+    public final TextView b;
+    public final RadioButton c;
+    public byte d;
 
-    public final void a() {
-        sn8 sn8Var = this.w;
-        if (this.r) {
-            return;
-        }
-        this.r = true;
-        AnimatorSet animatorSet = this.s;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            this.s = null;
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.s = animatorSet2;
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(sn8Var, View.TRANSLATION_Y, nm.M(10.0f) + sn8Var.getMeasuredHeight()));
-        if (this.I) {
-            float measuredHeight = sn8Var.getMeasuredHeight();
-            this.s.setDuration(Math.max(60, (int) (((measuredHeight - sn8Var.getTranslationY()) * 250.0f) / measuredHeight)));
-            this.I = false;
+    public i79(Context context, wue wueVar) {
+        super(context);
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        this.d = (byte) 50;
+        RadioButton radioButton = new RadioButton(context);
+        this.c = radioButton;
+        radioButton.setSize(pm.M(20.0f));
+        bwe.O(radioButton, ave.x5, ave.y5, wueVar);
+        boolean z = rf6.a0;
+        if (z) {
+            i = 5;
         } else {
-            this.s.setDuration(250L);
+            i = 3;
         }
-        this.s.setInterpolator(i63.f);
-        this.s.addListener(new h79(this, (byte) 2));
-        ex7.e().k(ex7.l1, 512);
-        this.s.start();
+        int i9 = i | 48;
+        if (z) {
+            i2 = 0;
+        } else {
+            i2 = 18;
+        }
+        addView(radioButton, g2i.d(22, 22.0f, i9, i2, 14.0f, z ? 18 : 0, 0.0f));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        bwe.X(textView, ave.d5, wueVar);
+        qp8.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        if (rf6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        textView.setGravity(i3 | 16);
+        boolean z2 = rf6.a0;
+        if (z2) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        int i10 = i4 | 48;
+        if (z2) {
+            i5 = 21;
+        } else {
+            i5 = 51;
+        }
+        float f = i5;
+        if (z2) {
+            i6 = 51;
+        } else {
+            i6 = 21;
+        }
+        addView(textView, g2i.d(-2, -2.0f, i10, f, 13.0f, i6, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        bwe.X(textView2, ave.s6, wueVar);
+        textView2.setTextSize(1, 14.0f);
+        if (rf6.a0) {
+            i7 = 5;
+        } else {
+            i7 = 3;
+        }
+        textView2.setGravity(i7 | 16);
+        textView2.setVisibility(8);
+        boolean z3 = rf6.a0;
+        int i11 = (z3 ? 5 : 3) | 48;
+        if (z3) {
+            i8 = 21;
+        } else {
+            i8 = 51;
+        }
+        addView(textView2, g2i.d(-2, -2.0f, i11, i8, 37.0f, z3 ? 51 : 21, 0.0f));
     }
 
-    public final boolean b(MotionEvent motionEvent, boolean z) {
-        float translationY;
-        sn8 sn8Var = this.w;
-        if (!this.r) {
-            if (motionEvent != null && ((motionEvent.getAction() == 0 || motionEvent.getAction() == 2) && !this.f && !this.e && motionEvent.getPointerCount() == 1)) {
-                this.b = (int) motionEvent.getX();
-                int y = (int) motionEvent.getY();
-                this.c = y;
-                if (y >= sn8Var.getTop() && this.b >= sn8Var.getLeft() && this.b <= sn8Var.getRight()) {
-                    this.d = motionEvent.getPointerId(0);
-                    this.e = true;
-                    AnimatorSet animatorSet = this.h;
-                    if (animatorSet != null) {
-                        animatorSet.cancel();
-                        this.h = null;
-                    }
-                    VelocityTracker velocityTracker = this.a;
-                    if (velocityTracker != null) {
-                        velocityTracker.clear();
-                    }
-                } else {
-                    requestDisallowInterceptTouchEvent(true);
-                    a();
-                    return true;
-                }
-            } else {
-                float f = 0.0f;
-                if (motionEvent != null && motionEvent.getAction() == 2 && motionEvent.getPointerId(0) == this.d) {
-                    if (this.a == null) {
-                        this.a = VelocityTracker.obtain();
-                    }
-                    float abs = Math.abs((int) (motionEvent.getX() - this.b));
-                    float y2 = ((int) motionEvent.getY()) - this.c;
-                    this.a.addMovement(motionEvent);
-                    if (this.e && !this.f && y2 > 0.0f && y2 / 3.0f > Math.abs(abs) && Math.abs(y2) >= this.H) {
-                        this.c = (int) motionEvent.getY();
-                        this.e = false;
-                        this.f = true;
-                        requestDisallowInterceptTouchEvent(true);
-                    } else if (this.f) {
-                        float translationY2 = sn8Var.getTranslationY() + y2;
-                        if (translationY2 >= 0.0f) {
-                            f = translationY2;
-                        }
-                        sn8Var.setTranslationY(f);
-                        this.c = (int) motionEvent.getY();
-                    }
-                } else if (motionEvent == null || (motionEvent.getPointerId(0) == this.d && (motionEvent.getAction() == 3 || motionEvent.getAction() == 1 || motionEvent.getAction() == 6))) {
-                    VelocityTracker velocityTracker2 = this.a;
-                    if (velocityTracker2 == null) {
-                        velocityTracker2 = VelocityTracker.obtain();
-                        this.a = velocityTracker2;
-                    }
-                    velocityTracker2.computeCurrentVelocity(1000);
-                    float translationY3 = sn8Var.getTranslationY();
-                    if (!this.f && translationY3 == 0.0f) {
-                        this.e = false;
-                        this.f = false;
-                    } else {
-                        float xVelocity = this.a.getXVelocity();
-                        float yVelocity = this.a.getYVelocity();
-                        if ((sn8Var.getTranslationY() < nm.d1(false, 0.8f) && (yVelocity < 3500.0f || Math.abs(yVelocity) < Math.abs(xVelocity))) || (yVelocity < 0.0f && Math.abs(yVelocity) >= 3500.0f)) {
-                            AnimatorSet animatorSet2 = new AnimatorSet();
-                            this.h = animatorSet2;
-                            animatorSet2.playTogether(ObjectAnimator.ofFloat(sn8Var, View.TRANSLATION_Y, 0.0f));
-                            this.h.setDuration((int) ((Math.max(0.0f, translationY) / nm.d1(false, 0.8f)) * 150.0f));
-                            this.h.setInterpolator(i63.g);
-                            this.h.addListener(new h79(this, (byte) 0));
-                            ex7.e().k(ex7.l1, 512);
-                            this.h.start();
-                        } else {
-                            this.I = true;
-                            a();
-                        }
-                        this.f = false;
-                    }
-                    VelocityTracker velocityTracker3 = this.a;
-                    if (velocityTracker3 != null) {
-                        velocityTracker3.recycle();
-                        this.a = null;
-                    }
-                    this.d = -1;
-                }
-            }
-            if ((!z && this.e) || this.f) {
-                return true;
-            }
-        }
-        return false;
+    public final void a(int i, int i2) {
+        this.c.b(i, i2);
     }
 
-    public final void c(boolean r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i79.c(boolean):void");
+    public final void b(CharSequence charSequence, boolean z) {
+        this.a.setText(charSequence);
+        this.b.setVisibility(8);
+        this.c.a(z, false);
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.r) {
-            return true;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    public View getCustomView() {
-        return this.T;
-    }
-
-    public boolean getRadiusSet() {
-        return this.P;
-    }
-
-    public float getValue() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i79.getValue():float");
-    }
-
-    @Override
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.r || b(motionEvent, true)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void onLayout(boolean r9, int r10, int r11, int r12, int r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i79.onLayout(boolean, int, int, int, int):void");
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.c.f);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        i79 i79Var;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        getRootView();
-        getWindowVisibleDisplayFrame(this.n);
-        setMeasuredDimension(size, size2);
-        sn8 sn8Var = this.w;
-        sn8Var.measure(View.MeasureSpec.makeMeasureSpec((this.y << 1) + size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, Integer.MIN_VALUE));
-        int childCount = getChildCount();
-        int i3 = 0;
-        while (i3 < childCount) {
-            View childAt = this.getChildAt(i3);
-            if (childAt.getVisibility() != 8 && childAt != sn8Var) {
-                i79Var = this;
-                i79Var.measureChildWithMargins(childAt, View.MeasureSpec.makeMeasureSpec(size, 1073741824), 0, View.MeasureSpec.makeMeasureSpec(size2, 1073741824), 0);
-            } else {
-                i79Var = this;
-            }
-            i3++;
-            this = i79Var;
+        int i3;
+        TextView textView = this.b;
+        if (textView.getVisibility() == 0) {
+            textView.measure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i) - pm.M(72.0f), 1073741824), i2);
         }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.r && !b(motionEvent, false)) {
-            return false;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
+        int M = pm.M(this.d);
+        if (textView.getVisibility() == 0) {
+            i3 = textView.getMeasuredHeight() + pm.M(4.0f);
+        } else {
+            i3 = 0;
         }
-        return true;
-    }
-
-    @Override
-    public final void requestDisallowInterceptTouchEvent(boolean z) {
-        if (this.e && !this.f) {
-            onTouchEvent(null);
-        }
-        super.requestDisallowInterceptTouchEvent(z);
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(M + i3, 1073741824));
     }
 }

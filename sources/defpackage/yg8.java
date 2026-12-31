@@ -1,62 +1,74 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.nio.ByteBuffer;
-import java.util.zip.Deflater;
-import java.util.zip.DeflaterOutputStream;
-public final class yg8 extends g0g {
-    public static final byte[] e = {0, 0, -1, -1};
-    public int c;
-    public ne d;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
+public final class yg8 extends nc9 {
+    public final float k;
+    public final LinearInterpolator i = new LinearInterpolator();
+    public final DecelerateInterpolator j = new DecelerateInterpolator(1.5f);
+    public int l = 0;
+    public int m = 0;
 
-    public static byte[] a(byte[] r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yg8.a(byte[]):byte[]");
+    public yg8(Context context) {
+        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
     }
 
-    public final byte[] b(byte[] bArr) {
-        int i = this.c;
-        if (i == 32768 || bArr.length < i) {
-            try {
-                ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-                Deflater deflater = new Deflater(-1, true);
-                DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
-                deflaterOutputStream.write(bArr, 0, bArr.length);
-                deflaterOutputStream.close();
-                deflater.end();
-                return a(byteArrayOutputStream.toByteArray());
-            } catch (Exception e2) {
-                throw new f0g(42, h50.i("Failed to compress the message: ", e2.getMessage()), e2);
-            }
+    @Override
+    public final PointF a(int i) {
+        cc9 cc9Var = this.c;
+        if (cc9Var instanceof l86) {
+            return ((l86) cc9Var).D0(i);
         }
-        return bArr;
+        return null;
     }
 
-    public final byte[] c(byte[] bArr) {
-        ne neVar = new ne(bArr.length + 4, (byte) 3);
-        neVar.P(bArr);
-        neVar.P(e);
-        ne neVar2 = this.d;
-        if (neVar2 == null) {
-            neVar2 = new ne(0, (byte) 3);
-            this.d = neVar2;
+    @Override
+    public final void d(int i, int i2, mc9 mc9Var) {
+        if (this.b.y.r() == 0) {
+            h();
+            return;
         }
-        int i = neVar2.b;
-        try {
-            fh3.a(neVar, neVar2);
-            ne neVar3 = this.d;
-            byte[] V = neVar3.V(i, neVar3.b);
-            ne neVar4 = this.d;
-            if (((ByteBuffer) neVar4.c).capacity() > 0) {
-                int i2 = neVar4.b;
-                byte[] V2 = neVar4.V(i2, i2);
-                ByteBuffer wrap = ByteBuffer.wrap(V2);
-                neVar4.c = wrap;
-                wrap.position(V2.length);
-                neVar4.b = V2.length;
+        int i3 = this.l;
+        int i4 = i3 - i;
+        int i5 = 0;
+        if (i3 * i4 <= 0) {
+            i4 = 0;
+        }
+        this.l = i4;
+        int i6 = this.m;
+        int i7 = i6 - i2;
+        if (i6 * i7 > 0) {
+            i5 = i7;
+        }
+        this.m = i5;
+        if (i4 == 0 && i5 == 0) {
+            PointF a = a(this.a);
+            if (a != null && (a.x != 0.0f || a.y != 0.0f)) {
+                nc9.b(a);
+                this.l = (int) (a.x * 10000.0f);
+                this.m = (int) (a.y * 10000.0f);
+                mc9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
+                return;
             }
-            return V;
-        } catch (Exception e2) {
-            throw new f0g(43, h50.i("Failed to decompress the message: ", e2.getMessage()), e2);
+            mc9Var.d = this.a;
+            h();
         }
+    }
+
+    @Override
+    public final void f() {
+        this.m = 0;
+        this.l = 0;
+    }
+
+    @Override
+    public final void g(android.view.View r8, defpackage.mc9 r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yg8.g(android.view.View, mc9):void");
+    }
+
+    @Override
+    public final void e() {
     }
 }

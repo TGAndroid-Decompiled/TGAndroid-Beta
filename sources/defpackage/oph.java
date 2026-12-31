@@ -1,17 +1,10 @@
 package defpackage;
-public final class oph implements s08 {
-    public static final oph a = new Object();
+
+import java.util.logging.Logger;
+public abstract class oph {
+    public static final int a = 0;
 
     static {
-        zkg.l(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, new cpg(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        Logger.getLogger(oph.class.getName());
     }
 }

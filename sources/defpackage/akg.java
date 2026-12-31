@@ -1,14 +1,37 @@
 package defpackage;
-public abstract class akg {
-    public static final tc4 a;
-    public static final tc4[] b;
 
-    static {
-        tc4 tc4Var = new tc4("fpnv_exchange_credential_response_for_phone_number_api", -1, 1L, true);
-        tc4 tc4Var2 = new tc4("fpnv_get_consent_screen_intent", -1, 1L, true);
-        tc4 tc4Var3 = new tc4("fpnv_get_digital_credential_payload_api", -1, 1L, true);
-        tc4 tc4Var4 = new tc4("fpnv_get_verification_support_info", -1, 1L, true);
-        a = tc4Var4;
-        b = new tc4[]{tc4Var, tc4Var2, tc4Var3, tc4Var4, new tc4("fpnv_test_sessions", -1, 1L, true), new tc4("fpnv_verify_phone_number", -1, 1L, true)};
+import android.os.IBinder;
+import android.os.IInterface;
+public final class akg extends w45 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
+        if (queryLocalInterface instanceof cjg) {
+            return (cjg) queryLocalInterface;
+        }
+        return new cjg(iBinder);
+    }
+
+    @Override
+    public final int i() {
+        return 12600000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

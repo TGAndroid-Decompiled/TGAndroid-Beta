@@ -1,96 +1,42 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Handler;
-import android.os.Looper;
-import android.view.TextureView;
-import android.view.View;
 import java.util.ArrayList;
-public final class hle extends TextureView {
-    public static Boolean f;
-    public fle a;
-    public final ap b;
-    public final ArrayList c;
-    public Runnable d;
-    public boolean e;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class hle extends TLMethod {
+    public c0c channel;
+    public boolean dark;
+    private int flags;
 
-    public hle(Context context, Runnable runnable) {
-        super(context);
-        this.b = new ap(this, (byte) 1);
-        this.c = new ArrayList();
-        this.d = runnable;
-        setOpaque(false);
-        setSurfaceTextureListener(new zy5(this, (byte) 6));
-    }
-
-    public static void b(Runnable runnable) {
-        if (runnable == null) {
-            return;
-        }
-        if (Thread.currentThread() != Looper.getMainLooper().getThread()) {
-            nm.h3(runnable);
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-276825834 != i) {
+            tLObject = null;
         } else {
-            runnable.run();
+            ?? tLObject2 = new TLObject();
+            tLObject2.top_posters = new ArrayList<>();
+            tLObject2.top_admins = new ArrayList<>();
+            tLObject2.top_inviters = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
         }
+        return (rsd) TLObject.TLdeserialize("stats.megagroupStats", tLObject, inputSerializedData, i, z);
     }
 
-    public static boolean c() {
-        Boolean bool = f;
-        if (bool == null) {
-            bool = Boolean.valueOf(mk7.g1().getBoolean("nothanos", false));
-            f = bool;
-        }
-        if (bool != null && bool.booleanValue()) {
-            return false;
-        }
-        return true;
+    @Override
+    public final String getName() {
+        return "stats.getMegagroupStats";
     }
 
-    public final void a(View view) {
-        int i = 0;
-        int i2 = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i2 >= arrayList.size()) {
-                break;
-            }
-            gle gleVar = (gle) arrayList.get(i2);
-            if (gleVar.a == view) {
-                Runnable runnable = gleVar.d;
-                if (runnable != null) {
-                    b(runnable);
-                    gleVar.d = null;
-                }
-                arrayList.remove(i2);
-                i2--;
-                z = true;
-            }
-            i2++;
-        }
-        if (!z) {
-            fle fleVar = this.a;
-            ArrayList arrayList2 = fleVar.a0;
-            if (fleVar.b.get()) {
-                Handler handler = fleVar.getHandler();
-                if (handler == null) {
-                    while (i < arrayList2.size()) {
-                        ele eleVar = (ele) arrayList2.get(i);
-                        if (eleVar.a.contains(view)) {
-                            Runnable runnable2 = eleVar.f;
-                            if (runnable2 != null) {
-                                b(runnable2);
-                                eleVar.f = null;
-                            }
-                            arrayList2.remove(i);
-                            i--;
-                        }
-                        i++;
-                    }
-                    return;
-                }
-                handler.sendMessage(handler.obtainMessage(5, view));
-            }
-        }
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-589330937);
+        int flag = TLObject.setFlag(this.flags, 1, this.dark);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.channel.serializeToStream(outputSerializedData);
     }
 }

@@ -1,24 +1,31 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class a3b extends ClickableSpan {
-    public final long a;
-    public final v4b b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
+public final class a3b extends AnimatorListenerAdapter {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final b3b e;
 
-    public a3b(v4b v4bVar, long j) {
-        this.b = v4bVar;
-        this.a = j;
+    public a3b(b3b b3bVar, int i, int i2, int i3, int i4) {
+        this.e = b3bVar;
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 
     @Override
-    public final void onClick(View view) {
-        this.b.Y1(this.a);
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(textPaint.linkColor);
+    public final void onAnimationEnd(Animator animator) {
+        int f = en2.f(1.0f, this.a, this.b);
+        b3b b3bVar = this.e;
+        b3bVar.r = f;
+        b3bVar.s = en2.f(1.0f, this.c, this.d);
+        b3bVar.H = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{b3bVar.r, b3bVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        b3bVar.invalidate();
     }
 }

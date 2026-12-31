@@ -1,23 +1,44 @@
 package defpackage;
 
-import java.util.List;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtpSender;
-import org.webrtc.RtpTransceiver;
-public final class s1a implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativePointerCallable {
-    public final List a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class s1a extends TLObject {
+    public int a;
+    public TLRPC.TL_decryptedMessageLayer b;
+    public ywb c;
+    public boolean d;
+    public byte e;
 
-    public s1a(List list) {
-        this.a = list;
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        inputSerializedData.readInt64(z);
+        this.a = inputSerializedData.readInt32(z);
+        this.b = TLRPC.TL_decryptedMessageLayer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (inputSerializedData.readBool(z)) {
+            this.c = ywb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.d = inputSerializedData.readBool(z);
     }
 
     @Override
-    public final Object call(long j) {
-        return RtpTransceiver.d(j, this.a);
-    }
-
-    @Override
-    public final void run(long j) {
-        RtpSender.c(j, this.a);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(1431655929);
+        outputSerializedData.writeInt64(0L);
+        outputSerializedData.writeInt32(this.a);
+        this.b.serializeToStream(outputSerializedData);
+        if (this.c != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        outputSerializedData.writeBool(z);
+        ywb ywbVar = this.c;
+        if (ywbVar != null) {
+            ywbVar.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeBool(this.d);
     }
 }

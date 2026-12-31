@@ -1,60 +1,73 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.TextureView;
-import android.view.View;
-import android.widget.FrameLayout;
-public abstract class dy5 extends FrameLayout {
-    public static final int e = 0;
-    public yx5 a;
-    public cy5 b;
-    public by5 c;
-    public boolean d;
+import java.util.AbstractCollection;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+public final class dy5 implements Iterable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public final void a(boolean z) {
-        ts1 ts1Var;
-        if (this.d != z) {
-            this.d = z;
-            by5 by5Var = this.c;
-            if (by5Var != null && (ts1Var = ((as1) by5Var).a.e0) != null) {
-                ts1Var.setRoundVideoUiFrameClockActive(z);
+    public dy5(HashMap hashMap) {
+        this.a = (byte) 1;
+        this.b = new HashMap();
+        this.c = new ArrayList();
+        String str = (String) hashMap.get("cookie");
+        if (str != null) {
+            for (String str2 : str.split(";")) {
+                String[] split = str2.trim().split("=");
+                if (split.length == 2) {
+                    ((HashMap) this.b).put(split[0], split[1]);
+                }
             }
         }
     }
 
-    public abstract View getButtonsLayout();
-
-    public abstract ay5 getCameraContainer();
-
-    public abstract RectF getCameraRect();
-
-    public abstract View getMuteImageView();
-
-    public abstract Paint getPaint();
-
-    public abstract TextureView getTextureView();
-
-    public final void setAnimationCallback(yx5 yx5Var) {
-        this.a = yx5Var;
+    public final void c() {
+        Iterator it = ((ArrayList) this.c).iterator();
+        if (!it.hasNext()) {
+            return;
+        }
+        throw zo6.l(it);
     }
 
-    public abstract void setInternalPadding(int i);
-
-    public abstract void setIsMessageTransition(boolean z);
-
-    public final void setRecordingUiFrameCallback(by5 by5Var) {
-        this.c = by5Var;
-        if (by5Var != null) {
-            boolean z = this.d;
-            ts1 ts1Var = ((as1) by5Var).a.e0;
-            if (ts1Var != null) {
-                ts1Var.setRoundVideoUiFrameClockActive(z);
-            }
+    @Override
+    public final Iterator iterator() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                Iterator it = ((AbstractCollection) obj).iterator();
+                it.getClass();
+                return new ey5(it, (xo8) this.c);
+            default:
+                return ((HashMap) obj).keySet().iterator();
         }
     }
 
-    public final void setTrimCallback(cy5 cy5Var) {
-        this.b = cy5Var;
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder("[");
+                boolean z = true;
+                for (Object obj : this) {
+                    if (!z) {
+                        sb.append(", ");
+                    }
+                    sb.append(obj);
+                    z = false;
+                }
+                sb.append(']');
+                return sb.toString();
+            default:
+                return super.toString();
+        }
+    }
+
+    public dy5(AbstractCollection abstractCollection, xo8 xo8Var) {
+        this.a = (byte) 0;
+        this.b = abstractCollection;
+        this.c = xo8Var;
     }
 }

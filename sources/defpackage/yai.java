@@ -1,24 +1,68 @@
 package defpackage;
-public final class yai implements k48 {
-    public final byte a;
-    public final tc4[] b;
-
-    public yai(tc4[] tc4VarArr, byte b) {
-        this.a = b;
-        this.b = tc4VarArr;
+public abstract class yai {
+    public static String a(String str) {
+        if (d(str)) {
+            return null;
+        }
+        if ("American Express".equalsIgnoreCase(str)) {
+            return "American Express";
+        }
+        if ("MasterCard".equalsIgnoreCase(str)) {
+            return "MasterCard";
+        }
+        if ("Diners Club".equalsIgnoreCase(str)) {
+            return "Diners Club";
+        }
+        if ("Discover".equalsIgnoreCase(str)) {
+            return "Discover";
+        }
+        if ("JCB".equalsIgnoreCase(str)) {
+            return "JCB";
+        }
+        if ("Visa".equalsIgnoreCase(str)) {
+            return "Visa";
+        }
+        return "Unknown";
     }
 
-    @Override
-    public final tc4[] a() {
-        byte b = this.a;
-        tc4[] tc4VarArr = this.b;
-        switch (b) {
-            case 0:
-                tc4[] tc4VarArr2 = l48.a;
-                return tc4VarArr;
-            default:
-                tc4[] tc4VarArr3 = l48.a;
-                return tc4VarArr;
+    public static String b(String str) {
+        if (d(str)) {
+            return null;
         }
+        if ("credit".equalsIgnoreCase(str)) {
+            return "credit";
+        }
+        if ("debit".equalsIgnoreCase(str)) {
+            return "debit";
+        }
+        if ("prepaid".equalsIgnoreCase(str)) {
+            return "prepaid";
+        }
+        return "unknown";
+    }
+
+    public static boolean c(String str, String... strArr) {
+        if (str != null) {
+            for (String str2 : strArr) {
+                if (str.startsWith(str2)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public static boolean d(String str) {
+        if (str != null && str.trim().length() != 0) {
+            return false;
+        }
+        return true;
+    }
+
+    public static String e(String str) {
+        if (d(str)) {
+            return null;
+        }
+        return str;
     }
 }

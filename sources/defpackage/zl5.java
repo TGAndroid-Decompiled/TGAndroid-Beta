@@ -1,40 +1,122 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class zl5 extends AnimatorListenerAdapter {
-    public final float[] a;
-    public final float b;
-    public final float c;
-    public final boolean d;
-    public final am5 e;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.os.AsyncTask;
+import java.io.BufferedInputStream;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.HashMap;
+import java.util.Map;
+public final class zl5 extends AsyncTask {
+    public final byte a = 0;
+    public final HashMap b = new HashMap();
+    public Exception c;
+    public final yjf d;
 
-    public zl5(am5 am5Var, float[] fArr, float f, float f2, boolean z) {
-        this.e = am5Var;
-        this.a = fArr;
-        this.b = f;
-        this.c = f2;
-        this.d = z;
+    public zl5(yjf yjfVar) {
+        this.d = yjfVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        float[] fArr = this.a;
-        fArr[0] = 1.0f;
-        this.e.a.b.l = nm.V1(this.b, this.c, 1.0f);
-        by4 by4Var = this.e.a.b;
-        float f = by4Var.f;
-        float f2 = (1.0f - fArr[0]) * 360.0f;
-        if (this.d) {
-            i = 1;
-        } else {
-            i = -1;
+    public final Object doInBackground(Object[] objArr) {
+        BufferedReader bufferedReader;
+        byte b = this.a;
+        HashMap hashMap = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(((String[]) objArr)[0]).openConnection();
+                    for (Map.Entry entry : hashMap.entrySet()) {
+                        if (entry.getKey() != null && entry.getValue() != null) {
+                            httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
+                        }
+                    }
+                    httpURLConnection.setRequestMethod("GET");
+                    httpURLConnection.setDoInput(true);
+                    int responseCode = httpURLConnection.getResponseCode();
+                    if (responseCode >= 200 && responseCode < 300) {
+                        if (httpURLConnection.getContentType() != null && httpURLConnection.getContentType().contains("svg")) {
+                            return jjb.f(new BufferedInputStream(httpURLConnection.getInputStream()), 64, 64);
+                        }
+                        return BitmapFactory.decodeStream(new BufferedInputStream(httpURLConnection.getInputStream()));
+                    }
+                    httpURLConnection.disconnect();
+                    return null;
+                } catch (Exception e) {
+                    this.c = e;
+                    return null;
+                }
+            default:
+                try {
+                    HttpURLConnection httpURLConnection2 = (HttpURLConnection) new URL(((String[]) objArr)[0]).openConnection();
+                    for (Map.Entry entry2 : hashMap.entrySet()) {
+                        if (entry2.getKey() != null && entry2.getValue() != null) {
+                            httpURLConnection2.setRequestProperty((String) entry2.getKey(), (String) entry2.getValue());
+                        }
+                    }
+                    httpURLConnection2.setRequestMethod("GET");
+                    httpURLConnection2.setDoInput(true);
+                    int responseCode2 = httpURLConnection2.getResponseCode();
+                    if (responseCode2 >= 200 && responseCode2 < 300) {
+                        bufferedReader = new BufferedReader(new InputStreamReader(httpURLConnection2.getInputStream()));
+                    } else {
+                        bufferedReader = new BufferedReader(new InputStreamReader(httpURLConnection2.getErrorStream()));
+                    }
+                    StringBuilder sb = new StringBuilder();
+                    while (true) {
+                        String readLine = bufferedReader.readLine();
+                        if (readLine != null) {
+                            sb.append(readLine);
+                        } else {
+                            bufferedReader.close();
+                            return sb.toString();
+                        }
+                    }
+                } catch (Exception e2) {
+                    this.c = e2;
+                    return null;
+                }
+                break;
         }
-        by4Var.f = (f2 * i) + f;
-        this.e.a.b.b();
-        am5 am5Var = this.e;
-        am5Var.a(am5Var.a.b.l);
-        this.e.a.j(750L);
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        byte b = this.a;
+        yjf yjfVar = this.d;
+        switch (b) {
+            case 0:
+                Bitmap bitmap = (Bitmap) obj;
+                b2g b2gVar = (b2g) yjfVar;
+                if (b2gVar != null) {
+                    if (this.c == null) {
+                        b2gVar.a(bitmap);
+                        return;
+                    } else {
+                        b2gVar.a(null);
+                        return;
+                    }
+                }
+                return;
+            default:
+                String str = (String) obj;
+                if (yjfVar != null) {
+                    if (this.c == null) {
+                        yjfVar.a(str);
+                        return;
+                    } else {
+                        yjfVar.a(null);
+                        return;
+                    }
+                }
+                return;
+        }
+    }
+
+    public zl5(b2g b2gVar) {
+        this.d = b2gVar;
     }
 }

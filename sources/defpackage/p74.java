@@ -1,5 +1,4 @@
 package defpackage;
-
-import java.util.List;
-public interface p74 extends List {
+public final class p74 {
+    public static final p74 a = new Object();
 }

@@ -1,67 +1,166 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class za1 extends FrameLayout implements rle {
-    public final l59 a;
-    public final d69 b;
-    public bxb c;
+import android.graphics.Color;
+public final class za1 {
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final float f;
 
-    public za1(Context context) {
-        super(context);
-        int i;
-        int M;
-        String M0 = fj6.M0(2131742852, null);
-        d69 d69Var = new d69(context);
-        this.b = d69Var;
-        int ceil = (int) Math.ceil(d69Var.getPaint().measureText(M0));
-        l59 l59Var = new l59(context, null);
-        this.a = l59Var;
-        l59Var.Q0 = true;
-        l59Var.I0 = true;
-        if (fj6.a0) {
-            i = nm.M(44.0f) + ceil;
-        } else {
-            i = 0;
-        }
-        if (fj6.a0) {
-            M = 0;
-        } else {
-            M = nm.M(44.0f) + ceil;
-        }
-        l59Var.setPadding(i, 0, M, 0);
-        l59Var.e0 = 0;
-        l59Var.f0 = -nm.M(4.0f);
-        addView(l59Var, euh.c(-1.0f, -1));
-        d69Var.setText(M0);
-        d69Var.setTextSize(1, 14.0f);
-        ane.X(d69Var, yle.Bi, null);
-        d69Var.setProgressColor(yle.v0(null, yle.wi, false));
-        int i2 = yle.Ql;
-        int v0 = yle.v0(null, i2, false);
-        yle.v0(null, yle.zi, false);
-        d69Var.setBackground(qle.e(v0, 16.0f));
-        Drawable background = d69Var.getBackground();
-        wme M2 = ane.M(i2);
-        d69Var.setBackground(background);
-        ane.j(d69Var, background, M2, null, null);
-        d69Var.setPadding(nm.M(14.0f), 0, nm.M(14.0f), 0);
-        addView(d69Var, euh.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f));
+    public za1(float f, float f2, float f3, float f4, float f5, float f6) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
+        this.d = f4;
+        this.e = f5;
+        this.f = f6;
     }
 
-    @Override
-    public final void updateColors() {
-        try {
-            this.b.setProgressColor(yle.v0(null, yle.wi, false));
-            invalidate();
-        } catch (Exception e) {
-            ug4.g(e, true);
+    public static za1 a(int i) {
+        float f;
+        fsf fsfVar = fsf.k;
+        float b = v53.b(Color.red(i));
+        float b2 = v53.b(Color.green(i));
+        float b3 = v53.b(Color.blue(i));
+        float[][] fArr = v53.d;
+        float[] fArr2 = fArr[0];
+        float f2 = (fArr2[2] * b3) + (fArr2[1] * b2) + (fArr2[0] * b);
+        float[] fArr3 = fArr[1];
+        float f3 = (fArr3[2] * b3) + (fArr3[1] * b2) + (fArr3[0] * b);
+        float[] fArr4 = fArr[2];
+        float f4 = (b3 * fArr4[2]) + (b2 * fArr4[1]) + (b * fArr4[0]);
+        float[][] fArr5 = v53.a;
+        float[] fArr6 = fArr5[0];
+        float f5 = (fArr6[2] * f4) + (fArr6[1] * f3) + (fArr6[0] * f2);
+        float[] fArr7 = fArr5[1];
+        float f6 = fArr7[1] * f3;
+        float f7 = fArr7[2] * f4;
+        float[] fArr8 = fArr5[2];
+        float f8 = (f4 * fArr8[2]) + (f3 * fArr8[1]) + (f2 * fArr8[0]);
+        float[] fArr9 = fsfVar.g;
+        float f9 = fsfVar.i;
+        float f10 = fsfVar.d;
+        float f11 = fsfVar.a;
+        float f12 = fArr9[0] * f5;
+        float f13 = fArr9[1] * (f7 + f6 + (fArr7[0] * f2));
+        float f14 = fArr9[2] * f8;
+        float f15 = fsfVar.h;
+        float pow = (float) Math.pow((Math.abs(f12) * f15) / 100.0d, 0.42d);
+        float pow2 = (float) Math.pow((Math.abs(f13) * f15) / 100.0d, 0.42d);
+        float pow3 = (float) Math.pow((Math.abs(f14) * f15) / 100.0d, 0.42d);
+        float signum = ((Math.signum(f12) * 400.0f) * pow) / (pow + 27.13f);
+        float signum2 = ((Math.signum(f13) * 400.0f) * pow2) / (pow2 + 27.13f);
+        float signum3 = ((Math.signum(f14) * 400.0f) * pow3) / (pow3 + 27.13f);
+        double d = signum3;
+        float f16 = ((float) (((signum2 * (-12.0d)) + (signum * 11.0d)) + d)) / 11.0f;
+        float f17 = ((float) ((signum + signum2) - (d * 2.0d))) / 9.0f;
+        float f18 = signum2 * 20.0f;
+        float A = c50.A(signum3, 21.0f, (signum * 20.0f) + f18, 20.0f);
+        float f19 = (((signum * 40.0f) + f18) + signum3) / 20.0f;
+        float atan2 = (((float) Math.atan2(f17, f16)) * 180.0f) / 3.1415927f;
+        if (atan2 < 0.0f) {
+            atan2 += 360.0f;
+        } else if (atan2 >= 360.0f) {
+            atan2 -= 360.0f;
         }
+        float f20 = (3.1415927f * atan2) / 180.0f;
+        float pow4 = ((float) Math.pow((f19 * fsfVar.b) / f11, f10 * fsfVar.j)) * 100.0f;
+        if (atan2 < 20.14d) {
+            f = atan2 + 360.0f;
+        } else {
+            f = atan2;
+        }
+        float pow5 = ((float) Math.pow(1.64d - Math.pow(0.29d, fsfVar.f), 0.73d)) * ((float) Math.pow((((((((float) (Math.cos(((f * 3.141592653589793d) / 180.0d) + 2.0d) + 3.8d)) * 0.25f) * 3846.1538f) * fsfVar.e) * fsfVar.c) * ((float) Math.sqrt((f17 * f17) + (f16 * f16)))) / (A + 0.305f), 0.9d)) * ((float) Math.sqrt(pow4 / 100.0d));
+        float f21 = (1.7f * pow4) / ((0.007f * pow4) + 1.0f);
+        float log = ((float) Math.log((f9 * pow5 * 0.0228f) + 1.0f)) * 43.85965f;
+        double d2 = f20;
+        return new za1(atan2, pow5, pow4, f21, log * ((float) Math.cos(d2)), log * ((float) Math.sin(d2)));
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public static za1 b(float f, float f2, float f3) {
+        fsf fsfVar;
+        float f4 = fsf.k.d;
+        float f5 = (1.7f * f) / ((0.007f * f) + 1.0f);
+        float log = ((float) Math.log((fsfVar.i * f2 * 0.0228d) + 1.0d)) * 43.85965f;
+        double d = (3.1415927f * f3) / 180.0f;
+        return new za1(f3, f2, f, f5, log * ((float) Math.cos(d)), log * ((float) Math.sin(d)));
+    }
+
+    public final int c(fsf fsfVar) {
+        float f;
+        float f2 = this.b;
+        int i = (f2 > 0.0d ? 1 : (f2 == 0.0d ? 0 : -1));
+        float f3 = this.c;
+        if (i != 0) {
+            double d = f3;
+            if (d != 0.0d) {
+                f = f2 / ((float) Math.sqrt(d / 100.0d));
+                float f4 = fsfVar.f;
+                float f5 = fsfVar.h;
+                float pow = (float) Math.pow(f / Math.pow(1.64d - Math.pow(0.29d, f4), 0.73d), 1.1111111111111112d);
+                double d2 = (this.a * 3.1415927f) / 180.0f;
+                float pow2 = fsfVar.a * ((float) Math.pow(f3 / 100.0d, (1.0d / fsfVar.d) / fsfVar.j));
+                float cos = ((float) (Math.cos(2.0d + d2) + 3.8d)) * 0.25f * 3846.1538f * fsfVar.e * fsfVar.c;
+                float f6 = pow2 / fsfVar.b;
+                float sin = (float) Math.sin(d2);
+                float cos2 = (float) Math.cos(d2);
+                float y = (((0.305f + f6) * 23.0f) * pow) / (((pow * 108.0f) * sin) + c50.y(pow, 11.0f, cos2, cos * 23.0f));
+                float f7 = cos2 * y;
+                float f8 = y * sin;
+                float f9 = f6 * 460.0f;
+                float A = c50.A(f8, 288.0f, (451.0f * f7) + f9, 1403.0f);
+                float c = c50.c(f8, 261.0f, f9 - (891.0f * f7), 1403.0f);
+                float c2 = c50.c(f8, 6300.0f, f9 - (f7 * 220.0f), 1403.0f);
+                float f10 = 100.0f / f5;
+                float signum = Math.signum(A) * f10 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(A) * 27.13d) / (400.0d - Math.abs(A))), 2.380952380952381d));
+                float signum2 = Math.signum(c) * f10 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(c) * 27.13d) / (400.0d - Math.abs(c))), 2.380952380952381d));
+                float[] fArr = fsfVar.g;
+                float f11 = signum / fArr[0];
+                float f12 = signum2 / fArr[1];
+                float signum3 = ((Math.signum(c2) * f10) * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(c2) * 27.13d) / (400.0d - Math.abs(c2))), 2.380952380952381d))) / fArr[2];
+                float[][] fArr2 = v53.b;
+                float[] fArr3 = fArr2[0];
+                float f13 = (fArr3[2] * signum3) + (fArr3[1] * f12) + (fArr3[0] * f11);
+                float[] fArr4 = fArr2[1];
+                float f14 = fArr4[1] * f12;
+                float f15 = fArr4[2] * signum3;
+                float[] fArr5 = fArr2[2];
+                return en2.e(f13, f15 + f14 + (fArr4[0] * f11), (signum3 * fArr5[2]) + (f12 * fArr5[1]) + (f11 * fArr5[0]));
+            }
+        }
+        f = 0.0f;
+        float f42 = fsfVar.f;
+        float f52 = fsfVar.h;
+        float pow3 = (float) Math.pow(f / Math.pow(1.64d - Math.pow(0.29d, f42), 0.73d), 1.1111111111111112d);
+        double d22 = (this.a * 3.1415927f) / 180.0f;
+        float pow22 = fsfVar.a * ((float) Math.pow(f3 / 100.0d, (1.0d / fsfVar.d) / fsfVar.j));
+        float cos3 = ((float) (Math.cos(2.0d + d22) + 3.8d)) * 0.25f * 3846.1538f * fsfVar.e * fsfVar.c;
+        float f62 = pow22 / fsfVar.b;
+        float sin2 = (float) Math.sin(d22);
+        float cos22 = (float) Math.cos(d22);
+        float y2 = (((0.305f + f62) * 23.0f) * pow3) / (((pow3 * 108.0f) * sin2) + c50.y(pow3, 11.0f, cos22, cos3 * 23.0f));
+        float f72 = cos22 * y2;
+        float f82 = y2 * sin2;
+        float f92 = f62 * 460.0f;
+        float A2 = c50.A(f82, 288.0f, (451.0f * f72) + f92, 1403.0f);
+        float c3 = c50.c(f82, 261.0f, f92 - (891.0f * f72), 1403.0f);
+        float c22 = c50.c(f82, 6300.0f, f92 - (f72 * 220.0f), 1403.0f);
+        float f102 = 100.0f / f52;
+        float signum4 = Math.signum(A2) * f102 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(A2) * 27.13d) / (400.0d - Math.abs(A2))), 2.380952380952381d));
+        float signum22 = Math.signum(c3) * f102 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(c3) * 27.13d) / (400.0d - Math.abs(c3))), 2.380952380952381d));
+        float[] fArr6 = fsfVar.g;
+        float f112 = signum4 / fArr6[0];
+        float f122 = signum22 / fArr6[1];
+        float signum32 = ((Math.signum(c22) * f102) * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(c22) * 27.13d) / (400.0d - Math.abs(c22))), 2.380952380952381d))) / fArr6[2];
+        float[][] fArr22 = v53.b;
+        float[] fArr32 = fArr22[0];
+        float f132 = (fArr32[2] * signum32) + (fArr32[1] * f122) + (fArr32[0] * f112);
+        float[] fArr42 = fArr22[1];
+        float f142 = fArr42[1] * f122;
+        float f152 = fArr42[2] * signum32;
+        float[] fArr52 = fArr22[2];
+        return en2.e(f132, f152 + f142 + (fArr42[0] * f112), (signum32 * fArr52[2]) + (f122 * fArr52[1]) + (f112 * fArr52[0]));
     }
 }

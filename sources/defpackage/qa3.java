@@ -1,28 +1,109 @@
 package defpackage;
-public final class qa3 {
-    public static final a23 b = new Object();
-    public static final String c = a("hts/cahyiseot-agolai.o/1frlglgc/aclg", "tp:/rsltcrprsp.ogepscmv/ieo/eaybtho");
-    public static final String d = a("AzSBpY4F0rHiHFdinTvM", "IayrSTFL9eJ69YeSUO2");
-    public static final kp2 e = new kp2((byte) 19);
-    public final ql9 a;
+public final class qa3 implements mb6 {
+    public final byte a;
 
-    public qa3(ql9 ql9Var) {
-        this.a = ql9Var;
+    public qa3(cl clVar) {
+        this.a = (byte) 13;
     }
 
-    public static String a(String str, String str2) {
-        int length = str.length() - str2.length();
-        if (length >= 0 && length <= 1) {
-            StringBuilder sb = new StringBuilder(str2.length() + str.length());
-            for (int i = 0; i < str.length(); i++) {
-                sb.append(str.charAt(i));
-                if (str2.length() > i) {
-                    sb.append(str2.charAt(i));
-                }
-            }
-            return sb.toString();
+    @Override
+    public final void invoke(Object obj) {
+        dl dlVar = (dl) obj;
+        switch (this.a) {
+            case 0:
+                dlVar.getClass();
+                return;
+            case 1:
+                dlVar.getClass();
+                return;
+            case 2:
+                dlVar.getClass();
+                return;
+            case 3:
+                dlVar.getClass();
+                return;
+            case 4:
+                dlVar.getClass();
+                return;
+            case 5:
+                dlVar.getClass();
+                return;
+            case 6:
+                dlVar.getClass();
+                return;
+            case 7:
+                dlVar.getClass();
+                return;
+            case 8:
+                dlVar.getClass();
+                return;
+            case 9:
+                dlVar.getClass();
+                return;
+            case 10:
+                dlVar.getClass();
+                return;
+            case 11:
+                dlVar.getClass();
+                return;
+            case 12:
+                dlVar.getClass();
+                return;
+            case 13:
+                dlVar.getClass();
+                return;
+            case 14:
+                dlVar.getClass();
+                return;
+            case 15:
+                dlVar.getClass();
+                return;
+            case 16:
+                dlVar.getClass();
+                return;
+            case 17:
+                dlVar.getClass();
+                return;
+            case 18:
+                dlVar.getClass();
+                return;
+            case 19:
+                dlVar.getClass();
+                return;
+            case 20:
+                dlVar.getClass();
+                return;
+            case 21:
+                dlVar.getClass();
+                return;
+            case 22:
+                dlVar.getClass();
+                return;
+            case 23:
+                dlVar.getClass();
+                return;
+            case 24:
+                dlVar.getClass();
+                return;
+            case 25:
+                dlVar.getClass();
+                return;
+            case 26:
+                dlVar.getClass();
+                return;
+            case 27:
+                dlVar.getClass();
+                return;
+            case 28:
+                dlVar.getClass();
+                return;
+            default:
+                dlVar.getClass();
+                return;
         }
-        ej6.j("Invalid input received");
-        return null;
+    }
+
+    public qa3(cl clVar, int i, byte b) {
+        this.a = b;
     }
 }

@@ -1,17 +1,28 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.widget.FrameLayout;
-public final class se extends FrameLayout {
-    public int a;
-    public float b;
+import android.view.View;
+import android.view.WindowInsets;
+import android.view.WindowInsetsAnimation;
+import android.view.WindowInsetsAnimation$Callback;
+import java.util.List;
+public final class se extends WindowInsetsAnimation$Callback {
+    public final View a;
+    public final b1 b;
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.b > 0.0f && Color.alpha(this.a) > 0) {
-            canvas.drawColor(yle.q1(this.b, this.a));
+    public se(View view, b1 b1Var) {
+        super(0);
+        this.a = view;
+        this.b = b1Var;
+    }
+
+    public final void onEnd(WindowInsetsAnimation windowInsetsAnimation) {
+        if ((windowInsetsAnimation.getTypeMask() & WindowInsets.Type.ime()) != 0) {
+            this.a.setWindowInsetsAnimationCallback(null);
+            this.b.run();
         }
-        super.dispatchDraw(canvas);
+    }
+
+    public final WindowInsets onProgress(WindowInsets windowInsets, List list) {
+        return windowInsets;
     }
 }

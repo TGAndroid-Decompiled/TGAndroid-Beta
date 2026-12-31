@@ -1,63 +1,50 @@
 package defpackage;
+public final class la5 implements ma5 {
+    public final boolean[] a;
+    public final m9g b;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Wallet.WalletEngine2;
-import org.telegram.ui.Wallet.a;
-import org.telegram.ui.Wallet.c;
-public final class la5 implements nbf {
-    public final byte a;
-    public final a b;
-
-    public la5(a aVar, byte b) {
-        this.a = b;
-        this.b = aVar;
+    public la5(boolean[] zArr, m9g m9gVar) {
+        this.a = zArr;
+        this.b = m9gVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        String str = "NULL_ERROR";
-        a aVar = this.b;
-        switch (b) {
-            case 0:
-                WalletEngine2.ImportedWalletProof importedWalletProof = (WalletEngine2.ImportedWalletProof) obj;
-                String str2 = (String) obj2;
-                c cVar = aVar.d;
-                if (importedWalletProof == null) {
-                    if (str2 != null) {
-                        str = str2;
-                    }
-                    c.o("disable backup: failed to prove challenge: ".concat(str));
-                    return;
-                }
-                ?? tLMethod = new TLMethod();
-                tLMethod.new_public_key = aVar.c;
-                ?? tLObject = new TLObject();
-                tLMethod.proof = tLObject;
-                tLObject.signature = importedWalletProof.signature;
-                tLObject.timestamp = importedWalletProof.timestamp;
-                ConnectionsManager.getInstance(cVar.a).sendRequestTyped(tLMethod, new lc((byte) 0), new la5(aVar, (byte) 1));
-                return;
-            default:
-                u4d u4dVar = (u4d) obj;
-                ?? r5 = (TLRPC.TL_error) obj2;
-                c cVar2 = aVar.d;
-                if (u4dVar == null) {
-                    StringBuilder sb = new StringBuilder("disable backup: failed to disable backup on server: ");
-                    if (r5 != 0) {
-                        str = r5;
-                    }
-                    sb.append((Object) str);
-                    c.o(sb.toString());
-                    return;
-                }
-                cVar2.G0(u4dVar);
-                cVar2.f0();
-                nm.i3(new xq3((byte) 8), 1000L);
-                return;
+    public final void a() {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
         }
+        zArr[0] = true;
+        this.b.a();
+    }
+
+    @Override
+    public final void b() {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        this.b.b();
+    }
+
+    public final void c() {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        m9g m9gVar = this.b;
+        m9gVar.b.b(4, null, m9gVar.c);
+    }
+
+    public final void d(pdd pddVar) {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        m9g m9gVar = this.b;
+        q9g.x(m9gVar.a, m9gVar.b, m9gVar.c, pddVar, m9gVar.d);
     }
 }

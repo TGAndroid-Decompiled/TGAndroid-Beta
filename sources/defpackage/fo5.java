@@ -1,34 +1,62 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class fo5 {
-    public final eo5 a;
-    public final HashMap b;
-    public final ArrayList c;
-    public String d;
+import android.app.Activity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.widget.FrameLayout;
+import java.util.List;
+import org.telegram.ui.ActionBar.e;
+public interface fo5 {
+    e getBackgroundFragment();
 
-    public fo5(eo5 eo5Var, String str, Uri uri, int i) {
-        this.a = eo5Var;
-        HashMap hashMap = new HashMap();
-        this.b = hashMap;
-        hashMap.put(str, uri);
-        this.d = str;
-        ArrayList arrayList = new ArrayList();
-        this.c = arrayList;
-        if (i != -1) {
-            arrayList.add(Integer.valueOf(i));
-        }
-    }
+    sy0 getBottomSheet();
 
-    public final rv5 a() {
-        return rv5.q(this.b.keySet());
-    }
+    List getFragmentStack();
 
-    public final Uri b() {
-        Uri uri = (Uri) this.b.get(this.d);
-        uri.getClass();
-        return uri;
-    }
+    e getLastFragment();
+
+    c77 getMessageDrawableOutMediaStart();
+
+    c77 getMessageDrawableOutStart();
+
+    FrameLayout getOverlayContainerView();
+
+    Activity getParentActivity();
+
+    List getPulledDialogs();
+
+    e getSafeLastFragment();
+
+    float getThemeAnimationValue();
+
+    ViewGroup getView();
+
+    Window getWindow();
+
+    void setBackgroundView(View view);
+
+    void setDelegate(bo5 bo5Var);
+
+    void setDrawerLayoutContainer(ft3 ft3Var);
+
+    void setFragmentPanTranslationOffset(int i);
+
+    void setFragmentStack(List list);
+
+    void setHighlightActionButtons(boolean z);
+
+    void setInBubbleMode(boolean z);
+
+    void setIsSheet(boolean z);
+
+    void setNavigationBarColor(int i);
+
+    void setPulledDialogs(List list);
+
+    void setRemoveActionBarExtraHeight(boolean z);
+
+    void setUseAlphaAnimations(boolean z);
+
+    void setWindow(Window window);
 }

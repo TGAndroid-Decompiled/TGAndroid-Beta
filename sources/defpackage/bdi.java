@@ -1,41 +1,28 @@
 package defpackage;
-public final class bdi {
-    public Object a;
-    public cki b;
-    public zli c;
-    public boolean d;
 
-    public final void a(Object obj) {
-        this.d = true;
-        cki ckiVar = this.b;
-        if (ckiVar != null) {
-            oii oiiVar = ckiVar.b;
-            oiiVar.getClass();
-            if (obj == null) {
-                obj = tai.h;
-            }
-            if (tai.f.d(oiiVar, null, obj)) {
-                tai.d(oiiVar);
-                this.a = null;
-                this.b = null;
-                this.c = null;
-            }
+import android.os.Build;
+import android.text.TextUtils;
+import android.view.View;
+public abstract class bdi {
+    public static void a(View view, CharSequence charSequence) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            l4f.a(view, charSequence);
+            return;
         }
-    }
-
-    public final void finalize() {
-        zli zliVar;
-        cki ckiVar = this.b;
-        if (ckiVar != null) {
-            oii oiiVar = ckiVar.b;
-            if (!oiiVar.isDone()) {
-                if (tai.f.d(oiiVar, null, new xbh(new i2("The completer object was garbage collected - this future would otherwise never complete. The tag was: ".concat(String.valueOf(this.a)), (byte) 4)))) {
-                    tai.d(oiiVar);
-                }
+        n4f n4fVar = n4f.w;
+        if (n4fVar != null && n4fVar.a == view) {
+            n4f.b(null);
+        }
+        if (TextUtils.isEmpty(charSequence)) {
+            n4f n4fVar2 = n4f.x;
+            if (n4fVar2 != null && n4fVar2.a == view) {
+                n4fVar2.a();
             }
+            view.setOnLongClickListener(null);
+            view.setLongClickable(false);
+            view.setOnHoverListener(null);
+            return;
         }
-        if (!this.d && (zliVar = this.c) != null) {
-            zliVar.i(null);
-        }
+        new n4f(view, charSequence);
     }
 }

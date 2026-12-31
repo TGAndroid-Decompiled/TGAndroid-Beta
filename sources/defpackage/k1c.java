@@ -2,34 +2,27 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class k1c extends e1c {
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-1025);
-        this.flags = readInt32;
-        this.no_webpage = TLObject.hasFlag(readInt32, 2);
-        this.invert_media = TLObject.hasFlag(this.flags, 64);
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.reply_to = k9c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+public abstract class k1c extends TLObject {
+    public long id;
+    public String md5_checksum;
+    public String name;
+    public int parts;
+
+    public static k1c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -181407105) {
+            if (i != -95482955) {
+                if (i != 1658620744) {
+                    tLObject = null;
+                } else {
+                    tLObject = new TLObject();
+                }
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
         }
-        this.message = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.entities = Vector.deserialize(inputSerializedData, new r67((byte) 28), z);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.media = TLRPC.InputMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        this.date = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 128)) {
-            this.effect = inputSerializedData.readInt64(z);
-        }
-        if (TLObject.hasFlag(this.flags, 256)) {
-            this.suggested_post = zuc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 512)) {
-            this.rich_message = qoc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+        return (k1c) TLObject.TLdeserialize("InputFile", tLObject, inputSerializedData, i, z);
     }
 }

@@ -1,75 +1,48 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class fxb extends exb {
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = (inputSerializedData.readInt32(z) & (-2132803585)) | 8388608;
-        this.flags = readInt32;
-        this.can_view_participants = TLObject.hasFlag(readInt32, 8);
-        this.can_set_username = TLObject.hasFlag(this.flags, 64);
-        this.can_set_stickers = TLObject.hasFlag(this.flags, 128);
-        this.hidden_prehistory = TLObject.hasFlag(this.flags, 1024);
-        this.can_set_location = TLObject.hasFlag(this.flags, 65536);
-        this.has_scheduled = TLObject.hasFlag(this.flags, 524288);
-        this.can_view_stats = TLObject.hasFlag(this.flags, 1048576);
-        this.blocked = TLObject.hasFlag(this.flags, 4194304);
-        this.id = inputSerializedData.readInt32(z);
-        this.about = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.participants_count = inputSerializedData.readInt32(z);
+public abstract class fxb extends TLObject {
+    public int anchor_msg_id;
+    public long chat_instance;
+    public int date;
+    public ArrayList<fec> entities;
+    public int flags;
+    public bnc from_id;
+    public int id;
+    public boolean invert_media;
+    public mfc media;
+    public String message;
+    public boolean noforwards;
+    public boolean out;
+    public bnc peer_id;
+    public long receiver_id;
+    public TLRPC.ReplyMarkup reply_markup;
+    public ihc reply_to;
+    public trc rich_message;
+    public int top_msg_id;
+    public boolean transcribed;
+    public ArrayList<z1d> transcription_timestamps;
+    public long via_bot_id;
+    public boolean welcome;
+
+    public static fxb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -641278950) {
+            if (i != -584597783) {
+                if (i != -73705384) {
+                    tLObject = null;
+                } else {
+                    tLObject = new TLObject();
+                }
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
         }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.admins_count = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.kicked_count = inputSerializedData.readInt32(z);
-            this.banned_count = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 8192)) {
-            this.online_count = inputSerializedData.readInt32(z);
-        }
-        this.read_inbox_max_id = inputSerializedData.readInt32(z);
-        this.read_outbox_max_id = inputSerializedData.readInt32(z);
-        this.unread_count = inputSerializedData.readInt32(z);
-        this.chat_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.notify_settings = zkc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.exported_invite = o2c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.bot_info = Vector.deserialize(inputSerializedData, new nfe((byte) 2), z);
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.migrated_from_chat_id = inputSerializedData.readInt32(z);
-            this.migrated_from_max_id = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.pinned_msg_id = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 256)) {
-            this.stickerset = TLRPC.StickerSet.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 512)) {
-            this.available_min_id = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 2048)) {
-            this.folder_id = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 16384)) {
-            this.linked_chat_id = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 32768)) {
-            this.location = qwb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 131072)) {
-            this.slowmode_seconds = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 262144)) {
-            this.slowmode_next_send_date = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 4096)) {
-            this.stats_dc = inputSerializedData.readInt32(z);
-        }
-        this.pts = inputSerializedData.readInt32(z);
+        return (fxb) TLObject.TLdeserialize("EphemeralMessage", tLObject, inputSerializedData, i, z);
     }
 }

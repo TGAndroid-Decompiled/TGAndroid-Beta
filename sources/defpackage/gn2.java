@@ -1,63 +1,69 @@
 package defpackage;
+public final class gn2 implements vu4 {
+    public final byte a;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class gn2 extends FrameLayout {
-    public final vo a;
-    public final View b;
-    public final ule c;
-
-    public gn2(Context context, ule uleVar) {
-        super(context);
-        int i;
-        this.c = uleVar;
-        vo voVar = new vo(context, false, false, false);
-        this.a = voVar;
-        int i2 = yle.A6;
-        ane.U(voVar, i2, uleVar);
-        voVar.setTextSize(nm.M(14.0f));
-        if (fj6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        voVar.setGravity(i);
-        voVar.setImportantForAccessibility(2);
-        voVar.setOnWidthUpdatedListener(new wa2(this, (byte) 11));
-        addView(voVar, euh.i(-2.0f, -2.0f, 8388627, 21.0f, 0.0f, 38.0f, 3.0f));
-        View view = new View(context);
-        this.b = view;
-        Drawable mutate = getContext().getResources().getDrawable(2131230875).mutate();
-        ane.x(this, mutate, i2, uleVar, PorterDuff.Mode.MULTIPLY);
-        view.setBackground(mutate);
-        addView(view, euh.i(14.0f, 14.0f, 8388627, 21.0f, 1.0f, 0.0f, 3.0f));
-    }
-
-    public final void a() {
-        float c = this.a.getDrawable().c() + nm.M(1.0f);
-        boolean z = fj6.a0;
-        View view = this.b;
-        if (z) {
-            view.setTranslationX(-c);
-        } else {
-            view.setTranslationX(c);
-        }
+    public gn2(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(46.0f), 1073741824));
-        a();
-    }
-
-    public void setColor(int i) {
-        ule uleVar = this.c;
-        int u0 = yle.u0(i, uleVar);
-        ane.U(this.a, i, uleVar);
-        this.b.getBackground().setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
+    public final Object invoke(Object obj, Object obj2) {
+        hn2 hn2Var;
+        switch (this.a) {
+            case 0:
+                String str = (String) obj;
+                sx2 sx2Var = (sx2) obj2;
+                str.getClass();
+                sx2Var.getClass();
+                if (str.length() == 0) {
+                    return sx2Var.toString();
+                }
+                return str + ", " + sx2Var;
+            case 1:
+                ux2 ux2Var = (ux2) obj;
+                sx2 sx2Var2 = (sx2) obj2;
+                ux2Var.getClass();
+                sx2Var2.getClass();
+                ux2 minusKey = ux2Var.minusKey(sx2Var2.getKey());
+                c44 c44Var = c44.a;
+                if (minusKey != c44Var) {
+                    bj5 bj5Var = bj5.b;
+                    xx2 xx2Var = (xx2) minusKey.get(bj5Var);
+                    if (xx2Var == null) {
+                        hn2Var = new hn2(sx2Var2, minusKey);
+                    } else {
+                        ux2 minusKey2 = minusKey.minusKey(bj5Var);
+                        if (minusKey2 == c44Var) {
+                            return new hn2(xx2Var, sx2Var2);
+                        }
+                        hn2Var = new hn2(xx2Var, new hn2(sx2Var2, minusKey2));
+                    }
+                    return hn2Var;
+                }
+                return sx2Var2;
+            case 2:
+                sx2 sx2Var3 = (sx2) obj2;
+                return Boolean.valueOf(((Boolean) obj).booleanValue());
+            case 3:
+                return ((ux2) obj).plus((sx2) obj2);
+            case 4:
+                return ((ux2) obj).plus((sx2) obj2);
+            case 5:
+                sx2 sx2Var4 = (sx2) obj2;
+                return Integer.valueOf(((Integer) obj).intValue() + 1);
+            case 6:
+                sx2 sx2Var5 = (sx2) obj2;
+                return obj;
+            case 7:
+                if (obj == null) {
+                    sx2 sx2Var6 = (sx2) obj2;
+                    return null;
+                }
+                v8f.e();
+                return null;
+            default:
+                sx2 sx2Var7 = (sx2) obj2;
+                return (aye) obj;
+        }
     }
 }

@@ -1,26 +1,58 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class g9g extends c4 {
-    public static final Parcelable.Creator<g9g> CREATOR = new f7g((byte) 12);
-    public final int a;
-    public final wu2 b;
-    public final r9g c;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RenderNode;
+public final class g9g extends i9g {
+    public final RenderNode e;
+    public Bitmap f;
+    public Paint g;
+    public Rect h;
 
-    public g9g(int i, wu2 wu2Var, r9g r9gVar) {
-        this.a = i;
-        this.b = wu2Var;
-        this.c = r9gVar;
+    public g9g(int i, int i2, int i3, int i4, String str) {
+        super(i, i2, i3, i4);
+        RenderNode renderNode = new RenderNode(str);
+        this.e = renderNode;
+        renderNode.setPosition(i, i2, i3, i4);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        n0i.k(parcel, 2, this.b, i);
-        n0i.k(parcel, 3, this.c, i);
-        n0i.s(parcel, r);
+    public final Canvas a() {
+        return this.e.beginRecording(this.c - this.a, this.d - this.b);
+    }
+
+    @Override
+    public final void b() {
+        this.e.discardDisplayList();
+    }
+
+    @Override
+    public final void c(android.graphics.Canvas r28, float r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g9g.c(android.graphics.Canvas, float):void");
+    }
+
+    @Override
+    public final void d() {
+        this.e.endRecording();
+    }
+
+    @Override
+    public final boolean e() {
+        return this.e.hasDisplayList();
+    }
+
+    @Override
+    public final void f() {
+        boolean z;
+        long j = this.c - this.a;
+        long j2 = this.d - this.b;
+        if (j > 0 && j2 > 0 && j <= 4096 && j2 <= 4096 && j * j2 <= 8388608) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.e.setUseCompositingLayer(z, null);
     }
 }

@@ -1,34 +1,40 @@
 package defpackage;
 
-import android.text.TextPaint;
-public final class c7f extends z6f {
-    public final int e;
-    public final oke f;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.regex.Pattern;
+public final class c7f {
+    public static WeakReference d;
+    public final SharedPreferences a;
+    public c27 b;
+    public final ScheduledThreadPoolExecutor c;
 
-    public c7f(String str, int i, oke okeVar) {
-        super(str, (oke) null);
-        this.e = i;
-        this.f = okeVar;
+    public c7f(SharedPreferences sharedPreferences, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
+        this.c = scheduledThreadPoolExecutor;
+        this.a = sharedPreferences;
     }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        int i = this.e;
-        if (i == 3) {
-            textPaint.setColor(yle.v0(null, yle.D6, false));
-        } else if (i == 2) {
-            textPaint.setColor(-1);
-        } else if (i == 1) {
-            textPaint.setColor(yle.v0(null, yle.Sc, false));
-        } else {
-            textPaint.setColor(yle.v0(null, yle.Rc, false));
+    public final synchronized a5f a() {
+        a5f a5fVar;
+        String K = this.b.K();
+        Pattern pattern = a5f.d;
+        a5fVar = null;
+        if (!TextUtils.isEmpty(K)) {
+            String[] split = K.split("!", -1);
+            if (split.length == 2) {
+                a5fVar = new a5f(split[0], split[1]);
+            }
         }
-        oke okeVar = this.f;
-        if (okeVar != null) {
-            okeVar.a(textPaint);
-        } else {
-            textPaint.setUnderlineText(false);
-        }
+        return a5fVar;
+    }
+
+    public final synchronized void b() {
+        this.b = c27.z(this.a, this.c);
+    }
+
+    public final synchronized void c(a5f a5fVar) {
+        this.b.O(a5fVar.c);
     }
 }

@@ -1,62 +1,96 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RecordingCanvas;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-public final class a1a implements v65, jn0 {
-    public final RenderNode a;
-    public final o79 b;
-    public boolean c;
+import android.text.TextUtils;
+import androidx.recyclerview.widget.RecyclerView;
+public final class a1a extends hc9 {
+    public final byte a;
+    public final jl3 b;
+    public final sk3 c;
 
-    public a1a(o79 o79Var) {
-        RenderNode renderNode = new RenderNode("rtmpStreamGlass");
-        this.a = renderNode;
-        this.b = o79Var;
-        float max = Math.max(0.0f, ((((nm.O(9.0f) * 0.57735f) + 0.5f) / 5.0f) - 0.5f) / 0.57735f);
-        renderNode.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
-        renderNode.setPivotX(0.0f);
-        renderNode.setPivotY(0.0f);
-        renderNode.setScaleX(5.0f);
-        renderNode.setScaleY(5.0f);
+    public a1a(sk3 sk3Var, jl3 jl3Var, byte b) {
+        this.a = b;
+        this.c = sk3Var;
+        this.b = jl3Var;
     }
 
-    public final void a(int i, int i2) {
-        if (!this.c && i > 0 && i2 > 0 && d65.f().a) {
-            int i3 = (i + 4) / 5;
-            int i4 = (i2 + 4) / 5;
-            this.a.setPosition(0, 0, i3, i4);
-            this.c = true;
-            RecordingCanvas beginRecording = this.a.beginRecording(i3, i4);
-            try {
-                beginRecording.scale(0.2f, 0.2f);
-                this.b.c(beginRecording);
-            } finally {
-                this.a.endRecording();
-                this.c = false;
-            }
+    @Override
+    public final void a(RecyclerView recyclerView, int i) {
+        byte b = this.a;
+        jl3 jl3Var = this.b;
+        switch (b) {
+            case 0:
+                if (i == 1) {
+                    pm.x1(jl3Var.getParentActivity().getCurrentFocus());
+                    return;
+                }
+                return;
+            case 1:
+                if (i == 1) {
+                    pm.x1(jl3Var.getParentActivity().getCurrentFocus());
+                    return;
+                }
+                return;
+            case 2:
+                if (i == 1) {
+                    pm.x1(jl3Var.getParentActivity().getCurrentFocus());
+                    return;
+                }
+                return;
+            default:
+                if (i == 1) {
+                    pm.x1(jl3Var.getParentActivity().getCurrentFocus());
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final in0 b() {
-        return new z0a(this);
-    }
-
-    @Override
-    public final void n(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(f, f2, f3, f4);
-        if (d65.f().a && canvas.isHardwareAccelerated()) {
-            canvas.drawRenderNode(this.a);
-        } else {
-            canvas.drawColor(-14933463);
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        nj3 nj3Var;
+        int i3;
+        rb9 rb9Var;
+        byte b = this.a;
+        sk3 sk3Var = this.c;
+        switch (b) {
+            case 0:
+                sk3Var.u0.W();
+                sk3Var.T();
+                return;
+            case 1:
+                sk3Var.B0.X();
+                sk3Var.T();
+                return;
+            case 2:
+                e1a e1aVar = sk3Var.h0;
+                l86 l86Var = sk3Var.i0;
+                int K0 = l86Var.K0();
+                int M0 = l86Var.M0();
+                int abs = Math.abs(l86Var.M0() - K0) + 1;
+                int b2 = recyclerView.getAdapter().b();
+                if (abs > 0 && (((e1aVar.Y.a() != 0 && !e1aVar.b0) || !e1aVar.a0) && (M0 == b2 - 1 || ((nj3Var = e1aVar.Y) != null && nj3Var.a() != 0 && (i3 = e1aVar.c0) >= 0 && K0 <= i3 && M0 >= i3)))) {
+                    e1aVar.P();
+                }
+                sk3Var.T();
+                return;
+            default:
+                g1a g1aVar = sk3Var.p0;
+                if (g1aVar.e0 && !g1aVar.c0 && !TextUtils.isEmpty(g1aVar.h0) && (rb9Var = g1aVar.d) != null) {
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 < rb9Var.getChildCount()) {
+                            if (rb9Var.getChildAt(i4) instanceof zm4) {
+                                if (g1aVar.e0 && !g1aVar.c0 && !TextUtils.isEmpty(g1aVar.h0)) {
+                                    g1aVar.W(true);
+                                }
+                            } else {
+                                i4++;
+                            }
+                        }
+                    }
+                }
+                sk3Var.T();
+                return;
         }
-        canvas.restore();
-    }
-
-    @Override
-    public final void c(in0 in0Var) {
     }
 }

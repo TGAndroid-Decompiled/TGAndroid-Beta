@@ -1,44 +1,13 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ContactsActivity;
-public final class jw2 extends sh9 {
-    public boolean a;
-    public boolean b;
-    public final ContactsActivity c;
+import android.content.ClipData;
+import android.view.ContentInfo;
+public interface jw2 {
+    int a();
 
-    public jw2(ContactsActivity contactsActivity) {
-        this.c = contactsActivity;
-    }
+    ClipData b();
 
-    @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        if (i == 1) {
-            ContactsActivity contactsActivity = this.c;
-            if (contactsActivity.H && contactsActivity.y) {
-                nm.x1(contactsActivity.getParentActivity().getCurrentFocus());
-            }
-            this.b = true;
-            return;
-        }
-        this.b = false;
-    }
+    ContentInfo e();
 
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        boolean z;
-        ContactsActivity contactsActivity = this.c;
-        if (contactsActivity.s != null && !contactsActivity.H) {
-            if (i2 > 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (i2 != 0 && this.a && (z || this.b)) {
-                contactsActivity.w = !z;
-                contactsActivity.m0();
-            }
-            this.a = true;
-        }
-    }
+    int f();
 }

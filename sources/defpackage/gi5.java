@@ -4,43 +4,49 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 public final class gi5 extends AnimatorListenerAdapter {
     public final byte a;
-    public final hi5 b;
+    public final boolean b;
+    public final hi5 c;
 
-    public gi5(hi5 hi5Var, byte b) {
+    public gi5(hi5 hi5Var, boolean z, byte b) {
         this.a = b;
-        this.b = hi5Var;
+        this.c = hi5Var;
+        this.b = z;
     }
 
     @Override
     public final void onAnimationEnd(Animator animator) {
+        hh1 hh1Var;
+        pv pvVar;
         byte b = this.a;
-        hi5 hi5Var = this.b;
+        float f = 0.0f;
+        boolean z = this.b;
+        hi5 hi5Var = this.c;
         switch (b) {
             case 0:
-                hi5Var.R0 = null;
-                hi5Var.H.I = false;
-                nh5 nh5Var = hi5Var.I;
-                if (nh5Var != null) {
-                    if (nh5Var.getParent() != null) {
-                        hi5Var.removeView(hi5Var.I);
-                        hi5Var.I.e();
-                    }
-                    hi5Var.I = null;
-                    return;
+                if (z) {
+                    f = 1.0f;
                 }
-                return;
-            case 1:
-                super.onAnimationEnd(animator);
-                hi5Var.N0 = null;
-                hi5Var.M0 = 0.0f;
-                hi5Var.invalidate();
+                hi5Var.x = f;
+                hi5Var.e.setTranslationY(f * pm.M(48.0f));
+                hi5Var.e.setPadding(0, 0, 0, (int) (hi5Var.x * pm.M(48.0f)));
                 return;
             default:
-                hi5Var.F0 = null;
-                hi5Var.C0 = 1.0f;
-                hi5Var.v0 = 0.0f;
-                hi5Var.w0 = 0.0f;
-                hi5Var.invalidate();
+                if (z) {
+                    f = 1.0f;
+                }
+                hi5Var.I = f;
+                hi5Var.n.setScaleX(pm.V1(0.95f, 1.0f, f));
+                hi5Var.n.setScaleY(pm.V1(0.95f, 1.0f, hi5Var.I));
+                ur1 ur1Var = hi5Var.f;
+                if (ur1Var != null && (hh1Var = ur1Var.a) != null && (pvVar = hh1Var.e4) != null) {
+                    pvVar.setScaleX(pm.V1(1.0f, 0.95f, hi5Var.I));
+                    hi5Var.f.a.e4.setScaleY(pm.V1(1.0f, 0.95f, hi5Var.I));
+                }
+                hi5Var.h.setAlpha(hi5Var.I);
+                if (!z) {
+                    hi5Var.h.setVisibility(8);
+                    return;
+                }
                 return;
         }
     }

@@ -1,3 +1,23 @@
 package defpackage;
-public final class xs5 extends vb3 {
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class xs5 extends e4 {
+    public static final Parcelable.Creator<xs5> CREATOR = new cch((byte) 0);
+
+    public final boolean equals(Object obj) {
+        if (this == obj || (obj instanceof xs5)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return 0;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        o8i.s(parcel, o8i.r(parcel, 20293));
+    }
 }

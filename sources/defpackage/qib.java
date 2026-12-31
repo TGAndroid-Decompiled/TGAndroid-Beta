@@ -1,36 +1,101 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-public final class qib implements Runnable {
-    public final byte a;
-    public final uib b;
+import android.content.Context;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.View;
+public final class qib extends ActionMode {
+    public final Context a;
+    public final i9 b;
 
-    public qib(uib uibVar, byte b) {
-        this.a = b;
-        this.b = uibVar;
+    public qib(Context context, i9 i9Var) {
+        this.a = context;
+        this.b = i9Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        uib uibVar = this.b;
-        switch (b) {
-            case 0:
-                o3e o3eVar = new o3e();
-                o3eVar.message = uibVar.S1.d.getText().toString();
-                uibVar.c2 = ConnectionsManager.getInstance(uibVar.a).sendRequest(o3eVar, new dra(uibVar, (byte) 11));
-                return;
-            case 1:
-                uibVar.Y0();
-                return;
-            default:
-                qx3 qx3Var = uibVar.S1;
-                if (uibVar.isShowing()) {
-                    qx3Var.d.requestFocus();
-                    nm.J3(qx3Var.d);
-                    return;
-                }
-                return;
-        }
+    public final void finish() {
+        this.b.b();
+    }
+
+    @Override
+    public final View getCustomView() {
+        return this.b.c();
+    }
+
+    @Override
+    public final Menu getMenu() {
+        return new n67(this.a, this.b.d());
+    }
+
+    @Override
+    public final MenuInflater getMenuInflater() {
+        return this.b.e();
+    }
+
+    @Override
+    public final CharSequence getSubtitle() {
+        return this.b.g();
+    }
+
+    @Override
+    public final Object getTag() {
+        return this.b.b;
+    }
+
+    @Override
+    public final CharSequence getTitle() {
+        return this.b.h();
+    }
+
+    @Override
+    public final boolean getTitleOptionalHint() {
+        return this.b.a;
+    }
+
+    @Override
+    public final void invalidate() {
+        this.b.i();
+    }
+
+    @Override
+    public final boolean isTitleOptional() {
+        return this.b.j();
+    }
+
+    @Override
+    public final void setCustomView(View view) {
+        this.b.m(view);
+    }
+
+    @Override
+    public final void setSubtitle(CharSequence charSequence) {
+        this.b.o(charSequence);
+    }
+
+    @Override
+    public final void setTag(Object obj) {
+        this.b.b = obj;
+    }
+
+    @Override
+    public final void setTitle(CharSequence charSequence) {
+        this.b.r(charSequence);
+    }
+
+    @Override
+    public final void setTitleOptionalHint(boolean z) {
+        this.b.s(z);
+    }
+
+    @Override
+    public final void setSubtitle(int i) {
+        this.b.n(i);
+    }
+
+    @Override
+    public final void setTitle(int i) {
+        this.b.q(i);
     }
 }

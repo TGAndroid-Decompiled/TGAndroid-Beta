@@ -1,27 +1,18 @@
 package defpackage;
-public class wqe {
-    public final String c;
-    public int d;
-    public final xqe e;
-    public long b = -1;
-    public final long a = System.currentTimeMillis();
+public final class wqe {
+    public fe9 a;
+    public boolean b;
+    public sa4[] c;
+    public char d;
 
-    public wqe(xqe xqeVar, String str) {
-        this.e = xqeVar;
-        this.c = str;
-        xqeVar.a++;
-    }
-
-    public String toString() {
-        String r;
-        StringBuilder sb = new StringBuilder(this.c);
-        sb.append(": ");
-        if (this.b < 0) {
-            r = "not done";
+    public final egg a() {
+        boolean z;
+        if (this.a != null) {
+            z = true;
         } else {
-            r = zt6.r(new StringBuilder(), this.b - this.a, "ms");
+            z = false;
         }
-        sb.append(r);
-        return sb.toString();
+        z6i.a("execute parameter required", z);
+        return new egg(this, this.c, this.b, this.d);
     }
 }

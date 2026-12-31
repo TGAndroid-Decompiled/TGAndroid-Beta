@@ -1,35 +1,30 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class bn7 {
-    public long a;
-    public long b;
+import android.content.Context;
+import android.view.View;
+public final class bn7 extends zef {
+    public static final int b = 0;
 
-    public static bn7 a(long j, long j2) {
-        ?? obj = new Object();
-        obj.a = j;
-        obj.b = j2;
-        return obj;
+    static {
+        zef.h(new zef());
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+        cn7 cn7Var = (cn7) view;
+        cn7Var.a(affVar.d, affVar.A, (bbb) affVar.H);
+        cn7Var.b(affVar.e, false);
+        boolean z2 = affVar.f;
+        if (cn7Var.h != z2) {
+            cn7Var.h = z2;
+            cn7Var.J.a(z2);
+            cn7Var.invalidate();
         }
-        if (obj != null && bn7.class == obj.getClass()) {
-            bn7 bn7Var = (bn7) obj;
-            if (this.a == bn7Var.a && this.b == bn7Var.b) {
-                return true;
-            }
-        }
-        return false;
+        cn7Var.setOnCheckboxClick(affVar.E);
     }
 
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b));
-    }
-
-    public final String toString() {
-        return "TopicKey{dialogId=" + this.a + ", topicId=" + this.b + '}';
+    @Override
+    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+        return new cn7(context, wueVar);
     }
 }

@@ -1,21 +1,70 @@
 package defpackage;
-
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ActivityInfo;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.ResolveInfo;
 public abstract class v2i {
-    public static boolean a(Context context) {
-        ApplicationInfo applicationInfo;
-        Intent putExtra = new Intent().addFlags(268435456).setAction("com.android.settings.panel.action.MEDIA_OUTPUT").putExtra("com.android.settings.panel.extra.PACKAGE_NAME", context.getPackageName());
-        for (ResolveInfo resolveInfo : context.getPackageManager().queryIntentActivities(putExtra, 0)) {
-            ActivityInfo activityInfo = resolveInfo.activityInfo;
-            if (activityInfo != null && (applicationInfo = activityInfo.applicationInfo) != null && (applicationInfo.flags & 129) != 0) {
-                context.startActivity(putExtra);
-                return true;
+    public static int a(int r7, java.lang.CharSequence r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v2i.a(int, java.lang.CharSequence):int");
+    }
+
+    public static int b(int i, CharSequence charSequence) {
+        while (i < charSequence.length()) {
+            switch (charSequence.charAt(i)) {
+                case '[':
+                    return -1;
+                case '\\':
+                    int i2 = i + 1;
+                    if (!z5i.a(i2, charSequence)) {
+                        break;
+                    } else {
+                        i = i2;
+                        break;
+                    }
+                case ']':
+                    return i;
+            }
+            i++;
+        }
+        return charSequence.length();
+    }
+
+    public static int c(int i, CharSequence charSequence) {
+        if (i >= charSequence.length()) {
+            return -1;
+        }
+        char charAt = charSequence.charAt(i);
+        char c = '\"';
+        if (charAt != '\"') {
+            c = '\'';
+            if (charAt != '\'') {
+                if (charAt != '(') {
+                    return -1;
+                }
+                c = ')';
             }
         }
-        return false;
+        int d = d(charSequence, i + 1, c);
+        if (d == -1 || d >= charSequence.length() || charSequence.charAt(d) != c) {
+            return -1;
+        }
+        return d + 1;
+    }
+
+    public static int d(CharSequence charSequence, int i, char c) {
+        while (i < charSequence.length()) {
+            char charAt = charSequence.charAt(i);
+            if (charAt == '\\') {
+                int i2 = i + 1;
+                if (z5i.a(i2, charSequence)) {
+                    i = i2;
+                    i++;
+                }
+            }
+            if (charAt == c) {
+                return i;
+            }
+            if (c == ')' && charAt == '(') {
+                return -1;
+            }
+            i++;
+        }
+        return charSequence.length();
     }
 }

@@ -1,282 +1,274 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
 import android.view.View;
 import java.util.ArrayList;
-import java.util.HashSet;
-public final class ie8 extends View implements rle {
-    public final ule a;
-    public final Paint b;
-    public final byte c;
-    public final int d;
-    public boolean e;
-    public he8[] f;
-    public final int[] h;
-    public final Paint n;
-    public boolean r;
-    public int s;
-    public ubf w;
-    public he8 x;
+import java.util.HashMap;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class ie8 extends ei8 {
+    public final pe8 a;
 
-    public ie8(int i, int i2, ule uleVar, Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        this.h = new int[]{5, 3, 1, 0, 2, 4, 6, -1};
-        this.n = new Paint(1);
-        this.r = true;
-        this.s = 0;
-        this.c = i;
-        this.d = i2;
-        this.a = uleVar;
+    public ie8(pe8 pe8Var) {
+        this.a = pe8Var;
     }
 
-    public final void a(int i, boolean z) {
-        boolean z2;
-        this.s = i;
-        if (this.f != null) {
-            int i2 = 0;
-            while (true) {
-                he8[] he8VarArr = this.f;
-                if (i2 < he8VarArr.length) {
-                    he8 he8Var = he8VarArr[i2];
-                    if (he8Var.o == i) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    he8Var.m = z2;
-                    if (!z) {
-                        he8Var.n.g(z2, true);
-                    }
-                    he8Var.r.invalidate();
-                    i2++;
+    @Override
+    public final int D(int i, bmf bmfVar) {
+        int i0;
+        boolean z;
+        pe8 pe8Var = this.a;
+        ArrayList arrayList = pe8Var.f;
+        ArrayList arrayList2 = pe8Var.c;
+        ur6 ur6Var = pe8Var.N;
+        int i2 = -1;
+        int i3 = 1;
+        if (ur6Var != null) {
+            if (i >= 0 && i < ur6Var.e.size()) {
+                ds6 ds6Var = (ds6) ur6Var.e.get(i);
+                i0 = pe8Var.i0(-1, ds6Var);
+                if (i0 == -1) {
+                    ds6Var.s = bmfVar;
+                    i0 = arrayList2.indexOf(Integer.valueOf(ds6Var.C));
+                    z = true;
+                } else {
+                    ds6Var.s = null;
+                    z = false;
+                }
+            }
+            return -1;
+        }
+        if (i >= 0 && i < arrayList.size()) {
+            hs6 hs6Var = (hs6) arrayList.get(i);
+            i0 = pe8Var.i0(-1, hs6Var);
+            if (i0 == -1) {
+                hs6Var.s = bmfVar;
+                i0 = arrayList2.indexOf(hs6Var.B);
+                z = true;
+            } else {
+                hs6Var.s = null;
+                z = false;
+            }
+        }
+        return -1;
+        int childCount = pe8Var.O.getChildCount();
+        int i4 = 0;
+        while (true) {
+            if (i4 >= childCount) {
+                break;
+            }
+            View childAt = pe8Var.O.getChildAt(i4);
+            if (((Integer) childAt.getTag()).intValue() == i) {
+                id8 id8Var = (id8) childAt;
+                if (pe8Var.e) {
+                    i2 = i0;
+                }
+                id8Var.e(i2, z, false);
+            } else {
+                i4++;
+            }
+        }
+        if (!z) {
+            i3 = 2;
+        }
+        pe8Var.u0(i3);
+        pe8Var.w0.w();
+        return i0;
+    }
+
+    @Override
+    public final void F() {
+        pe8 pe8Var = this.a;
+        int childCount = pe8Var.O.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = pe8Var.O.getChildAt(i);
+            if (childAt instanceof id8) {
+                ((id8) childAt).k(true);
+            }
+        }
+    }
+
+    @Override
+    public final int G() {
+        return this.a.b.size();
+    }
+
+    @Override
+    public final void L(int i, bmf bmfVar, boolean z, int i2, int i3, boolean z2) {
+        pe8 pe8Var = this.a;
+        ArrayList arrayList = pe8Var.f;
+        ur6 ur6Var = pe8Var.N;
+        if (pe8Var.b.isEmpty()) {
+            if (ur6Var != null) {
+                if (i >= 0 && i < ur6Var.e.size()) {
+                    ds6 ds6Var = (ds6) ur6Var.e.get(i);
+                    ds6Var.s = bmfVar;
+                    pe8Var.i0(-1, ds6Var);
                 } else {
                     return;
                 }
-            }
-        }
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.f != null) {
-            int i = 0;
-            while (true) {
-                he8[] he8VarArr = this.f;
-                if (i >= he8VarArr.length) {
-                    break;
-                }
-                he8VarArr[i].a(canvas);
-                i++;
-            }
-        }
-        if (this.r) {
-            int u0 = yle.u0(yle.X6, this.a);
-            Paint paint = this.n;
-            paint.setColor(u0);
-            canvas.drawRect(nm.M(21.0f), getMeasuredHeight() - 1, getMeasuredWidth() - nm.M(21.0f), getMeasuredHeight(), paint);
-        }
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(android.view.MotionEvent r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ie8.dispatchTouchEvent(android.view.MotionEvent):boolean");
-    }
-
-    public int getColorId() {
-        return this.s;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        l01 l01Var;
-        int size;
-        int i3;
-        boolean z;
-        int i4;
-        boolean z2;
-        int size2 = View.MeasureSpec.getSize(i);
-        mk7 w1 = mk7.w1(this.d);
-        byte b = this.c;
-        if (b == 1) {
-            l01Var = w1.K3;
-        } else {
-            l01Var = w1.L3;
-        }
-        if (l01Var == null) {
-            size = 0;
-        } else {
-            size = ((ArrayList) l01Var.d).size();
-        }
-        int i5 = 8;
-        byte b2 = 2;
-        if (b == 2) {
-            size = 8;
-        }
-        if (b != 2 && b == 1) {
-            i5 = 7;
-        }
-        float f = size2;
-        float f2 = i5;
-        float f3 = i5 + 1;
-        float min = Math.min(nm.M(54.0f), f / ((f3 * 0.28947f) + f2));
-        float min2 = Math.min(0.28947f * min, nm.M(8.0f));
-        float min3 = Math.min(0.31578946f * min, nm.M(11.33f));
-        boolean z3 = true;
-        setMeasuredDimension(size2, (int) (((i3 + 1) * min3) + ((size / i5) * min)));
-        he8[] he8VarArr = this.f;
-        if (he8VarArr == null || he8VarArr.length != size) {
-            this.f = new he8[size];
-            int i6 = 0;
-            while (i6 < size) {
-                this.f[i6] = new he8(this);
-                if (b == b2) {
-                    he8 he8Var = this.f[i6];
-                    int i7 = this.h[i6];
-                    he8Var.o = i7;
-                    if (i7 < 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    he8Var.h = z;
-                    if (i7 < 0) {
-                        i4 = yle.W7;
-                    } else {
-                        int[] iArr = yle.l8;
-                        i4 = iArr[i7 % iArr.length];
-                    }
-                    int u0 = yle.u0(i4, this.a);
-                    he8Var.g = false;
-                    he8Var.f = false;
-                    he8Var.a.setColor(u0);
-                } else if (l01Var != null) {
-                    ArrayList arrayList = (ArrayList) l01Var.d;
-                    if (i6 >= 0 && i6 < arrayList.size()) {
-                        this.f[i6].o = ((ck7) arrayList.get(i6)).c;
-                        this.f[i6].b((ck7) arrayList.get(i6));
-                    }
-                }
-                i6++;
-                b2 = 2;
-            }
-        }
-        float f4 = ((f - ((f3 * min2) + (f2 * min))) / 2.0f) + min2;
-        if (this.f != null) {
-            int i8 = 0;
-            float f5 = f4;
-            float f6 = min3;
-            while (i8 < this.f.length) {
-                RectF rectF = nm.P;
-                rectF.set(f5, f6, f5 + min, f6 + min);
-                this.f[i8].p.set(rectF);
-                rectF.inset((-min2) / 2.0f, (-min3) / 2.0f);
-                this.f[i8].q.set(rectF);
-                he8 he8Var2 = this.f[i8];
-                if (he8Var2.o == this.s) {
-                    z2 = z3;
-                } else {
-                    z2 = false;
-                }
-                he8Var2.m = z2;
-                boolean z4 = z3;
-                he8Var2.n.g(z2, z4);
-                he8Var2.r.invalidate();
-                if (i8 % i5 == i5 - 1) {
-                    f6 += min + min3;
-                    f5 = f4;
-                } else {
-                    f5 = min + min2 + f5;
-                }
-                i8++;
-                z3 = z4;
-            }
-        }
-    }
-
-    public void setCloseAsLock(boolean z) {
-        this.e = z;
-    }
-
-    public void setDivider(boolean z) {
-        this.r = z;
-        invalidate();
-    }
-
-    public void setOnColorClick(ubf ubfVar) {
-        this.w = ubfVar;
-    }
-
-    @Override
-    public final void updateColors() {
-        l01 l01Var;
-        boolean z;
-        int i;
-        if (this.f == null) {
-            return;
-        }
-        mk7 w1 = mk7.w1(this.d);
-        byte b = this.c;
-        if (b == 1) {
-            l01Var = w1.K3;
-        } else {
-            l01Var = w1.L3;
-        }
-        int i2 = 0;
-        while (true) {
-            he8[] he8VarArr = this.f;
-            if (i2 < he8VarArr.length) {
-                ule uleVar = this.a;
-                int[] iArr = this.h;
-                if (b == 2) {
-                    he8 he8Var = he8VarArr[i2];
-                    int i3 = iArr[i2];
-                    he8Var.o = i3;
-                    if (i3 < 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    he8Var.h = z;
-                    if (i3 < 0) {
-                        i = yle.W7;
-                    } else {
-                        int[] iArr2 = yle.l8;
-                        i = iArr2[i3 % iArr2.length];
-                    }
-                    int u0 = yle.u0(i, uleVar);
-                    he8Var.g = false;
-                    he8Var.f = false;
-                    he8Var.a.setColor(u0);
-                } else if (i2 < 7 && b == 1) {
-                    he8 he8Var2 = he8VarArr[i2];
-                    int i4 = iArr[i2];
-                    he8Var2.o = i4;
-                    int u02 = yle.u0(yle.l8[i4], uleVar);
-                    he8Var2.g = false;
-                    he8Var2.f = false;
-                    he8Var2.a.setColor(u02);
-                } else if (l01Var != null) {
-                    ArrayList arrayList = (ArrayList) l01Var.d;
-                    if (i2 >= 0 && i2 < arrayList.size()) {
-                        this.f[i2].o = ((ck7) arrayList.get(i2)).c;
-                        this.f[i2].b((ck7) arrayList.get(i2));
-                    }
-                }
-                i2++;
+            } else if (i >= 0 && i < arrayList.size()) {
+                hs6 hs6Var = (hs6) arrayList.get(i);
+                hs6Var.s = bmfVar;
+                pe8Var.i0(-1, hs6Var);
             } else {
-                invalidate();
                 return;
             }
         }
+        pe8Var.q0(i2, z);
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final li8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        pe8 pe8Var = this.a;
+        id8 k0 = pe8Var.k0(i);
+        if (k0 != null) {
+            wf0 imageView = k0.getImageView();
+            int[] iArr = new int[2];
+            imageView.getLocationInWindow(iArr);
+            li8 li8Var = new li8();
+            li8Var.b = iArr[0];
+            li8Var.c = iArr[1];
+            li8Var.d = pe8Var.O;
+            ImageReceiver imageReceiver = imageView.getImageReceiver();
+            li8Var.a = imageReceiver;
+            li8Var.e = imageReceiver.o();
+            li8Var.k = k0.getScale();
+            k0.k(false);
+            return li8Var;
+        }
+        return null;
+    }
+
+    @Override
+    public final int R(Object obj) {
+        Object obj2;
+        pe8 pe8Var = this.a;
+        ArrayList arrayList = pe8Var.c;
+        HashMap hashMap = pe8Var.b;
+        if (obj instanceof ds6) {
+            obj2 = Integer.valueOf(((ds6) obj).C);
+        } else if (obj instanceof hs6) {
+            obj2 = ((hs6) obj).B;
+        } else {
+            obj2 = null;
+        }
+        if (obj2 != null && hashMap.containsKey(obj2)) {
+            hashMap.remove(obj2);
+            int indexOf = arrayList.indexOf(obj2);
+            if (indexOf >= 0) {
+                arrayList.remove(indexOf);
+            }
+            if (pe8Var.e) {
+                pe8Var.t0();
+            }
+            return indexOf;
+        }
+        return -1;
+    }
+
+    @Override
+    public final void X(int i) {
+        pe8 pe8Var = this.a;
+        ur6 ur6Var = pe8Var.N;
+        id8 k0 = pe8Var.k0(i);
+        if (k0 != null) {
+            if (ur6Var != null) {
+                wf0 imageView = k0.getImageView();
+                imageView.r();
+                ds6 ds6Var = (ds6) ur6Var.e.get(i);
+                String str = ds6Var.c;
+                int i2 = ds6Var.C;
+                if (str != null) {
+                    imageView.p(str, null, ave.L4);
+                    return;
+                } else if (ds6Var.I != null) {
+                    imageView.s(ds6Var.J, ds6Var.K, true);
+                    if (ds6Var.b && !ds6Var.d()) {
+                        StringBuilder n = loa.n(i2, "vthumb://", ":");
+                        n.append(ds6Var.I);
+                        imageView.p(n.toString(), null, ave.L4);
+                        return;
+                    }
+                    StringBuilder n2 = loa.n(i2, "thumb://", ":");
+                    n2.append(ds6Var.I);
+                    imageView.p(n2.toString(), null, ave.L4);
+                    return;
+                } else {
+                    imageView.setImageDrawable(ave.L4);
+                    return;
+                }
+            }
+            k0.i((hs6) pe8Var.f.get(i));
+        }
+    }
+
+    @Override
+    public final void b0(int i) {
+        pe8 pe8Var = this.a;
+        int childCount = pe8Var.O.getChildCount();
+        for (int i2 = 0; i2 < childCount; i2++) {
+            View childAt = pe8Var.O.getChildAt(i2);
+            if (childAt.getTag() != null) {
+                id8 id8Var = (id8) childAt;
+                int intValue = ((Integer) childAt.getTag()).intValue();
+                ur6 ur6Var = pe8Var.N;
+                if (ur6Var == null ? !(intValue < 0 || intValue >= pe8Var.f.size()) : !(intValue < 0 || intValue >= ur6Var.e.size())) {
+                    if (intValue == i) {
+                        id8Var.k(true);
+                        return;
+                    }
+                }
+            }
+        }
+    }
+
+    @Override
+    public final ArrayList d() {
+        return this.a.c;
+    }
+
+    @Override
+    public final vq5 k(int i) {
+        id8 k0 = this.a.k0(i);
+        if (k0 != null) {
+            return k0.getImageView().getImageReceiver().o();
+        }
+        return null;
+    }
+
+    @Override
+    public final boolean t() {
+        pe8 pe8Var = this.a;
+        pe8Var.w0.d0(0, true, true);
+        pe8Var.finishFragment();
+        return true;
+    }
+
+    @Override
+    public final HashMap u() {
+        return this.a.b;
+    }
+
+    @Override
+    public final boolean w(int i) {
+        pe8 pe8Var = this.a;
+        ArrayList arrayList = pe8Var.f;
+        HashMap hashMap = pe8Var.b;
+        ur6 ur6Var = pe8Var.N;
+        if (ur6Var != null) {
+            if (i >= 0 && i < ur6Var.e.size() && hashMap.containsKey(Integer.valueOf(((ds6) ur6Var.e.get(i)).C))) {
+                return true;
+            }
+            return false;
+        } else if (i >= 0 && i < arrayList.size() && hashMap.containsKey(((hs6) arrayList.get(i)).B)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    @Override
+    public final boolean y() {
+        return this.a.I;
     }
 }

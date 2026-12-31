@@ -2,42 +2,40 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class bzd extends TLMethod {
+    public dnc color;
     public int flags;
-    public boolean just_clear;
-    public int max_date;
-    public int max_id;
-    public int min_date;
-    public g8c peer;
-    public boolean revoke;
+    public boolean for_profile;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return qcd.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "messages.deleteHistory";
+        return "account.updateColor";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1332768214);
-        int flag = TLObject.setFlag(this.flags, 1, this.just_clear);
+        boolean z;
+        outputSerializedData.writeInt32(1749885262);
+        int flag = TLObject.setFlag(this.flags, 2, this.for_profile);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.revoke);
+        if (this.color != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag2 = TLObject.setFlag(flag, 4, z);
         this.flags = flag2;
         outputSerializedData.writeInt32(flag2);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.max_id);
         if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeInt32(this.min_date);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeInt32(this.max_date);
+            this.color.serializeToStream(outputSerializedData);
         }
     }
 }

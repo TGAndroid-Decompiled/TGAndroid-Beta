@@ -1,16 +1,22 @@
 package defpackage;
-public final class ds7 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
+public final class ds7 implements er3, fh2 {
+    public static final ds7 a = new Object();
 
-    public ds7(int i, int i2, int i3, int i4, int i5) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
+    @Override
+    public final boolean a(Throwable th) {
+        return false;
+    }
+
+    @Override
+    public final xy5 getParent() {
+        return null;
+    }
+
+    public final String toString() {
+        return "NonDisposableHandle";
+    }
+
+    @Override
+    public final void dispose() {
     }
 }

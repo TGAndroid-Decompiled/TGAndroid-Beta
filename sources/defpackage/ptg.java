@@ -1,16 +1,26 @@
 package defpackage;
+public final class ptg extends dqg {
+    public final transient Object[] h;
+    public final transient boolean n;
+    public final transient boolean r;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public abstract class ptg extends ghg implements azg {
-    public static azg asInterface(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.flags.IFlagProvider");
-        if (queryLocalInterface instanceof azg) {
-            return (azg) queryLocalInterface;
-        }
-        return new ing(iBinder);
+    public ptg(int i, Object[] objArr) {
+        super((byte) 1);
+        this.h = objArr;
+        this.n = i;
+        this.r = true;
+    }
+
+    @Override
+    public final Object get(int i) {
+        hmi.a(i, this.r ? 1 : 0);
+        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

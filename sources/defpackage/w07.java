@@ -1,30 +1,26 @@
 package defpackage;
 
-import android.os.Bundle;
-public final class w07 {
-    public static final String a;
-    public static final String b;
-    public static final String c;
-    public static final String d;
-
-    static {
-        String str = lbf.a;
-        a = "0";
-        b = "1";
-        c = "2";
-        d = "3";
+import android.media.session.MediaSessionManager;
+import android.text.TextUtils;
+public class w07 extends s07 {
+    @Override
+    public final i27 c() {
+        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
+        ?? obj = new Object();
+        String packageName = currentControllerInfo.getPackageName();
+        if (packageName != null) {
+            if (!TextUtils.isEmpty(packageName)) {
+                obj.a = new m27(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
+                return obj;
+            }
+            qf6.j("packageName should be nonempty");
+            return null;
+        }
+        scg.i("package shouldn't be null");
+        return null;
     }
 
-    public static w07 a(Bundle bundle) {
-        Bundle p = lbf.p(bundle.getBundle(a));
-        bundle.getBoolean(b, false);
-        bundle.getBoolean(c, false);
-        bundle.getBoolean(d, false);
-        if (p == null) {
-            p = Bundle.EMPTY;
-        }
-        ?? obj = new Object();
-        new Bundle(p);
-        return obj;
+    @Override
+    public final void e(i27 i27Var) {
     }
 }

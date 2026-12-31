@@ -1,17 +1,19 @@
 package defpackage;
-public final class bmh implements s08 {
-    public static final bmh a = new Object();
+
+import j$.util.Objects;
+import java.util.Comparator;
+public abstract class bmh {
+    public static final Comparator a;
 
     static {
-        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
+        Comparator comparator;
+        try {
+            Object[] enumConstants = Class.forName(bmh.class.getName().concat("$UnsafeComparator")).getEnumConstants();
+            Objects.requireNonNull(enumConstants);
+            comparator = (Comparator) enumConstants[0];
+        } catch (Throwable unused) {
+            comparator = wlh.a;
         }
-        throw new ClassCastException();
+        a = comparator;
     }
 }

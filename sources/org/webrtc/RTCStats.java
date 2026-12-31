@@ -55,19 +55,19 @@ public class RTCStats {
     }
 
     public String toString() {
-        StringBuilder s = sh4.s("{ timestampUs: ");
-        s.append(this.timestampUs);
-        s.append(", type: ");
-        s.append(this.type);
-        s.append(", id: ");
-        s.append(this.id);
+        StringBuilder t = of4.t("{ timestampUs: ");
+        t.append(this.timestampUs);
+        t.append(", type: ");
+        t.append(this.type);
+        t.append(", id: ");
+        t.append(this.id);
         for (Map.Entry<String, Object> entry : this.members.entrySet()) {
-            s.append(", ");
-            s.append(entry.getKey());
-            s.append(": ");
-            appendValue(s, entry.getValue());
+            t.append(", ");
+            t.append(entry.getKey());
+            t.append(": ");
+            appendValue(t, entry.getValue());
         }
-        s.append(" }");
-        return s.toString();
+        t.append(" }");
+        return t.toString();
     }
 }

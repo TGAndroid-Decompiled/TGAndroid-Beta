@@ -1,85 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.DialogInterface;
-import android.os.Bundle;
-import android.util.Base64;
-import org.json.JSONObject;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class aa8 implements d43 {
-    public final dp6 a;
-    public final Context b;
-    public final int c;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+import org.webrtc.RTCStatsCollectorCallback;
+public final class aa8 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeRunnable {
+    public final byte a;
+    public final PeerConnection b;
+    public final RTCStatsCollectorCallback c;
 
-    public aa8(dp6 dp6Var, Context context, int i) {
-        this.a = dp6Var;
-        this.b = context;
-        this.c = i;
+    public aa8(PeerConnection peerConnection, RTCStatsCollectorCallback rTCStatsCollectorCallback, byte b) {
+        this.a = b;
+        this.b = peerConnection;
+        this.c = rTCStatsCollectorCallback;
     }
 
     @Override
-    public final void onResult(Object obj) {
-        final dp6 dp6Var = this.a;
-        a43 a43Var = ((u05) obj).a;
-        ?? tLMethod = new TLMethod();
-        tLMethod.credential = new TLObject();
-        try {
-            JSONObject jSONObject = new JSONObject(((Bundle) a43Var.a).getString("androidx.credentials.BUNDLE_KEY_AUTHENTICATION_RESPONSE_JSON"));
-            tLMethod.credential.id = jSONObject.getString("id");
-            tLMethod.credential.raw_id = jSONObject.getString("rawId");
-            JSONObject jSONObject2 = jSONObject.getJSONObject("response");
-            ?? tLObject = new TLObject();
-            ?? tLObject2 = new TLObject();
-            tLObject.client_data = tLObject2;
-            tLObject2.data = new String(Base64.decode(jSONObject2.getString("clientDataJSON"), 8));
-            tLObject.authenticator_data = Base64.decode(jSONObject2.getString("authenticatorData"), 8);
-            tLObject.signature = Base64.decode(jSONObject2.getString("signature"), 8);
-            String str = new String(Base64.decode(jSONObject2.getString("userHandle"), 8));
-            tLObject.user_handle = str;
-            int parseInt = Integer.parseInt(str.split(":")[0]);
-            final long parseLong = Long.parseLong(tLObject.user_handle.split(":")[1]);
-            tLMethod.credential.response = tLObject;
-            ze zeVar = new ze(3, null, this.b);
-            zeVar.r(500L);
-            int i = this.c;
-            if (parseInt != ConnectionsManager.getInstance(i).getCurrentDatacenterId()) {
-                int currentDatacenterId = ConnectionsManager.getInstance(i).getCurrentDatacenterId();
-                long currentAuthKeyId = ConnectionsManager.getInstance(i).getCurrentAuthKeyId();
-                ConnectionsManager.getInstance(i).setDefaultDatacenterId(parseInt);
-                tLMethod.flags |= 1;
-                tLMethod.from_dc_id = currentDatacenterId;
-                tLMethod.from_auth_key_id = currentAuthKeyId;
-            }
-            final int sendRequestTyped = ConnectionsManager.getInstance(i).sendRequestTyped(tLMethod, new lc((byte) 0), new b15(zeVar, dp6Var, parseLong, (byte) 4), parseInt, 72);
-            final int i2 = this.c;
-            zeVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
-                @Override
-                public final void onCancel(DialogInterface dialogInterface) {
-                    ConnectionsManager.getInstance(i2).cancelRequest(sendRequestTyped, true);
-                    dp6Var.a(Long.valueOf(parseLong), null, "CANCELLED");
-                }
-            });
-        } catch (Exception e) {
-            ug4.g(e, true);
-            dp6Var.a(0L, null, e.getMessage());
+    public final void run(long j) {
+        byte b = this.a;
+        RTCStatsCollectorCallback rTCStatsCollectorCallback = this.c;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 0:
+                peerConnection.lambda$getStats$36(rTCStatsCollectorCallback, j);
+                return;
+            default:
+                peerConnection.lambda$getStats$34(rTCStatsCollectorCallback, j);
+                return;
         }
     }
 
     @Override
-    public final void r(Object obj) {
-        r05 r05Var = (r05) obj;
-        boolean z = r05Var instanceof iw7;
-        dp6 dp6Var = this.a;
-        if (z) {
-            dp6Var.a(0L, null, "EMPTY");
-        } else if (r05Var instanceof o05) {
-            dp6Var.a(0L, null, "CANCELLED");
-        } else if (r05Var instanceof s05) {
-            dp6Var.a(0L, null, "CANCELLED");
-        } else if (r05Var != null) {
-            dp6Var.a(0L, null, r05Var.getMessage());
-        }
+    public final void run() {
+        this.b.lambda$getStats$33(this.c);
     }
 }

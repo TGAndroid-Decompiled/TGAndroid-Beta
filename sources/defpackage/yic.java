@@ -1,14 +1,14 @@
 package defpackage;
 
 import org.telegram.tgnet.OutputSerializedData;
-public final class yic extends sic {
+public final class yic extends qic {
     @Override
     public final String getName() {
-        return "inputMessagesFilterPhotoVideo";
+        return "inputMessagesFilterPoll";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1458172132);
+        outputSerializedData.writeInt32(-97793782);
     }
 }

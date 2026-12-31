@@ -1,134 +1,141 @@
 package defpackage;
 
+import android.app.Activity;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.os.SystemClock;
-import java.util.ArrayList;
-import java.util.Random;
-public final class ivf {
-    public static final int[] f = {-16106272, -16754689, -14779393, -13326081, -10235137, -6559233};
-    public final ArrayList a = new ArrayList();
-    public final Random b = new Random();
-    public final Paint c = new Paint(1);
-    private final Path d;
-    public long e;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
+import org.telegram.messenger.voip.VoIPService;
+public final class ivf extends View {
+    public StaticLayout a;
+    public final RectF b;
+    public final Paint c;
+    public final Paint d;
+    public String e;
+    public final TextPaint f;
+    public int h;
+    public boolean n;
+    public final Drawable r;
+    public final tof s;
 
-    public ivf() {
-        Path path = new Path();
-        this.d = path;
-        path.moveTo(0.0f, -1.0f);
-        path.quadTo(0.12f, -0.12f, 1.0f, 0.0f);
-        path.quadTo(0.12f, 0.12f, 0.0f, 1.0f);
-        path.quadTo(-0.12f, 0.12f, -1.0f, 0.0f);
-        path.quadTo(-0.12f, -0.12f, 0.0f, -1.0f);
-        path.close();
+    public ivf(Activity activity) {
+        super(activity);
+        this.b = new RectF();
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        TextPaint textPaint = new TextPaint(1);
+        this.f = textPaint;
+        this.h = 4;
+        this.n = false;
+        this.s = new tof(this, (byte) 15);
+        textPaint.setTextSize(pm.M(15.0f));
+        textPaint.setColor(-1);
+        paint.setColor(en2.p(-1, 229));
+        paint2.setColor(en2.p(-1, 102));
+        Drawable drawable = activity.getDrawable(2131230922);
+        this.r = drawable;
+        drawable.setBounds(0, 0, pm.M(24.0f), pm.M(24.0f));
     }
 
-    public final hvf a(float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
-        ArrayList arrayList = this.a;
-        if (arrayList.isEmpty()) {
-            this.e = SystemClock.uptimeMillis();
+    public final void a() {
+        tof tofVar = this.s;
+        removeCallbacks(tofVar);
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance == null) {
+            return;
         }
-        ?? obj = new Object();
-        obj.l = 1.0f;
-        obj.a = f2;
-        obj.b = f3;
-        double d = f4;
-        obj.c = ((float) Math.cos(d)) * f5;
-        obj.d = ((float) Math.sin(d)) * f5;
-        obj.e = f6;
-        obj.f = f7;
-        obj.g = f8;
-        obj.k = f[this.b.nextInt(6)];
-        obj.h = e(0.0f, 90.0f);
-        obj.i = e(-180.0f, 180.0f);
-        arrayList.add(obj);
-        return obj;
-    }
-
-    public final void b(float f2, float f3) {
-        float f4 = nm.p;
-        for (int i = 0; i < 28; i++) {
-            a(f2, f3, e(0.0f, 6.2831855f), e(60.0f, 300.0f) * f4, e(2.5f, 6.0f) * f4, e(0.5f, 0.9f), 3.0f);
+        String h0 = pm.h0((int) (sharedInstance.getCallDuration() / 1000), true, false);
+        String str = this.e;
+        if (str == null || !str.equals(h0)) {
+            this.e = h0;
+            if (this.a == null) {
+                requestLayout();
+            }
+            String str2 = this.e;
+            TextPaint textPaint = this.f;
+            this.a = new StaticLayout(str2, textPaint, (int) textPaint.measureText(str2), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
         }
+        postDelayed(tofVar, 300L);
+        invalidate();
     }
 
-    public final void c(Canvas canvas) {
-        long uptimeMillis = SystemClock.uptimeMillis();
-        float min = Math.min(0.033f, ((float) (uptimeMillis - this.e)) / 1000.0f);
-        this.e = uptimeMillis;
-        ArrayList arrayList = this.a;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            hvf hvfVar = (hvf) arrayList.get(size);
-            float f2 = hvfVar.j + min;
-            hvfVar.j = f2;
-            if (f2 >= 0.0f) {
-                if (f2 >= hvfVar.f) {
-                    arrayList.remove(size);
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int M;
+        Paint paint;
+        StaticLayout staticLayout = this.a;
+        int i = 0;
+        if (staticLayout == null) {
+            M = 0;
+        } else {
+            M = pm.M(21.0f) + staticLayout.getWidth();
+        }
+        canvas.save();
+        canvas.translate((getMeasuredWidth() - M) / 2.0f, 0.0f);
+        canvas.save();
+        if (this.n) {
+            canvas.translate(-pm.M(7.0f), -pm.M(3.0f));
+            this.r.draw(canvas);
+        } else {
+            canvas.translate(0.0f, (getMeasuredHeight() - pm.M(11.0f)) / 2.0f);
+            while (i < 4) {
+                int i2 = i + 1;
+                if (i2 > this.h) {
+                    paint = this.d;
                 } else {
-                    float exp = (float) Math.exp((-hvfVar.g) * min);
-                    float f3 = hvfVar.c * exp;
-                    hvfVar.c = f3;
-                    float f4 = hvfVar.d * exp;
-                    hvfVar.d = f4;
-                    hvfVar.a = (f3 * min) + hvfVar.a;
-                    hvfVar.b = (f4 * min) + hvfVar.b;
-                    hvfVar.h = (hvfVar.i * min) + hvfVar.h;
-                    float f5 = hvfVar.j / hvfVar.f;
-                    float j = eu2.j(f5, 0.35f, 0.65f, 1.0f, 0.0f);
-                    float min2 = (1.0f - ((3.0f - (j * 2.0f)) * (j * j))) * Math.min(1.0f, 8.0f * f5) * hvfVar.l;
-                    float B = mob.B(f5, 0.5f, 1.0f, hvfVar.e);
-                    int save = canvas.save();
-                    canvas.translate(hvfVar.a, hvfVar.b);
-                    canvas.rotate(hvfVar.h);
-                    canvas.scale(B, B);
-                    int i = hvfVar.k;
-                    Paint paint = this.c;
-                    paint.setColor(i);
-                    paint.setAlpha(Math.round(20.4f * min2));
-                    canvas.drawCircle(0.0f, 0.0f, 1.4f, paint);
-                    paint.setAlpha(Math.round(min2 * 255.0f));
-                    canvas.drawPath(this.d, paint);
-                    canvas.restoreToCount(save);
+                    paint = this.c;
                 }
+                float f = i;
+                float O = pm.O(2.75f);
+                RectF rectF = this.b;
+                rectF.set(pm.O(4.16f) * f, pm.O(2.75f) * (3 - i), O + (pm.O(4.16f) * f), pm.M(11.0f));
+                canvas.drawRoundRect(rectF, pm.O(0.7f), pm.O(0.7f), paint);
+                i = i2;
             }
         }
+        canvas.restore();
+        if (staticLayout != null) {
+            canvas.translate(pm.M(21.0f), 0.0f);
+            staticLayout.draw(canvas);
+        }
+        canvas.restore();
     }
 
-    public final boolean d() {
-        return !this.a.isEmpty();
-    }
-
-    public final float e(float f2, float f3) {
-        return sh4.z(f3, f2, this.b.nextFloat(), f2);
-    }
-
-    public final void f() {
-        float f2;
-        this.a.clear();
-        float f3 = nm.p;
-        for (int i = 0; i < 48; i++) {
-            int i2 = -1;
-            while (i2 <= 1) {
-                if (i2 < 0) {
-                    f2 = 3.1415927f;
-                } else {
-                    f2 = 0.0f;
-                }
-                ivf ivfVar = this;
-                hvf a = ivfVar.a(0.0f, (this.e(-3.0f, 3.0f) * f3) + 0.0f, this.e(-0.6f, 0.6f) + f2, this.e(150.0f, 310.0f) * f3, this.e(1.3f, 3.2f) * f3, this.e(0.65f, 1.05f), 1.8f);
-                a.k = -6562049;
-                a.l = ivfVar.e(0.3f, 1.0f);
-                a.j = (-i) * 0.006f;
-                i2 += 2;
-                this = ivfVar;
-            }
+    @Override
+    public final void onMeasure(int i, int i2) {
+        StaticLayout staticLayout = this.a;
+        if (staticLayout != null) {
+            setMeasuredDimension(View.MeasureSpec.getSize(i), staticLayout.getHeight());
+        } else {
+            setMeasuredDimension(View.MeasureSpec.getSize(i), pm.M(15.0f));
         }
     }
 
-    public final void g(float f2, float f3) {
-        float f4 = nm.p;
-        a(f2, f3, e(0.0f, 6.2831855f), e(0.0f, 28.0f) * f4, e(1.5f, 3.5f) * f4, e(0.35f, 0.6f), 2.0f);
+    public void setSignalBarCount(int i) {
+        this.h = i;
+        invalidate();
+    }
+
+    @Override
+    public void setVisibility(int i) {
+        if (getVisibility() != i) {
+            if (i == 0) {
+                this.e = "00:00";
+                String str = this.e;
+                TextPaint textPaint = this.f;
+                this.a = new StaticLayout(str, textPaint, (int) textPaint.measureText(str), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                a();
+            } else {
+                this.e = null;
+                this.a = null;
+            }
+        }
+        super.setVisibility(i);
     }
 }

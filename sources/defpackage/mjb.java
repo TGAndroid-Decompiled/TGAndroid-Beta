@@ -1,50 +1,30 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.FrameLayout;
-public final class mjb extends ujb {
-    public final sjb Q;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+public final class mjb extends vv7 {
+    public final njb C0;
 
-    public mjb(sjb sjbVar, Context context, ule uleVar, jjb jjbVar) {
-        super(context, uleVar, jjbVar);
-        this.Q = sjbVar;
+    public mjb(njb njbVar, Context context) {
+        super(13, null, context);
+        this.C0 = njbVar;
     }
 
     @Override
-    public final void setContainerHeight(float f) {
-        int paddingTop;
-        super.setContainerHeight(f);
-        sjb sjbVar = this.Q;
-        kd5 kd5Var = sjbVar.H;
-        float y = getY();
-        FrameLayout frameLayout = sjbVar.e;
-        if (frameLayout == null) {
-            paddingTop = 0;
-        } else {
-            paddingTop = frameLayout.getPaddingTop();
+    public final void onDraw(Canvas canvas) {
+        int v0 = ave.v0(null, ave.d5, false);
+        njb njbVar = this.C0;
+        Paint paint = njbVar.e;
+        if (v0 != njbVar.a) {
+            njbVar.a = v0;
+            setTextColor(v0);
         }
-        kd5Var.setTranslationY((Math.min(nm.M(150.0f), this.N) + (y - paddingTop)) - 1.0f);
-        if (frameLayout != null) {
-            frameLayout.invalidate();
-        }
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        int paddingTop;
-        super.setTranslationY(f);
-        sjb sjbVar = this.Q;
-        kd5 kd5Var = sjbVar.H;
-        float y = getY();
-        FrameLayout frameLayout = sjbVar.e;
-        if (frameLayout == null) {
-            paddingTop = 0;
-        } else {
-            paddingTop = frameLayout.getPaddingTop();
-        }
-        kd5Var.setTranslationY((Math.min(nm.M(150.0f), this.N) + (y - paddingTop)) - 1.0f);
-        if (frameLayout != null) {
-            frameLayout.invalidate();
-        }
+        super.onDraw(canvas);
+        float M = pm.M(31.0f);
+        paint.setColor(ave.v0(null, ave.b7, false));
+        canvas.drawLine(pm.M(2.0f), M, getMeasuredWidth() - pm.M(2.0f), M, paint);
+        float measuredHeight = getMeasuredHeight() - pm.M(31.0f);
+        canvas.drawLine(pm.M(2.0f), measuredHeight, getMeasuredWidth() - pm.M(2.0f), measuredHeight, paint);
     }
 }

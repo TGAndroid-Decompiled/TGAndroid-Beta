@@ -1,34 +1,27 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public class vyb extends tyb {
-    public static final int constructor = -2023500831;
-    public int flags;
+public abstract class vyb extends TLObject {
+    public int date;
+    public boolean from_admin;
+    public bnc from_id;
+    public int id;
+    public TLRPC.TL_textWithEntities message;
+    public long paid_message_stars;
 
-    @Override
-    public String getName() {
-        return "chatParticipantsForbidden";
-    }
-
-    @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.chat_id = inputSerializedData.readInt64(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.self_participant = TLRPC.ChatParticipant.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    public static vyb TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tL_groupCallMessage_layer216;
+        if (i != -1870862194) {
+            if (i != 445316222) {
+                tL_groupCallMessage_layer216 = null;
+            } else {
+                tL_groupCallMessage_layer216 = new TLObject();
+            }
+        } else {
+            tL_groupCallMessage_layer216 = new TLRPC.TL_groupCallMessage_layer216();
         }
-    }
-
-    @Override
-    public void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2023500831);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeInt64(this.chat_id);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.self_participant.serializeToStream(outputSerializedData);
-        }
+        return (vyb) TLObject.TLdeserialize("GroupCallMessage", tL_groupCallMessage_layer216, inputSerializedData, i, z);
     }
 }

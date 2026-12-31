@@ -1,14 +1,14 @@
 package defpackage;
 
 import org.telegram.tgnet.OutputSerializedData;
-public final class mhd extends khd {
+public final class mhd extends lhd {
     @Override
     public final String getName() {
-        return "payments.checkCanSendGiftResultOk";
+        return "channels.sponsoredMessageReportResultAdsHidden";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(927967149);
+        outputSerializedData.writeInt32(1044107055);
     }
 }

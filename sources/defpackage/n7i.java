@@ -1,12 +1,19 @@
 package defpackage;
+
+import android.util.Base64;
+import java.util.LinkedHashMap;
+import org.json.JSONException;
+import org.json.JSONObject;
 public abstract class n7i {
-    public static boolean a(Object obj, Object obj2) {
-        if (obj == obj2) {
-            return true;
+    public static byte[] a(JSONObject jSONObject) {
+        LinkedHashMap linkedHashMap = t29.a;
+        String optString = jSONObject.optString("challenge", "");
+        optString.getClass();
+        if (optString.length() != 0) {
+            byte[] decode = Base64.decode(optString, 11);
+            decode.getClass();
+            return decode;
         }
-        if (obj != null && obj.equals(obj2)) {
-            return true;
-        }
-        return false;
+        throw new JSONException("Challenge not found in request or is unexpectedly empty");
     }
 }

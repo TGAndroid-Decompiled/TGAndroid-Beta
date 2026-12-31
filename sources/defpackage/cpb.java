@@ -1,41 +1,27 @@
 package defpackage;
 
-import java.util.List;
-public abstract class cpb extends zb3 implements vob {
-    public vob a;
-    public long b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+public final class cpb extends tnb {
+    public TLRPC.ChannelParticipant new_participant;
+    public TLRPC.ChannelParticipant prev_participant;
 
     @Override
-    public final long G(int i) {
-        vob vobVar = this.a;
-        vobVar.getClass();
-        return vobVar.G(i) + this.b;
+    public final String getName() {
+        return "channelAdminLogEventActionParticipantSubExtend";
     }
 
     @Override
-    public final List V(long j) {
-        vob vobVar = this.a;
-        vobVar.getClass();
-        return vobVar.V(j - this.b);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.prev_participant = TLRPC.ChannelParticipant.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.new_participant = TLRPC.ChannelParticipant.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
-    public final void clear() {
-        super.clear();
-        this.a = null;
-    }
-
-    @Override
-    public final int g(long j) {
-        vob vobVar = this.a;
-        vobVar.getClass();
-        return vobVar.g(j - this.b);
-    }
-
-    @Override
-    public final int o0() {
-        vob vobVar = this.a;
-        vobVar.getClass();
-        return vobVar.o0();
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1684286899);
+        this.prev_participant.serializeToStream(outputSerializedData);
+        this.new_participant.serializeToStream(outputSerializedData);
     }
 }

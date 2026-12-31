@@ -1,49 +1,22 @@
 package defpackage;
 
-import j$.util.Objects;
+import android.os.SystemClock;
+import java.util.concurrent.atomic.AtomicLong;
 public final class m40 {
-    public static final m40 e = new m40(-1, -1, -1);
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
+    public static final AtomicLong d = new AtomicLong(1);
+    public final long a = d.getAndIncrement();
+    public final long b = SystemClock.elapsedRealtime();
+    public final z40 c;
 
-    public m40(int i, int i2, int i3) {
-        int i4;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        if (lbf.P(i3)) {
-            i4 = lbf.w(i3) * i2;
-        } else {
-            i4 = -1;
-        }
-        this.d = i4;
+    public m40(z40 z40Var) {
+        this.c = z40Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof m40)) {
-            return false;
-        }
-        m40 m40Var = (m40) obj;
-        if (this.a == m40Var.a && this.b == m40Var.b && this.c == m40Var.c) {
-            return true;
-        }
-        return false;
+    public final void a(String str, Throwable th) {
+        this.c.e("AudioRecorder[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] " + str, th);
     }
 
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c));
-    }
-
-    public final String toString() {
-        return "AudioFormat[sampleRate=" + this.a + ", channelCount=" + this.b + ", encoding=" + this.c + ']';
-    }
-
-    public m40(et4 et4Var) {
-        this(et4Var.P, et4Var.N, et4Var.Q);
+    public final void b(String str) {
+        this.c.d("AudioRecorder[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] " + str);
     }
 }

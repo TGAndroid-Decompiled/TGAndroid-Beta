@@ -1,10 +1,7 @@
 package defpackage;
-public final class em0 {
-    public final int a;
-    public int b;
-    public int c;
-
-    public em0(int i) {
-        this.a = i;
+public final class em0 extends cm0 {
+    @Override
+    public final void a(mzg mzgVar) {
+        mzgVar.a(this);
     }
 }

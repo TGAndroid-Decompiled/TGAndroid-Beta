@@ -1,28 +1,14 @@
 package defpackage;
+public final class wk7 {
+    public final String a;
+    public final String b;
+    public final long c;
+    public final long d;
 
-import java.util.ArrayList;
-public final class wk7 implements Runnable {
-    public final byte a;
-    public final cn7 b;
-    public final ArrayList c;
-    public final boolean d;
-
-    public wk7(cn7 cn7Var, boolean z, ArrayList arrayList) {
-        this.a = (byte) 2;
-        this.b = cn7Var;
-        this.d = z;
-        this.c = arrayList;
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wk7.run():void");
-    }
-
-    public wk7(cn7 cn7Var, ArrayList arrayList, boolean z, byte b) {
-        this.a = b;
-        this.b = cn7Var;
-        this.c = arrayList;
-        this.d = z;
+    public wk7(String str, String str2, long j, long j2) {
+        this.a = str;
+        this.b = str2;
+        this.c = j;
+        this.d = j2;
     }
 }

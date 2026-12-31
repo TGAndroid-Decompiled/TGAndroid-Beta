@@ -1,17 +1,17 @@
 package defpackage;
-public final class ueh implements s08 {
-    public static final ueh a = new Object();
+public enum ueh implements k1i {
+    CLASSIFICATION_UNKNOWN(0),
+    CLASSIFICATION_NONE(1),
+    CLASSIFICATION_ALL(2);
+    
+    public final byte a;
 
-    static {
-        zkg.l(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, new cpg(1)), 2)), 3)), 4)));
+    ueh(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final String toString() {
+        return "<" + ueh.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

@@ -1,28 +1,27 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class sq9 {
-    public final long a;
-    public final byte[] b;
-    public final int c;
-    public final int d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
-    public final c87 h;
-    public final ArrayList i;
-    public final ArrayList j;
+import org.json.JSONObject;
+public abstract class sq9 {
+    public static final bn3 a;
 
-    public sq9(long j, byte[] bArr, int i, int i2, boolean z, boolean z2, boolean z3, c87 c87Var, ArrayList arrayList, ArrayList arrayList2) {
-        this.a = j;
-        this.b = bArr;
-        this.c = i;
-        this.d = i2;
-        this.e = z;
-        this.f = z2;
-        this.g = z3;
-        this.h = c87Var;
-        this.i = arrayList;
-        this.j = arrayList2;
+    static {
+        h06 h06Var = new h06();
+        l90 l90Var = l90.a;
+        h06Var.a(sq9.class, l90Var);
+        h06Var.a(hc0.class, l90Var);
+        a = new bn3(h06Var, (byte) 14);
+    }
+
+    public static hc0 a(String str) {
+        JSONObject jSONObject = new JSONObject(str);
+        String string = jSONObject.getString("rolloutId");
+        String string2 = jSONObject.getString("parameterKey");
+        String string3 = jSONObject.getString("parameterValue");
+        String string4 = jSONObject.getString("variantId");
+        long j = jSONObject.getLong("templateVersion");
+        if (string3.length() > 256) {
+            string3 = string3.substring(0, 256);
+        }
+        return new hc0(string, string2, string3, string4, j);
     }
 }

@@ -1,39 +1,56 @@
 package defpackage;
-public final class ik0 implements b9a {
-    public final kk0 a;
-    public final long b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public final long f;
 
-    public ik0(kk0 kk0Var, long j, long j2, long j3, long j4, long j5) {
-        this.a = kk0Var;
-        this.b = j;
-        this.c = j2;
-        this.d = j3;
-        this.e = j4;
-        this.f = j5;
+import java.util.Arrays;
+public final class ik0 {
+    public final int a;
+    public final CharSequence b;
+
+    public ik0(int i, CharSequence charSequence) {
+        this.a = i;
+        this.b = charSequence;
     }
 
-    @Override
-    public final boolean d() {
-        return true;
-    }
-
-    @Override
-    public final boolean e() {
+    public final boolean equals(Object obj) {
+        String str;
+        if (obj instanceof ik0) {
+            ik0 ik0Var = (ik0) obj;
+            if (this.a == ik0Var.a) {
+                CharSequence charSequence = ik0Var.b;
+                String str2 = null;
+                CharSequence charSequence2 = this.b;
+                if (charSequence2 != null) {
+                    str = charSequence2.toString();
+                } else {
+                    str = null;
+                }
+                if (charSequence != null) {
+                    str2 = charSequence.toString();
+                }
+                if (str == null) {
+                    if (str2 == null) {
+                        return true;
+                    }
+                    return false;
+                } else if (str.equals(str2)) {
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+            return false;
+        }
         return false;
     }
 
-    @Override
-    public final a9a f(long j) {
-        d9a d9aVar = new d9a(j, jk0.a(this.a.g(j), 0L, this.c, this.d, this.e, this.f));
-        return new a9a(d9aVar, d9aVar);
-    }
-
-    @Override
-    public final long h() {
-        return this.b;
+    public final int hashCode() {
+        String str;
+        Integer valueOf = Integer.valueOf(this.a);
+        CharSequence charSequence = this.b;
+        if (charSequence != null) {
+            str = charSequence.toString();
+        } else {
+            str = null;
+        }
+        return Arrays.hashCode(new Object[]{valueOf, str});
     }
 }

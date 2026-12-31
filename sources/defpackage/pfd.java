@@ -6,27 +6,24 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 public final class pfd extends TLObject {
-    public ArrayList<bxb> chats;
-    public clc settings;
-    public ArrayList<k2d> users;
+    public ArrayList<ncd> authorizations;
+    public ArrayList<s8d> users;
 
     @Override
     public final String getName() {
-        return "messages.peerSettings";
+        return "account.webAuthorizations";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.settings = clc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
-        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
+        this.authorizations = Vector.deserialize(inputSerializedData, new ddd((byte) 11), z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1753266509);
-        this.settings.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.chats);
+        outputSerializedData.writeInt32(-313079300);
+        Vector.serialize(outputSerializedData, this.authorizations);
         Vector.serialize(outputSerializedData, this.users);
     }
 }

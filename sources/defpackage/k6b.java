@@ -1,43 +1,28 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class k6b implements Runnable {
-    public final byte a = 0;
-    public final boolean b;
-    public final long c;
-    public final boolean d;
-    public final Object e;
-    public final Object f;
-    public final TLObject h;
-    public final TLObject n;
-    public final Object r;
-
-    public k6b(h7b h7bVar, boolean[] zArr, TL_stars.StarGift starGift, boolean z, boolean z2, long j, TLRPC.TL_textWithEntities tL_textWithEntities, mea meaVar) {
-        this.e = h7bVar;
-        this.f = zArr;
-        this.h = starGift;
-        this.b = z;
-        this.d = z2;
-        this.c = j;
-        this.n = tL_textWithEntities;
-        this.r = meaVar;
-    }
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class k6b extends LinearLayout {
+    public TextView a;
+    public boolean b;
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k6b.run():void");
+    public final void onMeasure(int i, int i2) {
+        View view;
+        int measuredHeight;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+        if (this.b && (view = (View) getParent()) != null && getMeasuredHeight() < (measuredHeight = ((view.getMeasuredHeight() - view.getPaddingBottom()) - view.getPaddingTop()) - pm.M(24.0f))) {
+            setMeasuredDimension(getMeasuredWidth(), measuredHeight);
+        }
     }
 
-    public k6b(rlb rlbVar, TLObject tLObject, vde vdeVar, boolean z, long j, boolean z2, TLRPC.TL_error tL_error, vib vibVar) {
-        this.e = rlbVar;
-        this.f = tLObject;
-        this.h = vdeVar;
+    public void setAddOnClickListener(View.OnClickListener onClickListener) {
+        this.a.setOnClickListener(onClickListener);
+    }
+
+    public void setIsLast(boolean z) {
         this.b = z;
-        this.c = j;
-        this.d = z2;
-        this.n = tL_error;
-        this.r = vibVar;
+        requestLayout();
     }
 }

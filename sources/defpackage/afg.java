@@ -1,218 +1,128 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.lang.reflect.Array;
-import java.util.AbstractCollection;
-import java.util.Arrays;
-import java.util.Collection;
-public abstract class afg extends AbstractCollection implements Serializable {
-    public static final Object[] b = new Object[0];
-    public static final Object[] c = new Object[0];
-    public static final Object[] d = new Object[0];
-    public static final Object[] e = new Object[0];
-    public final byte a;
+import android.content.Context;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.locks.ReentrantLock;
+public final class afg implements Runnable {
+    public final dfg a;
+    public final byte b;
+    public final dfg c;
+    public final Object d;
 
-    @Override
-    public final boolean add(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
+    public afg(dfg dfgVar, Object obj, byte b) {
+        this.b = b;
+        this.c = dfgVar;
+        this.a = dfgVar;
+        this.d = obj;
     }
 
-    @Override
-    public final boolean addAll(Collection collection) {
-        switch (this.a) {
+    public final void a() {
+        pna pnaVar;
+        Set set;
+        byte b = this.b;
+        int i = 0;
+        Object obj = this.d;
+        dfg dfgVar = this.c;
+        switch (b) {
             case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    public abstract int c(Object[] objArr);
-
-    @Override
-    public final void clear() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    public int g() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    public int h() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    public Object[] k() {
-        byte b2 = this.a;
-        return null;
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override
-    public final Object[] toArray(Object[] objArr) {
-        switch (this.a) {
-            case 0:
-                objArr.getClass();
-                int size = size();
-                int length = objArr.length;
-                if (length < size) {
-                    Object[] k = k();
-                    if (k == null) {
-                        if (length != 0) {
-                            objArr = Arrays.copyOf(objArr, 0);
+                b55 b55Var = dfgVar.d;
+                efg efgVar = dfgVar.a.e;
+                Context context = dfgVar.c;
+                k49 k49Var = new k49(b55Var);
+                ArrayList arrayList = new ArrayList();
+                ArrayList arrayList2 = new ArrayList();
+                HashMap hashMap = (HashMap) obj;
+                for (w45 w45Var : hashMap.keySet()) {
+                    if (w45Var.v() && !((yeg) hashMap.get(w45Var)).c) {
+                        arrayList.add(w45Var);
+                    } else {
+                        arrayList2.add(w45Var);
+                    }
+                }
+                int i2 = -1;
+                if (arrayList.isEmpty()) {
+                    int size = arrayList2.size();
+                    while (i < size) {
+                        i2 = k49Var.C0(context, (w45) arrayList2.get(i));
+                        i++;
+                        if (i2 == 0) {
                         }
-                        objArr = Arrays.copyOf(objArr, size);
-                    } else {
-                        return Arrays.copyOfRange(k, h(), g(), objArr.getClass());
                     }
-                } else if (length > size) {
-                    objArr[size] = null;
-                }
-                c(objArr);
-                return objArr;
-            case 1:
-                objArr.getClass();
-                int size2 = size();
-                int length2 = objArr.length;
-                if (length2 < size2) {
-                    Object[] k2 = k();
-                    if (k2 == null) {
-                        objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), size2);
-                    } else {
-                        return Arrays.copyOfRange(k2, h(), g(), objArr.getClass());
+                } else {
+                    int size2 = arrayList.size();
+                    while (i < size2) {
+                        i2 = k49Var.C0(context, (w45) arrayList.get(i));
+                        i++;
+                        if (i2 != 0) {
+                        }
                     }
-                } else if (length2 > size2) {
-                    objArr[size2] = null;
                 }
-                c(objArr);
-                return objArr;
-            case 2:
-                objArr.getClass();
-                int size3 = size();
-                int length3 = objArr.length;
-                if (length3 < size3) {
-                    Object[] k3 = k();
-                    if (k3 == null) {
-                        objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), size3);
+                if (i2 != 0) {
+                    efgVar.sendMessage(efgVar.obtainMessage(1, new zeg(this, dfgVar, new gt2(i2, null, null))));
+                    return;
+                }
+                if (dfgVar.y && (pnaVar = dfgVar.w) != null) {
+                    pnaVar.a(new ai0(pnaVar));
+                }
+                for (w45 w45Var2 : hashMap.keySet()) {
+                    zh0 zh0Var = (zh0) hashMap.get(w45Var2);
+                    if (w45Var2.v() && k49Var.C0(context, w45Var2) != 0) {
+                        efgVar.sendMessage(efgVar.obtainMessage(1, new weg(this, dfgVar, zh0Var)));
                     } else {
-                        return Arrays.copyOfRange(k3, h(), g(), objArr.getClass());
+                        w45Var2.a(zh0Var);
                     }
-                } else if (length3 > size3) {
-                    objArr[size3] = null;
                 }
-                c(objArr);
-                return objArr;
+                return;
             default:
-                objArr.getClass();
-                int size4 = size();
-                int length4 = objArr.length;
-                if (length4 < size4) {
-                    Object[] k4 = k();
-                    if (k4 == null) {
-                        objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), size4);
-                    } else {
-                        return Arrays.copyOfRange(k4, h(), g(), objArr.getClass());
+                lfg lfgVar = dfgVar.a;
+                gfg gfgVar = lfgVar.o;
+                xf4 xf4Var = dfgVar.L;
+                if (xf4Var == null) {
+                    set = Collections.EMPTY_SET;
+                } else {
+                    HashSet hashSet = new HashSet((Set) xf4Var.b);
+                    Map map = (Map) xf4Var.d;
+                    for (op opVar : map.keySet()) {
+                        if (!lfgVar.i.containsKey(opVar.b)) {
+                            map.get(opVar).getClass();
+                            v8f.e();
+                            return;
+                        }
                     }
-                } else if (length4 > size4) {
-                    objArr[size4] = null;
+                    set = hashSet;
                 }
-                c(objArr);
-                return objArr;
+                gfgVar.J = set;
+                ArrayList arrayList3 = (ArrayList) obj;
+                int size3 = arrayList3.size();
+                while (i < size3) {
+                    ((w45) arrayList3.get(i)).j(dfgVar.I, lfgVar.o.J);
+                    i++;
+                }
+                return;
         }
     }
 
     @Override
-    public final Object[] toArray() {
-        switch (this.a) {
-            case 0:
-                return toArray(b);
-            case 1:
-                return toArray(c);
-            case 2:
-                return toArray(d);
-            default:
-                return toArray(e);
+    public final void run() {
+        dfg dfgVar = this.a;
+        ReentrantLock reentrantLock = dfgVar.b;
+        reentrantLock.lock();
+        try {
+            try {
+                if (!Thread.interrupted()) {
+                    a();
+                }
+            } catch (RuntimeException e) {
+                efg efgVar = dfgVar.a.e;
+                efgVar.sendMessage(efgVar.obtainMessage(2, e));
+            }
+        } finally {
+            reentrantLock.unlock();
         }
     }
 }

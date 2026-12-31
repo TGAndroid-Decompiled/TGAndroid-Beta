@@ -1,63 +1,90 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import android.util.Property;
+import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.l;
-public final class qw1 implements ValueAnimator.AnimatorUpdateListener {
+public final class qw1 extends Property {
     public final byte a;
     public final ChatActivityEnterView b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final float f;
 
-    public qw1(ChatActivityEnterView chatActivityEnterView, float f, float f2, float f3, float f4, byte b) {
+    public qw1(ChatActivityEnterView chatActivityEnterView, byte b) {
+        super(Float.class, "attach_scale");
         this.a = b;
-        this.b = chatActivityEnterView;
-        this.c = f;
-        this.d = f2;
-        this.e = f3;
-        this.f = f4;
+        switch (b) {
+            case 1:
+                this.b = chatActivityEnterView;
+                super(Float.class, "emoji_button_alpha");
+                return;
+            case 2:
+                this.b = chatActivityEnterView;
+                super(Float.class, "attach_layout_translation_x");
+                return;
+            case 3:
+                this.b = chatActivityEnterView;
+                super(Float.class, "message_text_translation_x");
+                return;
+            case 4:
+                this.b = chatActivityEnterView;
+                super(Float.class, "emoji_button_scale");
+                return;
+            default:
+                this.b = chatActivityEnterView;
+                return;
+        }
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final Object get(Object obj) {
         byte b = this.a;
-        float f = this.f;
-        float f2 = this.e;
-        float f3 = this.d;
-        float f4 = this.c;
         ChatActivityEnterView chatActivityEnterView = this.b;
         switch (b) {
             case 0:
-                float f5 = ChatActivityEnterView.s9;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                chatActivityEnterView.I7 = sh4.z(1.0f, f4, floatValue, f4);
-                chatActivityEnterView.J7 = sh4.z(1.0f, f3, floatValue, f3);
-                chatActivityEnterView.K7 = sh4.z(1.0f, f2, floatValue, f2);
-                chatActivityEnterView.L7 = sh4.z(1.0f, f, floatValue, f);
-                ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.F2;
-                if (recordCircle != null) {
-                    recordCircle.invalidate();
-                }
-                l lVar = chatActivityEnterView.G2;
-                if (lVar != null) {
-                    lVar.invalidate();
-                }
-                chatActivityEnterView.invalidate();
+                View view = (View) obj;
+                return Float.valueOf(chatActivityEnterView.I);
+            case 1:
+                View view2 = (View) obj;
+                return Float.valueOf(chatActivityEnterView.n);
+            case 2:
+                View view3 = (View) obj;
+                return Float.valueOf(chatActivityEnterView.y);
+            case 3:
+                View view4 = (View) obj;
+                return Float.valueOf(chatActivityEnterView.K);
+            default:
+                View view5 = (View) obj;
+                return Float.valueOf(chatActivityEnterView.h);
+        }
+    }
+
+    @Override
+    public final void set(Object obj, Object obj2) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                View view = (View) obj;
+                chatActivityEnterView.I = ((Float) obj2).floatValue();
+                chatActivityEnterView.A2();
+                return;
+            case 1:
+                View view2 = (View) obj;
+                chatActivityEnterView.n = ((Float) obj2).floatValue();
+                chatActivityEnterView.F2();
+                return;
+            case 2:
+                View view3 = (View) obj;
+                chatActivityEnterView.y = ((Float) obj2).floatValue();
+                chatActivityEnterView.A2();
+                return;
+            case 3:
+                View view4 = (View) obj;
+                chatActivityEnterView.K = ((Float) obj2).floatValue();
+                chatActivityEnterView.J2();
                 return;
             default:
-                float f6 = ChatActivityEnterView.s9;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float z = sh4.z(f3, f4, floatValue2, f4);
-                zha zhaVar = chatActivityEnterView.t0;
-                if (zhaVar != null) {
-                    zhaVar.setAlpha(((f - f2) * floatValue2) + f2);
-                    chatActivityEnterView.t0.setTranslationX(z);
-                }
-                chatActivityEnterView.U0.setTranslationX(z);
-                chatActivityEnterView.K = z;
-                chatActivityEnterView.I2();
+                View view5 = (View) obj;
+                chatActivityEnterView.h = ((Float) obj2).floatValue();
+                chatActivityEnterView.F2();
                 return;
         }
     }

@@ -1,16 +1,17 @@
 package defpackage;
-public final class td1 implements phb, zd1 {
-    public final byte a;
-    public final vd1 b;
 
-    public td1(vd1 vd1Var, byte b) {
-        this.a = b;
-        this.b = vd1Var;
+import java.util.HashSet;
+public final class td1 {
+    public static final td1 b = new td1(new int[]{0, 1, 2, 3, 4, 5, 6, 7});
+    public final HashSet a = new HashSet();
+
+    static {
+        new td1(new int[]{1, 2, 3, 4, 5, 6, 7});
     }
 
-    @Override
-    public final long mo17get() {
-        byte b = this.a;
-        return this.b.U();
+    public td1(int[] iArr) {
+        for (int i : iArr) {
+            this.a.add(Integer.valueOf(i));
+        }
     }
 }

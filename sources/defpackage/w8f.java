@@ -1,19 +1,18 @@
 package defpackage;
-public final class w8f extends u88 {
-    public final fv5 c;
 
-    public w8f(String str, gj9 gj9Var) {
-        super(str, null, false, 1);
-        this.c = fv5.q(gj9Var);
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
+import android.graphics.drawable.ShapeDrawable;
+public final class w8f extends ShapeDrawable.ShaderFactory {
+    public final xo5 a;
+
+    public w8f(xo5 xo5Var) {
+        this.a = xo5Var;
     }
 
     @Override
-    public final String getMessage() {
-        String message = super.getMessage();
-        fv5 fv5Var = this.c;
-        if (fv5Var.isEmpty()) {
-            return message;
-        }
-        return message + "\nsniff failures: " + fv5Var;
+    public final Shader resize(int i, int i2) {
+        xo5 xo5Var = this.a;
+        return new LinearGradient(0.0f, 0.0f, 0.0f, i2, xo5Var.a, xo5Var.b, Shader.TileMode.CLAMP);
     }
 }

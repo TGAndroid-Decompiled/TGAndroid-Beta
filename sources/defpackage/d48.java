@@ -1,3 +1,7 @@
 package defpackage;
-public abstract class d48 {
+public final class d48 extends cm0 {
+    @Override
+    public final void a(mzg mzgVar) {
+        mzgVar.n(this);
+    }
 }

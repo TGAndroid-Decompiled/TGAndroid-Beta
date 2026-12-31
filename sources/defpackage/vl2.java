@@ -1,218 +1,127 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.LinearLayout;
-public abstract class vl2 extends LinearLayout {
-    public final Paint a;
-    public final Paint b;
-    public float c;
-    public boolean d;
-    public boolean e;
-    public im2[] f;
+import android.widget.TextView;
+import j$.util.Objects;
+public final class vl2 extends zef {
+    public static final int b = 0;
 
-    public vl2(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        paint.setStyle(Paint.Style.STROKE);
-        setOrientation(0);
-    }
-
-    public abstract void a();
-
-    public final void b(int i, int i2) {
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        im2[] im2VarArr = this.f;
-        int i7 = 0;
-        if (im2VarArr != null) {
-            if (im2VarArr.length != i) {
-                for (im2 im2Var : im2VarArr) {
-                    removeView(im2Var);
-                }
-            } else {
-                while (true) {
-                    im2[] im2VarArr2 = this.f;
-                    if (i7 < im2VarArr2.length) {
-                        im2VarArr2[i7].setText("");
-                        i7++;
-                    } else {
-                        return;
-                    }
-                }
-            }
-        }
-        this.f = new im2[i];
-        for (int i8 = 0; i8 < i; i8++) {
-            this.f[i8] = new tl2(this, getContext(), i8, i);
-            this.f[i8].setImeOptions(268435461);
-            this.f[i8].setTextSize(1, 20.0f);
-            this.f[i8].setMaxLines(1);
-            this.f[i8].setTypeface(nm.o());
-            this.f[i8].setPadding(0, 0, 0, 0);
-            this.f[i8].setGravity(17);
-            im2[] im2VarArr3 = this.f;
-            if (i2 == 3) {
-                im2VarArr3[i8].setEnabled(false);
-                this.f[i8].setInputType(0);
-                this.f[i8].setVisibility(8);
-            } else {
-                im2VarArr3[i8].setInputType(3);
-            }
-            if (i2 == 10) {
-                i5 = 42;
-                i4 = 47;
-                i3 = 10;
-            } else if (i2 == 11) {
-                i3 = 5;
-                i5 = 28;
-                i4 = 34;
-            } else {
-                i3 = 7;
-                i4 = 42;
-                i5 = 34;
-            }
-            im2 im2Var2 = this.f[i8];
-            if (i8 != i - 1) {
-                i6 = i3;
-            } else {
-                i6 = 0;
-            }
-            addView(im2Var2, euh.t(i5, i4, 1, 0, 0, i6, 0));
-            this.f[i8].addTextChangedListener(new ul2(this, i8, i));
-            this.f[i8].setOnEditorActionListener(new s6(this, (byte) 10));
-        }
-    }
-
-    public final void c(String str, boolean z) {
-        if (this.f != null) {
-            int i = 0;
-            if (z) {
-                int i2 = 0;
-                while (true) {
-                    im2[] im2VarArr = this.f;
-                    if (i2 >= im2VarArr.length) {
-                        break;
-                    } else if (im2VarArr[i2].isFocused()) {
-                        i = i2;
-                        break;
-                    } else {
-                        i2++;
-                    }
-                }
-            }
-            for (int i3 = i; i3 < Math.min(this.f.length, str.length() + i); i3++) {
-                this.f[i3].setText(Character.toString(str.charAt(i3 - i)));
-            }
-        }
+    static {
+        zef.h(new zef());
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        for (int i = 0; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
-            if (childAt instanceof im2) {
-                im2 im2Var = (im2) childAt;
-                if (!this.e) {
-                    if (childAt.isFocused()) {
-                        im2Var.C(1.0f);
-                    } else if (!childAt.isFocused()) {
-                        im2Var.C(0.0f);
-                    }
-                }
-                float successProgress = im2Var.getSuccessProgress();
-                int f = so2.f(successProgress, so2.f(im2Var.getErrorProgress(), so2.f(im2Var.getFocusedProgress(), yle.v0(null, yle.e6, false), yle.v0(null, yle.f6, false)), yle.v0(null, yle.k7, false)), yle.v0(null, yle.c7, false));
-                Paint paint = this.a;
-                paint.setColor(f);
-                RectF rectF = nm.P;
-                rectF.set(childAt.getLeft(), childAt.getTop(), childAt.getRight(), childAt.getBottom());
-                float f2 = this.c;
-                rectF.inset(f2, f2);
-                if (successProgress != 0.0f) {
-                    float f3 = -Math.max(0.0f, (im2Var.getSuccessScaleProgress() - 1.0f) * this.c);
-                    rectF.inset(f3, f3);
-                }
-                canvas.drawRoundRect(rectF, nm.M(4.0f), nm.M(4.0f), paint);
-            }
+    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+        boolean z2;
+        float f;
+        wl2 wl2Var = (wl2) view;
+        boolean z3 = false;
+        if (affVar.v == 1) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        super.dispatchDraw(canvas);
+        wl2Var.setGrid(z2);
+        wud wudVar = (wud) affVar.H;
+        TextView textView = wl2Var.d;
+        TextView textView2 = wl2Var.c;
+        wf0 wf0Var = wl2Var.b;
+        tq5 tq5Var = null;
+        if (TextUtils.isEmpty(wudVar.name)) {
+            textView2.setText(rf6.M0(2131742582, null));
+        } else {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(wudVar.name);
+            int indexOf = wudVar.name.indexOf(35);
+            if (indexOf >= 0) {
+                spannableStringBuilder.setSpan(new ul2((byte) 0), indexOf, spannableStringBuilder.length(), 33);
+            }
+            textView2.setText(spannableStringBuilder);
+        }
+        String b2 = wl2.b(wudVar, "Model");
+        String b3 = wl2.b(wudVar, "Backdrop");
+        if (!TextUtils.isEmpty(b2) && !TextUtils.isEmpty(b3)) {
+            textView.setText(rf6.V(null, null, 2131742580, b2, b3));
+        } else {
+            textView.setText(wudVar.description);
+        }
+        tq5 c = wl2.c(wudVar, !wl2Var.f);
+        int u0 = ave.u0(ave.s6, wl2Var.a);
+        Drawable mutate = wl2Var.getContext().getResources().getDrawable(2131232876).mutate();
+        mutate.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
+        if (wl2Var.f) {
+            f = 11.0f;
+        } else {
+            f = 8.0f;
+        }
+        ShapeDrawable Z = ave.Z(pm.M(f), ave.q1(0.1f, u0));
+        in2 in2Var = new in2(Z, mutate);
+        wl2Var.h = mutate;
+        wl2Var.n = Z;
+        wl2Var.r = u0;
+        if (c != null) {
+            if (wl2Var.f) {
+                if (wudVar.image_small != null && wudVar.image != null) {
+                    tq5Var = wl2.c(wudVar, true);
+                }
+                wf0Var.a.X(c, "160_160", tq5Var, "100_100", in2Var, 0L, null, wudVar, 0);
+                wf0Var.f();
+            } else {
+                wf0Var.n(c, "46_46", in2Var, wudVar);
+            }
+        } else {
+            wf0Var.setImageDrawable(in2Var);
+        }
+        if (z && !wl2Var.f) {
+            z3 = true;
+        }
+        wl2Var.e = z3;
+        wl2Var.updateColors();
+        wl2Var.invalidate();
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view instanceof im2) {
-            im2 im2Var = (im2) view;
-            canvas.save();
-            float f = im2Var.Z1;
-            RectF rectF = nm.P;
-            rectF.set(view.getX(), view.getY(), view.getX() + view.getMeasuredWidth(), view.getY() + view.getMeasuredHeight());
-            float f2 = this.c;
-            rectF.inset(f2, f2);
-            canvas.clipRect(rectF);
-            if (im2Var.b2) {
-                float f3 = (f * 0.5f) + 0.5f;
-                view.setAlpha(f);
-                canvas.scale(f3, f3, (im2Var.getMeasuredWidth() / 2.0f) + im2Var.getX(), (im2Var.getMeasuredHeight() / 2.0f) + im2Var.getY());
-            } else {
-                view.setAlpha(1.0f);
-                canvas.translate(0.0f, (1.0f - f) * view.getMeasuredHeight());
-            }
-            super.drawChild(canvas, view, j);
-            canvas.restore();
-            float f4 = im2Var.a2;
-            if (f4 < 1.0f) {
-                canvas.save();
-                float f5 = 1.0f - f4;
-                float f6 = (f5 * 0.5f) + 0.5f;
-                canvas.scale(f6, f6, (im2Var.getMeasuredWidth() / 2.0f) + im2Var.getX(), (im2Var.getMeasuredHeight() / 2.0f) + im2Var.getY());
-                Paint paint = this.b;
-                paint.setAlpha((int) (f5 * 255.0f));
-                canvas.drawBitmap(im2Var.c2, im2Var.getX(), im2Var.getY(), paint);
-                canvas.restore();
+    public final boolean c(aff affVar, aff affVar2) {
+        if (e(affVar, affVar2)) {
+            wud wudVar = (wud) affVar.H;
+            wud wudVar2 = (wud) affVar2.H;
+            if (wudVar != wudVar2) {
+                if (wudVar == null || wudVar2 == null || !Objects.equals(wudVar.name, wudVar2.name) || !Objects.equals(wudVar.image, wudVar2.image) || !Objects.equals(wudVar.image_small, wudVar2.image_small) || !Objects.equals(wudVar.description, wudVar2.description) || !Objects.equals(wudVar.attributes, wudVar2.attributes) || wudVar.extra != wudVar2.extra) {
+                    return false;
+                }
                 return true;
             }
             return true;
         }
-        return super.drawChild(canvas, view, j);
-    }
-
-    public String getCode() {
-        if (this.f == null) {
-            return "";
-        }
-        StringBuilder sb = new StringBuilder();
-        int i = 0;
-        while (true) {
-            im2[] im2VarArr = this.f;
-            if (i < im2VarArr.length) {
-                sb.append(kh8.i(im2VarArr[i].getText().toString(), false));
-                i++;
-            } else {
-                return sb.toString();
-            }
-        }
+        return false;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        float M = nm.M(1.5f);
-        this.c = M;
-        this.a.setStrokeWidth(M);
+    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+        return new wl2(context, wueVar);
     }
 
-    public void setCode(String str) {
-        this.f[0].setText(str);
+    @Override
+    public final boolean e(aff affVar, aff affVar2) {
+        wud wudVar = (wud) affVar.H;
+        wud wudVar2 = (wud) affVar2.H;
+        if (wudVar != null && wudVar2 != null) {
+            return TextUtils.equals(wudVar.address, wudVar2.address);
+        }
+        if (wudVar == wudVar2) {
+            return true;
+        }
+        return false;
     }
 
-    public void setText(String str) {
-        c(str, false);
+    @Override
+    public final boolean f() {
+        return true;
     }
 }

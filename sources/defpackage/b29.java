@@ -1,152 +1,86 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.view.View;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class b29 extends View {
-    public static final int r = 0;
-    public final RectF a;
-    public final TextPaint b;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+public final class b29 extends Drawable {
+    public final Drawable a;
+    public final Drawable b;
     public final Paint c;
-    public final ValueAnimator d;
-    public final float[] e;
-    public final i58 f;
+    public final RectF d;
+    public int e;
+    public long f;
+    public float g;
     public boolean h;
-    public final ProfileActivity n;
+    public boolean i;
 
-    public b29(ProfileActivity profileActivity, Context context) {
-        super(context);
-        this.n = profileActivity;
-        this.a = new RectF();
-        this.e = new float[]{0.0f, 1.0f};
-        i58 adapter = profileActivity.r0.getAdapter();
-        this.f = adapter;
-        setVisibility(8);
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        textPaint.setColor(-1);
-        textPaint.setTypeface(Typeface.SANS_SERIF);
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        textPaint.setTextSize(nm.O(15.0f));
+    public b29(Context context) {
         Paint paint = new Paint(1);
         this.c = paint;
-        paint.setColor(637534208);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.d = ofFloat;
-        ofFloat.setInterpolator(i63.j);
-        ofFloat.addUpdateListener(new h09(this, (byte) 2));
-        ofFloat.addListener(new wl4(this, profileActivity.q1, (byte) 24));
-        profileActivity.r0.b(new ak2(this, (byte) 1));
-        adapter.a.registerObserver(new s63(this, (byte) 2));
+        this.d = new RectF();
+        this.e = 0;
+        this.a = c50.e(context, 2131232538);
+        this.b = c50.e(context, 2131232537);
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(pm.M(1.66f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        this.f = SystemClock.elapsedRealtime();
     }
 
-    public final void a(boolean z) {
-        a aVar;
-        int i;
-        a aVar2;
-        ProfileActivity profileActivity = this.n;
-        if (z) {
-            a29 a29Var = profileActivity.Q;
-            a29Var.N = a29Var.P;
-            a29Var.O = a29Var.Q;
-            a29Var.R = 0.0f;
-            a29Var.S = 1;
-        }
-        profileActivity.Q.invalidate();
-        float measureText = this.b.measureText(((String) this.f.d(profileActivity.r0.getCurrentItem())).toString());
-        float measuredWidth = getMeasuredWidth() - nm.M(54.0f);
-        RectF rectF = this.a;
-        rectF.right = measuredWidth;
-        rectF.left = measuredWidth - (nm.O(16.0f) + measureText);
-        aVar = ((e) profileActivity).actionBar;
-        if (aVar != null) {
-            aVar2 = ((e) profileActivity).actionBar;
-            if (aVar2.getOccupyStatusBar()) {
-                i = nm.m;
-                float M = nm.M(15.0f) + i;
-                rectF.top = M;
-                rectF.bottom = M + nm.M(26.0f);
-                setPivotX(rectF.centerX());
-                setPivotY(rectF.centerY());
-                invalidate();
-            }
-        }
-        i = 0;
-        float M2 = nm.M(15.0f) + i;
-        rectF.top = M2;
-        rectF.bottom = M2 + nm.M(26.0f);
-        setPivotX(rectF.centerX());
-        setPivotY(rectF.centerY());
-        invalidate();
+    public final void a(Drawable drawable) {
+        Rect bounds = getBounds();
+        drawable.setBounds(vp1.z(2, bounds.centerX(), drawable), vp1.y(2, bounds.centerY(), drawable), vp1.w(2, bounds.centerX(), drawable), vp1.j(2, bounds.centerY(), drawable));
     }
 
-    public final void b(float f) {
-        boolean z;
-        ProfileActivity profileActivity = this.n;
-        if (profileActivity.t2 && profileActivity.r0.getRealCount() > 20) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z != this.h) {
-            this.h = z;
-            ValueAnimator valueAnimator = this.d;
-            valueAnimator.cancel();
-            float animatedFraction = valueAnimator.getAnimatedFraction();
-            float[] fArr = this.e;
-            float W1 = nm.W1(animatedFraction, fArr);
-            float f2 = 0.0f;
-            if (f <= 0.0f) {
-                valueAnimator.setDuration(0L);
-            } else if (z) {
-                valueAnimator.setDuration(((1.0f - W1) * 250.0f) / f);
+    public final void b(boolean z, boolean z2, boolean z3) {
+        float f;
+        this.i = z;
+        this.h = z2;
+        this.f = SystemClock.elapsedRealtime();
+        if (!z3) {
+            if (this.h) {
+                f = 1.0f;
             } else {
-                valueAnimator.setDuration((250.0f * W1) / f);
+                f = 0.0f;
             }
-            fArr[0] = W1;
-            if (z) {
-                f2 = 1.0f;
-            }
-            fArr[1] = f2;
-            valueAnimator.start();
+            this.g = f;
         }
-    }
-
-    public final void c() {
-        af5 af5Var;
-        ProfileActivity profileActivity = this.n;
-        if (profileActivity.W0 != null && (af5Var = profileActivity.r0) != null && profileActivity.t2) {
-            int realPosition = af5Var.getRealPosition();
-            nva nvaVar = profileActivity.W0;
-            if (realPosition == 0) {
-                nvaVar.u(33);
-                profileActivity.W0.T(36);
-                return;
-            }
-            nvaVar.T(33);
-            profileActivity.W0.u(36);
-        }
+        invalidateSelf();
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float O = nm.O(12.0f);
-        Paint paint = this.c;
-        RectF rectF = this.a;
-        canvas.drawRoundRect(rectF, O, O, paint);
-        canvas.drawText(((String) this.f.d(this.n.r0.getCurrentItem())).toString(), rectF.centerX(), nm.O(18.5f) + rectF.top, this.b);
+    public final void draw(android.graphics.Canvas r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b29.draw(android.graphics.Canvas):void");
     }
 
     @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        a(false);
+    public final int getIntrinsicHeight() {
+        return pm.M(24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return pm.M(24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+        this.b.setColorFilter(colorFilter);
+        this.c.setColorFilter(colorFilter);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
     }
 }

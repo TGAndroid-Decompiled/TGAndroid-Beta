@@ -2,30 +2,44 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 public final class nzd extends TLMethod {
-    public int chat_id;
-    public boolean delete_history;
+    public k1c file;
+    public String file_name;
     private int flags;
+    public String mime_type;
+    public k1c thumb;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+        return TLRPC.Document.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.discardEncryption";
+        return "account.uploadTheme";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-208425312);
-        int flag = TLObject.setFlag(this.flags, 1, this.delete_history);
+        boolean z;
+        outputSerializedData.writeInt32(473805619);
+        int i = this.flags;
+        if (this.thumb != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt32(this.chat_id);
+        this.file.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.thumb.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeString(this.file_name);
+        outputSerializedData.writeString(this.mime_type);
     }
 }

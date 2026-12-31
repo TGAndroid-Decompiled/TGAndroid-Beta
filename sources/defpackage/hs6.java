@@ -1,104 +1,64 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-public abstract class hs6 {
-    public static final ExecutorService a = Executors.newFixedThreadPool(4);
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+public final class hs6 extends xr6 {
+    public String B;
+    public String C;
+    public String D;
+    public int E;
+    public int F;
+    public int G;
+    public boolean H;
+    public CharSequence I;
+    public TLRPC.Document J;
+    public TLRPC.Photo K;
+    public TLRPC.PhotoSize L;
+    public TLRPC.PhotoSize M;
+    public pmb N;
+    public HashMap O;
 
-    public static Bitmap a(npe npeVar, double d, double d2, int i, int i2) {
-        final npe npeVar2 = npeVar;
-        Bitmap createBitmap = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        canvas.drawColor(npeVar2.d());
-        float pow = (float) Math.pow(2.0d, 0.0d);
-        int i3 = npeVar2.d;
-        double sin = Math.sin(Math.toRadians(Math.max(-85.0511d, Math.min(85.0511d, d))));
-        double d3 = i3 * pow;
-        double d4 = 32768.0d * d3;
-        double d5 = i;
-        double d6 = (d5 / 2.0d) - (((d2 + 180.0d) / 360.0d) * d4);
-        double d7 = i2;
-        double log = (d7 / 2.0d) - ((0.5d - (Math.log((sin + 1.0d) / (1.0d - sin)) / 12.566370614359172d)) * d4);
-        int floor = (int) Math.floor((-d6) / d3);
-        int floor2 = (int) Math.floor((d5 - d6) / d3);
-        int max = Math.max(0, (int) Math.floor((-log) / d3));
-        int min = Math.min(32767, (int) Math.floor((d7 - log) / d3));
-        ArrayList arrayList = new ArrayList();
-        HashSet hashSet = new HashSet();
-        for (final int i4 = max; i4 <= min; i4++) {
-            int i5 = floor;
-            while (i5 <= floor2) {
-                int i6 = max;
-                final int i7 = ((i5 % 32768) + 32768) % 32768;
-                int i8 = i5;
-                double d8 = d6;
-                if (hashSet.add(Long.valueOf(((i7 >> 1) << 32) | (i4 >> 1)))) {
-                    arrayList.add(a.submit(new Callable() {
-                        @Override
-                        public final Object call() {
-                            npe npeVar3 = npe.this;
-                            lpe lpeVar = new lpe(npeVar3, r2, i7, i4);
-                            npeVar3.h(lpeVar.e, lpeVar.f, lpeVar.g);
-                            return null;
-                        }
-                    }));
-                }
-                i5 = i8 + 1;
-                max = i6;
-                d6 = d8;
-            }
+    @Override
+    public final String a() {
+        if (this.L != null) {
+            le4.I(zhf.w0);
+            return le4.M(this.L, null, true, true).getAbsolutePath();
+        } else if (this.J != null) {
+            le4.I(zhf.w0);
+            return le4.M(this.J, null, true, true).getAbsolutePath();
+        } else {
+            return sq5.w(this.C).getAbsolutePath();
         }
-        int i9 = max;
-        double d9 = d6;
-        int size = arrayList.size();
-        int i10 = 0;
-        while (i10 < size) {
-            Object obj = arrayList.get(i10);
-            i10++;
-            try {
-                ((Future) obj).get();
-            } catch (Exception e) {
-                throw new IOException(e);
-            }
+    }
+
+    public final hs6 clone() {
+        ?? obj = new Object();
+        obj.B = this.B;
+        obj.C = this.C;
+        obj.D = this.D;
+        obj.E = this.E;
+        obj.F = this.F;
+        obj.G = this.G;
+        obj.H = this.H;
+        obj.I = this.I;
+        obj.J = this.J;
+        obj.K = this.K;
+        obj.L = this.L;
+        obj.M = this.M;
+        obj.N = this.N;
+        obj.O = this.O;
+        return obj;
+    }
+
+    public final String g() {
+        if (this.L != null) {
+            le4.I(zhf.w0);
+            return le4.M(this.L, null, true, true).getAbsolutePath();
+        } else if (this.J != null) {
+            le4.I(zhf.w0);
+            return le4.M(this.J, null, true, true).getAbsolutePath();
+        } else {
+            return this.C;
         }
-        int[] iArr = {floor >> 1, i9 >> 1, floor2 >> 1, min >> 1};
-        int i11 = i9;
-        while (i11 <= min) {
-            int i12 = floor;
-            while (i12 <= floor2) {
-                canvas.save();
-                canvas.translate((float) ((i12 * d3) + d9), (float) ((i11 * d3) + log));
-                canvas.scale(pow, pow);
-                long nanoTime = System.nanoTime();
-                lpe lpeVar = new lpe(npeVar2, 15, ((i12 % 32768) + 32768) % 32768, i11);
-                int i13 = min;
-                lpeVar.j = npeVar2.h(lpeVar.e, lpeVar.f, lpeVar.g);
-                long nanoTime2 = System.nanoTime();
-                canvas.save();
-                canvas.clipRect(0, 0, i3, i3);
-                Canvas canvas2 = canvas;
-                npeVar2.b(canvas2, lpeVar, nanoTime, nanoTime2, iArr);
-                canvas2.restore();
-                canvas2.restore();
-                i12++;
-                npeVar2 = npeVar;
-                canvas = canvas2;
-                floor2 = floor2;
-                min = i13;
-                pow = pow;
-            }
-            i11++;
-            npeVar2 = npeVar;
-            min = min;
-            pow = pow;
-        }
-        return createBitmap;
     }
 }

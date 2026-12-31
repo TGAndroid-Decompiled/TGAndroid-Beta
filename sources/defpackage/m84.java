@@ -1,117 +1,24 @@
 package defpackage;
-
-import j$.util.Objects;
-import java.util.Arrays;
-public final class m84 implements mn7 {
-    public static final et4 g;
-    public static final et4 h;
-    public final String a;
-    public final String b;
+public final class m84 {
+    public final k37 a;
+    public final long b;
     public final long c;
-    public final long d;
-    public final byte[] e;
-    public int f;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
+    public final byte i;
 
-    static {
-        dt4 dt4Var = new dt4();
-        dt4Var.s = xn7.n("application/id3");
-        g = new et4(dt4Var);
-        dt4 dt4Var2 = new dt4();
-        dt4Var2.s = xn7.n("application/x-scte35");
-        h = new et4(dt4Var2);
-    }
-
-    public m84(String str, String str2, long j, long j2, byte[] bArr) {
-        this.a = str;
-        this.b = str2;
-        this.c = j;
-        this.d = j2;
-        this.e = bArr;
-    }
-
-    @Override
-    public final et4 a() {
-        String str = this.a;
-        str.getClass();
-        char c = 65535;
-        switch (str.hashCode()) {
-            case -1468477611:
-                if (str.equals("urn:scte:scte35:2014:bin")) {
-                    c = 0;
-                    break;
-                }
-                break;
-            case -795945609:
-                if (str.equals("https://aomedia.org/emsg/ID3")) {
-                    c = 1;
-                    break;
-                }
-                break;
-            case 1303648457:
-                if (str.equals("https://developer.apple.com/streaming/emsg-id3")) {
-                    c = 2;
-                    break;
-                }
-                break;
-        }
-        switch (c) {
-            case 0:
-                return h;
-            case 1:
-            case 2:
-                return g;
-            default:
-                return null;
-        }
-    }
-
-    @Override
-    public final byte[] c() {
-        if (a() != null) {
-            return this.e;
-        }
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && m84.class == obj.getClass()) {
-                m84 m84Var = (m84) obj;
-                if (this.c == m84Var.c && this.d == m84Var.d && Objects.equals(this.a, m84Var.a) && this.b.equals(m84Var.b) && Arrays.equals(this.e, m84Var.e)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i;
-        int i2 = this.f;
-        if (i2 == 0) {
-            String str = this.a;
-            if (str != null) {
-                i = str.hashCode();
-            } else {
-                i = 0;
-            }
-            int k = eu2.k((527 + i) * 31, 31, this.b);
-            long j = this.c;
-            long j2 = this.d;
-            int hashCode = Arrays.hashCode(this.e) + ((((k + ((int) (j ^ (j >>> 32)))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31);
-            this.f = hashCode;
-            return hashCode;
-        }
-        return i2;
-    }
-
-    public final String toString() {
-        return "EMSG: scheme=" + this.a + ", id=" + this.d + ", durationMs=" + this.c + ", value=" + this.b;
-    }
-
-    @Override
-    public final void b(a17 a17Var) {
+    public m84(k37 k37Var, long j, long j2, boolean z, boolean z2, boolean z3, boolean z4, boolean z5, int i) {
+        this.a = k37Var;
+        this.b = j;
+        this.c = j2;
+        this.d = z;
+        this.e = z2;
+        this.f = z3;
+        this.g = z4;
+        this.h = z5;
+        this.i = i;
     }
 }

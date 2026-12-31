@@ -1,62 +1,68 @@
 package defpackage;
 
-import java.util.ArrayDeque;
-import java.util.concurrent.Executor;
-import java.util.concurrent.RejectedExecutionException;
-import java.util.logging.Logger;
-public final class nia implements Executor {
-    public static final Logger f = Logger.getLogger(nia.class.getName());
-    public final Executor a;
-    public final ArrayDeque b = new ArrayDeque();
-    public int c = 1;
-    public long d = 0;
-    public final trg e = new trg(this);
+import android.text.TextUtils;
+import org.telegram.tgnet.SerializedData;
+public final class nia {
+    public i29 a;
+    public long b;
+    public boolean c;
+    public boolean d;
+    public long e;
 
-    public nia(Executor executor) {
-        ryh.h(executor);
-        this.a = executor;
+    public nia(i29 i29Var) {
+        this.a = i29Var;
     }
 
-    @Override
-    public final void execute(Runnable runnable) {
-        ryh.h(runnable);
-        synchronized (this.b) {
-            int i = this.c;
-            if (i != 4 && i != 3) {
-                long j = this.d;
-                boolean z = true;
-                l2a l2aVar = new l2a(runnable, (byte) 1);
-                this.b.add(l2aVar);
-                this.c = 2;
-                try {
-                    this.a.execute(this.e);
-                    if (this.c == 2) {
-                        synchronized (this.b) {
-                            if (this.d == j && this.c == 2) {
-                                this.c = 3;
-                            }
-                        }
-                        return;
-                    }
-                    return;
-                } catch (Error | RuntimeException e) {
-                    synchronized (this.b) {
-                        int i2 = this.c;
-                        if ((i2 != 1 && i2 != 2) || !this.b.removeLastOccurrence(l2aVar)) {
-                            z = false;
-                        }
-                        if (!(e instanceof RejectedExecutionException) || z) {
-                            throw e;
-                        }
-                    }
-                    return;
-                }
-            }
-            this.b.add(runnable);
+    public static nia a(int i, SerializedData serializedData) {
+        long j;
+        long j2;
+        x96 a = i29.a();
+        boolean z = false;
+        String readString = serializedData.readString(false);
+        String str = "";
+        if (readString == null) {
+            readString = "";
         }
-    }
-
-    public final String toString() {
-        return "SequentialExecutor@" + System.identityHashCode(this) + "{" + this.a + "}";
+        a.c = readString;
+        a.b = serializedData.readInt32(false);
+        String readString2 = serializedData.readString(false);
+        if (readString2 == null) {
+            readString2 = "";
+        }
+        a.d = readString2;
+        String readString3 = serializedData.readString(false);
+        if (readString3 == null) {
+            readString3 = "";
+        }
+        a.e = readString3;
+        String readString4 = serializedData.readString(false);
+        if (readString4 != null) {
+            str = readString4;
+        }
+        a.f = str;
+        int i2 = 2;
+        if (i >= 2) {
+            j = serializedData.readInt64(false);
+            j2 = serializedData.readInt64(false);
+        } else {
+            j = 0;
+            j2 = 0;
+        }
+        if (i >= 3) {
+            a.o(i29.f(serializedData.readInt32(false)));
+        } else {
+            if (TextUtils.isEmpty(readString4)) {
+                i2 = 1;
+            }
+            a.o(i2);
+        }
+        nia niaVar = new nia(a.c());
+        niaVar.e = j2;
+        niaVar.b = j;
+        if (j > 0) {
+            z = true;
+        }
+        niaVar.d = z;
+        return niaVar;
     }
 }

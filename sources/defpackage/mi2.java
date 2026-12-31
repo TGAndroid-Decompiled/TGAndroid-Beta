@@ -1,150 +1,115 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class mi2 extends vo {
-    public final byte s;
-    public Object w;
+import android.os.SystemClock;
+public class mi2 extends Drawable {
+    public static final pa4 h = new pa4((byte) 1);
+    public float a;
+    public final float b;
+    public long c;
+    public final float[] d;
+    public final Paint e;
+    public float f;
+    public final RectF g;
 
-    public mi2(FrameLayout frameLayout, Context context, byte b) {
-        super(context, false, false, false);
-        this.s = b;
-        this.w = frameLayout;
+    public mi2(float f, float f2, int i) {
+        this.a = pm.M(18.0f);
+        this.b = pm.M(2.25f);
+        this.c = -1L;
+        this.d = new float[2];
+        Paint paint = new Paint();
+        this.e = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        this.g = new RectF();
+        this.a = f;
+        this.b = f2;
+        b(i);
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.s) {
-            case 4:
-                int measuredWidth = (int) ((getMeasuredWidth() - getDrawable().c()) - nm.M(20.0f));
-                Drawable drawable = (Drawable) this.w;
-                drawable.setBounds(measuredWidth, nu8.E(17.0f, getMeasuredHeight(), 2), nm.M(17.0f) + measuredWidth, (nm.M(17.0f) + getMeasuredHeight()) / 2);
-                drawable.draw(canvas);
-                super.dispatchDraw(canvas);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
+    public static void a(float f, float[] fArr) {
+        int i;
+        float f2 = (1520.0f * f) / 5400.0f;
+        fArr[0] = Math.max(0.0f, f2 - 20.0f);
+        fArr[1] = f2;
+        for (int i2 = 0; i2 < 4; i2++) {
+            pa4 pa4Var = h;
+            fArr[1] = (pa4Var.getInterpolation((f - (i2 * 1350)) / 667.0f) * 250.0f) + fArr[1];
+            fArr[0] = (pa4Var.getInterpolation((f - (i + 667)) / 667.0f) * 250.0f) + fArr[0];
         }
     }
 
-    @Override
-    public final void invalidate() {
-        switch (this.s) {
-            case 3:
-                super.invalidate();
-                ys8 ys8Var = (ys8) this.w;
-                at8 at8Var = ys8Var.d;
-                if (ys8Var == at8Var.k1.getPinnedHeader()) {
-                    at8Var.k1.invalidate();
-                    return;
-                }
-                return;
-            default:
-                super.invalidate();
-                return;
-        }
+    public final void b(int i) {
+        this.e.setColor(i);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int q1;
-        switch (this.s) {
-            case 0:
-                super.onDraw(canvas);
-                ((oi2) this.w).f();
-                return;
-            case 1:
-                ShapeDrawable shapeDrawable = (ShapeDrawable) this.w;
-                if (shapeDrawable != null && shapeDrawable.getPaint().getColor() != (q1 = yle.q1(0.15f, yle.v0(null, yle.F6, false)))) {
-                    shapeDrawable.getPaint().setColor(q1);
-                }
-                shapeDrawable.setBounds(0, 0, (int) (getDrawable().c() + getPaddingLeft() + getPaddingRight()), getMeasuredHeight());
-                shapeDrawable.draw(canvas);
-                super.onDraw(canvas);
-                return;
-            case 5:
-                canvas.save();
-                canvas.translate(nm.M(15.0f), 0.0f);
-                super.onDraw(canvas);
-                canvas.translate(((getMeasuredWidth() - d()) / 2.0f) - nm.M(30.0f), nm.M(11.0f));
-                ((h9f) this.w).b.draw(canvas);
-                canvas.restore();
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
+    public final void draw(Canvas canvas) {
+        if (this.c < 0) {
+            this.c = SystemClock.elapsedRealtime();
         }
+        float[] fArr = this.d;
+        a((float) ((SystemClock.elapsedRealtime() - this.c) % 5400), fArr);
+        float f = this.f;
+        float f2 = fArr[0];
+        Paint paint = this.e;
+        canvas.drawArc(this.g, f + f2, fArr[1] - f2, false, paint);
+        invalidateSelf();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.s) {
-            case 2:
-                mf6 mf6Var = (mf6) this.w;
-                TextView textView = mf6Var.f;
-                TextView textView2 = mf6Var.d;
-                int size = View.MeasureSpec.getSize(i);
-                if (size <= 0) {
-                    size = nm.q.x - nm.M(20.0f);
-                }
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) ((size - nu8.e(textView2, textView2.getPaint())) - nu8.e(textView, textView.getPaint())), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(24.0f), 1073741824));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
+    public int getIntrinsicHeight() {
+        return (int) (this.a + this.b);
     }
 
     @Override
-    public final boolean post(Runnable runnable) {
-        switch (this.s) {
-            case 3:
-                at8 at8Var = ((ys8) this.w).d;
-                bo boVar = at8.K1;
-                return at8Var.b.post(runnable);
-            default:
-                return super.post(runnable);
-        }
+    public int getIntrinsicWidth() {
+        return (int) (this.a + this.b);
     }
 
     @Override
-    public final boolean postDelayed(Runnable runnable, long j) {
-        switch (this.s) {
-            case 3:
-                at8 at8Var = ((ys8) this.w).d;
-                bo boVar = at8.K1;
-                return at8Var.b.postDelayed(runnable, j);
-            default:
-                return super.postDelayed(runnable, j);
-        }
+    public final int getOpacity() {
+        return -2;
     }
 
-    public mi2(Context context, boolean z, boolean z2, boolean z3) {
-        super(context, z, z2, z3);
-        this.s = (byte) 1;
+    @Override
+    public final void setAlpha(int i) {
+        this.e.setAlpha(i);
     }
 
-    public mi2(h9f h9fVar, Context context) {
-        super(context, true, true, true);
-        this.s = (byte) 5;
-        this.w = h9fVar;
+    @Override
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        float f = i;
+        float f2 = i3 - i;
+        float f3 = this.b;
+        float f4 = this.a;
+        float f5 = i2;
+        float f6 = i4 - i2;
+        this.g.set(vp1.x(f2 - (f3 / 2.0f), f4, 2.0f, f), (((f6 - (f3 / 2.0f)) - f4) / 2.0f) + f5, ((((f3 / 2.0f) + f2) + f4) / 2.0f) + f, ((((f3 / 2.0f) + f6) + f4) / 2.0f) + f5);
+        super.setBounds(i, i2, i3, i4);
+        this.e.setStrokeWidth(f3);
     }
 
-    public mi2(mf6 mf6Var, Context context) {
-        super(context, false, true, true);
-        this.s = (byte) 2;
-        this.w = mf6Var;
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 
-    public mi2(z8b z8bVar, Context context, Drawable drawable) {
-        super(context, false, false, false);
-        this.s = (byte) 4;
-        this.w = drawable;
+    public mi2(int i) {
+        this.a = pm.M(18.0f);
+        this.b = pm.M(2.25f);
+        this.c = -1L;
+        this.d = new float[2];
+        Paint paint = new Paint();
+        this.e = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        this.g = new RectF();
+        b(i);
     }
 }

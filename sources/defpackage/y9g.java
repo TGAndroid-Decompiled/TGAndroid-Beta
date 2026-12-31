@@ -1,13 +1,11 @@
 package defpackage;
 
-import android.util.Base64;
-import java.security.SecureRandom;
-public abstract class y9g {
-    public static final SecureRandom a = new SecureRandom();
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+public interface y9g {
+    Bitmap canvas(int i);
 
-    public static String a() {
-        byte[] bArr = new byte[16];
-        a.nextBytes(bArr);
-        return Base64.encodeToString(bArr, 11);
-    }
+    Paint deviceFont(int i);
+
+    Bitmap image(int i);
 }

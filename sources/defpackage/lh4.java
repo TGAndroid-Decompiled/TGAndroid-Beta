@@ -1,32 +1,22 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class lh4 implements Runnable {
-    public final byte a;
-    public final rh4 b;
-    public final wwd c;
-    public final Object[] d;
-
-    public lh4(rh4 rh4Var, wwd wwdVar, Object[] objArr, byte b) {
-        this.a = b;
-        this.b = rh4Var;
-        this.c = wwdVar;
-        this.d = objArr;
-    }
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.style.ImageSpan;
+public final class lh4 extends ImageSpan {
+    public int a;
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Object[] objArr = this.d;
-        rh4 rh4Var = this.b;
-        switch (b) {
-            case 0:
-                boolean booleanValue = ((Boolean) objArr[5]).booleanValue();
-                rh4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (aha) objArr[4], booleanValue);
-                return;
-            default:
-                rh4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (aha) objArr[4], ((Boolean) objArr[5]).booleanValue());
-                return;
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        if (paint.getColor() != this.a && getDrawable() != null) {
+            Drawable drawable = getDrawable();
+            int color = paint.getColor();
+            this.a = color;
+            drawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.MULTIPLY));
         }
+        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
     }
 }

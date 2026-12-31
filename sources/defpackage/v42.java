@@ -1,11 +1,4 @@
 package defpackage;
-
-import java.io.File;
-public final class v42 {
-    public int a;
-    public String b;
-    public String c = "";
-    public String d = "";
-    public String e;
-    public File f;
+public interface v42 {
+    void c(mfc mfcVar, int i, boolean z, int i2, long j);
 }

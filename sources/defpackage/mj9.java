@@ -1,51 +1,33 @@
 package defpackage;
-public final class mj9 extends pv5 {
-    public static final mj9 n;
-    public final transient p08 e;
-    public final transient int f;
-    public transient ov5 h;
+
+import android.content.Context;
+import android.view.View;
+public final class mj9 extends zef {
+    public static final int b = 0;
 
     static {
-        ?? obj = new Object();
-        obj.d(3);
-        n = new mj9(obj);
-    }
-
-    public mj9(p08 p08Var) {
-        this.e = p08Var;
-        long j = 0;
-        int i = 0;
-        while (true) {
-            int i2 = p08Var.c;
-            if (i < i2) {
-                wyh.j(i, i2);
-                j += p08Var.b[i];
-                i++;
-            } else {
-                this.f = xsh.e(j);
-                return;
-            }
-        }
+        zef.h(new zef());
     }
 
     @Override
-    public final boolean m() {
-        throw null;
+    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+        nj9 nj9Var = (nj9) view;
+        hm0 hm0Var = (hm0) affVar.H;
+        nj9Var.a = hm0Var;
+        nj9Var.I = (lj9) affVar.I;
+        nj9Var.c(hm0Var);
+        nj9Var.j();
     }
 
     @Override
-    public final rv5 o() {
-        ov5 ov5Var = this.h;
-        if (ov5Var == null) {
-            ov5 ov5Var2 = new ov5(this, (byte) 1);
-            this.h = ov5Var2;
-            return ov5Var2;
-        }
-        return ov5Var;
+    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+        nj9 nj9Var = new nj9(i, wueVar, context);
+        nj9Var.setBackground(new wk9(ave.u0(ave.X5, wueVar)));
+        return nj9Var;
     }
 
     @Override
-    public final int size() {
-        return this.f;
+    public final boolean f() {
+        return false;
     }
 }

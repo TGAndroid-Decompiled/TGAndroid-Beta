@@ -1,24 +1,42 @@
 package defpackage;
-public final class y2f implements d66, c66 {
-    public final x3f a;
-    public final dc7 b;
-    public final p31 c;
-    public final wq2 d;
-
-    public y2f(x3f x3fVar, dc7 dc7Var, p31 p31Var, wq2 wq2Var) {
-        this.a = x3fVar;
-        this.b = dc7Var;
-        this.c = p31Var;
-        this.d = wq2Var;
+public enum y2f extends s3f {
+    public y2f() {
+        super("DoctypeName", 52);
     }
 
     @Override
-    public final void a(String str) {
-        nm.h3(new g6b(this.a, this.b, str, this.c, this.d, (byte) 11));
-    }
-
-    @Override
-    public final void l(Exception exc) {
-        nm.h3(new p1b(this.a, this.b, this.c, this.d, (byte) 19));
+    public final void c(c1f c1fVar, fl1 fl1Var) {
+        t0f t0fVar = c1fVar.m;
+        if (fl1Var.o()) {
+            t0fVar.e.append(fl1Var.e());
+            return;
+        }
+        char d = fl1Var.d();
+        if (d != 0) {
+            if (d != ' ') {
+                n1f n1fVar = s3f.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                            t0fVar.e.append(d);
+                            return;
+                        }
+                    } else {
+                        c1fVar.l(this);
+                        c1fVar.j();
+                        c1fVar.c = n1fVar;
+                        return;
+                    }
+                } else {
+                    c1fVar.j();
+                    c1fVar.c = n1fVar;
+                    return;
+                }
+            }
+            c1fVar.c = s3f.u0;
+            return;
+        }
+        c1fVar.m(this);
+        t0fVar.e.append((char) 65533);
     }
 }

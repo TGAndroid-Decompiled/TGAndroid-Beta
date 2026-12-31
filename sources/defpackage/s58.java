@@ -1,143 +1,66 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.view.MotionEvent;
 import android.view.View;
-public abstract class s58 extends ch9 {
-    public static final Paint n3;
-    public static final Paint o3;
-    private static Path p3;
-    public static final Paint q3;
-    public final Paint i3;
-    public final Paint j3;
-    public int k3;
-    public fh8 l3;
-    public pv2 m3;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class s58 implements View.OnTouchListener {
+    public final byte a;
+    public final x68 b;
 
-    static {
-        Paint paint = new Paint(1);
-        n3 = paint;
-        Paint paint2 = new Paint(1);
-        o3 = paint2;
-        paint.setColor(-2013265920);
-        paint2.setColor(-1996488705);
-        p3 = new Path();
-        q3 = new Paint(1);
+    public s58(x68 x68Var, byte b) {
+        this.a = b;
+        this.b = x68Var;
     }
 
-    public s58(Context context) {
-        super(context, null);
-        this.i3 = new Paint(1);
-        Paint paint = new Paint(1);
-        this.j3 = paint;
-        this.k3 = -1;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(nm.M(2.0f));
-        setPadding(nm.M(8.0f), nm.M(8.0f), nm.M(8.0f), nm.M(8.0f));
-        setLayoutManager(new pd5(7));
-        setAdapter(new ze2((byte) 1, context, this));
-        setOverScrollMode(2);
-        setOnItemClickListener(new el4(this, (byte) 16));
-    }
-
-    public static void I1(Canvas canvas, RectF rectF, int i) {
-        float f = rectF.left;
-        while (f <= rectF.right) {
-            float f2 = rectF.top;
-            while (f2 <= rectF.bottom) {
-                float f3 = i;
-                float f4 = f + f3;
-                float f5 = f2 + f3;
-                Paint paint = n3;
-                Canvas canvas2 = canvas;
-                canvas2.drawRect(f, f2, f4, f5, paint);
-                float f6 = i << 1;
-                float f7 = f + f6;
-                Paint paint2 = o3;
-                float f8 = f2;
-                canvas2.drawRect(f4, f8, f7, f5, paint2);
-                float f9 = f8 + f6;
-                canvas2.drawRect(f4, f5, f7, f9, paint);
-                canvas2.drawRect(f, f5, f4, f9, paint2);
-                canvas = canvas2;
-                f2 = f9;
-            }
-            f += i << 1;
-            canvas = canvas;
-        }
-    }
-
-    public static void J1(float f, float f2, float f3, int i, Canvas canvas) {
-        Paint paint = q3;
-        paint.setColor(i);
-        if (paint.getAlpha() != 255) {
-            RectF rectF = nm.P;
-            rectF.set(f - f3, f2 - f3, f + f3, f2 + f3);
-            paint.setAlpha(255);
-            canvas.drawArc(rectF, -45.0f, -180.0f, true, paint);
-            p3.rewind();
-            p3.moveTo(rectF.centerX(), rectF.centerY());
-            p3.lineTo((float) (((rectF.width() / 2.0f) * 6.123233995736766E-17d) + rectF.centerX()), (float) (((rectF.height() / 2.0f) * (-1.0d)) + rectF.centerY()));
-            p3.moveTo(rectF.centerX(), rectF.centerY());
-            p3.lineTo((float) (((rectF.width() / 2.0f) * (-1.8369701987210297E-16d)) + rectF.centerX()), (float) (((rectF.height() / 2.0f) * (-1.0d)) + rectF.centerY()));
-            p3.addArc(rectF, -45.0f, 180.0f);
-            canvas.save();
-            canvas.clipPath(p3);
-            I1(canvas, rectF, nm.M(4.0f));
-            canvas.restore();
-            paint.setColor(i);
-            canvas.drawArc(rectF, -45.0f, 180.0f, true, paint);
-            return;
-        }
-        canvas.drawCircle(f, f2, f3, paint);
-    }
-
-    public final void K1(boolean z, float f) {
-        float interpolation;
-        float f2;
-        if (z) {
-            interpolation = i63.g.getInterpolation(f);
-        } else {
-            interpolation = i63.i.getInterpolation(f);
-        }
-        float childCount = 1.0f / (getChildCount() - 1);
-        for (int i = 0; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
-            if (i == 0) {
-                if (interpolation == 1.0f) {
-                    f2 = 1.0f;
-                } else {
-                    f2 = 0.0f;
+    @Override
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        byte b = this.a;
+        x68 x68Var = this.b;
+        switch (b) {
+            case 0:
+                if (x68Var.getParentActivity() == null) {
+                    return false;
                 }
-                childAt.setAlpha(f2);
-            } else {
-                float f3 = i * childCount;
-                float min = Math.min(interpolation, f3) / f3;
-                childAt.setScaleX(min);
-                childAt.setScaleY(min);
-            }
+                if (motionEvent.getAction() == 1) {
+                    sy2 sy2Var = new sy2(null, false);
+                    sy2Var.r = new jk6(x68Var, view, (byte) 19);
+                    x68Var.presentFragment(sy2Var);
+                }
+                return true;
+            case 1:
+                if (x68Var.getParentActivity() == null) {
+                    return false;
+                }
+                if (motionEvent.getAction() == 1) {
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(x68Var.getParentActivity());
+                    String M0 = rf6.M0(2131746998, null);
+                    bf bfVar = alertDialog$Builder.a;
+                    bfVar.V = M0;
+                    alertDialog$Builder.e(new CharSequence[]{rf6.M0(2131747040, null), rf6.M0(2131747101, null)}, new n40(x68Var, (byte) 3));
+                    alertDialog$Builder.j(rf6.M0(2131752532, null), null);
+                    x68Var.showDialog(bfVar);
+                }
+                return true;
+            case 2:
+                if (x68Var.getParentActivity() == null) {
+                    return false;
+                }
+                if (motionEvent.getAction() == 1) {
+                    sy2 sy2Var2 = new sy2(null, false);
+                    sy2Var2.r = new u58(x68Var, (byte) 2);
+                    x68Var.presentFragment(sy2Var2);
+                }
+                return true;
+            default:
+                if (x68Var.getParentActivity() == null) {
+                    return false;
+                }
+                if (motionEvent.getAction() == 1) {
+                    sy2 sy2Var3 = new sy2(null, false);
+                    sy2Var3.r = new u58(x68Var, (byte) 3);
+                    x68Var.presentFragment(sy2Var3);
+                }
+                return true;
         }
-        invalidate();
-    }
-
-    public int getSelectedColorIndex() {
-        return this.k3;
-    }
-
-    public void setColorListener(pv2 pv2Var) {
-        this.m3 = pv2Var;
-    }
-
-    public void setColorPalette(fh8 fh8Var) {
-        this.l3 = fh8Var;
-        getAdapter().f();
-    }
-
-    public void setSelectedColorIndex(int i) {
-        this.k3 = i;
-        getAdapter().f();
     }
 }

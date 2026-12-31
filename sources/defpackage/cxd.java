@@ -1,28 +1,44 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class cxd extends TLMethod {
-    private int flags;
-    public boolean for_you;
+    public long hash;
+    public int limit;
+    public String offset;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return qgd.a(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (i != -1106673293) {
+            if (i != -535699004) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.themes = new ArrayList<>();
+            tLObject2.chats = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (xdd) TLObject.TLdeserialize("account.ChatThemes", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "feed.getSponsoredMessages";
+        return "account.getUniqueGiftChatThemes";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2018568492);
-        int flag = TLObject.setFlag(this.flags, 1, this.for_you);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(-466818615);
+        outputSerializedData.writeString(this.offset);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

@@ -1,67 +1,68 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
+import android.content.Context;
+import android.text.TextUtils;
+import android.widget.TextView;
 import org.telegram.ui.ActionBar.e;
-public final class wz5 implements ic6 {
-    public final xz5 a;
+import org.telegram.ui.Components.RadialProgressView;
+public final class wz5 extends sy0 {
+    public static final int s1 = 0;
+    public int k1;
+    public final String l1;
+    public final e m1;
+    public final bsb n1;
+    public final iqb o1;
+    public final TextView p1;
+    public final RadialProgressView q1;
+    public j41 r1;
 
-    public wz5(xz5 xz5Var) {
-        this.a = xz5Var;
+    public wz5(android.content.Context r29, org.telegram.tgnet.TLObject r30, java.lang.String r31, org.telegram.ui.ActionBar.e r32, defpackage.wue r33) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wz5.<init>(android.content.Context, org.telegram.tgnet.TLObject, java.lang.String, org.telegram.ui.ActionBar.e, wue):void");
     }
 
-    @Override
-    public final void c() {
-        c06 c06Var = this.a.c;
-        e eVar = c06Var.N1;
-        if (eVar instanceof sr6) {
-            sr6 sr6Var = (sr6) eVar;
-            o2c o2cVar = c06Var.k1;
-            wc6 wc6Var = new wc6(1, sr6Var.n);
-            wc6Var.W = sr6Var.w0;
-            wc6Var.l0(o2cVar);
-            sr6Var.presentFragment(wc6Var);
-        } else {
-            wc6 wc6Var2 = new wc6(1, c06Var.Z1);
-            wc6Var2.l0(c06Var.k1);
-            wc6Var2.W = new zd3(this, (byte) 20);
-            c06Var.N1.presentFragment(wc6Var2);
+    public static CharSequence y0(TextView textView, bsb bsbVar, int i) {
+        String str = bsbVar.participants.get(i).first_name;
+        if (str == null) {
+            str = "";
         }
-        c06Var.dismiss();
+        return TextUtils.ellipsize(str.trim(), textView.getPaint(), pm.M(120.0f), TextUtils.TruncateAt.END);
     }
 
-    @Override
-    public final void e() {
-        c06 c06Var = this.a.c;
-        e eVar = c06Var.N1;
-        if (eVar instanceof sr6) {
-            ((sr6) eVar).r0(c06Var.k1);
-        } else {
-            ?? tLMethod = new TLMethod();
-            tLMethod.link = c06Var.k1.link;
-            tLMethod.revoked = true;
-            tLMethod.peer = mk7.w1(c06Var.a).n1(-c06Var.Z1);
-            ConnectionsManager.getInstance(c06Var.a).sendRequest(tLMethod, new vz5(this, (byte) 0));
+    public static void z0(Context context, e eVar, j41 j41Var, boolean z) {
+        String M0;
+        if (context == null) {
+            if (eVar != null) {
+                eVar.getContext();
+                return;
+            }
+            return;
         }
-        c06Var.dismiss();
-    }
-
-    @Override
-    public final void m() {
-        c06 c06Var = this.a.c;
-        e eVar = c06Var.N1;
-        if (eVar instanceof sr6) {
-            ((sr6) eVar).m0(c06Var.k1);
-        } else {
-            ?? tLMethod = new TLMethod();
-            tLMethod.link = c06Var.k1.link;
-            tLMethod.peer = mk7.w1(c06Var.a).n1(-c06Var.Z1);
-            ConnectionsManager.getInstance(c06Var.a).sendRequest(tLMethod, new vz5(this, (byte) 1));
+        if (j41Var == null) {
+            j41Var = j41.b0(eVar);
         }
-        c06Var.dismiss();
+        z31 z31Var = new z31(context, eVar.getResourceProvider());
+        z31Var.a.f(2131624304, 28, 28, null);
+        z31Var.b.setText(rf6.M0(2131745690, null));
+        if (z) {
+            M0 = rf6.M0(2131745700, null);
+        } else {
+            M0 = rf6.M0(2131745696, null);
+        }
+        z31Var.c.setText(M0);
+        j41Var.b(z31Var, 2750).j();
     }
 
     @Override
-    public final void i() {
+    public final void l0() {
+        int u0;
+        super.l0();
+        try {
+            if (this.I0 == this.k1 && (u0 = ave.u0(ave.X5, this.K0)) != this.I0) {
+                E(u0);
+                this.k1 = this.I0;
+            }
+        } catch (Exception e) {
+            qe4.g(e, true);
+        }
     }
 }

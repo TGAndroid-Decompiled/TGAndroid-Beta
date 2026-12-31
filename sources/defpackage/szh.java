@@ -1,17 +1,12 @@
 package defpackage;
-public final class szh implements s08 {
-    public static final szh a = new Object();
 
-    static {
-        zkg.l(zkg.h(gog.class, new bmg(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class szh {
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
         }
-        throw new ClassCastException();
+        return null;
     }
 }

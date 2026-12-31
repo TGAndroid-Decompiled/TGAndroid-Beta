@@ -5,21 +5,21 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class lyd extends TLMethod {
-    public String hash;
+    public qyb settings;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return lyb.TLdeserialize(inputSerializedData, i, z);
+        return qyb.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.checkChatInvite";
+        return "account.setGlobalPrivacySettings";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1051570619);
-        outputSerializedData.writeString(this.hash);
+        outputSerializedData.writeInt32(517647042);
+        this.settings.serializeToStream(outputSerializedData);
     }
 }

@@ -1,17 +1,10 @@
 package defpackage;
-public final class nzh implements s08 {
-    public static final nzh a = new Object();
+public final class nzh {
+    public final Float a;
+    public final String b;
 
-    static {
-        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public nzh(mqg mqgVar) {
+        this.a = (Float) mqgVar.a;
+        this.b = (String) mqgVar.b;
     }
 }

@@ -1,100 +1,28 @@
 package defpackage;
-
-import android.view.View;
-public final class kf implements View.OnClickListener {
+public final class kf implements te {
     public final byte a;
-    public final boolean[] b;
+    public final yjf b;
+    public final boolean[] c;
 
-    public kf(boolean[] zArr, byte b) {
+    public kf(byte b, yjf yjfVar, boolean[] zArr) {
         this.a = b;
-        this.b = zArr;
+        this.b = yjfVar;
+        this.c = zArr;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void q(bf bfVar, int i) {
         byte b = this.a;
-        boolean[] zArr = this.b;
+        boolean[] zArr = this.c;
+        yjf yjfVar = this.b;
         switch (b) {
             case 0:
-                boolean z = !zArr[0];
-                zArr[0] = z;
-                ((oi2) view).c(z, true);
-                return;
-            case 1:
-                boolean z2 = !zArr[0];
-                zArr[0] = z2;
-                ((oi2) view).c(z2, true);
-                return;
-            case 2:
-                boolean z3 = !zArr[0];
-                zArr[0] = z3;
-                ((oi2) view).c(z3, true);
-                return;
-            case 3:
-                boolean z4 = !zArr[0];
-                zArr[0] = z4;
-                ((oi2) view).c(z4, true);
-                return;
-            case 4:
-                boolean z5 = !zArr[0];
-                zArr[0] = z5;
-                ((oi2) view).c(z5, true);
-                return;
-            case 5:
-                boolean z6 = !zArr[0];
-                zArr[0] = z6;
-                ((oi2) view).c(z6, true);
-                return;
-            case 6:
-                boolean z7 = !zArr[0];
-                zArr[0] = z7;
-                ((oi2) view).c(z7, true);
-                return;
-            case 7:
-                boolean z8 = !zArr[1];
-                zArr[1] = z8;
-                ((oi2) view).c(z8, true);
-                return;
-            case 8:
-                boolean z9 = !zArr[0];
-                zArr[0] = z9;
-                ((oi2) view).c(z9, true);
-                return;
-            case 9:
-                boolean z10 = !zArr[0];
-                zArr[0] = z10;
-                ((oi2) view).c(z10, true);
-                return;
-            case 10:
-                boolean z11 = !zArr[0];
-                zArr[0] = z11;
-                ((oi2) view).c(z11, true);
-                return;
-            case 11:
-                if (view.isEnabled()) {
-                    boolean z12 = !zArr[0];
-                    zArr[0] = z12;
-                    ((oi2) view).c(z12, true);
-                    return;
-                }
-                return;
-            case 12:
-                boolean z13 = !zArr[0];
-                zArr[0] = z13;
-                ((oi2) view).c(z13, true);
-                return;
-            case 13:
-                if (view.isEnabled()) {
-                    boolean z14 = !zArr[0];
-                    zArr[0] = z14;
-                    ((oi2) view).c(z14, true);
-                    return;
-                }
+                yjfVar.a(Boolean.valueOf(zArr[0]));
                 return;
             default:
-                boolean z15 = !zArr[0];
-                zArr[0] = z15;
-                ((oi2) view).c(z15, true);
+                yjfVar.a(Boolean.TRUE);
+                zArr[0] = true;
+                bfVar.dismiss();
                 return;
         }
     }

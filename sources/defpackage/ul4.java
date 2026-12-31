@@ -1,14 +1,24 @@
 package defpackage;
 
-import android.view.View;
-public interface ul4 {
-    boolean b(ol4 ol4Var);
+import j$.util.DesugarCollections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+public final class ul4 {
+    public static final ul4 a = new Object();
+    public static final Map b = DesugarCollections.synchronizedMap(new LinkedHashMap());
 
-    void g();
+    public static sl4 a(aea aeaVar) {
+        Map map = b;
+        map.getClass();
+        Object obj = map.get(aeaVar);
+        if (obj != null) {
+            return (sl4) obj;
+        }
+        tk4.f(aeaVar, ". Dependencies should be added at class load time.", "Cannot get dependency ");
+        return null;
+    }
 
-    void i(dc7 dc7Var, View view, int i);
-
-    void m(dc7 dc7Var);
-
-    boolean q();
+    public final java.lang.Object b(defpackage.hx2 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ul4.b(hx2):java.lang.Object");
+    }
 }

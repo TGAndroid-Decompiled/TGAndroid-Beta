@@ -1,24 +1,37 @@
 package defpackage;
-public final class gr1 implements kt8 {
-    public boolean a = true;
-    public final ne9 b;
 
-    public gr1(ne9 ne9Var) {
-        this.b = ne9Var;
+import android.graphics.RectF;
+import android.view.View;
+public final class gr1 implements q7, jj1 {
+    public final wu1 a;
+
+    public gr1(wu1 wu1Var) {
+        this.a = wu1Var;
     }
 
     @Override
-    public final void a(float f, float f2) {
-        int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-        ne9 ne9Var = this.b;
-        if (i == 0 && !this.a) {
-            ne9Var.p(false);
-            this.a = true;
-        } else if (f == 1.0f && this.a) {
-            ne9Var.setAlpha(1.0f - f2);
-            if (f2 == 1.0f) {
-                this.a = false;
-            }
-        }
+    public final void K0(boolean z) {
+        ma2 ma2Var = this.a.Y;
+        ma2Var.e = !z;
+        ma2Var.invalidate();
+    }
+
+    @Override
+    public final void V() {
+        ny9.d(new im1(this.a, (byte) 0));
+    }
+
+    @Override
+    public final View b2() {
+        return this.a.Y;
+    }
+
+    @Override
+    public final void v1(RectF rectF) {
+        rectF.set(this.a.Y.r.V.m);
+    }
+
+    @Override
+    public final void x() {
     }
 }

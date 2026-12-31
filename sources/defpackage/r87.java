@@ -1,80 +1,37 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.Button;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.a;
-public final class r87 extends TextView {
-    public final byte a;
+public final class r87 extends hc2 {
+    public final xs Ye;
 
-    public r87(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public r87(xs xsVar, Context context, int i, f17 f17Var, wue wueVar) {
+        super(context, i, false, f17Var, wueVar);
+        this.Ye = xsVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 5:
-                if (getPaddingLeft() > 0) {
-                    canvas.drawCircle((getPaddingLeft() - nm.M(2.5f)) / 2.0f, nm.M(10.0f), nm.M(2.5f), getPaint());
-                }
-                super.dispatchDraw(canvas);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
-        }
+    public final void P3(z77 z77Var, u77 u77Var, boolean z, boolean z2, boolean z3, boolean z4) {
+        super.P3(z77Var, u77Var, z, z2, z3, z4);
+        int i = s87.h0;
+        ((s87) this.Ye.d).h(this);
     }
 
     @Override
-    public final CharSequence getAccessibilityClassName() {
-        switch (this.a) {
-            case 4:
-                return Button.class.getName();
-            default:
-                return super.getAccessibilityClassName();
-        }
+    public final void invalidate() {
+        super.invalidate();
+        ((s87) this.Ye.d).f.invalidate();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(100.0f), Integer.MIN_VALUE));
-                return;
-            case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(100.0f), Integer.MIN_VALUE));
-                return;
-            case 6:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(nm.M(26.0f)), 1073741824));
-                return;
-            case 8:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), 1073741824));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int i5 = s87.h0;
+        ((s87) this.Ye.d).h(this);
     }
 
     @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        switch (this.a) {
-            case 0:
-                super.setText(oz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
-            case 7:
-                super.setText(oz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
-            case 9:
-                super.setText(oz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
-            default:
-                super.setText(charSequence, bufferType);
-                return;
-        }
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        super.invalidate(i, i2, i3, i4);
+        ((s87) this.Ye.d).f.invalidate();
     }
 }

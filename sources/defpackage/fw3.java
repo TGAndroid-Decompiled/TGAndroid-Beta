@@ -1,4 +1,19 @@
 package defpackage;
-public interface fw3 {
-    void a(sza szaVar, boolean z, float f, float f2);
+
+import android.app.Dialog;
+import android.content.Context;
+public final class fw3 extends Dialog {
+    public final wv0 a;
+
+    public fw3(wv0 wv0Var, Context context) {
+        super(context);
+        this.a = wv0Var;
+    }
+
+    @Override
+    public final void dismiss() {
+        gw3 gw3Var = (gw3) this.a.b;
+        gw3Var.a.m(false);
+        gw3Var.a.f();
+    }
 }

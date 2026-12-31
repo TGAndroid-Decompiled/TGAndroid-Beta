@@ -1,37 +1,23 @@
 package defpackage;
 
-import android.text.StaticLayout;
-import java.util.ArrayList;
-public final class qpb {
-    public final ule a;
-    public StaticLayout b;
-    public final ArrayList c = new ArrayList(2);
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public final xia i;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class qpb extends tnb {
+    public boolean new_value;
 
-    public qpb(ule uleVar, xia xiaVar) {
-        this.a = uleVar;
-        this.i = xiaVar;
+    @Override
+    public final String getName() {
+        return "channelAdminLogEventActionToggleNoForwards";
     }
 
-    public static void b(StringBuilder sb, int i, boolean z) {
-        if (sb.length() > 0) {
-            if (z) {
-                sb.append(' ');
-                sb.append(fj6.M0(2131743760, null));
-                sb.append(' ');
-            } else {
-                sb.append(", ");
-            }
-        }
-        sb.append(fj6.M0(i, null));
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.new_value = inputSerializedData.readBool(z);
     }
 
-    public final void a(defpackage.dc7 r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qpb.a(dc7):void");
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-886388890);
+        outputSerializedData.writeBool(this.new_value);
     }
 }

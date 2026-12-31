@@ -1,3 +1,4 @@
 package defpackage;
-public final class neg extends i5g {
+public abstract class neg extends xcg implements peg {
+    public static final int b = 0;
 }

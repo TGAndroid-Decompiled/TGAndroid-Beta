@@ -1,6 +1,12 @@
 package defpackage;
-public final class khb {
-    public String a;
-    public int[] b;
-    public boolean c;
+
+import java.util.List;
+public interface khb {
+    long F(int i);
+
+    List Z(long j);
+
+    int e(long j);
+
+    int y0();
 }

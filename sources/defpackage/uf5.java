@@ -1,84 +1,151 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class uf5 extends LinearLayout {
-    public final byte a = 1;
-    public final LinearLayout b;
-    public final LinearLayout c;
+public final class uf5 {
+    public float a;
+    public float b;
+    public float c;
+    public boolean e;
+    public final bm0 f;
+    public final bm0 g;
+    public boolean h;
+    public byte i;
+    public float d = 0.0f;
+    public float j = 0.0f;
 
-    public uf5(Context context) {
-        super(context);
-        setOrientation(0);
-        setGravity(17);
-        setPadding(nm.M(3.0f), nm.M(3.0f), nm.M(3.0f), nm.M(3.0f));
-        LinearLayout a = a(2131232346, fj6.M0(2131745800, null));
-        this.c = a;
-        addView(a, euh.o(-2, -1));
-        LinearLayout a2 = a(2131231741, fj6.M0(2131751258, null));
-        this.b = a2;
-        addView(a2, euh.o(-2, -1));
+    public uf5(int i, int i2) {
+        bm0 bm0Var = new bm0(6);
+        this.f = bm0Var;
+        bm0 bm0Var2 = new bm0(8);
+        this.g = bm0Var2;
+        float f = i;
+        bm0Var.a = f;
+        float f2 = i2;
+        bm0Var.b = f2;
+        bm0Var2.a = f;
+        bm0Var2.b = f2;
+        bm0Var.b();
+        bm0Var2.b();
+        int i3 = ave.Zg;
+        bm0Var.d.setColor(en2.p(ave.v0(null, i3, false), 38));
+        bm0Var2.d.setColor(en2.p(ave.v0(null, i3, false), 38));
     }
 
-    public final LinearLayout a(int i, String str) {
-        Context context = getContext();
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        linearLayout.setGravity(17);
-        linearLayout.setPadding(nm.M(25.0f), nm.M(7.0f), nm.M(25.0f), nm.M(7.0f));
-        linearLayout.addView(sh4.l(context, i), euh.k(0.0f, 0.0f, 8.0f, 0.0f, 24, 24));
-        TextView textView = new TextView(context);
-        textView.setGravity(16);
-        textView.setText(str);
-        textView.setTextSize(2, 14.0f);
-        textView.setSingleLine(true);
-        textView.setTextColor(-1);
-        linearLayout.addView(textView, euh.o(-2, -2));
-        u0i.a(linearLayout);
-        return linearLayout;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        LinearLayout linearLayout = this.c;
-        LinearLayout linearLayout2 = this.b;
-        switch (b) {
-            case 0:
-                linearLayout2.measure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), Integer.MIN_VALUE), 0);
-                if (linearLayout != null) {
-                    linearLayout.measure(View.MeasureSpec.makeMeasureSpec(linearLayout2.getMeasuredWidth(), 1073741824), 0);
-                    setMeasuredDimension(linearLayout2.getMeasuredWidth(), linearLayout.getMeasuredHeight() + linearLayout2.getMeasuredHeight());
-                    return;
+    public final void a(Canvas canvas, float f, float f2, View view) {
+        int i;
+        bm0 bm0Var = this.f;
+        Paint paint = bm0Var.d;
+        if (a3i.e(512)) {
+            float f3 = (this.a * 0.4f) + 0.8f;
+            if (this.e || this.d != 0.0f) {
+                canvas.save();
+                float interpolation = t43.f.getInterpolation(this.d) * f3;
+                canvas.scale(interpolation, interpolation, f, f2);
+                if (!this.h) {
+                    byte b = this.i;
+                    float f4 = this.j;
+                    if (b != 1) {
+                        if (f4 != 1.0f) {
+                            float f5 = f4 + 0.10666667f;
+                            this.j = f5;
+                            if (f5 > 1.0f) {
+                                this.j = 1.0f;
+                            }
+                        }
+                    } else if (f4 != 0.0f) {
+                        float f6 = f4 - 0.10666667f;
+                        this.j = f6;
+                        if (f6 < 0.0f) {
+                            this.j = 0.0f;
+                        }
+                    }
+                    int v0 = ave.v0(null, ave.Zg, false);
+                    if (this.i == 2) {
+                        i = ave.bh;
+                    } else {
+                        i = ave.Yg;
+                    }
+                    paint.setColor(en2.p(en2.f(this.j, v0, ave.v0(null, i, false)), 38));
                 }
-                setMeasuredDimension(linearLayout2.getMeasuredWidth(), linearLayout2.getMeasuredHeight());
-                return;
-            default:
-                ViewGroup.LayoutParams layoutParams = linearLayout2.getLayoutParams();
-                ViewGroup.LayoutParams layoutParams2 = linearLayout2.getLayoutParams();
-                int size = View.MeasureSpec.getSize(i);
-                int size2 = View.MeasureSpec.getSize(i2);
-                int paddingRight = getPaddingRight() + getPaddingLeft();
-                int paddingTop = getPaddingTop();
-                int max = Math.max(0, size - paddingRight);
-                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, size2 - (getPaddingBottom() + paddingTop)), 1073741824);
-                int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(max, Integer.MIN_VALUE);
-                linearLayout2.measure(makeMeasureSpec2, makeMeasureSpec);
-                linearLayout.measure(makeMeasureSpec2, makeMeasureSpec);
-                int min = Math.min(Math.max(linearLayout2.getMeasuredWidth(), linearLayout.getMeasuredWidth()), max / 2);
-                layoutParams2.width = min;
-                layoutParams.width = min;
-                super.onMeasure(i, i2);
-                return;
+                bm0Var.e(this.a, 1.0f);
+                bm0Var.a(f, f2, canvas, paint);
+                float f7 = this.a;
+                bm0 bm0Var2 = this.g;
+                bm0Var2.e(f7, 1.0f);
+                bm0Var2.a(f, f2, canvas, paint);
+                canvas.restore();
+            }
+            if (this.d != 0.0f) {
+                view.invalidate();
+            }
         }
     }
 
-    public uf5(Context context, LinearLayout linearLayout, LinearLayout linearLayout2) {
-        super(context);
-        this.b = linearLayout;
-        this.c = linearLayout2;
+    public final float b() {
+        float interpolation = t43.g.getInterpolation(this.d);
+        return of4.A(1.0f, interpolation, 1.0f, ((this.a * 0.2f) + 0.9f) * interpolation);
+    }
+
+    public final void c(double d) {
+        float f = ((float) d) / 80.0f;
+        float f2 = 0.0f;
+        if (!this.e) {
+            f = 0.0f;
+        }
+        if (f > 1.0f) {
+            f2 = 1.0f;
+        } else if (f >= 0.0f) {
+            f2 = f;
+        }
+        this.b = f2;
+        this.c = (f2 - this.a) / 200.0f;
+    }
+
+    public final void d(int i) {
+        this.h = true;
+        this.f.d.setColor(i);
+    }
+
+    public final void e(View view, boolean z) {
+        if (this.e != z) {
+            view.invalidate();
+        }
+        this.e = z;
+    }
+
+    public final void f() {
+        float f = this.b;
+        float f2 = this.a;
+        if (f != f2) {
+            float f3 = this.c;
+            float f4 = (16.0f * f3) + f2;
+            this.a = f4;
+            if (f3 > 0.0f) {
+                if (f4 > f) {
+                    this.a = f;
+                }
+            } else if (f4 < f) {
+                this.a = f;
+            }
+        }
+        boolean z = this.e;
+        float f5 = this.d;
+        if (z) {
+            if (f5 != 1.0f) {
+                float f6 = f5 + 0.045714285f;
+                this.d = f6;
+                if (f6 > 1.0f) {
+                    this.d = 1.0f;
+                }
+            }
+        } else if (f5 != 0.0f) {
+            float f7 = f5 - 0.045714285f;
+            this.d = f7;
+            if (f7 < 0.0f) {
+                this.d = 0.0f;
+            }
+        }
     }
 }

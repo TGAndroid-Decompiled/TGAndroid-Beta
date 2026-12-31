@@ -3,43 +3,19 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 public final class pgd extends ogd {
-    public final byte a;
-
     @Override
     public final String getName() {
-        switch (this.a) {
-            case 0:
-                return "messages.sentEncryptedFile";
-            default:
-                return "messages.sentEncryptedMessage";
-        }
+        return "auth.sentCodeTypeApp";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        switch (this.a) {
-            case 0:
-                this.date = inputSerializedData.readInt32(z);
-                this.file = d2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-                return;
-            default:
-                this.date = inputSerializedData.readInt32(z);
-                return;
-        }
+        this.length = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        switch (this.a) {
-            case 0:
-                outputSerializedData.writeInt32(-1802240206);
-                outputSerializedData.writeInt32(this.date);
-                this.file.serializeToStream(outputSerializedData);
-                return;
-            default:
-                outputSerializedData.writeInt32(1443858741);
-                outputSerializedData.writeInt32(this.date);
-                return;
-        }
+        outputSerializedData.writeInt32(1035688326);
+        outputSerializedData.writeInt32(this.length);
     }
 }

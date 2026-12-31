@@ -1,49 +1,62 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.ArrayMap;
 import android.util.Log;
 import java.util.ArrayDeque;
-public final class z41 implements Parcelable {
-    public static final Parcelable.Creator<z41> CREATOR = new y41((byte) 0);
-    public final Bundle a;
+import java.util.Arrays;
+import java.util.Iterator;
+public final class z41 implements AutoCloseable {
+    public final String[] a;
+    public final ArrayDeque b;
 
-    public z41(Object obj) {
-        ArrayMap arrayMap = n51.a;
-        String i = n51.i(obj.getClass());
-        if (Log.isLoggable("CarApp.Bun", 3)) {
-            Log.d("CarApp.Bun", "Bundling ".concat(i));
-        }
-        this.a = n51.o(obj, i, new l51(null, "", new ArrayDeque()));
-    }
-
-    public final Object a() {
-        ArrayMap arrayMap = n51.a;
-        boolean isLoggable = Log.isLoggable("CarApp.Bun", 3);
-        Bundle bundle = this.a;
-        if (isLoggable) {
-            String str = (String) n51.b.get(Integer.valueOf(bundle.getInt("tag_class_type")));
-            if (str == null) {
-                str = "unknown";
+    public z41(Object obj, String str, ArrayDeque arrayDeque) {
+        this.b = arrayDeque;
+        if (obj != null) {
+            arrayDeque.addFirst(new y41(obj, str));
+            if (Log.isLoggable("CarApp.Bun", 2)) {
+                int min = Math.min(arrayDeque.size(), 11);
+                String[] strArr = this.a;
+                if (strArr == null) {
+                    strArr = new String[12];
+                    this.a = strArr;
+                }
+                String str2 = strArr[min];
+                if (str2 == null) {
+                    char[] cArr = new char[min];
+                    Arrays.fill(cArr, ' ');
+                    String str3 = new String(cArr);
+                    if (min == 11) {
+                        str2 = str3.concat("...");
+                    } else {
+                        str2 = str3;
+                    }
+                    this.a[min] = str2;
+                }
+                Log.v("CarApp.Bun", str2.concat(b51.i(obj.getClass()) + " " + str));
             }
-            Log.d("CarApp.Bun", "Unbundling ".concat(str));
         }
-        return n51.f(bundle, new l51(null, "", new ArrayDeque()));
+    }
+
+    public final String a() {
+        StringBuilder sb = new StringBuilder();
+        ArrayDeque arrayDeque = this.b;
+        int min = Math.min(arrayDeque.size(), 8);
+        Iterator descendingIterator = arrayDeque.descendingIterator();
+        while (descendingIterator.hasNext()) {
+            int i = min - 1;
+            if (min <= 0) {
+                break;
+            }
+            sb.append(((y41) descendingIterator.next()).a());
+            min = i;
+        }
+        if (descendingIterator.hasNext()) {
+            sb.append("[...]");
+        }
+        return sb.toString();
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeBundle(this.a);
-    }
-
-    public z41(Bundle bundle) {
-        this.a = bundle;
+    public final void close() {
+        this.b.removeFirst();
     }
 }

@@ -1,16 +1,28 @@
 package defpackage;
+public final class hih extends vgf {
+    public boolean b;
+    public final Object c;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class hih implements IInterface {
-    public final IBinder a;
-
-    public hih(IBinder iBinder) {
-        this.a = iBinder;
+    public hih(Object obj) {
+        super((byte) 12);
+        this.c = obj;
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final boolean hasNext() {
+        if (!this.b) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (!this.b) {
+            this.b = true;
+            return this.c;
+        }
+        c85.o();
+        return null;
     }
 }

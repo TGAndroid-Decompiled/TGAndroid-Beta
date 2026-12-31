@@ -1,35 +1,47 @@
 package defpackage;
-public final class nei extends pki {
-    private static final nei zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
+
+import android.content.Context;
+import com.google.android.gms.tasks.Task;
+import java.util.HashMap;
+public final class nei {
+    public static psi j;
+    public static final fvi k;
+    public final String a;
+    public final String b;
+    public final fei c;
+    public final yla d;
+    public final Task e;
+    public final Task f;
+    public final String g;
+    public final int h;
+    public final HashMap i = new HashMap();
 
     static {
-        ?? pkiVar = new pki();
-        zzb = pkiVar;
-        pki.e(nei.class, pkiVar);
+        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
+        objArr[0].getClass();
+        objArr[1].getClass();
+        k = new fvi(objArr);
     }
 
-    @Override
-    public final Object h(int i, pki pkiVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new oki(zzb);
-                }
-                return new pki();
-            }
-            return new mmi(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003င\u0002", new Object[]{"zzd", "zze", "zzf", "zzg"});
+    public nei(Context context, yla ylaVar, fei feiVar) {
+        int i;
+        this.a = context.getPackageName();
+        this.b = qn2.a(context);
+        this.d = ylaVar;
+        this.c = feiVar;
+        rfi.k();
+        this.g = "vision-common";
+        tm6.A();
+        this.e = tm6.E(new gk7(this, (byte) 6));
+        tm6.A();
+        ylaVar.getClass();
+        this.f = tm6.E(new rai(ylaVar, (byte) 1));
+        fvi fviVar = k;
+        if (fviVar.containsKey("vision-common")) {
+            i = vu3.d(context, (String) fviVar.get("vision-common"), false);
+        } else {
+            i = -1;
         }
-        return (byte) 1;
+        this.h = i;
     }
 }

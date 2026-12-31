@@ -1,3 +1,3 @@
 package defpackage;
-public final class kp {
+public final class kp implements lp {
 }

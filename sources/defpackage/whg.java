@@ -1,65 +1,83 @@
 package defpackage;
 
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class whg extends mjg {
-    public final byte r;
-    public final double s;
-    public final sj9 t;
+import java.util.ListIterator;
+public final class whg extends vgf implements ListIterator {
+    public final int b;
+    public int c;
+    public final zhg d;
 
-    public whg(sj9 sj9Var, double d, byte b) {
-        super(sj9Var, false);
-        this.r = b;
-        this.t = sj9Var;
-        this.s = d;
+    public whg(zhg zhgVar, int i) {
+        super((byte) 2);
+        int size = zhgVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = zhgVar;
+            return;
+        }
+        lq3.d(kfi.c(i, size, "index"));
+        throw null;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
     @Override
-    public final void n() {
-        byte b = this.r;
-        double d = this.s;
-        sj9 sj9Var = this.t;
-        switch (b) {
-            case 0:
-                bfg bfgVar = sj9Var.c;
-                ifg o = o();
-                bfgVar.getClass();
-                if (!Double.isInfinite(d) && !Double.isNaN(d)) {
-                    JSONObject jSONObject = new JSONObject();
-                    long l = bfgVar.l();
-                    try {
-                        jSONObject.put("requestId", l);
-                        jSONObject.put("type", "SET_VOLUME");
-                        jSONObject.put("mediaSessionId", bfgVar.p());
-                        JSONObject jSONObject2 = new JSONObject();
-                        jSONObject2.put("level", d);
-                        jSONObject.put("volume", jSONObject2);
-                    } catch (JSONException unused) {
-                    }
-                    bfgVar.n(l, jSONObject.toString());
-                    bfgVar.n.a(l, o);
-                    return;
-                }
-                throw new IllegalArgumentException("Volume cannot be " + d);
-            default:
-                bfg bfgVar2 = sj9Var.c;
-                ifg o2 = o();
-                if (bfgVar2.f != null) {
-                    JSONObject jSONObject3 = new JSONObject();
-                    long l2 = bfgVar2.l();
-                    try {
-                        jSONObject3.put("requestId", l2);
-                        jSONObject3.put("type", "SET_PLAYBACK_RATE");
-                        jSONObject3.put("playbackRate", d);
-                        ryh.i(bfgVar2.f, "mediaStatus should not be null");
-                        jSONObject3.put("mediaSessionId", bfgVar2.f.b);
-                    } catch (JSONException unused2) {
-                    }
-                    bfgVar2.n(l2, jSONObject3.toString());
-                    bfgVar2.u.a(l2, o2);
-                    return;
-                }
-                throw new Exception();
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        c85.o();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        c85.o();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

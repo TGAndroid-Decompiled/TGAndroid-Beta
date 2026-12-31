@@ -1,174 +1,112 @@
 package defpackage;
 
-import java.io.UnsupportedEncodingException;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.logging.Logger;
-public final class qw3 extends rh0 {
-    public static final Logger p = Logger.getLogger(qw3.class.getName());
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public String j;
-    public int k;
-    public int l;
-    public tb3 m;
-    public w1a n;
-    public ArrayList o;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+public final class qw3 extends FrameLayout {
+    public pf0 a;
+    public pf0 b;
+    public Drawable c;
+    public Drawable d;
+    public final Drawable e;
+    public Paint f;
+    public RectF h;
+    public final ViewGroup[] n;
+    public final rw3 r;
+
+    public qw3(rw3 rw3Var, Context context) {
+        super(context);
+        this.r = rw3Var;
+        this.f = new Paint(1);
+        this.h = new RectF();
+        this.n = new ViewGroup[2];
+        int i = 0;
+        setWillNotDraw(false);
+        setPadding(0, pm.M(24.0f), 0, pm.M(24.0f));
+        LinearLayout j = dd8.j(context, 1);
+        addView(j, g2i.e(-2, -2, 17));
+        wl1 wl1Var = new wl1(context);
+        wl1Var.setCustomText(rf6.M0(2131742178, null));
+        j.addView(wl1Var, g2i.t(-2, -2, 17, 0, 0, 0, 4));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setBackgroundResource(2131232901);
+        j.addView(linearLayout, g2i.t(-2, -2, 17, 10, 0, 10, 0));
+        rw3Var.d = new ImageView(context);
+        int i2 = rw3Var.x;
+        if (i2 == 0) {
+            while (i < 2) {
+                this.n[i] = (ViewGroup) rw3Var.getParentActivity().getLayoutInflater().inflate(2131492957, (ViewGroup) null);
+                linearLayout.addView(this.n[i], g2i.o(-1, -2));
+                i++;
+            }
+            linearLayout.addView(rw3Var.d, g2i.r(218, 160, 17));
+            rw3Var.d.setImageResource(2131231009);
+        } else if (i2 == 1) {
+            while (i < 2) {
+                this.n[i] = (ViewGroup) rw3Var.getParentActivity().getLayoutInflater().inflate(2131492900, (ViewGroup) null);
+                linearLayout.addView(this.n[i], g2i.o(160, -2));
+                i++;
+            }
+            linearLayout.addView(rw3Var.d, g2i.r(160, 160, 17));
+            rw3Var.d.setImageResource(2131231037);
+        }
+        a();
+        this.e = ave.Y0(context, 2131231239, ave.V6);
+    }
+
+    public final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qw3.a():void");
+    }
 
     @Override
-    public final void b(ByteBuffer byteBuffer) {
-        int i;
-        int i2;
-        this.d = ysh.f(byteBuffer);
-        int a = ysh.a(byteBuffer.get());
-        int i3 = a >>> 7;
-        this.e = i3;
-        this.f = (a >>> 6) & 1;
-        this.g = (a >>> 5) & 1;
-        this.h = a & 31;
-        if (i3 == 1) {
-            this.k = ysh.f(byteBuffer);
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        pf0 pf0Var = this.a;
+        if (pf0Var != null) {
+            pf0Var.dispose();
+            this.a = null;
         }
-        if (this.f == 1) {
-            int a2 = ysh.a(byteBuffer.get());
-            this.i = a2;
-            byte[] bArr = new byte[a2];
-            byteBuffer.get(bArr);
-            try {
-                this.j = new String(bArr, "UTF-8");
-            } catch (UnsupportedEncodingException e) {
-                throw new Error(e);
-            }
-        }
-        if (this.g == 1) {
-            this.l = ysh.f(byteBuffer);
-        }
-        int i4 = this.c + 4;
-        int i5 = 0;
-        if (this.e == 1) {
-            i = 2;
-        } else {
-            i = 0;
-        }
-        int i6 = i4 + i;
-        if (this.f == 1) {
-            i2 = this.i + 1;
-        } else {
-            i2 = 0;
-        }
-        int i7 = i6 + i2;
-        if (this.g == 1) {
-            i5 = 2;
-        }
-        int i8 = i7 + i5;
-        int position = byteBuffer.position();
-        int a3 = a();
-        int i9 = i8 + 2;
-        Logger logger = p;
-        if (a3 > i9) {
-            rh0 a4 = r08.a(-1, byteBuffer);
-            logger.finer(a4 + " - ESDescriptor1 read: " + (byteBuffer.position() - position) + ", size: " + Integer.valueOf(a4.a()));
-            int a5 = a4.a();
-            byteBuffer.position(position + a5);
-            i8 += a5;
-            if (a4 instanceof tb3) {
-                this.m = (tb3) a4;
-            }
-        }
-        int position2 = byteBuffer.position();
-        if (a() > i8 + 2) {
-            rh0 a6 = r08.a(-1, byteBuffer);
-            logger.finer(a6 + " - ESDescriptor2 read: " + (byteBuffer.position() - position2) + ", size: " + Integer.valueOf(a6.a()));
-            int a7 = a6.a();
-            byteBuffer.position(position2 + a7);
-            i8 += a7;
-            if (a6 instanceof w1a) {
-                this.n = (w1a) a6;
-            }
-        } else {
-            logger.warning("SLConfigDescriptor is missing!");
-        }
-        while (a() - i8 > 2) {
-            int position3 = byteBuffer.position();
-            rh0 a8 = r08.a(-1, byteBuffer);
-            logger.finer(a8 + " - ESDescriptor3 read: " + (byteBuffer.position() - position3) + ", size: " + Integer.valueOf(a8.a()));
-            int a9 = a8.a();
-            byteBuffer.position(position3 + a9);
-            i8 += a9;
-            this.o.add(a8);
+        pf0 pf0Var2 = this.b;
+        if (pf0Var2 != null) {
+            pf0Var2.dispose();
+            this.b = null;
         }
     }
 
-    public final int c() {
-        int i;
-        if (this.e > 0) {
-            i = 7;
-        } else {
-            i = 5;
-        }
-        if (this.f > 0) {
-            i += this.i + 1;
-        }
-        if (this.g > 0) {
-            i += 2;
-        }
-        b60 b60Var = this.m.j;
-        int i2 = 0;
-        if (b60Var != null) {
-            if (b60Var.e == 2) {
-                i2 = 4;
-            } else {
-                xwf.c("can't serialize that yet");
-                return 0;
-            }
-        }
-        this.n.getClass();
-        return i2 + 15 + i + 3;
+    @Override
+    public final void onDraw(android.graphics.Canvas r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qw3.onDraw(android.graphics.Canvas):void");
     }
 
-    public final boolean equals(java.lang.Object r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qw3.equals(java.lang.Object):boolean");
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 
-    public final int hashCode() {
-        int i;
-        int i2;
-        int i3;
-        int i4 = ((((((((((this.d * 31) + this.e) * 31) + this.f) * 31) + this.g) * 31) + this.h) * 31) + this.i) * 31;
-        String str = this.j;
-        int i5 = 0;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        int i6 = (((((i4 + i) * 961) + this.k) * 31) + this.l) * 31;
-        tb3 tb3Var = this.m;
-        if (tb3Var != null) {
-            i2 = tb3Var.hashCode();
-        } else {
-            i2 = 0;
-        }
-        int i7 = (i6 + i2) * 31;
-        w1a w1aVar = this.n;
-        if (w1aVar != null) {
-            i3 = w1aVar.d;
-        } else {
-            i3 = 0;
-        }
-        int i8 = (i7 + i3) * 31;
-        ArrayList arrayList = this.o;
-        if (arrayList != null) {
-            i5 = arrayList.hashCode();
-        }
-        return i8 + i5;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pm.M(264.0f), 1073741824));
     }
 
-    public final String toString() {
-        return "ESDescriptor{esId=" + this.d + ", streamDependenceFlag=" + this.e + ", URLFlag=" + this.f + ", oCRstreamFlag=" + this.g + ", streamPriority=" + this.h + ", URLLength=" + this.i + ", URLString='" + this.j + "', remoteODFlag=0, dependsOnEsId=" + this.k + ", oCREsId=" + this.l + ", decoderConfigDescriptor=" + this.m + ", slConfigDescriptor=" + this.n + '}';
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override
+    public final void dispatchSetPressed(boolean z) {
     }
 }

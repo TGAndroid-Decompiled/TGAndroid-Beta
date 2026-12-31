@@ -2,24 +2,20 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class ytd extends TLMethod {
-    public y4c channel;
-
+public final class ytd extends utd {
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+    public final String getName() {
+        return "updates.differenceTooLong";
     }
 
     @Override
-    public final String getName() {
-        return "channels.leaveChannel";
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.pts = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-130635115);
-        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1258196845);
+        outputSerializedData.writeInt32(this.pts);
     }
 }

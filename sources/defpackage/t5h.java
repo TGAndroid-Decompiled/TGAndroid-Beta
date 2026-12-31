@@ -1,15 +1,15 @@
 package defpackage;
-public final class t5h implements s08 {
+public final class t5h implements lw7 {
     public static final t5h a = new Object();
 
     static {
-        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)));
+        emg.o(loa.q(ykg.class, new xjg(1)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            t08 t08Var = (t08) obj2;
+            mw7 mw7Var = (mw7) obj2;
             throw null;
         }
         throw new ClassCastException();

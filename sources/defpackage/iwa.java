@@ -1,36 +1,24 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicInteger;
-public final class iwa implements oy5 {
-    public final tr7 a = new tr7();
-    public final sw9 b = new sw9((byte) 7);
-    public final xa8 c = new xa8(new lqb(2, null), (byte) 19);
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+public final class iwa extends ClickableSpan {
+    public final long a;
+    public final zxa b;
 
-    public iwa(String str) {
+    public iwa(zxa zxaVar, long j) {
+        this.b = zxaVar;
+        this.a = j;
     }
 
     @Override
-    public final Object a(oa3 oa3Var) {
-        return new Integer(((AtomicInteger) this.b.b).incrementAndGet());
+    public final void onClick(View view) {
+        this.b.Z1(this.a);
     }
 
     @Override
-    public final Object b(wy2 wy2Var) {
-        return new Integer(((AtomicInteger) this.b.b).get());
-    }
-
-    @Override
-    public final java.lang.Object c(defpackage.xw4 r7, defpackage.wy2 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.iwa.c(xw4, wy2):java.lang.Object");
-    }
-
-    @Override
-    public final fr4 d() {
-        return this.c;
-    }
-
-    @Override
-    public final java.lang.Object e(defpackage.lx4 r6, defpackage.wy2 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.iwa.e(lx4, wy2):java.lang.Object");
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(textPaint.linkColor);
     }
 }

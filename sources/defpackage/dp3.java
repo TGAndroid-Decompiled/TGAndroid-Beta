@@ -1,149 +1,187 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.animation.PathInterpolator;
-public final class dp3 extends GestureDetector.SimpleOnGestureListener {
-    public final byte a;
-    public final View b;
+import android.content.Context;
+import android.content.res.Resources;
+import android.icu.util.ULocale;
+import android.os.Build;
+import android.os.LocaleList;
+import android.provider.Settings;
+import android.text.TextUtils;
+import android.view.inputmethod.InputMethodInfo;
+import android.view.inputmethod.InputMethodManager;
+import android.view.inputmethod.InputMethodSubtype;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Locale;
+public abstract class dp3 {
+    public static final HashMap a = new HashMap();
 
-    public dp3(View view, byte b) {
-        this.a = b;
-        this.b = view;
-    }
-
-    @Override
-    public final boolean onDoubleTap(MotionEvent motionEvent) {
-        byte b = this.a;
-        View view = this.b;
-        switch (b) {
-            case 2:
-                m18 m18Var = (m18) view;
-                float min = Math.min(19.0f, (float) Math.floor(m18Var.f + 1.0f));
-                float x = motionEvent.getX();
-                float y = motionEvent.getY();
-                ValueAnimator valueAnimator = m18Var.I;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
+    public static void a(LinkedHashMap linkedHashMap, Locale locale) {
+        if (locale != null) {
+            String language = locale.getLanguage();
+            if (!TextUtils.isEmpty(language) && !"und".equals(language) && !linkedHashMap.containsKey(language)) {
+                String country = locale.getCountry();
+                if (TextUtils.isEmpty(country) && Build.VERSION.SDK_INT >= 24) {
+                    country = ULocale.addLikelySubtags(b3.a(language)).getCountry();
                 }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(m18Var.f, min);
-                m18Var.I = ofFloat;
-                ofFloat.setDuration(250L);
-                m18Var.I.addUpdateListener(new jz1(m18Var, x, y, (byte) 6));
-                m18Var.I.start();
-                return true;
-            case 3:
-                qoe qoeVar = (qoe) view;
-                int i = qoeVar.g6;
-                if (qoeVar.bf != 2 || zz6.e0(i).T() == null) {
-                    return false;
+                if (country == null) {
+                    country = "";
                 }
-                boolean X5 = qoeVar.getMessageObject().X5(af9.c(zz6.e0(i).T()), false);
-                qoeVar.P3(qoeVar.getMessageObject(), null, false, false, false, false);
-                qoeVar.requestLayout();
-                we9.b(false);
-                if (X5) {
-                    toe toeVar = qoeVar.cf;
-                    we9.d(toeVar.y, null, toeVar.r[1], null, motionEvent.getX(), motionEvent.getY(), af9.c(zz6.e0(i).T()), qoeVar.g6, 0);
-                    we9.f();
-                }
-                qoeVar.getViewTreeObserver().addOnPreDrawListener(new hb(this, (byte) 10));
-                return true;
-            default:
-                return super.onDoubleTap(motionEvent);
+                linkedHashMap.put(language, new Locale(language, country).toLanguageTag());
+            }
         }
     }
 
-    @Override
-    public final boolean onDown(MotionEvent motionEvent) {
-        byte b = this.a;
-        View view = this.b;
-        switch (b) {
-            case 0:
-                ep3 ep3Var = (ep3) view;
-                ep3Var.n = true;
-                ep3Var.a();
-                return true;
-            case 1:
-                break;
-            case 2:
-                ((m18) view).H.forceFinished(true);
-                break;
-            default:
-                return super.onDown(motionEvent);
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        switch (this.a) {
-            case 2:
-                m18 m18Var = (m18) this.b;
-                m18Var.S = 0;
-                m18Var.R = 0;
-                m18Var.H.fling(0, 0, (int) (-f), (int) (-f2), Integer.MIN_VALUE, Integer.MAX_VALUE, Integer.MIN_VALUE, Integer.MAX_VALUE);
-                m18Var.postInvalidateOnAnimation();
-                return true;
-            default:
-                return super.onFling(motionEvent, motionEvent2, f, f2);
+    public static void b(LinkedHashMap linkedHashMap) {
+        try {
+            of6 of6Var = rf6.D0().B;
+            if (of6Var != null && !TextUtils.isEmpty(of6Var.c)) {
+                a(linkedHashMap, Locale.forLanguageTag(of6Var.c.replace('_', '-')));
+            }
+            a(linkedHashMap, rf6.D0().y);
+        } catch (Exception e) {
+            qe4.g(e, true);
         }
     }
 
-    @Override
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        byte b = this.a;
-        View view = this.b;
-        switch (b) {
-            case 0:
-                by4 by4Var = ((ep3) view).a;
-                by4Var.d -= f * 0.5f;
-                by4Var.i -= f2 * 0.05f;
-                return true;
-            case 1:
-            default:
-                return super.onScroll(motionEvent, motionEvent2, f, f2);
-            case 2:
-                ((m18) view).c(f, f2);
-                return true;
-        }
-    }
-
-    @Override
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        byte b = this.a;
-        View view = this.b;
-        switch (b) {
-            case 0:
-                ep3 ep3Var = (ep3) view;
-                by4 by4Var = ep3Var.a;
-                if (Math.abs(by4Var.d) <= 10.0f) {
-                    float max = Math.max(1.0f, ep3Var.getWidth() / 2.0f);
-                    float x = ((max - motionEvent.getX()) * ((((float) Math.random()) * 30.0f) + 40.0f)) / max;
-                    float y = ((max - motionEvent.getY()) * ((((float) Math.random()) * 30.0f) + 40.0f)) / max;
-                    ep3Var.a();
-                    float f = by4Var.d;
-                    float f2 = by4Var.i;
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    ep3Var.d = ofFloat;
-                    ofFloat.setDuration(220L);
-                    ep3Var.d.setInterpolator(new PathInterpolator(0.23f, 1.0f, 0.32f, 1.0f));
-                    ep3Var.d.addUpdateListener(new gn(this, f, x, f2, y, (byte) 2));
-                    ep3Var.d.addListener(new dh2(this, (byte) 15));
-                    ep3Var.d.start();
-                    return true;
+    public static void c(LinkedHashMap linkedHashMap, Context context) {
+        try {
+            InputMethodManager inputMethodManager = (InputMethodManager) context.getSystemService("input_method");
+            if (inputMethodManager != null) {
+                a(linkedHashMap, j(inputMethodManager.getCurrentInputMethodSubtype()));
+                String string = Settings.Secure.getString(context.getContentResolver(), "default_input_method");
+                for (InputMethodInfo inputMethodInfo : inputMethodManager.getEnabledInputMethodList()) {
+                    if (TextUtils.equals(inputMethodInfo.getId(), string)) {
+                        for (InputMethodSubtype inputMethodSubtype : inputMethodManager.getEnabledInputMethodSubtypeList(inputMethodInfo, true)) {
+                            a(linkedHashMap, j(inputMethodSubtype));
+                        }
+                    }
                 }
-                return true;
-            case 1:
-                p87 p87Var = ((o87) view).e;
-                if (!p87Var.c.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY()) && (p87Var.f.getLeft() >= motionEvent.getX() || motionEvent.getX() >= p87Var.f.getRight() || p87Var.f.getTop() >= motionEvent.getY() || motionEvent.getY() >= p87Var.f.getBottom())) {
-                    p87Var.e(false);
-                }
-                return super.onSingleTapUp(motionEvent);
-            default:
-                return super.onSingleTapUp(motionEvent);
+            }
+        } catch (Exception e) {
+            qe4.g(e, true);
         }
+    }
+
+    public static void d(LinkedHashMap linkedHashMap, int i) {
+        s8d f;
+        ya1 e;
+        ArrayList arrayList;
+        try {
+            if (zhf.q(i) && (f = zhf.h(i).f()) != null && !TextUtils.isEmpty(f.phone) && (e = oc8.g().e(f.phone)) != null && (arrayList = e.a) != null) {
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList.get(i2);
+                    i2++;
+                    String str = (String) obj;
+                    if (!TextUtils.isEmpty(str)) {
+                        if (Build.VERSION.SDK_INT >= 24) {
+                            ULocale addLikelySubtags = ULocale.addLikelySubtags(new ULocale("und-" + str));
+                            if (!TextUtils.isEmpty(addLikelySubtags.getLanguage()) && !"und".equals(addLikelySubtags.getLanguage())) {
+                                a(linkedHashMap, new Locale(addLikelySubtags.getLanguage(), str));
+                            }
+                        } else {
+                            Locale[] availableLocales = Locale.getAvailableLocales();
+                            int length = availableLocales.length;
+                            int i3 = 0;
+                            while (true) {
+                                if (i3 < length) {
+                                    Locale locale = availableLocales[i3];
+                                    if (str.equalsIgnoreCase(locale.getCountry())) {
+                                        a(linkedHashMap, locale);
+                                        break;
+                                    }
+                                    i3++;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        } catch (Exception e2) {
+            qe4.g(e2, true);
+        }
+    }
+
+    public static void e(LinkedHashMap linkedHashMap) {
+        try {
+            if (Build.VERSION.SDK_INT >= 24) {
+                LocaleList locales = Resources.getSystem().getConfiguration().getLocales();
+                for (int i = 0; i < locales.size(); i++) {
+                    a(linkedHashMap, locales.get(i));
+                }
+            }
+            a(linkedHashMap, Locale.getDefault());
+        } catch (Exception e) {
+            qe4.g(e, true);
+        }
+    }
+
+    public static ArrayList f(Context context, int i, long j) {
+        ArrayList arrayList = (ArrayList) a.get(Long.valueOf(j));
+        if (arrayList != null && !arrayList.isEmpty()) {
+            return new ArrayList(arrayList);
+        }
+        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        c(linkedHashMap, context);
+        if (linkedHashMap.isEmpty()) {
+            e(linkedHashMap);
+            b(linkedHashMap);
+            d(linkedHashMap, i);
+        }
+        return new ArrayList(linkedHashMap.values());
+    }
+
+    public static ArrayList g(long j) {
+        ArrayList arrayList = (ArrayList) a.get(Long.valueOf(j));
+        if (arrayList != null) {
+            return new ArrayList(arrayList);
+        }
+        return new ArrayList();
+    }
+
+    public static ArrayList h(Context context) {
+        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        c(linkedHashMap, context);
+        if (linkedHashMap.isEmpty()) {
+            int i = zhf.w0;
+            e(linkedHashMap);
+            b(linkedHashMap);
+            d(linkedHashMap, i);
+        }
+        return new ArrayList(linkedHashMap.values());
+    }
+
+    public static boolean i(String str, String str2) {
+        if (str != null && str2 != null) {
+            return Locale.forLanguageTag(str.replace('_', '-')).getLanguage().equals(Locale.forLanguageTag(str2.replace('_', '-')).getLanguage());
+        }
+        return false;
+    }
+
+    public static Locale j(InputMethodSubtype inputMethodSubtype) {
+        String str;
+        if (inputMethodSubtype == null || !"keyboard".equals(inputMethodSubtype.getMode())) {
+            return null;
+        }
+        if (Build.VERSION.SDK_INT >= 24) {
+            str = inputMethodSubtype.getLanguageTag();
+        } else {
+            str = null;
+        }
+        if (TextUtils.isEmpty(str)) {
+            String locale = inputMethodSubtype.getLocale();
+            if (locale == null) {
+                str = null;
+            } else {
+                str = locale.replace('_', '-');
+            }
+        }
+        if (TextUtils.isEmpty(str)) {
+            return null;
+        }
+        return Locale.forLanguageTag(str);
     }
 }

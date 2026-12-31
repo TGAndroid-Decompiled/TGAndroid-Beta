@@ -1,74 +1,49 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class p4d extends o4d {
-    public final byte a;
+public final class p4d extends a2d {
+    public bnc peer;
+    public long query_id;
+    public b9c result;
 
-    public p4d(byte b) {
-        this.a = b;
+    @Override
+    public final String getName() {
+        return "updateJoinChatWebViewDecision";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        switch (this.a) {
-            case 0:
-                int readInt32 = inputSerializedData.readInt32(z) & (-241);
-                this.flags = readInt32;
-                this.blur = TLObject.hasFlag(readInt32, 2);
-                this.motion = TLObject.hasFlag(this.flags, 4);
-                if (TLObject.hasFlag(this.flags, 1)) {
-                    this.background_color = inputSerializedData.readInt32(z);
-                }
-                if (TLObject.hasFlag(this.flags, 8)) {
-                    this.intensity = inputSerializedData.readInt32(z);
-                    return;
-                }
-                return;
-            case 1:
-                int readInt322 = inputSerializedData.readInt32(z) & (-225);
-                this.flags = readInt322;
-                this.blur = TLObject.hasFlag(readInt322, 2);
-                this.motion = TLObject.hasFlag(this.flags, 4);
-                if (TLObject.hasFlag(this.flags, 1)) {
-                    this.background_color = inputSerializedData.readInt32(z);
-                }
-                if (TLObject.hasFlag(this.flags, 16)) {
-                    this.second_background_color = inputSerializedData.readInt32(z);
-                }
-                if (TLObject.hasFlag(this.flags, 8)) {
-                    this.intensity = inputSerializedData.readInt32(z);
-                }
-                if (TLObject.hasFlag(this.flags, 16)) {
-                    this.rotation = inputSerializedData.readInt32(z);
-                    return;
-                }
-                return;
+        TLObject tLObject;
+        this.peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.query_id = inputSerializedData.readInt64(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        switch (readInt32) {
+            case -1734105024:
+                tLObject = new TLObject();
+                break;
+            case -1374344599:
+                tLObject = new TLObject();
+                break;
+            case -689719277:
+                tLObject = new TLObject();
+                break;
+            case 251265428:
+                tLObject = new TLObject();
+                break;
             default:
-                int readInt323 = inputSerializedData.readInt32(z) & (-129);
-                this.flags = readInt323;
-                this.blur = TLObject.hasFlag(readInt323, 2);
-                this.motion = TLObject.hasFlag(this.flags, 4);
-                if (TLObject.hasFlag(this.flags, 1)) {
-                    this.background_color = inputSerializedData.readInt32(z);
-                }
-                if (TLObject.hasFlag(this.flags, 16)) {
-                    this.second_background_color = inputSerializedData.readInt32(z);
-                }
-                if (TLObject.hasFlag(this.flags, 32)) {
-                    this.third_background_color = inputSerializedData.readInt32(z);
-                }
-                if (TLObject.hasFlag(this.flags, 64)) {
-                    this.fourth_background_color = inputSerializedData.readInt32(z);
-                }
-                if (TLObject.hasFlag(this.flags, 8)) {
-                    this.intensity = inputSerializedData.readInt32(z);
-                }
-                if (TLObject.hasFlag(this.flags, 16)) {
-                    this.rotation = inputSerializedData.readInt32(z);
-                    return;
-                }
-                return;
+                tLObject = null;
+                break;
         }
+        this.result = (b9c) TLObject.TLdeserialize("JoinChatBotResult", tLObject, inputSerializedData, readInt32, z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1112768912);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.query_id);
+        this.result.serializeToStream(outputSerializedData);
     }
 }

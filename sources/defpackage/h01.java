@@ -1,250 +1,143 @@
 package defpackage;
 
-import java.io.RandomAccessFile;
-import java.nio.ByteBuffer;
+import android.support.v4.media.session.MediaSessionCompat$Token;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 public final class h01 {
-    public long a;
-    public long b;
+    public final boolean a;
+    public boolean b;
+    public boolean c;
+    public int d;
+    public final Object e;
+    public Object f;
+    public final Object g;
 
-    public h01() {
-        this.a = -9223372036854775807L;
-        this.b = -9223372036854775807L;
+    public h01(ugf ugfVar, boolean z) {
+        this.g = ugfVar;
+        this.e = new ArrayList();
+        this.f = "";
+        this.d = -1;
+        this.a = z;
     }
 
-    public static boolean a(int i) {
-        if (i != 0 && i != 4 && i != 8) {
-            return false;
-        }
-        return true;
-    }
-
-    public static defpackage.h01 b(java.io.File r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.h01.b(java.io.File):h01");
-    }
-
-    public static long c(int i, ByteBuffer byteBuffer) {
-        if (i != 4) {
-            if (i != 8) {
-                return 0L;
-            }
-            return byteBuffer.getLong();
-        }
-        return byteBuffer.getInt() & 4294967295L;
-    }
-
-    public static String d(RandomAccessFile randomAccessFile, ByteBuffer byteBuffer, long j) {
-        long j2;
-        int i;
+    public final void a() {
+        String replace;
         String str;
-        long j3;
-        int i2;
-        long j4;
-        int i3;
-        int i4;
-        long j5;
-        int i5;
-        int i6;
-        long j6;
-        int i7;
-        int i8;
-        char c = 4;
-        byteBuffer.position(4);
-        int i9 = -1;
-        ByteBuffer byteBuffer2 = null;
-        while (true) {
-            char c2 = c;
-            int i10 = 2;
-            if (byteBuffer.remaining() >= 8) {
-                int position = byteBuffer.position();
-                str = null;
-                j3 = 1;
-                long j7 = byteBuffer.getInt() & 4294967295L;
-                int i11 = byteBuffer.getInt();
-                if (j7 >= 8) {
-                    j2 = 4294967295L;
-                    if (j7 > byteBuffer.limit() - position) {
-                        break;
-                    }
-                    int i12 = position + ((int) j7);
-                    ByteBuffer byteBuffer3 = (ByteBuffer) ((ByteBuffer) byteBuffer.duplicate().position(position + 8)).limit(i12);
-                    if (i11 == 1768517222) {
-                        int i13 = byteBuffer3.get() & 255;
-                        byteBuffer3.position(byteBuffer3.position() + 3);
-                        if (i13 == 0) {
-                            j5 = byteBuffer3.getShort() & 65535;
-                        } else {
-                            j5 = byteBuffer3.getInt() & 4294967295L;
-                        }
-                        long j8 = 0;
-                        for (int i14 = 8; j8 < j5 && byteBuffer3.remaining() >= i14 && i9 < 0; i14 = 8) {
-                            int position2 = byteBuffer3.position();
-                            long j9 = j8;
-                            long j10 = byteBuffer3.getInt() & 4294967295L;
-                            int i15 = byteBuffer3.getInt();
-                            if (j10 < 8 || j10 > byteBuffer3.limit() - position2) {
-                                break;
-                            }
-                            if (i15 == 1768842853 && byteBuffer3.remaining() >= 12) {
-                                int i16 = byteBuffer3.get() & 255;
-                                byteBuffer3.position(byteBuffer3.position() + 3);
-                                if (i16 >= i10) {
-                                    if (i16 == i10) {
-                                        i7 = byteBuffer3.getShort() & 65535;
-                                    } else {
-                                        i7 = byteBuffer3.getInt();
-                                    }
-                                    byteBuffer3.getShort();
-                                    if (byteBuffer3.getInt() == 1835625829) {
-                                        int i17 = ((int) j10) + position2;
-                                        String[] strArr = new String[i10];
-                                        int i18 = 0;
-                                        while (i18 < i10 && byteBuffer3.position() < i17) {
-                                            int position3 = byteBuffer3.position();
-                                            while (byteBuffer3.position() < i17 && byteBuffer3.get() != 0) {
-                                            }
-                                            int position4 = byteBuffer3.position() - position3;
-                                            if (byteBuffer3.get(byteBuffer3.position() - 1) == 0) {
-                                                i8 = 1;
-                                            } else {
-                                                i8 = 0;
-                                            }
-                                            strArr[i18] = new String(byteBuffer3.array(), byteBuffer3.arrayOffset() + position3, Math.max(0, position4 - i8));
-                                            i18++;
-                                            i9 = i9;
-                                            position2 = position2;
-                                            j5 = j5;
-                                            i10 = 2;
-                                        }
-                                        i5 = i9;
-                                        i6 = position2;
-                                        j6 = j5;
-                                        if ("application/rdf+xml".equalsIgnoreCase(strArr[1])) {
-                                            i9 = i7;
-                                            byteBuffer3.position(i6 + ((int) j10));
-                                            j8 = j9 + 1;
-                                            j5 = j6;
-                                            i10 = 2;
-                                        }
-                                        i9 = i5;
-                                        byteBuffer3.position(i6 + ((int) j10));
-                                        j8 = j9 + 1;
-                                        j5 = j6;
-                                        i10 = 2;
-                                    }
-                                }
-                            }
-                            i5 = i9;
-                            i6 = position2;
-                            j6 = j5;
-                            i9 = i5;
-                            byteBuffer3.position(i6 + ((int) j10));
-                            j8 = j9 + 1;
-                            j5 = j6;
-                            i10 = 2;
-                        }
-                        i9 = i9;
-                    } else if (i11 == 1768714083) {
-                        byteBuffer2 = byteBuffer3;
-                    }
-                    byteBuffer.position(i12);
-                    c = c2;
+        String str2;
+        ugf ugfVar = (ugf) this.g;
+        if (!this.b && !this.c) {
+            this.b = true;
+            kh9 kh9Var = ugfVar.S1;
+            kh9Var.getClass();
+            ?? tLMethod = new TLMethod();
+            tLMethod.gift_ids = new ArrayList<>();
+            tLMethod.attributes = new ArrayList<>();
+            tLMethod.offerable = this.a;
+            tLMethod.offset = (String) this.f;
+            tLMethod.limit = 30;
+            ArrayList<Long> arrayList = tLMethod.gift_ids;
+            ArrayList arrayList2 = kh9Var.b;
+            arrayList.addAll(arrayList2);
+            boolean n = kh9Var.n();
+            kh9Var.k(tLMethod.attributes, !n);
+            if (!TextUtils.isEmpty(kh9Var.c)) {
+                boolean startsWith = kh9Var.c.startsWith("#");
+                String str3 = kh9Var.c;
+                if (startsWith) {
+                    replace = str3.substring(1).replace(",", "");
                 } else {
-                    j2 = 4294967295L;
-                    break;
+                    replace = str3.replace(",", "");
                 }
-            } else {
-                j2 = 4294967295L;
-                i = 0;
-                str = null;
-                j3 = 1;
-                break;
-            }
-        }
-        i = 0;
-        if (i9 >= 0 && byteBuffer2 != null) {
-            int i19 = byteBuffer2.get() & 255;
-            byteBuffer2.position(byteBuffer2.position() + 3);
-            short s = byteBuffer2.getShort();
-            int i20 = s & 65535;
-            int i21 = (i20 >> 12) & 15;
-            int i22 = (i20 >> 8) & 15;
-            int i23 = (i20 >> 4) & 15;
-            if (i19 != 1 && i19 != 2) {
-                i2 = i;
-            } else {
-                i2 = s & 15;
-            }
-            if (a(i21) && a(i22) && a(i23) && a(i2)) {
-                int i24 = i2 + i21 + i22;
-                if (i19 < 2) {
-                    j4 = byteBuffer2.getShort() & 65535;
+                if (replace.matches("\\d{1,9}")) {
+                    tLMethod.gift_num = Integer.parseInt(replace);
                 } else {
-                    j4 = byteBuffer2.getInt() & j2;
-                }
-                long j11 = 0;
-                while (true) {
-                    if (j11 >= j4) {
-                        break;
+                    String lowerCase = kh9Var.c.toLowerCase();
+                    int i = 0;
+                    if (!n && kh9Var.m.isEmpty()) {
+                        ArrayList arrayList3 = kh9Var.h;
+                        int size = arrayList3.size();
+                        int i2 = 0;
+                        while (i2 < size) {
+                            Object obj = arrayList3.get(i2);
+                            i2++;
+                            vwc vwcVar = (vwc) obj;
+                            if (vwcVar.document != null && (str2 = vwcVar.name) != null && str2.toLowerCase().contains(lowerCase)) {
+                                ?? tLObject = new TLObject();
+                                tLObject.document_id = vwcVar.document.id;
+                                tLMethod.attributes.add(tLObject);
+                            }
+                        }
                     }
-                    if (i19 < 2) {
-                        i3 = byteBuffer2.getShort() & 65535;
-                    } else {
-                        i3 = byteBuffer2.getInt();
+                    if (kh9Var.n.isEmpty()) {
+                        ArrayList arrayList4 = kh9Var.i;
+                        int size2 = arrayList4.size();
+                        int i3 = 0;
+                        while (i3 < size2) {
+                            Object obj2 = arrayList4.get(i3);
+                            i3++;
+                            twc twcVar = (twc) obj2;
+                            String str4 = twcVar.name;
+                            if (str4 != null && str4.toLowerCase().contains(lowerCase)) {
+                                ?? tLObject2 = new TLObject();
+                                tLObject2.backdrop_id = twcVar.backdrop_id;
+                                tLMethod.attributes.add(tLObject2);
+                            }
+                        }
                     }
-                    int i25 = i3;
-                    if (i19 != 1 && i19 != 2) {
-                        i4 = 0;
-                    } else {
-                        i4 = byteBuffer2.getShort() & 15;
+                    if (kh9Var.o.isEmpty()) {
+                        ArrayList arrayList5 = kh9Var.j;
+                        int size3 = arrayList5.size();
+                        int i4 = 0;
+                        while (i4 < size3) {
+                            Object obj3 = arrayList5.get(i4);
+                            i4++;
+                            zwc zwcVar = (zwc) obj3;
+                            if (zwcVar.document != null && (str = zwcVar.name) != null && str.toLowerCase().contains(lowerCase)) {
+                                ?? tLObject3 = new TLObject();
+                                tLObject3.document_id = zwcVar.document.id;
+                                tLMethod.attributes.add(tLObject3);
+                            }
+                        }
                     }
-                    byteBuffer2.getShort();
-                    long c3 = c(i23, byteBuffer2);
-                    int i26 = byteBuffer2.getShort() & 65535;
-                    long j12 = j11;
-                    long j13 = j4;
-                    if (i26 * i24 > byteBuffer2.remaining()) {
-                        break;
-                    } else if (i25 != i9) {
-                        byteBuffer2.position((i26 * i24) + byteBuffer2.position());
-                        j11 = j12 + j3;
-                        j4 = j13;
-                    } else if (i4 == 0 && i26 != 0 && i26 <= 64) {
-                        long[] jArr = new long[i26];
-                        long[] jArr2 = new long[i26];
-                        long j14 = 0;
-                        int i27 = 0;
-                        while (true) {
-                            if (i27 < i26) {
-                                c(i2, byteBuffer2);
-                                jArr[i27] = c(i21, byteBuffer2) + c3;
-                                long c4 = c(i22, byteBuffer2);
-                                jArr2[i27] = c4;
-                                long j15 = jArr[i27];
-                                if (j15 < 0 || c4 <= 0 || c4 > j - j15) {
-                                    break;
-                                }
-                                j14 += c4;
-                                i27++;
-                            } else if (j14 <= 1048576) {
-                                byte[] bArr = new byte[(int) j14];
-                                int i28 = 0;
-                                for (int i29 = 0; i29 < i26; i29++) {
-                                    randomAccessFile.seek(jArr[i29]);
-                                    randomAccessFile.readFully(bArr, i28, (int) jArr2[i29]);
-                                    i28 += (int) jArr2[i29];
-                                }
-                                return new String(bArr, "UTF-8");
+                    if (arrayList2.isEmpty()) {
+                        ArrayList arrayList6 = l0b.v(kh9Var.a, false).H;
+                        int size4 = arrayList6.size();
+                        while (i < size4) {
+                            Object obj4 = arrayList6.get(i);
+                            i++;
+                            fwc fwcVar = (fwc) obj4;
+                            String str5 = fwcVar.title;
+                            if (str5 != null && str5.toLowerCase().contains(lowerCase)) {
+                                tLMethod.gift_ids.add(Long.valueOf(fwcVar.id));
                             }
                         }
                     }
                 }
             }
+            this.d = ConnectionsManager.getInstance(ugfVar.a).sendRequest(tLMethod, new oka(this, (byte) 18));
         }
-        return str;
     }
 
-    public h01(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+    public h01(pre preVar, int i, h01 h01Var, ig3 ig3Var, boolean z) {
+        this.b = true;
+        this.c = false;
+        this.e = preVar;
+        this.d = i;
+        this.a = z;
+        this.f = h01Var;
+        this.g = ig3Var;
+    }
+
+    public h01(boolean z, int i, String str, String str2, MediaSessionCompat$Token mediaSessionCompat$Token, boolean z2, boolean z3) {
+        this.a = z;
+        this.d = i;
+        this.f = str;
+        this.g = str2;
+        this.e = mediaSessionCompat$Token;
+        this.b = z2;
+        this.c = z3;
     }
 }

@@ -1,20 +1,31 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import android.graphics.Bitmap;
+import android.view.View;
+import java.util.ArrayList;
 public interface pu5 {
     boolean B();
 
-    void N(float f);
+    boolean C(int[] iArr);
 
-    void W(boolean z, boolean z2);
+    void L(ds6 ds6Var, bmf bmfVar, boolean z, int i, boolean z2, long j);
 
-    void c0();
+    boolean N();
 
-    boolean d();
+    boolean U(int[] iArr);
 
-    gn8 getCloseIntoObject();
+    void a0(ArrayList arrayList);
 
-    String getInitialSearchString();
+    float d();
 
-    void p(g6c g6cVar, g6c g6cVar2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize);
+    int getClassGuid();
+
+    View getFragmentView();
+
+    Activity getParentActivity();
+
+    void u(Bitmap bitmap);
+
+    boolean z();
 }

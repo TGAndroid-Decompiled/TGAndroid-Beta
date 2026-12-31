@@ -1,11 +1,17 @@
 package defpackage;
-public abstract class p7i {
-    public static void a(int i, Object[] objArr) {
-        for (int i2 = 0; i2 < i; i2++) {
-            if (objArr[i2] == null) {
-                i3g.j(mob.j(i2, "at index "));
-                return;
-            }
+public final class p7i implements lw7 {
+    public static final p7i a = new Object();
+
+    static {
+        emg.o(emg.i(vvg.class, new qtg(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

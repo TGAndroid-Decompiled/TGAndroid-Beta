@@ -1,36 +1,39 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class uee extends TLMethod {
-    public int limit;
-    public String offset;
+    public NativeByteBuffer data;
+    public e1c peer;
+    public long random_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (2035107951 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.items = new ArrayList<>();
-            tLObject = tLObject2;
+        return xod.a(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final void freeResources() {
+        NativeByteBuffer nativeByteBuffer;
+        if (!this.disableFree && (nativeByteBuffer = this.data) != null) {
+            nativeByteBuffer.reuse();
+            this.data = null;
         }
-        return (yld) TLObject.TLdeserialize("wallet.nftItems", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "wallet.getNfts";
+        return "messages.sendEncryptedService";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1944915036);
-        outputSerializedData.writeString(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(852769188);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.random_id);
+        outputSerializedData.writeByteBuffer(this.data);
     }
 }

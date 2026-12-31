@@ -32,10 +32,10 @@ public class VideoFramesRewinder {
     private AtomicBoolean stop = new AtomicBoolean(false);
     private AtomicLong until = new AtomicLong(0);
     private float lastSpeed = 1.0f;
-    private Runnable prepareRunnable = new axe(this, (byte) 24);
+    private Runnable prepareRunnable = new u8f(this, (byte) 21);
 
     public VideoFramesRewinder() {
-        int o = apa.o();
+        int o = oia.o();
         if (o != 1) {
             if (o != 2) {
                 this.maxFramesCount = 100;
@@ -62,9 +62,9 @@ public class VideoFramesRewinder {
     }
 
     public void lambda$new$1(ArrayList arrayList, long j) {
-        ug4.b("[VideoFramesRewinder] total prepare of " + arrayList.size() + " took " + (System.currentTimeMillis() - j) + "ms");
+        qe4.b("[VideoFramesRewinder] total prepare of " + arrayList.size() + " took " + (System.currentTimeMillis() - j) + "ms");
         if (!arrayList.isEmpty()) {
-            ug4.b("[VideoFramesRewinder] prepared from " + ((Frame) arrayList.get(0)).position + "ms to " + ((Frame) arrayList.get(arrayList.size() - 1)).position + "ms (requested up to " + this.prepareToMs + "ms)");
+            qe4.b("[VideoFramesRewinder] prepared from " + ((Frame) arrayList.get(0)).position + "ms to " + ((Frame) arrayList.get(arrayList.size() - 1)).position + "ms (requested up to " + this.prepareToMs + "ms)");
         }
         this.isPreparing = false;
         Iterator<Frame> it = this.frames.iterator();
@@ -72,7 +72,7 @@ public class VideoFramesRewinder {
             Frame next = it.next();
             if (this.currentFrame != next && next.position > this.lastSeek) {
                 if (this.freeFrames.size() > 20) {
-                    nm.A2(next.bitmap);
+                    pm.A2(next.bitmap);
                 } else {
                     this.freeFrames.add(next);
                 }
@@ -80,10 +80,10 @@ public class VideoFramesRewinder {
             }
         }
         while (!arrayList.isEmpty() && this.frames.size() < this.maxFramesCount) {
-            this.frames.add((Frame) sh4.n(1, arrayList));
+            this.frames.add((Frame) of4.o(1, arrayList));
         }
         if (arrayList.size() > 0) {
-            ug4.b("[VideoFramesRewinder] prepared " + arrayList.size() + " more frames than I could fit :(");
+            qe4.b("[VideoFramesRewinder] prepared " + arrayList.size() + " more frames than I could fit :(");
         }
         if (this.destroyAfterPrepare) {
             release();
@@ -132,11 +132,11 @@ public class VideoFramesRewinder {
             }
             Bitmap bitmap = frame.bitmap;
             if (bitmap == null || bitmap.getWidth() != min || frame.bitmap.getHeight() != min2) {
-                nm.A2(frame.bitmap);
+                pm.A2(frame.bitmap);
                 try {
                     frame.bitmap = Bitmap.createBitmap(min, min2, Bitmap.Config.ARGB_8888);
                 } catch (OutOfMemoryError unused) {
-                    ug4.b("[VideoFramesRewinder] failed to create bitmap: out of memory");
+                    qe4.b("[VideoFramesRewinder] failed to create bitmap: out of memory");
                 }
             }
             while (true) {
@@ -171,14 +171,14 @@ public class VideoFramesRewinder {
             c3 = c;
             i4 = 0;
         }
-        nm.h3(new l3a(this, arrayList, currentTimeMillis, (byte) 19));
+        pm.h3(new nx9(this, arrayList, currentTimeMillis, (byte) 19));
     }
 
     private void prepare(long j) {
         if (this.isPreparing) {
             return;
         }
-        ug4.b("[VideoFramesRewinder] starting preparing " + j + "ms");
+        qe4.b("[VideoFramesRewinder] starting preparing " + j + "ms");
         this.isPreparing = true;
         this.prepareToMs = j;
         this.prepareWithSpeed = this.lastSpeed;
@@ -227,7 +227,7 @@ public class VideoFramesRewinder {
         this.until.set(0L);
         Iterator<Frame> it = this.frames.iterator();
         while (it.hasNext()) {
-            nm.A2(it.next().bitmap);
+            pm.A2(it.next().bitmap);
         }
         this.frames.clear();
         ArrayList<Frame> arrayList = this.freeFrames;
@@ -235,7 +235,7 @@ public class VideoFramesRewinder {
         while (i < size) {
             Frame frame = arrayList.get(i);
             i++;
-            nm.A2(frame.bitmap);
+            pm.A2(frame.bitmap);
         }
         this.freeFrames.clear();
     }
@@ -255,7 +255,7 @@ public class VideoFramesRewinder {
             float f2 = 25.0f * f;
             if (((float) Math.abs(next.position - j)) < f2) {
                 if (this.currentFrame != next) {
-                    ug4.b("[VideoFramesRewinder] found a frame " + next.position + "ms to fit to " + j + "ms from " + this.frames.size() + " frames");
+                    qe4.b("[VideoFramesRewinder] found a frame " + next.position + "ms to fit to " + j + "ms from " + this.frames.size() + " frames");
                     this.currentFrame = next;
                     invalidate();
                     int i = 0;
@@ -265,7 +265,7 @@ public class VideoFramesRewinder {
                         i++;
                     }
                     if (i > 0) {
-                        ug4.b("[VideoFramesRewinder] also deleted " + i + " frames after this frame");
+                        qe4.b("[VideoFramesRewinder] also deleted " + i + " frames after this frame");
                     }
                 }
                 for (int size = arrayList.size() - 2; size >= 0; size--) {
@@ -280,7 +280,7 @@ public class VideoFramesRewinder {
                 return;
             }
         }
-        ug4.b("[VideoFramesRewinder] didn't find a frame, wanting to prepare " + j + "ms");
+        qe4.b("[VideoFramesRewinder] didn't find a frame, wanting to prepare " + j + "ms");
         prepare(Math.max(0L, j));
     }
 
@@ -294,7 +294,7 @@ public class VideoFramesRewinder {
             return;
         }
         this.stop.set(false);
-        this.mDecoder = AnimatedFileNative.a(file.getAbsolutePath(), this.meta, t9f.w0, 0L, null, true);
+        this.mDecoder = AnimatedFileNative.a(file.getAbsolutePath(), this.meta, zhf.w0, 0L, null, true);
     }
 
     public class Frame {

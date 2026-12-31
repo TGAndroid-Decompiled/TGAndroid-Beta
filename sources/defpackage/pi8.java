@@ -1,121 +1,54 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.view.MotionEvent;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-public final class pi8 extends View {
-    public Paint a;
-    public Paint b;
-    public int c;
-    public int d;
-    public float e;
-    public boolean f;
-    public int h;
-    public byte n;
-    public oi8 r;
+public final class pi8 extends rb9 {
+    public final Drawable i3;
+    public final Paint j3;
+    public final RectF k3;
 
-    public final void a(int i, boolean z) {
-        oi8 oi8Var;
-        int i2 = this.h;
-        if (i < i2) {
-            i = i2;
-        } else {
-            byte b = this.n;
-            if (i > b) {
-                i = b;
-            }
-        }
-        this.e = (i - i2) / (this.n - i2);
-        invalidate();
-        if (z && (oi8Var = this.r) != null) {
-            oi8Var.f(((Integer) getTag()).intValue(), getProgress());
-        }
-    }
-
-    public int getProgress() {
-        int i = this.h;
-        return (int) ((this.e * (this.n - i)) + i);
+    public pi8(Context context) {
+        super(context, null);
+        Paint paint = new Paint(1);
+        this.j3 = paint;
+        this.k3 = new RectF();
+        setWillNotDraw(false);
+        setClipToPadding(false);
+        setTranslationY(-pm.M(10.0f));
+        oi8 oi8Var = new oi8(this);
+        setItemAnimator(oi8Var);
+        oi8Var.C = false;
+        oi8Var.m = false;
+        setPadding(pm.M(12.0f), pm.M(12.0f), pm.M(12.0f), pm.M(6.0f));
+        paint.setColor(2130706432);
+        this.i3 = context.getResources().getDrawable(2131232560).mutate();
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        int i;
-        float f;
-        Paint paint = this.b;
-        int measuredHeight = getMeasuredHeight();
-        int i2 = this.c;
-        int i3 = (measuredHeight - i2) / 2;
-        int measuredWidth = (int) ((getMeasuredWidth() - i2) * this.e);
-        float f2 = i2 / 2;
-        canvas.drawRect(f2, (getMeasuredHeight() / 2) - nm.M(1.0f), getMeasuredWidth() - i, nm.M(1.0f) + (getMeasuredHeight() / 2), this.a);
-        if (this.h == 0) {
-            canvas.drawRect(f2, (getMeasuredHeight() / 2) - nm.M(1.0f), measuredWidth, nm.M(1.0f) + (getMeasuredHeight() / 2), paint);
-            f = f2;
-        } else {
-            f = f2;
-            if (this.e > 0.5f) {
-                canvas.drawRect((getMeasuredWidth() / 2) - nm.M(1.0f), (getMeasuredHeight() - i2) / 2, getMeasuredWidth() / 2, (getMeasuredHeight() + i2) / 2, paint);
-                paint = paint;
-                canvas.drawRect(getMeasuredWidth() / 2, (getMeasuredHeight() / 2) - nm.M(1.0f), measuredWidth, nm.M(1.0f) + (getMeasuredHeight() / 2), paint);
-            } else {
-                canvas.drawRect(getMeasuredWidth() / 2, (getMeasuredHeight() - i2) / 2, nm.M(1.0f) + (getMeasuredWidth() / 2), (getMeasuredHeight() + i2) / 2, paint);
-                paint = paint;
-                canvas.drawRect(measuredWidth, (getMeasuredHeight() / 2) - nm.M(1.0f), getMeasuredWidth() / 2, nm.M(1.0f) + (getMeasuredHeight() / 2), paint);
+        super.onDraw(canvas);
+        int childCount = getChildCount();
+        if (childCount > 0) {
+            int measuredWidth = getMeasuredWidth() - pm.M(87.0f);
+            Drawable drawable = this.i3;
+            drawable.setBounds(measuredWidth, 0, drawable.getIntrinsicWidth() + measuredWidth, pm.M(6.0f));
+            drawable.draw(canvas);
+            int i = Integer.MIN_VALUE;
+            int i2 = Integer.MAX_VALUE;
+            for (int i3 = 0; i3 < childCount; i3++) {
+                View childAt = getChildAt(i3);
+                i2 = (int) Math.min(i2, Math.floor(childAt.getX()));
+                i = (int) Math.max(i, Math.ceil(childAt.getX() + childAt.getMeasuredWidth()));
+            }
+            if (i2 != Integer.MAX_VALUE && i != Integer.MIN_VALUE) {
+                RectF rectF = this.k3;
+                rectF.set(i2 - pm.M(6.0f), pm.M(6.0f), pm.M(6.0f) + i, pm.M(103.0f));
+                canvas.drawRoundRect(rectF, pm.M(8.0f), pm.M(8.0f), this.j3);
             }
         }
-        canvas.drawCircle(measuredWidth + i, i + i3, f, paint);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int i = this.c;
-        if (motionEvent != null) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            float measuredWidth = (int) ((getMeasuredWidth() - i) * this.e);
-            float f = 0.0f;
-            if (motionEvent.getAction() == 0) {
-                float measuredHeight = (getMeasuredHeight() - i) / 2;
-                if (measuredWidth - measuredHeight <= x && x <= i + measuredWidth + measuredHeight && y >= 0.0f && y <= getMeasuredHeight()) {
-                    this.f = true;
-                    this.d = (int) (x - measuredWidth);
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                    invalidate();
-                    return true;
-                }
-            } else if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
-                if (motionEvent.getAction() == 2 && this.f) {
-                    float f2 = (int) (x - this.d);
-                    if (f2 >= 0.0f) {
-                        if (f2 > getMeasuredWidth() - i) {
-                            f = getMeasuredWidth() - i;
-                        } else {
-                            f = f2;
-                        }
-                    }
-                    this.e = f / (getMeasuredWidth() - i);
-                    oi8 oi8Var = this.r;
-                    if (oi8Var != null) {
-                        oi8Var.f(((Integer) getTag()).intValue(), getProgress());
-                    }
-                    invalidate();
-                    return true;
-                }
-            } else if (this.f) {
-                this.f = false;
-                invalidate();
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public void setDelegate(oi8 oi8Var) {
-        this.r = oi8Var;
-    }
-
-    public void setProgress(int i) {
-        a(i, true);
     }
 }

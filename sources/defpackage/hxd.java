@@ -1,28 +1,28 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class hxd extends TLMethod {
-    public ArrayList<Integer> category_ids = new ArrayList<>();
+    public jbd settings;
+    public d8c wallpaper;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "feed.setInterestCategories";
+        return "account.installWallPaper";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1624680228);
-        Vector.serializeInt(outputSerializedData, this.category_ids);
+        outputSerializedData.writeInt32(-18000023);
+        this.wallpaper.serializeToStream(outputSerializedData);
+        this.settings.serializeToStream(outputSerializedData);
     }
 }

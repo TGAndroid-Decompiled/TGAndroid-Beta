@@ -1,132 +1,93 @@
 package defpackage;
 
-import android.content.Context;
-import java.lang.ref.ReferenceQueue;
-import java.util.Set;
-public final class k9g implements qs2, heh, kw3 {
-    public final byte a;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+public final class k9g implements aag {
+    public final dx2 a;
+    public final String b;
+    public final w9g c;
+    public final wue d;
+    public final Paint e = new Paint(1);
+    private final Path f = new Path();
+    public bag h;
+    public int n;
+    public boolean r;
 
-    public k9g(byte b) {
-        this.a = b;
+    public k9g(dx2 dx2Var, int i, pmb pmbVar, wue wueVar) {
+        this.a = dx2Var;
+        this.d = wueVar;
+        String w = q9g.w(i, pmbVar);
+        this.b = w;
+        this.c = q9g.h(w);
     }
 
-    public static boolean b(int i, byte[] bArr) {
-        int i2;
-        int i3 = 0;
-        while (true) {
-            if (i3 >= i) {
-                break;
-            } else if (bArr[i3] >= 0) {
-                i3++;
-            } else {
-                while (i3 < i) {
-                    int i4 = i3 + 1;
-                    i2 = bArr[i3];
-                    if (i2 < 0) {
-                        if (i2 < -32) {
-                            if (i4 < i) {
-                                if (i2 >= -62) {
-                                    i3 += 2;
-                                    if (bArr[i4] > -65) {
-                                    }
-                                }
-                                i2 = -1;
-                                break;
-                            }
-                            break;
-                        } else if (i2 < -16) {
-                            if (i4 >= i - 1) {
-                                i2 = cni.a(bArr, i4, i);
-                                break;
-                            }
-                            int i5 = i3 + 2;
-                            char c = bArr[i4];
-                            if (c <= -65 && ((i2 != -32 || c >= -96) && (i2 != -19 || c < -96))) {
-                                i3 += 3;
-                                if (bArr[i5] > -65) {
-                                }
-                            }
-                            i2 = -1;
-                            break;
-                        } else if (i4 >= i - 2) {
-                            i2 = cni.a(bArr, i4, i);
-                            break;
-                        } else {
-                            int i6 = i3 + 2;
-                            int i7 = bArr[i4];
-                            if (i7 <= -65) {
-                                if ((((i7 + 112) + (i2 << 28)) >> 30) == 0) {
-                                    int i8 = i3 + 3;
-                                    if (bArr[i6] <= -65) {
-                                        i3 += 4;
-                                        if (bArr[i8] > -65) {
-                                        }
-                                    }
-                                }
-                            }
-                            i2 = -1;
-                            break;
-                        }
-                    }
-                    i3 = i4;
+    public final void a(Canvas canvas, float f, float f2) {
+        int i;
+        w9g w9gVar = this.c;
+        if (w9gVar != null && (i = this.n) > 0) {
+            int min = Math.min(q9g.c(this.b, w9gVar, i), pm.M(320.0f));
+            float M = pm.M(oia.U0);
+            canvas.save();
+            canvas.translate(f, f2);
+            this.f.rewind();
+            RectF rectF = pm.P;
+            rectF.set(0.0f, 0.0f, this.n, min);
+            this.f.addRoundRect(rectF, M, M, Path.Direction.CW);
+            canvas.clipPath(this.f);
+            Paint paint = this.e;
+            paint.setColor(ave.u0(ave.lb, this.d) | (-16777216));
+            canvas.drawRect(rectF, paint);
+            bag bagVar = this.h;
+            if (bagVar != null && bagVar.c(canvas, this.n)) {
+                this.a.postInvalidateOnAnimation();
+            }
+            canvas.restore();
+        }
+    }
+
+    @Override
+    public final void d() {
+        this.a.invalidate();
+    }
+
+    public final void e(int i) {
+        w9g w9gVar = this.c;
+        if (w9gVar != null && i > 0) {
+            this.n = i;
+            w9gVar.m(i);
+            if (!this.r) {
+                this.r = true;
+                w9gVar.k(hag.a(this.d, true));
+                bag bagVar = this.h;
+                if (bagVar == null) {
+                    bagVar = new bag(this, pm.p);
+                    this.h = bagVar;
                 }
+                bagVar.b(w9gVar);
+                this.h.q(true);
+                q9g.u(w9gVar);
             }
         }
-        i2 = 0;
-        if (i2 != 0) {
-            return false;
-        }
-        return true;
     }
 
     @Override
-    public final qe0 a(Context context, String str, jw3 jw3Var) {
-        qe0 qe0Var = new qe0();
-        qe0Var.a = jw3Var.b(context, str);
-        int i = 1;
-        int a = jw3Var.a(context, str, true);
-        qe0Var.b = a;
-        int i2 = qe0Var.a;
-        if (i2 == 0) {
-            i2 = 0;
-            if (a == 0) {
-                i = 0;
-                qe0Var.c = i;
-                return qe0Var;
-            }
-        }
-        if (a < i2) {
-            i = -1;
-        }
-        qe0Var.c = i;
-        return qe0Var;
+    public final void k() {
+        dx2 dx2Var = this.a;
+        dx2Var.requestLayout();
+        dx2Var.invalidate();
     }
 
     @Override
-    public final Object q0(vn2 vn2Var) {
-        switch (this.a) {
-            case 1:
-                return new fo7();
-            default:
-                kk2 kk2Var = new kk2();
-                bx bxVar = new bx((byte) 15);
-                ReferenceQueue referenceQueue = kk2Var.a;
-                Set set = kk2Var.b;
-                set.add(new htg(kk2Var, referenceQueue, set, bxVar));
-                Thread thread = new Thread(new ay4(referenceQueue, set, (byte) 19), "MlKitCleaner");
-                thread.setDaemon(true);
-                thread.start();
-                return kk2Var;
-        }
+    public final void c() {
     }
 
     @Override
-    public final qgh zzb(Class cls) {
-        throw new IllegalStateException("This should never be called.");
+    public final void b(boolean z) {
     }
 
     @Override
-    public final boolean zzc(Class cls) {
-        return false;
+    public final void setCursor(String str) {
     }
 }

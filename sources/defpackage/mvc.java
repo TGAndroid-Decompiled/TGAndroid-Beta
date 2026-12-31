@@ -2,27 +2,23 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class mvc extends TLObject {
-    public static final int a = 0;
-    public ukc peer;
-    public double rating;
+public class mvc extends uuc {
+    public static final int constructor = -774682074;
+    public int progress;
 
     @Override
-    public final String getName() {
-        return "topPeer";
+    public String getName() {
+        return "sendMessageUploadPhotoAction";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.rating = inputSerializedData.readDouble(z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.progress = inputSerializedData.readInt32(z);
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-305282981);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeDouble(this.rating);
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-774682074);
+        outputSerializedData.writeInt32(this.progress);
     }
 }

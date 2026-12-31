@@ -1,17 +1,12 @@
 package defpackage;
-public final class jyg implements s08 {
-    public static final jyg a = new Object();
 
-    static {
-        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)));
+import java.io.IOException;
+public final class jyg extends IOException {
+    public static jyg a() {
+        return new IOException("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static jyg b() {
+        return new IOException("Failed to parse the message.");
     }
 }

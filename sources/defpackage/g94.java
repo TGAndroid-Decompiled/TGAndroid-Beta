@@ -1,17 +1,14 @@
 package defpackage;
 
-import android.system.Os;
-import java.io.FileDescriptor;
-public abstract class g94 {
-    public static void a(FileDescriptor fileDescriptor) {
-        Os.close(fileDescriptor);
-    }
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+public final class g94 extends BitmapDrawable {
+    public final int a;
+    public final int b;
 
-    public static FileDescriptor b(FileDescriptor fileDescriptor) {
-        return Os.dup(fileDescriptor);
-    }
-
-    public static long c(FileDescriptor fileDescriptor, long j, int i) {
-        return Os.lseek(fileDescriptor, j, i);
+    public g94(Bitmap bitmap, int i, int i2) {
+        super(bitmap);
+        this.a = i2;
+        this.b = i;
     }
 }

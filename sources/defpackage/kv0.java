@@ -1,86 +1,151 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.ui.ActionBar.e;
+import android.app.Activity;
+import android.content.Context;
+import android.view.KeyEvent;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class kv0 implements re {
-    public final byte a = 1;
-    public final long b;
-    public final int c;
-    public final long d;
+public final class kv0 implements RequestDelegate {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
     public final Object e;
     public final Object f;
 
-    public kv0(long j, ubf ubfVar, int i, long j2, j38 j38Var) {
-        this.b = j;
-        this.e = ubfVar;
-        this.c = i;
-        this.d = j2;
-        this.f = j38Var;
+    public kv0(k61 k61Var, sy0[] sy0VarArr, int i, TLObject tLObject, String str) {
+        this.a = (byte) 12;
+        this.c = k61Var;
+        this.e = sy0VarArr;
+        this.b = i;
+        this.f = tLObject;
+        this.d = str;
     }
 
     @Override
-    public final void u(ze zeVar, int i) {
+    public final void run(TLObject tLObject, jxb jxbVar) {
         byte b = this.a;
-        Object obj = this.f;
+        Object obj = this.d;
         Object obj2 = this.e;
+        Object obj3 = this.f;
+        Object obj4 = this.c;
         switch (b) {
             case 0:
-                boolean[] zArr = (boolean[]) obj2;
-                hv0 hv0Var = (hv0) obj;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    ?? tLMethod = new TLMethod();
-                    tLMethod.enabled = false;
-                    int i2 = this.c;
-                    tLMethod.bot = mk7.w1(i2).s1(this.b);
-                    tLMethod.peer = mk7.w1(i2).n1(this.d);
-                    ConnectionsManager.getInstance(i2).sendRequest(tLMethod, new wm(zArr, hv0Var, (byte) 7));
-                    return;
-                }
+                pm.h3(new cv((ww0) obj4, (String) obj, tLObject, jxbVar, this.b, (sw0) obj2, (uw0) obj3));
+                return;
+            case 1:
+                pm.h3(new rg(tLObject, this.b, (bf) obj4, (Context) obj, (wue) obj2, (cg5) obj3));
+                return;
+            case 2:
+                pm.h3(new rg((ed2) obj4, this.b, tLObject, (wt0) obj, (ArrayList) obj2, (HashSet) obj3, (byte) 5));
+                return;
+            case 3:
+                pm.h3(new cv(jxbVar, tLObject, (ArrayList) obj4, this.b, (AtomicInteger) obj, (ArrayList) obj2, (qo1) obj3));
+                return;
+            case 4:
+                pm.h3(new cv((bf) obj4, (t11) obj, tLObject, this.b, (Activity) obj2, (f2c) obj3, jxbVar));
+                return;
+            case 5:
+                String str = LaunchActivity.I1;
+                pm.h3(new cv((LaunchActivity) obj4, tLObject, (t11) obj2, jxbVar, (gg7) obj3, this.b, (String) obj, (byte) 9));
+                return;
+            case 6:
+                String str2 = LaunchActivity.I1;
+                pm.h3(new cv((LaunchActivity) obj4, jxbVar, tLObject, (m2c) obj2, (b36) obj3, this.b, (String) obj));
+                return;
+            case 7:
+                String str3 = LaunchActivity.I1;
+                pm.h3(new cv((LaunchActivity) obj4, jxbVar, tLObject, this.b, (bf) obj2, (b36) obj3, (String) obj));
+                return;
+            case 8:
+                pm.h3(new cv((z47) obj4, this.b, (ArrayList) obj, (bm6) obj2, jxbVar, tLObject, (gg7) obj3));
+                return;
+            case 9:
+                pm.h3(new rg(tLObject, this.b, (TLRPC.PhotoSize) obj4, (TLRPC.PhotoSize) obj, (ft1) obj2, (fo5) obj3, (byte) 9));
+                return;
+            case 10:
+                pm.h3(new rg((do8) obj4, (Integer[]) obj, this.b, tLObject, (ArrayList) obj2, (uoc) obj3, (byte) 10));
+                return;
+            case 11:
+                pm.h3(new rg((k61) obj4, tLObject, (sy0[]) obj, (wue) obj2, this.b, (m7e) obj3));
+                return;
+            case 12:
+                pm.h3(new ua7((k61) obj4, (sy0[]) obj2, this.b, (TLObject) obj3, (String) obj, (byte) 29));
+                return;
+            case 13:
+                pm.h3(new cv((bf) obj4, tLObject, this.b, (TLRPC.Document) obj, jxbVar, this.e, (ole) obj3));
                 return;
             default:
-                final ubf ubfVar = (ubf) obj2;
-                final j38 j38Var = (j38) obj;
-                final e T = LaunchActivity.T();
-                if (T != null) {
-                    final TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
-                    final long j = this.b;
-                    final int i3 = this.c;
-                    final long j2 = this.d;
-                    y5f y5fVar = new y5f() {
-                        @Override
-                        public final void f(p5c p5cVar) {
-                            ubf ubfVar2 = ubfVar;
-                            int i4 = i3;
-                            long j3 = j2;
-                            e eVar = e.this;
-                            v00 v00Var = new v00(ubfVar2, i4, j3, eVar, j38Var, (byte) 4);
-                            int currentAccount = eVar.getCurrentAccount();
-                            boolean[] zArr2 = l95.a;
-                            if (zArr2[currentAccount]) {
-                                return;
-                            }
-                            zArr2[currentAccount] = true;
-                            l95.b(eVar, j, p5cVar, twoStepVerificationActivity, null, v00Var);
-                        }
-                    };
-                    twoStepVerificationActivity.c0 = (byte) 1;
-                    twoStepVerificationActivity.e0 = y5fVar;
-                    twoStepVerificationActivity.F0(new d95(T, twoStepVerificationActivity, (byte) 1));
-                    return;
-                }
+                pm.h3(new rg((tab) obj4, tLObject, this.d, (ArrayList) obj2, (boolean[]) obj3, this.b));
                 return;
         }
     }
 
-    public kv0(boolean[] zArr, int i, long j, long j2, hv0 hv0Var) {
-        this.e = zArr;
-        this.c = i;
-        this.b = j;
-        this.d = j2;
-        this.f = hv0Var;
+    public kv0(int i, Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.f = obj4;
+    }
+
+    public kv0(k61 k61Var, sy0[] sy0VarArr, wue wueVar, int i, m7e m7eVar) {
+        this.a = (byte) 11;
+        this.c = k61Var;
+        this.d = sy0VarArr;
+        this.e = wueVar;
+        this.b = i;
+        this.f = m7eVar;
+    }
+
+    public kv0(tab tabVar, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
+        this.a = (byte) 14;
+        this.c = tabVar;
+        this.d = obj;
+        this.e = arrayList;
+        this.f = zArr;
+        this.b = i;
+    }
+
+    public kv0(KeyEvent.Callback callback, Object obj, int i, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.c = callback;
+        this.d = obj;
+        this.b = i;
+        this.e = obj2;
+        this.f = obj3;
+    }
+
+    public kv0(Object obj, int i, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
+        this.e = obj3;
+        this.f = obj4;
+    }
+
+    public kv0(LaunchActivity launchActivity, int i, bf bfVar, b36 b36Var, String str) {
+        this.a = (byte) 7;
+        this.c = launchActivity;
+        this.b = i;
+        this.e = bfVar;
+        this.f = b36Var;
+        this.d = str;
+    }
+
+    public kv0(LaunchActivity launchActivity, Object obj, Object obj2, int i, String str, byte b) {
+        this.a = b;
+        this.c = launchActivity;
+        this.e = obj;
+        this.f = obj2;
+        this.b = i;
+        this.d = str;
     }
 }

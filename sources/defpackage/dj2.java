@@ -1,11 +1,21 @@
 package defpackage;
-public final class dj2 {
-    public final long a;
-    public final oi9 b = new oi9(0, false);
-    public final oi9 c = new oi9(0, false);
-    public oi9 d;
 
-    public dj2(long j) {
-        this.a = j;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class dj2 extends e4 {
+    public static final Parcelable.Creator<dj2> CREATOR = new m41((byte) 8);
+    public final boolean a;
+
+    public dj2(boolean z) {
+        this.a = z;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = o8i.r(parcel, 20293);
+        o8i.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        o8i.s(parcel, r);
     }
 }

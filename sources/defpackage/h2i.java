@@ -1,19 +1,15 @@
 package defpackage;
-public final class h2i {
-    public static final zl6 k = new zl6("ApplicationAnalyticsSession", null);
-    public static long l = System.currentTimeMillis();
-    public final scg a;
-    public String b;
-    public String c;
-    public long d = l;
-    public int e = 1;
-    public String f;
-    public int g;
-    public String h;
-    public boolean i;
-    public int j;
+public abstract class h2i {
+    public static v56 a(fu4 fu4Var) {
+        ojh ojhVar = ojh.d;
+        ?? obj = new Object();
+        obj.a = fu4Var;
+        obj.b = ojhVar;
+        return obj;
+    }
 
-    public h2i(scg scgVar) {
-        this.a = scgVar;
+    public static vjb b(fu4 fu4Var) {
+        fu4Var.getClass();
+        return new vjb(fu4Var);
     }
 }

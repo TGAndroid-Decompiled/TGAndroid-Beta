@@ -1,302 +1,55 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.List;
-import org.telegram.ui.ActionBar.e;
-public final class yp0 extends d01 implements ax7 {
-    public final ArrayList R1;
-    public final List S1;
-    public final List T1;
-    public final List U1;
-    public final bxb V1;
-    public final ArrayList W1;
-    public final ArrayList X1;
-    public final ArrayList Y1;
-    public final ArrayList Z1;
-    public ko0 a2;
-    public int b2;
-    public int c2;
-    public int d2;
-    public boolean e2;
-    public int f2;
-    public long g2;
-    public int h2;
-    public int i2;
-    public long j2;
-    public final n8 k2;
-    public gj2 l2;
-    public int m2;
-    public yo0 n2;
-    public final ymc o2;
-    public String p2;
-    public boolean q2;
-    public boolean r2;
-    public final pp0 s2;
+import j$.util.Objects;
+public final class yp0 extends na {
+    public final String c;
+    public final glb d;
+    public upc e;
+    public boolean f;
+    public final int g;
 
-    public yp0(e eVar, long j, ymc ymcVar) {
-        super(eVar, false);
-        List asList;
-        List asList2;
-        this.R1 = new ArrayList();
-        if (mp0.j()) {
-            asList = Arrays.asList(1, 3, 5, 7, 10, 25, 50);
-        } else {
-            asList = Arrays.asList(1, 3, 5, 7, 10, 25, 50, 100);
-        }
-        this.S1 = asList;
-        if (mp0.j()) {
-            asList2 = Arrays.asList(1, 3, 5, 7, 10, 25, 50);
-        } else {
-            asList2 = Arrays.asList(1, 3, 5, 7, 10, 25, 50, 100);
-        }
-        this.T1 = asList2;
-        this.U1 = Arrays.asList(750, 10000, 50000);
-        this.W1 = new ArrayList();
-        this.X1 = new ArrayList();
-        this.Y1 = new ArrayList();
-        this.Z1 = new ArrayList();
-        int i = np0.w;
-        this.b2 = 2;
-        this.c2 = 0;
-        int i2 = x88.w;
-        this.d2 = 0;
-        this.f2 = 12;
-        Calendar calendar = Calendar.getInstance();
-        calendar.setTimeInMillis(new Date().getTime() + 259200000);
-        calendar.set(14, 0);
-        calendar.set(13, 0);
-        int i3 = calendar.get(12);
-        while (i3 % 5 != 0) {
-            i3++;
-        }
-        calendar.set(12, i3);
-        this.g2 = calendar.getTimeInMillis();
-        this.h2 = 2;
-        this.i2 = 2;
-        this.p2 = "";
-        this.r2 = true;
-        this.s2 = new pp0(this, (byte) 0);
-        this.o2 = ymcVar;
-        this.t1 = 0.15f;
-        this.w0 = false;
-        this.x0 = false;
-        this.U0 = false;
-        this.v0 = 0;
-        S0();
-        ((ViewGroup.MarginLayoutParams) this.n1.getLayoutParams()).leftMargin = 0;
-        ((ViewGroup.MarginLayoutParams) this.n1.getLayoutParams()).rightMargin = 0;
-        if (ymcVar instanceof anc) {
-            int i4 = np0.w;
-            this.b2 = 3;
-        }
-        re3 re3Var = new re3();
-        re3Var.n(350L);
-        re3Var.o(i63.h);
-        re3Var.C = false;
-        re3Var.m = false;
-        this.m1.setItemAnimator(re3Var);
-        ch9 ch9Var = this.m1;
-        int i5 = this.v0;
-        ch9Var.setPadding(i5, 0, i5, nm.M(68.0f));
-        this.m1.setOnScrollListener(new Object());
-        this.m1.setOnItemClickListener(new k0(this, eVar, (byte) 1));
-        bxb O0 = mk7.w1(this.a).O0(Long.valueOf(-j));
-        this.V1 = O0;
-        ko0 ko0Var = this.a2;
-        ArrayList arrayList = this.R1;
-        ch9 ch9Var2 = this.m1;
-        qp0 qp0Var = new qp0(this);
-        qp0 qp0Var2 = new qp0(this);
-        qp0 qp0Var3 = new qp0(this);
-        ko0Var.e = arrayList;
-        ko0Var.w = O0;
-        ko0Var.f = ch9Var2;
-        ko0Var.h = qp0Var;
-        ko0Var.n = qp0Var2;
-        ko0Var.s = qp0Var3;
-        b1(false, false);
-        n8 n8Var = new n8(getContext(), this.K0);
-        this.k2 = n8Var;
-        n8Var.setOnClickListener(new wp0(this, ymcVar, j, eVar));
-        a1(false);
-        this.b.addView(n8Var, euh.d(-1, 68.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
-        mp0.l(this.a, O0, new rp0(this, (byte) 0));
-        ex7.f(this.a).b(this, ex7.D3);
+    public yp0(glb glbVar, boolean z, int i) {
+        super(5, true);
+        this.d = glbVar;
+        this.f = z;
+        this.g = i;
     }
 
-    @Override
-    public final bh9 C0(ch9 ch9Var) {
-        ko0 ko0Var = new ko0(this.K0);
-        this.a2 = ko0Var;
-        return ko0Var;
-    }
-
-    @Override
-    public final CharSequence F0() {
-        int i = this.c2;
-        int i2 = np0.w;
-        if (i == 1) {
-            return fj6.M0(2131749369, null);
-        }
-        return fj6.a0("BoostingStartGiveaway", null, 2131753148, new Object[0]);
-    }
-
-    @Override
-    public final void I0(Canvas canvas, int i) {
-        this.m2 = i;
-    }
-
-    public final ArrayList U0(long j) {
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        etc X0 = X0(j);
-        if (X0 != null) {
-            for (int i = 0; i < X0.winners.size(); i++) {
-                ftc ftcVar = X0.winners.get(i);
-                if (!arrayList.contains(Integer.valueOf(ftcVar.users))) {
-                    arrayList.add(Integer.valueOf(ftcVar.users));
-                    arrayList2.add(Long.valueOf(ftcVar.per_user_stars));
+    public final boolean equals(Object obj) {
+        upc upcVar;
+        boolean z = this.f;
+        if (this != obj) {
+            if (obj != null && yp0.class == obj.getClass()) {
+                yp0 yp0Var = (yp0) obj;
+                glb glbVar = yp0Var.d;
+                boolean z2 = yp0Var.f;
+                upc upcVar2 = this.e;
+                if (upcVar2 != null && (upcVar = yp0Var.e) != null) {
+                    if (upcVar2.id == upcVar.id && z == z2) {
+                        return true;
+                    }
+                    return false;
                 }
-            }
-        }
-        return arrayList2;
-    }
-
-    public final int V0() {
-        int i = this.b2;
-        int i2 = np0.w;
-        if (i == 2) {
-            return ((Integer) this.S1.get(this.h2)).intValue();
-        }
-        List Y0 = Y0();
-        int i3 = this.i2;
-        if (i3 < 0 || i3 >= Y0.size()) {
-            this.i2 = 0;
-        }
-        if (this.i2 >= Y0.size()) {
-            return 0;
-        }
-        return ((Integer) Y0.get(this.i2)).intValue();
-    }
-
-    public final int W0() {
-        int V0;
-        int h;
-        int i = this.b2;
-        int i2 = np0.w;
-        if (i == 2) {
-            V0 = ((Integer) this.S1.get(this.h2)).intValue();
-            h = mp0.h();
-        } else {
-            etc X0 = X0(this.j2);
-            if (X0 != null) {
-                return X0.yearly_boosts;
-            }
-            V0 = V0();
-            h = mp0.h();
-        }
-        return h * V0;
-    }
-
-    public final etc X0(long j) {
-        ArrayList s = h7b.v(this.a, false).s();
-        if (s != null) {
-            for (int i = 0; i < s.size(); i++) {
-                etc etcVar = (etc) s.get(i);
-                if (etcVar != null && etcVar.stars == j) {
-                    return etcVar;
+                glb glbVar2 = this.d;
+                if (glbVar2 != null && glbVar != null) {
+                    if (glbVar2.id.hashCode() == glbVar.id.hashCode() && z == z2 && this.g == yp0Var.g) {
+                        return true;
+                    }
+                    return false;
                 }
+                return true;
             }
-            return null;
+            return false;
         }
-        return null;
+        return true;
     }
 
-    public final List Y0() {
-        int i = this.b2;
-        int i2 = np0.w;
-        if (i == 2) {
-            return this.S1;
-        }
-        ArrayList arrayList = new ArrayList();
-        etc X0 = X0(this.j2);
-        if (X0 != null) {
-            for (int i3 = 0; i3 < X0.winners.size(); i3++) {
-                ftc ftcVar = X0.winners.get(i3);
-                if (!arrayList.contains(Integer.valueOf(ftcVar.users))) {
-                    arrayList.add(Integer.valueOf(ftcVar.users));
-                }
-            }
-        }
-        return arrayList;
+    public final int hashCode() {
+        return Objects.hash(this.c, this.d, this.e, Boolean.valueOf(this.f), Integer.valueOf(this.g));
     }
 
-    public final boolean Z0() {
-        if (this.o2 != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void a1(boolean z) {
-        boolean z2;
-        boolean Z0 = Z0();
-        n8 n8Var = this.k2;
-        if (Z0) {
-            ymc ymcVar = this.o2;
-            if (ymcVar instanceof anc) {
-                n8Var.a(ymcVar.quantity, z);
-                return;
-            }
-            n8Var.a(mp0.h() * ymcVar.quantity, z);
-            return;
-        }
-        int i = this.c2;
-        int i2 = np0.w;
-        if (i == 0) {
-            n8Var.a(W0(), z);
-            return;
-        }
-        ArrayList arrayList = this.X1;
-        int h = mp0.h() * arrayList.size();
-        if (arrayList.size() > 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        n8Var.e = true;
-        w61 w61Var = n8Var.a;
-        w61Var.k();
-        w61Var.setShowZero(true);
-        w61Var.setEnabled(z2);
-        w61Var.c(h, z);
-        w61Var.i(fj6.M0(2131749369, null), z, true);
-        ane.h(yle.b5, n8Var.c, n8Var.b);
-    }
-
-    public final void b1(boolean r28, boolean r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yp0.b1(boolean, boolean):void");
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        ch9 ch9Var;
-        if (i == ex7.D3 && (ch9Var = this.m1) != null && ch9Var.K) {
-            b1(true, true);
-        }
-    }
-
-    @Override
-    public final void dismiss() {
-        yo0 yo0Var = this.n2;
-        if (yo0Var != null) {
-            yo0Var.run();
-        }
-        ex7.f(this.a).n(this, ex7.D3);
+    public yp0(int i, String str) {
+        super(i, false);
+        this.c = str;
     }
 }

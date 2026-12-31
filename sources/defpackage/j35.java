@@ -1,94 +1,159 @@
 package defpackage;
 
-import android.os.Bundle;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class j35 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+public final class j35 {
+    public static a45 H;
+    public static int I;
+    public boolean A;
+    public int B;
+    public int C;
+    public f35 a;
+    public boolean f;
+    public long g;
+    public long h;
+    public long i;
+    public int j;
+    public int k;
+    public int l;
+    public View m;
+    public yz1 p;
+    public wr q;
+    public long r;
+    public long s;
+    public long t;
+    public long u;
+    public long v;
+    public int w;
+    public final b35 b = new b35(this);
+    public final ArrayList c = new ArrayList();
+    public final v35 d = new v35(u35.c, new u35(true, 48.0f));
+    public final RectF e = new RectF();
+    public final ed9 n = new ed9(0, false);
+    public final ArrayList o = new ArrayList();
+    public final RectF x = new RectF();
+    public final Rect y = new Rect();
+    public final Rect z = new Rect();
+    public final t35 D = new t35();
+    public final t35 E = new t35();
+    public final t35 F = new t35();
+    public final ArrayList G = new ArrayList();
 
-    public j35(og5 og5Var, ze zeVar, TLObject tLObject, uae uaeVar, TLRPC.TL_error tL_error) {
-        this.a = (byte) 6;
-        this.c = og5Var;
-        this.e = zeVar;
-        this.d = tLObject;
-        this.f = uaeVar;
-        this.b = tL_error;
-    }
-
-    private final void a() {
-        mk7 mk7Var = (mk7) this.c;
-        kfd kfdVar = (kfd) this.d;
-        ArrayList arrayList = (ArrayList) this.e;
-        ArrayList arrayList2 = (ArrayList) this.f;
-        ui7 ui7Var = (ui7) this.b;
-        mk7Var.o4(kfdVar.users, true);
-        mk7Var.h4(kfdVar.chats, true);
-        int i = ((dc7) arrayList.get(arrayList.size() - 1)).k.date;
-        int i2 = 0;
-        int i3 = 0;
-        while (i2 < arrayList2.size()) {
-            dc7 dc7Var = (dc7) arrayList2.get(i2);
-            if (dc7Var.k.date < i) {
-                break;
-            }
-            while (i3 < arrayList.size() && ((dc7) arrayList.get(i3)).k.date > dc7Var.k.date) {
-                i3++;
-            }
-            arrayList.add(i3, dc7Var);
-            i2++;
-            i3++;
+    public static a45 f() {
+        boolean e = a3i.e(256);
+        boolean e2 = a3i.e(262144);
+        a45 a45Var = H;
+        if (a45Var != null && a45Var.a == e && a45Var.b == e2) {
+            return a45Var;
         }
-        ui7Var.run();
+        a45 a45Var2 = new a45(e, e2);
+        H = a45Var2;
+        I++;
+        return a45Var2;
     }
 
-    private final void b() {
-        mk7 mk7Var = (mk7) this.c;
-        hfd hfdVar = (hfd) this.d;
-        mk7Var.o4(hfdVar.users, false);
-        mk7Var.h4(hfdVar.chats, false);
-        mk7Var.getNotificationCenter().k(ex7.Q0, (sp6) this.e, (sp6) this.f, (sp6) this.b, Boolean.FALSE);
+    public final void a(ts3 ts3Var) {
+        this.o.add(ts3Var);
     }
 
-    private final void c() {
-        ((rbf) this.c).a((ArrayList) this.d, (ArrayList) this.e, (ArrayList) this.f, (ArrayList) this.b);
+    public final void b(rb9 rb9Var) {
+        if (rb9Var == null) {
+            return;
+        }
+        this.n.add(rb9Var);
+        rb9Var.H2.b.add(new gv3(this, (byte) 1));
+        rb9Var.j(new t52(this, (byte) 1));
+        rb9Var.l(new qo2(this, (byte) 18));
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j35.run():void");
+    public final void c(urf urfVar) {
+        if (urfVar != null) {
+            a35 a35Var = new a35(this);
+            ArrayList arrayList = urfVar.V;
+            if (!arrayList.contains(a35Var)) {
+                arrayList.add(a35Var);
+            }
+        }
     }
 
-    public j35(axa axaVar, TLObject tLObject, Bundle bundle, TLRPC.TL_error tL_error, TLMethod tLMethod, byte b) {
-        this.a = b;
-        this.c = axaVar;
-        this.d = tLObject;
-        this.e = bundle;
-        this.b = tL_error;
-        this.f = tLMethod;
+    public final g45 d(g35 g35Var) {
+        g45 g45Var = new g45();
+        this.G.add(new h35(g45Var, g35Var));
+        g45Var.a(g35Var.h());
+        return g45Var;
     }
 
-    public j35(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.f = obj4;
-        this.b = obj5;
+    public final t35 e() {
+        t35 t35Var = this.F;
+        t35 t35Var2 = this.E;
+        if (t35Var == t35Var2) {
+            t35Var.getClass();
+            return t35Var;
+        }
+        t35Var.b = 0;
+        int i = t35Var2.b;
+        for (int i2 = 0; i2 < i; i2++) {
+            RectF rectF = (RectF) t35Var2.a.get(i2);
+            t35Var.a(rectF.left, rectF.top, rectF.right, rectF.bottom);
+        }
+        return t35Var;
     }
 
-    public j35(Object obj, TLRPC.TL_error tL_error, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = tL_error;
-        this.d = obj2;
-        this.e = obj3;
-        this.f = obj4;
+    public final void g() {
+        this.i++;
+    }
+
+    public final void h(int i, int i2) {
+        if (i == 0 && i2 == 0) {
+            return;
+        }
+        this.g++;
+        this.k += i;
+        this.l += i2;
+    }
+
+    public final void i(View view) {
+        tqf a;
+        vqf vqfVar;
+        View view2 = this.m;
+        if (view2 != view) {
+            b35 b35Var = this.b;
+            if (view2 != null && (vqfVar = (vqf) view2.getTag(2131296699)) != null) {
+                ArrayList arrayList = vqfVar.a;
+                if (arrayList.remove(b35Var)) {
+                    tqf tqfVar = vqfVar.b;
+                    if (tqfVar != null) {
+                        ((ed9) tqfVar.a.b).remove(b35Var);
+                    }
+                    if (arrayList.isEmpty()) {
+                        vqfVar.b = null;
+                        view2.removeOnAttachStateChangeListener(vqfVar.c);
+                        view2.setTag(2131296699, null);
+                    }
+                }
+            }
+            if (view != null) {
+                if (view.isAttachedToWindow() && view == view.getRootView()) {
+                    qf6.j("Cannot add OnPostDrawListener to root view");
+                    return;
+                }
+                vqf vqfVar2 = (vqf) view.getTag(2131296699);
+                if (vqfVar2 == null) {
+                    vqfVar2 = new vqf();
+                    view.setTag(2131296699, vqfVar2);
+                    view.addOnAttachStateChangeListener(vqfVar2.c);
+                }
+                ArrayList arrayList2 = vqfVar2.a;
+                if (!arrayList2.contains(b35Var)) {
+                    arrayList2.add(b35Var);
+                    if (view.isAttachedToWindow() && (a = oei.a(view, vqfVar2)) != null) {
+                        ((ed9) a.a.b).add(b35Var);
+                    }
+                }
+            }
+            this.m = view;
+        }
     }
 }

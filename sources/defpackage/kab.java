@@ -1,6 +1,10 @@
 package defpackage;
-public interface kab {
-    boolean a(Exception exc);
 
-    boolean b(kc0 kc0Var);
+import java.util.ArrayList;
+public interface kab {
+    void m(ArrayList arrayList);
+
+    void p(long j, long j2, boolean z);
+
+    void q();
 }

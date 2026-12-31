@@ -1,67 +1,30 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-public final class pme extends fje {
-    public int H;
-    public float I;
-    public ValueAnimator J;
-    public Layout x;
-    public float y;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class pme extends TLMethod {
+    public ArrayList<Integer> id;
+    public h4c peer;
 
-    public final void d(String str, boolean z) {
-        ValueAnimator valueAnimator = this.J;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.J = null;
-        }
-        if (z && getHeight() > 0 && getTextView().getLayout() != null && !TextUtils.equals(str, getText())) {
-            this.x = getTextView().getLayout();
-            this.y = getTextView().getTotalPaddingTop() + getTextView().getTop();
-            this.H = getHeight();
-            this.I = 0.0f;
-            setText(str);
-            getTextView().setAlpha(0.0f);
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.J = ofFloat;
-            ofFloat.setDuration(420L);
-            this.J.setInterpolator(le7.O);
-            this.J.addUpdateListener(new jib(this, (byte) 6));
-            this.J.addListener(new eza(this, (byte) 14));
-            this.J.start();
-            return;
-        }
-        this.x = null;
-        this.H = -1;
-        this.I = 1.0f;
-        getTextView().setAlpha(1.0f);
-        setText(str);
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        Layout layout = this.x;
-        if (layout != null && this.I < 1.0f) {
-            TextPaint paint = layout.getPaint();
-            int alpha = paint.getAlpha();
-            paint.setAlpha((int) ((1.0f - this.I) * alpha));
-            canvas.save();
-            canvas.translate(getTextView().getTotalPaddingLeft() + getTextView().getLeft(), this.y);
-            this.x.draw(canvas);
-            canvas.restore();
-            paint.setAlpha(alpha);
-        }
+    public final String getName() {
+        return "stories.incrementStoryViews";
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        if (this.H >= 0) {
-            setMeasuredDimension(getMeasuredWidth(), Math.round(nm.Y1(this.I, this.H, getMeasuredHeight())));
-        }
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1308456197);
+        this.peer.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.id);
     }
 }

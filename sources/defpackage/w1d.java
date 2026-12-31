@@ -1,29 +1,33 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class w1d extends rvc {
-    public int pts;
-    public int pts_count;
-    public d5d webpage;
+import org.telegram.tgnet.TLEnum;
+import org.telegram.tgnet.TLObject;
+public enum w1d implements TLEnum {
+    topPeerCategoryBotsApp(-39945236),
+    topPeerCategoryBotsGuestChat(1814361053),
+    topPeerCategoryBotsInline(344356834),
+    topPeerCategoryBotsPM(-1419371685),
+    topPeerCategoryChannels(371037736),
+    topPeerCategoryCorrespondents(104314861),
+    topPeerCategoryForwardChats(-68239120),
+    topPeerCategoryForwardUsers(-1472172887),
+    topPeerCategoryGroups(-1122524854),
+    topPeerCategoryPhoneCalls(511092620);
+    
+    private final int constructor;
 
-    @Override
-    public final String getName() {
-        return "updateWebPage";
+    w1d(int i) {
+        this.constructor = i;
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.webpage = d5d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.pts = inputSerializedData.readInt32(z);
-        this.pts_count = inputSerializedData.readInt32(z);
+    public final boolean is(TLObject tLObject) {
+        return loa.d(this, tLObject);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2139689491);
-        this.webpage.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.pts);
-        outputSerializedData.writeInt32(this.pts_count);
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

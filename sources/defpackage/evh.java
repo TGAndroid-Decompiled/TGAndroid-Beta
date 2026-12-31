@@ -1,35 +1,29 @@
 package defpackage;
-public final class evh extends a8h {
-    private static final evh zzb;
-    private int zzd;
-    private int zzf;
-    private y8h zze = kgh.e;
-    private String zzg = "";
 
-    static {
-        evh evhVar = new evh();
-        zzb = evhVar;
-        a8h.k(evh.class, evhVar);
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class evh extends e4 {
+    public static final Parcelable.Creator<evh> CREATOR = new avh((byte) 13);
+    public final String a;
+    public final String b;
+    public final String c;
+
+    public evh(String str, String str2, String str3) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+    }
+
+    public final String toString() {
+        return c50.k(loa.o("DocumentId[packageName=", this.a, ", corpusName=", this.b, ", uri="), this.c, "]");
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new c6h(zzb);
-                }
-                return new evh();
-            }
-            return new qgh(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001a\u0002င\u0000\u0003ဈ\u0001", new Object[]{"zzd", "zze", "zzf", "zzg"});
-        }
-        return (byte) 1;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.l(parcel, 1, this.a);
+        o8i.l(parcel, 2, this.b);
+        o8i.l(parcel, 3, this.c);
+        o8i.s(parcel, r);
     }
 }

@@ -1,35 +1,27 @@
 package defpackage;
 
-import android.view.View;
-public final class vu implements Runnable {
-    public final byte a = 0;
-    public final kx b;
-    public final View c;
+import android.content.DialogInterface;
+import org.telegram.ui.l;
+public final class vu implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final l b;
 
-    public vu(kx kxVar, View view) {
-        this.b = kxVar;
-        this.c = view;
+    public vu(l lVar, byte b) {
+        this.a = b;
+        this.b = lVar;
     }
 
     @Override
-    public final void run() {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        View view = this.c;
-        kx kxVar = this.b;
+        l lVar = this.b;
         switch (b) {
             case 0:
-                view.post(new vu(kxVar, view));
+                lVar.o0 = null;
                 return;
             default:
-                kxVar.M.clear();
-                kxVar.O.set(null);
-                view.invalidate();
+                lVar.c.e(true);
                 return;
         }
-    }
-
-    public vu(View view, kx kxVar) {
-        this.c = view;
-        this.b = kxVar;
     }
 }

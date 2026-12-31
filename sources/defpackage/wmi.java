@@ -1,29 +1,41 @@
 package defpackage;
-public final class wmi {
-    public static final wmi e = new wmi(new int[0], new Object[0], false);
-    public final int[] a;
-    public final Object[] b;
-    public int c = -1;
-    public boolean d;
+public final class wmi extends asi {
+    private static final wmi zzb;
+    private int zzd;
+    private isi zze;
+    private isi zzf;
+    private lni zzg;
 
-    public wmi(int[] iArr, Object[] objArr, boolean z) {
-        this.a = iArr;
-        this.b = objArr;
-        this.d = z;
+    static {
+        wmi wmiVar = new wmi();
+        zzb = wmiVar;
+        asi.e(wmi.class, wmiVar);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || !(obj instanceof wmi)) {
-            return false;
-        }
-        wmi wmiVar = (wmi) obj;
-        return true;
+    public wmi() {
+        wti wtiVar = wti.d;
+        this.zze = wtiVar;
+        this.zzf = wtiVar;
     }
 
-    public final int hashCode() {
-        return 506991;
+    @Override
+    public final Object h(int i, asi asiVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new zri(zzb);
+                }
+                return new wmi();
+            }
+            return new xti(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0002\u0000\u0001\u001b\u0002\u001b\u0003ဉ\u0000", new Object[]{"zzd", "zze", uni.class, "zzf", kji.class, "zzg"});
+        }
+        return (byte) 1;
     }
 }

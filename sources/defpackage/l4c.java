@@ -1,23 +1,11 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public final class l4c extends i4c {
-    public String custom_prompt;
-
-    @Override
-    public final String getName() {
-        return "inputAiComposeToneSingleUse";
-    }
-
+public final class l4c extends k4c {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.custom_prompt = inputSerializedData.readString(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(235681199);
-        outputSerializedData.writeString(this.custom_prompt);
+        this.peer = h4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.msg_id = inputSerializedData.readInt32(z);
+        this.channel_id = inputSerializedData.readInt32(z);
     }
 }

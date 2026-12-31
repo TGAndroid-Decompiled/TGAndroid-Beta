@@ -1,31 +1,27 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class s9e extends TLMethod {
-    private int flags;
-    public w9c stargift;
-    public boolean unsave;
+    public ArrayList<Long> document_id = new ArrayList<>();
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+        return Vector.TLDeserialize(inputSerializedData, i, z, new une((byte) 9));
     }
 
     @Override
     public final String getName() {
-        return "payments.saveStarGift";
+        return "messages.getCustomEmojiDocuments";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(707422588);
-        int flag = TLObject.setFlag(this.flags, 1, this.unsave);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.stargift.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-643100844);
+        Vector.serializeLong(outputSerializedData, this.document_id);
     }
 }

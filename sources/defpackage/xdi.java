@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class xdi {
+public interface xdi {
+    void a(mqg mqgVar);
 }

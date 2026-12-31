@@ -1,42 +1,22 @@
 package defpackage;
-public final class u6h {
-    public final byte a;
 
-    public static int a(long j, byte[] bArr, int i, int i2) {
-        int i3;
-        if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 == 2) {
-                    byte a = s5h.a(j, bArr);
-                    byte a2 = s5h.a(j + 1, bArr);
-                    u6h u6hVar = j6h.a;
-                    if (i > -12 || a > -65 || a2 > -65) {
-                        return -1;
-                    }
-                    i ^= a << 8;
-                    i3 = a2 << 16;
-                } else {
-                    wa5.i();
-                    return 0;
-                }
-            } else {
-                byte a3 = s5h.a(j, bArr);
-                u6h u6hVar2 = j6h.a;
-                if (i > -12 || a3 > -65) {
-                    return -1;
-                }
-                i3 = a3 << 8;
-            }
-            return i ^ i3;
+import java.util.concurrent.CancellationException;
+public final class u6h {
+    public static final u6h b;
+    public static final u6h c;
+    public final CancellationException a;
+
+    static {
+        if (gii.d) {
+            c = null;
+            b = null;
+            return;
         }
-        u6h u6hVar3 = j6h.a;
-        if (i > -12) {
-            return -1;
-        }
-        return i;
+        c = new u6h(null);
+        b = new u6h(null);
     }
 
-    public final boolean b(byte[] r22, int r23, int r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u6h.b(byte[], int, int):boolean");
+    public u6h(CancellationException cancellationException) {
+        this.a = cancellationException;
     }
 }

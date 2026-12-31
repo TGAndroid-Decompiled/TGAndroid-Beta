@@ -1,28 +1,28 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public class j3d extends h3d {
-    int flags;
+import org.telegram.tgnet.Vector;
+public final class j3d extends a2d {
+    public c2c call;
+    public ArrayList<Integer> messages;
 
     @Override
     public final String getName() {
-        return "userStatusLastMonth";
+        return "updateDeleteGroupCallMessages";
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.by_me = TLObject.hasFlag(readInt32, 1);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.call = c2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.messages = Vector.deserializeInt(inputSerializedData, z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1703516023);
-        int flag = TLObject.setFlag(this.flags, 1, this.by_me);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(1048963372);
+        this.call.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.messages);
     }
 }

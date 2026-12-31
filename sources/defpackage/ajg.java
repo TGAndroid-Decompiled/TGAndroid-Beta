@@ -1,41 +1,33 @@
 package defpackage;
 
-import java.util.Set;
-public abstract class ajg extends afg implements Set {
-    public transient nig f;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public final class ajg implements IInterface {
+    public final IBinder a;
 
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
+    public ajg(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    public final void a(b1h b1hVar, jy4 jy4Var) {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("com.google.android.gms.common.internal.IGmsServiceBroker");
+            obtain.writeStrongBinder(b1hVar);
+            obtain.writeInt(1);
+            kdi.a(jy4Var, obtain, 0);
+            this.a.transact(46, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
         }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    if (containsAll(set)) {
-                        return true;
-                    }
-                    return false;
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
     }
 
     @Override
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        for (Object obj : this) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i2 += i;
-        }
-        return i2;
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

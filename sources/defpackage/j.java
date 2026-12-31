@@ -21,7 +21,7 @@ public final class j implements View.OnClickListener {
                 return;
             case 1:
                 editTextBoldCursor.requestFocus();
-                nm.J3(editTextBoldCursor);
+                pm.J3(editTextBoldCursor);
                 return;
             case 2:
                 editTextBoldCursor.setText("");

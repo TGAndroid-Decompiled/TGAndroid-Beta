@@ -1,69 +1,62 @@
 package defpackage;
 
 import java.util.Iterator;
-public final class kw9 implements Iterator {
-    public byte a;
-    public Object b;
-    public int c;
-    public int d;
-    public final lw9 e;
+public final class kw9 extends lw9 implements Iterator {
+    public jw9 a;
+    public boolean b = true;
+    public final mw9 c;
 
-    public kw9(lw9 lw9Var) {
-        this.e = lw9Var;
-        this.c = lw9Var.d;
-        this.d = lw9Var.c;
+    public kw9(mw9 mw9Var) {
+        this.c = mw9Var;
     }
 
-    public final boolean a() {
-        this.a = (byte) 3;
-        int i = this.c;
-        if (i == 0) {
-            this.a = (byte) 2;
-            return false;
+    @Override
+    public final void a(jw9 jw9Var) {
+        boolean z;
+        jw9 jw9Var2 = this.a;
+        if (jw9Var == jw9Var2) {
+            jw9 jw9Var3 = jw9Var2.d;
+            this.a = jw9Var3;
+            if (jw9Var3 == null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.b = z;
         }
-        lw9 lw9Var = this.e;
-        Object[] objArr = lw9Var.a;
-        int i2 = this.d;
-        this.b = objArr[i2];
-        this.a = (byte) 1;
-        this.d = (i2 + 1) % lw9Var.b;
-        this.c = i - 1;
-        return true;
     }
 
     @Override
     public final boolean hasNext() {
-        byte b = this.a;
-        if (b != 0) {
-            if (b == 1) {
+        if (this.b) {
+            if (this.c.a != null) {
                 return true;
             }
-            if (b == 2) {
-                return false;
-            }
-            ej6.j("hasNext called when the iterator is in the FAILED state.");
             return false;
         }
-        return a();
+        jw9 jw9Var = this.a;
+        if (jw9Var != null && jw9Var.c != null) {
+            return true;
+        }
+        return false;
     }
 
     @Override
     public final Object next() {
-        byte b = this.a;
-        if (b == 1) {
-            this.a = (byte) 0;
-            return this.b;
-        } else if (b != 2 && a()) {
-            this.a = (byte) 0;
-            return this.b;
-        } else {
-            wa5.o();
-            return null;
+        jw9 jw9Var;
+        if (this.b) {
+            this.b = false;
+            jw9 jw9Var2 = this.c.a;
+            this.a = jw9Var2;
+            return jw9Var2;
         }
-    }
-
-    @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+        jw9 jw9Var3 = this.a;
+        if (jw9Var3 != null) {
+            jw9Var = jw9Var3.c;
+        } else {
+            jw9Var = null;
+        }
+        this.a = jw9Var;
+        return jw9Var;
     }
 }

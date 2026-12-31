@@ -4,11 +4,11 @@ import org.telegram.tgnet.OutputSerializedData;
 public final class kid extends iid {
     @Override
     public final String getName() {
-        return "payments.starGiftCollectionsNotModified";
+        return "contacts.sponsoredPeersEmpty";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1598402793);
+        outputSerializedData.writeInt32(-365775695);
     }
 }

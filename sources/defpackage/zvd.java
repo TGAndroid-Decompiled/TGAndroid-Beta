@@ -2,30 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class zvd extends TLMethod {
-    private int flags;
-    public boolean revoke;
-    public boolean temporary;
-
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return u2c.TLdeserialize(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "contacts.exportNoPaidMessagesToken";
+        return "account.declinePasswordReset";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2084206930);
-        int flag = TLObject.setFlag(this.flags, 1, this.revoke);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.temporary);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt32(1284770294);
     }
 }

@@ -1,26 +1,49 @@
 package defpackage;
-public final class qch extends s9h {
-    public final transient Object[] r;
-    public final transient boolean s;
-    public final transient int w;
 
-    public qch(int i, int i2, Object[] objArr) {
-        super((byte) 5);
-        this.r = objArr;
-        this.s = i;
-        this.w = i2;
+import j$.util.DesugarCollections;
+import java.util.AbstractList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+public final class qch extends AbstractList implements c0h, RandomAccess {
+    public final szg a;
+
+    public qch(szg szgVar) {
+        this.a = szgVar;
+    }
+
+    @Override
+    public final List d() {
+        return DesugarCollections.unmodifiableList(this.a.b);
     }
 
     @Override
     public final Object get(int i) {
-        f9i.a(i, this.w);
-        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
-        obj.getClass();
-        return obj;
+        return (String) this.a.get(i);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        vpg vpgVar = new vpg((byte) 2);
+        vpgVar.b = this.a.iterator();
+        return vpgVar;
+    }
+
+    @Override
+    public final ListIterator listIterator(int i) {
+        rch rchVar = new rch((byte) 0);
+        rchVar.b = this.a.listIterator(i);
+        return rchVar;
     }
 
     @Override
     public final int size() {
-        return this.w;
+        return this.a.size();
+    }
+
+    @Override
+    public final c0h j() {
+        return this;
     }
 }

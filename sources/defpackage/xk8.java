@@ -1,33 +1,58 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import org.telegram.ui.PhotoViewer;
-public final class xk8 implements v65, jn0 {
-    public final xn0 a;
-    public final PhotoViewer b;
+import java.util.Locale;
+public final class xk8 {
+    public static final xk8 d = new xk8(1.0f);
+    public static final String e;
+    public static final String f;
+    public final float a;
+    public final float b;
+    public final int c;
 
-    public xk8(PhotoViewer photoViewer) {
-        this.b = photoViewer;
-        this.a = new xn0(photoViewer.f0, photoViewer.i0, 0, false);
+    static {
+        String str = pjf.a;
+        e = "0";
+        f = "1";
     }
 
-    @Override
-    public final in0 b() {
-        in0 in0Var = new in0(this, this, this);
-        this.b.d0.add(in0Var);
-        return in0Var;
+    public xk8(float f2, float f3) {
+        boolean z;
+        if (f2 > 0.0f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        a7i.f(z);
+        a7i.f(f3 > 0.0f);
+        this.a = f2;
+        this.b = f3;
+        this.c = Math.round(f2 * 1000.0f);
     }
 
-    @Override
-    public final void n(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(f, f2, f3, f4);
-        this.b.P(canvas, this.a, -14277082, 855638016, false, true, true);
-        canvas.drawColor(637534208);
-        canvas.restore();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && xk8.class == obj.getClass()) {
+            xk8 xk8Var = (xk8) obj;
+            if (this.a == xk8Var.a && this.b == xk8Var.b) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override
-    public final void c(in0 in0Var) {
+    public final int hashCode() {
+        return Float.floatToRawIntBits(this.b) + ((Float.floatToRawIntBits(this.a) + 527) * 31);
+    }
+
+    public final String toString() {
+        Object[] objArr = {Float.valueOf(this.a), Float.valueOf(this.b)};
+        String str = pjf.a;
+        return String.format(Locale.US, "PlaybackParameters(speed=%.2f, pitch=%.2f)", objArr);
+    }
+
+    public xk8(float f2) {
+        this(f2, 1.0f);
     }
 }

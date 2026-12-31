@@ -1,43 +1,17 @@
 package defpackage;
+public final class va implements yjf {
+    public final byte a;
+    public final boolean b;
+    public final Object c;
 
-import android.view.View;
-import java.io.Serializable;
-public final class va implements re, sbf {
-    public final gb a;
-
-    public va(gb gbVar) {
-        this.a = gbVar;
+    public va(Object obj, boolean z, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = z;
     }
 
     @Override
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        gu guVar;
-        v6f v6fVar = (v6f) obj;
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        boolean J = v6fVar.J(ya.class);
-        gb gbVar = this.a;
-        if (J) {
-            String charSequence = v6fVar.m.toString();
-            xi7 xi7Var = gbVar.P;
-            if (xi7Var != null) {
-                xi7Var.a(charSequence);
-            }
-        } else if (v6fVar.J(cb.class) && (guVar = gbVar.R) != null) {
-            try {
-                guVar.a(gb.a((dc7) v6fVar.I));
-            } catch (Exception e) {
-                ug4.g(e, true);
-            }
-        }
-    }
-
-    @Override
-    public final void u(ze zeVar, int i) {
-        gb gbVar = this.a;
-        gbVar.getContext().getSharedPreferences("webhistory", 0).edit().remove("queries_json").apply();
-        gbVar.x.j3.O(true);
+    public final void a(java.lang.Object r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.va.a(java.lang.Object):void");
     }
 }

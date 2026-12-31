@@ -1,62 +1,49 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class uxc extends rvc {
-    public long chat_instance;
-    public byte[] data;
-    private int flags;
-    public k2c message;
-    public int msg_id;
-    public ukc peer;
-    public long query_id;
-    public long user_id;
-
-    @Override
-    public final String getName() {
-        return "updateEphemeralBotCallbackQuery";
-    }
-
+import org.telegram.tgnet.TLRPC;
+public final class uxc extends mxc {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.query_id = inputSerializedData.readInt64(z);
-        this.user_id = inputSerializedData.readInt64(z);
+        int readInt32 = inputSerializedData.readInt32(z) & (-32257);
+        this.flags = readInt32;
+        this.limited = TLObject.hasFlag(readInt32, 1);
+        this.sold_out = TLObject.hasFlag(this.flags, 2);
+        this.birthday = TLObject.hasFlag(this.flags, 4);
+        this.require_premium = TLObject.hasFlag(this.flags, 128);
+        this.limited_per_user = TLObject.hasFlag(this.flags, 256);
+        this.id = inputSerializedData.readInt64(z);
+        this.sticker = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.stars = inputSerializedData.readInt64(z);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.availability_remains = inputSerializedData.readInt32(z);
+            this.availability_total = inputSerializedData.readInt32(z);
         }
-        this.msg_id = inputSerializedData.readInt32(z);
-        this.data = inputSerializedData.readByteArray(z);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.availability_resale = inputSerializedData.readInt64(z);
+        }
+        this.convert_stars = inputSerializedData.readInt64(z);
         if (TLObject.hasFlag(this.flags, 2)) {
-            this.chat_instance = inputSerializedData.readInt64(z);
+            this.first_sale_date = inputSerializedData.readInt32(z);
+            this.last_sale_date = inputSerializedData.readInt32(z);
         }
-        this.message = k2c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(2081454550);
-        int i = this.flags;
-        if (this.peer != null) {
-            z = true;
-        } else {
-            z = false;
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.upgrade_stars = inputSerializedData.readInt64(z);
         }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.query_id);
-        outputSerializedData.writeInt64(this.user_id);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.resell_min_stars = inputSerializedData.readInt64(z);
         }
-        outputSerializedData.writeInt32(this.msg_id);
-        outputSerializedData.writeByteArray(this.data);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt64(this.chat_instance);
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.title = inputSerializedData.readString(z);
         }
-        this.message.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.released_by = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.per_user_total = inputSerializedData.readInt32(z);
+            this.per_user_remains = inputSerializedData.readInt32(z);
+        }
+        roe.a(this);
     }
 }

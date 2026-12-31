@@ -1,27 +1,18 @@
 package defpackage;
 
 import android.content.Context;
-public final class dq7 extends tca {
-    public final byte n;
+public final class dq7 implements zjf {
+    public final rq7 a;
+    public final boolean b;
 
-    public dq7(Context context, ule uleVar, byte b) {
-        super(context, uleVar);
-        this.n = b;
+    public dq7(rq7 rq7Var, boolean z) {
+        this.a = rq7Var;
+        this.b = z;
     }
 
     @Override
-    public final int getHeaderHeight() {
-        switch (this.n) {
-            case 0:
-                if (getResources().getConfiguration().orientation == 2) {
-                    return nm.M(48.0f);
-                }
-                return nm.M(54.0f);
-            default:
-                if (getResources().getConfiguration().orientation == 2) {
-                    return nm.M(48.0f);
-                }
-                return nm.M(54.0f);
-        }
+    public final Object a(Object obj) {
+        boolean z = this.b;
+        return this.a.p1((Context) obj, z);
     }
 }

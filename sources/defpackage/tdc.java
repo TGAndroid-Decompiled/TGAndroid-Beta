@@ -2,36 +2,21 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stories;
-public class tdc extends mdc {
-    public TL_stories.TL_geoPointAddress address;
-    public int flags;
-    public k3c geo;
-
+import org.telegram.tgnet.TLRPC;
+public final class tdc extends gac {
     @Override
     public final String getName() {
-        return "mediaAreaGeoPoint";
+        return "messageActionSuggestProfilePhoto";
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.coordinates = ndc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.geo = k3c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.address = TL_stories.TL_geoPointAddress.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-891992787);
-        outputSerializedData.writeInt32(this.flags);
-        this.coordinates.serializeToStream(outputSerializedData);
-        this.geo.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.address.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(1474192222);
+        this.photo.serializeToStream(outputSerializedData);
     }
 }

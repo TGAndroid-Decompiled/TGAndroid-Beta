@@ -1,169 +1,64 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.ProviderInfo;
-import android.os.Build;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.util.Log;
-import java.lang.reflect.Field;
-import java.lang.reflect.InvocationTargetException;
-public final class lw3 {
-    public static Boolean d = null;
-    public static String e = null;
-    public static boolean f = false;
-    public static int g = -1;
-    public static Boolean h;
-    public static gdi l;
-    public static ffi m;
-    public final Context a;
-    public static final ThreadLocal i = new ThreadLocal();
-    public static final oc4 j = new oc4((byte) 4);
-    public static final jif k = new Object();
-    public static final w2g b = new Object();
-    public static final k9g c = new k9g((byte) 4);
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class lw3 extends FrameLayout {
+    public final EditTextBoldCursor a;
 
     public lw3(Context context) {
-        this.a = context;
-    }
-
-    public static int a(Context context, String str) {
-        try {
-            ClassLoader classLoader = context.getApplicationContext().getClassLoader();
-            StringBuilder sb = new StringBuilder(str.length() + 61);
-            sb.append("com.google.android.gms.dynamite.descriptors.");
-            sb.append(str);
-            sb.append(".ModuleDescriptor");
-            Class<?> loadClass = classLoader.loadClass(sb.toString());
-            Field declaredField = loadClass.getDeclaredField("MODULE_ID");
-            Field declaredField2 = loadClass.getDeclaredField("MODULE_VERSION");
-            if (!kxh.a(declaredField.get(null), str)) {
-                String valueOf = String.valueOf(declaredField.get(null));
-                StringBuilder sb2 = new StringBuilder(valueOf.length() + 50 + str.length() + 1);
-                sb2.append("Module descriptor id '");
-                sb2.append(valueOf);
-                sb2.append("' didn't match expected id '");
-                sb2.append(str);
-                sb2.append("'");
-                Log.e("DynamiteModule", sb2.toString());
-                return 0;
-            }
-            return declaredField2.getInt(null);
-        } catch (ClassNotFoundException unused) {
-            StringBuilder sb3 = new StringBuilder(str.length() + 45);
-            sb3.append("Local module descriptor class for ");
-            sb3.append(str);
-            sb3.append(" not found.");
-            Log.w("DynamiteModule", sb3.toString());
-            return 0;
-        } catch (Exception e2) {
-            Log.e("DynamiteModule", "Failed to load module descriptor class: ".concat(String.valueOf(e2.getMessage())));
-            return 0;
+        super(context);
+        int i;
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        this.a = editTextBoldCursor;
+        bwe.X(editTextBoldCursor, ave.A6, null);
+        bwe.D(editTextBoldCursor, ave.B6, null);
+        editTextBoldCursor.setTextSize(1, 16.0f);
+        editTextBoldCursor.setLines(1);
+        editTextBoldCursor.setMaxLines(1);
+        editTextBoldCursor.setSingleLine(true);
+        editTextBoldCursor.setEllipsize(TextUtils.TruncateAt.END);
+        if (rf6.a0) {
+            i = 5;
+        } else {
+            i = 3;
         }
+        editTextBoldCursor.setGravity(i | 16);
+        editTextBoldCursor.setBackgroundDrawable(null);
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        editTextBoldCursor.setInputType(editTextBoldCursor.getInputType() | 16384);
+        addView(editTextBoldCursor, g2i.d(-1, -1.0f, (rf6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
     }
 
-    public static defpackage.lw3 c(android.content.Context r29, defpackage.kw3 r30, java.lang.String r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lw3.c(android.content.Context, kw3, java.lang.String):lw3");
+    public final void a(String str) {
+        EditTextBoldCursor editTextBoldCursor = this.a;
+        editTextBoldCursor.setText("");
+        editTextBoldCursor.setHint(str);
+        setWillNotDraw(true);
     }
 
-    public static int d(android.content.Context r13, java.lang.String r14, boolean r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lw3.d(android.content.Context, java.lang.String, boolean):int");
+    public String getText() {
+        return this.a.getText().toString();
     }
 
-    public static boolean e(Context context) {
-        int i2;
-        ApplicationInfo applicationInfo;
-        Boolean bool = Boolean.TRUE;
-        if (bool.equals(null) || bool.equals(h)) {
-            return true;
-        }
-        boolean z = false;
-        if (h == null) {
-            PackageManager packageManager = context.getPackageManager();
-            if (Build.VERSION.SDK_INT >= 29) {
-                i2 = 268435456;
-            } else {
-                i2 = 0;
-            }
-            ProviderInfo resolveContentProvider = packageManager.resolveContentProvider("com.google.android.gms.chimera", i2);
-            if (w75.b.c(context, 10000000) == 0 && resolveContentProvider != null && "com.google.android.gms".equals(resolveContentProvider.packageName)) {
-                z = true;
-            }
-            h = Boolean.valueOf(z);
-            if (z && (applicationInfo = resolveContentProvider.applicationInfo) != null && (applicationInfo.flags & 129) == 0) {
-                Log.i("DynamiteModule", "Non-system-image GmsCore APK, forcing V1");
-                f = true;
-            }
-        }
-        if (!z) {
-            Log.e("DynamiteModule", "Invalid GmsCore APK, remote loading disabled.");
-        }
-        return z;
+    public EditTextBoldCursor getTextView() {
+        return this.a;
     }
 
-    public static int f(android.content.Context r14, java.lang.String r15, boolean r16, boolean r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lw3.f(android.content.Context, java.lang.String, boolean, boolean):int");
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), pm.M(50.0f));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - pm.M(42.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
     }
 
-    public static void g(ClassLoader classLoader) {
-        try {
-            ffi ffiVar = null;
-            IBinder iBinder = (IBinder) classLoader.loadClass("com.google.android.gms.dynamiteloader.DynamiteLoaderV2").getConstructor(null).newInstance(null);
-            if (iBinder != null) {
-                IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.dynamite.IDynamiteLoaderV2");
-                if (queryLocalInterface instanceof ffi) {
-                    ffiVar = (ffi) queryLocalInterface;
-                } else {
-                    ffiVar = new i5g(iBinder, "com.google.android.gms.dynamite.IDynamiteLoaderV2", (byte) 4);
-                }
-            }
-            m = ffiVar;
-        } catch (ClassNotFoundException | IllegalAccessException | InstantiationException | NoSuchMethodException | InvocationTargetException e2) {
-            throw new Exception("Failed to instantiate dynamite loader", e2);
-        }
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
     }
 
-    public static gdi h(Context context) {
-        gdi gdiVar;
-        synchronized (lw3.class) {
-            gdi gdiVar2 = l;
-            if (gdiVar2 != null) {
-                return gdiVar2;
-            }
-            try {
-                IBinder iBinder = (IBinder) context.createPackageContext("com.google.android.gms", 3).getClassLoader().loadClass("com.google.android.gms.chimera.container.DynamiteLoaderImpl").newInstance();
-                if (iBinder == null) {
-                    gdiVar = 0;
-                } else {
-                    IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.dynamite.IDynamiteLoader");
-                    if (queryLocalInterface instanceof gdi) {
-                        gdiVar = (gdi) queryLocalInterface;
-                    } else {
-                        gdiVar = new i5g(iBinder, "com.google.android.gms.dynamite.IDynamiteLoader", (byte) 4);
-                    }
-                }
-                if (gdiVar != 0) {
-                    l = gdiVar;
-                    return gdiVar;
-                }
-            } catch (Exception e2) {
-                String message = e2.getMessage();
-                StringBuilder sb = new StringBuilder(String.valueOf(message).length() + 45);
-                sb.append("Failed to load IDynamiteLoader from GmsCore: ");
-                sb.append(message);
-                Log.e("DynamiteModule", sb.toString());
-            }
-            return null;
-        }
-    }
-
-    public final IBinder b(String str) {
-        try {
-            return (IBinder) this.a.getClassLoader().loadClass(str).newInstance();
-        } catch (ClassNotFoundException | IllegalAccessException | InstantiationException e2) {
-            throw new Exception("Failed to instantiate module class: ".concat(str), e2);
-        }
+    @Override
+    public final void onDraw(Canvas canvas) {
     }
 }

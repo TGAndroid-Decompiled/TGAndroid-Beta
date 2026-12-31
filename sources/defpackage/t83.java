@@ -1,20 +1,26 @@
 package defpackage;
-public enum t83 implements e08 {
-    COLLECTION_UNKNOWN(0),
-    COLLECTION_SDK_NOT_INSTALLED(1),
-    COLLECTION_ENABLED(2),
-    COLLECTION_DISABLED(3),
-    COLLECTION_DISABLED_REMOTE(4),
-    COLLECTION_SAMPLED(5);
-    
-    public final byte a;
+public final class t83 extends ajb implements hu4 {
+    public Throwable a;
+    public byte b;
+    public final a93 c;
 
-    t83(int i) {
-        this.a = i;
+    public t83(a93 a93Var, hx2 hx2Var) {
+        super(1, hx2Var);
+        this.c = a93Var;
     }
 
     @Override
-    public final int a() {
-        return this.a;
+    public final hx2 create(hx2 hx2Var) {
+        return new t83(this.c, hx2Var);
+    }
+
+    @Override
+    public final Object invoke(Object obj) {
+        return ((t83) create((hx2) obj)).invokeSuspend(fgf.a);
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t83.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

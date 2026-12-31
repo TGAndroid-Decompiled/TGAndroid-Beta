@@ -1,79 +1,35 @@
 package defpackage;
 
-import android.content.Context;
+import android.app.Activity;
+import android.graphics.Rect;
 import android.view.View;
-import android.widget.LinearLayout;
-public final class sc8 extends LinearLayout {
-    public boolean a;
-    public final int b;
-    public final int[] c;
-    public final int[] d;
+import androidx.core.widget.NestedScrollView;
+import org.telegram.ui.ActionBar.a;
+public final class sc8 extends NestedScrollView {
+    public View c0;
+    public final vc8 d0;
 
-    public sc8(Context context, int i, int[] iArr, int[] iArr2) {
-        super(context);
-        this.b = i;
-        this.c = iArr;
-        this.d = iArr2;
+    public sc8(vc8 vc8Var, Activity activity) {
+        super(activity);
+        this.d0 = vc8Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        View childAt;
-        int size = View.MeasureSpec.getSize(i);
-        this.a = true;
-        int M = nm.M(9.0f);
-        int i3 = this.b;
-        int i4 = i3 - 1;
-        int i5 = M * i4;
-        int[] iArr = this.c;
-        int i6 = (iArr[0] * i3) + i5;
-        float f = 1.0f;
-        if (i6 <= size) {
-            setWeightSum(1.0f);
-            int childCount = getChildCount();
-            for (int i7 = 0; i7 < childCount; i7++) {
-                getChildAt(i7).getLayoutParams().width = 0;
-                ((LinearLayout.LayoutParams) getChildAt(i7).getLayoutParams()).weight = 1.0f / childCount;
+    public final int e(Rect rect) {
+        if (this.c0 != null && this.d0.m1.getTop() == getPaddingTop()) {
+            int e = super.e(rect);
+            int currentActionBarHeight = a.getCurrentActionBarHeight() - (((this.c0.getTop() - getScrollY()) + rect.top) + e);
+            if (currentActionBarHeight > 0) {
+                return qp8.C(10.0f, currentActionBarHeight, e);
             }
-        } else if (this.d[0] + i5 <= size) {
-            setWeightSum(1.0f);
-            int i8 = size - i5;
-            int childCount2 = getChildCount();
-            for (int i9 = 0; i9 < childCount2; i9++) {
-                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) getChildAt(i9).getLayoutParams();
-                layoutParams.width = 0;
-                float intValue = ((Integer) childAt.getTag(2131296741)).intValue() / i8;
-                layoutParams.weight = intValue;
-                f -= intValue;
-            }
-            float f2 = f / i4;
-            if (f2 > 0.0f) {
-                int childCount3 = getChildCount();
-                for (int i10 = 0; i10 < childCount3; i10++) {
-                    View childAt2 = getChildAt(i10);
-                    LinearLayout.LayoutParams layoutParams2 = (LinearLayout.LayoutParams) childAt2.getLayoutParams();
-                    if (((Integer) childAt2.getTag(2131296741)).intValue() != iArr[0]) {
-                        layoutParams2.weight += f2;
-                    }
-                }
-            }
-        } else {
-            setWeightSum(0.0f);
-            int childCount4 = getChildCount();
-            for (int i11 = 0; i11 < childCount4; i11++) {
-                getChildAt(i11).getLayoutParams().width = -2;
-                ((LinearLayout.LayoutParams) getChildAt(i11).getLayoutParams()).weight = 0.0f;
-            }
+            return e;
         }
-        this.a = false;
-        super.onMeasure(i, i2);
+        return 0;
     }
 
     @Override
-    public final void requestLayout() {
-        if (this.a) {
-            return;
-        }
-        super.requestLayout();
+    public final void requestChildFocus(View view, View view2) {
+        this.c0 = view2;
+        super.requestChildFocus(view, view2);
     }
 }

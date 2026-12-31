@@ -1,23 +1,22 @@
 package defpackage;
+public final class xwg {
+    public static final xwg c;
+    public static final xwg d;
+    public final boolean a;
+    public final RuntimeException b;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class xwg extends c4 {
-    public static final Parcelable.Creator<xwg> CREATOR = new pvg((byte) 3);
-    public final int a;
-    public final seg b;
-
-    public xwg(int i, seg segVar) {
-        this.a = i;
-        this.b = segVar;
+    static {
+        if (oxg.f) {
+            d = null;
+            c = null;
+            return;
+        }
+        d = new xwg(false, null);
+        c = new xwg(true, null);
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        n0i.k(parcel, 3, this.b, i);
-        n0i.s(parcel, r);
+    public xwg(boolean z, RuntimeException runtimeException) {
+        this.a = z;
+        this.b = runtimeException;
     }
 }

@@ -1,18 +1,8 @@
 package defpackage;
-
-import java.util.HashMap;
 public abstract class s69 {
-    public static final b79 a;
-
-    static {
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        hashMap.put(s69.class, l90.a);
-        hashMap2.remove(s69.class);
-        hashMap.put(in7.class, k90.a);
-        hashMap2.remove(in7.class);
-        hashMap.put(hn7.class, j90.a);
-        hashMap2.remove(hn7.class);
-        a = new b79(new HashMap(hashMap), new HashMap(hashMap2));
-    }
+    public static final int[] a = {16843173, 16843551, 16844359, 2130968618, 2130968825};
+    public static final int[] b = {2130968787, 2130968788, 2130968789, 2130968790, 2130968791, 2130968792, 2130968793, 2130968794};
+    public static final int[] c = {16844082, 16844083, 16844095, 16844143, 16844144, 2130968785, 2130968795, 2130968796, 2130968797, 2130968997};
+    public static final int[] d = {16843165, 16843166, 16843169, 16843170, 16843171, 16843172, 16843265, 16843275, 16844048, 16844049, 16844050, 16844051};
+    public static final int[] e = {16843173, 16844052};
 }

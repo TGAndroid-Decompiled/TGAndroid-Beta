@@ -1,66 +1,219 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class tqa extends AnimatorListenerAdapter {
-    public final byte a;
-    public final nsa b;
+import java.util.AbstractMap;
+import java.util.AbstractSet;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.SortedMap;
+import java.util.TreeMap;
+public final class tqa extends AbstractMap {
+    public static final int f = 0;
+    public List a;
+    public Map b;
+    public boolean c;
+    public volatile yt d;
+    public Map e;
 
-    public tqa(nsa nsaVar, byte b) {
-        this.a = b;
-        this.b = nsaVar;
+    public static tqa g() {
+        ?? abstractMap = new AbstractMap();
+        abstractMap.a = Collections.EMPTY_LIST;
+        Map map = Collections.EMPTY_MAP;
+        abstractMap.b = map;
+        abstractMap.e = map;
+        return abstractMap;
+    }
+
+    public final int b(Comparable comparable) {
+        int i;
+        int size = this.a.size();
+        int i2 = size - 1;
+        if (i2 >= 0) {
+            int compareTo = comparable.compareTo(((uqa) this.a.get(i2)).a);
+            if (compareTo > 0) {
+                i = size + 1;
+                return -i;
+            } else if (compareTo == 0) {
+                return i2;
+            }
+        }
+        int i3 = 0;
+        while (i3 <= i2) {
+            int i4 = (i3 + i2) / 2;
+            int compareTo2 = comparable.compareTo(((uqa) this.a.get(i4)).a);
+            if (compareTo2 < 0) {
+                i2 = i4 - 1;
+            } else if (compareTo2 > 0) {
+                i3 = i4 + 1;
+            } else {
+                return i4;
+            }
+        }
+        i = i3 + 1;
+        return -i;
+    }
+
+    public final void c() {
+        if (!this.c) {
+            return;
+        }
+        scg.a();
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        nsa nsaVar = this.b;
-        switch (b) {
-            case 0:
-                nsaVar.C0 = null;
-                return;
-            default:
-                r7 r7Var = nsaVar.e0;
-                nsaVar.Y0 = null;
-                boolean z = nsaVar.b1;
-                lra[] lraVarArr = nsaVar.b0;
-                int i = 4;
-                if (z) {
-                    lraVarArr[1].setVisibility(8);
-                    if (r7Var != null && !nsaVar.q()) {
-                        if (nsaVar.z0()) {
-                            i = 8;
-                        }
-                        nsaVar.setSearchItemVisibility(i);
-                        nsaVar.f0 = 0.0f;
-                    } else {
-                        nsaVar.f0 = nsaVar.X(0.0f);
-                        nsaVar.Q1(0.0f);
-                    }
-                    nsaVar.M1(false);
-                    nsaVar.o0 = (byte) 0;
-                } else {
-                    lra lraVar = lraVarArr[0];
-                    lraVarArr[0] = lraVarArr[1];
-                    lraVarArr[1] = lraVar;
-                    lraVar.setVisibility(8);
-                    if (r7Var != null && nsaVar.o0 == 2) {
-                        if (nsaVar.z0()) {
-                            i = 8;
-                        }
-                        nsaVar.setSearchItemVisibility(i);
-                    }
-                    nsaVar.o0 = (byte) 0;
-                    nsaVar.n1(1.0f, lraVarArr[0].y);
-                    nsaVar.Z0();
-                    nsaVar.w1();
-                }
-                nsaVar.Z0 = false;
-                nsaVar.n1 = false;
-                nsaVar.m1 = false;
-                nsaVar.setHeaderEnabled(true);
-                nsaVar.z0.setEnabled(true);
-                return;
+    public final void clear() {
+        c();
+        if (!this.a.isEmpty()) {
+            this.a.clear();
         }
+        if (!this.b.isEmpty()) {
+            this.b.clear();
+        }
+    }
+
+    @Override
+    public final boolean containsKey(Object obj) {
+        Comparable comparable = (Comparable) obj;
+        if (b(comparable) < 0 && !this.b.containsKey(comparable)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final Map.Entry d(int i) {
+        return (Map.Entry) this.a.get(i);
+    }
+
+    public final Set e() {
+        if (this.b.isEmpty()) {
+            return Collections.EMPTY_SET;
+        }
+        return this.b.entrySet();
+    }
+
+    @Override
+    public final Set entrySet() {
+        if (this.d == null) {
+            this.d = new yt(this, (byte) 1);
+        }
+        return this.d;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (!(obj instanceof tqa)) {
+                return super.equals(obj);
+            }
+            tqa tqaVar = (tqa) obj;
+            int size = size();
+            if (size == tqaVar.size()) {
+                int size2 = this.a.size();
+                if (size2 != tqaVar.a.size()) {
+                    return ((AbstractSet) entrySet()).equals(tqaVar.entrySet());
+                }
+                for (int i = 0; i < size2; i++) {
+                    if (d(i).equals(tqaVar.d(i))) {
+                    }
+                }
+                if (size2 != size) {
+                    return this.b.equals(tqaVar.b);
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final SortedMap f() {
+        c();
+        if (this.b.isEmpty() && !(this.b instanceof TreeMap)) {
+            TreeMap treeMap = new TreeMap();
+            this.b = treeMap;
+            this.e = treeMap.descendingMap();
+        }
+        return (SortedMap) this.b;
+    }
+
+    @Override
+    public final Object get(Object obj) {
+        Comparable comparable = (Comparable) obj;
+        int b = b(comparable);
+        if (b >= 0) {
+            return ((uqa) this.a.get(b)).b;
+        }
+        return this.b.get(comparable);
+    }
+
+    @Override
+    public final Object put(Comparable comparable, Object obj) {
+        c();
+        int b = b(comparable);
+        if (b >= 0) {
+            return ((uqa) this.a.get(b)).setValue(obj);
+        }
+        c();
+        if (this.a.isEmpty() && !(this.a instanceof ArrayList)) {
+            this.a = new ArrayList(16);
+        }
+        int i = -(b + 1);
+        if (i >= 16) {
+            return f().put(comparable, obj);
+        }
+        if (this.a.size() == 16) {
+            uqa uqaVar = (uqa) this.a.remove(15);
+            f().put(uqaVar.a, uqaVar.b);
+        }
+        this.a.add(i, new uqa(this, comparable, obj));
+        return null;
+    }
+
+    @Override
+    public final int hashCode() {
+        int size = this.a.size();
+        int i = 0;
+        for (int i2 = 0; i2 < size; i2++) {
+            i += ((uqa) this.a.get(i2)).hashCode();
+        }
+        if (this.b.size() > 0) {
+            return this.b.hashCode() + i;
+        }
+        return i;
+    }
+
+    public final Object i(int i) {
+        c();
+        Object obj = ((uqa) this.a.remove(i)).b;
+        if (!this.b.isEmpty()) {
+            Iterator it = f().entrySet().iterator();
+            List list = this.a;
+            Map.Entry entry = (Map.Entry) it.next();
+            list.add(new uqa(this, (Comparable) entry.getKey(), entry.getValue()));
+            it.remove();
+        }
+        return obj;
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        c();
+        Comparable comparable = (Comparable) obj;
+        int b = b(comparable);
+        if (b >= 0) {
+            return i(b);
+        }
+        if (this.b.isEmpty()) {
+            return null;
+        }
+        return this.b.remove(comparable);
+    }
+
+    @Override
+    public final int size() {
+        return this.b.size() + this.a.size();
     }
 }

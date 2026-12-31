@@ -1,27 +1,19 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Shader;
-public final class jd extends fd {
-    public final rma n;
-    public int r;
-
-    public jd(String str) {
-        super(str);
-        this.n = new rma(Shader.TileMode.CLAMP);
-        this.r = -1;
-    }
+public final class jd extends hd {
+    public int n;
+    public boolean r;
 
     @Override
-    public final void Z(Canvas canvas, rwf rwfVar) {
-        d(rwfVar);
-        c("shaderGradient", this.n, rwfVar.h, rwfVar.c, b(rwfVar));
-        int alpha = Color.alpha(rwfVar.l);
-        if (alpha != this.r) {
-            this.r = alpha;
-            this.b.setFloatUniform("strength", alpha / 255.0f);
+    public final void o0(Canvas canvas, l4g l4gVar) {
+        d(l4gVar);
+        int b = l4gVar.b();
+        if (!this.r || this.n != b) {
+            this.r = true;
+            this.n = b;
+            this.b.setColorUniform("color", b);
         }
-        a(canvas, rwfVar);
+        a(canvas, l4gVar);
     }
 }

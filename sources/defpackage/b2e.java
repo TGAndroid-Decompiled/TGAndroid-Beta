@@ -1,36 +1,26 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class b2e extends TLMethod {
-    public int limit;
-    public long offset_id;
+    public c0c channel;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-83926371 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.sets = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (nfd) TLObject.TLdeserialize("messages.myStickers", tLObject, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "messages.getMyStickers";
+        return "channels.deactivateAllUsernames";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-793386500);
-        outputSerializedData.writeInt64(this.offset_id);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(170155475);
+        this.channel.serializeToStream(outputSerializedData);
     }
 }

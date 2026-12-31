@@ -1,5 +1,21 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-public abstract class c7c extends TLObject {
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class c7c extends q6c {
+    @Override
+    public final String getName() {
+        return "inputStickerSetShortName";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.short_name = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2044933984);
+        outputSerializedData.writeString(this.short_name);
+    }
 }

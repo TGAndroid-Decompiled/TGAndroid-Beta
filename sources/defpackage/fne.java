@@ -1,82 +1,28 @@
 package defpackage;
 
-import android.text.TextUtils;
-public final class fne {
-    public final String a;
-    public final String b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class fne extends TLMethod {
+    public byte[] file_token;
+    public long offset;
 
-    public fne(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserialize(inputSerializedData, i, z, new ctd((byte) 6));
     }
 
-    public static boolean a(fne fneVar, fne fneVar2) {
-        if (fneVar == fneVar2) {
-            return true;
-        }
-        if (fneVar != null && fneVar2 != null) {
-            return fneVar.equals(fneVar2);
-        }
-        return false;
+    @Override
+    public final String getName() {
+        return "upload.getCdnFileHashes";
     }
 
-    public static fne c(czb czbVar) {
-        if (czbVar instanceof dzb) {
-            return new fne(((dzb) czbVar).emoticon, null);
-        }
-        if (!(czbVar instanceof ezb)) {
-            return null;
-        }
-        return new fne(null, ((ezb) czbVar).gift.slug);
-    }
-
-    public static fne d(String str) {
-        return new fne(str, null);
-    }
-
-    public final boolean b() {
-        if (TextUtils.isEmpty(this.a) && TextUtils.isEmpty(this.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean equals(Object obj) {
-        String replace;
-        if (obj instanceof fne) {
-            fne fneVar = (fne) obj;
-            String str = null;
-            String str2 = this.a;
-            if (str2 == null) {
-                replace = null;
-            } else {
-                replace = str2.replace("️", "");
-            }
-            String str3 = fneVar.a;
-            if (str3 != null) {
-                str = str3.replace("️", "");
-            }
-            if (TextUtils.equals(replace, str) && TextUtils.equals(this.b, fneVar.b)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        String str = this.a;
-        if (str != null) {
-            i = str.replace("️", "").hashCode();
-        } else {
-            i = 0;
-        }
-        String str2 = this.b;
-        if (str2 != null) {
-            i2 = str2.hashCode();
-        }
-        return i ^ i2;
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1847836879);
+        outputSerializedData.writeByteArray(this.file_token);
+        outputSerializedData.writeInt64(this.offset);
     }
 }

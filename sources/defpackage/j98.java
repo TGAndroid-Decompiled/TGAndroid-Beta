@@ -1,46 +1,50 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class j98 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final k98 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+public final class j98 extends pxe {
+    public final byte N = 1;
 
-    public j98(k98 k98Var, byte b) {
-        this.a = b;
-        this.b = k98Var;
+    public j98(Context context, fo5 fo5Var, int i) {
+        super(context, fo5Var, i);
+    }
+
+    public final void c(Canvas canvas) {
+        super.draw(canvas);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        EditTextBoldCursor editTextBoldCursor;
-        byte b = this.a;
-        k98 k98Var = this.b;
-        switch (b) {
+    public final void draw(Canvas canvas) {
+        switch (this.N) {
             case 0:
-                r98 r98Var = k98Var.d;
-                if (!r98Var.T) {
-                    r98Var.e0 = 1.0f;
-                    r98Var.h(1.0f);
+                if (canvas.isHardwareAccelerated()) {
+                    super.draw(canvas);
+                    return;
+                } else {
+                    yqf.a(canvas, this, new i87(this, (byte) 12));
                     return;
                 }
-                return;
             default:
-                r98 r98Var2 = k98Var.d;
-                if (!r98Var2.T) {
-                    m66 m66Var = k98Var.c;
-                    if (m66Var != null) {
-                        m66Var.run();
-                    }
-                    if (apa.p == 1 && r98Var2.y.getVisibility() != 0 && (editTextBoldCursor = r98Var2.r) != null) {
-                        editTextBoldCursor.requestFocus();
-                        nm.J3(r98Var2.r);
-                        return;
-                    }
-                    return;
-                }
+                super.draw(canvas);
                 return;
         }
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.N) {
+            case 1:
+                if (getParent() != null && getParent().getParent() != null) {
+                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+                }
+                return super.onInterceptTouchEvent(motionEvent);
+            default:
+                return super.onInterceptTouchEvent(motionEvent);
+        }
+    }
+
+    public j98(Context context, fo5 fo5Var, int i, long j, wue wueVar) {
+        super(context, fo5Var, i, j, wueVar);
     }
 }

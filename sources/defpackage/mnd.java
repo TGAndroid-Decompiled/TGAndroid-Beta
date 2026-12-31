@@ -2,24 +2,28 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class mnd extends TLMethod {
-    public long hash;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return d6d.a(inputSerializedData, i, z);
-    }
+public final class mnd extends TLObject {
+    public boolean caption;
+    private int flags;
 
     @Override
     public final String getName() {
-        return "account.getDefaultEmojiStatuses";
+        return "messages.messageEditData";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.caption = TLObject.hasFlag(readInt32, 1);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-696962170);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(649453030);
+        int flag = TLObject.setFlag(this.flags, 1, this.caption);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
     }
 }

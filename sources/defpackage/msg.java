@@ -1,67 +1,76 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
+import java.util.List;
+import java.util.Map;
 public abstract class msg {
-    public static defpackage.gj9 a(java.nio.ByteBuffer r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.msg.a(java.nio.ByteBuffer):gj9");
-    }
-
-    public static int b(int i, ByteBuffer byteBuffer) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        while (true) {
-            boolean z4 = false;
-            if (i <= byteBuffer.limit() - 4) {
-                int i2 = byteBuffer.getInt(i);
-                int i3 = i2 & (-256);
-                if (i3 == 256) {
-                    break;
-                }
-                if (i3 == 0) {
-                    z3 = true;
-                } else {
-                    z3 = false;
-                }
-                wyh.p("Invalid Nal units", z3);
-                int i4 = i2 & 255;
-                if (i4 == 1) {
-                    return i + 1;
-                }
-                if (i4 == 0) {
-                    z4 = true;
-                }
-                wyh.p("Invalid Nal units", z4);
-                i++;
+    public static final void a(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            for (Object obj2 : (List) obj) {
+                a(sb, i, str, obj2);
+            }
+        } else if (obj instanceof Map) {
+            for (Map.Entry entry : ((Map) obj).entrySet()) {
+                a(sb, i, str, entry);
+            }
+        } else {
+            sb.append('\n');
+            int i2 = 0;
+            for (int i3 = 0; i3 < i; i3++) {
+                sb.append(' ');
+            }
+            sb.append(str);
+            if (obj instanceof String) {
+                sb.append(": \"");
+                tqg tqgVar = tqg.c;
+                sb.append(tji.a(new tqg(((String) obj).getBytes(twg.a))));
+                sb.append('\"');
+            } else if (obj instanceof tqg) {
+                sb.append(": \"");
+                sb.append(tji.a((tqg) obj));
+                sb.append('\"');
             } else {
-                if (i <= byteBuffer.limit() - 3) {
-                    if (byteBuffer.getShort(i) == 0) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
+                if (obj instanceof kwg) {
+                    sb.append(" {");
+                    b((kwg) obj, sb, i + 2);
+                    sb.append("\n");
+                    while (i2 < i) {
+                        sb.append(' ');
+                        i2++;
                     }
-                    wyh.p("Invalid NAL units", z2);
-                    byte b = byteBuffer.get(i + 2);
-                    if (b != 1) {
-                        if (b == 0) {
-                            z4 = true;
-                        }
-                        wyh.p("Invalid NAL units", z4);
+                } else if (obj instanceof Map.Entry) {
+                    sb.append(" {");
+                    Map.Entry entry2 = (Map.Entry) obj;
+                    int i4 = i + 2;
+                    a(sb, i4, "key", entry2.getKey());
+                    a(sb, i4, "value", entry2.getValue());
+                    sb.append("\n");
+                    while (i2 < i) {
+                        sb.append(' ');
+                        i2++;
                     }
                 } else {
-                    while (i < byteBuffer.limit()) {
-                        if (byteBuffer.get(i) == 0) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        wyh.p("Invalid NAL units", z);
-                        i++;
-                    }
+                    sb.append(": ");
+                    sb.append(obj.toString());
+                    return;
                 }
-                return byteBuffer.limit();
+                sb.append("}");
             }
         }
-        return i;
+    }
+
+    public static void b(defpackage.kwg r17, java.lang.StringBuilder r18, int r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.msg.b(kwg, java.lang.StringBuilder, int):void");
+    }
+
+    public static final String c(String str) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < str.length(); i++) {
+            char charAt = str.charAt(i);
+            if (Character.isUpperCase(charAt)) {
+                sb.append("_");
+            }
+            sb.append(Character.toLowerCase(charAt));
+        }
+        return sb.toString();
     }
 }

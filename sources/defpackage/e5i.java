@@ -1,7 +1,13 @@
 package defpackage;
 
-import java.io.Closeable;
-public abstract class e5i implements Closeable {
-    public static final int a = 0;
-    public static final int b = 0;
+import java.io.DataInputStream;
+public abstract class e5i {
+    public static float[] a(DataInputStream dataInputStream) {
+        int readInt = dataInputStream.readInt();
+        float[] fArr = new float[readInt];
+        for (int i = 0; i < readInt; i++) {
+            fArr[i] = dataInputStream.readFloat();
+        }
+        return fArr;
+    }
 }

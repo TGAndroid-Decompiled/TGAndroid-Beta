@@ -1,57 +1,43 @@
 package defpackage;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public abstract class gci {
-    public static String a(String str, Object... objArr) {
-        int length;
-        int length2;
-        int indexOf;
-        String j;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i2 >= length) {
-                break;
-            }
-            Object obj = objArr[i2];
-            if (obj == null) {
-                j = "null";
-            } else {
-                try {
-                    j = obj.toString();
-                } catch (Exception e) {
-                    String o = zt6.o(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
-                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(o), (Throwable) e);
-                    j = h50.j("<", o, " threw ", e.getClass().getName(), ">");
-                }
-            }
-            objArr[i2] = j;
-            i2++;
+import android.content.Context;
+import java.util.ArrayList;
+public final class gci extends m23 {
+    public final byte b;
+
+    public gci(byte b) {
+        super((byte) 4);
+        this.b = b;
+    }
+
+    @Override
+    public final Object a(Object obj) {
+        switch (this.b) {
+            case 0:
+                q9i q9iVar = (q9i) obj;
+                xj7 c = xj7.c();
+                return new bbi(c.b(), (yla) c.a(yla.class), new iai(xj7.c().b(), q9iVar), q9iVar.a);
+            case 1:
+                xj7 c2 = xj7.c();
+                return new nei(c2.b(), (yla) c2.a(yla.class), new fei(xj7.c().b(), (sdi) obj));
+            case 2:
+                xj7 c3 = xj7.c();
+                return new hhi(c3.b(), (yla) c3.a(yla.class), new vgi(xj7.c().b(), (pgi) obj));
+            case 3:
+                xj7 c4 = xj7.c();
+                Context b = xj7.c().b();
+                ArrayList arrayList = new ArrayList();
+                ((ppi) obj).getClass();
+                Object obj2 = new Object();
+                y61 y61Var = y61.e;
+                ocf.b(b);
+                ocf.a().c(y61Var);
+                y61.d.contains(new y44("json"));
+                arrayList.add(obj2);
+                return new mqi(c4.b(), (yla) c4.a(yla.class));
+            default:
+                xj7 c5 = xj7.c();
+                return new xri(c5.b(), (yla) c5.a(yla.class), new sri(xj7.c().b(), (lri) obj));
         }
-        StringBuilder sb = new StringBuilder(str.length() + (length << 4));
-        int i3 = 0;
-        while (true) {
-            length2 = objArr.length;
-            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
-                break;
-            }
-            sb.append((CharSequence) str, i3, indexOf);
-            sb.append(objArr[i]);
-            i++;
-            i3 = indexOf + 2;
-        }
-        sb.append((CharSequence) str, i3, str.length());
-        if (i < length2) {
-            sb.append(" [");
-            sb.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb.append(", ");
-                sb.append(objArr[i4]);
-            }
-            sb.append(']');
-        }
-        return sb.toString();
     }
 }

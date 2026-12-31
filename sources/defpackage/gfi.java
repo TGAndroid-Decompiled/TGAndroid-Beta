@@ -1,51 +1,47 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class gfi extends c4 {
-    public static final Parcelable.Creator<gfi> CREATOR = new w5i((byte) 19);
-    public final long a;
-    public final lgh b;
-    public final lgh c;
-    public final lgh d;
-
-    public gfi(long j, byte[] bArr, byte[] bArr2, byte[] bArr3) {
-        ryh.h(bArr);
-        lgh o = lgh.o(bArr.length, bArr);
-        ryh.h(bArr2);
-        lgh o2 = lgh.o(bArr2.length, bArr2);
-        ryh.h(bArr3);
-        lgh o3 = lgh.o(bArr3.length, bArr3);
-        this.a = j;
-        this.b = o;
-        this.c = o2;
-        this.d = o3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof gfi) {
-            gfi gfiVar = (gfi) obj;
-            if (this.a == gfiVar.a && kxh.a(this.b, gfiVar.b) && kxh.a(this.c, gfiVar.c) && kxh.a(this.d, gfiVar.d)) {
-                return true;
-            }
-            return false;
+public abstract class gfi {
+    public static void a(int i, int i2) {
+        String a;
+        if (i >= 0 && i < i2) {
+            return;
         }
-        return false;
+        if (i >= 0) {
+            if (i2 < 0) {
+                qf6.j(loa.k(i2, "negative size: "));
+                return;
+            }
+            a = hfi.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+        } else {
+            a = hfi.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+        }
+        throw new IndexOutOfBoundsException(a);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), this.b, this.c, this.d});
+    public static void b(int i, int i2, int i3) {
+        String c;
+        if (i >= 0 && i2 >= i && i2 <= i3) {
+            return;
+        }
+        if (i >= 0 && i <= i3) {
+            if (i2 >= 0 && i2 <= i3) {
+                c = hfi.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+            } else {
+                c = c(i2, i3, "end index");
+            }
+        } else {
+            c = c(i, i3, "start index");
+        }
+        throw new IndexOutOfBoundsException(c);
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.q(parcel, 1, 8);
-        parcel.writeLong(this.a);
-        n0i.c(parcel, 2, this.b.p());
-        n0i.c(parcel, 3, this.c.p());
-        n0i.c(parcel, 4, this.d.p());
-        n0i.s(parcel, r);
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return hfi.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return hfi.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        qf6.j(loa.k(i2, "negative size: "));
+        return null;
     }
 }

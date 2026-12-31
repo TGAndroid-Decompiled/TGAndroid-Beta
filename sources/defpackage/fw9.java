@@ -1,28 +1,9 @@
 package defpackage;
-
-import android.animation.ValueAnimator;
-public final class fw9 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final iw9 b;
-
-    public fw9(iw9 iw9Var, byte b) {
-        this.a = b;
-        this.b = iw9Var;
-    }
+public final class fw9 extends hv4 implements xu4 {
+    public static final fw9 a = new hv4(3, uo4.class, "emit", "emit(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", 0);
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        iw9 iw9Var = this.b;
-        switch (b) {
-            case 0:
-                iw9Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                iw9Var.g();
-                return;
-            default:
-                iw9Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                iw9Var.g();
-                return;
-        }
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        return ((uo4) obj).c(obj2, (hx2) obj3);
     }
 }

@@ -3,69 +3,73 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public class o4d extends n4d {
+public final class o4d extends a2d {
+    public long chat_instance;
+    public String chat_type;
+    public byte[] data;
+    private int flags;
+    public uzb inline_message_id;
+    public long query_id;
+    public pdd query_type;
+    public long user_id;
+    public oud wallet_card;
+    public long widget_id;
+
     @Override
     public final String getName() {
-        return "wallPaperSettings";
+        return "updateInlineBotWidgetQuery";
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        TLObject tLObject;
+        this.flags = inputSerializedData.readInt32(z);
+        this.query_id = inputSerializedData.readInt64(z);
+        this.query_type = pdd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.user_id = inputSerializedData.readInt64(z);
         int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.blur = TLObject.hasFlag(readInt32, 2);
-        this.motion = TLObject.hasFlag(this.flags, 4);
+        if (readInt32 != -1995686519) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        this.inline_message_id = (uzb) TLObject.TLdeserialize("InputBotInlineMessageID", tLObject, inputSerializedData, readInt32, z);
+        this.chat_instance = inputSerializedData.readInt64(z);
+        this.chat_type = inputSerializedData.readString(z);
+        this.data = inputSerializedData.readByteArray(z);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.background_color = inputSerializedData.readInt32(z);
+            this.widget_id = inputSerializedData.readInt64(z);
         }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.second_background_color = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.third_background_color = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            this.fourth_background_color = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.intensity = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.rotation = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 128)) {
-            this.emoticon = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.wallet_card = oud.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(925826256);
-        int flag = TLObject.setFlag(this.flags, 2, this.blur);
+        boolean z;
+        outputSerializedData.writeInt32(-1510965752);
+        int i = this.flags;
+        if (this.wallet_card != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 2, z);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 4, this.motion);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.query_id);
+        this.query_type.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.user_id);
+        this.inline_message_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.chat_instance);
+        outputSerializedData.writeString(this.chat_type);
+        outputSerializedData.writeByteArray(this.data);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.background_color);
+            outputSerializedData.writeInt64(this.widget_id);
         }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            outputSerializedData.writeInt32(this.second_background_color);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            outputSerializedData.writeInt32(this.third_background_color);
-        }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            outputSerializedData.writeInt32(this.fourth_background_color);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeInt32(this.intensity);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            outputSerializedData.writeInt32(this.rotation);
-        }
-        if (TLObject.hasFlag(this.flags, 128)) {
-            outputSerializedData.writeString(this.emoticon);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.wallet_card.serializeToStream(outputSerializedData);
         }
     }
 }

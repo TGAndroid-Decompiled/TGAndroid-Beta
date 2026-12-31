@@ -1,6 +1,7 @@
 package defpackage;
-
-import org.telegram.tgnet.TLObject;
-public interface xbf {
-    void b(int i, TLObject tLObject);
+public final class xbf {
+    public String a;
+    public String b;
+    public String c;
+    public String d;
 }

@@ -3,55 +3,46 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public class rgd extends qgd {
-    public int between_delay;
-    public int start_delay;
+public final class rgd extends ogd {
+    public boolean apple_signin_allowed;
+    private int flags;
 
     @Override
     public final String getName() {
-        return "messages.sponsoredMessages";
+        return "auth.sentCodeTypeEmailCode";
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        if (TLObject.hasFlag(readInt32, 1)) {
-            this.posts_between = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.start_delay = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.between_delay = inputSerializedData.readInt32(z);
-        }
+        this.apple_signin_allowed = TLObject.hasFlag(readInt32, 1);
+        this.google_signin_allowed = TLObject.hasFlag(this.flags, 2);
+        this.email_pattern = inputSerializedData.readString(z);
+        this.length = inputSerializedData.readInt32(z);
         if (TLObject.hasFlag(this.flags, 8)) {
-            this.first_after_posts = inputSerializedData.readInt32(z);
+            this.reset_available_period = inputSerializedData.readInt32(z);
         }
-        this.messages = Vector.deserialize(inputSerializedData, new bgd((byte) 4), z);
-        this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
-        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.reset_pending_date = inputSerializedData.readInt32(z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1700475233);
-        outputSerializedData.writeInt32(this.flags);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.posts_between);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt32(this.start_delay);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeInt32(this.between_delay);
-        }
+        outputSerializedData.writeInt32(-196020837);
+        int flag = TLObject.setFlag(this.flags, 1, this.apple_signin_allowed);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.google_signin_allowed);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeString(this.email_pattern);
+        outputSerializedData.writeInt32(this.length);
         if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeInt32(this.first_after_posts);
+            outputSerializedData.writeInt32(this.reset_available_period);
         }
-        Vector.serialize(outputSerializedData, this.messages);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            outputSerializedData.writeInt32(this.reset_pending_date);
+        }
     }
 }

@@ -1,174 +1,225 @@
 package defpackage;
 
-import android.media.MediaCodec;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.HandlerThread;
-import java.util.ArrayDeque;
-import java.util.Arrays;
-import java.util.concurrent.atomic.AtomicReference;
-public final class fz implements nu6 {
-    public static final ArrayDeque h = new ArrayDeque();
-    public static final Object n = new Object();
-    public final MediaCodec a;
-    public final HandlerThread b;
-    public c1 c;
-    public final AtomicReference d;
-    public final rt2 e;
-    public boolean f;
+import android.media.AudioDescriptor;
+import android.os.SystemClock;
+import android.view.View;
+import java.io.IOException;
+public final class fz implements te, mb6, yve, zve, p25, gn0 {
+    public final byte a;
 
-    public fz(MediaCodec mediaCodec, HandlerThread handlerThread) {
-        rt2 rt2Var = new rt2();
-        this.a = mediaCodec;
-        this.b = handlerThread;
-        this.e = rt2Var;
-        this.d = new AtomicReference();
+    public fz(byte b) {
+        this.a = b;
     }
 
-    public static ez a() {
-        ArrayDeque arrayDeque = h;
-        synchronized (arrayDeque) {
-            if (arrayDeque.isEmpty()) {
-                return new ez();
-            }
-            return (ez) arrayDeque.removeFirst();
-        }
+    public static AudioDescriptor a(Object obj) {
+        return (AudioDescriptor) obj;
     }
 
-    public static void b(ez ezVar) {
-        ArrayDeque arrayDeque = h;
-        synchronized (arrayDeque) {
-            arrayDeque.add(ezVar);
+    public static void c(Object obj, String str) {
+        throw new IOException(str + obj);
+    }
+
+    @Override
+    public final void b(int i, View view) {
+        ((c8) view).d(i, i);
+    }
+
+    @Override
+    public final void d(kmf kmfVar) {
+        log.e("BaseGlShaderProgram", "Exception caught by default BaseGlShaderProgram errorListener.", kmfVar);
+    }
+
+    @Override
+    public final int e(wue wueVar, boolean z) {
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        float f6;
+        float f7;
+        float f8;
+        float f9;
+        float f10;
+        float f11;
+        switch (this.a) {
+            case 13:
+                if (a3i.e(262144)) {
+                    f = 0.82f;
+                } else {
+                    f = 0.76f;
+                }
+                int u0 = ave.u0(ave.X5, wueVar);
+                if (z) {
+                    return ave.q1(0.9f, -15658735);
+                }
+                return u3h.n(f, u0, -14145496);
+            case 14:
+                a3i.e(262144);
+                return 0;
+            case 15:
+                if (a3i.e(262144)) {
+                    f2 = 0.85f;
+                } else {
+                    f2 = 0.76f;
+                }
+                return ave.q1(f2, ave.u0(ave.X5, wueVar));
+            case 16:
+                if (!a3i.e(256)) {
+                    return ave.v0(null, ave.A8, false);
+                }
+                int v0 = ave.v0(null, ave.A8, false);
+                if (z) {
+                    f3 = 0.85f;
+                } else {
+                    f3 = 0.825f;
+                }
+                return ave.q1(f3, v0);
+            case 17:
+                if (a3i.e(262144)) {
+                    f4 = 0.85f;
+                } else {
+                    f4 = 0.76f;
+                }
+                return u3h.n(f4, ave.u0(ave.X5, wueVar), ave.u0(ave.De, wueVar));
+            case 18:
+                if (a3i.e(262144)) {
+                    f5 = 0.85f;
+                } else {
+                    f5 = 0.76f;
+                }
+                return u3h.n(f5, ave.u0(ave.X5, wueVar), ave.u0(ave.Il, wueVar));
+            case 19:
+                if (a3i.e(262144)) {
+                    f6 = 0.85f;
+                } else {
+                    f6 = 0.76f;
+                }
+                return u3h.n(f6, ave.u0(ave.X5, wueVar), ave.u0(ave.Il, wueVar));
+            case 20:
+                return 855638016;
+            case 21:
+                return 1073741824;
+            case 22:
+                return ave.q1(0.88f, ave.u0(ave.X5, wueVar));
+            case 23:
+                int u02 = ave.u0(ave.b5, wueVar);
+                if (z) {
+                    f7 = 0.82f;
+                } else {
+                    f7 = 0.78f;
+                }
+                return ave.q1(f7, u02);
+            case 24:
+                return ave.q1(0.075f, -16777216);
+            case 25:
+                if (a3i.e(262144)) {
+                    f8 = 0.85f;
+                } else {
+                    f8 = 0.76f;
+                }
+                return ave.q1(f8, ave.u0(ave.oj, wueVar));
+            case 26:
+                int u03 = ave.u0(ave.A8, wueVar);
+                if (z) {
+                    f9 = 0.85f;
+                } else {
+                    f9 = 0.825f;
+                }
+                return ave.q1(f9, u03);
+            case 27:
+                if (a3i.e(262144)) {
+                    f10 = 0.85f;
+                } else {
+                    f10 = 0.76f;
+                }
+                return u3h.n(f10, ave.u0(ave.X5, wueVar), ave.u0(ave.Hl, wueVar));
+            case 28:
+                if (a3i.e(262144)) {
+                    f11 = 0.85f;
+                } else {
+                    f11 = 0.76f;
+                }
+                return ave.q1(f11, ave.u0(ave.X5, wueVar));
+            default:
+                return ave.q1(0.78f, ave.u0(ave.b5, wueVar));
         }
     }
 
     @Override
-    public final void B0() {
-        RuntimeException runtimeException = (RuntimeException) this.d.getAndSet(null);
-        if (runtimeException == null) {
-            return;
+    public final int f(View view) {
+        c8 c8Var = (c8) view;
+        if (c8Var.getTextView() != null) {
+            return c8Var.getTextView().getCurrentTextColor();
         }
-        throw runtimeException;
+        return 0;
     }
 
     @Override
-    public final void d(int i, e63 e63Var, long j, int i2) {
-        B0();
-        ez a = a();
-        a.a = i;
-        a.b = 0;
-        a.d = j;
-        a.e = i2;
-        MediaCodec.CryptoInfo cryptoInfo = a.c;
-        cryptoInfo.numSubSamples = e63Var.f;
-        int[] iArr = e63Var.d;
-        int[] iArr2 = cryptoInfo.numBytesOfClearData;
-        if (iArr != null) {
-            if (iArr2 != null && iArr2.length >= iArr.length) {
-                System.arraycopy(iArr, 0, iArr2, 0, iArr.length);
-            } else {
-                iArr2 = Arrays.copyOf(iArr, iArr.length);
-            }
-        }
-        cryptoInfo.numBytesOfClearData = iArr2;
-        int[] iArr3 = e63Var.e;
-        int[] iArr4 = cryptoInfo.numBytesOfEncryptedData;
-        if (iArr3 != null) {
-            if (iArr4 != null && iArr4.length >= iArr3.length) {
-                System.arraycopy(iArr3, 0, iArr4, 0, iArr3.length);
-            } else {
-                iArr4 = Arrays.copyOf(iArr3, iArr3.length);
-            }
-        }
-        cryptoInfo.numBytesOfEncryptedData = iArr4;
-        byte[] bArr = e63Var.b;
-        byte[] bArr2 = cryptoInfo.key;
-        if (bArr != null) {
-            if (bArr2 != null && bArr2.length >= bArr.length) {
-                System.arraycopy(bArr, 0, bArr2, 0, bArr.length);
-            } else {
-                bArr2 = Arrays.copyOf(bArr, bArr.length);
-            }
-        }
-        bArr2.getClass();
-        cryptoInfo.key = bArr2;
-        byte[] bArr3 = e63Var.a;
-        byte[] bArr4 = cryptoInfo.iv;
-        if (bArr3 != null) {
-            if (bArr4 != null && bArr4.length >= bArr3.length) {
-                System.arraycopy(bArr3, 0, bArr4, 0, bArr3.length);
-            } else {
-                bArr4 = Arrays.copyOf(bArr3, bArr3.length);
-            }
-        }
-        bArr4.getClass();
-        cryptoInfo.iv = bArr4;
-        cryptoInfo.mode = e63Var.c;
-        if (Build.VERSION.SDK_INT >= 24) {
-            cryptoInfo.setPattern(new MediaCodec.CryptoInfo.Pattern(e63Var.g, e63Var.h));
-        }
-        c1 c1Var = this.c;
-        String str = lbf.a;
-        c1Var.obtainMessage(2, a).sendToTarget();
-    }
-
-    @Override
-    public final void e(int i, int i2, int i3, long j) {
-        B0();
-        ez a = a();
-        a.a = i;
-        a.b = i2;
-        a.d = j;
-        a.e = i3;
-        c1 c1Var = this.c;
-        String str = lbf.a;
-        c1Var.obtainMessage(1, a).sendToTarget();
-    }
-
-    @Override
-    public final void flush() {
-        if (this.f) {
-            try {
-                c1 c1Var = this.c;
-                c1Var.getClass();
-                c1Var.removeCallbacksAndMessages(null);
-                rt2 rt2Var = this.e;
-                rt2Var.d();
-                c1 c1Var2 = this.c;
-                c1Var2.getClass();
-                c1Var2.obtainMessage(3).sendToTarget();
-                rt2Var.a();
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                xha.p(e);
-            }
+    public final void invoke(Object obj) {
+        long j;
+        s50 s50Var;
+        switch (this.a) {
+            case 4:
+                bb3 bb3Var = (bb3) obj;
+                db3 db3Var = bb3Var.a;
+                if (bb3Var == db3Var.j && db3Var.n != null) {
+                    xh2 xh2Var = db3Var.p;
+                    int i = xh2Var.b;
+                    if (i != -1) {
+                        long j2 = ((o20) xh2Var.e).f / i;
+                        i60 i60Var = db3Var.t;
+                        i60Var.getClass();
+                        j = pjf.e0(i60Var.a.getSampleRate(), j2);
+                    } else {
+                        j = -9223372036854775807L;
+                    }
+                    db3Var.n.f2(pjf.n0(j), ((o20) db3Var.p.e).f, SystemClock.elapsedRealtime() - db3Var.Z);
+                    return;
+                }
+                return;
+            case 5:
+                s50 s50Var2 = ((bb3) obj).a.n;
+                if (s50Var2 != null) {
+                    s50Var2.z1(new ojh((byte) 14));
+                    return;
+                }
+                return;
+            case 6:
+                bb3 bb3Var2 = (bb3) obj;
+                db3 db3Var2 = bb3Var2.a;
+                if (bb3Var2 == db3Var2.j && (s50Var = db3Var2.n) != null && db3Var2.R) {
+                    s50Var.V1();
+                    return;
+                }
+                return;
+            case 7:
+                bb3 bb3Var3 = (bb3) obj;
+                db3 db3Var3 = bb3Var3.a;
+                if (bb3Var3 == db3Var3.j && db3Var3.P) {
+                    db3Var3.Q = true;
+                    return;
+                }
+                return;
+            default:
+                s50 s50Var3 = ((ab3) obj).a.n;
+                if (s50Var3 != null) {
+                    s50Var3.H0();
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final void setParameters(Bundle bundle) {
-        B0();
-        c1 c1Var = this.c;
-        String str = lbf.a;
-        c1Var.obtainMessage(4, bundle).sendToTarget();
-    }
-
-    @Override
-    public final void shutdown() {
-        if (this.f) {
-            flush();
-            this.b.quit();
-        }
-        this.f = false;
-    }
-
-    @Override
-    public final void start() {
-        if (!this.f) {
-            HandlerThread handlerThread = this.b;
-            handlerThread.start();
-            this.c = new c1(this, handlerThread.getLooper(), (byte) 1);
-            this.f = true;
+    public final void q(bf bfVar, int i) {
+        switch (this.a) {
+            case 1:
+                bfVar.dismiss();
+                return;
+            default:
+                bfVar.dismiss();
+                return;
         }
     }
 }

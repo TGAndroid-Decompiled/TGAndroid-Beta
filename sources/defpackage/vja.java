@@ -1,51 +1,65 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.os.Build;
-public final class vja {
-    public static final vja a = new Object();
-    public static final zd3 b;
+import android.widget.ImageView;
+public final class vja extends wka {
+    public final tla U;
 
-    static {
-        s36 s36Var = new s36();
-        s36Var.a(uja.class, w90.a);
-        s36Var.a(aka.class, x90.a);
-        s36Var.a(u83.class, u90.a);
-        s36Var.a(dt.class, t90.a);
-        s36Var.a(el.class, s90.a);
-        s36Var.a(py8.class, v90.a);
-        s36Var.d = true;
-        b = new zd3(s36Var, (byte) 21);
+    public vja(tla tlaVar, Context context) {
+        super(context);
+        this.U = tlaVar;
     }
 
-    public static dt a(en4 en4Var) {
-        String valueOf;
-        en4Var.a();
-        Context context = en4Var.a;
-        context.getClass();
-        String packageName = context.getPackageName();
-        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
-        if (Build.VERSION.SDK_INT >= 28) {
-            valueOf = String.valueOf(packageInfo.getLongVersionCode());
-        } else {
-            valueOf = String.valueOf(packageInfo.versionCode);
+    @Override
+    public final void setTranslationX(float f) {
+        wka wkaVar;
+        int i;
+        float translationX = getTranslationX();
+        super.setTranslationX(f);
+        tla tlaVar = this.U;
+        wka[] wkaVarArr = tlaVar.b0;
+        if (wkaVarArr[0] == this) {
+            float f2 = translationX - f;
+            j35 j35Var = tlaVar.W1;
+            if (j35Var != null) {
+                float f3 = tlaVar.X1 + f2;
+                tlaVar.X1 = f3;
+                int i2 = (int) f3;
+                if (i2 != 0) {
+                    tlaVar.X1 = f3 - i2;
+                    j35Var.h(i2, 0);
+                }
+            }
         }
-        String str = valueOf;
-        en4Var.a();
-        String str2 = en4Var.c.b;
-        str2.getClass();
-        Build.MODEL.getClass();
-        Build.VERSION.RELEASE.getClass();
-        packageName.getClass();
-        String str3 = packageInfo.versionName;
-        if (str3 == null) {
-            str3 = str;
+        if (tlaVar.Z0 && (wkaVar = wkaVarArr[0]) == this) {
+            float abs = Math.abs(wkaVar.getTranslationX()) / wkaVarArr[0].getMeasuredWidth();
+            tlaVar.n1(abs, wkaVarArr[1].y);
+            if (tlaVar.q()) {
+                byte b = tlaVar.o0;
+                if (b == 2) {
+                    tlaVar.f0 = 1.0f - abs;
+                } else if (b == 1) {
+                    tlaVar.f0 = abs;
+                }
+                tlaVar.Q1(abs);
+                float W = tlaVar.W(abs);
+                tlaVar.g0 = W;
+                ImageView imageView = tlaVar.i0;
+                if (W != 0.0f && tlaVar.q() && !tlaVar.o0()) {
+                    i = 0;
+                } else {
+                    i = 4;
+                }
+                imageView.setVisibility(i);
+            } else {
+                tlaVar.f0 = 0.0f;
+            }
+            tlaVar.M1(false);
         }
-        Build.MANUFACTURER.getClass();
-        en4Var.a();
-        py8 g = t4.g(context);
-        en4Var.a();
-        return new dt(str2, new el(packageName, str3, str, g, t4.d(context)));
+        tlaVar.C();
+        ml3 ml3Var = tlaVar.G0;
+        if (ml3Var != null) {
+            ml3Var.setTranslationY(tlaVar.B1);
+        }
     }
 }

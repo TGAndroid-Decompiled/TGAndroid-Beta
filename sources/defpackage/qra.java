@@ -1,7 +1,19 @@
 package defpackage;
-public final class qra extends lk6 {
-    @Override
-    public final boolean r0() {
-        return true;
+
+import android.media.Spatializer;
+import android.media.Spatializer$OnSpatializerStateChangedListener;
+public final class qra implements Spatializer$OnSpatializerStateChangedListener {
+    public final Runnable a;
+
+    public qra(Runnable runnable) {
+        this.a = runnable;
+    }
+
+    public final void onSpatializerAvailableChanged(Spatializer spatializer, boolean z) {
+        this.a.run();
+    }
+
+    public final void onSpatializerEnabledChanged(Spatializer spatializer, boolean z) {
+        this.a.run();
     }
 }

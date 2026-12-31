@@ -1,259 +1,132 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.util.SparseIntArray;
-public class jr5 implements ule {
-    public final byte a;
-    public Object b;
-    public Object c;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class jr5 extends FrameLayout {
+    public final ir5 a;
+    public final wf0 b;
+    public AnimatorSet c;
+    public boolean d;
+    public boolean e;
+    public final boolean f;
 
-    public jr5(ule uleVar) {
-        this.a = (byte) 2;
-        this.b = new SparseIntArray();
-        this.c = uleVar;
-        k();
+    public jr5(Activity activity) {
+        super(activity);
+        ir5 ir5Var = new ir5(pm.M(104.0f), pm.M(111.0f), pm.M(12.0f), 8);
+        this.a = ir5Var;
+        ir5Var.b(3.0d);
+        if (!ir5Var.e) {
+            invalidate();
+        }
+        ir5Var.e = true;
+        wf0 wf0Var = new wf0(activity);
+        this.b = wf0Var;
+        addView(wf0Var, g2i.e(135, 135, 17));
+        setWillNotDraw(false);
+        AnimatorSet animatorSet = new AnimatorSet();
+        this.c = animatorSet;
+        animatorSet.playTogether(ObjectAnimator.ofFloat(this, View.SCALE_X, 1.0f, 1.05f, 1.0f, 1.05f, 1.0f), ObjectAnimator.ofFloat(this, View.SCALE_Y, 1.0f, 1.05f, 1.0f, 1.05f, 1.0f));
+        this.c.setInterpolator(t43.g);
+        this.c.setDuration(3000L);
+        boolean e = a3i.e(512);
+        this.f = e;
+        if (e) {
+            this.c.start();
+        }
+        setClipChildren(false);
     }
 
-    @Override
-    public final boolean a() {
-        switch (this.a) {
-            case 0:
-            default:
-                return yle.I.o();
-            case 1:
-                return true;
+    public final void a() {
+        if (this.d) {
+            return;
+        }
+        AnimatorSet animatorSet = this.c;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+        }
+        this.d = true;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.c = animatorSet2;
+        animatorSet2.playTogether(ObjectAnimator.ofFloat(this, View.SCALE_X, getScaleX(), 1.05f, 1.0f), ObjectAnimator.ofFloat(this, View.SCALE_Y, getScaleY(), 1.05f, 1.0f));
+        this.c.setInterpolator(t43.g);
+        this.c.setDuration(400L);
+        this.c.start();
+    }
+
+    public final void b(boolean z, boolean z2) {
+        ValueAnimator ofFloat;
+        if (this.e != z) {
+            this.e = z;
+            ir5 ir5Var = this.a;
+            if (z) {
+                ir5Var.b(3.0d);
+            }
+            if (ir5Var.h != z) {
+                ir5Var.h = z;
+                ValueAnimator valueAnimator = ir5Var.j;
+                if (valueAnimator != null) {
+                    valueAnimator.removeAllUpdateListeners();
+                    ir5Var.j.cancel();
+                }
+                if (z) {
+                    ofFloat = ValueAnimator.ofFloat(ir5Var.i, 0.0f);
+                    ir5Var.j = ofFloat;
+                    ir5Var.k = (int) (2000.0f / pm.t);
+                } else {
+                    ir5Var.k = 0;
+                    ofFloat = ValueAnimator.ofFloat(ir5Var.i, 1.0f);
+                    ir5Var.j = ofFloat;
+                }
+                ofFloat.addUpdateListener(new nb4(ir5Var, (byte) 24));
+                ValueAnimator valueAnimator2 = ir5Var.j;
+                if (z2) {
+                    valueAnimator2.setDuration(150L);
+                } else {
+                    valueAnimator2.setDuration(1000L);
+                }
+                ir5Var.j.start();
+                invalidate();
+            }
         }
     }
 
     @Override
-    public final ColorFilter b() {
-        switch (this.a) {
-            case 0:
-                return yle.p3;
-            case 1:
-                PorterDuffColorFilter porterDuffColorFilter = (PorterDuffColorFilter) this.b;
-                if (porterDuffColorFilter == null) {
-                    PorterDuffColorFilter porterDuffColorFilter2 = new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN);
-                    this.b = porterDuffColorFilter2;
-                    return porterDuffColorFilter2;
-                }
-                return porterDuffColorFilter;
-            default:
-                ule uleVar = (ule) this.c;
-                if (uleVar == null) {
-                    return yle.p3;
-                }
-                return uleVar.b();
+    public final void onDraw(Canvas canvas) {
+        if (this.f) {
+            ir5 ir5Var = this.a;
+            ir5Var.c();
+            ir5Var.a(canvas, getWidth() / 2, getHeight() / 2, this);
+        }
+        super.onDraw(canvas);
+    }
+
+    public void setAmplitude(double d) {
+        if (this.e) {
+            return;
+        }
+        int i = (d > 1.5d ? 1 : (d == 1.5d ? 0 : -1));
+        ir5 ir5Var = this.a;
+        if (i > 0) {
+            ir5Var.b(d);
+        } else {
+            ir5Var.b(0.0d);
         }
     }
 
-    @Override
-    public final Paint c(String str) {
-        switch (this.a) {
-            case 0:
-                return yle.W0(str);
-            case 1:
-                return ((y73) this.c).c(str);
-            default:
-                ule uleVar = (ule) this.c;
-                if (uleVar == null) {
-                    return yle.W0(str);
-                }
-                return uleVar.c(str);
+    public void setRoundRadius(int i) {
+        this.b.setRoundRadius(i);
+    }
+
+    public void setShowWaves(boolean z) {
+        ir5 ir5Var = this.a;
+        if (ir5Var.e != z) {
+            invalidate();
         }
-    }
-
-    @Override
-    public via d() {
-        switch (this.a) {
-            case 0:
-                return yle.X;
-            case 1:
-                return ((y73) this.c).d();
-            default:
-                return yle.M0((ule) this.c);
-        }
-    }
-
-    @Override
-    public final boolean e() {
-        byte b = this.a;
-        return apa.B0;
-    }
-
-    @Override
-    public final int f(int i) {
-        switch (this.a) {
-            case 0:
-            case 1:
-                return h(i);
-            default:
-                ule uleVar = (ule) this.c;
-                if (uleVar == null) {
-                    return yle.v0(null, i, false);
-                }
-                return uleVar.f(i);
-        }
-    }
-
-    @Override
-    public final boolean g() {
-        switch (this.a) {
-            case 0:
-            case 1:
-                return false;
-            default:
-                ule uleVar = (ule) this.c;
-                if (uleVar == null) {
-                    return yle.X.e();
-                }
-                return uleVar.g();
-        }
-    }
-
-    @Override
-    public final Drawable getDrawable(String str) {
-        switch (this.a) {
-            case 0:
-            case 1:
-                return null;
-            default:
-                ule uleVar = (ule) this.c;
-                if (uleVar == null) {
-                    return yle.R0(str);
-                }
-                return uleVar.getDrawable(str);
-        }
-    }
-
-    @Override
-    public final int h(int i) {
-        switch (this.a) {
-            case 0:
-                SparseIntArray sparseIntArray = (SparseIntArray) this.b;
-                int indexOfKey = sparseIntArray.indexOfKey(i);
-                if (indexOfKey >= 0) {
-                    return sparseIntArray.valueAt(indexOfKey);
-                }
-                return yle.t0(i);
-            case 1:
-                if (i == yle.A8) {
-                    return -14145495;
-                }
-                if (i != yle.y8) {
-                    if (i == yle.b5) {
-                        return -14737633;
-                    }
-                    if (i == yle.d5) {
-                        return -592138;
-                    }
-                    if (i == yle.l5) {
-                        return -8553091;
-                    }
-                    if (i == yle.tf) {
-                        return -16777216;
-                    }
-                    if (i == yle.wf) {
-                        return -1610612736;
-                    }
-                    if (i == yle.zf || i == yle.Df || i == yle.yf) {
-                        return -9539985;
-                    }
-                    if (i != yle.A6) {
-                        int i2 = yle.vi;
-                        if (i == i2) {
-                            return -11754001;
-                        }
-                        if (i == yle.c6) {
-                            return 536870911;
-                        }
-                        if (i != yle.oi && i != yle.ni && i != yle.pi) {
-                            if (i == yle.qi) {
-                                return 352321535;
-                            }
-                            if (i != yle.vf && i != i2) {
-                                if (i == yle.uf) {
-                                    return 780633991;
-                                }
-                                if (i == yle.U6) {
-                                    return -15921907;
-                                }
-                                y73 y73Var = (y73) this.c;
-                                if (y73Var != null) {
-                                    return y73Var.h(i);
-                                }
-                                return yle.v0(null, i, false);
-                            }
-                            return -7895161;
-                        }
-                    }
-                }
-                return -1;
-            default:
-                SparseIntArray sparseIntArray2 = (SparseIntArray) this.b;
-                int indexOfKey2 = sparseIntArray2.indexOfKey(i);
-                if (indexOfKey2 >= 0) {
-                    return sparseIntArray2.valueAt(indexOfKey2);
-                }
-                ule uleVar = (ule) this.c;
-                if (uleVar == null) {
-                    return yle.v0(null, i, false);
-                }
-                return uleVar.h(i);
-        }
-    }
-
-    @Override
-    public final void i(int i, int i2) {
-        switch (this.a) {
-            case 0:
-            case 1:
-                return;
-            default:
-                ule uleVar = (ule) this.c;
-                if (uleVar != null) {
-                    uleVar.i(i, i2);
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final int j(int i) {
-        switch (this.a) {
-            case 0:
-                return ((SparseIntArray) this.b).get(i);
-            case 1:
-                return h(i);
-            default:
-                ule uleVar = (ule) this.c;
-                if (uleVar == null) {
-                    return yle.v0(null, i, false);
-                }
-                return uleVar.j(i);
-        }
-    }
-
-    public jr5() {
-        this.a = (byte) 0;
-    }
-
-    public jr5(y73 y73Var) {
-        this.a = (byte) 1;
-        this.c = y73Var;
-    }
-
-    public void k() {
-    }
-
-    private final void l(int i, int i2) {
-    }
-
-    private final void m(int i, int i2) {
+        ir5Var.e = z;
     }
 }

@@ -1,16 +1,46 @@
 package defpackage;
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class coe extends n7 {
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class coe extends TLMethod {
+    public byte[] data_gasless;
+    public byte[] data_normal;
+    private int flags;
+    public String gaslessMessageBodyHash;
+    public String normalMessageBodyHash;
+    public long random_id;
+    public w7c user_id;
+
     @Override
-    public final void h() {
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return g8d.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void i() {
+    public final String getName() {
+        return "wallet.sendTransfer";
     }
 
     @Override
-    public final void l(EditTextBoldCursor editTextBoldCursor) {
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-639247902);
+        int i = this.flags;
+        if (this.data_gasless != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeByteArray(this.data_normal);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeByteArray(this.data_gasless);
+        }
+        this.user_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.random_id);
     }
 }

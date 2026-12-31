@@ -1,10 +1,53 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-public interface vc6 {
-    void V(o2c o2cVar, TLObject tLObject);
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.TextView;
+public final class vc6 extends TextView {
+    public int a;
+    public final oh2 b;
 
-    void a(o2c o2cVar);
+    public vc6(Context context) {
+        super(context);
+        this.a = -1;
+        this.b = new oh2((byte) 20);
+    }
 
-    void i1(TLObject tLObject);
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int i = this.a;
+        if (i < 0) {
+            if (getLayout() == null) {
+                i = 0;
+            } else {
+                i = (int) getLayout().getLineWidth(0);
+            }
+            this.a = i;
+        }
+        if (i > pm.M(100.0f)) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+            super.onDraw(canvas);
+            canvas.save();
+            RectF rectF = pm.P;
+            rectF.set(getWidth() - pm.M(15.0f), 0.0f, getWidth(), getHeight());
+            this.b.l(canvas, rectF, 2, 1.0f);
+            canvas.restore();
+            canvas.restore();
+            return;
+        }
+        super.onDraw(canvas);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(pm.M(100.0f), Integer.MIN_VALUE), i2);
+    }
+
+    @Override
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(charSequence, bufferType);
+        this.a = -1;
+    }
 }

@@ -1,35 +1,16 @@
 package defpackage;
 
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.VideoEncodingService;
-public final class cef implements Runnable {
-    public final byte a;
-    public final VideoEncodingService b;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class cef extends nef {
+    public final TwoStepVerificationActivity k0;
 
-    public cef(VideoEncodingService videoEncodingService, byte b) {
-        this.a = b;
-        this.b = videoEncodingService;
+    public cef(TwoStepVerificationActivity twoStepVerificationActivity, int i, led ledVar) {
+        super(i, 4, ledVar);
+        this.k0 = twoStepVerificationActivity;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        VideoEncodingService videoEncodingService = this.b;
-        switch (b) {
-            case 0:
-                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
-                videoEncodingService.b();
-                return;
-            default:
-                VideoEncodingService videoEncodingService3 = VideoEncodingService.e;
-                gw6 gw6Var = MediaController.x().e0;
-                if (gw6Var != null) {
-                    videoEncodingService.a(gw6Var);
-                    return;
-                } else {
-                    videoEncodingService.stopSelf();
-                    return;
-                }
-        }
+    public final void J0() {
+        this.k0.M = true;
     }
 }

@@ -1,41 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-import android.net.Uri;
-import org.telegram.tgnet.TLObject;
+import android.text.TextUtils;
 import org.telegram.ui.l;
 public final class ru implements Runnable {
-    public final byte a = 1;
-    public final TLObject b;
-    public final int c;
-    public final boolean d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
+    public final byte a;
+    public final l b;
+    public final String c;
 
-    public ru(e21 e21Var, ze[] zeVarArr, TLObject tLObject, int i, Uri uri, Context context, boolean z) {
-        this.e = e21Var;
-        this.f = zeVarArr;
-        this.b = tLObject;
-        this.c = i;
-        this.h = uri;
-        this.n = context;
-        this.d = z;
+    public ru(l lVar, String str, byte b) {
+        this.a = b;
+        this.b = lVar;
+        this.c = str;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ru.run():void");
-    }
-
-    public ru(l lVar, TLObject tLObject, int i, d5d d5dVar, dc7 dc7Var, boolean z, String str) {
-        this.e = lVar;
-        this.b = tLObject;
-        this.c = i;
-        this.f = d5dVar;
-        this.h = dc7Var;
-        this.d = z;
-        this.n = str;
+        byte b = this.a;
+        String str = this.c;
+        l lVar = this.b;
+        switch (b) {
+            case 0:
+                yc ycVar = lVar.l0.f0;
+                if (TextUtils.isEmpty(str)) {
+                    str = "about:blank";
+                }
+                ycVar.setText(str);
+                yc ycVar2 = lVar.l0.f0;
+                ycVar2.setSelection(ycVar2.getText().length());
+                pm.J3(lVar.l0.f0);
+                return;
+            default:
+                j4h.o(lVar.P, str, false, null);
+                return;
+        }
     }
 }

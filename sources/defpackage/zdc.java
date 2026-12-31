@@ -2,30 +2,39 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class zdc extends mdc {
-    public int color;
-    public String emoji;
-    public double temperature_c;
+import org.telegram.tgnet.TLObject;
+public final class zdc extends gac {
+    public int icon_color;
+    public long icon_emoji_id;
+    public boolean title_missing;
 
     @Override
     public final String getName() {
-        return "mediaAreaWeather";
+        return "messageActionTopicCreate";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.coordinates = ndc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.emoji = inputSerializedData.readString(z);
-        this.temperature_c = inputSerializedData.readDouble(z);
-        this.color = inputSerializedData.readInt32(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.title_missing = TLObject.hasFlag(readInt32, 2);
+        this.title = inputSerializedData.readString(z);
+        this.icon_color = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.icon_emoji_id = inputSerializedData.readInt64(z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1235637404);
-        this.coordinates.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.emoji);
-        outputSerializedData.writeDouble(this.temperature_c);
-        outputSerializedData.writeInt32(this.color);
+        outputSerializedData.writeInt32(228168278);
+        int flag = TLObject.setFlag(this.flags, 2, this.title_missing);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeInt32(this.icon_color);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt64(this.icon_emoji_id);
+        }
     }
 }

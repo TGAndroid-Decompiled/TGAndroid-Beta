@@ -5,28 +5,38 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
-public final class o6d extends TLObject {
-    public ArrayList<cnc> rules = new ArrayList<>();
-    public ArrayList<bxb> chats = new ArrayList<>();
-    public ArrayList<k2d> users = new ArrayList<>();
+public final class o6d extends a2d {
+    public int date;
+    private int flags;
+    public ArrayList<Integer> messages;
+    public int pts;
+    public int pts_count;
 
     @Override
     public final String getName() {
-        return "account.privacyRules";
+        return "updateReadMessagesContents";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.rules = Vector.deserialize(inputSerializedData, new rfe((byte) 20), z);
-        this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
-        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
+        this.flags = inputSerializedData.readInt32(z);
+        this.messages = Vector.deserializeInt(inputSerializedData, z);
+        this.pts = inputSerializedData.readInt32(z);
+        this.pts_count = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.date = inputSerializedData.readInt32(z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1352683077);
-        Vector.serialize(outputSerializedData, this.rules);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(-131960447);
+        outputSerializedData.writeInt32(this.flags);
+        Vector.serializeInt(outputSerializedData, this.messages);
+        outputSerializedData.writeInt32(this.pts);
+        outputSerializedData.writeInt32(this.pts_count);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.date);
+        }
     }
 }

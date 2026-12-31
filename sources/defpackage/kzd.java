@@ -5,46 +5,21 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class kzd extends TLMethod {
-    private int flags;
-    public int max_date;
-    public int max_id;
-    public int min_date;
-    public g8c parent_peer;
-    public g8c peer;
+    public String username;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return qcd.a(inputSerializedData, i, z);
+        return s8d.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.deleteSavedHistory";
+        return "account.updateUsername";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(1304758367);
-        int i = this.flags;
-        if (this.parent_peer != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.parent_peer.serializeToStream(outputSerializedData);
-        }
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.max_id);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeInt32(this.min_date);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeInt32(this.max_date);
-        }
+        outputSerializedData.writeInt32(1040964988);
+        outputSerializedData.writeString(this.username);
     }
 }

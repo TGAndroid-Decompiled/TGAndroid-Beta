@@ -1,14 +1,31 @@
 package defpackage;
 
-import android.view.textclassifier.TextClassificationManager;
-import android.view.textclassifier.TextClassifier;
-import android.widget.TextView;
-public abstract class sr {
-    public static TextClassifier a(TextView textView) {
-        TextClassificationManager textClassificationManager = (TextClassificationManager) textView.getContext().getSystemService(TextClassificationManager.class);
-        if (textClassificationManager != null) {
-            return textClassificationManager.getTextClassifier();
-        }
-        return TextClassifier.NO_OP;
-    }
+import android.graphics.drawable.Drawable;
+import android.widget.ListAdapter;
+public interface sr {
+    boolean a();
+
+    int b();
+
+    void c(int i);
+
+    CharSequence d();
+
+    void dismiss();
+
+    Drawable h();
+
+    void i(CharSequence charSequence);
+
+    void j(Drawable drawable);
+
+    void l(int i);
+
+    void m(int i);
+
+    void n(int i, int i2);
+
+    int o();
+
+    void p(ListAdapter listAdapter);
 }

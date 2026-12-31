@@ -1,61 +1,48 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-import java.lang.reflect.Method;
-import org.telegram.ui.SecretMediaViewer;
-public final class y7a extends AnimatorListenerAdapter {
-    public final byte a;
-    public final nm8 b;
+import android.content.Context;
+import android.view.View;
+public final class y7a extends y08 {
+    public final efb c;
+    public final Context d;
+    public final b8a e;
 
-    public y7a(nm8 nm8Var, byte b) {
-        this.a = b;
-        this.b = nm8Var;
+    public y7a(b8a b8aVar, efb efbVar, Context context) {
+        this.e = b8aVar;
+        this.c = efbVar;
+        this.d = context;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        nm8 nm8Var = this.b;
-        switch (b) {
-            case 0:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) nm8Var.b;
-                secretMediaViewer.b0.getNextView().setText((CharSequence) null);
-                km8 km8Var = secretMediaViewer.c0;
-                km8Var.o0 = false;
-                if (km8Var.p0 >= 0) {
-                    ((ViewGroup.MarginLayoutParams) km8Var.r0.getLayoutParams()).topMargin = km8Var.p0;
-                    km8Var.p0 = -1;
-                    km8Var.requestLayout();
-                    return;
-                }
-                return;
-            default:
-                ((SecretMediaViewer) nm8Var.b).b0.setTranslationY(0.0f);
-                return;
-        }
+    public final void a(erf erfVar, Object obj) {
+        erfVar.removeView((View) obj);
+        this.e.K.remove(obj);
     }
 
     @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                km8 km8Var = ((SecretMediaViewer) this.b.b).c0;
-                Method method = km8Var.i0;
-                if (method != null) {
-                    try {
-                        method.invoke(km8Var, null);
-                        return;
-                    } catch (Exception e) {
-                        ug4.g(e, true);
-                        return;
-                    }
-                }
-                return;
-            default:
-                super.onAnimationStart(animator);
-                return;
+    public final int b() {
+        return this.e.J.size();
+    }
+
+    @Override
+    public final Object e(erf erfVar, int i) {
+        b8a b8aVar = this.e;
+        x7a x7aVar = new x7a(this, this.c, this.d, b8aVar.L, new pk9(this, (byte) 6));
+        x7aVar.setTag(Integer.valueOf(i));
+        x7aVar.setShadowDrawable(b8aVar.s);
+        x7aVar.setPadding(0, pm.M(16.0f), 0, 0);
+        x7aVar.f(b8aVar.H, (a8a) b8aVar.J.get(i));
+        x7aVar.setListBottomPadding(b8aVar.d);
+        erfVar.addView(x7aVar);
+        b8aVar.K.add(x7aVar);
+        return x7aVar;
+    }
+
+    @Override
+    public final boolean f(View view, Object obj) {
+        if (view == obj) {
+            return true;
         }
+        return false;
     }
 }

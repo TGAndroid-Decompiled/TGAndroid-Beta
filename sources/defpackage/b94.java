@@ -1,178 +1,64 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-public final class b94 {
+import android.os.SystemClock;
+public final class b94 extends Exception {
+    public static final vd9 b;
     public final int a;
-    public final int b;
-    public final long c;
-    public final byte[] d;
 
-    public b94(long j, byte[] bArr, int i, int i2) {
+    static {
+        ?? yqVar = new yq(4, (byte) 6);
+        yqVar.J("ERROR_CODE_FAILED_RUNTIME_CHECK", 1001);
+        yqVar.J("ERROR_CODE_IO_UNSPECIFIED", 2000);
+        yqVar.J("ERROR_CODE_IO_NETWORK_CONNECTION_FAILED", 2001);
+        yqVar.J("ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT", 2002);
+        yqVar.J("ERROR_CODE_IO_INVALID_HTTP_CONTENT_TYPE", 2003);
+        yqVar.J("ERROR_CODE_IO_BAD_HTTP_STATUS", 2004);
+        yqVar.J("ERROR_CODE_IO_FILE_NOT_FOUND", 2005);
+        yqVar.J("ERROR_CODE_IO_NO_PERMISSION", 2006);
+        yqVar.J("ERROR_CODE_IO_CLEARTEXT_NOT_PERMITTED", 2007);
+        yqVar.J("ERROR_CODE_IO_READ_POSITION_OUT_OF_RANGE", 2008);
+        yqVar.J("ERROR_CODE_DECODER_INIT_FAILED", 3001);
+        yqVar.J("ERROR_CODE_DECODING_FAILED", 3002);
+        yqVar.J("ERROR_CODE_DECODING_FORMAT_UNSUPPORTED", 3003);
+        yqVar.J("ERROR_CODE_ENCODER_INIT_FAILED", 4001);
+        yqVar.J("ERROR_CODE_ENCODING_FAILED", 4002);
+        yqVar.J("ERROR_CODE_ENCODING_FORMAT_UNSUPPORTED", 4003);
+        yqVar.J("ERROR_CODE_VIDEO_FRAME_PROCESSING_FAILED", 5001);
+        yqVar.J("ERROR_CODE_AUDIO_PROCESSING_FAILED", 6001);
+        yqVar.J("ERROR_CODE_MUXING_FAILED", 7001);
+        yqVar.J("ERROR_CODE_MUXING_TIMEOUT", 7002);
+        yqVar.J("ERROR_CODE_MUXING_APPEND", 7003);
+        b = yqVar.H();
+    }
+
+    public b94(String str, Throwable th, int i, int i2) {
+        super(str, th);
         this.a = i;
-        this.b = i2;
-        this.c = j;
-        this.d = bArr;
+        SystemClock.elapsedRealtime();
     }
 
-    public static b94 a(long j, ByteOrder byteOrder) {
-        long[] jArr = {j};
-        ByteBuffer wrap = ByteBuffer.wrap(new byte[f94.F[4]]);
-        wrap.order(byteOrder);
-        wrap.putInt((int) jArr[0]);
-        return new b94(4, 1, wrap.array());
+    public static b94 a(int i, Throwable th) {
+        return new b94("Asset loader error", th, i, 0);
     }
 
-    public static b94 b(d94 d94Var, ByteOrder byteOrder) {
-        d94[] d94VarArr = {d94Var};
-        ByteBuffer wrap = ByteBuffer.wrap(new byte[f94.F[5]]);
-        wrap.order(byteOrder);
-        d94 d94Var2 = d94VarArr[0];
-        wrap.putInt((int) d94Var2.a);
-        wrap.putInt((int) d94Var2.b);
-        return new b94(5, 1, wrap.array());
+    public static b94 b(k40 k40Var, String str) {
+        StringBuilder p = qp8.p("Audio error: ", str, ", audioFormat=");
+        p.append(k40Var.a);
+        return new b94(p.toString(), k40Var, 6001, 0);
     }
 
-    public static b94 c(int i, ByteOrder byteOrder) {
-        ByteBuffer wrap = ByteBuffer.wrap(new byte[f94.F[3]]);
-        wrap.order(byteOrder);
-        wrap.putShort((short) new int[]{i}[0]);
-        return new b94(3, 1, wrap.array());
+    public static b94 c(Exception exc, int i, k44 k44Var) {
+        return new b94("Codec exception: " + k44Var, exc, i, 0);
     }
 
-    public final double d(ByteOrder byteOrder) {
-        Serializable g = g(byteOrder);
-        if (g != null) {
-            if (g instanceof String) {
-                return Double.parseDouble((String) g);
-            }
-            if (g instanceof long[]) {
-                long[] jArr = (long[]) g;
-                if (jArr.length == 1) {
-                    return jArr[0];
-                }
-                throw new NumberFormatException("There are more than one component");
-            } else if (g instanceof int[]) {
-                int[] iArr = (int[]) g;
-                if (iArr.length == 1) {
-                    return iArr[0];
-                }
-                throw new NumberFormatException("There are more than one component");
-            } else if (g instanceof double[]) {
-                double[] dArr = (double[]) g;
-                if (dArr.length == 1) {
-                    return dArr[0];
-                }
-                throw new NumberFormatException("There are more than one component");
-            } else if (g instanceof d94[]) {
-                d94[] d94VarArr = (d94[]) g;
-                if (d94VarArr.length == 1) {
-                    d94 d94Var = d94VarArr[0];
-                    return d94Var.a / d94Var.b;
-                }
-                throw new NumberFormatException("There are more than one component");
-            } else {
-                throw new NumberFormatException("Couldn't find a double value");
-            }
+    public static b94 d(Exception exc) {
+        if (exc instanceof RuntimeException) {
+            return new b94("Unexpected runtime error", exc, 1001, 0);
         }
-        throw new NumberFormatException("NULL can't be converted to a double value");
+        return new b94("Unexpected error", exc, 1000, 0);
     }
 
-    public final int e(ByteOrder byteOrder) {
-        Serializable g = g(byteOrder);
-        if (g != null) {
-            if (g instanceof String) {
-                return Integer.parseInt((String) g);
-            }
-            if (g instanceof long[]) {
-                long[] jArr = (long[]) g;
-                if (jArr.length == 1) {
-                    return (int) jArr[0];
-                }
-                throw new NumberFormatException("There are more than one component");
-            } else if (g instanceof int[]) {
-                int[] iArr = (int[]) g;
-                if (iArr.length == 1) {
-                    return iArr[0];
-                }
-                throw new NumberFormatException("There are more than one component");
-            } else {
-                throw new NumberFormatException("Couldn't find a integer value");
-            }
-        }
-        throw new NumberFormatException("NULL can't be converted to a integer value");
-    }
-
-    public final String f(ByteOrder byteOrder) {
-        Serializable g = g(byteOrder);
-        if (g != null) {
-            if (g instanceof String) {
-                return (String) g;
-            }
-            StringBuilder sb = new StringBuilder();
-            int i = 0;
-            if (g instanceof long[]) {
-                long[] jArr = (long[]) g;
-                while (i < jArr.length) {
-                    sb.append(jArr[i]);
-                    i++;
-                    if (i != jArr.length) {
-                        sb.append(",");
-                    }
-                }
-                return sb.toString();
-            } else if (g instanceof int[]) {
-                int[] iArr = (int[]) g;
-                while (i < iArr.length) {
-                    sb.append(iArr[i]);
-                    i++;
-                    if (i != iArr.length) {
-                        sb.append(",");
-                    }
-                }
-                return sb.toString();
-            } else if (g instanceof double[]) {
-                double[] dArr = (double[]) g;
-                while (i < dArr.length) {
-                    sb.append(dArr[i]);
-                    i++;
-                    if (i != dArr.length) {
-                        sb.append(",");
-                    }
-                }
-                return sb.toString();
-            } else if (g instanceof d94[]) {
-                d94[] d94VarArr = (d94[]) g;
-                while (i < d94VarArr.length) {
-                    sb.append(d94VarArr[i].a);
-                    sb.append('/');
-                    sb.append(d94VarArr[i].b);
-                    i++;
-                    if (i != d94VarArr.length) {
-                        sb.append(",");
-                    }
-                }
-                return sb.toString();
-            } else {
-                return null;
-            }
-        }
-        return null;
-    }
-
-    public final java.io.Serializable g(java.nio.ByteOrder r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b94.g(java.nio.ByteOrder):java.io.Serializable");
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("(");
-        sb.append(f94.E[this.a]);
-        sb.append(", data length:");
-        return mob.k(sb, this.d.length, ")");
-    }
-
-    public b94(int i, int i2, byte[] bArr) {
-        this(-1L, bArr, i, i2);
+    public static b94 e(kmf kmfVar) {
+        return new b94("Video frame processing error", kmfVar, 5001, 0);
     }
 }

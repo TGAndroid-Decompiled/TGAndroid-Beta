@@ -1,6 +1,15 @@
 package defpackage;
-public abstract class jwg {
-    public static final void a(int i) {
-        new Integer(i);
+public final class jwg {
+    static {
+        int i = qsg.a;
+        Class cls = jsg.a;
+        if (cls != null) {
+            try {
+                qsg qsgVar = (qsg) cls.getDeclaredMethod("getEmptyRegistry", null).invoke(null, null);
+                return;
+            } catch (Exception unused) {
+            }
+        }
+        int i2 = qsg.a;
     }
 }

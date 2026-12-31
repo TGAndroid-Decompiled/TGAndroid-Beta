@@ -1,14 +1,17 @@
 package defpackage;
+public final class azg implements lw7 {
+    public static final azg a = new Object();
 
-import android.os.IInterface;
-public interface azg extends IInterface {
-    boolean getBooleanFlagValue(String str, boolean z, int i);
+    static {
+        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)), 3)));
+    }
 
-    int getIntFlagValue(String str, int i, int i2);
-
-    long getLongFlagValue(String str, long j, int i);
-
-    String getStringFlagValue(String str, String str2, int i);
-
-    void init(pr5 pr5Var);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

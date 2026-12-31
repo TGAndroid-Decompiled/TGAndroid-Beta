@@ -1,12 +1,16 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.e;
 public final class frf {
-    public final TL_wallet.nftItem a;
-    public final wrf b;
+    public final e a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public float f;
+    public float g;
 
-    public frf(wrf wrfVar, TL_wallet.nftItem nftitem) {
-        this.b = wrfVar;
-        this.a = nftitem;
+    public frf(e eVar) {
+        this.a = eVar;
     }
 }

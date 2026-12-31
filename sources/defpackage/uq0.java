@@ -1,12 +1,58 @@
 package defpackage;
-public final class uq0 {
-    public boolean a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public String e;
-    public long f;
-    public int g;
-    public int h;
-    public String i;
+
+import android.os.AsyncTask;
+import android.os.Build;
+import android.util.Pair;
+import java.net.HttpURLConnection;
+import java.net.URL;
+public final class uq0 extends AsyncTask {
+    public String a;
+    public long b;
+    public final String c;
+    public final d d;
+
+    public uq0(String str, d dVar) {
+        this.c = str;
+        this.d = dVar;
+    }
+
+    @Override
+    public final Object doInBackground(Object[] objArr) {
+        String[] strArr = (String[]) objArr;
+        try {
+            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(this.c).openConnection();
+            httpURLConnection.setRequestMethod("GET");
+            httpURLConnection.setRequestProperty("Accept-Encoding", "identity");
+            httpURLConnection.setConnectTimeout(1000);
+            httpURLConnection.setReadTimeout(1000);
+            httpURLConnection.setUseCaches(false);
+            httpURLConnection.setDefaultUseCaches(false);
+            httpURLConnection.setDoOutput(false);
+            httpURLConnection.setDoInput(false);
+            httpURLConnection.getResponseCode();
+            if (Build.VERSION.SDK_INT >= 24) {
+                this.b = httpURLConnection.getContentLengthLong();
+            } else {
+                this.b = httpURLConnection.getContentLength();
+            }
+            String contentType = httpURLConnection.getContentType();
+            this.a = contentType;
+            if (contentType.contains("; ")) {
+                String str = this.a;
+                this.a = str.substring(0, str.indexOf("; "));
+            }
+            httpURLConnection.getInputStream().close();
+            return null;
+        } catch (Exception e) {
+            qe4.g(e, true);
+            return null;
+        }
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        String str = (String) obj;
+        ar0.h.put(this.c, new Pair(this.a, Long.valueOf(this.b)));
+        this.d.a(this.a, Long.valueOf(this.b));
+    }
 }

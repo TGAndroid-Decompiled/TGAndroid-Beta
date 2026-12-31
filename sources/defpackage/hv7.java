@@ -1,59 +1,60 @@
 package defpackage;
 
-import android.content.Context;
-import android.net.Uri;
-import android.text.TextUtils;
+import android.content.SharedPreferences;
+import org.telegram.ui.NotificationsSettingsActivity;
 public final class hv7 implements Runnable {
-    public final byte a;
-    public final ov7 b;
-    public final String c;
+    public final NotificationsSettingsActivity a;
+    public final byte b;
+    public final boolean c;
+    public final iu7 d;
+    public final int e;
 
-    public hv7(ov7 ov7Var, String str, byte b) {
-        this.a = b;
-        this.b = ov7Var;
-        this.c = str;
+    public hv7(NotificationsSettingsActivity notificationsSettingsActivity, int i, boolean z, iu7 iu7Var, int i2) {
+        this.a = notificationsSettingsActivity;
+        this.b = i;
+        this.c = z;
+        this.d = iu7Var;
+        this.e = i2;
     }
 
     @Override
     public final void run() {
-        switch (this.a) {
-            case 0:
-                this.b.k(new gvf(this.c));
-                return;
-            case 1:
-                ov7 ov7Var = this.b;
-                String str = this.c;
-                String str2 = (String) ov7Var.d().r4.Y1.g;
-                if (TextUtils.isEmpty(str2)) {
-                    str2 = "https://tonviewer.com/";
-                } else if (!str2.endsWith("/")) {
-                    str2 = str2.concat("/");
-                }
-                Context context = ov7Var.a.getContext();
-                f21.w(context, str2 + Uri.encode(str), false);
-                return;
-            case 2:
-                ov7 ov7Var2 = this.b;
-                String str3 = this.c;
-                ov7Var2.a();
-                f21.u(ov7Var2.a.getContext(), "https://fragment.com/username/".concat(str3));
-                return;
-            case 3:
-                f21.u(this.b.a.getContext(), "tel:".concat(this.c));
-                return;
-            case 4:
-                ov7 ov7Var3 = this.b;
-                nm.g(this.c);
-                ov7Var3.c().i(fj6.M0(2131746827, null)).j();
-                return;
-            case 5:
-                f21.u(this.b.a.getContext(), "tel:".concat(this.c));
-                return;
-            default:
-                ov7 ov7Var4 = this.b;
-                nm.g(this.c);
-                ov7Var4.c().i(fj6.M0(2131746827, null)).j();
-                return;
+        int i;
+        NotificationsSettingsActivity notificationsSettingsActivity = this.a;
+        notificationsSettingsActivity.getClass();
+        byte b = this.b;
+        boolean z = this.c;
+        if (b == 3) {
+            SharedPreferences.Editor edit = notificationsSettingsActivity.getNotificationsSettings().edit();
+            if (z) {
+                edit.remove("EnableAllStories");
+            } else {
+                edit.putBoolean("EnableAllStories", true);
+            }
+            edit.apply();
+            notificationsSettingsActivity.getNotificationsController().f0(b);
+        } else if (b != 4 && b != 5) {
+            vu7 notificationsController = notificationsSettingsActivity.getNotificationsController();
+            if (!z) {
+                i = 0;
+            } else {
+                i = Integer.MAX_VALUE;
+            }
+            notificationsController.X(b, i);
+        } else {
+            SharedPreferences.Editor edit2 = notificationsSettingsActivity.getNotificationsSettings().edit();
+            if (z) {
+                edit2.putBoolean("EnableReactionsMessages", false);
+                edit2.putBoolean("EnableReactionsStories", false);
+            } else {
+                edit2.putBoolean("EnableReactionsMessages", true);
+                edit2.putBoolean("EnableReactionsStories", true);
+            }
+            edit2.apply();
+            notificationsSettingsActivity.getNotificationsController().f0(b);
+            notificationsSettingsActivity.getNotificationsController().g(b);
         }
+        this.d.e.b(0, !z, true);
+        notificationsSettingsActivity.c.g(this.e);
     }
 }

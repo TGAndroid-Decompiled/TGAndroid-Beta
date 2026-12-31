@@ -1,3 +1,4 @@
 package defpackage;
-public final class qdg extends i5g {
+public abstract class qdg {
+    public static final op a = new op("Fpnv.API", new iv5((byte) 1), new Object());
 }

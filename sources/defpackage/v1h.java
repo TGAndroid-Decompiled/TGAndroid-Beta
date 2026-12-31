@@ -1,23 +1,21 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class v1h extends c4 {
-    public static final Parcelable.Creator<v1h> CREATOR = new pvg((byte) 25);
-    public final int a;
-    public final String b;
+import java.nio.charset.Charset;
+public final class v1h {
+    public static final hwg b = new hwg((byte) 1);
+    public final j2h a;
 
-    public v1h(int i, String str) {
-        this.a = i;
-        this.b = str;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        n0i.l(parcel, 3, this.b);
-        n0i.s(parcel, r);
+    public v1h() {
+        b4h b4hVar;
+        try {
+            b4hVar = (b4h) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
+        } catch (Exception unused) {
+            b4hVar = b;
+        }
+        b4h[] b4hVarArr = {hwg.b, b4hVar};
+        ?? obj = new Object();
+        obj.a = b4hVarArr;
+        Charset charset = twg.a;
+        this.a = obj;
     }
 }

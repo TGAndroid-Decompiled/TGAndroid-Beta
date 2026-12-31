@@ -1,14 +1,17 @@
 package defpackage;
+public final class bih implements lw7 {
+    public static final bih a = new Object();
 
-import java.util.concurrent.Executor;
-public final class bih {
-    public static final bih d = new bih(null, null);
-    public final Runnable a;
-    public final Executor b;
-    public bih c;
+    static {
+        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)), 3)), 4)));
+    }
 
-    public bih(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

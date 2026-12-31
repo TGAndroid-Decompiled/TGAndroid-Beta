@@ -1,7 +1,14 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-public final class eqe {
-    public Bitmap a;
-    public long b;
+import android.graphics.Paint;
+public interface eqe {
+    Paint getHeaderPaint();
+
+    Paint getLinePaint();
+
+    Paint getStripPaint();
+
+    void h(ype ypeVar, int i);
+
+    ype j(kmc kmcVar, int i);
 }

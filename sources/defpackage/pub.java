@@ -2,25 +2,23 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class pub extends mub {
-    public long new_value;
-    public long prev_value;
+import org.telegram.tgnet.TLObject;
+public final class pub extends TLObject {
+    public int period;
 
     @Override
     public final String getName() {
-        return "channelAdminLogEventActionChangeBackgroundEmoji";
+        return "defaultHistoryTTL";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.prev_value = inputSerializedData.readInt64(z);
-        this.new_value = inputSerializedData.readInt64(z);
+        this.period = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1147126836);
-        outputSerializedData.writeInt64(this.prev_value);
-        outputSerializedData.writeInt64(this.new_value);
+        outputSerializedData.writeInt32(1135897376);
+        outputSerializedData.writeInt32(this.period);
     }
 }

@@ -8,70 +8,71 @@ import android.graphics.drawable.Drawable;
 import android.graphics.drawable.RippleDrawable;
 import android.net.Uri;
 import android.util.AttributeSet;
+import android.widget.ImageButton;
 import android.widget.ImageView;
-public class xq extends ImageView {
-    public final tz4 a;
-    public final wq b;
+public class xq extends ImageButton {
+    public final dx4 a;
+    public final yq b;
     public boolean c;
 
     public xq(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        ere.a(context);
+        a0f.a(context);
         this.c = false;
-        bpe.a(getContext(), this);
-        tz4 tz4Var = new tz4(this);
-        this.a = tz4Var;
-        tz4Var.h(attributeSet, i);
-        wq wqVar = new wq(this);
-        this.b = wqVar;
-        wqVar.u(attributeSet, i);
+        xxe.a(getContext(), this);
+        dx4 dx4Var = new dx4(this);
+        this.a = dx4Var;
+        dx4Var.h(attributeSet, i);
+        yq yqVar = new yq(this);
+        this.b = yqVar;
+        yqVar.v(attributeSet, i);
     }
 
     @Override
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        tz4 tz4Var = this.a;
-        if (tz4Var != null) {
-            tz4Var.b();
+        dx4 dx4Var = this.a;
+        if (dx4Var != null) {
+            dx4Var.b();
         }
-        wq wqVar = this.b;
-        if (wqVar != null) {
-            wqVar.c();
+        yq yqVar = this.b;
+        if (yqVar != null) {
+            yqVar.d();
         }
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        tz4 tz4Var = this.a;
-        if (tz4Var != null) {
-            return tz4Var.f();
+        dx4 dx4Var = this.a;
+        if (dx4Var != null) {
+            return dx4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        tz4 tz4Var = this.a;
-        if (tz4Var != null) {
-            return tz4Var.g();
+        dx4 dx4Var = this.a;
+        if (dx4Var != null) {
+            return dx4Var.g();
         }
         return null;
     }
 
     public ColorStateList getSupportImageTintList() {
-        i64 i64Var;
-        wq wqVar = this.b;
-        if (wqVar == null || (i64Var = (i64) wqVar.d) == null) {
+        k44 k44Var;
+        yq yqVar = this.b;
+        if (yqVar == null || (k44Var = (k44) yqVar.d) == null) {
             return null;
         }
-        return (ColorStateList) i64Var.d;
+        return (ColorStateList) k44Var.d;
     }
 
     public PorterDuff.Mode getSupportImageTintMode() {
-        i64 i64Var;
-        wq wqVar = this.b;
-        if (wqVar == null || (i64Var = (i64) wqVar.d) == null) {
+        k44 k44Var;
+        yq yqVar = this.b;
+        if (yqVar == null || (k44Var = (k44) yqVar.d) == null) {
             return null;
         }
-        return (PorterDuff.Mode) i64Var.e;
+        return (PorterDuff.Mode) k44Var.e;
     }
 
     @Override
@@ -85,43 +86,43 @@ public class xq extends ImageView {
     @Override
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        tz4 tz4Var = this.a;
-        if (tz4Var != null) {
-            tz4Var.i();
+        dx4 dx4Var = this.a;
+        if (dx4Var != null) {
+            dx4Var.i();
         }
     }
 
     @Override
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        tz4 tz4Var = this.a;
-        if (tz4Var != null) {
-            tz4Var.j(i);
+        dx4 dx4Var = this.a;
+        if (dx4Var != null) {
+            dx4Var.j(i);
         }
     }
 
     @Override
     public void setImageBitmap(Bitmap bitmap) {
         super.setImageBitmap(bitmap);
-        wq wqVar = this.b;
-        if (wqVar != null) {
-            wqVar.c();
+        yq yqVar = this.b;
+        if (yqVar != null) {
+            yqVar.d();
         }
     }
 
     @Override
     public void setImageDrawable(Drawable drawable) {
-        wq wqVar = this.b;
-        if (wqVar != null && drawable != null && !this.c) {
-            wqVar.b = drawable.getLevel();
+        yq yqVar = this.b;
+        if (yqVar != null && drawable != null && !this.c) {
+            yqVar.b = drawable.getLevel();
         }
         super.setImageDrawable(drawable);
-        if (wqVar != null) {
-            wqVar.c();
+        if (yqVar != null) {
+            yqVar.d();
             if (!this.c) {
-                ImageView imageView = (ImageView) wqVar.c;
+                ImageView imageView = (ImageView) yqVar.c;
                 if (imageView.getDrawable() != null) {
-                    imageView.getDrawable().setLevel(wqVar.b);
+                    imageView.getDrawable().setLevel(yqVar.b);
                 }
             }
         }
@@ -135,70 +136,68 @@ public class xq extends ImageView {
 
     @Override
     public void setImageResource(int i) {
-        wq wqVar = this.b;
-        if (wqVar != null) {
-            ImageView imageView = (ImageView) wqVar.c;
-            if (i != 0) {
-                Drawable a = wsg.a(imageView.getContext(), i);
-                if (a != null) {
-                    tu3.a(a);
-                }
-                imageView.setImageDrawable(a);
-            } else {
-                imageView.setImageDrawable(null);
+        yq yqVar = this.b;
+        ImageView imageView = (ImageView) yqVar.c;
+        if (i != 0) {
+            Drawable a = h1h.a(imageView.getContext(), i);
+            if (a != null) {
+                dt3.a(a);
             }
-            wqVar.c();
+            imageView.setImageDrawable(a);
+        } else {
+            imageView.setImageDrawable(null);
         }
+        yqVar.d();
     }
 
     @Override
     public void setImageURI(Uri uri) {
         super.setImageURI(uri);
-        wq wqVar = this.b;
-        if (wqVar != null) {
-            wqVar.c();
+        yq yqVar = this.b;
+        if (yqVar != null) {
+            yqVar.d();
         }
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        tz4 tz4Var = this.a;
-        if (tz4Var != null) {
-            tz4Var.p(colorStateList);
+        dx4 dx4Var = this.a;
+        if (dx4Var != null) {
+            dx4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        tz4 tz4Var = this.a;
-        if (tz4Var != null) {
-            tz4Var.q(mode);
+        dx4 dx4Var = this.a;
+        if (dx4Var != null) {
+            dx4Var.q(mode);
         }
     }
 
     public void setSupportImageTintList(ColorStateList colorStateList) {
-        wq wqVar = this.b;
-        if (wqVar != null) {
-            i64 i64Var = (i64) wqVar.d;
-            if (i64Var == null) {
-                i64Var = new i64();
-                wqVar.d = i64Var;
+        yq yqVar = this.b;
+        if (yqVar != null) {
+            k44 k44Var = (k44) yqVar.d;
+            if (k44Var == null) {
+                k44Var = new k44();
+                yqVar.d = k44Var;
             }
-            i64Var.d = colorStateList;
-            i64Var.c = true;
-            wqVar.c();
+            k44Var.d = colorStateList;
+            k44Var.c = true;
+            yqVar.d();
         }
     }
 
     public void setSupportImageTintMode(PorterDuff.Mode mode) {
-        wq wqVar = this.b;
-        if (wqVar != null) {
-            i64 i64Var = (i64) wqVar.d;
-            if (i64Var == null) {
-                i64Var = new i64();
-                wqVar.d = i64Var;
+        yq yqVar = this.b;
+        if (yqVar != null) {
+            k44 k44Var = (k44) yqVar.d;
+            if (k44Var == null) {
+                k44Var = new k44();
+                yqVar.d = k44Var;
             }
-            i64Var.e = mode;
-            i64Var.b = true;
-            wqVar.c();
+            k44Var.e = mode;
+            k44Var.b = true;
+            yqVar.d();
         }
     }
 }

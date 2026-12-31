@@ -1,4 +1,6 @@
 package defpackage;
+
+import android.media.MediaCodecInfo;
 public interface yb3 {
-    void a(zb3 zb3Var);
+    int a(MediaCodecInfo mediaCodecInfo);
 }

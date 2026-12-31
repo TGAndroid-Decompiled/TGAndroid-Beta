@@ -1,63 +1,40 @@
 package defpackage;
-
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class e90 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final int c;
-    public final long d;
-    public final int e;
-    public final Object f;
-
-    public e90(int i, int i2, long j, cn7 cn7Var, ArrayList arrayList) {
-        this.a = (byte) 5;
-        this.b = cn7Var;
-        this.d = j;
-        this.f = arrayList;
-        this.c = i;
-        this.e = i2;
-    }
+public final class e90 implements lw7 {
+    public static final e90 a = new Object();
+    public static final hd4 b = new hd4("projectNumber", c50.o(c50.n(p19.class, new dz(1))));
+    public static final hd4 c = new hd4("messageId", c50.o(c50.n(p19.class, new dz(2))));
+    public static final hd4 d = new hd4("instanceId", c50.o(c50.n(p19.class, new dz(3))));
+    public static final hd4 e = new hd4("messageType", c50.o(c50.n(p19.class, new dz(4))));
+    public static final hd4 f = new hd4("sdkPlatform", c50.o(c50.n(p19.class, new dz(5))));
+    public static final hd4 g = new hd4("packageName", c50.o(c50.n(p19.class, new dz(6))));
+    public static final hd4 h = new hd4("collapseKey", c50.o(c50.n(p19.class, new dz(7))));
+    public static final hd4 i = new hd4("priority", c50.o(c50.n(p19.class, new dz(8))));
+    public static final hd4 j = new hd4("ttl", c50.o(c50.n(p19.class, new dz(9))));
+    public static final hd4 k = new hd4("topic", c50.o(c50.n(p19.class, new dz(10))));
+    public static final hd4 l = new hd4("bulkId", c50.o(c50.n(p19.class, new dz(11))));
+    public static final hd4 m = new hd4("event", c50.o(c50.n(p19.class, new dz(12))));
+    public static final hd4 n = new hd4("analyticsLabel", c50.o(c50.n(p19.class, new dz(13))));
+    public static final hd4 o = new hd4("campaignId", c50.o(c50.n(p19.class, new dz(14))));
+    public static final hd4 p = new hd4("composerLabel", c50.o(c50.n(p19.class, new dz(15))));
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.e90.run():void");
-    }
-
-    public e90(j5 j5Var, TLObject tLObject, int i, long j, int i2, byte b) {
-        this.a = b;
-        this.b = j5Var;
-        this.f = tLObject;
-        this.c = i;
-        this.d = j;
-        this.e = i2;
-    }
-
-    public e90(rf6 rf6Var, int i, float[] fArr, int i2, long j) {
-        this.a = (byte) 2;
-        this.b = rf6Var;
-        this.c = i;
-        this.f = fArr;
-        this.e = i2;
-        this.d = j;
-    }
-
-    public e90(zz6 zz6Var, ArrayList arrayList, int i, int i2, long j) {
-        this.a = (byte) 3;
-        this.b = zz6Var;
-        this.f = arrayList;
-        this.c = i;
-        this.e = i2;
-        this.d = j;
-    }
-
-    public e90(cn7 cn7Var, int i, TLRPC.TL_forumTopic tL_forumTopic, long j, int i2) {
-        this.a = (byte) 4;
-        this.b = cn7Var;
-        this.c = i;
-        this.f = tL_forumTopic;
-        this.d = j;
-        this.e = i2;
+    public final void a(Object obj, Object obj2) {
+        bj7 bj7Var = (bj7) obj;
+        mw7 mw7Var = (mw7) obj2;
+        mw7Var.g(b, bj7Var.a);
+        mw7Var.a(c, bj7Var.b);
+        mw7Var.a(d, bj7Var.c);
+        mw7Var.a(e, bj7Var.d);
+        mw7Var.a(f, aj7.ANDROID);
+        mw7Var.a(g, bj7Var.e);
+        mw7Var.a(h, bj7Var.f);
+        mw7Var.e(i, bj7Var.g);
+        mw7Var.e(j, bj7Var.h);
+        mw7Var.a(k, bj7Var.i);
+        mw7Var.g(l, 0L);
+        mw7Var.a(m, yi7.MESSAGE_DELIVERED);
+        mw7Var.a(n, bj7Var.j);
+        mw7Var.g(o, 0L);
+        mw7Var.a(p, bj7Var.k);
     }
 }

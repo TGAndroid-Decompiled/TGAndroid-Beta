@@ -1,285 +1,89 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.opengl.GLSurfaceView;
-import android.os.Build;
-import android.view.Choreographer;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.SurfaceHolder;
-import android.view.View;
-import android.view.ViewParent;
-import android.view.animation.LinearInterpolator;
-import android.view.animation.OvershootInterpolator;
-import java.util.ArrayList;
-public abstract class ep3 extends GLSurfaceView implements Choreographer.FrameCallback {
-    public static final int O = 0;
-    public volatile boolean H;
-    public volatile int I;
-    public long J;
-    public volatile int K;
-    public final ArrayList L;
-    public float M;
-    public float N;
-    public final by4 a;
-    public final GestureDetector b;
-    public c5b c;
-    public ValueAnimator d;
-    public boolean e;
-    public boolean f;
-    public boolean h;
-    public boolean n;
-    public volatile boolean r;
-    public boolean s;
-    public Runnable w;
-    public volatile float x;
-    public volatile boolean y;
+import android.content.SharedPreferences;
+import java.io.File;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.TimeUnit;
+import org.telegram.messenger.voip.OpusDred;
+import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.Dictation.DictationLid;
+public final class ep3 implements Runnable {
+    public final byte a;
+    public final File b;
 
-    public ep3(Context context) {
-        super(context);
-        this.f = true;
-        this.x = 1.0f;
-        this.L = new ArrayList();
-        this.M = 1.0f;
-        this.N = 1.0f;
-        setEGLContextClientVersion(3);
-        setEGLConfigChooser(8, 8, 8, 8, 16, 0);
-        getHolder().setFormat(-3);
-        setZOrderOnTop(true);
-        this.a = new by4(context, 1, 4);
-        setRenderer(new cp3(this));
-        setRenderMode(0);
-        this.b = new GestureDetector(context, new dp3(this, (byte) 0));
-    }
-
-    public final void a() {
-        ValueAnimator valueAnimator = this.d;
-        if (valueAnimator == null) {
-            return;
-        }
-        valueAnimator.removeAllListeners();
-        this.d.cancel();
-        this.d = null;
-    }
-
-    public final void b(ArrayList arrayList) {
-        int i;
-        ArrayList arrayList2 = new ArrayList();
-        synchronized (this.L) {
-            int size = arrayList.size();
-            i = 0;
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                Runnable runnable = (Runnable) obj;
-                if (this.L.remove(runnable)) {
-                    arrayList2.add(runnable);
-                }
-            }
-        }
-        int size2 = arrayList2.size();
-        while (i < size2) {
-            Object obj2 = arrayList2.get(i);
-            i++;
-            ((Runnable) obj2).run();
-        }
-    }
-
-    public final void c() {
-        a();
-        by4 by4Var = this.a;
-        float f = by4Var.d;
-        float f2 = by4Var.i;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
-        this.d = ofFloat;
-        ofFloat.setDuration(600L);
-        this.d.setInterpolator(new OvershootInterpolator());
-        this.d.addUpdateListener(new jz1(this, f, f2, (byte) 1));
-        this.d.addListener(new dh2(this, (byte) 16));
-        this.d.start();
-        c5b c5bVar = this.c;
-        if (c5bVar != null) {
-            c5bVar.b(Math.abs(f + f2));
-        }
-    }
-
-    public final void d(int i) {
-        if (this.e && i == this.I) {
-            ap3 ap3Var = new ap3(this, i, (byte) 0);
-            if (Build.VERSION.SDK_INT >= 29 && isHardwareAccelerated()) {
-                getViewTreeObserver().registerFrameCommitCallback(ap3Var);
-                getRootView().invalidate();
-                return;
-            }
-            postOnAnimation(ap3Var);
-        }
+    public ep3(File file, byte b) {
+        this.a = b;
+        this.b = file;
     }
 
     @Override
-    public final void doFrame(long j) {
-        float f;
-        if (this.e && !this.f && !this.r) {
-            if (Build.VERSION.SDK_INT < 34) {
-                f = getAlpha();
-            } else {
-                f = 1.0f;
-            }
-            for (ViewParent parent = getParent(); parent instanceof View; parent = parent.getParent()) {
-                f *= ((View) parent).getAlpha();
-            }
-            this.x = f;
-            long j2 = this.J;
-            if (j2 != 0) {
-                if (j >= j2) {
-                    if (j - j2 <= 16666666) {
-                        j = j2;
-                        this.J = j + 16666666;
-                        requestRender();
+    public final void run() {
+        int c;
+        byte b = this.a;
+        File file = this.b;
+        switch (b) {
+            case 0:
+                ExecutorService executorService = DictationLid.a;
+                SharedPreferences g1 = gg7.g1();
+                boolean z = true;
+                long[] jArr = {0};
+                try {
+                    CountDownLatch e = np3.e();
+                    if (e != null) {
+                        try {
+                            e.await(20000L, TimeUnit.MILLISECONDS);
+                        } catch (InterruptedException unused) {
+                        }
                     }
+                    y1d f = np3.f(np3.a(), "tinylid");
+                    if (f == null && !file.exists()) {
+                        qe4.b("Dictation: tinylid: not on the server");
+                    }
+                    if (np3.i(f, file)) {
+                        qe4.b("Dictation: tinylid: a newer model on the server, updating");
+                    }
+                    c = np3.c(f, file, true, new mm2(jArr, (byte) 29));
+                    if (c >= 0) {
+                        g1.edit().putLong("tinylid_checked", System.currentTimeMillis()).apply();
+                    }
+                } catch (Throwable th) {
+                    th = th;
+                    z = false;
                 }
-                Choreographer.getInstance().postFrameCallback(this);
-            }
-            this.J = j;
-            this.J = j + 16666666;
-            requestRender();
-            Choreographer.getInstance().postFrameCallback(this);
+                if (c > 0) {
+                    DictationLid.e = true;
+                    DictationLid.g = true;
+                    try {
+                        DictationLid.a.execute(new ep3(file, (byte) 2));
+                    } catch (Throwable th2) {
+                        th = th2;
+                        try {
+                            qe4.e("Dictation: tinylid: download failed", th);
+                            break;
+                        } finally {
+                            if (!z) {
+                                DictationLid.h = false;
+                            }
+                            DictationLid.f = false;
+                            DictationLid.h();
+                            DictationAsr.g0("tinylid.bin");
+                        }
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                DictationLid.g(file);
+                return;
+            case 2:
+                DictationLid.g(file);
+                DictationLid.h = false;
+                DictationLid.h();
+                return;
+            default:
+                OpusDred.lambda$loadDocument$10(file);
+                return;
         }
-    }
-
-    public final void e() {
-        if (this.e && !this.f && this.h && !this.n && this.d == null) {
-            float f = this.a.d;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 360.0f + f);
-            this.d = ofFloat;
-            ofFloat.setDuration(10540L);
-            this.d.setRepeatCount(-1);
-            this.d.setInterpolator(new LinearInterpolator());
-            this.d.addUpdateListener(new jt1(this, (byte) 22));
-            this.d.start();
-        }
-    }
-
-    public final void f() {
-        if (this.N == 1.0f) {
-            getHolder().setSizeFromLayout();
-        } else if (getWidth() > 0 && getHeight() > 0) {
-            getHolder().setFixedSize(Math.round(getWidth() * this.N), Math.round(getHeight() * this.N));
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e = true;
-        setPaused(this.f);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        ArrayList arrayList;
-        this.e = false;
-        this.s = false;
-        this.K++;
-        Choreographer.getInstance().removeFrameCallback(this);
-        this.J = 0L;
-        a();
-        super.onDetachedFromWindow();
-        synchronized (this.L) {
-            arrayList = new ArrayList(this.L);
-        }
-        b(arrayList);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        if (this.N > 1.0f) {
-            f();
-        }
-    }
-
-    @Override
-    public boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getActionMasked() == 0) {
-            if (getParent() != null) {
-                getParent().requestDisallowInterceptTouchEvent(true);
-            }
-        } else if (motionEvent.getActionMasked() == 1 || motionEvent.getActionMasked() == 3) {
-            this.n = false;
-            c();
-            if (getParent() != null) {
-                getParent().requestDisallowInterceptTouchEvent(false);
-            }
-        }
-        return this.b.onTouchEvent(motionEvent);
-    }
-
-    public void setIdleAnimationEnabled(boolean z) {
-        this.h = z;
-        if (z) {
-            e();
-        } else {
-            a();
-        }
-    }
-
-    public void setPaused(boolean z) {
-        this.f = z;
-        Choreographer.getInstance().removeFrameCallback(this);
-        this.J = 0L;
-        if (z) {
-            a();
-        } else if (this.e && !this.r) {
-            e();
-            Choreographer.getInstance().postFrameCallback(this);
-        }
-    }
-
-    public void setRenderScale(float f) {
-        float max = Math.max(1.0f, Math.min(this.N, f));
-        if (this.M == max) {
-            return;
-        }
-        this.M = max;
-        this.a.h = max / this.N;
-    }
-
-    public void setStarParticlesView(c5b c5bVar) {
-        this.c = c5bVar;
-    }
-
-    @Override
-    public final void surfaceCreated(SurfaceHolder surfaceHolder) {
-        this.I++;
-        this.H = false;
-        this.y = false;
-        this.s = false;
-        super.surfaceCreated(surfaceHolder);
-    }
-
-    @Override
-    public final void surfaceDestroyed(SurfaceHolder surfaceHolder) {
-        ArrayList arrayList;
-        this.I++;
-        this.H = false;
-        this.y = false;
-        this.s = false;
-        super.surfaceDestroyed(surfaceHolder);
-        synchronized (this.L) {
-            arrayList = new ArrayList(this.L);
-        }
-        b(arrayList);
-    }
-
-    @Override
-    public final void surfaceRedrawNeededAsync(SurfaceHolder surfaceHolder, Runnable runnable) {
-        ArrayList arrayList;
-        synchronized (this.L) {
-            this.L.add(new bv2(runnable, (byte) 1));
-            arrayList = new ArrayList(this.L);
-        }
-        super.surfaceRedrawNeededAsync(surfaceHolder, new ah3(this, arrayList, (byte) 13));
     }
 }

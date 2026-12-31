@@ -1,51 +1,42 @@
 package defpackage;
 
-import android.util.Log;
-import android.view.animation.Interpolator;
-import androidx.recyclerview.widget.RecyclerView;
+import java.util.concurrent.atomic.AtomicReferenceArray;
 public final class xh9 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public Interpolator e;
-    public boolean f;
-    public int g;
+    private volatile AtomicReferenceArray<Object> array;
 
-    public final void a(RecyclerView recyclerView) {
-        int i = this.d;
-        if (i >= 0) {
-            this.d = -1;
-            recyclerView.h0(i);
-            this.f = false;
-        } else if (this.f) {
-            Interpolator interpolator = this.e;
-            if (interpolator != null && this.c < 1) {
-                rfe.b("If you provide an interpolator, you must set a positive duration");
-                return;
-            }
-            int i2 = this.c;
-            if (i2 >= 1) {
-                recyclerView.v0.b(this.a, this.b, i2, interpolator);
-                int i3 = this.g + 1;
-                this.g = i3;
-                if (i3 > 10) {
-                    Log.e("RecyclerView", "Smooth Scroll action is being updated too frequently. Make sure you are not changing it unless necessary");
-                }
-                this.f = false;
-                return;
-            }
-            rfe.b("Scroll duration must be a positive number");
-        } else {
-            this.g = 0;
-        }
+    public xh9(int i) {
+        this.array = new AtomicReferenceArray<>(i);
     }
 
-    public final void b(int i, int i2, int i3, Interpolator interpolator) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.e = interpolator;
-        this.f = true;
+    public final int a() {
+        return this.array.length();
+    }
+
+    public final Object b(int i) {
+        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
+        if (i < atomicReferenceArray.length()) {
+            return atomicReferenceArray.get(i);
+        }
+        return null;
+    }
+
+    public final void c(int i, zx2 zx2Var) {
+        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
+        int length = atomicReferenceArray.length();
+        if (i < length) {
+            atomicReferenceArray.set(i, zx2Var);
+            return;
+        }
+        int i2 = i + 1;
+        int i3 = length << 1;
+        if (i2 < i3) {
+            i2 = i3;
+        }
+        AtomicReferenceArray<Object> atomicReferenceArray2 = new AtomicReferenceArray<>(i2);
+        for (int i4 = 0; i4 < length; i4++) {
+            atomicReferenceArray2.set(i4, atomicReferenceArray.get(i4));
+        }
+        atomicReferenceArray2.set(i, zx2Var);
+        this.array = atomicReferenceArray2;
     }
 }

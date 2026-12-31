@@ -1,32 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-public final class wne extends FrameLayout {
-    public final int a;
-    public final Rect b;
-    public final ooe c;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class wne extends TLMethod {
+    public int limit;
+    public String offset;
 
-    public wne(ooe ooeVar, Context context, int i, Rect rect) {
-        super(context);
-        this.c = ooeVar;
-        this.a = i;
-        this.b = rect;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (2035107951 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.items = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (xud) TLObject.TLdeserialize("wallet.nftItems", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        ooe ooeVar = this.c;
-        Drawable drawable = ooeVar.r;
-        Rect rect = this.b;
-        if (this.a == 0) {
-            drawable.setBounds(ooeVar.a0.getLeft() - rect.left, 0, ooeVar.a0.getRight() + rect.right, getMeasuredHeight());
-        } else {
-            drawable.setBounds(-rect.left, 0, getMeasuredWidth() + rect.right, getMeasuredHeight());
-        }
-        ooeVar.r.draw(canvas);
+    public final String getName() {
+        return "wallet.getNfts";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1944915036);
+        outputSerializedData.writeString(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

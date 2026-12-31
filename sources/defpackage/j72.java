@@ -1,45 +1,24 @@
 package defpackage;
 
 import android.content.Context;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class j72 {
-    public float a;
-    public int b;
-    public int c;
-    public int d;
-    public final Object e;
-    public final Object f;
-    public Object g;
-    public final Object h;
+import android.view.View;
+public final class j72 extends m86 {
+    public final u22 r;
 
-    public j72(Context context, be3 be3Var) {
-        this.b = -1;
-        this.c = -1;
-        this.d = -1;
-        this.h = new int[]{Integer.MAX_VALUE, 0};
-        this.e = context;
-        this.f = be3Var;
+    public j72(u22 u22Var, Context context) {
+        super(context);
+        this.r = u22Var;
     }
 
-    public static float b(int i, int i2, float[] fArr) {
-        float f = 0.0f;
-        while (i < i2) {
-            f += fArr[i];
-            i++;
-        }
-        return 1000.0f / f;
+    @Override
+    public final int k(int i, View view) {
+        int k = super.k(i, view);
+        n72 n72Var = (n72) this.r.V;
+        return dd8.e(8.0f, n72Var.O.getPaddingTop() - n72Var.d.W.c, k);
     }
 
-    public final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j72.a():void");
-    }
-
-    public j72(p72 p72Var, ArrayList arrayList) {
-        this.h = p72Var;
-        this.e = new ArrayList();
-        this.g = new HashMap();
-        this.f = arrayList;
-        a();
+    @Override
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

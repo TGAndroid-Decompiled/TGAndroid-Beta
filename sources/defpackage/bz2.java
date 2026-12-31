@@ -1,59 +1,47 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
+import android.util.Log;
+import j$.util.Objects;
+import java.io.File;
 import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
 import java.util.List;
-import java.util.Set;
-public final class bz2 implements Iterable {
-    public final Object a = new Object();
-    public final HashMap b = new HashMap();
-    public Set c = Collections.EMPTY_SET;
-    public List d = Collections.EMPTY_LIST;
+public final class bz2 {
+    public final b73 a;
+    public final f17 b;
 
-    public final int c(cv3 cv3Var) {
-        int i;
-        synchronized (this.a) {
-            if (this.b.containsKey(cv3Var)) {
-                i = ((Integer) this.b.get(cv3Var)).intValue();
-            } else {
-                i = 0;
-            }
-        }
-        return i;
+    public bz2(b73 b73Var, xf4 xf4Var) {
+        this.a = b73Var;
+        this.b = new f17(xf4Var);
     }
 
-    public final void g(cv3 cv3Var) {
-        synchronized (this.a) {
-            Integer num = (Integer) this.b.get(cv3Var);
-            if (num == null) {
-                return;
+    public final String a(String str) {
+        String substring;
+        f17 f17Var = this.b;
+        synchronized (f17Var) {
+            if (Objects.equals((String) f17Var.c, str)) {
+                return (String) f17Var.d;
             }
-            ArrayList arrayList = new ArrayList(this.d);
-            arrayList.remove(cv3Var);
-            this.d = DesugarCollections.unmodifiableList(arrayList);
-            int intValue = num.intValue();
-            HashMap hashMap = this.b;
-            if (intValue == 1) {
-                hashMap.remove(cv3Var);
-                HashSet hashSet = new HashSet(this.c);
-                hashSet.remove(cv3Var);
-                this.c = DesugarCollections.unmodifiableSet(hashSet);
+            az2 az2Var = f17.n;
+            File file = new File((File) ((xf4) f17Var.b).d, str);
+            file.mkdirs();
+            List e = xf4.e(file.listFiles(az2Var));
+            if (e.isEmpty()) {
+                substring = null;
+                Log.w("FirebaseCrashlytics", "Unable to read App Quality Sessions session id.", null);
             } else {
-                hashMap.put(cv3Var, Integer.valueOf(num.intValue() - 1));
+                substring = ((File) Collections.min(e, f17.r)).getName().substring(4);
             }
+            return substring;
         }
     }
 
-    @Override
-    public final Iterator iterator() {
-        Iterator it;
-        synchronized (this.a) {
-            it = this.d.iterator();
+    public final void b(String str) {
+        f17 f17Var = this.b;
+        synchronized (f17Var) {
+            if (!Objects.equals((String) f17Var.c, str)) {
+                f17.e0((xf4) f17Var.b, str, (String) f17Var.d);
+                f17Var.c = str;
+            }
         }
-        return it;
     }
 }

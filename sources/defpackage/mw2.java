@@ -1,94 +1,74 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class mw2 implements RequestDelegate {
-    public final byte a;
-    public final jx2 b;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.ArrayList;
+public final class mw2 implements lx7, b99 {
+    public final zw2 a;
 
-    public mw2(jx2 jx2Var, byte b) {
-        this.a = b;
-        this.b = jx2Var;
+    public mw2(zw2 zw2Var) {
+        this.a = zw2Var;
     }
 
     @Override
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final jx2 jx2Var = this.b;
-        switch (b) {
-            case 0:
-                nm.h3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        jx2 jx2Var2 = jx2Var;
-                        switch (b2) {
-                            case 0:
-                                if (tL_error2 == null) {
-                                    jx2Var2.L = ((rrb) tLObject2).days;
-                                    jx2Var2.K = (byte) 2;
-                                } else {
-                                    jx2Var2.K = (byte) 0;
-                                }
-                                jx2Var2.getNotificationCenter().k(50, new Object[0]);
-                                return;
-                            default:
-                                if (tL_error2 == null) {
-                                    jx2Var2.b0 = (o3c) tLObject2;
-                                    jx2Var2.J = (byte) 2;
-                                } else {
-                                    jx2Var2.J = (byte) 0;
-                                }
-                                jx2Var2.getNotificationCenter().k(50, new Object[0]);
-                                return;
-                        }
-                    }
-                });
-                return;
-            case 1:
-                if (tLObject != null) {
-                    sbd sbdVar = (sbd) tLObject;
-                    if (sbdVar.message.length() != 0) {
-                        nm.h3(new pg2(jx2Var, sbdVar, (byte) 1));
-                        return;
-                    }
+    public final boolean C0() {
+        return false;
+    }
+
+    @Override
+    public final boolean O1() {
+        return false;
+    }
+
+    @Override
+    public final qbg V0(View view, qbg qbgVar) {
+        this.a.q = pm.J0(qbgVar, false);
+        return qbgVar;
+    }
+
+    @Override
+    public final void o0(View view, p99 p99Var, boolean z, boolean z2) {
+        if (p99Var != null) {
+            zw2 zw2Var = this.a;
+            n53 reactionsWindow = zw2Var.P.getReactionsWindow();
+            boolean contains = zw2Var.o.contains(p99Var.f);
+            ArrayList arrayList = zw2Var.o;
+            if (contains) {
+                if (arrayList.size() > 1) {
+                    zw2Var.o.remove(p99Var.f);
+                } else {
                     return;
                 }
-                return;
-            default:
-                nm.h3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        jx2 jx2Var2 = jx2Var;
-                        switch (b2) {
-                            case 0:
-                                if (tL_error2 == null) {
-                                    jx2Var2.L = ((rrb) tLObject2).days;
-                                    jx2Var2.K = (byte) 2;
-                                } else {
-                                    jx2Var2.K = (byte) 0;
-                                }
-                                jx2Var2.getNotificationCenter().k(50, new Object[0]);
-                                return;
-                            default:
-                                if (tL_error2 == null) {
-                                    jx2Var2.b0 = (o3c) tLObject2;
-                                    jx2Var2.J = (byte) 2;
-                                } else {
-                                    jx2Var2.J = (byte) 0;
-                                }
-                                jx2Var2.getNotificationCenter().k(50, new Object[0]);
-                                return;
-                        }
-                    }
-                });
-                return;
+            } else {
+                arrayList.add(p99Var.f);
+                if (zw2Var.o.size() > 7) {
+                    zw2Var.o.remove(0);
+                }
+            }
+            zw2Var.P.setSelectedEmojis(zw2Var.o);
+            if (reactionsWindow != null) {
+                j53 j53Var = reactionsWindow.m;
+                zw2Var.P.m(null, null, false);
+                if (j53Var != null) {
+                    j53Var.setSelectedReactions(zw2Var.o);
+                    j53Var.setRecentReactions(zw2Var.P.c0);
+                }
+                reactionsWindow.d();
+            }
         }
+    }
+
+    @Override
+    public final boolean p0() {
+        return true;
+    }
+
+    @Override
+    public final void p1() {
+    }
+
+    @Override
+    public final void o1(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

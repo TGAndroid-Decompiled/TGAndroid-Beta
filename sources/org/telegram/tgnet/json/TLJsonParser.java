@@ -15,11 +15,24 @@ public class TLJsonParser {
         this.jsonObject = jSONObject;
     }
 
-    private static <T extends Deserializable> T parse(TLJsonParser tLJsonParser, vbf vbfVar) {
+    public static <T extends Deserializable> T deserialize(T t, TLJsonParser tLJsonParser) {
+        if (t == null) {
+            return null;
+        }
         try {
-            return (T) vbfVar.a(tLJsonParser);
+            t.deserializeFromJson(tLJsonParser);
+            return t;
         } catch (Exception e) {
-            ug4.g(e, true);
+            qe4.g(e, true);
+            return null;
+        }
+    }
+
+    private static <T extends Deserializable> T parse(TLJsonParser tLJsonParser, zjf zjfVar) {
+        try {
+            return (T) zjfVar.a(tLJsonParser);
+        } catch (Exception e) {
+            qe4.g(e, true);
             return null;
         }
     }
@@ -34,7 +47,7 @@ public class TLJsonParser {
             }
             return z;
         } catch (Exception e) {
-            ug4.g(e, true);
+            qe4.g(e, true);
             return z;
         }
     }
@@ -49,7 +62,7 @@ public class TLJsonParser {
             }
             return i;
         } catch (Exception e) {
-            ug4.g(e, true);
+            qe4.g(e, true);
             return i;
         }
     }
@@ -64,7 +77,7 @@ public class TLJsonParser {
             }
             return j;
         } catch (Exception e) {
-            ug4.g(e, true);
+            qe4.g(e, true);
             return j;
         }
     }
@@ -84,14 +97,14 @@ public class TLJsonParser {
         return parseInt32(this.jsonObject.opt(str), i);
     }
 
-    public long readInt64(String str, int i) {
-        return parseInt64(this.jsonObject.opt(str), i);
+    public long readInt64(String str, long j) {
+        return parseInt64(this.jsonObject.opt(str), j);
     }
 
-    public <T extends Deserializable> T readObject(String str, vbf vbfVar) {
+    public <T extends Deserializable> T readObject(String str, zjf zjfVar) {
         JSONObject optJSONObject = this.jsonObject.optJSONObject(str);
         if (optJSONObject != null) {
-            return (T) parse(new TLJsonParser(optJSONObject), vbfVar);
+            return (T) parse(new TLJsonParser(optJSONObject), zjfVar);
         }
         return null;
     }
@@ -100,19 +113,19 @@ public class TLJsonParser {
         return parseString(this.jsonObject.opt(str), str2);
     }
 
-    public <T extends Deserializable> ArrayList<T> readVector(String str, vbf vbfVar) {
+    public <T extends Deserializable> ArrayList<T> readVector(String str, zjf zjfVar) {
         ArrayList<T> arrayList = (ArrayList<T>) new ArrayList();
         JSONArray optJSONArray = this.jsonObject.optJSONArray(str);
         if (optJSONArray != null) {
             int length = optJSONArray.length();
             for (int i = 0; i < length; i++) {
                 try {
-                    Deserializable parse = parse(new TLJsonParser(optJSONArray.getJSONObject(i)), vbfVar);
+                    Deserializable parse = parse(new TLJsonParser(optJSONArray.getJSONObject(i)), zjfVar);
                     if (parse != null) {
                         arrayList.add(parse);
                     }
                 } catch (JSONException e) {
-                    ug4.g(e, true);
+                    qe4.g(e, true);
                 }
             }
         }

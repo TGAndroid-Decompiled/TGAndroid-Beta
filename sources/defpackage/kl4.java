@@ -1,92 +1,65 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class kl4 extends sh9 {
-    public final vl4 a;
+import android.os.Bundle;
+import com.google.android.gms.tasks.CancellationToken;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.CancellationException;
+import org.json.JSONObject;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+public final class kl4 implements p23 {
+    public final CancellationToken a;
+    public final TaskCompletionSource b;
+    public final mj6 c;
+    public final int d;
+    public final Runnable[] e;
 
-    public kl4(vl4 vl4Var) {
-        this.a = vl4Var;
+    public kl4(CancellationToken cancellationToken, TaskCompletionSource taskCompletionSource, mj6 mj6Var, int i, Runnable[] runnableArr) {
+        this.a = cancellationToken;
+        this.b = taskCompletionSource;
+        this.c = mj6Var;
+        this.d = i;
+        this.e = runnableArr;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        if (i == 1) {
-            nm.x1(this.a.O.getCurrentFocus());
+    public final void f(Object obj) {
+        by4 by4Var = (by4) obj;
+        if (this.a.isCancellationRequested()) {
+            return;
+        }
+        boolean z = by4Var instanceof as7;
+        TaskCompletionSource taskCompletionSource = this.b;
+        if (z) {
+            taskCompletionSource.trySetException(new Exception("EMPTY"));
+        } else if (!(by4Var instanceof yx4) && !(by4Var instanceof cy4)) {
+            taskCompletionSource.trySetException(by4Var);
+        } else {
+            taskCompletionSource.trySetException(new CancellationException());
         }
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        dc7 dc7Var;
-        vl4 vl4Var = this.a;
-        nl4 nl4Var = vl4Var.q0;
-        xb6 xb6Var = vl4Var.n0;
-        fo0 fo0Var = vl4Var.a;
-        al4 al4Var = vl4Var.r0;
-        if (recyclerView.getAdapter() != null && vl4Var.d != null) {
-            int K0 = xb6Var.K0();
-            int M0 = xb6Var.M0();
-            int abs = Math.abs(M0 - K0) + 1;
-            int b = recyclerView.getAdapter().b();
-            if (!vl4Var.Q && abs > 0 && M0 >= b - 10 && !vl4Var.R) {
-                nm.h3(new al4(this, (byte) 2));
-            }
-            if (vl4Var.d == vl4Var.b0) {
-                if (i2 != 0 && !vl4Var.f.isEmpty() && TextUtils.isEmpty(vl4Var.U)) {
-                    nm.r(al4Var);
-                    nm.i3(al4Var, 1650L);
-                    fo0Var.a(true, true);
+    public final void onResult(Object obj) {
+        ey4 ey4Var = (ey4) obj;
+        TaskCompletionSource taskCompletionSource = this.b;
+        CancellationToken cancellationToken = this.a;
+        if (!cancellationToken.isCancellationRequested()) {
+            try {
+                String string = new JSONObject(((Bundle) ey4Var.a.a).getString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON")).getJSONObject("data").getJSONObject("vp_token").getJSONArray("firebase").getString(0);
+                this.c.run();
+                ?? tLMethod = new TLMethod();
+                tLMethod.google_token = string;
+                int i = this.d;
+                pt2 pt2Var = new pt2(i, ConnectionsManager.getInstance(i).sendRequestTyped(tLMethod, new mc((byte) 0), new ye2(cancellationToken, taskCompletionSource, (byte) 14), 8), (byte) 3);
+                Runnable[] runnableArr = this.e;
+                runnableArr[0] = pt2Var;
+                if (cancellationToken.isCancellationRequested()) {
+                    runnableArr[0].run();
                 }
-                ci9 N = recyclerView.N(K0);
-                if (N != null && N.f == 0) {
-                    View view = N.a;
-                    if (view instanceof rsa) {
-                        rsa rsaVar = (rsa) view;
-                        if (rsaVar.e <= 0) {
-                            dc7Var = null;
-                        } else {
-                            dc7Var = rsaVar.b[0];
-                        }
-                        if (dc7Var != null) {
-                            int i3 = dc7Var.k.date;
-                            nl4Var.getClass();
-                            String u = fj6.u(i3, false);
-                            if (!TextUtils.equals(nl4Var.c, u)) {
-                                nl4Var.c = u;
-                                nl4Var.a.t(u, true, true);
-                                return;
-                            }
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
+            } catch (Exception e) {
+                taskCompletionSource.trySetException(e);
             }
-            View pinnedHeader = vl4Var.b.getPinnedHeader();
-            if (pinnedHeader instanceof kd5) {
-                kd5 kd5Var = (kd5) pinnedHeader;
-                CharSequence text = kd5Var.getText();
-                if (!TextUtils.isEmpty(text) && kd5Var.getAlpha() > 0.0f) {
-                    String charSequence = text.toString();
-                    if (!TextUtils.equals(nl4Var.c, charSequence)) {
-                        nl4Var.c = charSequence;
-                        nl4Var.a.t(charSequence, true, true);
-                    }
-                    if (i2 != 0) {
-                        nm.r(al4Var);
-                        nm.i3(al4Var, 1650L);
-                        fo0Var.a(true, true);
-                        return;
-                    }
-                    return;
-                }
-            }
-            nm.r(al4Var);
-            fo0Var.a(false, true);
         }
     }
 }

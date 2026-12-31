@@ -1,26 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class nyc extends rvc {
-    public int id;
-    public long random_id;
-
+public final class nyc extends lyc {
     @Override
     public final String getName() {
-        return "updateMessageID";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.id = inputSerializedData.readInt32(z);
-        this.random_id = inputSerializedData.readInt64(z);
+        return "starsTransactionPeerAPI";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1318109142);
-        outputSerializedData.writeInt32(this.id);
-        outputSerializedData.writeInt64(this.random_id);
+        outputSerializedData.writeInt32(-110658899);
     }
 }

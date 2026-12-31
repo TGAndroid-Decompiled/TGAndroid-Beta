@@ -2,20 +2,21 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class yac extends oac {
+import org.telegram.tgnet.TLRPC;
+public final class yac extends gac {
     @Override
     public final String getName() {
-        return "inputStickerSetShortName";
+        return "messageActionChatEditPhoto";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.short_name = inputSerializedData.readString(z);
+        this.photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2044933984);
-        outputSerializedData.writeString(this.short_name);
+        outputSerializedData.writeInt32(2144015272);
+        this.photo.serializeToStream(outputSerializedData);
     }
 }

@@ -1,17 +1,16 @@
 package defpackage;
-public final class h8h implements s08 {
-    public static final h8h a = new Object();
+public interface h8h {
+    Object a();
 
-    static {
-        zkg.l(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, new cpg(1)), 2)), 3)));
-    }
+    void b(Object obj);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, kog kogVar);
+
+    void d(kwg kwgVar, kwg kwgVar2);
+
+    int e(kwg kwgVar);
+
+    boolean f(kwg kwgVar, kwg kwgVar2);
+
+    boolean g(Object obj);
 }

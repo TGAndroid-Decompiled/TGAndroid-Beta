@@ -1,8 +1,4 @@
 package defpackage;
-
-import android.app.Notification;
-public abstract class ey7 {
-    public static Notification.Action.Builder a(Notification.Action.Builder builder, boolean z) {
-        return builder.setAuthenticationRequired(z);
-    }
+public interface ey7 {
+    kw2 a(kw2 kw2Var);
 }

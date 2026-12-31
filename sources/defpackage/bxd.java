@@ -5,21 +5,29 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class bxd extends TLMethod {
-    public long hash;
+    public r0c password;
+    public int period;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return wad.a(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (-614138572 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (lfd) TLObject.TLdeserialize("account.tmpPassword", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "feed.getInterestCategories";
+        return "account.getTmpPassword";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1166402118);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(1151208273);
+        this.password.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.period);
     }
 }

@@ -1,34 +1,28 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class nlc extends TLObject {
-    public TLRPC.TL_textWithEntities description;
-    public String suggestion;
-    public TLRPC.TL_textWithEntities title;
-    public String url;
+import org.telegram.tgnet.Vector;
+public final class nlc extends wjc {
+    public ArrayList<jmc> articles;
+    public urc title;
 
     @Override
     public final String getName() {
-        return "pendingSuggestion";
+        return "pageBlockRelatedArticles";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.suggestion = inputSerializedData.readString(z);
-        this.title = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.description = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.url = inputSerializedData.readString(z);
+        this.title = urc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.articles = Vector.deserialize(inputSerializedData, new zgc((byte) 4), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-404214254);
-        outputSerializedData.writeString(this.suggestion);
+        outputSerializedData.writeInt32(370236054);
         this.title.serializeToStream(outputSerializedData);
-        this.description.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.url);
+        Vector.serialize(outputSerializedData, this.articles);
     }
 }

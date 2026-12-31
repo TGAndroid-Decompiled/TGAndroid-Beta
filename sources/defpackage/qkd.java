@@ -1,29 +1,26 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class qkd extends TLObject {
-    public ArrayList<k2d> users;
-    public ArrayList<vuc> views;
+public final class qkd extends pkd {
+    public int expires;
+    public okd terms_of_service;
 
     @Override
     public final String getName() {
-        return "stories.storyViews";
+        return "help.termsOfServiceUpdate";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.views = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
-        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
+        this.expires = inputSerializedData.readInt32(z);
+        this.terms_of_service = okd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-560009955);
-        Vector.serialize(outputSerializedData, this.views);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(686618977);
+        outputSerializedData.writeInt32(this.expires);
+        this.terms_of_service.serializeToStream(outputSerializedData);
     }
 }

@@ -1,14 +1,5 @@
 package defpackage;
-
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
-public abstract class uth {
-    public static boolean a = false;
-    public static Method b = null;
-    public static boolean c = false;
-    public static Field d;
-
-    public static boolean a(defpackage.m46 r7, android.view.View r8, android.view.Window.Callback r9, android.view.KeyEvent r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uth.a(m46, android.view.View, android.view.Window$Callback, android.view.KeyEvent):boolean");
-    }
+public final class uth {
+    public static final uth b = new uth();
+    public final ksg a = new ksg(new Object());
 }

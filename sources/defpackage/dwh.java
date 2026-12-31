@@ -1,15 +1,17 @@
 package defpackage;
+public final class dwh implements lw7 {
+    public static final dwh a = new Object();
 
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.ScheduledExecutorService;
-public abstract class dwh {
-    public static to7 a(ExecutorService executorService) {
-        if (executorService instanceof to7) {
-            return (to7) executorService;
+    static {
+        emg.o(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, new rwg(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
         }
-        if (executorService instanceof ScheduledExecutorService) {
-            return new wo7((ScheduledExecutorService) executorService);
-        }
-        return new to7(executorService);
+        throw new ClassCastException();
     }
 }

@@ -1,25 +1,23 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class eie implements jp {
-    public static final eie b = new eie(null);
-    public final String a;
-
-    public eie(String str) {
-        this.a = str;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class eie extends TLMethod {
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserialize(inputSerializedData, i, z, new ctd((byte) 26));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof eie)) {
-            return false;
-        }
-        return kxh.a(this.a, ((eie) obj).a);
+    @Override
+    public final String getName() {
+        return "payments.getStarsGiveawayOptions";
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1122042562);
     }
 }

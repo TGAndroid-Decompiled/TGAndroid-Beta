@@ -1,31 +1,46 @@
 package defpackage;
-public final class t52 implements Runnable {
-    public final byte a;
-    public final b62 b;
-    public final mq5 c;
 
-    public t52(b62 b62Var, mq5 mq5Var, byte b) {
+import android.view.View;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class t52 implements ec9 {
+    public final byte a;
+    public final Object b;
+
+    public t52(Object obj, byte b) {
         this.a = b;
-        this.b = b62Var;
-        this.c = mq5Var;
+        this.b = obj;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        mq5 mq5Var = this.c;
-        b62 b62Var = this.b;
-        switch (b) {
+    public final void b(View view) {
+        switch (this.a) {
             case 0:
-                try {
-                    ((vn2) mq5Var).z();
-                } catch (Exception unused) {
-                }
-                nm.h3(new t52(b62Var, mq5Var, (byte) 1));
                 return;
             default:
-                b62Var.j0(mq5Var);
+                ((j35) this.b).i++;
                 return;
         }
+    }
+
+    @Override
+    public final void c(View view) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
+                if ((view instanceof id8) && (view.getTag() instanceof Integer)) {
+                    chatAttachAlertPhotoLayout.V.L((id8) view, ((Integer) view.getTag()).intValue());
+                }
+                boolean z = ChatAttachAlertPhotoLayout.T1;
+                chatAttachAlertPhotoLayout.V0(view, chatAttachAlertPhotoLayout.r0());
+                return;
+            default:
+                ((j35) obj).i++;
+                return;
+        }
+    }
+
+    private final void a(View view) {
     }
 }

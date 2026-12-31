@@ -1,67 +1,67 @@
 package defpackage;
 
-import android.content.Intent;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class r9 implements Parcelable {
-    public static final Parcelable.Creator<r9> CREATOR = new y41((byte) 2);
-    public final int a;
-    public final Intent b;
+import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
+import android.util.Log;
+public final class r9 implements Application.ActivityLifecycleCallbacks {
+    public Object a;
+    public Activity b;
+    public final int c;
+    public boolean d = false;
+    public boolean e = false;
+    public boolean f = false;
 
-    public r9(Parcel parcel) {
-        Intent intent;
-        this.a = parcel.readInt();
-        if (parcel.readInt() == 0) {
-            intent = null;
-        } else {
-            intent = (Intent) Intent.CREATOR.createFromParcel(parcel);
-        }
-        this.b = intent;
+    public r9(Activity activity) {
+        this.b = activity;
+        this.c = activity.hashCode();
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
+    public final void onActivityDestroyed(Activity activity) {
+        if (this.b == activity) {
+            this.b = null;
+            this.e = true;
+        }
     }
 
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("ActivityResult{resultCode=");
-        int i = this.a;
-        if (i != -1) {
-            if (i != 0) {
-                str = String.valueOf(i);
-            } else {
-                str = "RESULT_CANCELED";
+    @Override
+    public final void onActivityPaused(Activity activity) {
+        if (this.e && !this.f && !this.d) {
+            Object obj = this.a;
+            try {
+                Object obj2 = s9.c.get(activity);
+                if (obj2 == obj && activity.hashCode() == this.c) {
+                    s9.g.postAtFrontOfQueue(new hzg(s9.b.get(activity), obj2, (byte) 2));
+                    this.f = true;
+                    this.a = null;
+                }
+            } catch (Throwable th) {
+                Log.e("ActivityRecreator", "Exception while fetching field values", th);
             }
-        } else {
-            str = "RESULT_OK";
         }
-        sb.append(str);
-        sb.append(", data=");
-        sb.append(this.b);
-        sb.append('}');
-        return sb.toString();
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int i2;
-        parcel.writeInt(this.a);
-        Intent intent = this.b;
-        if (intent == null) {
-            i2 = 0;
-        } else {
-            i2 = 1;
-        }
-        parcel.writeInt(i2);
-        if (intent != null) {
-            intent.writeToParcel(parcel, i);
+    public final void onActivityStarted(Activity activity) {
+        if (this.b == activity) {
+            this.d = true;
         }
     }
 
-    public r9(Intent intent, int i) {
-        this.a = i;
-        this.b = intent;
+    @Override
+    public final void onActivityResumed(Activity activity) {
+    }
+
+    @Override
+    public final void onActivityStopped(Activity activity) {
+    }
+
+    @Override
+    public final void onActivityCreated(Activity activity, Bundle bundle) {
+    }
+
+    @Override
+    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
     }
 }

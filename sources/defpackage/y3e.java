@@ -2,56 +2,37 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class y3e extends TLMethod {
-    public sbc bot;
-    private int flags;
-    public g8c peer;
-    public long query_id;
-    public k9c reply_to;
-    public g8c send_as;
-    public boolean silent;
+    public long background_emoji_id;
+    public c0c channel;
+    public int color;
+    public int flags;
+    public boolean for_profile;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+        return g8d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.prolongWebView";
+        return "channels.updateColor";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-1328014717);
-        int flag = TLObject.setFlag(this.flags, 32, this.silent);
+        outputSerializedData.writeInt32(-659933583);
+        int flag = TLObject.setFlag(this.flags, 2, this.for_profile);
         this.flags = flag;
-        boolean z2 = false;
-        if (this.reply_to != null) {
-            z = true;
-        } else {
-            z = false;
+        outputSerializedData.writeInt32(flag);
+        this.channel.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeInt32(this.color);
         }
-        int flag2 = TLObject.setFlag(flag, 1, z);
-        this.flags = flag2;
-        if (this.send_as != null) {
-            z2 = true;
-        }
-        int flag3 = TLObject.setFlag(flag2, 8192, z2);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
-        this.peer.serializeToStream(outputSerializedData);
-        this.bot.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.query_id);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.reply_to.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 8192)) {
-            this.send_as.serializeToStream(outputSerializedData);
+            outputSerializedData.writeInt64(this.background_emoji_id);
         }
     }
 }

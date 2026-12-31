@@ -1,17 +1,23 @@
 package defpackage;
-public final class cah implements s08 {
-    public static final cah a = new Object();
 
-    static {
-        zkg.l(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, new cpg(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class cah extends e4 {
+    public static final Parcelable.Creator<cah> CREATOR = new d3h((byte) 27);
+    public final int a;
+    public final kmh b;
+
+    public cah(int i, kmh kmhVar) {
+        this.a = i;
+        this.b = kmhVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        o8i.k(parcel, 3, this.b, i);
+        o8i.s(parcel, r);
     }
 }

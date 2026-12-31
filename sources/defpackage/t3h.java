@@ -1,17 +1,9 @@
 package defpackage;
-public final class t3h implements s08 {
-    public static final t3h a = new Object();
 
-    static {
-        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)));
-    }
+import android.graphics.Canvas;
+public abstract class t3h {
+    public abstract void b(Canvas canvas, b45 b45Var);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public void a() {
     }
 }

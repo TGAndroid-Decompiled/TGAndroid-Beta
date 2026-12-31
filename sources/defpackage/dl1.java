@@ -1,31 +1,46 @@
 package defpackage;
-public final class dl1 extends el1 {
-    public final Throwable a;
 
-    public dl1(Throwable th) {
-        this.a = th;
-    }
+import java.util.Iterator;
+public final class dl1 implements Iterator {
+    public final int a;
+    public boolean b;
+    public int c;
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof dl1) {
-            if (vy5.a(this.a, ((dl1) obj).a)) {
-                return true;
-            }
-            return false;
+    public dl1(char c, char c2) {
+        boolean z;
+        this.a = c2;
+        if (lv5.d(c, c2) <= 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        Throwable th = this.a;
-        if (th != null) {
-            return th.hashCode();
-        }
-        return 0;
+        this.b = z;
+        this.c = z ? c : c2;
     }
 
     @Override
-    public final String toString() {
-        return "Closed(" + this.a + ')';
+    public final boolean hasNext() {
+        return this.b;
+    }
+
+    @Override
+    public final Object next() {
+        int i = this.c;
+        if (i == this.a) {
+            if (this.b) {
+                this.b = false;
+            } else {
+                c85.o();
+                return null;
+            }
+        } else {
+            this.c = i + 1;
+        }
+        return Character.valueOf((char) i);
+    }
+
+    @Override
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

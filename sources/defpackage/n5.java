@@ -1,16 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-public final class n5 extends FrameLayout {
-    public static final int c = 0;
-    public final ule a;
-    public final int b;
+import android.view.View;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class n5 implements fb9 {
+    public final byte a;
 
-    public n5(int i, ule uleVar, Context context) {
-        super(context);
-        this.b = i;
-        this.a = uleVar;
-        setPadding(nm.M(18.0f), nm.M(9.0f), nm.M(18.0f), nm.M(9.0f));
+    public n5(byte b) {
+        this.a = b;
+    }
+
+    @Override
+    public final void f(int i, View view) {
+        switch (this.a) {
+            case 0:
+                return;
+            case 1:
+                if (view instanceof f40) {
+                    ((f40) view).a();
+                    return;
+                }
+                return;
+            default:
+                boolean z = ChatAttachAlertPhotoLayout.T1;
+                if (view instanceof id8) {
+                    id8 id8Var = (id8) view;
+                    id8Var.y.C(id8Var);
+                    return;
+                }
+                return;
+        }
+    }
+
+    private final void a(int i, View view) {
     }
 }

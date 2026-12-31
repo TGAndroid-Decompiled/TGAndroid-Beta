@@ -1,34 +1,18 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class lx1 implements ubf {
-    public final byte a;
-    public final ChatActivityEnterView b;
+import android.view.ViewTreeObserver;
+public final class lx1 implements ViewTreeObserver.OnDrawListener {
+    public final apa a;
+    public final oba b;
 
-    public lx1(ChatActivityEnterView chatActivityEnterView, byte b) {
-        this.a = b;
-        this.b = chatActivityEnterView;
+    public lx1(apa apaVar, oba obaVar) {
+        this.a = apaVar;
+        this.b = obaVar;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        switch (b) {
-            case 0:
-                float f = ChatActivityEnterView.s9;
-                chatActivityEnterView.y0((Canvas) obj, false);
-                return;
-            case 1:
-                chatActivityEnterView.I1((qoc) obj);
-                return;
-            default:
-                CharSequence charSequence = (CharSequence) obj;
-                float f2 = ChatActivityEnterView.s9;
-                chatActivityEnterView.I0.setText(charSequence);
-                chatActivityEnterView.I0.setSelection(charSequence.length(), charSequence.length());
-                return;
-        }
+    public final void onDraw() {
+        apa apaVar = this.a;
+        apaVar.post(new qo1(this, apaVar, this.b, (byte) 8));
     }
 }

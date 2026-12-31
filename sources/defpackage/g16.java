@@ -1,11 +1,3 @@
 package defpackage;
-
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public interface g16 {
-    void d(RectF rectF);
-
-    void e(Canvas canvas, float f);
-
-    void setScrimHidden(boolean z);
+public final class g16 extends Exception {
 }

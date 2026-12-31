@@ -4,40 +4,70 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 public final class i7e extends TLMethod {
-    public String business_connection_id;
-    private int flags;
-    public TLRPC.InputMedia media;
-    public g8c peer;
+    public int button_id;
+    public int flags;
+    public String match_code;
+    public int msg_id;
+    public h4c peer;
+    public boolean share_phone_number;
+    public v7c tonconnect_session;
+    public String url;
+    public boolean write_allowed;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.MessageMedia.TLdeserialize(inputSerializedData, i, z);
+        return o8d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.uploadMedia";
+        return "messages.acceptUrlAuth";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
         boolean z;
-        outputSerializedData.writeInt32(345405816);
-        int i = this.flags;
-        if (this.business_connection_id != null) {
+        boolean z2;
+        outputSerializedData.writeInt32(417156754);
+        boolean z3 = true;
+        int flag = TLObject.setFlag(this.flags, 1, this.write_allowed);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 8, this.share_phone_number);
+        this.flags = flag2;
+        if (this.url != null) {
             z = true;
         } else {
             z = false;
         }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.business_connection_id);
+        int flag3 = TLObject.setFlag(flag2, 4, z);
+        this.flags = flag3;
+        if (this.match_code != null) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        this.peer.serializeToStream(outputSerializedData);
-        this.media.serializeToStream(outputSerializedData);
+        int flag4 = TLObject.setFlag(flag3, 16, z2);
+        this.flags = flag4;
+        if (this.tonconnect_session == null) {
+            z3 = false;
+        }
+        int flag5 = TLObject.setFlag(flag4, 32, z3);
+        this.flags = flag5;
+        outputSerializedData.writeInt32(flag5);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.peer.serializeToStream(outputSerializedData);
+            outputSerializedData.writeInt32(this.msg_id);
+            outputSerializedData.writeInt32(this.button_id);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.url);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            outputSerializedData.writeString(this.match_code);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.tonconnect_session.serializeToStream(outputSerializedData);
+        }
     }
 }

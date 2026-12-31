@@ -1,322 +1,382 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
+import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.GradientDrawable;
-import android.view.ViewGroup;
-import java.util.ArrayList;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.Utilities;
-public final class wf0 extends GradientDrawable {
-    public final int[] a;
-    public final bu b;
-    public final bu c;
-    public final bu d;
-    public final ArrayList e;
-    public final Paint f;
-    public boolean g;
+import org.telegram.tgnet.TLObject;
+public class wf0 extends View {
+    public ore H;
+    private Path I;
+    public ColorMatrixColorFilter J;
+    public ImageReceiver a;
+    public ImageReceiver b;
+    public int c;
+    public int d;
+    public en e;
+    public ColorFilter f;
+    public nd0 h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
+    public boolean w;
+    public boolean x;
+    public ValueAnimator y;
 
-    public wf0(GradientDrawable.Orientation orientation, int[] iArr) {
-        super(orientation, iArr);
-        this.b = new qva(0);
-        this.c = new qva(0);
-        this.d = new qva(0);
-        this.e = new ArrayList();
-        Paint paint = new Paint(1);
-        this.f = paint;
-        this.g = false;
-        setDither(true);
-        this.a = iArr;
-        paint.setDither(true);
+    public wf0(Context context) {
+        super(context);
+        this.c = -1;
+        this.d = -1;
+        this.x = true;
+        ImageReceiver d = d();
+        this.a = d;
+        d.q1 = 0.0f;
+        d.C1 = true;
+        d.k1 = new uf0(this, (byte) 0);
     }
 
-    public static GradientDrawable.Orientation c(int i) {
-        if (i != 0) {
-            if (i != 90) {
-                if (i != 135) {
-                    if (i != 180) {
-                        if (i != 225) {
-                            if (i != 270) {
-                                if (i != 315) {
-                                    return GradientDrawable.Orientation.BL_TR;
-                                }
-                                return GradientDrawable.Orientation.BR_TL;
-                            }
-                            return GradientDrawable.Orientation.RIGHT_LEFT;
-                        }
-                        return GradientDrawable.Orientation.TR_BL;
-                    }
-                    return GradientDrawable.Orientation.TOP_BOTTOM;
-                }
-                return GradientDrawable.Orientation.TL_BR;
-            }
-            return GradientDrawable.Orientation.LEFT_RIGHT;
-        }
-        return GradientDrawable.Orientation.BOTTOM_TOP;
-    }
-
-    public static Rect d(GradientDrawable.Orientation orientation, int i, int i2) {
-        Rect rect = new Rect();
-        switch (uf0.a[orientation.ordinal()]) {
-            case 1:
-                int i3 = i / 2;
-                rect.left = i3;
-                rect.top = 0;
-                rect.right = i3;
-                rect.bottom = i2;
-                return rect;
-            case 2:
-                rect.left = i;
-                rect.top = 0;
-                rect.right = 0;
-                rect.bottom = i2;
-                return rect;
-            case 3:
-                rect.left = i;
-                int i4 = i2 / 2;
-                rect.top = i4;
-                rect.right = 0;
-                rect.bottom = i4;
-                return rect;
-            case 4:
-                rect.left = i;
-                rect.top = i2;
-                rect.right = 0;
-                rect.bottom = 0;
-                return rect;
-            case 5:
-                int i5 = i / 2;
-                rect.left = i5;
-                rect.top = i2;
-                rect.right = i5;
-                rect.bottom = 0;
-                return rect;
-            case 6:
-                rect.left = 0;
-                rect.top = i2;
-                rect.right = i;
-                rect.bottom = 0;
-                return rect;
-            case 7:
-                rect.left = 0;
-                int i6 = i2 / 2;
-                rect.top = i6;
-                rect.right = i;
-                rect.bottom = i6;
-                return rect;
-            default:
-                rect.left = 0;
-                rect.top = 0;
-                rect.right = i;
-                rect.bottom = i2;
-                return rect;
+    public final void b() {
+        Bitmap m;
+        if (this.r && this.b.m() == null && this.a.m() != null && (m = this.a.m()) != null && !m.isRecycled()) {
+            this.b.d0(Utilities.E(m, false));
+            invalidate();
         }
     }
 
-    public final void a() {
-        if (!this.g) {
-            for (int size = this.e.size() - 1; size >= 0; size--) {
-                js3 js3Var = Utilities.e;
-                Runnable[] runnableArr = (Runnable[]) this.e.remove(size);
-                js3Var.getClass();
-                for (Runnable runnable : runnableArr) {
-                    js3Var.a(runnable);
-                }
+    public final void c() {
+        this.a.f();
+    }
+
+    public ImageReceiver d() {
+        return new ImageReceiver(this);
+    }
+
+    public final void e(Canvas canvas) {
+        float measuredWidth;
+        float measuredHeight;
+        int i;
+        if (this.H == null) {
+            return;
+        }
+        Path path = this.I;
+        if (path == null) {
+            this.I = new Path();
+        } else {
+            path.rewind();
+        }
+        int i2 = this.c;
+        if (i2 != -1 && (i = this.d) != -1) {
+            measuredWidth = i2;
+            measuredHeight = i;
+        } else {
+            measuredWidth = getMeasuredWidth();
+            measuredHeight = getMeasuredHeight();
+        }
+        float M = this.H.c + pm.M(18.0f);
+        float f = (measuredWidth - M) / 2.0f;
+        float f2 = measuredHeight / 2.0f;
+        RectF rectF = pm.P;
+        float M2 = pm.M(28.0f) / 2.0f;
+        rectF.set(f, f2 - M2, M + f, f2 + M2);
+        this.I.addRoundRect(rectF, M2, M2, Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.I);
+        ImageReceiver imageReceiver = this.b;
+        if (imageReceiver != null && this.s) {
+            imageReceiver.r1 = this.J;
+            float alpha = imageReceiver.getAlpha();
+            this.b.setAlpha(1.0f);
+            this.b.g(canvas);
+            this.b.setAlpha(alpha);
+            this.b.r1 = null;
+        }
+        this.H.c(f + pm.M(9.0f), f2, 1.0f, -1, canvas);
+        canvas.restore();
+    }
+
+    public final void f() {
+        if (this.r) {
+            if (this.b.m() != null && !this.b.m().isRecycled()) {
+                this.b.m().recycle();
             }
-            for (int i = this.b.c - 1; i >= 0; i--) {
-                Bitmap bitmap = (Bitmap) this.b.g(i);
-                if (bitmap != null) {
-                    bitmap.recycle();
-                }
-            }
-            this.c.clear();
-            this.d.clear();
-            this.g = true;
+            this.b.e0(null);
+            b();
         }
     }
 
-    public final vf0 b(Canvas canvas, final ViewGroup viewGroup) {
-        if (this.g) {
-            super.draw(canvas);
-            return null;
+    public final void g(TLObject tLObject, nd0 nd0Var) {
+        this.a.S(tLObject, nd0Var, null);
+        f();
+    }
+
+    public en getAnimatedEmojiDrawable() {
+        return this.e;
+    }
+
+    public nd0 getAvatarDrawable() {
+        nd0 nd0Var = this.h;
+        if (nd0Var == null) {
+            nd0 nd0Var2 = new nd0((wue) null);
+            this.h = nd0Var2;
+            return nd0Var2;
         }
-        Rect bounds = getBounds();
-        int width = (int) (bounds.width() * 0.5f);
-        int height = (int) (bounds.height() * 0.5f);
-        bu buVar = this.b;
-        int i = buVar.c;
-        int i2 = 0;
-        while (true) {
-            bu buVar2 = this.d;
-            if (i2 < i) {
-                my5 my5Var = (my5) buVar.f(i2);
-                if (my5Var.a == width && my5Var.b == height) {
-                    Bitmap bitmap = (Bitmap) buVar.i(i2);
-                    if (bitmap != null) {
-                        canvas.drawBitmap(bitmap, (Rect) null, bounds, this.f);
-                    } else {
-                        super.draw(canvas);
-                    }
-                    return (vf0) buVar2.get(viewGroup);
-                }
-                i2++;
-            } else {
-                vf0 vf0Var = (vf0) buVar2.remove(viewGroup);
-                if (vf0Var != null) {
-                    vf0Var.dispose();
-                }
-                my5 my5Var2 = new my5(width, height);
-                buVar.put(my5Var2, null);
-                this.c.put(my5Var2, Boolean.TRUE);
-                final sf0 g = g(new my5[]{my5Var2}, new tf0(this, viewGroup), 0L);
-                vf0 vf0Var2 = (vf0) buVar2.put(viewGroup, new vf0() {
-                    @Override
-                    public final void dispose() {
-                        wf0.this.d.remove(viewGroup);
-                        g.dispose();
-                    }
-                });
-                super.draw(canvas);
-                return vf0Var2;
-            }
+        return nd0Var;
+    }
+
+    public ImageReceiver getImageReceiver() {
+        return this.a;
+    }
+
+    public int[] getRoundRadius() {
+        return this.a.a1;
+    }
+
+    public final void h(int i, long j, tq5 tq5Var, tq5 tq5Var2, Object obj, String str, String str2, String str3) {
+        this.a.X(tq5Var, str, tq5Var2, str2, null, j, str3, obj, i);
+        f();
+    }
+
+    public final void j(tq5 tq5Var, String str, tq5 tq5Var2, String str2, int i, Object obj) {
+        l(tq5Var, str, tq5Var2, str2, null, null, i, obj);
+    }
+
+    public final void k(tq5 tq5Var, String str, tq5 tq5Var2, String str2, Drawable drawable, Object obj) {
+        this.a.W(tq5Var, str, tq5Var2, str2, null, null, drawable, 0L, null, obj, 1);
+        f();
+    }
+
+    public final void l(tq5 tq5Var, String str, tq5 tq5Var2, String str2, Drawable drawable, String str3, int i, Object obj) {
+        this.a.X(tq5Var, str, tq5Var2, str2, drawable, i, str3, obj, 0);
+        f();
+    }
+
+    public final void n(tq5 tq5Var, String str, Drawable drawable, Object obj) {
+        l(tq5Var, str, null, null, drawable, null, 0, obj);
+    }
+
+    public final void o(tq5 tq5Var, String str, String str2, Drawable drawable, Object obj) {
+        l(tq5Var, str, null, null, drawable, str2, 0, obj);
+    }
+
+    @Override
+    public void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.n = true;
+        if (this.x) {
+            this.a.H();
+        }
+        if (this.s) {
+            this.b.H();
+        }
+        en enVar = this.e;
+        if (enVar != null) {
+            enVar.b(this);
         }
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Bitmap bitmap;
-        Boolean bool;
-        if (this.g) {
-            super.draw(canvas);
-            return;
+    public void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.n = false;
+        if (this.x) {
+            this.a.J();
         }
-        Rect bounds = getBounds();
-        int width = bounds.width();
-        int height = bounds.height();
-        bu buVar = this.b;
-        int i = buVar.c;
-        float f = Float.MAX_VALUE;
-        Bitmap bitmap2 = null;
-        for (int i2 = 0; i2 < i; i2++) {
-            my5 my5Var = (my5) buVar.f(i2);
-            float f2 = f;
-            float sqrt = (float) Math.sqrt(Math.pow(height - my5Var.b, 2.0d) + Math.pow(width - my5Var.a, 2.0d));
-            if (sqrt < f2 && (bitmap = (Bitmap) buVar.i(i2)) != null && ((bool = (Boolean) this.c.get(my5Var)) == null || !bool.booleanValue())) {
-                bitmap2 = bitmap;
-                f = sqrt;
-            } else {
-                f = f2;
-            }
+        if (this.s) {
+            this.b.J();
         }
-        if (bitmap2 != null) {
-            canvas.drawBitmap(bitmap2, (Rect) null, bounds, this.f);
-        } else {
-            super.draw(canvas);
+        en enVar = this.e;
+        if (enVar != null) {
+            enVar.o(this);
         }
     }
 
-    public final void e(Runnable[] runnableArr, Bitmap bitmap, my5 my5Var, int i, uug[] uugVarArr) {
-        ArrayList arrayList = this.e;
-        if (!arrayList.contains(runnableArr)) {
-            if (bitmap != null) {
-                bitmap.recycle();
+    @Override
+    public void onDraw(Canvas canvas) {
+        ImageReceiver imageReceiver;
+        int i;
+        ColorFilter colorFilter;
+        en enVar = this.e;
+        if (enVar != null) {
+            imageReceiver = enVar.k;
+        } else {
+            imageReceiver = this.a;
+        }
+        if (imageReceiver != null) {
+            if (enVar != null && (colorFilter = this.f) != null) {
+                enVar.setColorFilter(colorFilter);
+            }
+            int i2 = this.c;
+            if (i2 != -1 && (i = this.d) != -1) {
+                if (this.w) {
+                    imageReceiver.g0(0.0f, 0.0f, i2, i);
+                    if (this.s) {
+                        this.b.g0(0.0f, 0.0f, this.c, this.d);
+                    }
+                } else {
+                    int height = getHeight();
+                    int i3 = this.d;
+                    imageReceiver.g0((getWidth() - this.c) / 2, (height - i3) / 2, this.c, i3);
+                    if (this.s) {
+                        int height2 = getHeight();
+                        int i4 = this.d;
+                        this.b.g0((getWidth() - this.c) / 2, (height2 - i4) / 2, this.c, i4);
+                    }
+                }
+            } else {
+                imageReceiver.g0(0.0f, 0.0f, getWidth(), getHeight());
+                if (this.s) {
+                    this.b.g0(0.0f, 0.0f, getWidth(), getHeight());
+                }
+            }
+            imageReceiver.g(canvas);
+            if (this.s) {
+                this.b.g(canvas);
+            }
+        }
+    }
+
+    public final void p(String str, String str2, Drawable drawable) {
+        l(tq5.g(str), str2, null, null, drawable, null, 0, null);
+    }
+
+    public final void q(tq5 tq5Var, String str, Drawable drawable, Object obj) {
+        l(tq5Var, str, null, null, drawable, null, 0, obj);
+    }
+
+    public final void r() {
+        this.a.m0(0, 0, true);
+    }
+
+    public final void s(int i, int i2, boolean z) {
+        this.a.m0(i, i2, true);
+    }
+
+    public void setAnimatedEmojiDrawable(en enVar) {
+        en enVar2 = this.e;
+        if (enVar2 == enVar) {
+            return;
+        }
+        if (this.n && enVar2 != null) {
+            enVar2.o(this);
+        }
+        this.e = enVar;
+        if (this.n && enVar != null) {
+            enVar.b(this);
+        }
+        invalidate();
+    }
+
+    public void setAspectFit(boolean z) {
+        this.a.V0 = z;
+    }
+
+    public void setBlurAllowed(boolean z) {
+        if (!this.n) {
+            this.s = z;
+            if (z) {
+                this.b = new ImageReceiver(null);
                 return;
             }
             return;
         }
-        bu buVar = this.b;
-        if (bitmap != null) {
-            buVar.put(my5Var, bitmap);
-        } else {
-            buVar.remove(my5Var);
-            this.c.remove(my5Var);
+        une.b("You should call setBlurAllowed(...) only when detached!");
+    }
+
+    public void setBlurredText(CharSequence charSequence) {
+        if (TextUtils.isEmpty(charSequence)) {
+            this.H = null;
+            return;
         }
-        runnableArr[i] = null;
-        boolean z = true;
-        if (runnableArr.length > 1) {
-            for (Runnable runnable : runnableArr) {
-                if (runnable != null) {
-                    break;
-                }
-            }
+        this.H = new ore(charSequence, 16.5f, pm.o());
+        if (this.J == null) {
+            ColorMatrix colorMatrix = new ColorMatrix();
+            colorMatrix.setSaturation(1.2f);
+            pm.h(colorMatrix, -0.2f);
+            this.J = new ColorMatrixColorFilter(colorMatrix);
         }
-        z = false;
+    }
+
+    public void setColorFilter(ColorFilter colorFilter) {
+        this.a.r1 = colorFilter;
+    }
+
+    public void setEmojiColorFilter(ColorFilter colorFilter) {
+        this.f = colorFilter;
+        invalidate();
+    }
+
+    public void setHasBlur(boolean z) {
+        if (z && !this.s) {
+            une.b("You should call setBlurAllowed(...) before calling setHasBlur(true)!");
+            return;
+        }
+        this.r = z;
         if (!z) {
-            arrayList.remove(runnableArr);
-        }
-        uug uugVar = uugVarArr[0];
-        if (uugVar != null) {
-            uugVar.b(my5Var.a, my5Var.b);
-            if (!z) {
-                uugVarArr[0].a();
-                uugVarArr[0] = null;
+            if (this.b.m() != null && !this.b.m().isRecycled()) {
+                this.b.m().recycle();
             }
+            this.b.e0(null);
         }
+        b();
     }
 
-    public final sf0 f(sw9 sw9Var, uug uugVar, long j) {
-        my5[] my5VarArr = (my5[]) sw9Var.b;
-        if (!this.g) {
-            ArrayList arrayList = new ArrayList(my5VarArr.length);
-            for (my5 my5Var : my5VarArr) {
-                bu buVar = this.b;
-                if (!buVar.containsKey(my5Var)) {
-                    buVar.put(my5Var, null);
-                    arrayList.add(my5Var);
-                }
-            }
-            if (!arrayList.isEmpty()) {
-                return g((my5[]) arrayList.toArray(new my5[0]), uugVar, j);
-            }
-        }
-        return null;
+    public void setImageBitmap(Bitmap bitmap) {
+        this.a.d0(bitmap);
+        f();
     }
 
-    public final void finalize() {
-        try {
-            a();
-        } finally {
-            super.finalize();
-        }
+    public void setImageDrawable(Drawable drawable) {
+        this.a.e0(drawable);
+        f();
     }
 
-    public final sf0 g(my5[] my5VarArr, uug uugVar, long j) {
-        wf0 wf0Var;
-        if (my5VarArr.length == 0) {
-            return null;
+    public void setImageResource(int i) {
+        this.a.e0(getResources().getDrawable(i));
+        invalidate();
+        f();
+    }
+
+    public void setLayerNum(int i) {
+        this.a.k0(i);
+    }
+
+    public void setRoundRadius(int i) {
+        this.a.o0(i);
+        if (this.s) {
+            this.b.o0(i);
         }
-        uug[] uugVarArr = {uugVar};
-        Runnable[] runnableArr = new Runnable[my5VarArr.length];
-        this.e.add(runnableArr);
-        int i = 0;
-        while (i < my5VarArr.length) {
-            my5 my5Var = my5VarArr[i];
-            if (my5Var.a != 0 && my5Var.b != 0) {
-                js3 js3Var = Utilities.e;
-                wf0Var = this;
-                rf0 rf0Var = new rf0(wf0Var, my5Var, runnableArr, i, uugVarArr);
-                runnableArr[i] = rf0Var;
-                js3Var.c(rf0Var, j);
-            } else {
-                wf0Var = this;
-            }
-            i++;
-            this = wf0Var;
+        invalidate();
+    }
+
+    public final void t(int i, int i2, int i3, int i4) {
+        this.a.p0(i, i2, i3, i4);
+        if (this.s) {
+            this.b.p0(i, i2, i3, i4);
         }
-        return new sf0(this, uugVarArr, runnableArr, my5VarArr);
+        invalidate();
+    }
+
+    public final void u(int i, int i2) {
+        this.c = i;
+        this.d = i2;
+        invalidate();
     }
 
     @Override
-    public final void setAlpha(int i) {
-        super.setAlpha(i);
-        this.f.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        super.setColorFilter(colorFilter);
-        this.f.setColorFilter(colorFilter);
+    public boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.a.s() && drawable != this.a.W && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

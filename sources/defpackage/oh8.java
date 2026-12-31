@@ -1,35 +1,85 @@
 package defpackage;
 
 import android.app.Activity;
-import android.graphics.Rect;
-import android.view.View;
-import androidx.core.widget.NestedScrollView;
-import org.telegram.ui.ActionBar.a;
-public final class oh8 extends NestedScrollView {
-    public View c0;
-    public final rh8 d0;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.widget.FrameLayout;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.ui.PhotoViewer;
+public final class oh8 extends j26 {
+    public boolean X1;
+    public final PhotoViewer Y1;
 
-    public oh8(rh8 rh8Var, Activity activity) {
-        super(activity);
-        this.d0 = rh8Var;
+    public oh8(PhotoViewer photoViewer, Context context, Activity activity, int i, Bitmap bitmap, Bitmap bitmap2, int i2, ArrayList arrayList, wr6 wr6Var, ef8 ef8Var, wue wueVar) {
+        super(context, activity, i, bitmap, bitmap2, i2, arrayList, wr6Var, ef8Var, wueVar);
+        this.Y1 = photoViewer;
     }
 
     @Override
-    public final int c(Rect rect) {
-        if (this.c0 != null && this.d0.m1.getTop() == getPaddingTop()) {
-            int c = super.c(rect);
-            int currentActionBarHeight = a.getCurrentActionBarHeight() - (((this.c0.getTop() - getScrollY()) + rect.top) + c);
-            if (currentActionBarHeight > 0) {
-                return nu8.C(10.0f, currentActionBarHeight, c);
-            }
-            return c;
+    public final FrameLayout getCaptionsBulletinContainer() {
+        return this.Y1.i0;
+    }
+
+    @Override
+    public final long getCaptionsTrimEnd() {
+        PhotoViewer photoViewer = this.Y1;
+        sg8 sg8Var = photoViewer.g8;
+        if (sg8Var == null) {
+            return 0L;
+        }
+        return sg8Var.getRightProgress() * ((float) photoViewer.y0());
+    }
+
+    @Override
+    public final long getCaptionsTrimStart() {
+        PhotoViewer photoViewer = this.Y1;
+        sg8 sg8Var = photoViewer.g8;
+        if (sg8Var == null) {
+            return 0L;
+        }
+        return sg8Var.getLeftProgress() * ((float) photoViewer.y0());
+    }
+
+    @Override
+    public final File getCaptionsVideoFile() {
+        int i;
+        PhotoViewer photoViewer = this.Y1;
+        if (photoViewer.v1 && photoViewer.g5 != null && (i = photoViewer.g2) != 1 && i != 11) {
+            return new File(photoViewer.g5);
+        }
+        return null;
+    }
+
+    @Override
+    public final long getCaptionsVideoPosition() {
+        bof bofVar = this.Y1.J2;
+        if (bofVar != null) {
+            return bofVar.S();
+        }
+        return 0L;
+    }
+
+    @Override
+    public final int getPKeyboardHeight() {
+        d16 d16Var = this.Y1.O1;
+        if (d16Var != null) {
+            return d16Var.l;
         }
         return 0;
     }
 
     @Override
-    public final void requestChildFocus(View view, View view2) {
-        this.c0 = view2;
-        super.requestChildFocus(view, view2);
+    public final void k0(boolean z) {
+        PhotoViewer photoViewer = this.Y1;
+        if (photoViewer.J2 != null) {
+            photoViewer.K2 = false;
+            photoViewer.n();
+            if (z) {
+                photoViewer.J2.f0();
+            } else if (!photoViewer.T0()) {
+                photoViewer.J2.g0();
+            }
+        }
     }
 }

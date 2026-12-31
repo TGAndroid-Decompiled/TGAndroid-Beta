@@ -1,3 +1,3 @@
 package defpackage;
-public final class umg extends sbg {
+public final class umg extends ycg implements fng {
 }

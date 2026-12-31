@@ -1,16 +1,11 @@
 package defpackage;
-public final class tn5 {
-    public final long a;
-    public final boolean b;
-    public final long c;
-    public final long d;
-    public final boolean e;
 
-    public tn5(long j, boolean z, long j2, long j3, boolean z2) {
-        this.a = j;
-        this.b = z;
-        this.c = j2;
-        this.d = j3;
-        this.e = z2;
-    }
+import android.os.IInterface;
+import android.support.v4.media.session.PlaybackStateCompat;
+public interface tn5 extends IInterface {
+    void N(PlaybackStateCompat playbackStateCompat);
+
+    void g(int i);
+
+    void i(int i);
 }

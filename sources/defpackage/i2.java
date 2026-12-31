@@ -1,57 +1,20 @@
 package defpackage;
-public final class i2 extends Throwable {
-    public final byte a;
+public final class i2 implements Runnable {
+    public final o2 a;
+    public final ib6 b;
 
-    public i2(String str, byte b) {
-        super(str);
-        this.a = b;
-    }
-
-    private final synchronized Throwable a() {
-        return this;
-    }
-
-    private final synchronized Throwable b() {
-        return this;
-    }
-
-    private final synchronized Throwable c() {
-        return this;
-    }
-
-    private final synchronized Throwable d() {
-        return this;
-    }
-
-    private final synchronized Throwable e() {
-        return this;
-    }
-
-    private final synchronized Throwable f() {
-        return this;
+    public i2(o2 o2Var, ib6 ib6Var) {
+        this.a = o2Var;
+        this.b = ib6Var;
     }
 
     @Override
-    public final synchronized Throwable fillInStackTrace() {
-        switch (this.a) {
-            case 0:
-                a();
-                return this;
-            case 1:
-                b();
-                return this;
-            case 2:
-                c();
-                return this;
-            case 3:
-                d();
-                return this;
-            case 4:
-                e();
-                return this;
-            default:
-                f();
-                return this;
+    public final void run() {
+        if (this.a.a == this) {
+            Object k = o2.k(this.b);
+            if (u2.h.b(this.a, this, k)) {
+                o2.h(this.a, false);
+            }
         }
     }
 }

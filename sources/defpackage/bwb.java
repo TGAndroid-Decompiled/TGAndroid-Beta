@@ -2,23 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class bwb extends mub {
-    public TLRPC.Message message;
+public final class bwb extends awb {
+    public String code;
 
     @Override
     public final String getName() {
-        return "channelAdminLogEventActionSendMessage";
+        return "emailVerificationCode";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.message = TLRPC.Message.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.code = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(663693416);
-        this.message.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1842457175);
+        outputSerializedData.writeString(this.code);
     }
 }

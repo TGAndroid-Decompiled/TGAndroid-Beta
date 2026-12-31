@@ -1,64 +1,81 @@
 package defpackage;
 
-import android.media.session.MediaSession;
-import android.os.Bundle;
-import android.text.TextUtils;
-import j$.util.Objects;
-public final class lka {
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
-    public final int a;
-    public final String b;
-    public final f77 c;
-    public final Bundle d;
-    public final MediaSession.Token e;
+import android.content.Context;
+public final class lka extends rla {
+    public final byte K;
+    public final Object L;
 
-    static {
-        String str = lbf.a;
-        f = "0";
-        g = "1";
-        h = "2";
-        i = "3";
-        j = "4";
-        k = "5";
-        l = "6";
-        m = "7";
-        n = "8";
-        o = "9";
-    }
-
-    public lka(int i2, String str, f77 f77Var, Bundle bundle, MediaSession.Token token) {
-        str.getClass();
-        this.a = i2;
-        this.b = str;
-        this.c = f77Var;
-        this.d = bundle;
-        this.e = token;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof lka) {
-            lka lkaVar = (lka) obj;
-            if (this.a == lkaVar.a && TextUtils.equals(this.b, lkaVar.b) && this.c == lkaVar.c && Objects.equals(this.e, lkaVar.e)) {
-                return true;
-            }
+    public lka(tla tlaVar, Context context, byte b) {
+        super(tlaVar, context, 0, false);
+        this.K = b;
+        switch (b) {
+            case 1:
+                this.L = tlaVar;
+                super(tlaVar, context, 0, true);
+                return;
+            default:
+                this.L = tlaVar;
+                return;
         }
-        return false;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), 0, 1011001300, 10, this.b, "", null, this.c, this.e, null);
+    @Override
+    public final void f() {
+        byte b = this.K;
+        boolean z = false;
+        Object obj = this.L;
+        switch (b) {
+            case 0:
+                super.f();
+                tla tlaVar = (tla) obj;
+                wka R = tlaVar.R(8);
+                if (R != null) {
+                    l32 l32Var = R.r;
+                    l8b l8bVar = this.s;
+                    if (l8bVar != null && (l8bVar.k() || (tlaVar.g0() && this.s.g() > 0))) {
+                        z = true;
+                    }
+                    l32Var.e(z, true);
+                    return;
+                }
+                return;
+            case 1:
+                super.f();
+                tla tlaVar2 = (tla) obj;
+                wka R2 = tlaVar2.R(9);
+                if (R2 != null) {
+                    l32 l32Var2 = R2.r;
+                    l8b l8bVar2 = this.s;
+                    if (l8bVar2 != null && (l8bVar2.k() || (tlaVar2.g0() && this.s.g() > 0))) {
+                        z = true;
+                    }
+                    l32Var2.e(z, true);
+                    return;
+                }
+                return;
+            default:
+                super.f();
+                sla slaVar = (sla) obj;
+                tla tlaVar3 = slaVar.d;
+                int i = slaVar.a;
+                int[] iArr = tla.i2;
+                wka R3 = tlaVar3.R(i);
+                if (R3 != null) {
+                    l32 l32Var3 = R3.r;
+                    l8b l8bVar3 = this.s;
+                    if (l8bVar3 != null && (l8bVar3.k() || (tlaVar3.g0() && this.s.g() > 0))) {
+                        z = true;
+                    }
+                    l32Var3.e(z, true);
+                    return;
+                }
+                return;
+        }
     }
 
-    public final String toString() {
-        return "SessionToken {pkg=" + this.b + " type=0 libraryVersion=1011001300 interfaceVersion=10 service= IMediaSession=" + this.c + " extras=" + this.d + "}";
+    public lka(sla slaVar, Context context, int i) {
+        super(slaVar.d, context, i, false);
+        this.K = (byte) 2;
+        this.L = slaVar;
     }
 }

@@ -1,58 +1,59 @@
 package defpackage;
 
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
-public final class sl5 {
-    public final int c;
-    public mre e;
-    public boolean f;
-    public int g;
-    public int h;
-    public ukc i;
-    public String k;
-    public int l;
-    public int m;
-    public boolean n;
-    public final ArrayList a = new ArrayList();
-    public final HashMap b = new HashMap();
-    public int d = -1;
-    public int j = Integer.MAX_VALUE;
+import java.util.Map;
+public final class sl5 extends ul5 {
+    public final sl5 e;
+    public ArrayList f;
 
-    public sl5(int i) {
-        this.c = i;
+    public sl5(String str, int i, Map map, sl5 sl5Var) {
+        super(i, str, map);
+        this.e = sl5Var;
     }
 
-    public final void a() {
-        if (this.d >= 0) {
-            ConnectionsManager.getInstance(this.c).cancelRequest(this.d, true);
-            this.d = -1;
-        }
-        mre mreVar = this.e;
-        if (mreVar != null) {
-            mreVar.run();
-            this.e = null;
-        }
-        this.a.clear();
-        this.b.clear();
-        this.g = 0;
-        this.h = 0;
-        this.i = null;
-        this.j = 2147483637;
-        this.k = null;
-        this.l = 0;
-        this.m = 0;
-        this.n = false;
+    @Override
+    public final Map a() {
+        return this.c;
     }
 
-    public final int b() {
-        int i = 1;
-        if (this.l >= this.a.size() - 1) {
-            i = 0;
+    public final void b(int i) {
+        if (this.d > -1) {
+            return;
         }
-        if (this.l > 0) {
-            return i | 2;
+        this.d = i;
+        ArrayList arrayList = this.f;
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                ((sl5) obj).b(i);
+            }
         }
-        return i;
+    }
+
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder("BlockImpl{name='");
+        sb.append(this.a);
+        sb.append("', start=");
+        sb.append(this.b);
+        sb.append(", end=");
+        sb.append(this.d);
+        sb.append(", attributes=");
+        sb.append(this.c);
+        sb.append(", parent=");
+        sl5 sl5Var = this.e;
+        if (sl5Var != null) {
+            str = sl5Var.a;
+        } else {
+            str = null;
+        }
+        sb.append(str);
+        sb.append(", children=");
+        sb.append(this.f);
+        sb.append('}');
+        return sb.toString();
     }
 }

@@ -1,20 +1,39 @@
 package defpackage;
-public interface e4a {
-    c05 a();
 
-    void b(Object obj, Object obj2);
+import androidx.recyclerview.widget.RecyclerView;
+public final class e4a extends va5 {
+    public final byte Q;
+    public final q5a R;
 
-    void c(Object obj);
+    public e4a(q5a q5aVar, byte b) {
+        super(40);
+        this.Q = b;
+        this.R = q5aVar;
+    }
 
-    boolean d(Object obj);
-
-    boolean e(c05 c05Var, c05 c05Var2);
-
-    int f(c05 c05Var);
-
-    void g(Object obj, oag oagVar);
-
-    int h(c05 c05Var);
-
-    void i(Object obj, bh0 bh0Var, nb4 nb4Var);
+    @Override
+    public final void u0(RecyclerView recyclerView, oc9 oc9Var, int i) {
+        switch (this.Q) {
+            case 0:
+                try {
+                    iy3 iy3Var = new iy3((byte) 3, recyclerView.getContext(), this);
+                    iy3Var.a = i;
+                    v0(iy3Var);
+                    return;
+                } catch (Exception e) {
+                    qe4.g(e, true);
+                    return;
+                }
+            default:
+                try {
+                    iy3 iy3Var2 = new iy3((byte) 5, recyclerView.getContext(), this);
+                    iy3Var2.a = i;
+                    v0(iy3Var2);
+                    return;
+                } catch (Exception e2) {
+                    qe4.g(e2, true);
+                    return;
+                }
+        }
+    }
 }

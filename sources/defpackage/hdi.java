@@ -1,12 +1,45 @@
 package defpackage;
-public final class hdi {
-    public final String a;
-    public long b;
-    public int c;
-    public long d;
-    public long e;
 
-    public hdi(String str) {
-        this.a = str;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class hdi extends w45 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        iBinder.getClass();
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService");
+        if (queryLocalInterface instanceof bch) {
+            return (bch) queryLocalInterface;
+        }
+        return new bch(iBinder);
+    }
+
+    @Override
+    public final sa4[] f() {
+        return nxg.c;
+    }
+
+    @Override
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.recaptchabase.service.START";
+    }
+
+    @Override
+    public final boolean p() {
+        return true;
+    }
+
+    @Override
+    public final boolean x() {
+        return false;
     }
 }

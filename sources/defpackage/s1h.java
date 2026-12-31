@@ -1,17 +1,78 @@
 package defpackage;
-public final class s1h implements s08 {
-    public static final s1h a = new Object();
 
-    static {
-        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)));
+import java.nio.ByteBuffer;
+public abstract class s1h {
+    public static boolean a(h40 h40Var) {
+        if (h40Var.a == -1 || h40Var.b == -1) {
+            return false;
+        }
+        int i = h40Var.c;
+        if (i != 2 && i != 4) {
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
+    public static float b(ByteBuffer byteBuffer, boolean z, boolean z2) {
+        int i = 32767;
+        if (z2) {
+            if (z) {
+                return byteBuffer.getShort();
+            }
+            float f = byteBuffer.getFloat();
+            if (f < 0.0f) {
+                i = 32768;
+            }
+            return pjf.i(f * i, -32768.0f, 32767.0f);
+        } else if (z) {
+            short s = byteBuffer.getShort();
+            float f2 = s;
+            if (s < 0) {
+                i = 32768;
+            }
+            return f2 / i;
+        } else {
+            return byteBuffer.getFloat();
         }
-        throw new ClassCastException();
+    }
+
+    public static void c(ByteBuffer byteBuffer, h40 h40Var, ByteBuffer byteBuffer2, h40 h40Var2, lj1 lj1Var, int i, boolean z) {
+        boolean z2;
+        int i2 = lj1Var.b;
+        boolean z3 = true;
+        if (h40Var.c == 2) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (h40Var2.c != 2) {
+            z3 = false;
+        }
+        int i3 = lj1Var.a;
+        float[] fArr = new float[i3];
+        float[] fArr2 = new float[i2];
+        for (int i4 = 0; i4 < i; i4++) {
+            if (z) {
+                int position = byteBuffer2.position();
+                for (int i5 = 0; i5 < i2; i5++) {
+                    fArr2[i5] = b(byteBuffer2, z3, z3);
+                }
+                byteBuffer2.position(position);
+            }
+            for (int i6 = 0; i6 < i3; i6++) {
+                fArr[i6] = b(byteBuffer, z2, z3);
+            }
+            for (int i7 = 0; i7 < i2; i7++) {
+                for (int i8 = 0; i8 < i3; i8++) {
+                    fArr2[i7] = (lj1Var.c[(i8 * i2) + i7] * fArr[i8]) + fArr2[i7];
+                }
+                if (z3) {
+                    byteBuffer2.putShort((short) pjf.i(fArr2[i7], -32768.0f, 32767.0f));
+                } else {
+                    byteBuffer2.putFloat(pjf.i(fArr2[i7], -1.0f, 1.0f));
+                }
+                fArr2[i7] = 0.0f;
+            }
+        }
     }
 }

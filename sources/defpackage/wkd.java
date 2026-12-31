@@ -1,59 +1,40 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class wkd extends vkd {
-    public ArrayList<TLRPC.ForumTopic> topics;
+public final class wkd extends TLObject {
+    public int offset;
+    public int pts;
+    public int pts_count;
+
+    public static wkd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-1269012015 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (wkd) TLObject.TLdeserialize("messages.affectedHistory", tLObject, inputSerializedData, i, z);
+    }
 
     @Override
     public final String getName() {
-        return "updates.channelDifference";
+        return "messages.affectedHistory";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.isFinal = TLObject.hasFlag(readInt32, 1);
         this.pts = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.timeout = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.topics = Vector.deserialize(inputSerializedData, new u9d((byte) 23), z);
-        }
-        this.new_messages = Vector.deserialize(inputSerializedData, new nfe((byte) 22), z);
-        this.other_updates = Vector.deserialize(inputSerializedData, new wxc((byte) 5), z);
-        this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
-        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
+        this.pts_count = inputSerializedData.readInt32(z);
+        this.offset = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-761405123);
-        boolean z = true;
-        int flag = TLObject.setFlag(this.flags, 1, this.isFinal);
-        this.flags = flag;
-        if (this.topics == null) {
-            z = false;
-        }
-        int flag2 = TLObject.setFlag(flag, 4, z);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt32(-1269012015);
         outputSerializedData.writeInt32(this.pts);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt32(this.timeout);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            Vector.serialize(outputSerializedData, this.topics);
-        }
-        Vector.serialize(outputSerializedData, this.new_messages);
-        Vector.serialize(outputSerializedData, this.other_updates);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(this.pts_count);
+        outputSerializedData.writeInt32(this.offset);
     }
 }

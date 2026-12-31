@@ -1,77 +1,45 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.json.JSONObject;
-public abstract class hjh {
-    public static a43 a(String str, Bundle bundle) {
-        bundle.getClass();
-        try {
-            switch (str.hashCode()) {
-                case -1678407252:
-                    if (str.equals("androidx.credentials.TYPE_DIGITAL_CREDENTIAL")) {
-                        try {
-                            String string = bundle.getString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON");
-                            string.getClass();
-                            a43 a43Var = new a43("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", bundle);
-                            if (string.length() != 0) {
-                                try {
-                                    new JSONObject(string);
-                                    return a43Var;
-                                } catch (Exception unused) {
-                                }
-                            }
-                            throw new IllegalArgumentException("credentialJson must not be empty, and must be a valid JSON");
-                        } catch (Exception unused2) {
-                            throw new Exception();
-                        }
-                    }
-                    throw new Exception();
-                case -1072734346:
-                    if (str.equals("androidx.credentials.TYPE_RESTORE_CREDENTIAL")) {
-                        String string2 = bundle.getString("androidx.credentials.BUNDLE_KEY_GET_RESTORE_CREDENTIAL_RESPONSE");
-                        if (string2 != null) {
-                            a43 a43Var2 = new a43("androidx.credentials.TYPE_RESTORE_CREDENTIAL", bundle);
-                            if (string2.length() != 0) {
-                                try {
-                                    new JSONObject(string2);
-                                    return a43Var2;
-                                } catch (Exception unused3) {
-                                }
-                            }
-                            throw new IllegalArgumentException("authenticationResponseJson must not be empty, and must be a valid JSON");
-                        }
-                        throw new iw7("The device does not contain a restore credential.");
-                    }
-                    throw new Exception();
-                case -543568185:
-                    if (str.equals("android.credentials.TYPE_PASSWORD_CREDENTIAL")) {
-                        try {
-                            String string3 = bundle.getString("androidx.credentials.BUNDLE_KEY_ID");
-                            String string4 = bundle.getString("androidx.credentials.BUNDLE_KEY_PASSWORD");
-                            string3.getClass();
-                            string4.getClass();
-                            return new v63(string4, bundle, (byte) 2);
-                        } catch (Exception unused4) {
-                            throw new Exception();
-                        }
-                    }
-                    throw new Exception();
-                case -95037569:
-                    if (str.equals("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL")) {
-                        try {
-                            String string5 = bundle.getString("androidx.credentials.BUNDLE_KEY_AUTHENTICATION_RESPONSE_JSON");
-                            string5.getClass();
-                            return new v63(string5, bundle, (byte) 3);
-                        } catch (Exception unused5) {
-                            throw new Exception();
-                        }
-                    }
-                    throw new Exception();
-                default:
-                    throw new Exception();
+import android.accounts.Account;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class hjh extends e4 {
+    public static final Parcelable.Creator<hjh> CREATOR = new cch((byte) 19);
+    public final o5i[] a;
+    public final String b;
+    public final boolean c;
+    public final Account d;
+
+    public hjh(o5i[] o5iVarArr, String str, boolean z, Account account) {
+        this.a = o5iVarArr;
+        this.b = str;
+        this.c = z;
+        this.d = account;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof hjh) {
+            hjh hjhVar = (hjh) obj;
+            if (t5i.a(this.b, hjhVar.b) && t5i.a(Boolean.valueOf(this.c), Boolean.valueOf(hjhVar.c)) && t5i.a(this.d, hjhVar.d) && Arrays.equals(this.a, hjhVar.a)) {
+                return true;
             }
-        } catch (pw4 unused6) {
-            return new v63(str, bundle, (byte) 0);
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.b, Boolean.valueOf(this.c), this.d, Integer.valueOf(Arrays.hashCode(this.a))});
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.o(parcel, 1, this.a, i);
+        o8i.l(parcel, 2, this.b);
+        o8i.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        o8i.k(parcel, 4, this.d, i);
+        o8i.s(parcel, r);
     }
 }

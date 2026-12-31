@@ -1,207 +1,26 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.text.TextUtils;
-import android.view.KeyEvent;
-import android.view.View;
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.json.JSONObject;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class xt0 implements View.OnClickListener {
-    public final byte a = 0;
-    public final long b;
-    public final int c;
-    public final KeyEvent.Callback d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class xt0 implements rjf {
+    public final byte a;
+    public final gu0 b;
 
-    public xt0(du0 du0Var, qfd qfdVar, p pVar, int i, long j, sv0 sv0Var) {
-        this.d = du0Var;
-        this.e = qfdVar;
-        this.f = pVar;
-        this.c = i;
-        this.b = j;
-        this.h = sv0Var;
+    public xt0(gu0 gu0Var, byte b) {
+        this.a = b;
+        this.b = gu0Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        sv0 sv0Var;
-        byte b = this.a;
-        int i = 0;
-        Object obj = this.h;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        KeyEvent.Callback callback = this.d;
-        switch (b) {
+    public final void a(Object obj, Object obj2) {
+        switch (this.a) {
             case 0:
-                final du0 du0Var = (du0) callback;
-                final qfd qfdVar = (qfd) obj3;
-                final p pVar = (p) obj2;
-                sv0 sv0Var2 = (sv0) obj;
-                final e T = LaunchActivity.T();
-                if (T != null) {
-                    du0Var.V1 = true;
-                    Bundle bundle = new Bundle();
-                    bundle.putBoolean("onlySelect", true);
-                    bundle.putBoolean("canSelectTopics", true);
-                    bundle.putInt("dialogsType", 1);
-                    if (!qfdVar.peer_types.isEmpty()) {
-                        bundle.putBoolean("allowGroups", false);
-                        bundle.putBoolean("allowMegagroups", false);
-                        bundle.putBoolean("allowLegacyGroups", false);
-                        bundle.putBoolean("allowUsers", false);
-                        bundle.putBoolean("allowChannels", false);
-                        bundle.putBoolean("allowBots", false);
-                        ArrayList<g4c> arrayList = qfdVar.peer_types;
-                        int size = arrayList.size();
-                        while (i < size) {
-                            g4c g4cVar = arrayList.get(i);
-                            int i2 = i + 1;
-                            g4c g4cVar2 = g4cVar;
-                            if (g4cVar2 == g4c.inlineQueryPeerTypePM) {
-                                bundle.putBoolean("allowUsers", true);
-                                sv0Var = sv0Var2;
-                            } else {
-                                sv0Var = sv0Var2;
-                                if (g4cVar2 == g4c.inlineQueryPeerTypeBotPM) {
-                                    bundle.putBoolean("allowBots", true);
-                                } else if (g4cVar2 == g4c.inlineQueryPeerTypeBroadcast) {
-                                    bundle.putBoolean("allowChannels", true);
-                                } else if (g4cVar2 == g4c.inlineQueryPeerTypeChat) {
-                                    bundle.putBoolean("allowLegacyGroups", true);
-                                } else if (g4cVar2 == g4c.inlineQueryPeerTypeMegagroup) {
-                                    bundle.putBoolean("allowMegagroups", true);
-                                }
-                            }
-                            sv0Var2 = sv0Var;
-                            i = i2;
-                        }
-                    }
-                    bu0 bu0Var = new bu0(du0Var, bundle, pVar);
-                    final int i3 = this.c;
-                    final long j = this.b;
-                    bu0Var.H2 = new um3() {
-                        @Override
-                        public final boolean K() {
-                            return false;
-                        }
-
-                        @Override
-                        public final boolean t(an3 an3Var, ArrayList arrayList2, CharSequence charSequence, boolean z, boolean z2, int i4, int i5, xxe xxeVar) {
-                            String str;
-                            TLRPC.TL_forumTopic g;
-                            TLRPC.Message message;
-                            ArrayList arrayList3 = new ArrayList();
-                            int size2 = arrayList2.size();
-                            int i6 = 0;
-                            while (true) {
-                                str = null;
-                                r5 = null;
-                                r5 = null;
-                                dc7 dc7Var = null;
-                                if (i6 >= size2) {
-                                    break;
-                                }
-                                Object obj4 = arrayList2.get(i6);
-                                i6++;
-                                bn7 bn7Var = (bn7) obj4;
-                                long j2 = bn7Var.a;
-                                long j3 = bn7Var.b;
-                                if (!gj3.B(j2)) {
-                                    int i7 = (j3 > 0L ? 1 : (j3 == 0L ? 0 : -1));
-                                    int i8 = i3;
-                                    if (i7 != 0 && (g = mk7.w1(i8).m4.g(-j2, j3)) != null && (message = g.topicStartMessage) != null) {
-                                        dc7Var = new dc7(i8, message, false, false);
-                                        dc7Var.p = true;
-                                    }
-                                    dc7 dc7Var2 = dc7Var;
-                                    HashMap hashMap = new HashMap();
-                                    qfd qfdVar2 = qfdVar;
-                                    hashMap.put("query_id", String.valueOf(qfdVar2.query_id));
-                                    hashMap.put("id", String.valueOf(qfdVar2.result.id));
-                                    hashMap.put("bot", String.valueOf(j));
-                                    oha.R(i4, j2, 0L, 0L, j5.a(i8), null, dc7Var2, dc7Var2, null, qfdVar2.result, hashMap, null, T, z2);
-                                    if (charSequence != null) {
-                                        oha.B(i8).q0(mha.c(charSequence.toString(), j2, dc7Var2, dc7Var2, null, true, null, null, null, true, 0, 0, null, false));
-                                    }
-                                    arrayList3.add(Long.valueOf(j2));
-                                }
-                            }
-                            du0 du0Var2 = du0.this;
-                            if (!du0Var2.W1) {
-                                du0Var2.W1 = true;
-                                if (arrayList3.size() <= 0) {
-                                    str = "USER_DECLINED";
-                                }
-                                pVar.a(str, arrayList3);
-                            }
-                            if (xxeVar != null) {
-                                xxeVar.finishFragment();
-                                an3Var.removeSelfFromStack();
-                                return true;
-                            }
-                            an3Var.finishFragment();
-                            return true;
-                        }
-
-                        @Override
-                        public final boolean w(an3 an3Var) {
-                            return false;
-                        }
-                    };
-                    T.presentFragment(bu0Var);
-                    du0Var.dismiss();
-                    sv0Var2.run();
-                    return;
-                }
+                this.b.w0(false, 0L, (r0c) obj, (TwoStepVerificationActivity) obj2);
                 return;
             default:
-                uo6 uo6Var = (uo6) callback;
-                String str = (String) obj3;
-                String str2 = (String) obj2;
-                String str3 = (String) obj;
-                w61 w61Var = uo6Var.b;
-                if (!w61Var.U) {
-                    w61Var.setLoading(true);
-                    ?? tLObject = new TLObject();
-                    tLObject.currency = str;
-                    tLObject.amount = this.b;
-                    if (TextUtils.isEmpty(str2)) {
-                        str2 = "";
-                    }
-                    tLObject.phone_code_hash = str2;
-                    tLObject.phone_number = str3;
-                    tLObject.premium_days = this.c;
-                    ?? tLObject2 = new TLObject();
-                    tLObject2.purpose = tLObject;
-                    ?? tLMethod = new TLMethod();
-                    tLMethod.invoice = tLObject2;
-                    JSONObject u = ny0.u(null, false);
-                    if (u != null) {
-                        ?? tLObject3 = new TLObject();
-                        tLMethod.theme_params = tLObject3;
-                        tLObject3.data = u.toString();
-                    }
-                    uo6Var.w.getConnectionsManager().sendRequest(tLMethod, new oe5(uo6Var, tLObject2, tLObject, (byte) 10), 74);
-                    return;
-                }
+                kgf kgfVar = (kgf) obj2;
+                this.b.v0((ArrayList) obj);
                 return;
         }
-    }
-
-    public xt0(uo6 uo6Var, String str, long j, String str2, String str3, int i) {
-        this.d = uo6Var;
-        this.e = str;
-        this.b = j;
-        this.f = str2;
-        this.h = str3;
-        this.c = i;
     }
 }

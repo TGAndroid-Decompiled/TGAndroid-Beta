@@ -1,44 +1,40 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicInteger;
-public final class ak0 implements Runnable {
-    public final byte a;
-    public final AtomicInteger b;
-    public final AtomicInteger c;
-    public final qz6 d;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
+public final class ak0 extends TLObject {
+    public int a;
+    public long b;
+    public h7c c;
 
-    public ak0(AtomicInteger atomicInteger, AtomicInteger atomicInteger2, qz6 qz6Var, byte b) {
-        this.a = b;
-        this.b = atomicInteger;
-        this.c = atomicInteger2;
-        this.d = qz6Var;
+    public static ak0 a(int i, SerializedData serializedData) {
+        TLObject tLObject;
+        if (i != 495638674) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (ak0) TLObject.TLdeserialize((Class<TLObject>) ak0.class, tLObject, (InputSerializedData) serializedData, i, true);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        qz6 qz6Var = this.d;
-        AtomicInteger atomicInteger = this.c;
-        AtomicInteger atomicInteger2 = this.b;
-        switch (b) {
-            case 0:
-                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && qz6Var != null) {
-                    qz6Var.run();
-                    return;
-                }
-                return;
-            case 1:
-                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && qz6Var != null) {
-                    qz6Var.run();
-                    return;
-                }
-                return;
-            default:
-                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && qz6Var != null) {
-                    qz6Var.run();
-                    return;
-                }
-                return;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.a = inputSerializedData.readInt32(z);
+        this.b = inputSerializedData.readInt64(z);
+        if ((this.a & 1) != 0) {
+            this.c = h7c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(495638674);
+        outputSerializedData.writeInt32(this.a);
+        outputSerializedData.writeInt64(this.b);
+        if ((this.a & 1) != 0) {
+            this.c.serializeToStream(outputSerializedData);
         }
     }
 }

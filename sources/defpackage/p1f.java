@@ -1,22 +1,16 @@
 package defpackage;
-public final class p1f implements d66, c66 {
-    public final String a;
-    public final String b;
-    public final nbf c;
-
-    public p1f(nbf nbfVar, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = nbfVar;
+public enum p1f extends s3f {
+    public p1f() {
+        super("ScriptDataEscapeStartDash", 20);
     }
 
     @Override
-    public final void a(String str) {
-        h2f.z0(this.a, str, this.b, this.c);
-    }
-
-    @Override
-    public final void l(Exception exc) {
-        h2f.z0(this.a, "en", this.b, this.c);
+    public final void c(c1f c1fVar, fl1 fl1Var) {
+        if (fl1Var.m('-')) {
+            c1fVar.f('-');
+            c1fVar.a(s3f.Q);
+            return;
+        }
+        c1fVar.c = s3f.f;
     }
 }

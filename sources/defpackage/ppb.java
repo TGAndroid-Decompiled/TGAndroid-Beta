@@ -1,10 +1,23 @@
 package defpackage;
-public final class ppb {
-    public final mie a;
-    public final mie b;
 
-    public ppb(mie mieVar, mie mieVar2) {
-        this.a = mieVar;
-        this.b = mieVar2;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class ppb extends tnb {
+    public boolean new_value;
+
+    @Override
+    public final String getName() {
+        return "channelAdminLogEventActionToggleInvites";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.new_value = inputSerializedData.readBool(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(460916654);
+        outputSerializedData.writeBool(this.new_value);
     }
 }

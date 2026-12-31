@@ -1,58 +1,80 @@
 package defpackage;
 
 import android.content.Context;
-import android.media.session.MediaSession;
-import android.os.Bundle;
-import android.os.RemoteCallbackList;
-import java.util.ArrayList;
-public class s47 {
-    public final MediaSession a;
-    public final r47 b;
-    public final b57 c;
-    public final Bundle e;
-    public vp8 g;
-    public ArrayList h;
-    public e17 i;
-    public byte j;
-    public int k;
-    public p47 l;
-    public e67 m;
-    public final Object d = new Object();
-    public final RemoteCallbackList f = new RemoteCallbackList();
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.Button;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.a;
+public final class s47 extends TextView {
+    public final byte a;
 
-    public s47(Context context, String str, Bundle bundle) {
-        MediaSession a = a(context, str, bundle);
-        this.a = a;
-        r47 r47Var = new r47(this);
-        this.b = r47Var;
-        this.c = new b57(a.getSessionToken(), r47Var);
-        this.e = bundle;
-        a.setFlags(3);
+    public s47(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 
-    public MediaSession a(Context context, String str, Bundle bundle) {
-        return new MediaSession(context, str);
-    }
-
-    public final p47 b() {
-        p47 p47Var;
-        synchronized (this.d) {
-            p47Var = this.l;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 5:
+                if (getPaddingLeft() > 0) {
+                    canvas.drawCircle((getPaddingLeft() - pm.M(2.5f)) / 2.0f, pm.M(10.0f), pm.M(2.5f), getPaint());
+                }
+                super.dispatchDraw(canvas);
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                return;
         }
-        return p47Var;
     }
 
-    public e67 c() {
-        e67 e67Var;
-        synchronized (this.d) {
-            e67Var = this.m;
+    @Override
+    public final CharSequence getAccessibilityClassName() {
+        switch (this.a) {
+            case 4:
+                return Button.class.getName();
+            default:
+                return super.getAccessibilityClassName();
         }
-        return e67Var;
     }
 
-    public void d(e67 e67Var) {
-        synchronized (this.d) {
-            this.m = e67Var;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(100.0f), Integer.MIN_VALUE));
+                return;
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(100.0f), Integer.MIN_VALUE));
+                return;
+            case 6:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(pm.M(26.0f)), 1073741824));
+                return;
+            case 8:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        switch (this.a) {
+            case 0:
+                super.setText(wx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                return;
+            case 7:
+                super.setText(wx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                return;
+            case 9:
+                super.setText(wx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                return;
+            default:
+                super.setText(charSequence, bufferType);
+                return;
         }
     }
 }

@@ -1,58 +1,66 @@
 package defpackage;
 
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
-import org.telegram.messenger.ImageReceiver;
-public final class pcb extends ImageReceiver {
-    public final byte Q1 = 0;
-    public final Object R1;
-    public final Object S1;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import java.util.ArrayList;
+public final class pcb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ArrayList b;
+    public final x6a c;
 
-    public pcb(qcb qcbVar, ule uleVar) {
-        super(null);
-        this.S1 = qcbVar;
-        this.R1 = uleVar;
+    public pcb(x6a x6aVar, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.c = x6aVar;
+        this.b = arrayList;
     }
 
     @Override
-    public final boolean f0(Drawable drawable, String str, int i, boolean z, int i2) {
-        byte b = this.Q1;
-        Object obj = this.S1;
-        Object obj2 = this.R1;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        x6a x6aVar = this.c;
+        ArrayList arrayList = this.b;
         switch (b) {
             case 0:
-                ule uleVar = (ule) obj2;
-                qcb qcbVar = (qcb) obj;
-                ImageView imageView = qcbVar.N;
-                if ((drawable instanceof BitmapDrawable) && qcbVar.O == 0) {
-                    int K0 = nm.K0(((BitmapDrawable) drawable).getBitmap());
-                    qcbVar.O = K0;
-                    if (K0 != -1 && K0 != 0) {
-                        imageView.setBackground(yle.Z(nm.M(12.0f), qcbVar.O));
-                    } else {
-                        int i3 = yle.k5;
-                        qcbVar.O = yle.u0(i3, uleVar);
-                        ane.B(imageView, yle.Z(nm.M(12.0f), qcbVar.O), ane.M(i3), uleVar);
-                    }
-                    invalidate();
+                for (int i = 0; i < arrayList.size(); i++) {
+                    x6aVar.removeView((View) arrayList.get(i));
                 }
-                return super.f0(drawable, str, i, z, i2);
+                x6aVar.getClass();
+                qcb qcbVar = (qcb) x6aVar.n;
+                x6aVar.h.clear();
+                x6aVar.b = null;
+                x6aVar.c = false;
+                qcbVar.b.setAllowDrawCursor(true);
+                ecb ecbVar = qcbVar.h;
+                if (ecbVar != null) {
+                    ecbVar.run();
+                }
+                if (qcbVar.P) {
+                    qcbVar.fullScroll(130);
+                    qcbVar.P = false;
+                    return;
+                }
+                return;
             default:
-                boolean f0 = super.f0(drawable, str, i, z, i2);
-                Runnable runnable = ((Runnable[]) obj2)[0];
-                if (runnable != null) {
-                    nm.r(runnable);
-                    ((ufb) ((fx0) obj).d).run();
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    x6aVar.removeView((View) arrayList.get(i2));
                 }
-                nm.h3(new qwa(this, (byte) 26));
-                return f0;
+                ArrayList arrayList2 = x6aVar.h;
+                qcb qcbVar2 = (qcb) x6aVar.n;
+                arrayList2.clear();
+                x6aVar.b = null;
+                x6aVar.c = false;
+                qcbVar2.b.setAllowDrawCursor(true);
+                ecb ecbVar2 = qcbVar2.h;
+                if (ecbVar2 != null) {
+                    ecbVar2.run();
+                }
+                if (qcbVar2.P) {
+                    qcbVar2.fullScroll(130);
+                    qcbVar2.P = false;
+                    return;
+                }
+                return;
         }
-    }
-
-    public pcb(Runnable[] runnableArr, fx0 fx0Var) {
-        super(null);
-        this.R1 = runnableArr;
-        this.S1 = fx0Var;
     }
 }

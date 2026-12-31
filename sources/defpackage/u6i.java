@@ -1,6 +1,17 @@
 package defpackage;
-public final class u6i extends IllegalArgumentException {
-    public u6i(int r3, int r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u6i.<init>(int, int):void");
+
+import java.util.ArrayList;
+public abstract class u6i {
+    public static final void a(int i, int i2, hca hcaVar) {
+        hcaVar.getClass();
+        ArrayList arrayList = new ArrayList();
+        int i3 = i2 & (~i);
+        for (int i4 = 0; i4 < 32; i4++) {
+            if ((i3 & 1) != 0) {
+                arrayList.add(hcaVar.g(i4));
+            }
+            i3 >>>= 1;
+        }
+        throw new wj7(hcaVar.a(), arrayList);
     }
 }

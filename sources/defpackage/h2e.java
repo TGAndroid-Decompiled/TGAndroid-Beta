@@ -4,28 +4,27 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 public final class h2e extends TLMethod {
-    public int folder_id;
+    public TLRPC.TL_chatBannedRights banned_rights;
+    public c0c channel;
+    public h4c participant;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        ofd ofdVar;
-        if (-1488325659 != i) {
-            ofdVar = null;
-        } else {
-            ofdVar = new ofd();
-        }
-        return (ofd) TLObject.TLdeserialize("messages.peerDialogs", ofdVar, inputSerializedData, i, z);
+        return g8d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getPinnedDialogs";
+        return "channels.editBanned";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-692498958);
-        outputSerializedData.writeInt32(this.folder_id);
+        outputSerializedData.writeInt32(-1763259007);
+        this.channel.serializeToStream(outputSerializedData);
+        this.participant.serializeToStream(outputSerializedData);
+        this.banned_rights.serializeToStream(outputSerializedData);
     }
 }

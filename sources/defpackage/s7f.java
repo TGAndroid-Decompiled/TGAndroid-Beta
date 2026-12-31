@@ -1,29 +1,30 @@
 package defpackage;
-public final class s7f implements hz2, iz2 {
-    public static final s7f a = new Object();
 
-    @Override
-    public final Object fold(Object obj, lx4 lx4Var) {
-        return lx4Var.invoke(obj, this);
+import android.animation.ValueAnimator;
+public final class s7f implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final u7f b;
+
+    public s7f(u7f u7fVar, byte b) {
+        this.a = b;
+        this.b = u7fVar;
     }
 
     @Override
-    public final hz2 get(iz2 iz2Var) {
-        return ghh.a(this, iz2Var);
-    }
-
-    @Override
-    public final jz2 minusKey(iz2 iz2Var) {
-        return ghh.b(this, iz2Var);
-    }
-
-    @Override
-    public final jz2 plus(jz2 jz2Var) {
-        return ghh.c(this, jz2Var);
-    }
-
-    @Override
-    public final iz2 getKey() {
-        return this;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        u7f u7fVar = this.b;
+        switch (b) {
+            case 0:
+                bd bdVar = u7fVar.f;
+                bdVar.setScaleX(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                bdVar.setScaleY(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                bdVar.invalidate();
+                return;
+            default:
+                u7fVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                u7fVar.h();
+                return;
+        }
     }
 }

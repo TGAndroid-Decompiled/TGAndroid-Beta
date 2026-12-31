@@ -1,277 +1,32 @@
 package defpackage;
+
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+import android.util.Base64;
+import android.util.Log;
 public abstract class v8i {
-    public static int a(byte[] bArr, int i, qt6 qt6Var) {
-        int f = f(bArr, i, qt6Var);
-        int i2 = qt6Var.b;
-        if (i2 >= 0) {
-            if (i2 <= bArr.length - f) {
-                if (i2 == 0) {
-                    qt6Var.d = x0h.c;
-                    return f;
+    public static boolean a(jz9 jz9Var, String str) {
+        try {
+            Signature[] signatureArr = jz9Var.getPackageManager().getPackageInfo(str, 64).signatures;
+            if (signatureArr != null && signatureArr.length == 1) {
+                String encodeToString = Base64.encodeToString(signatureArr[0].toByteArray(), 2);
+                boolean equals = encodeToString.equals("MIIEQzCCAyugAwIBAgIJAMLgh0ZkSjCNMA0GCSqGSIb3DQEBBAUAMHQxCzAJBgNVBAYTAlVTMRMwEQYDVQQIEwpDYWxpZm9ybmlhMRYwFAYDVQQHEw1Nb3VudGFpbiBWaWV3MRQwEgYDVQQKEwtHb29nbGUgSW5jLjEQMA4GA1UECxMHQW5kcm9pZDEQMA4GA1UEAxMHQW5kcm9pZDAeFw0wODA4MjEyMzEzMzRaFw0zNjAxMDcyMzEzMzRaMHQxCzAJBgNVBAYTAlVTMRMwEQYDVQQIEwpDYWxpZm9ybmlhMRYwFAYDVQQHEw1Nb3VudGFpbiBWaWV3MRQwEgYDVQQKEwtHb29nbGUgSW5jLjEQMA4GA1UECxMHQW5kcm9pZDEQMA4GA1UEAxMHQW5kcm9pZDCCASAwDQYJKoZIhvcNAQEBBQADggENADCCAQgCggEBAKtWLgDYO6IIrgqWbxJOKdoR8qtW0I9Y4sypEwPpt1TTcvZApxsdyxMJZ2JORland2qSGT2y5b+3JKkedxiLDmpHpDsz2WCbdxgxRczfey5YZnTJ4VZbH0xqWVW/8lGmPav5xVwnIiJS6HXk+BVKZF+JcWjAsb/GEuq/eFdpuzSqeYTcfi6idkyugwfYwXFU1+5fZKUaRKYCwkkFQVfcAs1fXA5V+++FGfvjJ/CxURaSxaBvGdGDhfXE28LWuT9ozCl5xw4Yq5OGazvV24mZVSoOO0yZ31j7kYvtwYK6NeADwbSxDdJEqO4k//0zOHKrUiGYXtqw/A0LFFtqoZKFjnkCAQOjgdkwgdYwHQYDVR0OBBYEFMd9jMIhF1Ylmn/Tgt9r45jk14alMIGmBgNVHSMEgZ4wgZuAFMd9jMIhF1Ylmn/Tgt9r45jk14aloXikdjB0MQswCQYDVQQGEwJVUzETMBEGA1UECBMKQ2FsaWZvcm5pYTEWMBQGA1UEBxMNTW91bnRhaW4gVmlldzEUMBIGA1UEChMLR29vZ2xlIEluYy4xEDAOBgNVBAsTB0FuZHJvaWQxEDAOBgNVBAMTB0FuZHJvaWSCCQDC4IdGZEowjTAMBgNVHRMEBTADAQH/MA0GCSqGSIb3DQEBBAUAA4IBAQBt0lLO74UwLDYKqs6Tm8/yzKkEu116FmH4rkaymUIE0P9KaMftGlMexFlaYjzmB2OxZyl6euNXEsQH8gjwyxCUKRJNexBiGcCEyj6z+a1fuHHvkiaai+KL8W1EyNmgjmyy8AW7P+LLlkR+ho5zEHatRbM/YAnqGcFh5iZBqpknHf1SKMXFh4dd239FJ1jWYfbMDMy3NS5CTMQ2XFI1MvcyUTdZPErjQfTbQe3aDQsQcafEQPD+nqActifKZ0Np0IS9L9kR/wbNvyz6ENwPiTrjV2KRkEjH78ZMcUQXg0L3BYHJ3lc69Vs5Ddf9uUGGMYldX3WfMBEmh/9iFBDAaTCK");
+                boolean equals2 = encodeToString.equals("MIIDxjCCAq6gAwIBAgIUQpOEpEV+tc0MoKDoDiFB5heFCJMwDQYJKoZIhvcNAQELBQAwdDELMAkGA1UEBhMCVVMxEzARBgNVBAgTCkNhbGlmb3JuaWExFjAUBgNVBAcTDU1vdW50YWluIFZpZXcxFDASBgNVBAoTC0dvb2dsZSBJbmMuMRAwDgYDVQQLEwdBbmRyb2lkMRAwDgYDVQQDEwdBbmRyb2lkMB4XDTE3MDgyOTIxNTIyMloXDTQ3MDgyOTIxNTIyMlowdDELMAkGA1UEBhMCVVMxEzARBgNVBAgTCkNhbGlmb3JuaWExFjAUBgNVBAcTDU1vdW50YWluIFZpZXcxFDASBgNVBAoTC0dvb2dsZSBJbmMuMRAwDgYDVQQLEwdBbmRyb2lkMRAwDgYDVQQDEwdBbmRyb2lkMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApYSqhKG2MotkT5U/TGom1gRQzLP8iL740FsyfndkTpLsOVneOsnuwZ5A/Ib7mmQNxpORhNZtVNIrOBLb0kHvlWJmqz8+oV6eBpB+JdMbYd/nYnbiMefxxk+T4essQbhkk++L8bFmX/5V+5ToZsVM6qlwlMocTjigCSbJRj4TJiiP8PFhkgoKWlYlu4RHLjsFcUxW9/TUkE3EaUiYvAOcWlyL12dOKP18ZoUkq1rRGhg9YNhD04ZXsHQ6pGG4kU1ePnthrQu1sB0Xfw79F25sk2V6+BNOP9z2tGUqSL4r6aiOIWLTjQkVR24cEsTuMNrfvFLpfuJ1YugKbwwGqCCQswIDAQABo1AwTjAMBgNVHRMEBTADAQH/MB0GA1UdDgQWBBSKakZvplUINpCyDvLfXl+3qlnPejAfBgNVHSMEGDAWgBSKakZvplUINpCyDvLfXl+3qlnPejANBgkqhkiG9w0BAQsFAAOCAQEAHPKJf87Mlk7oQ+VPeP5laUfu5ImezSCMdgQKql0AohzaMjB6T9UJSQNkOt+C75kUilNqZJrfg5l/2g5/rV17/LZb43Z5gp/nIuuxWiSJ0pjtBLIAKLigJvv0593T/gJdh785W+Wzlu1Q1w4H+HoXOCtsr/dzind3/ahlYceWmmkV/kIb/vyVJh/OZfE7U7oKqN7E4paORUwoTn4dzG9LUdM0EkG/SEkDJZpYTHEodAeZupigXAV0iGfkS7lgZF2Jgt2Hy55Bs34XYFw+cP/AQVByqCItGfKtFwPJNzfUFQsQ8WHmYIOVRje8ChqLLd1ZyTIp+6zPmAZQgnAZyFrwwA==");
+                Log.d("SAVerificationClientU", "Package " + str + " GSA signed status " + equals + " AssistantGo signed status " + equals2);
+                if (!equals && !equals2) {
+                    return false;
                 }
-                qt6Var.d = x0h.l(f, i2, bArr);
-                return f + i2;
+                return true;
             }
-            i3g.n("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
-            return 0;
+            Log.d("SAVerificationClientU", "Wrong number of signatures returned");
+            return false;
+        } catch (PackageManager.NameNotFoundException e) {
+            String valueOf = String.valueOf(e);
+            StringBuilder sb = new StringBuilder(valueOf.length() + 34);
+            sb.append("Unexpected NameNotFoundException: ");
+            sb.append(valueOf);
+            Log.d("SAVerificationClientU", sb.toString());
+            return false;
         }
-        i3g.n("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-        return 0;
-    }
-
-    public static int b(byte[] bArr, int i) {
-        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
-    }
-
-    public static int c(wgh wghVar, int i, byte[] bArr, int i2, int i3, y8h y8hVar, qt6 qt6Var) {
-        a8h zze = wghVar.zze();
-        wgh wghVar2 = wghVar;
-        byte[] bArr2 = bArr;
-        int i4 = i3;
-        qt6 qt6Var2 = qt6Var;
-        int k = k(zze, wghVar2, bArr2, i2, i4, qt6Var2);
-        wghVar2.zzf(zze);
-        qt6Var2.d = zze;
-        y8hVar.add(zze);
-        while (k < i4) {
-            qt6 qt6Var3 = qt6Var2;
-            int i5 = i4;
-            int f = f(bArr2, k, qt6Var3);
-            if (i != qt6Var3.b) {
-                break;
-            }
-            byte[] bArr3 = bArr2;
-            wgh wghVar3 = wghVar2;
-            a8h zze2 = wghVar3.zze();
-            k = k(zze2, wghVar3, bArr3, f, i5, qt6Var3);
-            wghVar2 = wghVar3;
-            bArr2 = bArr3;
-            i4 = i5;
-            qt6Var2 = qt6Var3;
-            wghVar2.zzf(zze2);
-            qt6Var2.d = zze2;
-            y8hVar.add(zze2);
-        }
-        return k;
-    }
-
-    public static int d(byte[] bArr, int i, y8h y8hVar, qt6 qt6Var) {
-        f8h f8hVar = (f8h) y8hVar;
-        int f = f(bArr, i, qt6Var);
-        int i2 = qt6Var.b + f;
-        while (f < i2) {
-            f = f(bArr, f, qt6Var);
-            f8hVar.h(qt6Var.b);
-        }
-        if (f == i2) {
-            return f;
-        }
-        i3g.n("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
-        return 0;
-    }
-
-    public static int e(int i, byte[] bArr, int i2, int i3, dkh dkhVar, qt6 qt6Var) {
-        if ((i >>> 3) != 0) {
-            int i4 = i & 7;
-            if (i4 != 0) {
-                if (i4 != 1) {
-                    if (i4 != 2) {
-                        if (i4 != 3) {
-                            if (i4 == 5) {
-                                dkhVar.c(i, Integer.valueOf(b(bArr, i2)));
-                                return i2 + 4;
-                            }
-                            i3g.n("Protocol message contained an invalid tag (zero).");
-                            return 0;
-                        }
-                        int i5 = (i & (-8)) | 4;
-                        dkh b = dkh.b();
-                        int i6 = qt6Var.c + 1;
-                        qt6Var.c = i6;
-                        if (i6 < 100) {
-                            int i7 = 0;
-                            while (true) {
-                                if (i2 >= i3) {
-                                    break;
-                                }
-                                int f = f(bArr, i2, qt6Var);
-                                int i8 = qt6Var.b;
-                                if (i8 == i5) {
-                                    i7 = i8;
-                                    i2 = f;
-                                    break;
-                                }
-                                i2 = e(i8, bArr, f, i3, b, qt6Var);
-                                i7 = i8;
-                            }
-                            qt6Var.c--;
-                            if (i2 <= i3 && i7 == i5) {
-                                dkhVar.c(i, b);
-                                return i2;
-                            }
-                            i3g.n("Failed to parse the message.");
-                            return 0;
-                        }
-                        i3g.n("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
-                        return 0;
-                    }
-                    int f2 = f(bArr, i2, qt6Var);
-                    int i9 = qt6Var.b;
-                    if (i9 >= 0) {
-                        if (i9 <= bArr.length - f2) {
-                            if (i9 == 0) {
-                                dkhVar.c(i, x0h.c);
-                            } else {
-                                dkhVar.c(i, x0h.l(f2, i9, bArr));
-                            }
-                            return f2 + i9;
-                        }
-                        i3g.n("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
-                        return 0;
-                    }
-                    i3g.n("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-                    return 0;
-                }
-                dkhVar.c(i, Long.valueOf(l(i2, bArr)));
-                return i2 + 8;
-            }
-            int i10 = i(bArr, i2, qt6Var);
-            dkhVar.c(i, Long.valueOf(qt6Var.a));
-            return i10;
-        }
-        i3g.n("Protocol message contained an invalid tag (zero).");
-        return 0;
-    }
-
-    public static int f(byte[] bArr, int i, qt6 qt6Var) {
-        int i2 = i + 1;
-        byte b = bArr[i];
-        if (b >= 0) {
-            qt6Var.b = b;
-            return i2;
-        }
-        return g(b, bArr, i2, qt6Var);
-    }
-
-    public static int g(int i, byte[] bArr, int i2, qt6 qt6Var) {
-        byte b = bArr[i2];
-        int i3 = i2 + 1;
-        int i4 = i & 127;
-        if (b >= 0) {
-            qt6Var.b = i4 | (b << 7);
-            return i3;
-        }
-        int i5 = i4 | ((b & Byte.MAX_VALUE) << 7);
-        int i6 = i2 + 2;
-        byte b2 = bArr[i3];
-        if (b2 >= 0) {
-            qt6Var.b = i5 | (b2 << 14);
-            return i6;
-        }
-        int i7 = i5 | ((b2 & Byte.MAX_VALUE) << 14);
-        int i8 = i2 + 3;
-        byte b3 = bArr[i6];
-        if (b3 >= 0) {
-            qt6Var.b = i7 | (b3 << 21);
-            return i8;
-        }
-        int i9 = i7 | ((b3 & Byte.MAX_VALUE) << 21);
-        int i10 = i2 + 4;
-        byte b4 = bArr[i8];
-        if (b4 >= 0) {
-            qt6Var.b = i9 | (b4 << 28);
-            return i10;
-        }
-        int i11 = i9 | ((b4 & Byte.MAX_VALUE) << 28);
-        while (true) {
-            int i12 = i10 + 1;
-            if (bArr[i10] < 0) {
-                i10 = i12;
-            } else {
-                qt6Var.b = i11;
-                return i12;
-            }
-        }
-    }
-
-    public static int h(int i, byte[] bArr, int i2, int i3, y8h y8hVar, qt6 qt6Var) {
-        f8h f8hVar = (f8h) y8hVar;
-        int f = f(bArr, i2, qt6Var);
-        f8hVar.h(qt6Var.b);
-        while (f < i3) {
-            int f2 = f(bArr, f, qt6Var);
-            if (i != qt6Var.b) {
-                break;
-            }
-            f = f(bArr, f2, qt6Var);
-            f8hVar.h(qt6Var.b);
-        }
-        return f;
-    }
-
-    public static int i(byte[] bArr, int i, qt6 qt6Var) {
-        byte b;
-        long j = bArr[i];
-        int i2 = i + 1;
-        if (j >= 0) {
-            qt6Var.a = j;
-            return i2;
-        }
-        int i3 = i + 2;
-        byte b2 = bArr[i2];
-        long j2 = (j & 127) | ((b2 & Byte.MAX_VALUE) << 7);
-        int i4 = 7;
-        while (b2 < 0) {
-            int i5 = i3 + 1;
-            i4 += 7;
-            j2 |= (b & Byte.MAX_VALUE) << i4;
-            b2 = bArr[i3];
-            i3 = i5;
-        }
-        qt6Var.a = j2;
-        return i3;
-    }
-
-    public static int j(Object obj, wgh wghVar, byte[] bArr, int i, int i2, int i3, qt6 qt6Var) {
-        gfh gfhVar = (gfh) wghVar;
-        int i4 = qt6Var.c + 1;
-        qt6Var.c = i4;
-        if (i4 < 100) {
-            int o = gfhVar.o(obj, bArr, i, i2, i3, qt6Var);
-            qt6Var.c--;
-            qt6Var.d = obj;
-            return o;
-        }
-        i3g.n("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
-        return 0;
-    }
-
-    public static int k(Object obj, wgh wghVar, byte[] bArr, int i, int i2, qt6 qt6Var) {
-        int i3 = i + 1;
-        int i4 = bArr[i];
-        if (i4 < 0) {
-            i3 = g(i4, bArr, i3, qt6Var);
-            i4 = qt6Var.b;
-        }
-        int i5 = i3;
-        if (i4 >= 0 && i4 <= i2 - i5) {
-            int i6 = qt6Var.c + 1;
-            qt6Var.c = i6;
-            if (i6 < 100) {
-                int i7 = i5 + i4;
-                wghVar.b(obj, bArr, i5, i7, qt6Var);
-                qt6Var.c--;
-                qt6Var.d = obj;
-                return i7;
-            }
-            i3g.n("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
-            return 0;
-        }
-        i3g.n("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
-        return 0;
-    }
-
-    public static long l(int i, byte[] bArr) {
-        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
     }
 }

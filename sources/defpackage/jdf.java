@@ -1,46 +1,55 @@
 package defpackage;
 
-import android.graphics.Point;
-import android.view.View;
-public final class jdf implements View.OnLayoutChangeListener {
-    public Boolean a;
-    public boolean b;
-    public final cc7 c;
+import java.util.concurrent.Callable;
+import java.util.concurrent.RunnableFuture;
+import java.util.concurrent.locks.LockSupport;
+public final class jdf extends lp4 implements RunnableFuture {
+    public volatile idf n;
 
-    public jdf(cc7 cc7Var, View view) {
-        this.c = cc7Var;
-        sza szaVar = new sza((Object) view, (np4) sza.p, 0.0f);
-        cc7Var.c = szaVar;
-        szaVar.m.a(1.0f);
-        ((sza) cc7Var.c).m.b(350.0f);
+    public jdf(Callable callable) {
+        this.n = new idf(this, callable);
     }
 
     @Override
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        boolean z;
-        Point point = nm.q;
-        if (point.x > point.y) {
-            z = true;
-        } else {
-            z = false;
-        }
-        Boolean bool = this.a;
-        if (bool == null || bool.booleanValue() != z) {
-            this.a = Boolean.valueOf(z);
-            this.b = true;
-        }
-        if (i6 != 0 && i6 != i2 && !this.b) {
-            cc7 cc7Var = this.c;
-            ((sza) cc7Var.c).d();
-            if (view.getVisibility() != 0) {
-                view.setTranslationY(0.0f);
-                return;
+    public final void f() {
+        idf idfVar;
+        Object obj = this.a;
+        if ((obj instanceof h2) && ((h2) obj).a && (idfVar = this.n) != null) {
+            yw ywVar = idf.e;
+            yw ywVar2 = idf.d;
+            Runnable runnable = (Runnable) idfVar.get();
+            if (runnable instanceof Thread) {
+                kv5 kv5Var = new kv5(idfVar);
+                kv5Var.a(Thread.currentThread());
+                if (idfVar.compareAndSet(runnable, kv5Var)) {
+                    try {
+                        ((Thread) runnable).interrupt();
+                    } finally {
+                        if (((Runnable) idfVar.getAndSet(ywVar2)) == ywVar) {
+                            LockSupport.unpark((Thread) runnable);
+                        }
+                    }
+                }
             }
-            ((sza) cc7Var.c).m.i = 0.0d;
-            view.setTranslationY((i6 - i2) + 0.0f);
-            ((sza) cc7Var.c).h();
-            return;
         }
-        this.b = false;
+        this.n = null;
+    }
+
+    @Override
+    public final String l() {
+        idf idfVar = this.n;
+        if (idfVar != null) {
+            return "task=[" + idfVar + "]";
+        }
+        return super.l();
+    }
+
+    @Override
+    public final void run() {
+        idf idfVar = this.n;
+        if (idfVar != null) {
+            idfVar.run();
+        }
+        this.n = null;
     }
 }

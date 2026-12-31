@@ -1,38 +1,120 @@
 package defpackage;
-public final class a4i implements s08 {
-    public static final a4i a = new Object();
-    public static final lf4 b = new lf4("appId", h50.o(zkg.h(gog.class, new bmg(1))));
-    public static final lf4 c = new lf4("appVersion", h50.o(zkg.h(gog.class, new bmg(2))));
-    public static final lf4 d = new lf4("firebaseProjectId", h50.o(zkg.h(gog.class, new bmg(3))));
-    public static final lf4 e = new lf4("mlSdkVersion", h50.o(zkg.h(gog.class, new bmg(4))));
-    public static final lf4 f = new lf4("tfliteSchemaVersion", h50.o(zkg.h(gog.class, new bmg(5))));
-    public static final lf4 g = new lf4("gcmSenderId", h50.o(zkg.h(gog.class, new bmg(6))));
-    public static final lf4 h = new lf4("apiKey", h50.o(zkg.h(gog.class, new bmg(7))));
-    public static final lf4 i = new lf4("languages", h50.o(zkg.h(gog.class, new bmg(8))));
-    public static final lf4 j = new lf4("mlSdkInstanceId", h50.o(zkg.h(gog.class, new bmg(9))));
-    public static final lf4 k = new lf4("isClearcutClient", h50.o(zkg.h(gog.class, new bmg(10))));
-    public static final lf4 l = new lf4("isStandaloneMlkit", h50.o(zkg.h(gog.class, new bmg(11))));
-    public static final lf4 m = new lf4("isJsonLogging", h50.o(zkg.h(gog.class, new bmg(12))));
-    public static final lf4 n = new lf4("buildLevel", h50.o(zkg.h(gog.class, new bmg(13))));
-    public static final lf4 o = new lf4("optionalModuleVersion", h50.o(zkg.h(gog.class, new bmg(14))));
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        vii viiVar = (vii) obj;
-        t08 t08Var = (t08) obj2;
-        t08Var.a(b, viiVar.a);
-        t08Var.a(c, viiVar.b);
-        t08Var.a(d, null);
-        t08Var.a(e, viiVar.c);
-        t08Var.a(f, viiVar.d);
-        t08Var.a(g, null);
-        t08Var.a(h, null);
-        t08Var.a(i, viiVar.e);
-        t08Var.a(j, viiVar.f);
-        t08Var.a(k, viiVar.g);
-        t08Var.a(l, viiVar.h);
-        t08Var.a(m, viiVar.i);
-        t08Var.a(n, viiVar.j);
-        t08Var.a(o, viiVar.k);
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.util.Log;
+public abstract class a4i {
+    public static boolean a() {
+        ApplicationInfo applicationInfo;
+        Bundle bundle;
+        try {
+            rk4.c();
+            rk4 c = rk4.c();
+            c.a();
+            Context context = c.a;
+            SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.firebase.messaging", 0);
+            if (sharedPreferences.contains("export_to_big_query")) {
+                return sharedPreferences.getBoolean("export_to_big_query", false);
+            }
+            try {
+                PackageManager packageManager = context.getPackageManager();
+                if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey("delivery_metrics_exported_to_big_query_enabled")) {
+                    return applicationInfo.metaData.getBoolean("delivery_metrics_exported_to_big_query_enabled", false);
+                }
+            } catch (PackageManager.NameNotFoundException unused) {
+            }
+            return false;
+        } catch (IllegalStateException unused2) {
+            Log.i("FirebaseMessaging", "FirebaseApp has not being initialized. Device might be in direct boot mode. Skip exporting delivery metrics to Big Query");
+            return false;
+        }
+    }
+
+    public static void b(android.content.Intent r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a4i.b(android.content.Intent):void");
+    }
+
+    public static void c(String str, Bundle bundle) {
+        String str2;
+        try {
+            rk4.c();
+            if (bundle == null) {
+                bundle = new Bundle();
+            }
+            Bundle bundle2 = new Bundle();
+            String string = bundle.getString("google.c.a.c_id");
+            if (string != null) {
+                bundle2.putString("_nmid", string);
+            }
+            String string2 = bundle.getString("google.c.a.c_l");
+            if (string2 != null) {
+                bundle2.putString("_nmn", string2);
+            }
+            String string3 = bundle.getString("google.c.a.m_l");
+            if (!TextUtils.isEmpty(string3)) {
+                bundle2.putString("label", string3);
+            }
+            String string4 = bundle.getString("google.c.a.m_c");
+            if (!TextUtils.isEmpty(string4)) {
+                bundle2.putString("message_channel", string4);
+            }
+            String string5 = bundle.getString("from");
+            String str3 = null;
+            if (string5 == null || !string5.startsWith("/topics/")) {
+                string5 = null;
+            }
+            if (string5 != null) {
+                bundle2.putString("_nt", string5);
+            }
+            String string6 = bundle.getString("google.c.a.ts");
+            if (string6 != null) {
+                try {
+                    bundle2.putInt("_nmt", Integer.parseInt(string6));
+                } catch (NumberFormatException e) {
+                    Log.w("FirebaseMessaging", "Error while parsing timestamp in GCM event", e);
+                }
+            }
+            if (bundle.containsKey("google.c.a.udt")) {
+                str3 = bundle.getString("google.c.a.udt");
+            }
+            if (str3 != null) {
+                try {
+                    bundle2.putInt("_ndt", Integer.parseInt(str3));
+                } catch (NumberFormatException e2) {
+                    Log.w("FirebaseMessaging", "Error while parsing use_device_time in GCM event", e2);
+                }
+            }
+            if (gx6.f(bundle)) {
+                str2 = "display";
+            } else {
+                str2 = "data";
+            }
+            if ("_nr".equals(str) || "_nf".equals(str)) {
+                bundle2.putString("_nmc", str2);
+            }
+            if (Log.isLoggable("FirebaseMessaging", 3)) {
+                Log.d("FirebaseMessaging", "Logging to scion event=" + str + " scionPayload=" + bundle2);
+            }
+            if (rk4.c().b(zk.class) == null) {
+                Log.w("FirebaseMessaging", "Unable to log event: analytics library is missing");
+            } else {
+                v8f.e();
+            }
+        } catch (IllegalStateException unused) {
+            Log.e("FirebaseMessaging", "Default FirebaseApp has not been initialized. Skip logging event to GA.");
+        }
+    }
+
+    public static boolean d(Intent intent) {
+        Bundle extras;
+        if (intent == null || "com.google.firebase.messaging.RECEIVE_DIRECT_BOOT".equals(intent.getAction()) || (extras = intent.getExtras()) == null) {
+            return false;
+        }
+        return "1".equals(extras.getString("google.c.a.e"));
     }
 }

@@ -1,152 +1,239 @@
 package defpackage;
-public abstract class rw7 {
-    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', ' ', '$', '%', '*', '+', '-', '.', '/', ':'};
 
-    public static void a(pl0 pl0Var, StringBuilder sb, int i, boolean z) {
-        while (i > 1) {
-            if (pl0Var.a() >= 11) {
-                int d = pl0Var.d(11);
-                sb.append(f(d / 45));
-                sb.append(f(d % 45));
-                i -= 2;
-            } else {
-                throw ft4.a();
-            }
-        }
-        if (i == 1) {
-            if (pl0Var.a() >= 6) {
-                sb.append(f(pl0Var.d(6)));
-            } else {
-                throw ft4.a();
-            }
-        }
-        if (z) {
-            for (int length = sb.length(); length < sb.length(); length++) {
-                if (sb.charAt(length) == '%') {
-                    if (length < sb.length() - 1) {
-                        int i2 = length + 1;
-                        if (sb.charAt(i2) == '%') {
-                            sb.deleteCharAt(i2);
-                        }
-                    }
-                    sb.setCharAt(length, (char) 29);
-                }
-            }
-        }
-    }
+import java.nio.ByteBuffer;
+public final class rw7 {
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final boolean j;
+    public final int k;
+    public final boolean l;
+    public final boolean m;
+    public final boolean n;
+    public final boolean o;
+    public final boolean p;
+    public final int q;
 
-    public static void b(defpackage.pl0 r24, java.lang.StringBuilder r25, int r26, defpackage.zl1 r27, java.util.ArrayList r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rw7.b(pl0, java.lang.StringBuilder, int, zl1, java.util.ArrayList):void");
-    }
-
-    public static void c(pl0 pl0Var, StringBuilder sb, int i) {
+    public rw7(qw7 qw7Var) {
+        boolean z;
+        int i;
         int i2;
-        if (gnb.c != null) {
-            if (i * 13 <= pl0Var.a()) {
-                byte[] bArr = new byte[i << 1];
-                int i3 = 0;
-                while (i > 0) {
-                    int d = pl0Var.d(13);
-                    int i4 = d / 96;
-                    int i5 = d % 96;
-                    if (i4 <= 84 && i5 <= 93) {
-                        if (i4 < 10) {
-                            i2 = 161;
-                        } else {
-                            i2 = 166;
-                        }
-                        bArr[i3] = (byte) (i4 + i2);
-                        bArr[i3 + 1] = (byte) (i5 + 161);
-                        i3 += 2;
-                        i--;
-                    } else {
-                        throw ft4.a();
+        boolean z2;
+        ?? r8;
+        boolean z3;
+        boolean e;
+        boolean z4;
+        boolean z5;
+        byte b;
+        byte b2;
+        byte b3;
+        boolean z6;
+        byte b4 = qw7Var.a;
+        ByteBuffer byteBuffer = qw7Var.b;
+        boolean z7 = true;
+        if (b4 == 1) {
+            z = true;
+        } else {
+            z = false;
+        }
+        a7i.f(z);
+        int remaining = byteBuffer.remaining();
+        byte[] bArr = new byte[remaining];
+        byteBuffer.asReadOnlyBuffer().get(bArr);
+        af1 af1Var = new af1(remaining, bArr);
+        this.g = af1Var.f(3);
+        af1Var.m();
+        boolean e2 = af1Var.e();
+        this.a = e2;
+        if (e2) {
+            i2 = af1Var.f(5);
+            this.b = false;
+            this.j = false;
+            r8 = 0;
+            i = 0;
+        } else {
+            if (af1Var.e()) {
+                af1Var.n(64);
+                if (af1Var.e()) {
+                    int i3 = 0;
+                    while (!af1Var.e()) {
+                        i3++;
+                    }
+                    if (i3 < 32) {
+                        af1Var.n(i3);
                     }
                 }
-                sb.append(new String(bArr, gnb.c));
-                return;
-            }
-            throw ft4.a();
-        }
-        throw ft4.a();
-    }
-
-    public static void d(pl0 pl0Var, StringBuilder sb, int i) {
-        int i2;
-        if (gnb.b != null) {
-            if (i * 13 <= pl0Var.a()) {
-                byte[] bArr = new byte[i << 1];
-                int i3 = 0;
-                while (i > 0) {
-                    int d = pl0Var.d(13);
-                    int i4 = d / 192;
-                    int i5 = (d % 192) + 64;
-                    if (i5 != 127 && i5 <= 252) {
-                        if (i4 < 31) {
-                            i2 = 129;
-                        } else {
-                            i2 = 193;
-                        }
-                        bArr[i3] = (byte) (i4 + i2);
-                        bArr[i3 + 1] = (byte) i5;
-                        i3 += 2;
-                        i--;
-                    } else {
-                        throw ft4.a();
-                    }
+                boolean e3 = af1Var.e();
+                this.b = e3;
+                if (e3) {
+                    af1Var.n(47);
                 }
-                sb.append(new String(bArr, gnb.b));
-                return;
+            } else {
+                this.b = false;
             }
-            throw ft4.a();
-        }
-        throw ft4.a();
-    }
-
-    public static void e(pl0 pl0Var, StringBuilder sb, int i) {
-        while (i >= 3) {
-            if (pl0Var.a() >= 10) {
-                int d = pl0Var.d(10);
-                if (d < 1000) {
-                    sb.append(f(d / 100));
-                    sb.append(f((d / 10) % 10));
-                    sb.append(f(d % 10));
-                    i -= 3;
+            this.j = af1Var.e();
+            int f = af1Var.f(5);
+            int i4 = 0;
+            int i5 = 0;
+            boolean z8 = false;
+            i = 0;
+            while (i5 <= f) {
+                af1Var.n(12);
+                if (i5 == 0) {
+                    i4 = af1Var.f(5);
+                    z2 = z8;
+                    if (i4 > 7) {
+                        z2 = af1Var.e();
+                    }
                 } else {
-                    throw ft4.a();
+                    z2 = z8;
+                    if (af1Var.f(5) > 7) {
+                        af1Var.m();
+                        z2 = z8;
+                    }
+                }
+                if (this.b) {
+                    af1Var.m();
+                }
+                if (this.j && af1Var.e()) {
+                    if (i5 == 0) {
+                        i = af1Var.f(4);
+                    } else {
+                        af1Var.n(4);
+                    }
+                }
+                i5++;
+                z8 = z2;
+            }
+            i2 = i4;
+            r8 = z8;
+        }
+        int f2 = af1Var.f(4);
+        int f3 = af1Var.f(4);
+        af1Var.n(f2 + 1);
+        af1Var.n(f3 + 1);
+        if (!this.a) {
+            z3 = af1Var.e();
+            this.c = z3;
+        } else {
+            this.c = false;
+            z3 = false;
+        }
+        if (z3) {
+            af1Var.n(4);
+            af1Var.n(3);
+        }
+        af1Var.n(3);
+        if (this.a) {
+            this.e = true;
+            this.d = true;
+            this.f = 0;
+        } else {
+            af1Var.n(4);
+            boolean e4 = af1Var.e();
+            if (e4) {
+                af1Var.n(2);
+            }
+            if (af1Var.e()) {
+                this.d = true;
+                e = true;
+            } else {
+                e = af1Var.e();
+                this.d = e;
+            }
+            if (e) {
+                if (af1Var.e()) {
+                    this.e = true;
+                } else {
+                    this.e = af1Var.e();
                 }
             } else {
-                throw ft4.a();
+                this.e = true;
+            }
+            if (e4) {
+                this.f = af1Var.f(3) + 1;
+            } else {
+                this.f = 0;
             }
         }
-        if (i == 2) {
-            if (pl0Var.a() >= 7) {
-                int d2 = pl0Var.d(7);
-                if (d2 < 100) {
-                    sb.append(f(d2 / 10));
-                    sb.append(f(d2 % 10));
-                    return;
+        this.h = i2;
+        this.i = r8;
+        this.k = i;
+        af1Var.n(3);
+        boolean e5 = af1Var.e();
+        this.l = e5;
+        if (this.g == 2 && e5) {
+            z4 = af1Var.e();
+            this.m = z4;
+        } else {
+            this.m = false;
+            z4 = false;
+        }
+        if (this.g != 1) {
+            z5 = af1Var.e();
+            this.n = z5;
+        } else {
+            this.n = false;
+            z5 = false;
+        }
+        if (af1Var.e()) {
+            b2 = (byte) af1Var.f(8);
+            b3 = (byte) af1Var.f(8);
+            b = (byte) af1Var.f(8);
+        } else {
+            b = 0;
+            b2 = 0;
+            b3 = 0;
+        }
+        if (z5) {
+            af1Var.m();
+            this.o = false;
+            this.p = false;
+            this.q = 0;
+        } else if (b2 == 1 && b3 == 13 && b == 0) {
+            this.o = false;
+            this.p = false;
+            this.q = 0;
+        } else {
+            af1Var.m();
+            int i6 = this.g;
+            if (i6 == 0) {
+                this.o = true;
+                this.p = true;
+                z6 = true;
+            } else if (i6 == 1) {
+                this.o = false;
+                this.p = false;
+                z6 = false;
+                z7 = false;
+            } else {
+                if (z4) {
+                    z7 = af1Var.e();
+                    this.o = z7;
+                    if (z7) {
+                        z6 = af1Var.e();
+                        this.p = z6;
+                    } else {
+                        this.p = false;
+                    }
+                } else {
+                    this.o = true;
+                    this.p = false;
                 }
-                throw ft4.a();
+                z6 = false;
             }
-            throw ft4.a();
-        } else if (i == 1) {
-            if (pl0Var.a() >= 4) {
-                int d3 = pl0Var.d(4);
-                if (d3 < 10) {
-                    sb.append(f(d3));
-                    return;
-                }
-                throw ft4.a();
+            if (z7 && z6) {
+                this.q = af1Var.f(2);
+            } else {
+                this.q = 0;
             }
-            throw ft4.a();
         }
-    }
-
-    public static char f(int i) {
-        if (i < 45) {
-            return a[i];
-        }
-        throw ft4.a();
+        af1Var.m();
     }
 }

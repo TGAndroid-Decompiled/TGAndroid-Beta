@@ -1,23 +1,21 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class rod extends TLMethod {
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
-    }
+public abstract class rod extends TLObject {
+    public long hash;
 
-    @Override
-    public final String getName() {
-        return "account.resetWallPapers";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1153722364);
+    public static rod a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -2003084817) {
+            if (i != 844731658) {
+                tLObject = null;
+            } else {
+                tLObject = new sod();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (rod) TLObject.TLdeserialize("messages.SavedReactionTags", tLObject, inputSerializedData, i, z);
     }
 }

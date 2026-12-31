@@ -1,14 +1,23 @@
 package defpackage;
 
-import org.telegram.tgnet.OutputSerializedData;
-public final class vtc extends ntc {
-    @Override
-    public final String getName() {
-        return "starsTransactionPeerUnsupported";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1779253276);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+public abstract class vtc extends TLObject {
+    public static vtc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -2042159726) {
+            if (i != -1141711456) {
+                if (i != 4883767) {
+                    tLObject = null;
+                } else {
+                    tLObject = new TLObject();
+                }
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (vtc) TLObject.TLdeserialize("SecurePasswordKdfAlgo", tLObject, inputSerializedData, i, z);
     }
 }

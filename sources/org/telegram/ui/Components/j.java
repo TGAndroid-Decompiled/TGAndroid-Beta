@@ -17,10 +17,10 @@ public final class j extends AnimatorListenerAdapter {
         ChatActivityEnterView chatActivityEnterView = this.b;
         if (animator.equals(chatActivityEnterView.l3)) {
             byte b = this.a;
-            if (b != 3 && chatActivityEnterView.I0 != null && !nm.E1()) {
+            if (b != 3 && chatActivityEnterView.I0 != null && !pm.E1()) {
                 chatActivityEnterView.I0.requestFocus();
             }
-            chatActivityEnterView.H();
+            chatActivityEnterView.G();
             if (b != 3) {
                 l lVar = chatActivityEnterView.G2;
                 if (lVar != null) {

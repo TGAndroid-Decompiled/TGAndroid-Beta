@@ -1,339 +1,214 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.credentials.CreateCredentialException;
-import android.credentials.CreateCredentialResponse;
-import android.credentials.Credential;
-import android.credentials.GetCredentialException;
-import android.credentials.GetCredentialResponse;
-import android.graphics.Bitmap;
-import android.graphics.Gainmap;
-import android.graphics.Rect;
 import android.os.Build;
-import android.os.Bundle;
-import android.telephony.SubscriptionInfo;
-import android.telephony.SubscriptionManager;
-import android.telephony.TelephonyManager;
-import android.text.TextUtils;
-import android.view.VelocityTracker;
-import android.view.ViewConfiguration;
 import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.TLObject;
-public abstract class u4 {
-    public static boolean a(float[] fArr) {
-        float f = fArr[0];
-        float f2 = fArr[1];
-        if (f != f2 || f2 != fArr[2]) {
+public final class u4 {
+    public static final u4 e;
+    public static final u4 f;
+    public static final u4 g;
+    public static final u4 h;
+    public static final u4 i;
+    public static final u4 j;
+    public final Object a;
+    public final int b;
+    public final Class c;
+    public final sv3 d;
+
+    static {
+        AccessibilityNodeInfo.AccessibilityAction accessibilityAction;
+        AccessibilityNodeInfo.AccessibilityAction accessibilityAction2;
+        AccessibilityNodeInfo.AccessibilityAction accessibilityAction3;
+        AccessibilityNodeInfo.AccessibilityAction accessibilityAction4;
+        AccessibilityNodeInfo.AccessibilityAction accessibilityAction5;
+        AccessibilityNodeInfo.AccessibilityAction accessibilityAction6;
+        AccessibilityNodeInfo.AccessibilityAction accessibilityAction7;
+        AccessibilityNodeInfo.AccessibilityAction accessibilityAction8;
+        AccessibilityNodeInfo.AccessibilityAction accessibilityAction9;
+        AccessibilityNodeInfo.AccessibilityAction accessibilityAction10;
+        AccessibilityNodeInfo.AccessibilityAction accessibilityAction11;
+        AccessibilityNodeInfo.AccessibilityAction accessibilityAction12;
+        AccessibilityNodeInfo.AccessibilityAction accessibilityAction13;
+        AccessibilityNodeInfo.AccessibilityAction accessibilityAction14;
+        AccessibilityNodeInfo.AccessibilityAction accessibilityAction15 = null;
+        new u4(1, (String) null);
+        new u4(2, (String) null);
+        new u4(4, (String) null);
+        new u4(8, (String) null);
+        e = new u4(16, (String) null);
+        new u4(32, (String) null);
+        new u4(64, (String) null);
+        new u4(128, (String) null);
+        new u4(a5.class, 256);
+        new u4(a5.class, 512);
+        new u4(b5.class, 1024);
+        new u4(b5.class, 2048);
+        f = new u4(4096, (String) null);
+        g = new u4(8192, (String) null);
+        new u4(16384, (String) null);
+        new u4(32768, (String) null);
+        new u4(65536, (String) null);
+        new u4(f5.class, 131072);
+        new u4(262144, (String) null);
+        new u4(524288, (String) null);
+        new u4(1048576, (String) null);
+        new u4(g5.class, 2097152);
+        new u4(AccessibilityNodeInfo.AccessibilityAction.ACTION_SHOW_ON_SCREEN, 16908342, null, null, null);
+        new u4(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_TO_POSITION, 16908343, null, null, d5.class);
+        h = new u4(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_UP, 16908344, null, null, null);
+        new u4(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_LEFT, 16908345, null, null, null);
+        i = new u4(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_DOWN, 16908346, null, null, null);
+        new u4(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_RIGHT, 16908347, null, null, null);
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 >= 29) {
+            accessibilityAction = AccessibilityNodeInfo.AccessibilityAction.ACTION_PAGE_UP;
+        } else {
+            accessibilityAction = null;
+        }
+        new u4(accessibilityAction, 16908358, null, null, null);
+        if (i2 >= 29) {
+            accessibilityAction2 = AccessibilityNodeInfo.AccessibilityAction.ACTION_PAGE_DOWN;
+        } else {
+            accessibilityAction2 = null;
+        }
+        new u4(accessibilityAction2, 16908359, null, null, null);
+        if (i2 >= 29) {
+            accessibilityAction3 = AccessibilityNodeInfo.AccessibilityAction.ACTION_PAGE_LEFT;
+        } else {
+            accessibilityAction3 = null;
+        }
+        new u4(accessibilityAction3, 16908360, null, null, null);
+        if (i2 >= 29) {
+            accessibilityAction4 = AccessibilityNodeInfo.AccessibilityAction.ACTION_PAGE_RIGHT;
+        } else {
+            accessibilityAction4 = null;
+        }
+        new u4(accessibilityAction4, 16908361, null, null, null);
+        new u4(AccessibilityNodeInfo.AccessibilityAction.ACTION_CONTEXT_CLICK, 16908348, null, null, null);
+        if (i2 >= 24) {
+            accessibilityAction5 = AccessibilityNodeInfo.AccessibilityAction.ACTION_SET_PROGRESS;
+        } else {
+            accessibilityAction5 = null;
+        }
+        j = new u4(accessibilityAction5, 16908349, null, null, e5.class);
+        if (i2 >= 26) {
+            accessibilityAction6 = AccessibilityNodeInfo.AccessibilityAction.ACTION_MOVE_WINDOW;
+        } else {
+            accessibilityAction6 = null;
+        }
+        new u4(accessibilityAction6, 16908354, null, null, c5.class);
+        if (i2 >= 28) {
+            accessibilityAction7 = AccessibilityNodeInfo.AccessibilityAction.ACTION_SHOW_TOOLTIP;
+        } else {
+            accessibilityAction7 = null;
+        }
+        new u4(accessibilityAction7, 16908356, null, null, null);
+        if (i2 >= 28) {
+            accessibilityAction8 = AccessibilityNodeInfo.AccessibilityAction.ACTION_HIDE_TOOLTIP;
+        } else {
+            accessibilityAction8 = null;
+        }
+        new u4(accessibilityAction8, 16908357, null, null, null);
+        if (i2 >= 30) {
+            accessibilityAction9 = AccessibilityNodeInfo.AccessibilityAction.ACTION_PRESS_AND_HOLD;
+        } else {
+            accessibilityAction9 = null;
+        }
+        new u4(accessibilityAction9, 16908362, null, null, null);
+        if (i2 >= 30) {
+            accessibilityAction10 = AccessibilityNodeInfo.AccessibilityAction.ACTION_IME_ENTER;
+        } else {
+            accessibilityAction10 = null;
+        }
+        new u4(accessibilityAction10, 16908372, null, null, null);
+        if (i2 >= 32) {
+            accessibilityAction11 = AccessibilityNodeInfo.AccessibilityAction.ACTION_DRAG_START;
+        } else {
+            accessibilityAction11 = null;
+        }
+        new u4(accessibilityAction11, 16908373, null, null, null);
+        if (i2 >= 32) {
+            accessibilityAction12 = AccessibilityNodeInfo.AccessibilityAction.ACTION_DRAG_DROP;
+        } else {
+            accessibilityAction12 = null;
+        }
+        new u4(accessibilityAction12, 16908374, null, null, null);
+        if (i2 >= 32) {
+            accessibilityAction13 = AccessibilityNodeInfo.AccessibilityAction.ACTION_DRAG_CANCEL;
+        } else {
+            accessibilityAction13 = null;
+        }
+        new u4(accessibilityAction13, 16908375, null, null, null);
+        if (i2 >= 33) {
+            accessibilityAction14 = AccessibilityNodeInfo.AccessibilityAction.ACTION_SHOW_TEXT_SUGGESTIONS;
+        } else {
+            accessibilityAction14 = null;
+        }
+        new u4(accessibilityAction14, 16908376, null, null, null);
+        if (i2 >= 34) {
+            accessibilityAction15 = w4.i();
+        }
+        new u4(accessibilityAction15, 16908382, null, null, null);
+    }
+
+    public u4(Object obj, int i2, String str, sv3 sv3Var, Class cls) {
+        this.b = i2;
+        this.d = sv3Var;
+        if (obj == null) {
+            this.a = new AccessibilityNodeInfo.AccessibilityAction(i2, str);
+        } else {
+            this.a = obj;
+        }
+        this.c = cls;
+    }
+
+    public final int a() {
+        return ((AccessibilityNodeInfo.AccessibilityAction) this.a).getId();
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == null || !(obj instanceof u4)) {
             return false;
         }
-        return true;
-    }
-
-    public static String b(TelephonyManager telephonyManager, int i) {
-        try {
-            if (Build.VERSION.SDK_INT >= 24) {
-                String simOperatorName = telephonyManager.createForSubscriptionId(i).getSimOperatorName();
-                if (TextUtils.isEmpty(simOperatorName)) {
-                    return null;
-                }
-                return simOperatorName;
+        Object obj2 = ((u4) obj).a;
+        Object obj3 = this.a;
+        if (obj3 == null) {
+            if (obj2 != null) {
+                return false;
             }
-            String simOperatorName2 = telephonyManager.getSimOperatorName();
-            if (TextUtils.isEmpty(simOperatorName2)) {
-                return null;
-            }
-            return simOperatorName2;
-        } catch (Throwable unused) {
-            return null;
-        }
-    }
-
-    public static fac c(TelephonyManager telephonyManager, int i, int i2, int i3) {
-        ?? tLObject = new TLObject();
-        tLObject.subscription_id = i;
-        if (i2 >= 0 && i2 <= 7) {
-            tLObject.slot_index = i2;
-            tLObject.flags |= 1;
-        }
-        if (i3 >= 0) {
-            tLObject.sim_state = i3;
-            tLObject.flags |= 2;
-        }
-        if (Build.VERSION.SDK_INT >= 24) {
-            try {
-                String simOperator = telephonyManager.createForSubscriptionId(i).getSimOperator();
-                if (simOperator != null && simOperator.matches("[0-9]{5,6}")) {
-                    tLObject.home_mcc_mnc = simOperator;
-                }
-            } catch (Throwable unused) {
-            }
-        }
-        return tLObject;
-    }
-
-    public static t23 d(Intent intent) {
-        CreateCredentialException serializableExtra = intent.getSerializableExtra("android.service.credentials.extra.CREATE_CREDENTIAL_EXCEPTION", CreateCredentialException.class);
-        if (serializableExtra == null) {
-            return null;
-        }
-        String type = serializableExtra.getType();
-        type.getClass();
-        return chh.a(serializableExtra.getMessage(), type);
-    }
-
-    public static a33 e(String str, Intent intent) {
-        CreateCredentialResponse createCredentialResponse = (CreateCredentialResponse) intent.getParcelableExtra("android.service.credentials.extra.CREATE_CREDENTIAL_RESPONSE", CreateCredentialResponse.class);
-        if (createCredentialResponse == null) {
-            return null;
-        }
-        Bundle data = createCredentialResponse.getData();
-        data.getClass();
-        return djh.a(str, data);
-    }
-
-    public static r05 f(Intent intent) {
-        intent.getClass();
-        GetCredentialException serializableExtra = intent.getSerializableExtra("android.service.credentials.extra.GET_CREDENTIAL_EXCEPTION", GetCredentialException.class);
-        if (serializableExtra == null) {
-            return null;
-        }
-        String type = serializableExtra.getType();
-        type.getClass();
-        return chh.b(serializableExtra.getMessage(), type);
-    }
-
-    public static u05 g(Intent intent) {
-        intent.getClass();
-        GetCredentialResponse getCredentialResponse = (GetCredentialResponse) intent.getParcelableExtra("android.service.credentials.extra.GET_CREDENTIAL_RESPONSE", GetCredentialResponse.class);
-        if (getCredentialResponse == null) {
-            return null;
-        }
-        Credential credential = getCredentialResponse.getCredential();
-        credential.getClass();
-        String type = credential.getType();
-        type.getClass();
-        Bundle data = credential.getData();
-        data.getClass();
-        return new u05(hjh.a(type, data));
-    }
-
-    public static void h(Context context, TelephonyManager telephonyManager, ArrayList arrayList, ArrayList arrayList2) {
-        List<SubscriptionInfo> list;
-        String b;
-        if (context.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) {
-            try {
-                SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
-                if (subscriptionManager != null) {
-                    list = subscriptionManager.getActiveSubscriptionInfoList();
-                } else {
-                    list = null;
-                }
-                if (list != null) {
-                    for (SubscriptionInfo subscriptionInfo : list) {
-                        int subscriptionId = subscriptionInfo.getSubscriptionId();
-                        if (!arrayList.contains(Integer.valueOf(subscriptionId))) {
-                            arrayList.add(Integer.valueOf(subscriptionId));
-                            CharSequence carrierName = subscriptionInfo.getCarrierName();
-                            if (carrierName != null) {
-                                b = carrierName.toString();
-                                if (TextUtils.isEmpty(b)) {
-                                    b = null;
-                                }
-                            } else {
-                                b = b(telephonyManager, subscriptionId);
-                            }
-                            arrayList2.add(b);
-                        }
-                    }
-                }
-            } catch (Throwable th) {
-                ug4.g(th, true);
-            }
-        }
-    }
-
-    public static AccessibilityNodeInfo.AccessibilityAction i() {
-        return AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_IN_DIRECTION;
-    }
-
-    public static float j(VelocityTracker velocityTracker, int i) {
-        return velocityTracker.getAxisVelocity(i);
-    }
-
-    public static void k(AccessibilityNodeInfo accessibilityNodeInfo, Rect rect) {
-        accessibilityNodeInfo.getBoundsInWindow(rect);
-    }
-
-    public static CharSequence l(AccessibilityNodeInfo accessibilityNodeInfo) {
-        return accessibilityNodeInfo.getContainerTitle();
-    }
-
-    public static int m(ViewConfiguration viewConfiguration, int i, int i2, int i3) {
-        return viewConfiguration.getScaledMaximumFlingVelocity(i, i2, i3);
-    }
-
-    public static int n(ViewConfiguration viewConfiguration, int i, int i2, int i3) {
-        return viewConfiguration.getScaledMinimumFlingVelocity(i, i2, i3);
-    }
-
-    public static boolean o(Context context) {
-        try {
-            return context.getPackageManager().hasSystemFeature("android.hardware.telephony");
-        } catch (Exception unused) {
+            return true;
+        } else if (!obj3.equals(obj2)) {
             return false;
+        } else {
+            return true;
         }
     }
 
-    public static boolean p(AccessibilityNodeInfo accessibilityNodeInfo) {
-        return accessibilityNodeInfo.isAccessibilityDataSensitive();
+    public final int hashCode() {
+        Object obj = this.a;
+        if (obj != null) {
+            return obj.hashCode();
+        }
+        return 0;
     }
 
-    public static defpackage.h88 q(android.content.Context r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u4.q(android.content.Context):h88");
-    }
-
-    public static ArrayList r(Context context, int[] iArr) {
-        int phoneCount;
-        boolean z;
-        List<SubscriptionInfo> list;
-        int i;
-        int simState;
-        iArr[0] = 0;
-        ArrayList arrayList = new ArrayList();
-        if (o(context)) {
-            try {
-                TelephonyManager telephonyManager = (TelephonyManager) context.getSystemService("phone");
-                if (telephonyManager != null) {
-                    if (Build.VERSION.SDK_INT >= 30) {
-                        phoneCount = telephonyManager.getActiveModemCount();
-                    } else {
-                        phoneCount = telephonyManager.getPhoneCount();
-                    }
-                    int i2 = 0;
-                    boolean z2 = false;
-                    while (true) {
-                        int i3 = -1;
-                        if (i2 >= Math.max(1, phoneCount)) {
-                            break;
-                        }
-                        int i4 = Build.VERSION.SDK_INT;
-                        if (i4 >= 26) {
-                            simState = telephonyManager.getSimState(i2);
-                        } else {
-                            if (i2 == 0) {
-                                simState = telephonyManager.getSimState();
-                            }
-                            z2 = true;
-                            i2++;
-                        }
-                        if (simState == 5) {
-                            iArr[0] = iArr[0] + 1;
-                            if (i4 >= 29) {
-                                i3 = t(context, i2);
-                            }
-                            if (i3 >= 0) {
-                                arrayList.add(c(telephonyManager, i3, i2, simState));
-                            }
-                            z2 = true;
-                        }
-                        i2++;
-                    }
-                    if (z2) {
-                        if (context.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        if (z) {
-                            SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
-                            if (subscriptionManager != null) {
-                                list = subscriptionManager.getActiveSubscriptionInfoList();
-                            } else {
-                                list = null;
-                            }
-                            if (list != null) {
-                                arrayList.clear();
-                                for (SubscriptionInfo subscriptionInfo : list) {
-                                    int simSlotIndex = subscriptionInfo.getSimSlotIndex();
-                                    if (Build.VERSION.SDK_INT >= 26 && simSlotIndex >= 0) {
-                                        i = telephonyManager.getSimState(simSlotIndex);
-                                    } else {
-                                        i = -1;
-                                    }
-                                    arrayList.add(c(telephonyManager, subscriptionInfo.getSubscriptionId(), simSlotIndex, i));
-                                }
-                                iArr[0] = Math.max(iArr[0], arrayList.size());
-                                z2 = false;
-                            }
-                        }
-                    }
-                    while (arrayList.size() > 8) {
-                        arrayList.remove(arrayList.size() - 1);
-                    }
-                    iArr[0] = Math.min(iArr[0], 8);
-                    if (z2) {
-                    }
-                }
-                return null;
-            } catch (Throwable th) {
-                ug4.g(th, true);
-                return null;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("AccessibilityActionCompat: ");
+        String e2 = x4.e(this.b);
+        if (e2.equals("ACTION_UNKNOWN")) {
+            Object obj = this.a;
+            if (((AccessibilityNodeInfo.AccessibilityAction) obj).getLabel() != null) {
+                e2 = ((AccessibilityNodeInfo.AccessibilityAction) obj).getLabel().toString();
             }
         }
-        return arrayList;
+        sb.append(e2);
+        return sb.toString();
     }
 
-    public static void s(fg0 fg0Var, Gainmap gainmap) {
-        int i;
-        int i2;
-        int i3;
-        if (gainmap.getGainmapContents().getConfig() == Bitmap.Config.ALPHA_8) {
-            i = 1;
-        } else {
-            i = 0;
-        }
-        float[] gamma = gainmap.getGamma();
-        if (gamma[0] == 1.0f && gamma[1] == 1.0f && gamma[2] == 1.0f) {
-            i2 = 1;
-        } else {
-            i2 = 0;
-        }
-        if (a(gamma) && a(gainmap.getRatioMax()) && a(gainmap.getRatioMin())) {
-            i3 = 1;
-        } else {
-            i3 = 0;
-        }
-        fg0Var.i(i, "uGainmapIsAlpha");
-        fg0Var.i(i2, "uNoGamma");
-        fg0Var.i(i3, "uSingleChannel");
-        float[] ratioMin = gainmap.getRatioMin();
-        fg0Var.h("uLogRatioMin", new float[]{(float) Math.log(ratioMin[0]), (float) Math.log(ratioMin[1]), (float) Math.log(ratioMin[2])});
-        float[] ratioMax = gainmap.getRatioMax();
-        fg0Var.h("uLogRatioMax", new float[]{(float) Math.log(ratioMax[0]), (float) Math.log(ratioMax[1]), (float) Math.log(ratioMax[2])});
-        fg0Var.h("uEpsilonSdr", gainmap.getEpsilonSdr());
-        fg0Var.h("uEpsilonHdr", gainmap.getEpsilonHdr());
-        fg0Var.h("uGainmapGamma", gamma);
-        fg0Var.g("uDisplayRatioHdr", gainmap.getDisplayRatioForFullHdr());
-        fg0Var.g("uDisplayRatioSdr", gainmap.getMinDisplayRatioForHdrTransition());
-        agg.d();
+    public u4(Class cls, int i2) {
+        this(null, i2, null, null, cls);
     }
 
-    public static int t(Context context, int i) {
-        int[] subscriptionIds;
-        if (Build.VERSION.SDK_INT >= 34) {
-            int subscriptionId = SubscriptionManager.getSubscriptionId(i);
-            if (!SubscriptionManager.isValidSubscriptionId(subscriptionId)) {
-                return -1;
-            }
-            return subscriptionId;
-        }
-        SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
-        if (subscriptionManager != null && (subscriptionIds = subscriptionManager.getSubscriptionIds(i)) != null && subscriptionIds.length > 0) {
-            return subscriptionIds[0];
-        }
-        return -1;
+    public u4(int i2, String str) {
+        this(null, i2, str, null, null);
     }
 }

@@ -2,35 +2,21 @@ package defpackage;
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class kmd extends TLMethod {
-    public long bot_id;
-    public gpc credentials;
-    public String public_key;
-    public String scope;
-    public ArrayList<iqc> value_hashes;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
-    }
-
-    @Override
-    public final String getName() {
-        return "account.acceptAuthorization";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-202552205);
-        outputSerializedData.writeInt64(this.bot_id);
-        outputSerializedData.writeString(this.scope);
-        outputSerializedData.writeString(this.public_key);
-        Vector.serialize(outputSerializedData, this.value_hashes);
-        this.credentials.serializeToStream(outputSerializedData);
+public abstract class kmd extends TLObject {
+    public static kmd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != 1155883043) {
+            if (i != 1508266805) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.params = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (kmd) TLObject.TLdeserialize("messages.EmojiGameInfo", tLObject, inputSerializedData, i, z);
     }
 }

@@ -1,37 +1,27 @@
 package defpackage;
-public abstract class w96 {
-    public static final int[] a;
+public final class w96 implements Runnable {
+    public final byte a;
+    public final x96 b;
+    public final ba6 c;
 
-    static {
-        int[] iArr = new int[x96.values().length];
-        try {
-            iArr[x96.ON_CREATE.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+    public w96(x96 x96Var, ba6 ba6Var, byte b) {
+        this.a = b;
+        this.b = x96Var;
+        this.c = ba6Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ba6 ba6Var = this.c;
+        x96 x96Var = this.b;
+        switch (b) {
+            case 0:
+                x96Var.l(ba6Var, false);
+                return;
+            default:
+                x96Var.l(ba6Var, false);
+                return;
         }
-        try {
-            iArr[x96.ON_STOP.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            iArr[x96.ON_START.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            iArr[x96.ON_PAUSE.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            iArr[x96.ON_RESUME.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            iArr[x96.ON_DESTROY.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            iArr[x96.ON_ANY.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        a = iArr;
     }
 }

@@ -1,20 +1,29 @@
 package defpackage;
 
-import android.media.MediaRouter;
-public final class c47 extends MediaRouter.VolumeCallback {
-    public final b47 a;
+import org.webrtc.AudioTrack;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+public final class c47 implements NativeLifecycleLock.NativePointerCallable {
+    public final byte a;
+    public final MediaStream b;
+    public final AudioTrack c;
 
-    public c47(b47 b47Var) {
-        this.a = b47Var;
+    public c47(MediaStream mediaStream, AudioTrack audioTrack, byte b) {
+        this.a = b;
+        this.b = mediaStream;
+        this.c = audioTrack;
     }
 
     @Override
-    public final void onVolumeSetRequest(MediaRouter.RouteInfo routeInfo, int i) {
-        this.a.a(routeInfo, i);
-    }
-
-    @Override
-    public final void onVolumeUpdateRequest(MediaRouter.RouteInfo routeInfo, int i) {
-        this.a.b(routeInfo, i);
+    public final Object call(long j) {
+        byte b = this.a;
+        AudioTrack audioTrack = this.c;
+        MediaStream mediaStream = this.b;
+        switch (b) {
+            case 0:
+                return MediaStream.d(mediaStream, audioTrack, j);
+            default:
+                return MediaStream.g(mediaStream, audioTrack, j);
+        }
     }
 }

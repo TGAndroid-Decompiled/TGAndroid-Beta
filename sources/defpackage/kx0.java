@@ -1,48 +1,65 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Paint;
-public final class kx0 implements ValueAnimator.AnimatorUpdateListener {
+import org.telegram.messenger.voip.OpusDred;
+import org.telegram.messenger.voip.VoIPGroupNotification;
+import org.telegram.messenger.voip.VoIPPreNotificationService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.LaunchActivity;
+public final class kx0 implements RequestDelegate {
     public final byte a;
-    public final ny0 b;
-    public final int c;
-    public final int d;
+    public final int b;
 
-    public kx0(ny0 ny0Var, int i, int i2, byte b) {
+    public kx0(int i, byte b) {
         this.a = b;
-        this.b = ny0Var;
-        this.c = i;
-        this.d = i2;
+        this.b = i;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        boolean z;
+    public final void run(TLObject tLObject, jxb jxbVar) {
         byte b = this.a;
-        int i = this.d;
-        int i2 = this.c;
-        ny0 ny0Var = this.b;
+        int i = this.b;
         switch (b) {
             case 0:
-                Paint paint = ny0Var.U;
-                paint.setColor(so2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i));
-                ny0Var.F();
-                ny0Var.f.invalidate();
-                lx lxVar = ny0Var.c1;
-                if (lxVar != null) {
-                    if (nm.B(paint.getColor()) <= 0.721f) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    lxVar.b(z, false);
-                    ny0Var.c1.setBackgroundColor(paint.getColor());
+                pm.h3(new lx0(i, (byte) 0));
+                return;
+            case 1:
+                String str = LaunchActivity.I1;
+                pm.h3(new r46(tLObject, i, (byte) 0));
+                return;
+            case 2:
+                String str2 = LaunchActivity.I1;
+                pm.h3(new r46(tLObject, i, (byte) 1));
+                return;
+            case 3:
+                if (tLObject instanceof ayb) {
+                    ir7.a(i, (ayb) tLObject);
+                    return;
                 }
-                ny0Var.K();
+                return;
+            case 4:
+                if (tLObject instanceof ayb) {
+                    ir7.a(i, (ayb) tLObject);
+                    return;
+                }
+                return;
+            case 5:
+                OpusDred.lambda$download$8(i, tLObject, jxbVar);
+                return;
+            case 6:
+                pm.h3(new r46(i, tLObject));
+                return;
+            case 7:
+                VoIPGroupNotification.lambda$decline$3(i, tLObject, jxbVar);
+                return;
+            case 8:
+                if (tLObject instanceof l8d) {
+                    gg7.w1(i).d4((l8d) tLObject, false);
+                    return;
+                }
                 return;
             default:
-                ny0Var.W = so2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
-                ny0Var.h();
+                VoIPPreNotificationService.lambda$decline$4(i, tLObject, jxbVar);
                 return;
         }
     }

@@ -1,17 +1,17 @@
 package defpackage;
+public final class k8h implements lw7 {
+    public static final k8h a = new Object();
 
-import com.google.android.gms.common.api.Status;
-public final class k8h implements do9 {
-    public final Status a;
-    public final int b;
-
-    public k8h(Status status, int i) {
-        this.a = status;
-        this.b = i;
+    static {
+        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final Status a() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

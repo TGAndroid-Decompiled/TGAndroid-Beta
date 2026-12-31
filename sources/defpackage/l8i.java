@@ -1,76 +1,109 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class l8i extends pki {
-    private static final tki zzb = new vgf((byte) 5);
-    private static final l8i zzd;
-    private int zze;
-    private e9i zzf;
-    private ydi zzg;
-    private xki zzh = lmi.d;
-    private ski zzi = qki.d;
-
-    static {
-        l8i l8iVar = new l8i();
-        zzd = l8iVar;
-        pki.e(l8i.class, l8iVar);
-    }
-
-    public static i8i l() {
-        return (i8i) zzd.j();
-    }
-
-    public static void m(l8i l8iVar, e9i e9iVar) {
-        l8iVar.zzf = e9iVar;
-        l8iVar.zze |= 1;
-    }
-
-    public static void n(l8i l8iVar, ArrayList arrayList) {
-        int i;
-        ski skiVar = l8iVar.zzi;
-        if (!((fji) skiVar).a) {
-            int size = skiVar.size();
-            if (size == 0) {
-                i = 10;
-            } else {
-                i = size << 1;
-            }
-            qki qkiVar = (qki) skiVar;
-            if (i >= qkiVar.c) {
-                l8iVar.zzi = new qki(Arrays.copyOf(qkiVar.b, i), qkiVar.c, true);
-            } else {
-                s98.d();
-                return;
-            }
-        }
-        int size2 = arrayList.size();
-        int i2 = 0;
-        while (i2 < size2) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            ((qki) l8iVar.zzi).zzh(((f7i) obj).a);
-        }
-    }
-
-    @Override
-    public final Object h(int i, pki pkiVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+public abstract class l8i {
+    public static boolean a(int i, String str) {
+        int i2;
+        int length = str.length();
+        int i3 = 0;
+        int i4 = 0;
+        while (i3 < length) {
+            int i5 = i3 + 1;
+            char charAt = str.charAt(i3);
+            if (charAt != '\"') {
+                if (charAt != '#') {
+                    if (charAt != '\'') {
+                        if (charAt != '/') {
+                            if (charAt != ':' && charAt != '=') {
+                                if (charAt != '[') {
+                                    if (charAt != ']') {
+                                        if (charAt != '{') {
+                                            if (charAt != '}') {
+                                                if (charAt != '\r' && charAt != '\n' && "{}[]/\\:,=;# \t\f".indexOf(charAt) < 0) {
+                                                    while (i5 < length) {
+                                                        char charAt2 = str.charAt(i5);
+                                                        if (charAt2 == '\r' || charAt2 == '\n' || "{}[]/\\:,=;# \t\f".indexOf(charAt2) >= 0) {
+                                                            break;
+                                                        }
+                                                        i5++;
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                    i4--;
+                                    if (i4 <= 0) {
+                                        break;
+                                    }
+                                }
+                                i4++;
+                                if (i4 > i) {
+                                    return true;
+                                }
+                            } else if (i5 < length && str.charAt(i5) == '>') {
+                                i3 += 2;
+                            }
+                        } else if (i5 < length) {
+                            if (str.charAt(i5) == '/') {
+                                i3 += 2;
+                                while (i3 < str.length()) {
+                                    i5 = i3 + 1;
+                                    char charAt3 = str.charAt(i3);
+                                    if (charAt3 != '\n' && charAt3 != '\r') {
+                                        i3 = i5;
+                                    }
+                                }
+                            } else if (str.charAt(i5) == '*') {
+                                i3 = str.indexOf("*/", i3 + 2);
+                                if (i3 < 0) {
+                                    break;
+                                }
+                                i3 += 2;
+                            }
                         }
-                        return zzd;
                     }
-                    return new oki(zzd);
+                } else {
+                    while (i5 < str.length()) {
+                        i2 = i5 + 1;
+                        char charAt4 = str.charAt(i5);
+                        if (charAt4 != '\n' && charAt4 != '\r') {
+                            i5 = i2;
+                        }
+                        i5 = i2;
+                    }
                 }
-                return new l8i();
+                i3 = i5;
             }
-            return new mmi(zzd, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003\u001b\u0004ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", sdi.class, "zzi", jbi.H});
+            while (i5 < str.length()) {
+                i2 = i5 + 1;
+                char charAt5 = str.charAt(i5);
+                if (charAt5 == charAt) {
+                    i5 = i2;
+                    break;
+                } else if (charAt5 == '\\') {
+                    i5 += 2;
+                } else {
+                    i5 = i2;
+                }
+            }
+            i3 = i5;
         }
-        return (byte) 1;
+        return false;
+    }
+
+    public static JSONArray b(String str) {
+        if (str != null && a(512, str)) {
+            throw new JSONException("JSON nests too deep");
+        }
+        return new JSONArray(str);
+    }
+
+    public static JSONObject c(String str) {
+        if (str != null && a(512, str)) {
+            throw new JSONException("JSON nests too deep");
+        }
+        return new JSONObject(str);
     }
 }

@@ -1,19 +1,63 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-public abstract class xbb extends Drawable {
-    public final void a() {
-        ej2 e = ej2.e();
-        ej2.d();
-        e.d.add(this);
+import android.content.Context;
+import android.view.View;
+public final class xbb extends mrf {
+    public final byte a;
+    public final Context b;
+    public final tcb c;
+
+    public xbb(tcb tcbVar, Context context, byte b) {
+        this.a = b;
+        this.c = tcbVar;
+        this.b = context;
     }
 
-    public abstract void c(boolean z);
+    @Override
+    public final void b(View view, int i, int i2) {
+        switch (this.a) {
+            case 0:
+                ((ncb) view).b(i2);
+                return;
+            default:
+                ((ncb) view).b(i2);
+                return;
+        }
+    }
 
-    public abstract void d();
+    @Override
+    public final View d(int i) {
+        byte b = this.a;
+        Context context = this.b;
+        tcb tcbVar = this.c;
+        switch (b) {
+            case 0:
+                return new ncb(tcbVar, context);
+            default:
+                return new ncb(tcbVar, context);
+        }
+    }
 
-    public abstract void e();
+    @Override
+    public final int e() {
+        switch (this.a) {
+            case 0:
+                return 2;
+            default:
+                return 1;
+        }
+    }
 
-    public void b(int i) {
+    @Override
+    public final int h(int i) {
+        switch (this.a) {
+            case 0:
+                if (i == 0) {
+                    return 0;
+                }
+                return this.c.F1;
+            default:
+                return 5;
+        }
     }
 }

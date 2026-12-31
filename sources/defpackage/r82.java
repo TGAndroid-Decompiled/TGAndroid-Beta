@@ -1,110 +1,100 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class r82 extends xg9 {
-    public final ArrayList r;
-    public final int s;
-    public final Context w;
-    public final u82 x;
-
-    public r82(u82 u82Var, Context context) {
-        this.x = u82Var;
-        ArrayList arrayList = new ArrayList();
-        this.r = arrayList;
-        int i = t9f.w0;
-        this.s = i;
-        this.w = context;
-        arrayList.addAll(jb9.f(i).e());
-    }
+import android.graphics.Paint;
+import android.text.Layout;
+import android.text.TextUtils;
+import org.telegram.messenger.ImageReceiver;
+public final class r82 extends t82 {
+    public ae H0;
 
     @Override
-    public final String F(int i) {
+    public ImageReceiver getAvatarImage() {
         return null;
     }
 
     @Override
-    public final void G(ch9 ch9Var, float f, int[] iArr) {
-        iArr[0] = 0;
-        iArr[1] = 0;
+    public float getCheckBoxTranslation() {
+        return 0.0f;
     }
 
     @Override
-    public final int M(int i) {
-        if (i != 0 && i != 2) {
-            return this.r.size();
-        }
-        return 1;
-    }
-
-    @Override
-    public final Object O(int i, int i2) {
-        if (i != 0 && i2 >= 0) {
-            ArrayList arrayList = this.r;
-            if (i2 < arrayList.size()) {
-                return arrayList.get(i2);
-            }
-        }
+    public r77 getCurrentPosition() {
         return null;
     }
 
     @Override
-    public final View T(int i, View view) {
-        return null;
+    public na2 getItemType() {
+        return na2.M;
     }
 
     @Override
-    public final boolean V(int i, int i2, ci9 ci9Var) {
-        if (i != 0 && i != 2 && i2 < this.r.size()) {
-            return true;
+    public int getLayoutHeight() {
+        return getMeasuredHeight();
+    }
+
+    @Override
+    public float getSlidingOffsetX() {
+        return 0.0f;
+    }
+
+    @Override
+    public final q8 i0(z77 z77Var, boolean z) {
+        int i;
+        String valueOf;
+        boolean o;
+        int i2;
+        ae aeVar = this.H0;
+        if (aeVar == null) {
+            aeVar = new ae(getCurrentAccount(), this, getResourcesProvider());
+            this.H0 = aeVar;
         }
-        return false;
-    }
-
-    @Override
-    public final void W(int i, int i2, ci9 ci9Var) {
-        if (ci9Var.f == 0) {
-            eb9 eb9Var = (eb9) ci9Var.a;
-            Object O = O(i, i2);
-            boolean z = true;
-            if (i == 1 && i2 == M(i) - 1) {
-                z = false;
-            }
-            if (O instanceof ib9) {
-                ib9 ib9Var = (ib9) O;
-                eb9Var.a(ib9Var, null, z);
-                eb9Var.d.a(this.x.Q.contains(Integer.valueOf(ib9Var.a)), false);
-            }
-        }
-    }
-
-    @Override
-    public final void f() {
-        ArrayList arrayList = this.r;
-        arrayList.clear();
-        arrayList.addAll(jb9.f(this.s).e());
-        X(false);
-        this.x.e0();
-    }
-
-    @Override
-    public final ci9 x(ViewGroup viewGroup, int i) {
-        View eb9Var;
-        Context context = this.w;
-        if (i != 0) {
-            if (i != 1) {
-                eb9Var = new View(context);
-                eb9Var.setTag(-33024);
-            } else {
-                eb9Var = new View(context);
-                eb9Var.setLayoutParams(new oh9(-1, nm.M(56.0f)));
-                eb9Var.setTag(-33024);
-            }
+        sdc sdcVar = (sdc) z77Var.k.action;
+        aeVar.f = sdcVar.birthday;
+        ore oreVar = new ore(TextUtils.concat(z77Var.v, ":"), 13.0f, null);
+        oreVar.l(6);
+        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
+        oreVar.a();
+        oreVar.o(aeVar.getWidth() - pm.M(32.0f));
+        aeVar.g = oreVar;
+        if ((sdcVar.birthday.flags & 1) != 0) {
+            i = 3;
         } else {
-            eb9Var = new eb9(this.x.c, context, false);
+            i = 2;
         }
-        return new ci9(eb9Var);
+        ore[] oreVarArr = new ore[i];
+        aeVar.h = oreVarArr;
+        aeVar.i = new ore[i];
+        oreVarArr[0] = new ore(rf6.M0(2131751597, null), 11.0f, null);
+        ((ore[]) aeVar.i)[0] = new ore(String.valueOf(sdcVar.birthday.day), 11.0f, pm.o());
+        ((ore[]) aeVar.h)[1] = new ore(rf6.M0(2131751596, null), 11.0f, null);
+        ore[] oreVarArr2 = (ore[]) aeVar.i;
+        int i3 = sdcVar.birthday.month - 1;
+        int[] iArr = {2131748728, 2131750752, 2131748289, 2131754126, 2131748268, 2131748706, 2131748708, 2131753849, 2131745088, 2131747362, 2131747367, 2131751528};
+        if (i3 >= 0 && i3 < 12) {
+            valueOf = rf6.M0(iArr[i3], null);
+        } else {
+            valueOf = String.valueOf(i3);
+        }
+        oreVarArr2[1] = new ore(valueOf, 11.0f, pm.o());
+        if ((sdcVar.birthday.flags & 1) != 0) {
+            ((ore[]) aeVar.h)[2] = new ore(rf6.M0(2131751592, null), 11.0f, null);
+            ((ore[]) aeVar.i)[2] = new ore(String.valueOf(sdcVar.birthday.year), 11.0f, pm.o());
+        }
+        aeVar.b = !z77Var.c4();
+        wue wueVar = (wue) aeVar.d;
+        if (wueVar != null) {
+            o = wueVar.a();
+        } else {
+            o = ave.I.o();
+        }
+        Paint paint = (Paint) aeVar.l;
+        if (o) {
+            i2 = -1;
+        } else {
+            i2 = -16777216;
+        }
+        paint.setColor(ave.q1(0.12f, i2));
+        aeVar.j = new ore(rf6.M0(2131743808, null), 14.0f, pm.o());
+        return this.H0;
     }
 }

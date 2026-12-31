@@ -1,49 +1,53 @@
 package defpackage;
-
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteDatabase;
-public final class ggb implements Runnable {
-    public final byte a;
-    public final igb b;
-    public final long c;
-    public final int d;
-
-    public ggb(igb igbVar, long j, int i, byte b) {
-        this.a = b;
-        this.b = igbVar;
-        this.c = j;
-        this.d = i;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        long j = this.c;
-        igb igbVar = this.b;
-        switch (b) {
-            case 0:
-                cn7 cn7Var = igbVar.b;
-                SQLiteDatabase sQLiteDatabase = cn7Var.b;
-                try {
-                    Locale locale = Locale.US;
-                    sQLiteDatabase.executeFast("DELETE FROM stories WHERE dialog_id = " + j + " AND story_id = " + i).stepThis().dispose();
-                    return;
-                } catch (Throwable th) {
-                    cn7Var.p(th, true);
-                    return;
+public abstract class ggb extends fgb {
+    public static Integer b(String str) {
+        boolean z;
+        int i;
+        int i2;
+        str.getClass();
+        int length = str.length();
+        if (length != 0) {
+            int i3 = 0;
+            char charAt = str.charAt(0);
+            int i4 = -2147483647;
+            if (lv5.d(charAt, 48) < 0) {
+                i = 1;
+                if (length != 1) {
+                    if (charAt != '+') {
+                        if (charAt == '-') {
+                            i4 = Integer.MIN_VALUE;
+                            z = true;
+                        } else {
+                            return null;
+                        }
+                    } else {
+                        z = false;
+                    }
+                } else {
+                    return null;
                 }
-            default:
-                cn7 cn7Var2 = igbVar.b;
-                SQLiteDatabase sQLiteDatabase2 = cn7Var2.b;
-                try {
-                    Locale locale2 = Locale.US;
-                    sQLiteDatabase2.executeFast("REPLACE INTO stories_counter VALUES(" + j + ", 0, " + i + ")").stepThis().dispose();
-                    return;
-                } catch (Throwable th2) {
-                    cn7Var2.p(th2, true);
-                    return;
+            } else {
+                z = false;
+                i = 0;
+            }
+            int i5 = -59652323;
+            while (i < length) {
+                int digit = Character.digit((int) str.charAt(i), 10);
+                if (digit >= 0) {
+                    if ((i3 < i5 && (i5 != -59652323 || i3 < (i5 = i4 / 10))) || (i2 = i3 * 10) < i4 + digit) {
+                        return null;
+                    }
+                    i3 = i2 - digit;
+                    i++;
+                } else {
+                    return null;
                 }
+            }
+            if (z) {
+                return Integer.valueOf(i3);
+            }
+            return Integer.valueOf(-i3);
         }
+        return null;
     }
 }

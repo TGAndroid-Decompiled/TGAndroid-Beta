@@ -1,97 +1,121 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class td8 extends FrameLayout {
-    public long a;
-    public jsc b;
-    public psc c;
-    public final FrameLayout d;
-    public final n45 e;
-    public final cg0 f;
-    public final r45 h;
-    public TLRPC.Document n;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.MotionEvent;
+import android.view.View;
+public final class td8 extends View {
+    public Paint a;
+    public Paint b;
+    public int c;
+    public int d;
+    public float e;
+    public boolean f;
+    public int h;
+    public byte n;
+    public sd8 r;
 
-    public td8(ule uleVar, Context context, boolean z) {
-        super(context);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.d = frameLayout;
-        n45 n45Var = new n45(uleVar, frameLayout, false);
-        this.e = n45Var;
-        frameLayout.setBackground(n45Var);
-        addView(frameLayout, euh.e(-1, -1, 119));
-        u0i.b(frameLayout, 0.025f, 1.25f);
-        cg0 cg0Var = new cg0(context);
-        this.f = cg0Var;
-        frameLayout.addView(cg0Var, euh.d(80, 80.0f, 17, 0.0f, 12.0f, 0.0f, 12.0f));
-        if (z) {
-            r45 r45Var = new r45(context);
-            this.h = r45Var;
-            addView(r45Var, euh.d(-2, -2.0f, 53, 0.0f, 2.0f, 1.0f, 0.0f));
-            return;
-        }
-        this.h = null;
-    }
-
-    public final void a(int i, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        int i2;
-        int i3;
-        this.a = tL_starGiftUnique.id;
-        boolean z = true;
-        if (i % 3 != 1) {
-            z = false;
-        }
-        if (z) {
-            i3 = nm.M(4.0f);
-            i2 = nm.M(4.0f);
+    public final void a(int i, boolean z) {
+        sd8 sd8Var;
+        int i2 = this.h;
+        if (i < i2) {
+            i = i2;
         } else {
-            i2 = 0;
-            i3 = 0;
+            byte b = this.n;
+            if (i > b) {
+                i = b;
+            }
         }
-        setPadding(i3, 0, i2, 0);
-        c(tL_starGiftUnique.getDocument(), tL_starGiftUnique);
-        this.b = (jsc) h7b.i(tL_starGiftUnique.attributes, jsc.class);
-        this.c = (psc) h7b.i(tL_starGiftUnique.attributes, psc.class);
-        jsc jscVar = this.b;
-        n45 n45Var = this.e;
-        n45Var.d(jscVar);
-        n45Var.e(this.c);
+        this.e = (i - i2) / (this.n - i2);
+        invalidate();
+        if (z && (sd8Var = this.r) != null) {
+            sd8Var.d(((Integer) getTag()).intValue(), getProgress());
+        }
     }
 
-    public final void b(boolean z, boolean z2) {
+    public int getProgress() {
+        int i = this.h;
+        return (int) ((this.e * (this.n - i)) + i);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int i;
         float f;
-        this.e.f(z, z2);
-        if (z) {
-            f = 0.9f;
+        Paint paint = this.b;
+        int measuredHeight = getMeasuredHeight();
+        int i2 = this.c;
+        int i3 = (measuredHeight - i2) / 2;
+        int measuredWidth = (int) ((getMeasuredWidth() - i2) * this.e);
+        float f2 = i2 / 2;
+        canvas.drawRect(f2, (getMeasuredHeight() / 2) - pm.M(1.0f), getMeasuredWidth() - i, pm.M(1.0f) + (getMeasuredHeight() / 2), this.a);
+        if (this.h == 0) {
+            canvas.drawRect(f2, (getMeasuredHeight() / 2) - pm.M(1.0f), measuredWidth, pm.M(1.0f) + (getMeasuredHeight() / 2), paint);
+            f = f2;
         } else {
-            f = 1.0f;
+            f = f2;
+            if (this.e > 0.5f) {
+                canvas.drawRect((getMeasuredWidth() / 2) - pm.M(1.0f), (getMeasuredHeight() - i2) / 2, getMeasuredWidth() / 2, (getMeasuredHeight() + i2) / 2, paint);
+                paint = paint;
+                canvas.drawRect(getMeasuredWidth() / 2, (getMeasuredHeight() / 2) - pm.M(1.0f), measuredWidth, pm.M(1.0f) + (getMeasuredHeight() / 2), paint);
+            } else {
+                canvas.drawRect(getMeasuredWidth() / 2, (getMeasuredHeight() - i2) / 2, pm.M(1.0f) + (getMeasuredWidth() / 2), (getMeasuredHeight() + i2) / 2, paint);
+                paint = paint;
+                canvas.drawRect(measuredWidth, (getMeasuredHeight() / 2) - pm.M(1.0f), getMeasuredWidth() / 2, pm.M(1.0f) + (getMeasuredHeight() / 2), paint);
+            }
         }
-        cg0 cg0Var = this.f;
-        if (z2) {
-            cg0Var.animate().scaleX(f).scaleY(f).start();
-            return;
-        }
-        cg0Var.animate().cancel();
-        cg0Var.setScaleX(f);
-        cg0Var.setScaleY(f);
+        canvas.drawCircle(measuredWidth + i, i + i3, f, paint);
     }
 
-    public final void c(TLRPC.Document document, TL_stars.StarGift starGift) {
-        cg0 cg0Var = this.f;
-        if (document == null) {
-            cg0Var.c();
-            this.n = null;
-        } else if (this.n == document) {
-        } else {
-            this.n = document;
-            TLRPC.PhotoSize y = pg4.y(document.thumbs, nm.M(100.0f), false, null, false);
-            cg0Var.k(au5.b(document), "100_100", au5.c(y, document), "100_100", bt3.f(document, yle.U6, 0.3f, null), starGift);
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int i = this.c;
+        if (motionEvent != null) {
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            float measuredWidth = (int) ((getMeasuredWidth() - i) * this.e);
+            float f = 0.0f;
+            if (motionEvent.getAction() == 0) {
+                float measuredHeight = (getMeasuredHeight() - i) / 2;
+                if (measuredWidth - measuredHeight <= x && x <= i + measuredWidth + measuredHeight && y >= 0.0f && y <= getMeasuredHeight()) {
+                    this.f = true;
+                    this.d = (int) (x - measuredWidth);
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                    invalidate();
+                    return true;
+                }
+            } else if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
+                if (motionEvent.getAction() == 2 && this.f) {
+                    float f2 = (int) (x - this.d);
+                    if (f2 >= 0.0f) {
+                        if (f2 > getMeasuredWidth() - i) {
+                            f = getMeasuredWidth() - i;
+                        } else {
+                            f = f2;
+                        }
+                    }
+                    this.e = f / (getMeasuredWidth() - i);
+                    sd8 sd8Var = this.r;
+                    if (sd8Var != null) {
+                        sd8Var.d(((Integer) getTag()).intValue(), getProgress());
+                    }
+                    invalidate();
+                    return true;
+                }
+            } else if (this.f) {
+                this.f = false;
+                invalidate();
+                return true;
+            }
         }
+        return false;
     }
 
-    public long getGiftId() {
-        return this.a;
+    public void setDelegate(sd8 sd8Var) {
+        this.r = sd8Var;
+    }
+
+    public void setProgress(int i) {
+        a(i, true);
     }
 }

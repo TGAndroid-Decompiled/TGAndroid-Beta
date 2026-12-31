@@ -1,68 +1,25 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class n71 implements Parcelable {
-    public static final Parcelable.Creator<n71> CREATOR = new w5i((byte) 15);
-    public final rk a;
+import java.util.ArrayList;
+public final class n71 implements Runnable {
+    public final byte a;
+    public final h81 b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public final ArrayList e;
+    public final l81 f;
 
-    public n71(rk rkVar) {
-        this.a = rkVar;
-    }
-
-    public static n71 a(int i) {
-        mw3[] values;
-        mc9 mc9Var;
-        if (i == -262) {
-            mc9Var = mc9.RS1;
-        } else {
-            mc9[] values2 = mc9.values();
-            int length = values2.length;
-            int i2 = 0;
-            while (true) {
-                if (i2 < length) {
-                    mc9 mc9Var2 = values2[i2];
-                    if (mc9Var2.a == i) {
-                        mc9Var = mc9Var2;
-                        break;
-                    }
-                    i2++;
-                } else {
-                    for (mw3 mw3Var : mw3.values()) {
-                        if (mw3Var.a == i) {
-                            mc9Var = mw3Var;
-                        }
-                    }
-                    throw new Exception(sh4.p(i, "Algorithm with COSE value ", " not supported"));
-                }
-            }
-        }
-        return new n71(mc9Var);
+    public n71(h81 h81Var, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, l81 l81Var, byte b) {
+        this.a = b;
+        this.b = h81Var;
+        this.c = arrayList;
+        this.d = arrayList2;
+        this.e = arrayList3;
+        this.f = l81Var;
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if ((obj instanceof n71) && this.a.a() == ((n71) obj).a.a()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
-    }
-
-    public final String toString() {
-        return zt6.o("COSEAlgorithmIdentifier{algorithm=", String.valueOf(this.a), "}");
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a.a());
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n71.run():void");
     }
 }

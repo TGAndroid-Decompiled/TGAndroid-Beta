@@ -5,37 +5,34 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class q2e extends TLMethod {
-    public int add_offset;
-    public long hash;
-    public int limit;
-    public int max_id;
-    public int min_id;
-    public int msg_id;
-    public int offset_date;
-    public int offset_id;
-    public g8c peer;
+    public c0c channel;
+    private int flags;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ifd.TLdeserialize(inputSerializedData, i, z);
+        return vld.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getReplies";
+        return "channels.getChannelRecommendations";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(584962828);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
-        outputSerializedData.writeInt32(this.offset_id);
-        outputSerializedData.writeInt32(this.offset_date);
-        outputSerializedData.writeInt32(this.add_offset);
-        outputSerializedData.writeInt32(this.limit);
-        outputSerializedData.writeInt32(this.max_id);
-        outputSerializedData.writeInt32(this.min_id);
-        outputSerializedData.writeInt64(this.hash);
+        boolean z;
+        outputSerializedData.writeInt32(631707458);
+        int i = this.flags;
+        if (this.channel != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.channel.serializeToStream(outputSerializedData);
+        }
     }
 }

@@ -1,138 +1,71 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class hya implements Cloneable {
-    public int[] a;
-    public Object[] b;
-    public int c;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class hya extends s79 {
+    public static final String d;
+    public static final String e;
+    public final int b;
+    public final float c;
 
-    public hya() {
-        int i;
-        int i2 = 4;
-        while (true) {
-            i = 40;
-            if (i2 >= 32) {
-                break;
-            }
-            int i3 = (1 << i2) - 12;
-            if (40 <= i3) {
-                i = i3;
-                break;
-            }
-            i2++;
-        }
-        int i4 = i / 4;
-        this.a = new int[i4];
-        this.b = new Object[i4];
+    static {
+        String str = pjf.a;
+        d = "1";
+        e = "2";
     }
 
-    public final void a(int i, Object obj) {
-        int i2 = this.c;
-        if (i2 != 0 && i <= this.a[i2 - 1]) {
-            c(i, obj);
-            return;
+    public hya(int i, float f) {
+        boolean z;
+        boolean z2 = false;
+        if (i > 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        if (i2 >= this.a.length) {
-            int i3 = (i2 + 1) << 2;
-            int i4 = 4;
-            while (true) {
-                if (i4 >= 32) {
-                    break;
-                }
-                int i5 = (1 << i4) - 12;
-                if (i3 <= i5) {
-                    i3 = i5;
-                    break;
-                }
-                i4++;
-            }
-            int i6 = i3 / 4;
-            this.a = Arrays.copyOf(this.a, i6);
-            this.b = Arrays.copyOf(this.b, i6);
+        a7i.e("maxStars must be a positive integer", z);
+        if (f >= 0.0f && f <= i) {
+            z2 = true;
         }
-        this.a[i2] = i;
-        this.b[i2] = obj;
-        this.c = i2 + 1;
+        a7i.e("starRating is out of range [0, maxStars]", z2);
+        this.b = i;
+        this.c = f;
     }
 
-    public final hya clone() {
-        Object clone = super.clone();
-        clone.getClass();
-        hya hyaVar = (hya) clone;
-        hyaVar.a = (int[]) this.a.clone();
-        hyaVar.b = (Object[]) this.b.clone();
-        return hyaVar;
+    @Override
+    public final boolean b() {
+        if (this.c != -1.0f) {
+            return true;
+        }
+        return false;
     }
 
-    public final void c(int i, Object obj) {
-        int b = vy5.b(this.c, i, this.a);
-        if (b >= 0) {
-            this.b[b] = obj;
-            return;
-        }
-        int i2 = ~b;
-        int i3 = this.c;
-        if (i2 < i3) {
-            Object[] objArr = this.b;
-            if (objArr[i2] == kjg.a) {
-                this.a[i2] = i;
-                objArr[i2] = obj;
-                return;
-            }
-        }
-        if (i3 >= this.a.length) {
-            int i4 = (i3 + 1) << 2;
-            int i5 = 4;
-            while (true) {
-                if (i5 >= 32) {
-                    break;
-                }
-                int i6 = (1 << i5) - 12;
-                if (i4 <= i6) {
-                    i4 = i6;
-                    break;
-                }
-                i5++;
-            }
-            int i7 = i4 / 4;
-            this.a = Arrays.copyOf(this.a, i7);
-            this.b = Arrays.copyOf(this.b, i7);
-        }
-        int i8 = this.c;
-        if (i8 - i2 != 0) {
-            int[] iArr = this.a;
-            int i9 = i2 + 1;
-            eu.b(i9, i2, i8, iArr, iArr);
-            Object[] objArr2 = this.b;
-            eu.c(i9, i2, this.c, objArr2, objArr2);
-        }
-        this.a[i2] = i;
-        this.b[i2] = obj;
-        this.c++;
+    @Override
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(s79.a, 2);
+        bundle.putInt(d, this.b);
+        bundle.putFloat(e, this.c);
+        return bundle;
     }
 
-    public final String toString() {
-        int i = this.c;
-        if (i <= 0) {
-            return "{}";
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof hya)) {
+            return false;
         }
-        StringBuilder sb = new StringBuilder(i * 28);
-        sb.append('{');
-        int i2 = this.c;
-        for (int i3 = 0; i3 < i2; i3++) {
-            if (i3 > 0) {
-                sb.append(", ");
-            }
-            sb.append(this.a[i3]);
-            sb.append('=');
-            Object obj = this.b[i3];
-            if (obj != this) {
-                sb.append(obj);
-            } else {
-                sb.append("(this Map)");
-            }
+        hya hyaVar = (hya) obj;
+        if (this.b != hyaVar.b || this.c != hyaVar.c) {
+            return false;
         }
-        sb.append('}');
-        return sb.toString();
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.b), Float.valueOf(this.c));
+    }
+
+    public hya(int i) {
+        a7i.e("maxStars must be a positive integer", i > 0);
+        this.b = i;
+        this.c = -1.0f;
     }
 }

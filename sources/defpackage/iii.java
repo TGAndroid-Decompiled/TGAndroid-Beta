@@ -1,36 +1,20 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class iii {
-    public final Boolean a;
-    public final Boolean b;
-    public final Boolean c;
-    public final Boolean d;
-    public final Boolean e;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class iii extends e4 {
+    public static final Parcelable.Creator<iii> CREATOR = new kdi((byte) 13);
+    public final PendingIntent a;
 
-    public iii(vn2 vn2Var) {
-        this.a = (Boolean) vn2Var.b;
-        this.b = (Boolean) vn2Var.c;
-        this.c = (Boolean) vn2Var.d;
-        this.d = (Boolean) vn2Var.e;
-        this.e = (Boolean) vn2Var.f;
+    public iii(PendingIntent pendingIntent) {
+        this.a = pendingIntent;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof iii)) {
-            return false;
-        }
-        iii iiiVar = (iii) obj;
-        if (kxh.a(this.a, iiiVar.a) && kxh.a(this.b, iiiVar.b) && kxh.a(this.c, iiiVar.c) && kxh.a(this.d, iiiVar.d) && kxh.a(this.e, iiiVar.e)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e});
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.k(parcel, 1, this.a, i);
+        o8i.s(parcel, r);
     }
 }

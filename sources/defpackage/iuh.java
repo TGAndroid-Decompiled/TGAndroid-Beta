@@ -1,19 +1,47 @@
 package defpackage;
+public final class iuh extends bwh {
+    public final int e;
+    public final int f;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class iuh {
-    public static Parcelable a(Parcelable parcelable, Parcelable.Creator creator) {
-        if (parcelable == null) {
-            return null;
+    public iuh(byte[] bArr, int i, int i2) {
+        super(bArr);
+        bwh.l(i, i + i2, bArr.length);
+        this.e = i;
+        this.f = i2;
+    }
+
+    @Override
+    public final byte c(int i) {
+        int i2 = this.f;
+        if (((i2 - (i + 1)) | i) < 0) {
+            if (i < 0) {
+                StringBuilder sb = new StringBuilder(22);
+                sb.append("Index < 0: ");
+                sb.append(i);
+                throw new ArrayIndexOutOfBoundsException(sb.toString());
+            }
+            StringBuilder sb2 = new StringBuilder(40);
+            sb2.append("Index > length: ");
+            sb2.append(i);
+            sb2.append(", ");
+            sb2.append(i2);
+            throw new ArrayIndexOutOfBoundsException(sb2.toString());
         }
-        Parcel obtain = Parcel.obtain();
-        try {
-            parcelable.writeToParcel(obtain, 0);
-            obtain.setDataPosition(0);
-            return (Parcelable) creator.createFromParcel(obtain);
-        } finally {
-            obtain.recycle();
-        }
+        return this.b[this.e + i];
+    }
+
+    @Override
+    public final int g() {
+        return this.f;
+    }
+
+    @Override
+    public final byte k(int i) {
+        return this.b[this.e + i];
+    }
+
+    @Override
+    public final int m() {
+        return this.e;
     }
 }

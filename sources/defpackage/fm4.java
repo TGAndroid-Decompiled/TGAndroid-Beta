@@ -1,62 +1,68 @@
 package defpackage;
+public final class fm4 {
+    public boolean c;
+    public int e;
+    public long h;
+    public final dm4 i;
+    public em4 a = new em4();
+    public em4 b = new em4();
+    public long d = -9223372036854775807L;
+    public float f = -1.0f;
+    public float g = -1.0f;
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class fm4 extends FrameLayout implements rle {
-    public TextView a;
-    public TextView b;
-    public d69 c;
-    public boolean d;
-    public i0c e;
-
-    public i0c getSuggestedFilter() {
-        return this.e;
+    public fm4(dm4 dm4Var) {
+        this.i = dm4Var;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.d) {
-            canvas.drawLine(0.0f, getHeight() - 1, getWidth() - getPaddingRight(), getHeight() - 1, yle.h0);
+    public final long a() {
+        if (this.a.a()) {
+            em4 em4Var = this.a;
+            long j = em4Var.e;
+            if (j == 0) {
+                return 0L;
+            }
+            return em4Var.f / j;
         }
+        return -9223372036854775807L;
     }
 
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setEnabled(true);
-        accessibilityNodeInfo.setText(this.c.getText());
-        accessibilityNodeInfo.setClassName("android.widget.Button");
+    public final void b(long r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fm4.b(long):void");
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), nm.M(64.0f));
-        measureChildWithMargins(this.c, i, 0, i2, 0);
-        TextView textView = this.a;
-        d69 d69Var = this.c;
-        measureChildWithMargins(textView, i, d69Var.getMeasuredWidth(), i2, 0);
-        measureChildWithMargins(this.b, i, d69Var.getMeasuredWidth(), i2, 0);
-    }
-
-    public void setAddOnClickListener(View.OnClickListener onClickListener) {
-        this.c.setOnClickListener(onClickListener);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.c.setProgressColor(yle.v0(null, yle.wi, false));
-            invalidate();
-        } catch (Exception e) {
-            ug4.g(e, true);
+    public final void c() {
+        float f;
+        float f2;
+        boolean a = this.a.a();
+        if (a) {
+            em4 em4Var = this.a;
+            long j = em4Var.e;
+            long j2 = 0;
+            if (j != 0) {
+                j2 = em4Var.f / j;
+            }
+            f = (float) (1.0E9d / j2);
+        } else {
+            f = this.f;
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+        float f3 = this.g;
+        if (f != f3) {
+            if (f != -1.0f) {
+                if (f3 != -1.0f) {
+                    if (a && this.a.f >= 5000000000L) {
+                        f2 = 0.1f;
+                    } else {
+                        f2 = 1.0f;
+                    }
+                    if (Math.abs(f - f3) < f2) {
+                        return;
+                    }
+                }
+            } else if (this.e < 30) {
+                return;
+            }
+            this.g = f;
+            this.i.h(f);
+        }
     }
 }

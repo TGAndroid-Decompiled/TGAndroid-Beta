@@ -1,17 +1,20 @@
 package defpackage;
-public final class k0i implements s08 {
-    public static final k0i a = new Object();
 
-    static {
-        zkg.l(zkg.h(gog.class, new bmg(1)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class k0i extends e4 {
+    public static final Parcelable.Creator<k0i> CREATOR = new avh((byte) 19);
+    public final boolean a;
+
+    public k0i(boolean z) {
+        this.a = z;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.q(parcel, 2, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        o8i.s(parcel, r);
     }
 }

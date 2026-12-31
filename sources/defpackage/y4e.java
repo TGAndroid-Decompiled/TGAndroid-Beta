@@ -1,44 +1,36 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class y4e extends TLMethod {
-    public byte[] option;
-    public byte[] random_id;
+    public boolean delete_history;
+    public boolean delete_message;
+    private int flags;
+    public int msg_id;
+    public boolean report_spam;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -2073059774) {
-            if (i != -1384544183) {
-                if (i != 1044107055) {
-                    tLObject = null;
-                } else {
-                    tLObject = new TLObject();
-                }
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.options = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (j9d) TLObject.TLdeserialize("channels.SponsoredMessageReportResult", tLObject, inputSerializedData, i, z);
+        return g8d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.reportSponsoredMessage";
+        return "contacts.blockFromReplies";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(315355332);
-        outputSerializedData.writeByteArray(this.random_id);
-        outputSerializedData.writeByteArray(this.option);
+        outputSerializedData.writeInt32(698914348);
+        int flag = TLObject.setFlag(this.flags, 1, this.delete_message);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.delete_history);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.report_spam);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        outputSerializedData.writeInt32(this.msg_id);
     }
 }

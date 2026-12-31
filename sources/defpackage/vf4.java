@@ -1,63 +1,37 @@
 package defpackage;
 
-import org.telegram.messenger.a;
-public final class vf4 implements Runnable {
-    public final byte a;
-    public final ag4 b;
-    public final boolean c;
+import java.io.File;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class vf4 implements ak2 {
+    public final File a;
+    public final lca b;
+    public final ev5 c;
+    public final rf4 d;
+    public final AtomicBoolean e;
+    public final on7 f;
 
-    public vf4(ag4 ag4Var, boolean z, byte b) {
-        this.a = b;
-        this.b = ag4Var;
-        this.c = z;
+    public vf4(File file, lca lcaVar, ev5 ev5Var, rf4 rf4Var) {
+        lcaVar.getClass();
+        ev5Var.getClass();
+        this.a = file;
+        this.b = lcaVar;
+        this.c = ev5Var;
+        this.d = rf4Var;
+        this.e = new AtomicBoolean(false);
+        this.f = new on7();
+    }
+
+    public final java.lang.Object a(defpackage.j83 r8, defpackage.ix2 r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vf4.a(j83, ix2):java.lang.Object");
+    }
+
+    public final java.lang.Object b(defpackage.z83 r10, defpackage.ix2 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vf4.b(z83, ix2):java.lang.Object");
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        ag4 ag4Var = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    ag4Var.k(0, z, false);
-                    return;
-                } catch (Exception unused) {
-                    ag4Var.j(0, false);
-                    return;
-                }
-            case 1:
-                String str = ag4Var.M0;
-                if (z21.a) {
-                    ug4.b("finished downloading file to " + ag4Var.I0 + " time = " + (System.currentTimeMillis() - ag4Var.a1) + " dc = " + ag4Var.S + " size = " + nm.j0(ag4Var.a0, false, false));
-                }
-                if (z) {
-                    int i = ag4Var.Y0;
-                    if (i == 50331648) {
-                        ubb.c(ag4Var.Q).g(a.f(), 3, 1);
-                    } else if (i == 33554432) {
-                        ubb.c(ag4Var.Q).g(a.f(), 2, 1);
-                    } else if (i == 16777216) {
-                        ubb.c(ag4Var.Q).g(a.f(), 4, 1);
-                    } else if (i == 67108864) {
-                        if (str != null && (str.toLowerCase().endsWith("mp3") || str.toLowerCase().endsWith("m4a"))) {
-                            ubb.c(ag4Var.Q).g(a.f(), 7, 1);
-                        } else {
-                            ubb.c(ag4Var.Q).g(a.f(), 5, 1);
-                        }
-                    }
-                }
-                ag4Var.f0.c(ag4Var, ag4Var.I0);
-                return;
-            default:
-                ag4Var.P = 0L;
-                ag4Var.e(null, true, true);
-                ag4Var.y = z;
-                if (ag4Var.i0 != 0 && !ag4Var.e && !ag4Var.j && !ag4Var.q0) {
-                    ag4Var.t();
-                }
-                ag4Var.s(-1);
-                return;
-        }
+    public final void close() {
+        this.e.set(true);
+        this.d.invoke();
     }
 }

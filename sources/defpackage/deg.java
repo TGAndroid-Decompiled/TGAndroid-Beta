@@ -1,40 +1,21 @@
 package defpackage;
 
-import android.util.Base64;
-import android.util.Log;
-import java.io.IOException;
-public final class deg extends jcg {
-    public final Object i;
-    public String j;
-    public bhh k;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class deg extends e4 {
+    public static final Parcelable.Creator<deg> CREATOR = new a17((byte) 25);
+    public final String a;
 
-    public deg(sbg sbgVar, String str, bhh bhhVar) {
-        super(sbgVar, str, bhhVar);
-        this.i = new Object();
+    public deg(String str) {
+        str.getClass();
+        this.a = str;
     }
 
     @Override
-    public final Object d(String str) {
-        bhh bhhVar;
-        try {
-            synchronized (this.i) {
-                if (!str.equals(this.j)) {
-                    bhh g = bhh.g(Base64.decode(str, 3));
-                    this.j = str;
-                    this.k = g;
-                }
-                bhhVar = this.k;
-            }
-            return bhhVar;
-        } catch (IOException | IllegalArgumentException unused) {
-            String str2 = this.b;
-            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + str2.length() + 27);
-            sb.append("Invalid byte[] value for ");
-            sb.append(str2);
-            sb.append(": ");
-            sb.append(str);
-            Log.e("PhenotypeFlag", sb.toString());
-            return null;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = o8i.r(parcel, 20293);
+        o8i.l(parcel, 1, this.a);
+        o8i.s(parcel, r);
     }
 }

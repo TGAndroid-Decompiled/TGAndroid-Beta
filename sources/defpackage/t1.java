@@ -18,23 +18,23 @@ public class t1 extends LinearLayout {
                 return;
             default:
                 setOrientation(1);
-                setPadding(nm.M(16.0f), nm.M(16.0f), nm.M(16.0f), nm.M(16.0f));
-                TextView k = y69.k(context, 1, 14.0f);
-                int i = yle.A6;
-                ane.X(k, i, null);
-                k.setTypeface(nm.o());
-                k.setText(fj6.M0(2131754940, null));
+                setPadding(pm.M(16.0f), pm.M(16.0f), pm.M(16.0f), pm.M(16.0f));
+                TextView k = dd8.k(context, 1, 14.0f);
+                int i = ave.A6;
+                bwe.X(k, i, null);
+                k.setTypeface(pm.o());
+                k.setText(rf6.M0(2131754940, null));
                 addView(k);
                 TextView textView = new TextView(context);
                 textView.setTextSize(1, 14.0f);
-                ane.X(textView, i, null);
-                textView.setText(nm.X2(fj6.M0(2131754942, null)));
-                addView(textView, euh.q(-1, -2, 0.0f, 0, 0, 0, 0, 0));
+                bwe.X(textView, i, null);
+                textView.setText(pm.X2(rf6.M0(2131754942, null)));
+                addView(textView, g2i.q(-1, -2, 0.0f, 0, 0, 0, 0, 0));
                 TextView textView2 = new TextView(context);
                 textView2.setTextSize(1, 14.0f);
-                ane.X(textView2, i, null);
-                textView2.setText(nm.X2(fj6.M0(2131754941, null)));
-                addView(textView2, euh.q(-1, -2, 0.0f, 0, 0, 24, 0, 0));
+                bwe.X(textView2, i, null);
+                textView2.setText(pm.X2(rf6.M0(2131754941, null)));
+                addView(textView2, g2i.q(-1, -2, 0.0f, 0, 0, 24, 0, 0));
                 return;
         }
     }
@@ -54,8 +54,8 @@ public class t1 extends LinearLayout {
         switch (this.a) {
             case 12:
                 super.onLayout(z, i, i2, i3, i4);
-                if (getParent() instanceof m8a) {
-                    ((m8a) getParent()).invalidate();
+                if (getParent() instanceof l2a) {
+                    ((l2a) getParent()).invalidate();
                     return;
                 }
                 return;
@@ -93,13 +93,13 @@ public class t1 extends LinearLayout {
                 super.onMeasure(i, 0);
                 return;
             case 10:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(nm.M(220.0f), View.MeasureSpec.getSize(i)), View.MeasureSpec.getMode(i)), i2);
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(pm.M(220.0f), View.MeasureSpec.getSize(i)), View.MeasureSpec.getMode(i)), i2);
                 return;
             case 13:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(nm.M(400.0f), View.MeasureSpec.getSize(i)), 1073741824), i2);
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(pm.M(400.0f), View.MeasureSpec.getSize(i)), 1073741824), i2);
                 return;
             case 14:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), nm.M(600.0f)), 1073741824), View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), nm.M(800.0f)), 1073741824));
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), pm.M(600.0f)), 1073741824), View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), pm.M(800.0f)), 1073741824));
                 return;
             case 15:
                 super.onMeasure(i, i2);

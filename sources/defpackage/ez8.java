@@ -1,160 +1,34 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import android.content.Context;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ProfileActivity;
-public final class ez8 implements cp4, re, t18, cz8, sg9, lc4, g5b, fj5, tm7, n49 {
-    public final byte a;
-    public final ProfileActivity b;
+public final class ez8 extends sy0 {
+    public long k1;
 
-    public ez8(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
-    }
-
-    @Override
-    public final void G(int i, float f, float f2, mc4 mc4Var) {
-        RectF rectF = ProfileActivity.o7;
-        this.b.g4();
-    }
-
-    @Override
-    public final boolean f(int i, View view) {
-        RectF rectF = ProfileActivity.o7;
-        ProfileActivity profileActivity = this.b;
-        j29 j29Var = profileActivity.e;
-        if (j29Var.x || j29Var.w.isEmpty()) {
-            return false;
-        }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, profileActivity.D0, profileActivity.getParentActivity());
-        String M0 = fj6.M0(2131751979, null);
-        ze zeVar = alertDialog$Builder.a;
-        zeVar.V = M0;
-        zeVar.X = fj6.M0(2131751984, null);
-        alertDialog$Builder.j(fj6.M0(2131752022, null), new ez8(profileActivity, (byte) 1));
-        alertDialog$Builder.g(fj6.M0(2131752532, null), null);
-        profileActivity.showDialog(zeVar);
-        TextView textView = (TextView) zeVar.d(-1);
-        if (textView != null) {
-            ane.X(textView, yle.k7, null);
-        }
-        return true;
-    }
-
-    @Override
-    public final void h(int i, ArrayList arrayList) {
-        tyb tybVar;
-        RectF rectF = ProfileActivity.o7;
-        HashSet hashSet = new HashSet();
-        ArrayList arrayList2 = new ArrayList();
-        ProfileActivity profileActivity = this.b;
-        dxb dxbVar = profileActivity.y2;
-        if (dxbVar != null && (tybVar = dxbVar.participants) != null && tybVar.participants != null) {
-            for (int i2 = 0; i2 < profileActivity.y2.participants.participants.size(); i2++) {
-                hashSet.add(Long.valueOf(profileActivity.y2.participants.participants.get(i2).user_id));
-            }
-        }
-        profileActivity.getMessagesController().l(profileActivity.I2, profileActivity, arrayList, i, new px(arrayList2, (byte) 13), new px(profileActivity, (byte) 14), new s28(profileActivity, arrayList2, hashSet, (byte) 25));
-    }
-
-    @Override
-    public final void n(boolean z) {
-        RectF rectF = ProfileActivity.o7;
-        ProfileActivity profileActivity = this.b;
-        profileActivity.M1 = (byte) 0;
-        ex7 notificationCenter = profileActivity.getNotificationCenter();
-        int i = ex7.s;
-        notificationCenter.n(profileActivity, i);
-        profileActivity.getNotificationCenter().k(i, new Object[0]);
-        profileActivity.finishFragment();
-        profileActivity.getNotificationCenter().k(ex7.L2, Long.valueOf(-profileActivity.I2.id), null, profileActivity.I2, Boolean.valueOf(z));
-    }
-
-    @Override
-    public final boolean run() {
-        RectF rectF = ProfileActivity.o7;
-        ProfileActivity profileActivity = this.b;
-        if (profileActivity.H2 == null && !profileActivity.K2()) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void u(ze zeVar, int i) {
-        byte b = this.a;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 1:
-                RectF rectF = ProfileActivity.o7;
-                j29 j29Var = profileActivity.e;
-                j29Var.w.clear();
-                mk7.g1().edit().remove("settingsSearchRecent2").commit();
-                j29Var.f();
-                return;
-            case 2:
-                RectF rectF2 = ProfileActivity.o7;
-                profileActivity.getClass();
-                apa.k = null;
-                apa.l = null;
-                apa.z();
-                profileActivity.getConnectionsManager().switchBackend(true);
-                return;
-            case 6:
-                RectF rectF3 = ProfileActivity.o7;
-                e09 e09Var = profileActivity.R;
-                if (e09Var != null) {
-                    e09Var.J();
-                    return;
-                }
-                return;
-            default:
-                RectF rectF4 = ProfileActivity.o7;
-                profileActivity.getMessagesController().u(profileActivity.h1);
-                if (v41.a(profileActivity)) {
-                    v41.d(profileActivity, true).j();
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final b4g w1(View view, b4g b4gVar) {
-        RectF rectF = ProfileActivity.o7;
-        int i = b4gVar.a.f(519).d;
-        ProfileActivity profileActivity = this.b;
-        profileActivity.e7 = i;
-        FrameLayout frameLayout = profileActivity.H5;
-        if (frameLayout != null) {
-            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) frameLayout.getLayoutParams();
-            int i2 = profileActivity.e7 + profileActivity.d7;
-            if (marginLayoutParams != null && marginLayoutParams.bottomMargin != i2) {
-                marginLayoutParams.bottomMargin = i2;
-                profileActivity.H5.setLayoutParams(marginLayoutParams);
-            }
-        }
-        if (profileActivity.R != null) {
-            profileActivity.M1();
-            eqa eqaVar = profileActivity.R.O;
-            if (eqaVar != null) {
-                eqaVar.setButtonOffset(profileActivity.e7 + profileActivity.d7);
-            }
-        }
-        return b4g.b;
-    }
-
-    @Override
-    public final void e(k2d k2dVar) {
-    }
-
-    @Override
-    public final void V(float f, int i) {
+    public ez8(Context context, long j, etc etcVar, wue wueVar, qjf qjfVar) {
+        super(1, wueVar, context, false);
+        this.k1 = 0L;
+        D();
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        TextView b = nci.b(context, 20.0f, ave.A6, true, wueVar);
+        b.setText(rf6.M0(2131749747, null));
+        linearLayout.addView(b, g2i.k(22.0f, 12.0f, 22.0f, 0.0f, -1, -2));
+        TextView b2 = nci.b(context, 14.0f, ave.s6, false, wueVar);
+        b2.setText(rf6.M0(2131749748, null));
+        linearLayout.addView(b2, g2i.k(22.0f, 4.33f, 22.0f, 10.0f, -1, -2));
+        k61 k61Var = new k61(wueVar, context, true);
+        c0b D = l0b.v(this.a, false).D(j, true);
+        l44 l44Var = new l44(context, this.a, 0, false, new cd7(this, D, (byte) 11), new ga8(this, k61Var, (byte) 20), null, wueVar, (byte) 1);
+        l44Var.setSpanCount(3);
+        l44Var.setOverScrollMode(2);
+        l44Var.setScrollEnabled(false);
+        linearLayout.addView(l44Var, g2i.k(11.0f, 0.0f, 11.0f, 0.0f, -1, -2));
+        k61Var.i(rf6.M0(2131749749, null), false, true);
+        linearLayout.addView(k61Var, g2i.k(22.0f, 9.0f, 22.0f, 9.0f, -1, 48));
+        k61Var.setEnabled(false);
+        k61Var.setOnClickListener(new vh(this, D, etcVar, qjfVar, (byte) 16));
+        this.Q = linearLayout;
     }
 }

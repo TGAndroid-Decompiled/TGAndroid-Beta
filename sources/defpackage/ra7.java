@@ -1,10 +1,16 @@
 package defpackage;
-public final class ra7 {
-    public final h77 a;
-    public final m17 b;
 
-    public ra7(h77 h77Var, m17 m17Var) {
-        this.a = h77Var;
-        this.b = m17Var;
+import java.util.function.IntFunction;
+public final class ra7 implements IntFunction {
+    public final byte a;
+
+    @Override
+    public final Object apply(int i) {
+        switch (this.a) {
+            case 0:
+                return new int[i];
+            default:
+                return String.valueOf(i);
+        }
     }
 }

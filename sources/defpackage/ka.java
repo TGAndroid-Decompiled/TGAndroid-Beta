@@ -1,72 +1,76 @@
 package defpackage;
+public final class ka {
+    public byte a;
+    public int b;
+    public Object c;
+    public int d;
 
-import j$.util.Objects;
-import java.util.ArrayList;
-public final class ka extends klh {
-    public final byte a = 0;
-    public ArrayList b;
-    public ArrayList c;
-
-    public ka(ArrayList arrayList, ArrayList arrayList2) {
-        this.b = arrayList;
-        this.c = arrayList2;
-    }
-
-    @Override
-    public final boolean a(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                la laVar = (la) this.b.get(i);
-                la laVar2 = (la) this.c.get(i2);
-                if (laVar.a != laVar2.a) {
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && ka.class == obj.getClass()) {
+                ka kaVar = (ka) obj;
+                byte b = this.a;
+                if (b == kaVar.a) {
+                    if (b != 8 || Math.abs(this.d - this.b) != 1 || this.d != kaVar.b || this.b != kaVar.d) {
+                        if (this.d == kaVar.d && this.b == kaVar.b) {
+                            Object obj2 = this.c;
+                            Object obj3 = kaVar.c;
+                            if (obj2 != null) {
+                                if (!obj2.equals(obj3)) {
+                                    return false;
+                                }
+                            } else if (obj3 != null) {
+                                return false;
+                            }
+                        } else {
+                            return false;
+                        }
+                    }
+                } else {
                     return false;
                 }
-                return laVar.a(laVar2);
-            default:
-                return true;
+            } else {
+                return false;
+            }
         }
+        return true;
     }
 
-    @Override
-    public final boolean b(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                la laVar = (la) this.b.get(i);
-                la laVar2 = (la) this.c.get(i2);
-                if (laVar.a != laVar2.a) {
-                    return false;
+    public final int hashCode() {
+        return (((this.a * 31) + this.b) * 31) + this.d;
+    }
+
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder();
+        sb.append(Integer.toHexString(System.identityHashCode(this)));
+        sb.append("[");
+        byte b = this.a;
+        if (b != 1) {
+            if (b != 2) {
+                if (b != 4) {
+                    if (b != 8) {
+                        str = "??";
+                    } else {
+                        str = "mv";
+                    }
+                } else {
+                    str = "up";
                 }
-                return laVar.equals(laVar2);
-            default:
-                oye oyeVar = (oye) this.b.get(i);
-                oye oyeVar2 = (oye) this.c.get(i2);
-                if (oyeVar.a != oyeVar2.a || !Objects.equals(oyeVar.b, oyeVar2.b)) {
-                    return false;
-                }
-                return true;
+            } else {
+                str = "rm";
+            }
+        } else {
+            str = "add";
         }
-    }
-
-    @Override
-    public final int c() {
-        switch (this.a) {
-            case 0:
-                return this.c.size();
-            default:
-                return this.c.size();
-        }
-    }
-
-    @Override
-    public final int d() {
-        switch (this.a) {
-            case 0:
-                return this.b.size();
-            default:
-                return this.b.size();
-        }
-    }
-
-    public ka() {
+        sb.append(str);
+        sb.append(",s:");
+        sb.append(this.b);
+        sb.append("c:");
+        sb.append(this.d);
+        sb.append(",p:");
+        sb.append(this.c);
+        sb.append("]");
+        return sb.toString();
     }
 }

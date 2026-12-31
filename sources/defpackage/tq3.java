@@ -1,187 +1,91 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.icu.util.ULocale;
-import android.os.Build;
-import android.os.LocaleList;
-import android.provider.Settings;
-import android.text.TextUtils;
-import android.view.inputmethod.InputMethodInfo;
-import android.view.inputmethod.InputMethodManager;
-import android.view.inputmethod.InputMethodSubtype;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Process;
+import android.os.SystemClock;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.Locale;
-public abstract class tq3 {
-    public static final HashMap a = new HashMap();
+import java.util.concurrent.CountDownLatch;
+public final class tq3 extends Thread {
+    public volatile Handler a;
+    public final Object b = new Object();
+    public ArrayList c = new ArrayList();
+    public final CountDownLatch d = new CountDownLatch(1);
+    public final int e = -1000;
 
-    public static void a(LinkedHashMap linkedHashMap, Locale locale) {
-        if (locale != null) {
-            String language = locale.getLanguage();
-            if (!TextUtils.isEmpty(language) && !"und".equals(language) && !linkedHashMap.containsKey(language)) {
-                String country = locale.getCountry();
-                if (TextUtils.isEmpty(country) && Build.VERSION.SDK_INT >= 24) {
-                    country = ULocale.addLikelySubtags(a3.a(language)).getCountry();
-                }
-                if (country == null) {
-                    country = "";
-                }
-                linkedHashMap.put(language, new Locale(language, country).toLanguageTag());
-            }
-        }
+    public tq3(String str) {
+        setName(str);
+        start();
     }
 
-    public static void b(LinkedHashMap linkedHashMap) {
-        try {
-            cj6 cj6Var = fj6.D0().B;
-            if (cj6Var != null && !TextUtils.isEmpty(cj6Var.c)) {
-                a(linkedHashMap, Locale.forLanguageTag(cj6Var.c.replace('_', '-')));
-            }
-            a(linkedHashMap, fj6.D0().y);
-        } catch (Exception e) {
-            ug4.g(e, true);
+    public final void a(Runnable runnable) {
+        Handler handler = this.a;
+        if (handler != null) {
+            handler.removeCallbacks(runnable);
+            return;
         }
-    }
-
-    public static void c(LinkedHashMap linkedHashMap, Context context) {
-        try {
-            InputMethodManager inputMethodManager = (InputMethodManager) context.getSystemService("input_method");
-            if (inputMethodManager != null) {
-                a(linkedHashMap, j(inputMethodManager.getCurrentInputMethodSubtype()));
-                String string = Settings.Secure.getString(context.getContentResolver(), "default_input_method");
-                for (InputMethodInfo inputMethodInfo : inputMethodManager.getEnabledInputMethodList()) {
-                    if (TextUtils.equals(inputMethodInfo.getId(), string)) {
-                        for (InputMethodSubtype inputMethodSubtype : inputMethodManager.getEnabledInputMethodSubtypeList(inputMethodInfo, true)) {
-                            a(linkedHashMap, j(inputMethodSubtype));
-                        }
+        synchronized (this.b) {
+            ArrayList arrayList = this.c;
+            if (arrayList != null) {
+                for (int size = arrayList.size() - 1; size >= 0; size--) {
+                    if (((sq3) this.c.get(size)).b == runnable) {
+                        this.c.remove(size);
                     }
                 }
+                return;
             }
-        } catch (Exception e) {
-            ug4.g(e, true);
+            this.a.removeCallbacks(runnable);
         }
     }
 
-    public static void d(LinkedHashMap linkedHashMap, int i) {
-        k2d f;
-        nb1 e;
-        ArrayList arrayList;
-        try {
-            if (t9f.q(i) && (f = t9f.h(i).f()) != null && !TextUtils.isEmpty(f.phone) && (e = kh8.g().e(f.phone)) != null && (arrayList = e.a) != null) {
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList.get(i2);
-                    i2++;
-                    String str = (String) obj;
-                    if (!TextUtils.isEmpty(str)) {
-                        if (Build.VERSION.SDK_INT >= 24) {
-                            ULocale addLikelySubtags = ULocale.addLikelySubtags(new ULocale("und-" + str));
-                            if (!TextUtils.isEmpty(addLikelySubtags.getLanguage()) && !"und".equals(addLikelySubtags.getLanguage())) {
-                                a(linkedHashMap, new Locale(addLikelySubtags.getLanguage(), str));
-                            }
-                        } else {
-                            Locale[] availableLocales = Locale.getAvailableLocales();
-                            int length = availableLocales.length;
-                            int i3 = 0;
-                            while (true) {
-                                if (i3 < length) {
-                                    Locale locale = availableLocales[i3];
-                                    if (str.equalsIgnoreCase(locale.getCountry())) {
-                                        a(linkedHashMap, locale);
-                                        break;
-                                    }
-                                    i3++;
-                                }
-                            }
-                        }
-                    }
+    public final void b(Runnable runnable) {
+        SystemClock.elapsedRealtime();
+        c(runnable, 0L);
+    }
+
+    public final boolean c(Runnable runnable, long j) {
+        Handler handler = this.a;
+        if (handler != null) {
+            if (j <= 0) {
+                return handler.post(runnable);
+            }
+            return handler.postDelayed(runnable, j);
+        }
+        long max = Math.max(0L, j) + SystemClock.uptimeMillis();
+        synchronized (this.b) {
+            ArrayList arrayList = this.c;
+            if (arrayList != null) {
+                arrayList.add(new sq3(0, max, runnable));
+                return true;
+            }
+            return this.a.postAtTime(runnable, max);
+        }
+    }
+
+    @Override
+    public final void run() {
+        Looper.prepare();
+        Handler handler = new Handler(Looper.myLooper(), new Object());
+        synchronized (this.b) {
+            for (int i = 0; i < this.c.size(); i++) {
+                sq3 sq3Var = (sq3) this.c.get(i);
+                boolean z = sq3Var.a;
+                if (!z) {
+                    handler.postAtTime(sq3Var.b, sq3Var.c);
+                } else if (z) {
+                    handler.postAtFrontOfQueue(sq3Var.b);
+                } else {
+                    handler.sendMessageAtTime(null, sq3Var.c);
                 }
             }
-        } catch (Exception e2) {
-            ug4.g(e2, true);
+            this.c = null;
+            this.a = handler;
         }
-    }
-
-    public static void e(LinkedHashMap linkedHashMap) {
-        try {
-            if (Build.VERSION.SDK_INT >= 24) {
-                LocaleList locales = Resources.getSystem().getConfiguration().getLocales();
-                for (int i = 0; i < locales.size(); i++) {
-                    a(linkedHashMap, locales.get(i));
-                }
-            }
-            a(linkedHashMap, Locale.getDefault());
-        } catch (Exception e) {
-            ug4.g(e, true);
+        this.d.countDown();
+        int i2 = this.e;
+        if (i2 != -1000) {
+            Process.setThreadPriority(i2);
         }
-    }
-
-    public static ArrayList f(Context context, int i, long j) {
-        ArrayList arrayList = (ArrayList) a.get(Long.valueOf(j));
-        if (arrayList != null && !arrayList.isEmpty()) {
-            return new ArrayList(arrayList);
-        }
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        c(linkedHashMap, context);
-        if (linkedHashMap.isEmpty()) {
-            e(linkedHashMap);
-            b(linkedHashMap);
-            d(linkedHashMap, i);
-        }
-        return new ArrayList(linkedHashMap.values());
-    }
-
-    public static ArrayList g(long j) {
-        ArrayList arrayList = (ArrayList) a.get(Long.valueOf(j));
-        if (arrayList != null) {
-            return new ArrayList(arrayList);
-        }
-        return new ArrayList();
-    }
-
-    public static ArrayList h(Context context) {
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        c(linkedHashMap, context);
-        if (linkedHashMap.isEmpty()) {
-            int i = t9f.w0;
-            e(linkedHashMap);
-            b(linkedHashMap);
-            d(linkedHashMap, i);
-        }
-        return new ArrayList(linkedHashMap.values());
-    }
-
-    public static boolean i(String str, String str2) {
-        if (str != null && str2 != null) {
-            return Locale.forLanguageTag(str.replace('_', '-')).getLanguage().equals(Locale.forLanguageTag(str2.replace('_', '-')).getLanguage());
-        }
-        return false;
-    }
-
-    public static Locale j(InputMethodSubtype inputMethodSubtype) {
-        String str;
-        if (inputMethodSubtype == null || !"keyboard".equals(inputMethodSubtype.getMode())) {
-            return null;
-        }
-        if (Build.VERSION.SDK_INT >= 24) {
-            str = inputMethodSubtype.getLanguageTag();
-        } else {
-            str = null;
-        }
-        if (TextUtils.isEmpty(str)) {
-            String locale = inputMethodSubtype.getLocale();
-            if (locale == null) {
-                str = null;
-            } else {
-                str = locale.replace('_', '-');
-            }
-        }
-        if (TextUtils.isEmpty(str)) {
-            return null;
-        }
-        return Locale.forLanguageTag(str);
+        Looper.loop();
     }
 }

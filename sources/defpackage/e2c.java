@@ -2,28 +2,20 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public class e2c extends d2c {
+public final class e2c extends c2c {
     @Override
     public final String getName() {
-        return "encryptedFile";
+        return "inputGroupCallInviteMessage";
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.id = inputSerializedData.readInt64(z);
-        this.access_hash = inputSerializedData.readInt64(z);
-        this.size = inputSerializedData.readInt64(z);
-        this.dc_id = inputSerializedData.readInt32(z);
-        this.key_fingerprint = inputSerializedData.readInt32(z);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.msg_id = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1476358952);
-        outputSerializedData.writeInt64(this.id);
-        outputSerializedData.writeInt64(this.access_hash);
-        outputSerializedData.writeInt64(this.size);
-        outputSerializedData.writeInt32(this.dc_id);
-        outputSerializedData.writeInt32(this.key_fingerprint);
+        outputSerializedData.writeInt32(-1945083841);
+        outputSerializedData.writeInt32(this.msg_id);
     }
 }

@@ -1,41 +1,162 @@
 package defpackage;
-public abstract class olh {
-    public static final void a(mc1 mc1Var, wy2 wy2Var, boolean z) {
-        Object g;
-        r7f r7fVar;
-        Object r = mc1Var.r();
-        Throwable f = mc1Var.f(r);
-        if (f != null) {
-            g = new bo9(f);
-        } else {
-            g = mc1Var.g(r);
-        }
-        if (z) {
-            wy2Var.getClass();
-            os3 os3Var = (os3) wy2Var;
-            xy2 xy2Var = os3Var.e;
-            Object obj = os3Var.h;
-            jz2 context = xy2Var.getContext();
-            Object c = ojg.c(context, obj);
-            if (c != ojg.a) {
-                r7fVar = qhh.c(xy2Var, context, c);
-            } else {
-                r7fVar = null;
-            }
-            try {
-                xy2Var.resumeWith(g);
-                if (r7fVar != null && !r7fVar.S()) {
-                    return;
-                }
-                ojg.a(context, c);
-                return;
-            } catch (Throwable th) {
-                if (r7fVar == null || r7fVar.S()) {
-                    ojg.a(context, c);
-                }
-                throw th;
-            }
-        }
-        wy2Var.resumeWith(g);
+public final class olh implements lw7 {
+    public static final olh a = new Object();
+    public static final hd4 b = new hd4("systemInfo", c50.o(emg.j(yxg.class, new rwg(1))));
+    public static final hd4 c = new hd4("eventName", c50.o(emg.j(yxg.class, new rwg(2))));
+    public static final hd4 d = new hd4("isThickClient", c50.o(emg.j(yxg.class, new rwg(37))));
+    public static final hd4 e = new hd4("clientType", c50.o(emg.j(yxg.class, new rwg(61))));
+    public static final hd4 f = new hd4("modelDownloadLogEvent", c50.o(emg.j(yxg.class, new rwg(3))));
+    public static final hd4 g = new hd4("customModelLoadLogEvent", c50.o(emg.j(yxg.class, new rwg(20))));
+    public static final hd4 h = new hd4("customModelInferenceLogEvent", c50.o(emg.j(yxg.class, new rwg(4))));
+    public static final hd4 i = new hd4("customModelCreateLogEvent", c50.o(emg.j(yxg.class, new rwg(29))));
+    public static final hd4 j = new hd4("onDeviceFaceDetectionLogEvent", c50.o(emg.j(yxg.class, new rwg(5))));
+    public static final hd4 k = new hd4("onDeviceFaceLoadLogEvent", c50.o(emg.j(yxg.class, new rwg(59))));
+    public static final hd4 l = new hd4("onDeviceTextDetectionLogEvent", c50.o(emg.j(yxg.class, new rwg(6))));
+    public static final hd4 m = new hd4("onDeviceTextDetectionLoadLogEvent", c50.o(emg.j(yxg.class, new rwg(79))));
+    public static final hd4 n = new hd4("onDeviceBarcodeDetectionLogEvent", c50.o(emg.j(yxg.class, new rwg(7))));
+    public static final hd4 o = new hd4("onDeviceBarcodeLoadLogEvent", c50.o(emg.j(yxg.class, new rwg(58))));
+    public static final hd4 p = new hd4("onDeviceImageLabelCreateLogEvent", c50.o(emg.j(yxg.class, new rwg(48))));
+    public static final hd4 q = new hd4("onDeviceImageLabelLoadLogEvent", c50.o(emg.j(yxg.class, new rwg(49))));
+    public static final hd4 r = new hd4("onDeviceImageLabelDetectionLogEvent", c50.o(emg.j(yxg.class, new rwg(18))));
+    public static final hd4 s = new hd4("onDeviceObjectCreateLogEvent", c50.o(emg.j(yxg.class, new rwg(26))));
+    public static final hd4 t = new hd4("onDeviceObjectLoadLogEvent", c50.o(emg.j(yxg.class, new rwg(27))));
+    public static final hd4 u = new hd4("onDeviceObjectInferenceLogEvent", c50.o(emg.j(yxg.class, new rwg(28))));
+    public static final hd4 v = new hd4("onDevicePoseDetectionLogEvent", c50.o(emg.j(yxg.class, new rwg(44))));
+    public static final hd4 w = new hd4("onDeviceSegmentationLogEvent", c50.o(emg.j(yxg.class, new rwg(45))));
+    public static final hd4 x = new hd4("onDeviceSmartReplyLogEvent", c50.o(emg.j(yxg.class, new rwg(19))));
+    public static final hd4 y = new hd4("onDeviceLanguageIdentificationLogEvent", c50.o(emg.j(yxg.class, new rwg(21))));
+    public static final hd4 z = new hd4("onDeviceTranslationLogEvent", c50.o(emg.j(yxg.class, new rwg(22))));
+    public static final hd4 A = new hd4("cloudFaceDetectionLogEvent", c50.o(emg.j(yxg.class, new rwg(8))));
+    public static final hd4 B = new hd4("cloudCropHintDetectionLogEvent", c50.o(emg.j(yxg.class, new rwg(9))));
+    public static final hd4 C = new hd4("cloudDocumentTextDetectionLogEvent", c50.o(emg.j(yxg.class, new rwg(10))));
+    public static final hd4 D = new hd4("cloudImagePropertiesDetectionLogEvent", c50.o(emg.j(yxg.class, new rwg(11))));
+    public static final hd4 E = new hd4("cloudImageLabelDetectionLogEvent", c50.o(emg.j(yxg.class, new rwg(12))));
+    public static final hd4 F = new hd4("cloudLandmarkDetectionLogEvent", c50.o(emg.j(yxg.class, new rwg(13))));
+    public static final hd4 G = new hd4("cloudLogoDetectionLogEvent", c50.o(emg.j(yxg.class, new rwg(14))));
+    public static final hd4 H = new hd4("cloudSafeSearchDetectionLogEvent", c50.o(emg.j(yxg.class, new rwg(15))));
+    public static final hd4 I = new hd4("cloudTextDetectionLogEvent", c50.o(emg.j(yxg.class, new rwg(16))));
+    public static final hd4 J = new hd4("cloudWebSearchDetectionLogEvent", c50.o(emg.j(yxg.class, new rwg(17))));
+    public static final hd4 K = new hd4("automlImageLabelingCreateLogEvent", c50.o(emg.j(yxg.class, new rwg(23))));
+    public static final hd4 L = new hd4("automlImageLabelingLoadLogEvent", c50.o(emg.j(yxg.class, new rwg(24))));
+    public static final hd4 M = new hd4("automlImageLabelingInferenceLogEvent", c50.o(emg.j(yxg.class, new rwg(25))));
+    public static final hd4 N = new hd4("isModelDownloadedLogEvent", c50.o(emg.j(yxg.class, new rwg(39))));
+    public static final hd4 O = new hd4("deleteModelLogEvent", c50.o(emg.j(yxg.class, new rwg(40))));
+    public static final hd4 P = new hd4("aggregatedAutomlImageLabelingInferenceLogEvent", c50.o(emg.j(yxg.class, new rwg(30))));
+    public static final hd4 Q = new hd4("aggregatedCustomModelInferenceLogEvent", c50.o(emg.j(yxg.class, new rwg(31))));
+    public static final hd4 R = new hd4("aggregatedOnDeviceFaceDetectionLogEvent", c50.o(emg.j(yxg.class, new rwg(32))));
+    public static final hd4 S = new hd4("aggregatedOnDeviceBarcodeDetectionLogEvent", c50.o(emg.j(yxg.class, new rwg(33))));
+    public static final hd4 T = new hd4("aggregatedOnDeviceImageLabelDetectionLogEvent", c50.o(emg.j(yxg.class, new rwg(34))));
+    public static final hd4 U = new hd4("aggregatedOnDeviceObjectInferenceLogEvent", c50.o(emg.j(yxg.class, new rwg(35))));
+    public static final hd4 V = new hd4("aggregatedOnDeviceTextDetectionLogEvent", c50.o(emg.j(yxg.class, new rwg(36))));
+    public static final hd4 W = new hd4("aggregatedOnDevicePoseDetectionLogEvent", c50.o(emg.j(yxg.class, new rwg(46))));
+    public static final hd4 X = new hd4("aggregatedOnDeviceSegmentationLogEvent", c50.o(emg.j(yxg.class, new rwg(47))));
+    public static final hd4 Y = new hd4("pipelineAccelerationInferenceEvents", c50.o(emg.j(yxg.class, new rwg(69))));
+    public static final hd4 Z = new hd4("remoteConfigLogEvent", c50.o(emg.j(yxg.class, new rwg(42))));
+    public static final hd4 a0 = new hd4("inputImageConstructionLogEvent", c50.o(emg.j(yxg.class, new rwg(50))));
+    public static final hd4 b0 = new hd4("leakedHandleEvent", c50.o(emg.j(yxg.class, new rwg(51))));
+    public static final hd4 c0 = new hd4("cameraSourceLogEvent", c50.o(emg.j(yxg.class, new rwg(52))));
+    public static final hd4 d0 = new hd4("imageLabelOptionalModuleLogEvent", c50.o(emg.j(yxg.class, new rwg(53))));
+    public static final hd4 e0 = new hd4("languageIdentificationOptionalModuleLogEvent", c50.o(emg.j(yxg.class, new rwg(54))));
+    public static final hd4 f0 = new hd4("faceDetectionOptionalModuleLogEvent", c50.o(emg.j(yxg.class, new rwg(60))));
+    public static final hd4 g0 = new hd4("nlClassifierOptionalModuleLogEvent", c50.o(emg.j(yxg.class, new rwg(55))));
+    public static final hd4 h0 = new hd4("nlClassifierClientLibraryLogEvent", c50.o(emg.j(yxg.class, new rwg(56))));
+    public static final hd4 i0 = new hd4("accelerationAllowlistLogEvent", c50.o(emg.j(yxg.class, new rwg(57))));
+    public static final hd4 j0 = new hd4("toxicityDetectionCreateEvent", c50.o(emg.j(yxg.class, new rwg(62))));
+    public static final hd4 k0 = new hd4("toxicityDetectionLoadEvent", c50.o(emg.j(yxg.class, new rwg(63))));
+    public static final hd4 l0 = new hd4("toxicityDetectionInferenceEvent", c50.o(emg.j(yxg.class, new rwg(64))));
+    public static final hd4 m0 = new hd4("barcodeDetectionOptionalModuleLogEvent", c50.o(emg.j(yxg.class, new rwg(65))));
+    public static final hd4 n0 = new hd4("customImageLabelOptionalModuleLogEvent", c50.o(emg.j(yxg.class, new rwg(66))));
+    public static final hd4 o0 = new hd4("codeScannerScanApiEvent", c50.o(emg.j(yxg.class, new rwg(67))));
+    public static final hd4 p0 = new hd4("codeScannerOptionalModuleEvent", c50.o(emg.j(yxg.class, new rwg(68))));
+    public static final hd4 q0 = new hd4("onDeviceExplicitContentCreateLogEvent", c50.o(emg.j(yxg.class, new rwg(70))));
+    public static final hd4 r0 = new hd4("onDeviceExplicitContentLoadLogEvent", c50.o(emg.j(yxg.class, new rwg(71))));
+    public static final hd4 s0 = new hd4("onDeviceExplicitContentInferenceLogEvent", c50.o(emg.j(yxg.class, new rwg(72))));
+    public static final hd4 t0 = new hd4("aggregatedOnDeviceExplicitContentLogEvent", c50.o(emg.j(yxg.class, new rwg(73))));
+    public static final hd4 u0 = new hd4("onDeviceSelfieFaceCreateLogEvent", c50.o(emg.j(yxg.class, new rwg(74))));
+    public static final hd4 v0 = new hd4("onDeviceSelfieFaceLoadLogEvent", c50.o(emg.j(yxg.class, new rwg(75))));
+    public static final hd4 w0 = new hd4("onDeviceSelfieFaceLogEvent", c50.o(emg.j(yxg.class, new rwg(76))));
+    public static final hd4 x0 = new hd4("aggregatedOnDeviceSelfieFaceLogEvent", c50.o(emg.j(yxg.class, new rwg(77))));
+    public static final hd4 y0 = new hd4("smartReplyOptionalModuleLogEvent", c50.o(emg.j(yxg.class, new rwg(78))));
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        x6i x6iVar = (x6i) obj;
+        mw7 mw7Var = (mw7) obj2;
+        mw7Var.a(b, x6iVar.a);
+        mw7Var.a(c, x6iVar.b);
+        mw7Var.a(d, null);
+        mw7Var.a(e, x6iVar.c);
+        mw7Var.a(f, null);
+        mw7Var.a(g, null);
+        mw7Var.a(h, null);
+        mw7Var.a(i, null);
+        mw7Var.a(j, null);
+        mw7Var.a(k, null);
+        mw7Var.a(l, null);
+        mw7Var.a(m, null);
+        mw7Var.a(n, null);
+        mw7Var.a(o, null);
+        mw7Var.a(p, null);
+        mw7Var.a(q, x6iVar.d);
+        mw7Var.a(r, x6iVar.e);
+        mw7Var.a(s, null);
+        mw7Var.a(t, null);
+        mw7Var.a(u, null);
+        mw7Var.a(v, null);
+        mw7Var.a(w, null);
+        mw7Var.a(x, null);
+        mw7Var.a(y, null);
+        mw7Var.a(z, null);
+        mw7Var.a(A, null);
+        mw7Var.a(B, null);
+        mw7Var.a(C, null);
+        mw7Var.a(D, null);
+        mw7Var.a(E, null);
+        mw7Var.a(F, null);
+        mw7Var.a(G, null);
+        mw7Var.a(H, null);
+        mw7Var.a(I, null);
+        mw7Var.a(J, null);
+        mw7Var.a(K, null);
+        mw7Var.a(L, null);
+        mw7Var.a(M, null);
+        mw7Var.a(N, null);
+        mw7Var.a(O, null);
+        mw7Var.a(P, null);
+        mw7Var.a(Q, null);
+        mw7Var.a(R, null);
+        mw7Var.a(S, null);
+        mw7Var.a(T, x6iVar.f);
+        mw7Var.a(U, null);
+        mw7Var.a(V, null);
+        mw7Var.a(W, null);
+        mw7Var.a(X, null);
+        mw7Var.a(Y, null);
+        mw7Var.a(Z, null);
+        mw7Var.a(a0, null);
+        mw7Var.a(b0, null);
+        mw7Var.a(c0, null);
+        mw7Var.a(d0, null);
+        mw7Var.a(e0, null);
+        mw7Var.a(f0, null);
+        mw7Var.a(g0, null);
+        mw7Var.a(h0, null);
+        mw7Var.a(i0, null);
+        mw7Var.a(j0, null);
+        mw7Var.a(k0, null);
+        mw7Var.a(l0, null);
+        mw7Var.a(m0, null);
+        mw7Var.a(n0, null);
+        mw7Var.a(o0, null);
+        mw7Var.a(p0, null);
+        mw7Var.a(q0, null);
+        mw7Var.a(r0, null);
+        mw7Var.a(s0, null);
+        mw7Var.a(t0, null);
+        mw7Var.a(u0, null);
+        mw7Var.a(v0, null);
+        mw7Var.a(w0, null);
+        mw7Var.a(x0, null);
+        mw7Var.a(y0, null);
     }
 }

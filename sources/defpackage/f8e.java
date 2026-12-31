@@ -2,31 +2,27 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class f8e extends TLMethod {
-    private int flags;
-    public String link;
-    public g8c peer;
-    public boolean revoked;
+    public h4c participant;
+    public h4c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return nhd.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "payments.editConnectedStarRefBot";
+        return "messages.deleteParticipantReactions";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-453204829);
-        int flag = TLObject.setFlag(this.flags, 1, this.revoked);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(-1598550792);
         this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.link);
+        this.participant.serializeToStream(outputSerializedData);
     }
 }

@@ -1,27 +1,25 @@
 package defpackage;
-public final class p68 implements Runnable {
+public final class p68 implements te {
     public final byte a;
-    public final wkb b;
+    public final t68 b;
 
-    public p68(wkb wkbVar, byte b) {
+    public p68(t68 t68Var, byte b) {
         this.a = b;
-        this.b = wkbVar;
+        this.b = t68Var;
     }
 
     @Override
-    public final void run() {
+    public final void q(bf bfVar, int i) {
         byte b = this.a;
-        wkb wkbVar = this.b;
+        t68 t68Var = this.b;
         switch (b) {
             case 0:
-                g78 g78Var = wkbVar.U1;
-                if (g78Var != null) {
-                    g78Var.E0();
-                    return;
-                }
+                t68Var.c(true);
+                t68Var.U.V1(null, 0, true);
                 return;
             default:
-                wkbVar.k2.t1.setVisibility(8);
+                t68Var.c(true);
+                t68Var.U.finishFragment();
                 return;
         }
     }

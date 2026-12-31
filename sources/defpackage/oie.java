@@ -1,22 +1,31 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class oie extends FrameLayout {
-    public TextView a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class oie extends TLMethod {
+    public String slug;
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-    }
-
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (1362093126 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (yrd) TLObject.TLdeserialize("payments.uniqueStarGiftValueInfo", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
+    public final String getName() {
+        return "payments.getUniqueStarGiftValueInfo";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1130737515);
+        outputSerializedData.writeString(this.slug);
     }
 }

@@ -1,14 +1,29 @@
 package defpackage;
-public final class g69 extends qt4 {
-    public final l69 b;
 
-    public g69(l69 l69Var, b9a b9aVar) {
-        super(b9aVar);
-        this.b = l69Var;
+import android.view.animation.Interpolator;
+public final class g69 implements Interpolator {
+    public final boolean a;
+    public final float b;
+    public final float c;
+    public final Interpolator d;
+
+    public g69(boolean z, float f, float f2, Interpolator interpolator) {
+        this.a = z;
+        this.b = f;
+        this.c = f2;
+        this.d = interpolator;
     }
 
     @Override
-    public final long h() {
-        return this.b.X;
+    public final float getInterpolation(float f) {
+        boolean z = this.a;
+        float f2 = this.b;
+        float f3 = this.c;
+        Interpolator interpolator = this.d;
+        float f4 = (f - f2) / (f3 - f2);
+        if (z) {
+            return 1.0f - interpolator.getInterpolation(1.0f - o3i.a(f4, 0.0f, 1.0f));
+        }
+        return interpolator.getInterpolation(o3i.a(f4, 0.0f, 1.0f));
     }
 }

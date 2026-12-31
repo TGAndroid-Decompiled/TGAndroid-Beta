@@ -1,18 +1,21 @@
 package defpackage;
 
-import android.os.Bundle;
-public interface t7g {
-    void M(int i);
+import j$.util.function.IntUnaryOperator$CC;
+import java.util.function.IntUnaryOperator;
+public final class t7g implements IntUnaryOperator {
+    public final IntUnaryOperator andThen(IntUnaryOperator intUnaryOperator) {
+        return IntUnaryOperator$CC.$default$andThen(this, intUnaryOperator);
+    }
 
-    void d();
+    @Override
+    public final int applyAsInt(int i) {
+        if (i >= 16777215) {
+            return 1;
+        }
+        return i + 1;
+    }
 
-    ji0 e(ji0 ji0Var);
-
-    void i(Bundle bundle);
-
-    boolean k0();
-
-    void p0(wu2 wu2Var, mp mpVar, boolean z);
-
-    void q0();
+    public final IntUnaryOperator compose(IntUnaryOperator intUnaryOperator) {
+        return IntUnaryOperator$CC.$default$compose(this, intUnaryOperator);
+    }
 }

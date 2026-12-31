@@ -2,25 +2,36 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class zxd extends TLMethod {
-    public g8c peer;
+    public c1c id;
+    public boolean unsave;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+        TLObject tLObject;
+        if (i != -1222230163) {
+            if (i != 523271863) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (zed) TLObject.TLdeserialize("account.SavedRingtone", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "help.hidePromoData";
+        return "account.saveRingtone";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(505748629);
-        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1038768899);
+        this.id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.unsave);
     }
 }

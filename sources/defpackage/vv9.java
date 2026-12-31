@@ -1,9 +1,18 @@
 package defpackage;
+public final class vv9 {
+    public static final String c;
+    public static final String d;
+    public final String a;
+    public final int b;
 
-import android.view.View;
-public final class vv9 implements View.OnLongClickListener {
-    @Override
-    public final boolean onLongClick(View view) {
-        return true;
+    static {
+        String str = pjf.a;
+        c = "0";
+        d = "1";
+    }
+
+    public vv9(String str, int i) {
+        this.a = str;
+        this.b = i;
     }
 }

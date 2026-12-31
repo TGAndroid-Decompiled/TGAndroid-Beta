@@ -5,28 +5,27 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class m5e extends TLMethod {
-    public boolean exclude_featured;
-    private int flags;
-    public long hash;
-    public String q;
+    public String phone;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ved.a(inputSerializedData, i, z);
+        hid hidVar;
+        if (2131196633 != i) {
+            hidVar = null;
+        } else {
+            hidVar = new hid();
+        }
+        return (hid) TLObject.TLdeserialize("contacts.resolvedPeer", hidVar, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.searchEmojiStickerSets";
+        return "contacts.resolvePhone";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1833678516);
-        int flag = TLObject.setFlag(this.flags, 1, this.exclude_featured);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeString(this.q);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(-1963375804);
+        outputSerializedData.writeString(this.phone);
     }
 }

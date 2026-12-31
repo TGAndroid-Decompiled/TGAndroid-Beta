@@ -1,335 +1,102 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.opengl.GLES20;
-import android.view.Surface;
-import java.util.LinkedHashMap;
-import java.util.concurrent.ConcurrentLinkedQueue;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-public final class wb4 extends ws2 {
-    public static final int[] Q = {2, 3, 6, 7, 8, 9, 11, 14};
-    public static final int[] R = {1920, 1088};
-    public static final short S;
-    public int H;
-    public boolean I;
-    public kw4 J;
-    public kw4 K;
-    public boolean L;
-    public ScheduledFuture M;
-    public CountDownLatch N;
-    public volatile boolean O;
-    public volatile RuntimeException P;
-    public final g55 d;
-    public nf3 e;
-    public final int f;
-    public final Surface h;
-    public final SurfaceTexture n;
-    public final float[] r;
-    public final ConcurrentLinkedQueue s;
-    public final ScheduledExecutorService w;
-    public final boolean x;
-    public int y;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+public final class wb4 extends aa6 {
+    public final wue P;
+    public final int Q;
+    public boolean R;
+    public LinearGradient S;
+    public int T;
+    public Paint U;
+    public final Matrix V;
+    public float W;
 
-    static {
-        long j;
-        if (lbf.S()) {
-            j = 20000;
+    public wb4(int i, wue wueVar, Context context) {
+        super(context, wueVar);
+        this.V = new Matrix();
+        this.P = wueVar;
+        this.Q = i;
+        bwe.X(this, i, wueVar);
+        setIncludeFontPadding(false);
+        setGravity(8388627);
+        setDisablePaddingsOffset(true);
+    }
+
+    public final void f() {
+        int f;
+        int i = (this.W > 0.0f ? 1 : (this.W == 0.0f ? 0 : -1));
+        wue wueVar = this.P;
+        int i2 = this.Q;
+        if (i <= 0) {
+            f = ave.u0(i2, wueVar);
         } else {
-            j = 500;
+            f = en2.f(this.W, ave.u0(i2, wueVar), ave.u0(ave.D6, wueVar));
         }
-        S = (int) j;
-    }
-
-    public wb4(g55 g55Var, final mef mefVar, boolean z, boolean z2) {
-        super(mefVar);
-        this.d = g55Var;
-        this.L = z;
-        this.x = z2;
-        try {
-            int[] iArr = new int[1];
-            GLES20.glGenTextures(1, iArr, 0);
-            agg.d();
-            int i = iArr[0];
-            agg.b(36197, i, 9729);
-            this.f = i;
-            SurfaceTexture surfaceTexture = new SurfaceTexture(i);
-            this.n = surfaceTexture;
-            this.r = new float[16];
-            this.s = new ConcurrentLinkedQueue();
-            this.w = Executors.newSingleThreadScheduledExecutor(new ot2("ExtTexMgr:Timer", (byte) 2));
-            surfaceTexture.setOnFrameAvailableListener(new SurfaceTexture.OnFrameAvailableListener() {
-                @Override
-                public final void onFrameAvailable(SurfaceTexture surfaceTexture2) {
-                    mefVar.f(new ub4(wb4.this, (byte) 3), false);
-                }
-            });
-            this.h = new Surface(surfaceTexture);
-        } catch (p55 e) {
-            throw new hef(e);
-        }
-    }
-
-    public static float u(float f, int i) {
-        int i2 = i;
-        for (int i3 = 2; i3 <= 256; i3 <<= 1) {
-            int i4 = (((i + i3) - 1) / i3) * i3;
-            if (x(f, i4, i) < x(f, i2, i)) {
-                i2 = i4;
-            }
-        }
-        for (int i5 = 0; i5 < 2; i5++) {
-            int i6 = R[i5];
-            if (i6 >= i && x(f, i6, i) < x(f, i2, i)) {
-                i2 = i6;
-            }
-        }
-        if (x(f, i2, i) > 1.0E-9f) {
-            return f;
-        }
-        return i / i2;
-    }
-
-    public static float x(float f, int i, int i2) {
-        float f2 = 1.0f;
-        for (int i3 = 0; i3 <= 2; i3++) {
-            float f3 = ((i2 - i3) / i) - f;
-            if (Math.abs(f3) < f2) {
-                f2 = Math.abs(f3);
-            }
-        }
-        return f2;
-    }
-
-    @Override
-    public final void C() {
-        ((mef) this.a).f(new wf1(this, this.e, (byte) 2), true);
-    }
-
-    @Override
-    public final void I(n55 n55Var) {
-        ((mef) this.a).f(new ub4(this, (byte) 4), true);
-    }
-
-    @Override
-    public final void d() {
-        this.O = true;
-    }
-
-    @Override
-    public final void e() {
-        this.y = 0;
-        this.J = null;
-        this.s.clear();
-        this.K = null;
-        super.e();
-    }
-
-    @Override
-    public final Surface f() {
-        return this.h;
-    }
-
-    @Override
-    public final int g() {
-        return this.s.size();
-    }
-
-    @Override
-    public final void k(kw4 kw4Var) {
-        this.K = kw4Var;
-        if (!this.L) {
-            this.s.add(kw4Var);
-        }
-        ((mef) this.a).f(new ub4(this, (byte) 0), true);
-    }
-
-    @Override
-    public final void l() {
-        this.n.release();
-        this.h.release();
-        this.w.shutdownNow();
-    }
-
-    @Override
-    public final void m() {
-        CountDownLatch countDownLatch = new CountDownLatch(1);
-        this.N = countDownLatch;
-        ((mef) this.a).f(new ub4(this, (byte) 2), true);
-        try {
-            if (!countDownLatch.await(S, TimeUnit.MILLISECONDS)) {
-                tgg.g("ExtTexMgr", "Timeout reached while waiting for latch to be unblocked.");
-            }
-        } catch (InterruptedException unused) {
-            Thread.currentThread().interrupt();
-            tgg.g("ExtTexMgr", "Interrupted when waiting for MediaCodec frames to arrive.");
-        }
-        this.N = null;
-        if (this.P == null) {
+        if (getCurrentTextColor() == f) {
             return;
         }
-        throw this.P;
+        setTextColor(f);
     }
 
     @Override
-    public final void n(kw4 kw4Var, boolean z) {
-        this.L = z;
-        if (z) {
-            this.K = kw4Var;
-            et4 et4Var = kw4Var.a;
-            this.n.setDefaultBufferSize(et4Var.A, et4Var.B);
+    public final void onDraw(Canvas canvas) {
+        int scrollY;
+        if (this.W > 0.0f) {
+            f();
         }
-    }
-
-    @Override
-    public final void q(nf3 nf3Var) {
-        this.y = 0;
-        this.e = nf3Var;
-    }
-
-    @Override
-    public final void s() {
-        ((mef) this.a).f(new ub4(this, (byte) 1), true);
-    }
-
-    public final void v() {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        if (this.y != 0 && this.H != 0 && this.J == null) {
-            this.n.updateTexImage();
-            int i7 = 1;
-            this.H--;
-            kw4 kw4Var = (kw4) this.s.element();
-            this.J = kw4Var;
-            this.y--;
-            this.n.getTransformMatrix(this.r);
-            long timestamp = (this.n.getTimestamp() / 1000) + kw4Var.b;
-            if (this.x) {
-                float[] fArr = this.r;
-                et4 et4Var = kw4Var.a;
-                int i8 = et4Var.A;
-                int i9 = et4Var.B;
-                int i10 = 0;
-                if (fArr.length != 16) {
-                    i = 1;
-                } else {
-                    i = 0;
-                }
-                int[] iArr = Q;
-                for (int i11 = 0; i11 < 8; i11++) {
-                    if (Math.abs(fArr[iArr[i11]]) > 1.0E-9f) {
-                        i6 = 1;
-                    } else {
-                        i6 = 0;
-                    }
-                    i |= i6;
-                }
-                if (Math.abs(fArr[10] - 1.0f) > 1.0E-9f) {
-                    i2 = 1;
-                } else {
-                    i2 = 0;
-                }
-                int i12 = i | i2;
-                if (Math.abs(fArr[15] - 1.0f) > 1.0E-9f) {
-                    i3 = 1;
-                } else {
-                    i3 = 0;
-                }
-                int i13 = i12 | i3;
-                char c = '\r';
-                char c2 = '\f';
-                char c3 = 4;
-                if (Math.abs(fArr[0]) > 1.0E-9f && Math.abs(fArr[5]) > 1.0E-9f) {
-                    if (Math.abs(fArr[1]) > 1.0E-9f) {
-                        i5 = 1;
-                    } else {
-                        i5 = 0;
-                    }
-                    int i14 = i13 | i5;
-                    if (Math.abs(fArr[4]) <= 1.0E-9f) {
-                        i7 = 0;
-                    }
-                    i7 |= i14;
-                    c2 = '\r';
-                    c = '\f';
-                    c3 = 5;
-                } else if (Math.abs(fArr[1]) > 1.0E-9f && Math.abs(fArr[4]) > 1.0E-9f) {
-                    if (Math.abs(fArr[0]) > 1.0E-9f) {
-                        i4 = 1;
-                    } else {
-                        i4 = 0;
-                    }
-                    int i15 = i13 | i4;
-                    if (Math.abs(fArr[5]) > 1.0E-9f) {
-                        i10 = 1;
-                    }
-                    int i16 = i15 | i10;
-                    i10 = 1;
-                    i7 = i16;
-                } else {
-                    i10 = -1;
-                    c = 65535;
-                    c2 = 65535;
-                    c3 = 65535;
-                }
-                if (i7 != 0) {
-                    LinkedHashMap linkedHashMap = nb3.a;
-                    synchronized (nb3.class) {
-                    }
-                } else {
-                    float f = fArr[i10];
-                    float f2 = fArr[c];
-                    if (Math.abs(f) + 1.0E-9f < 1.0f) {
-                        float copySign = Math.copySign(u(Math.abs(f), i8), f);
-                        nb3.b();
-                        fArr[i10] = copySign;
-                        fArr[c] = ((f - copySign) * 0.5f) + f2;
-                    }
-                    float f3 = fArr[c3];
-                    float f4 = fArr[c2];
-                    if (Math.abs(f3) + 1.0E-9f < 1.0f) {
-                        float copySign2 = Math.copySign(u(Math.abs(f3), i9), f3);
-                        nb3.b();
-                        fArr[c3] = copySign2;
-                        fArr[c2] = ((f3 - copySign2) * 0.5f) + f4;
-                    }
-                }
+        if (this.R) {
+            int i = this.Q;
+            wue wueVar = this.P;
+            int u0 = ave.u0(i, wueVar);
+            if (this.S == null || this.T != u0) {
+                this.T = u0;
+                this.S = new LinearGradient(0.0f, 0.0f, 1.0f, 0.0f, new int[]{u0, en2.f(0.75f, u0, ave.u0(ave.X5, wueVar)), u0}, (float[]) null, Shader.TileMode.CLAMP);
             }
-            nf3 nf3Var = this.e;
-            nf3Var.getClass();
-            nf3Var.h.h("uTexTransformationMatrix", this.r);
-            nf3 nf3Var2 = this.e;
-            nf3Var2.getClass();
-            g55 g55Var = this.d;
-            int i17 = this.f;
-            et4 et4Var2 = kw4Var.a;
-            nf3Var2.c(g55Var, new n55(i17, -1, et4Var2.A, et4Var2.B), timestamp);
-            ((kw4) this.s.remove()).getClass();
-            nb3.c();
+            float M = pm.M(48.0f);
+            float min = Math.min(1.0f, ((float) (SystemClock.uptimeMillis() % 1700)) / 1100.0f);
+            Matrix matrix = this.V;
+            matrix.setScale(M, 1.0f);
+            matrix.postTranslate(loa.w(Math.max(1, getWidth()), M, min, -M), 0.0f);
+            this.S.setLocalMatrix(matrix);
+            if (this.U == null) {
+                Paint paint = new Paint(1);
+                this.U = paint;
+                paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
+            }
+            this.U.setShader(this.S);
+            int scrollX = getScrollX();
+            float f = scrollX;
+            float scrollY2 = getScrollY();
+            canvas.saveLayer(f, scrollY2, getWidth() + scrollX, getHeight() + scrollY, null);
+            super.onDraw(canvas);
+            canvas.save();
+            canvas.translate(f, scrollY2);
+            canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.U);
+            canvas.restore();
+            canvas.restore();
+            postInvalidateOnAnimation();
+            return;
         }
+        super.onDraw(canvas);
     }
 
-    public final void w() {
-        ConcurrentLinkedQueue concurrentLinkedQueue;
-        while (true) {
-            int i = this.H;
-            concurrentLinkedQueue = this.s;
-            if (i <= 0) {
-                break;
-            }
-            this.H = i - 1;
-            this.n.updateTexImage();
-            concurrentLinkedQueue.remove();
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if ((getVisibility() != 0 || getAlpha() < 0.5f) && motionEvent.getAction() == 0) {
+            return false;
         }
-        if (this.N != null && concurrentLinkedQueue.isEmpty()) {
-            this.N.countDown();
+        if (motionEvent.getAction() == 0 && b((int) motionEvent.getX(), (int) motionEvent.getY()) != null && getParent() != null) {
+            getParent().requestDisallowInterceptTouchEvent(true);
         }
+        return super.onTouchEvent(motionEvent);
     }
 }

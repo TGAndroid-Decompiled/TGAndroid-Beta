@@ -2,58 +2,27 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class f6e extends TLMethod {
-    public int flags;
-    public boolean for_both;
-    public int id;
-    public g8c peer;
-    public boolean revert;
-    public n4d settings;
-    public zbc wallpaper;
+    public int msg_id;
+    public h4c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "messages.setChatWallPaper";
+        return "feed.likePost";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-1879389471);
-        int flag = TLObject.setFlag(this.flags, 8, this.for_both);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 16, this.revert);
-        this.flags = flag2;
-        boolean z2 = false;
-        if (this.wallpaper != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag3 = TLObject.setFlag(flag2, 1, z);
-        this.flags = flag3;
-        if (this.settings != null) {
-            z2 = true;
-        }
-        int flag4 = TLObject.setFlag(flag3, 4, z2);
-        this.flags = flag4;
-        outputSerializedData.writeInt32(flag4);
+        outputSerializedData.writeInt32(457925246);
         this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.wallpaper.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.settings.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt32(this.id);
-        }
+        outputSerializedData.writeInt32(this.msg_id);
     }
 }

@@ -1,50 +1,31 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
-import org.telegram.ui.ActionBar.e;
-public final class ik6 implements TextureView.SurfaceTextureListener {
-    public final TextureView.SurfaceTextureListener a;
-    public final lk6 b;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class ik6 implements Runnable {
+    public final byte a;
+    public final kk6 b;
 
-    public ik6(lk6 lk6Var, TextureView.SurfaceTextureListener surfaceTextureListener) {
-        this.b = lk6Var;
-        this.a = surfaceTextureListener;
+    public ik6(kk6 kk6Var, byte b) {
+        this.a = b;
+        this.b = kk6Var;
     }
 
     @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureAvailable(surfaceTexture, i, i2);
+    public final void run() {
+        byte b = this.a;
+        kk6 kk6Var = this.b;
+        switch (b) {
+            case 0:
+                d79 d79Var = kk6Var.h;
+                d79Var.getAnimatedDrawable().J(0, false, false);
+                d79Var.d();
+                EditTextBoldCursor editTextBoldCursor = kk6Var.b;
+                editTextBoldCursor.requestFocus();
+                pm.J3(editTextBoldCursor);
+                return;
+            default:
+                kk6Var.b.requestFocus();
+                return;
         }
-    }
-
-    @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null && !surfaceTextureListener.onSurfaceTextureDestroyed(surfaceTexture)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
-        }
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        d65 d65Var;
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
-        }
-        d65Var = ((e) this.b).glassEngine;
-        d65Var.g();
     }
 }

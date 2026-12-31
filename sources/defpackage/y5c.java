@@ -3,21 +3,21 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
 public abstract class y5c extends TLObject {
-    public long access_hash;
-    public byte[] file_reference;
-    public long id;
-
     public static y5c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        z5c z5cVar;
-        if (i != 448771445) {
-            if (i != 1928391342) {
-                z5cVar = null;
+        TLObject tLObject;
+        if (i != -251549057) {
+            if (i != 545636920) {
+                if (i != 1764202389) {
+                    tLObject = null;
+                } else {
+                    tLObject = new TLObject();
+                }
             } else {
-                z5cVar = new z5c((byte) 1);
+                tLObject = new TLObject();
             }
         } else {
-            z5cVar = new z5c((byte) 0);
+            tLObject = new TLObject();
         }
-        return (y5c) TLObject.TLdeserialize("InputDocument", z5cVar, inputSerializedData, i, z);
+        return (y5c) TLObject.TLdeserialize("InputSavedStarGift", tLObject, inputSerializedData, i, z);
     }
 }

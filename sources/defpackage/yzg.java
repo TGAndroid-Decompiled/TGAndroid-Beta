@@ -1,15 +1,17 @@
 package defpackage;
-public final class yzg implements s08 {
+public final class yzg implements lw7 {
     public static final yzg a = new Object();
-    public static final lf4 b = new lf4("identifyLanguageConfidenceThreshold", h50.o(mob.q(leg.class, new edg(1))));
-    public static final lf4 c = new lf4("identifyAllLanguagesConfidenceThreshold", h50.o(mob.q(leg.class, new edg(2))));
-    public static final lf4 d = new lf4("confidenceThreshold", h50.o(mob.q(leg.class, new edg(3))));
+
+    static {
+        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)), 3)), 4)));
+    }
 
     @Override
     public final void a(Object obj, Object obj2) {
-        t08 t08Var = (t08) obj2;
-        t08Var.a(b, null);
-        t08Var.a(c, null);
-        t08Var.a(d, ((hmh) obj).a);
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

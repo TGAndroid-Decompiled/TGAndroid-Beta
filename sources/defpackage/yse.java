@@ -1,22 +1,28 @@
 package defpackage;
-public enum yse extends wue {
-    public yse() {
-        super("ScriptDataEscapedEndTagOpen", 25);
+
+import android.view.Menu;
+public final class yse implements s26, r26 {
+    public final uv3 a;
+    public final Menu b;
+
+    public yse(uv3 uv3Var, Menu menu) {
+        this.a = uv3Var;
+        this.b = menu;
     }
 
     @Override
-    public final void c(gse gseVar, yl1 yl1Var) {
-        if (yl1Var.o()) {
-            gseVar.d(false);
-            bse bseVar = gseVar.i;
-            char i = yl1Var.i();
-            bseVar.getClass();
-            bseVar.y(String.valueOf(i));
-            gseVar.h.append(yl1Var.i());
-            gseVar.a(wue.T);
-            return;
-        }
-        gseVar.h("</");
-        gseVar.c = wue.O;
+    public final void a(String str) {
+        uv3 uv3Var = this.a;
+        uv3Var.b = str;
+        uv3Var.b(this.b);
+    }
+
+    @Override
+    public final void m(Exception exc) {
+        qe4.d("mlkit: failed to detect language in selection");
+        qe4.g(exc, true);
+        uv3 uv3Var = this.a;
+        uv3Var.b = null;
+        uv3Var.b(this.b);
     }
 }

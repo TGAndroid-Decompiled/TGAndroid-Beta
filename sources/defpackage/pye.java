@@ -1,85 +1,162 @@
 package defpackage;
+public final class pye implements px6, ox6 {
+    public final px6 a;
+    public final long b;
+    public ox6 c;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class pye extends FrameLayout {
-    public final cg0 a;
-    public final Paint b;
-    public final RectF c;
-    public final sn d;
-    public oye e;
-    public String f;
-    public cn h;
-    public int n;
-    public boolean r;
-    public final rye s;
-
-    public pye(rye ryeVar, Context context) {
-        super(context);
-        this.s = ryeVar;
-        this.b = new Paint(1);
-        this.c = new RectF();
-        this.d = new sn(this, 0L, 260L, i63.h);
-        setWillNotDraw(false);
-        u0i.a(this);
-        cg0 cg0Var = new cg0(context);
-        this.a = cg0Var;
-        addView(cg0Var, euh.d(20, 20.0f, 19, 12.0f, 0.0f, 0.0f, 0.0f));
-    }
-
-    public final void a(boolean r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pye.a(boolean):void");
+    public pye(px6 px6Var, long j) {
+        this.a = px6Var;
+        this.b = j;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        rye ryeVar = this.s;
-        TextPaint textPaint = ryeVar.o0;
-        ule uleVar = ryeVar.e;
-        if (this.r) {
-            f = 1.0f;
+    public final long b(long j) {
+        long j2;
+        int i = (j > Long.MIN_VALUE ? 1 : (j == Long.MIN_VALUE ? 0 : -1));
+        long j3 = this.b;
+        if (i == 0) {
+            j2 = Long.MIN_VALUE;
         } else {
-            f = 0.0f;
+            j2 = j - j3;
         }
-        float f2 = this.d.f(false, f);
-        int u0 = yle.u0(yle.lk, uleVar);
-        float width = getWidth() - nm.M(3.0f);
-        int height = getHeight();
-        RectF rectF = this.c;
-        rectF.set(nm.M(3.0f), (getHeight() - nm.M(28.0f)) / 2.0f, width, (nm.M(28.0f) + height) / 2.0f);
-        int f3 = so2.f(f2, yle.u0(yle.I5, uleVar), u0);
-        Paint paint = this.b;
-        paint.setColor(f3);
-        canvas.drawRoundRect(rectF, nm.M(10.0f), nm.M(10.0f), paint);
-        int f4 = so2.f(f2, yle.u0(yle.A6, uleVar), yle.u0(yle.ok, uleVar));
-        cn cnVar = this.h;
-        if (cnVar != null && this.n != f4) {
-            this.n = f4;
-            cnVar.setColorFilter(new PorterDuffColorFilter(f4, PorterDuff.Mode.SRC_IN));
-            this.a.invalidate();
+        long b = this.a.b(j2);
+        if (b == Long.MIN_VALUE) {
+            return Long.MIN_VALUE;
         }
-        if (this.f != null) {
-            textPaint.setColor(f4);
-            canvas.drawText(this.f, nm.M(15.0f), rectF.centerY() - ((textPaint.ascent() + textPaint.descent()) / 2.0f), textPaint);
-        }
+        return b + j3;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int M;
-        if (this.f == null) {
-            M = nm.M(44.0f);
-        } else {
-            M = nm.M(15.0f) + nm.M(15.0f) + ((int) Math.ceil(this.s.o0.measureText(this.f)));
+    public final boolean d() {
+        return this.a.d();
+    }
+
+    @Override
+    public final long f(r84[] r84VarArr, boolean[] zArr, ax9[] ax9VarArr, boolean[] zArr2, long j) {
+        ax9[] ax9VarArr2 = new ax9[ax9VarArr.length];
+        int i = 0;
+        while (true) {
+            ax9 ax9Var = null;
+            if (i >= ax9VarArr.length) {
+                break;
+            }
+            oye oyeVar = (oye) ax9VarArr[i];
+            if (oyeVar != null) {
+                ax9Var = oyeVar.a;
+            }
+            ax9VarArr2[i] = ax9Var;
+            i++;
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(M, 1073741824), i2);
+        px6 px6Var = this.a;
+        long j2 = this.b;
+        long f = px6Var.f(r84VarArr, zArr, ax9VarArr2, zArr2, j - j2);
+        for (int i2 = 0; i2 < ax9VarArr.length; i2++) {
+            ax9 ax9Var2 = ax9VarArr2[i2];
+            if (ax9Var2 == null) {
+                ax9VarArr[i2] = null;
+            } else {
+                ax9 ax9Var3 = ax9VarArr[i2];
+                if (ax9Var3 == null || ((oye) ax9Var3).a != ax9Var2) {
+                    ax9VarArr[i2] = new oye(ax9Var2, j2);
+                }
+            }
+        }
+        return f + j2;
+    }
+
+    @Override
+    public final void g() {
+        String str = pjf.a;
+        this.a.g();
+    }
+
+    @Override
+    public final long h() {
+        long h = this.a.h();
+        if (h == Long.MIN_VALUE) {
+            return Long.MIN_VALUE;
+        }
+        return h + this.b;
+    }
+
+    @Override
+    public final long i(long j, b3a b3aVar) {
+        long j2 = this.b;
+        return this.a.i(j - j2, b3aVar) + j2;
+    }
+
+    @Override
+    public final void k() {
+        this.a.k();
+    }
+
+    @Override
+    public final long l(long j) {
+        long j2 = this.b;
+        return this.a.l(j - j2) + j2;
+    }
+
+    @Override
+    public final void m(long j) {
+        this.a.m(j - this.b);
+    }
+
+    @Override
+    public final long o() {
+        long o = this.a.o();
+        if (o == -9223372036854775807L) {
+            return -9223372036854775807L;
+        }
+        return o + this.b;
+    }
+
+    @Override
+    public final void p(px6 px6Var) {
+        ox6 ox6Var = this.c;
+        ox6Var.getClass();
+        ox6Var.p(this);
+    }
+
+    @Override
+    public final void q(ox6 ox6Var, long j) {
+        this.c = ox6Var;
+        this.a.q(this, j - this.b);
+    }
+
+    @Override
+    public final void r(bca bcaVar) {
+        px6 px6Var = (px6) bcaVar;
+        ox6 ox6Var = this.c;
+        ox6Var.getClass();
+        ox6Var.r(this);
+    }
+
+    @Override
+    public final j8f s() {
+        return this.a.s();
+    }
+
+    @Override
+    public final boolean u(ie6 ie6Var) {
+        ?? obj = new Object();
+        long j = ie6Var.a;
+        obj.b = ie6Var.b;
+        obj.c = ie6Var.c;
+        obj.a = j - this.b;
+        return this.a.u(new ie6(obj));
+    }
+
+    @Override
+    public final long v() {
+        long v = this.a.v();
+        if (v == Long.MIN_VALUE) {
+            return Long.MIN_VALUE;
+        }
+        return v + this.b;
+    }
+
+    @Override
+    public final void w(long j) {
+        this.a.w(j - this.b);
     }
 }

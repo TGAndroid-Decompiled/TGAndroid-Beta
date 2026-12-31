@@ -1,84 +1,57 @@
 package defpackage;
 
 import android.content.Context;
-import java.util.List;
-public final class mgf implements zef {
-    public final aff a;
-    public final Object b = new Object();
-    public final tlb c;
-    public final boolean d;
-    public final long e;
-    public int f;
-    public int g;
-    public final ngf h;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+public abstract class mgf extends e {
+    public za a;
+    public pt0 b;
+    public int c;
+    public int d;
 
-    public mgf(ngf ngfVar, Context context, yef yefVar, xn2 xn2Var, d8i d8iVar, List list, tlb tlbVar, long j, boolean z) {
-        this.h = ngfVar;
-        this.c = tlbVar;
-        this.d = z;
-        this.e = j;
-        aff a = yefVar.a(context, xn2Var, this, cs3.a, j, z);
-        this.a = a;
-        a.h(list);
-        a.m(d8iVar);
+    public mgf() {
+        super(null);
+        this.c = -1;
     }
 
     @Override
-    public final void a(long j) {
-        this.h.h = j;
-        try {
-            this.h.f.b();
-        } catch (cb4 e) {
-            this.c.accept(e);
+    public View createView(Context context) {
+        u4f u4fVar = new u4f(this, (byte) 4);
+        poa poaVar = this.simpleActionBar;
+        if (poaVar != null) {
+            poaVar.setBackButtonDrawable(new ze0(false));
+            this.simpleActionBar.setTitle(f0());
+            this.simpleActionBar.setActionBarMenuOnItemClick(u4fVar);
+        } else {
+            this.actionBar.setBackButtonDrawable(new ze0(false));
+            this.actionBar.setAllowOverlayTitle(true);
+            this.actionBar.setTitle(f0());
+            this.actionBar.setActionBarMenuOnItemClick(u4fVar);
         }
+        this.b = new pt0(context, null, (byte) 4);
+        if (!useSimpleActionBar()) {
+            bwe.h(ave.U6, null, this.b);
+        }
+        za zaVar = new za(this, this, new j2b(this, (byte) 11), new lgf(this), new lgf(this), (byte) 5);
+        this.a = zaVar;
+        this.b.addView(zaVar, g2i.c(-1.0f, -1));
+        pt0 pt0Var = this.b;
+        this.fragmentView = pt0Var;
+        return pt0Var;
     }
 
-    public final void b() {
-        boolean z;
-        int i;
-        synchronized (this.b) {
-            int i2 = this.g;
-            if (i2 > 0 && (i = this.f) < -1) {
-                z = true;
-                this.f = i + 1;
-                this.g = i2 - 1;
-            } else {
-                z = false;
-            }
-        }
-        if (z) {
-            this.a.k(-3L);
-        }
+    public void e0(java.util.ArrayList r9, defpackage.kgf r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mgf.e0(java.util.ArrayList, kgf):void");
     }
 
-    @Override
-    public final void d(hef hefVar) {
-        this.c.accept(cb4.e(hefVar));
+    public CharSequence f0() {
+        return rf6.M0(2131752668, null);
     }
 
-    @Override
-    public final void f(int i, int i2) {
-        iqb iqbVar;
-        try {
-            iqbVar = this.h.f.a(i, i2);
-        } catch (cb4 e) {
-            this.c.accept(e);
-            iqbVar = null;
-        }
-        this.a.p(iqbVar);
+    public boolean j0(aff affVar, View view) {
+        return false;
     }
 
-    @Override
-    public final void h(long j, boolean z) {
-        if (!this.d) {
-            synchronized (this.b) {
-                this.g++;
-            }
-            b();
-        }
-    }
-
-    @Override
-    public final void k(float f) {
+    public void i0(aff affVar, View view) {
     }
 }

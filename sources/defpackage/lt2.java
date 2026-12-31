@@ -1,41 +1,38 @@
 package defpackage;
 
-import android.util.SparseArray;
-import j$.util.Objects;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class lt2 {
-    public static final SparseArray e = new SparseArray();
-    public static final ArrayList f = new ArrayList();
-    public final int a;
-    public final boolean b;
-    public final int c;
-    public final boolean d;
+import org.telegram.tgnet.ConnectionsManager;
+public final class lt2 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final boolean c;
+    public final int d;
 
-    public lt2(int i, int i2) {
-        if (i == -2) {
-            this.d = true;
-            i = -1;
-        }
-        this.a = i;
-        Integer valueOf = Integer.valueOf(i);
-        this.b = i2;
-        this.c = Objects.hash(0, valueOf, Integer.valueOf(i2));
+    public lt2(boolean z, int i, int i2) {
+        this.a = (byte) 2;
+        this.c = z;
+        this.b = i;
+        this.d = i2;
     }
 
-    public final void a() {
-        if (e.indexOfKey(this.c) >= 0) {
-            return;
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                ConnectionsManager.lambda$onPremiumFloodWait$21(this.b, this.c, this.d);
+                return;
+            case 1:
+                ConnectionsManager.lambda$onRequestNewServerIpAndPort$16(this.b, this.c, this.d);
+                return;
+            default:
+                ConnectionsManager.lambda$onPremiumFloodWait$20(this.c, this.b, this.d);
+                return;
         }
-        ArrayList arrayList = f;
-        if (arrayList.contains(Integer.valueOf(this.c))) {
-            return;
-        }
-        arrayList.add(Integer.valueOf(this.c));
-        Utilities.e.b(new wa2(this, (byte) 18));
     }
 
-    public final int hashCode() {
-        return this.c;
+    public lt2(int i, boolean z, int i2, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = z;
+        this.d = i2;
     }
 }

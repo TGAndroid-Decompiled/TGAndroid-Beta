@@ -1,10 +1,10 @@
 package defpackage;
+public final class dm0 {
+    public final byte[] a;
+    public final byte[] b;
 
-import android.graphics.Bitmap;
-public interface dm0 {
-    int a(Bitmap bitmap);
-
-    void b();
-
-    void c();
+    public dm0(byte[] bArr, byte[] bArr2) {
+        this.a = bArr;
+        this.b = bArr2;
+    }
 }

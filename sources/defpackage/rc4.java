@@ -1,18 +1,29 @@
 package defpackage;
 
-import java.util.HashMap;
-public final class rc4 extends k2a {
-    public final HashMap e = new HashMap();
+import java.util.ArrayList;
+public final class rc4 implements Runnable {
+    public final byte a;
+    public final ug b;
 
-    @Override
-    public final h2a c(Object obj) {
-        return (h2a) this.e.get(obj);
+    public rc4(ug ugVar, byte b) {
+        this.a = b;
+        this.b = ugVar;
     }
 
     @Override
-    public final Object g(Object obj) {
-        Object g = super.g(obj);
-        this.e.remove(obj);
-        return g;
+    public final void run() {
+        byte b = this.a;
+        ug ugVar = this.b;
+        switch (b) {
+            case 0:
+                ((yc4) ugVar.c).a(ugVar.b, -4, (ArrayList) ugVar.d);
+                return;
+            case 1:
+                ((yc4) ugVar.c).a(ugVar.b, -3, (ArrayList) ugVar.d);
+                return;
+            default:
+                ((yc4) ugVar.c).a(ugVar.b, -4, (ArrayList) ugVar.d);
+                return;
+        }
     }
 }

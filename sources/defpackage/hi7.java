@@ -1,35 +1,126 @@
 package defpackage;
-public final class hi7 implements ubf {
-    public final byte a;
-    public final mk7 b;
 
-    public hi7(mk7 mk7Var, byte b) {
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLRPC;
+public final class hi7 implements Runnable {
+    public final byte a;
+    public final wi7 b;
+    public final byte c;
+
+    public hi7(wi7 wi7Var, int i, byte b) {
         this.a = b;
-        this.b = mk7Var;
+        this.b = wi7Var;
+        this.c = i;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
+        boolean z;
+        boolean z2;
+        int i;
+        boolean z3;
         byte b = this.a;
-        mk7 mk7Var = this.b;
+        byte b2 = this.c;
+        wi7 wi7Var = this.b;
         switch (b) {
             case 0:
-                wcd wcdVar = (wcd) obj;
-                if (mk7Var.f5 != wcdVar) {
-                    mk7Var.f5 = wcdVar;
-                    if (wcdVar != null) {
-                        cn.g(mk7Var.currentAccount).f(mk7Var.f5.documents);
+                try {
+                    SQLiteDatabase sQLiteDatabase = wi7Var.b;
+                    if (b2 == 0) {
+                        sQLiteDatabase.executeFast("DELETE FROM download_queue WHERE 1").stepThis().dispose();
+                    } else {
+                        Locale locale = Locale.US;
+                        sQLiteDatabase.executeFast("DELETE FROM download_queue WHERE type = " + ((int) b2)).stepThis().dispose();
                     }
-                    mk7Var.getNotificationCenter().k(224, new Object[0]);
+                    return;
+                } catch (Exception e) {
+                    wi7Var.p(e, true);
+                    return;
                 }
-                mk7Var.e5 = false;
-                return;
-            case 1:
-                nm.h3(new y57(mk7Var, (fbd) obj, (byte) 16));
-                return;
             default:
-                nm.h3(new yf7(mk7Var, (p7d) obj, (byte) 1));
-                return;
+                SQLiteCursor sQLiteCursor = null;
+                try {
+                    try {
+                        ArrayList arrayList = new ArrayList();
+                        SQLiteDatabase sQLiteDatabase2 = wi7Var.b;
+                        Locale locale2 = Locale.US;
+                        try {
+                            SQLiteCursor queryFinalized = sQLiteDatabase2.queryFinalized("SELECT uid, type, data, parent FROM download_queue WHERE type = " + ((int) b2) + " ORDER BY date DESC LIMIT 3", new Object[0]);
+                            while (queryFinalized.next()) {
+                                try {
+                                    ?? obj = new Object();
+                                    obj.b = queryFinalized.intValue(1);
+                                    obj.c = queryFinalized.longValue(0);
+                                    obj.f = queryFinalized.stringValue(3);
+                                    NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(2);
+                                    if (byteBufferValue != null) {
+                                        mfc TLdeserialize = mfc.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                                        byteBufferValue.reuse();
+                                        TLRPC.Document document = TLdeserialize.document;
+                                        if (document != null) {
+                                            obj.a = document;
+                                            if ((z77.Y4(document) || z77.e5(TLdeserialize.document) || z77.v4(TLdeserialize.document)) && (((i = TLdeserialize.ttl_seconds) > 0 && i <= 60) || i == Integer.MAX_VALUE)) {
+                                                z3 = true;
+                                            } else {
+                                                z3 = false;
+                                            }
+                                            obj.d = z3;
+                                        } else {
+                                            TLRPC.Photo photo = TLdeserialize.photo;
+                                            if (photo != null) {
+                                                obj.a = photo;
+                                                int i2 = TLdeserialize.ttl_seconds;
+                                                if ((i2 > 0 && i2 <= 60) || i2 == Integer.MAX_VALUE) {
+                                                    z = true;
+                                                } else {
+                                                    z = false;
+                                                }
+                                                obj.d = z;
+                                            }
+                                        }
+                                        if ((TLdeserialize.flags & Integer.MIN_VALUE) != 0) {
+                                            z2 = true;
+                                        } else {
+                                            z2 = false;
+                                        }
+                                        obj.e = z2;
+                                    }
+                                    arrayList.add(obj);
+                                } catch (Exception e2) {
+                                    e = e2;
+                                    sQLiteCursor = queryFinalized;
+                                    wi7Var.p(e, true);
+                                    if (sQLiteCursor != null) {
+                                        sQLiteCursor.dispose();
+                                        return;
+                                    }
+                                    return;
+                                } catch (Throwable th) {
+                                    th = th;
+                                    sQLiteCursor = queryFinalized;
+                                    if (sQLiteCursor != null) {
+                                        sQLiteCursor.dispose();
+                                    }
+                                    throw th;
+                                }
+                            }
+                            queryFinalized.dispose();
+                            pm.h3(new he4(wi7Var, b2, arrayList, (byte) 11));
+                            return;
+                        } catch (Exception e3) {
+                            e = e3;
+                        }
+                    } catch (Throwable th2) {
+                        th = th2;
+                    }
+                } catch (Exception e4) {
+                    e = e4;
+                }
+                break;
         }
     }
 }

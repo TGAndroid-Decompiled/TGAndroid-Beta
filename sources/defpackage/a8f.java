@@ -1,8 +1,8 @@
 package defpackage;
-public final class a8f {
-    public static final a8f a = new Object();
 
-    public final String toString() {
-        return "kotlin.Unit";
+import android.os.Trace;
+public abstract class a8f {
+    public static boolean a() {
+        return Trace.isEnabled();
     }
 }

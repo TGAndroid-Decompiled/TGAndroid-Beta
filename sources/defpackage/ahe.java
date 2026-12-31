@@ -1,48 +1,31 @@
 package defpackage;
-public final class ahe {
-    public static final ahe e = new ahe(false, new xge(Integer.MIN_VALUE, -2147483647), che.a0, 0.0f);
-    public final boolean a;
-    public final xge b;
-    public final pge c;
-    public final float d;
 
-    public ahe(boolean z, xge xgeVar, pge pgeVar, float f) {
-        this.a = z;
-        this.b = xgeVar;
-        this.c = pgeVar;
-        this.d = f;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class ahe extends TLMethod {
+    public h4c peer;
+    public ArrayList<y5c> stargift;
+    public String title;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return kxc.a(inputSerializedData, i, z);
     }
 
-    public final pge a(boolean z) {
-        pge pgeVar = che.a0;
-        pge pgeVar2 = this.c;
-        if (pgeVar2 != pgeVar) {
-            return pgeVar2;
-        }
-        if (this.d == 0.0f) {
-            if (z) {
-                return che.b0;
-            }
-            return che.c0;
-        }
-        return che.d0;
+    @Override
+    public final String getName() {
+        return "payments.createStarGiftCollection";
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && ahe.class == obj.getClass()) {
-                ahe aheVar = (ahe) obj;
-                if (this.c.equals(aheVar.c) && this.b.equals(aheVar.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return this.c.hashCode() + (this.b.hashCode() * 31);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(524947079);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.title);
+        Vector.serialize(outputSerializedData, this.stargift);
     }
 }

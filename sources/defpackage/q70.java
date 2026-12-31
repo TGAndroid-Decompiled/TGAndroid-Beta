@@ -1,25 +1,35 @@
 package defpackage;
-public final class q70 implements s08 {
+public final class q70 implements lw7 {
     public static final q70 a = new Object();
-    public static final lf4 b = lf4.c("requestTimeMs");
-    public static final lf4 c = lf4.c("requestUptimeMs");
-    public static final lf4 d = lf4.c("clientInfo");
-    public static final lf4 e = lf4.c("logSource");
-    public static final lf4 f = lf4.c("logSourceName");
-    public static final lf4 g = lf4.c("logEvent");
-    public static final lf4 h = lf4.c("qosTier");
+    public static final hd4 b = hd4.c("sdkVersion");
+    public static final hd4 c = hd4.c("gmpAppId");
+    public static final hd4 d = hd4.c("platform");
+    public static final hd4 e = hd4.c("installationUuid");
+    public static final hd4 f = hd4.c("firebaseInstallationId");
+    public static final hd4 g = hd4.c("firebaseAuthenticationToken");
+    public static final hd4 h = hd4.c("appQualitySessionId");
+    public static final hd4 i = hd4.c("buildVersion");
+    public static final hd4 j = hd4.c("displayVersion");
+    public static final hd4 k = hd4.c("session");
+    public static final hd4 l = hd4.c("ndkPayload");
+    public static final hd4 m = hd4.c("appExitInfo");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        vl6 vl6Var = (vl6) obj;
-        t08 t08Var = (t08) obj2;
-        t08Var.g(b, ((fc0) vl6Var).a);
-        fc0 fc0Var = (fc0) vl6Var;
-        t08Var.g(c, fc0Var.b);
-        t08Var.a(d, fc0Var.c);
-        t08Var.a(e, fc0Var.d);
-        t08Var.a(f, fc0Var.e);
-        t08Var.a(g, fc0Var.f);
-        t08Var.a(h, x89.a);
+        j03 j03Var = (j03) obj;
+        mw7 mw7Var = (mw7) obj2;
+        mw7Var.a(b, ((z90) j03Var).b);
+        z90 z90Var = (z90) j03Var;
+        mw7Var.a(c, z90Var.c);
+        mw7Var.e(d, z90Var.d);
+        mw7Var.a(e, z90Var.e);
+        mw7Var.a(f, z90Var.f);
+        mw7Var.a(g, z90Var.g);
+        mw7Var.a(h, z90Var.h);
+        mw7Var.a(i, z90Var.i);
+        mw7Var.a(j, z90Var.j);
+        mw7Var.a(k, z90Var.k);
+        mw7Var.a(l, z90Var.l);
+        mw7Var.a(m, z90Var.m);
     }
 }

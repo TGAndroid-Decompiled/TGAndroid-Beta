@@ -1,19 +1,20 @@
 package defpackage;
 
-import android.net.Uri;
-import java.io.IOException;
-import java.util.Map;
-public final class e07 extends IOException {
-    public final o93 a;
-    public final Uri b;
-    public final Map c;
-    public final long d;
+import android.media.MediaRouter;
+public final class e07 extends MediaRouter.VolumeCallback {
+    public final d07 a;
 
-    public e07(o93 o93Var, Uri uri, Map map, long j, Exception exc) {
-        super(exc);
-        this.a = o93Var;
-        this.b = uri;
-        this.c = map;
-        this.d = j;
+    public e07(d07 d07Var) {
+        this.a = d07Var;
+    }
+
+    @Override
+    public final void onVolumeSetRequest(MediaRouter.RouteInfo routeInfo, int i) {
+        this.a.a(routeInfo, i);
+    }
+
+    @Override
+    public final void onVolumeUpdateRequest(MediaRouter.RouteInfo routeInfo, int i) {
+        this.a.b(routeInfo, i);
     }
 }

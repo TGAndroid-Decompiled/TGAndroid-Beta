@@ -1,12 +1,20 @@
 package defpackage;
+public final class hl2 {
+    public final il2 a;
+    public final int b;
+    public final int c;
 
-import java.io.IOException;
-public final class hl2 extends IOException {
-    public hl2(long r4, int r6, long r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hl2.<init>(long, int, long):void");
+    public hl2(il2 il2Var, int i, int i2) {
+        this.a = il2Var;
+        this.b = i;
+        this.c = i2;
     }
 
-    public hl2(int i) {
-        this(-9223372036854775807L, i, -9223372036854775807L);
+    public final float a(float f) {
+        return (f / this.a.d[this.c]) * this.b;
+    }
+
+    public final float b(float f) {
+        return (f / this.a.d[this.c]) * (this.b + 1);
     }
 }

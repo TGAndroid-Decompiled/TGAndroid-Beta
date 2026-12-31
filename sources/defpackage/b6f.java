@@ -1,34 +1,51 @@
 package defpackage;
-public final class b6f implements re {
-    public final byte a;
-    public final i6f b;
 
-    public b6f(i6f i6fVar, byte b) {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.e;
+public final class b6f extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final l6f c;
+
+    public b6f(l6f l6fVar, boolean z, byte b) {
         this.a = b;
-        this.b = i6fVar;
+        this.c = l6fVar;
+        this.b = z;
     }
 
     @Override
-    public final void u(ze zeVar, int i) {
+    public final void onAnimationEnd(Animator animator) {
+        float f;
+        int i;
         byte b = this.a;
-        i6f i6fVar = this.b;
+        l6f l6fVar = this.c;
+        boolean z = this.b;
         switch (b) {
             case 0:
-                i6fVar.J0();
-                i6fVar.finishFragment();
-                return;
-            case 1:
-                i6fVar.U = "";
-                i6fVar.M0(false);
-                return;
-            case 2:
-                i6fVar.q0();
-                return;
-            case 3:
-                i6fVar.w0();
+                super.onAnimationEnd(animator);
+                if (z) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                l6fVar.e1(f);
+                if (z) {
+                    l6fVar.u0.setVisibility(8);
+                    return;
+                }
+                Activity parentActivity = l6fVar.getParentActivity();
+                i = ((e) l6fVar).classGuid;
+                pm.l3(parentActivity, i);
+                l6fVar.v0.setVisibility(8);
+                l6fVar.c1(true);
                 return;
             default:
-                i6fVar.finishFragment();
+                if (!z) {
+                    l6fVar.s0.setVisibility(8);
+                    return;
+                }
                 return;
         }
     }

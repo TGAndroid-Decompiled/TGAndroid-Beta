@@ -1,37 +1,56 @@
 package defpackage;
 
-import java.util.Set;
+import android.os.Build;
 public final class oc0 {
-    public final long a;
-    public final long b;
-    public final Set c;
+    public final boolean a;
 
-    public oc0(long j, long j2, Set set) {
-        this.a = j;
-        this.b = j2;
-        this.c = set;
+    public oc0(boolean z) {
+        String str = Build.VERSION.RELEASE;
+        String str2 = Build.VERSION.CODENAME;
+        if (str != null) {
+            if (str2 != null) {
+                this.a = z;
+                return;
+            } else {
+                scg.i("Null osCodeName");
+                throw null;
+            }
+        }
+        scg.i("Null osRelease");
+        throw null;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof oc0) {
-            oc0 oc0Var = (oc0) obj;
-            if (this.a == oc0Var.a && this.b == oc0Var.b && this.c.equals(oc0Var.c)) {
-                return true;
+        if (obj != this) {
+            if (obj instanceof oc0) {
+                oc0 oc0Var = (oc0) obj;
+                String str = Build.VERSION.RELEASE;
+                if (str.equals(str)) {
+                    String str2 = Build.VERSION.CODENAME;
+                    if (str2.equals(str2) && this.a == oc0Var.a) {
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
             }
+            return false;
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        return ((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode();
+        int i;
+        int hashCode = (((Build.VERSION.RELEASE.hashCode() ^ 1000003) * 1000003) ^ Build.VERSION.CODENAME.hashCode()) * 1000003;
+        if (this.a) {
+            i = 1231;
+        } else {
+            i = 1237;
+        }
+        return hashCode ^ i;
     }
 
     public final String toString() {
-        return "ConfigValue{delta=" + this.a + ", maxAllowedDelay=" + this.b + ", flags=" + this.c + "}";
+        return "OsData{osRelease=" + Build.VERSION.RELEASE + ", osCodeName=" + Build.VERSION.CODENAME + ", isRooted=" + this.a + "}";
     }
 }

@@ -1,17 +1,15 @@
 package defpackage;
-public final class v0h implements s08 {
-    public static final v0h a = new Object();
 
-    static {
-        zkg.l(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, new cpg(1)), 2)), 3)));
-    }
+import java.lang.ref.PhantomReference;
+import java.lang.ref.ReferenceQueue;
+import java.util.Set;
+public final class v0h extends PhantomReference {
+    public final Set a;
+    public final yw b;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public v0h(yi2 yi2Var, ReferenceQueue referenceQueue, Set set, yw ywVar) {
+        super(yi2Var, referenceQueue);
+        this.a = set;
+        this.b = ywVar;
     }
 }

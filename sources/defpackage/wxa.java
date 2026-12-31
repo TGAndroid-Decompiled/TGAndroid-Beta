@@ -1,62 +1,84 @@
 package defpackage;
 
-import java.net.Inet4Address;
-import java.net.Inet6Address;
-import java.net.InetAddress;
-import java.net.InetSocketAddress;
-import java.net.Socket;
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-import javax.net.SocketFactory;
-public final class wxa {
-    public final SocketFactory a;
-    public final sa b;
-    public final short c;
-    public final int d;
-    public final short e;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+public final class wxa extends yp2 {
+    public final k61 c;
+    public final Paint d;
+    private final Path e;
+    public final long f;
+    public float h;
 
-    public wxa(SocketFactory socketFactory, sa saVar, int i, int i2, int i3) {
-        this.a = socketFactory;
-        this.b = saVar;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
+    public wxa(k61 k61Var, int i) {
+        super(k61Var);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        Path path = new Path();
+        this.e = path;
+        this.f = System.currentTimeMillis();
+        this.h = 1.0f;
+        this.c = k61Var;
+        ((Paint) this.b).setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setColor(i);
+        path.rewind();
+        path.moveTo(-pm.O(2.91f), pm.O(1.08f));
+        path.lineTo(0.0f, -pm.O(1.08f));
+        path.lineTo(pm.O(2.91f), pm.O(1.08f));
     }
 
-    public final Socket a(InetAddress[] inetAddressArr) {
-        int i = 0;
-        zzf zzfVar = new zzf((byte) 17, false);
-        ArrayList arrayList = new ArrayList(inetAddressArr.length);
-        ne neVar = null;
-        short s = 0;
-        for (InetAddress inetAddress : inetAddressArr) {
-            int i2 = this.d;
-            if ((i2 != 2 || (inetAddress instanceof Inet4Address)) && (i2 != 3 || (inetAddress instanceof Inet6Address))) {
-                int i3 = s + this.e;
-                ne neVar2 = new ne(i3, (byte) 16);
-                arrayList.add(new vxa(zzfVar, this.a, new InetSocketAddress(inetAddress, this.b.b), this.c, neVar, neVar2));
-                neVar = neVar2;
-                s = i3;
+    @Override
+    public final void draw(Canvas canvas) {
+        float f;
+        Paint paint = (Paint) this.b;
+        paint.setAlpha((int) (this.h * 255.0f));
+        canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), getBounds().width() / 2.0f, paint);
+        float currentTimeMillis = ((float) ((System.currentTimeMillis() - this.f) % 400)) / 400.0f;
+        Paint paint2 = this.d;
+        int alpha = paint2.getAlpha();
+        paint2.setAlpha((int) (alpha * this.h));
+        paint2.setStrokeWidth(pm.O(1.33f));
+        canvas.save();
+        loa.r(vp1.e(1.166f, 2.0f, pm.O(2.16f) * 3.0f), 2.0f, getBounds().centerY(), getBounds().centerX(), canvas);
+        for (int i = 0; i < 4; i++) {
+            if (i == 0) {
+                f = 1.0f - currentTimeMillis;
+            } else if (i == 3) {
+                f = currentTimeMillis;
+            } else {
+                f = 1.0f;
             }
+            paint2.setAlpha((int) (f * 255.0f * this.h));
+            canvas.save();
+            float V1 = pm.V1(0.5f, 1.0f, f);
+            canvas.scale(V1, V1);
+            canvas.drawPath(this.e, paint2);
+            canvas.restore();
+            canvas.translate(0.0f, pm.O(3.3260002f) * f);
         }
-        zzfVar.c = arrayList;
-        zzfVar.b = new CountDownLatch(((ArrayList) zzfVar.c).size());
-        ArrayList arrayList2 = (ArrayList) zzfVar.c;
-        int size = arrayList2.size();
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            ((vxa) obj).start();
+        canvas.restore();
+        paint2.setAlpha(alpha);
+        k61 k61Var = this.c;
+        if (k61Var != null) {
+            k61Var.invalidate();
         }
-        ((CountDownLatch) zzfVar.b).await();
-        Socket socket = (Socket) zzfVar.d;
-        if (socket != null) {
-            return socket;
-        }
-        Exception exc = (Exception) zzfVar.e;
-        if (exc != null) {
-            throw exc;
-        }
-        throw new f0g(44, "No viable interface to connect");
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return pm.M(18.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return pm.M(18.0f);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.h = i / 255.0f;
     }
 }

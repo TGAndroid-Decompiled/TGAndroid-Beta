@@ -1,49 +1,33 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class j87 implements RequestDelegate {
-    public final byte a = 0;
-    public final boolean b;
-    public final boolean c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+import android.content.Context;
+public final class j87 implements Runnable {
+    public final byte a;
+    public final s87 b;
+    public final Context c;
 
-    public j87(q87 q87Var, boolean z, i87 i87Var, String str, boolean z2) {
-        this.d = q87Var;
-        this.b = z;
-        this.e = i87Var;
-        this.f = str;
-        this.c = z2;
+    public j87(s87 s87Var, Context context, byte b) {
+        this.a = b;
+        this.b = s87Var;
+        this.c = context;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
+        Context context = this.c;
+        s87 s87Var = this.b;
         switch (b) {
             case 0:
-                q87 q87Var = (q87) obj3;
-                q87Var.getClass();
-                nm.h3(new ry6(q87Var, this.b, (i87) obj2, (String) obj, tL_error, tLObject, this.c));
+                s87Var.g0.a(false);
+                pm.h3(new j87(s87Var, context, (byte) 1));
                 return;
             default:
-                v4b v4bVar = (v4b) obj3;
-                v4bVar.getClass();
-                nm.h3(new ry6(v4bVar, tLObject, this.b, (TLRPC.Document) obj2, this.c, tL_error, (s9e) obj));
+                if (pm.G1(context)) {
+                    new gq8(43, s87Var.g0.J, context).show();
+                    return;
+                }
                 return;
         }
-    }
-
-    public j87(v4b v4bVar, boolean z, TLRPC.Document document, boolean z2, s9e s9eVar) {
-        this.d = v4bVar;
-        this.b = z;
-        this.e = document;
-        this.c = z2;
-        this.f = s9eVar;
     }
 }

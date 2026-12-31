@@ -1,53 +1,27 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class zwd extends TLMethod {
-    private int flags;
-    public int limit;
-    public String query;
-    public boolean refresh;
+    public String format;
+    public r7c theme;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-1096716611 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.items = new ArrayList<>();
-            tLObject2.chats = new ArrayList<>();
-            tLObject2.users = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (tad) TLObject.TLdeserialize("feed.forYouFeed", tLObject, inputSerializedData, i, z);
+        return c1d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "feed.getForYou";
+        return "account.getTheme";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(867755499);
-        int flag = TLObject.setFlag(this.flags, 2, this.refresh);
-        this.flags = flag;
-        if (this.query != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag2 = TLObject.setFlag(flag, 1, z);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.query);
-        }
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(978872812);
+        outputSerializedData.writeString(this.format);
+        this.theme.serializeToStream(outputSerializedData);
     }
 }

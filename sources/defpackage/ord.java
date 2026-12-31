@@ -1,40 +1,34 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class ord extends TLMethod {
-    public String code;
-    private int flags;
-    public k6d new_settings;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return c8d.a(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class ord extends nrd {
+    public ArrayList<iqb> chats;
+    public ArrayList<fwc> gifts;
+    public int hash;
+    public ArrayList<s8d> users;
 
     @Override
     public final String getName() {
-        return "auth.recoverPassword";
+        return "payments.starGifts";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt32(z);
+        this.gifts = Vector.deserialize(inputSerializedData, new ppd((byte) 7), z);
+        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(923364464);
-        int i = this.flags;
-        if (this.new_settings != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeString(this.code);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.new_settings.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(785918357);
+        outputSerializedData.writeInt32(this.hash);
+        Vector.serialize(outputSerializedData, this.gifts);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

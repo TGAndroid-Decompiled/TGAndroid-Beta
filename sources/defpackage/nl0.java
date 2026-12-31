@@ -1,98 +1,73 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class nl0 implements Cloneable {
-    public static final int[] c = new int[0];
-    public int b = 0;
-    public int[] a = c;
+import android.content.Context;
+import android.graphics.Point;
+import java.io.IOException;
+import java.nio.ByteBuffer;
+public final class nl0 extends epa {
+    public final Context r;
+    public final int s;
 
-    public final void a(boolean z) {
-        c(this.b + 1);
-        if (z) {
-            int[] iArr = this.a;
-            int i = this.b;
-            int i2 = i >>> 5;
-            iArr[i2] = iArr[i2] | (1 << (i & 31));
-        }
-        this.b++;
+    public nl0(Context context) {
+        super(new ia3[1], new ll0[1]);
+        this.r = context;
+        this.s = -1;
     }
 
-    public final void b(int i, int i2) {
-        if (i2 >= 0 && i2 <= 32) {
-            int i3 = this.b;
-            c(i3 + i2);
-            for (int i4 = i2 - 1; i4 >= 0; i4--) {
-                if (((1 << i4) & i) != 0) {
-                    int[] iArr = this.a;
-                    int i5 = i3 >>> 5;
-                    iArr[i5] = iArr[i5] | (1 << (i3 & 31));
+    @Override
+    public final ka3 g() {
+        return new ll0(this);
+    }
+
+    @Override
+    public final String getName() {
+        return "BitmapFactoryImageDecoder";
+    }
+
+    @Override
+    public final ga3 i(ia3 ia3Var, ka3 ka3Var, boolean z) {
+        boolean z2;
+        ll0 ll0Var = (ll0) ka3Var;
+        ByteBuffer byteBuffer = ia3Var.c;
+        byteBuffer.getClass();
+        a7i.q(byteBuffer.hasArray());
+        if (byteBuffer.arrayOffset() == 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        a7i.f(z2);
+        try {
+            int i = this.s;
+            if (i == -1) {
+                Context context = this.r;
+                if (context != null) {
+                    Point A = pjf.A(context);
+                    int i2 = A.x;
+                    int i3 = A.y;
+                    qq4 qq4Var = ia3Var.a;
+                    if (qq4Var != null) {
+                        int i4 = qq4Var.V;
+                        if (i4 != -1) {
+                            i2 *= i4;
+                        }
+                        int i5 = qq4Var.W;
+                        if (i5 != -1) {
+                            i3 *= i5;
+                        }
+                    }
+                    i = (Math.max(i2, i3) << 1) - 1;
+                } else {
+                    i = 4096;
                 }
-                i3++;
             }
-            this.b = i3;
-            return;
+            ll0Var.a = rz.h(byteBuffer.array(), byteBuffer.remaining(), null, i);
+            ll0Var.timeUs = ia3Var.e;
+            return null;
+        } catch (k48 e) {
+            return new Exception("Could not decode image data with BitmapFactory.", e);
+        } catch (IOException e2) {
+            return new Exception(e2);
         }
-        ej6.j("Num bits must be between 0 and 32");
-    }
-
-    public final void c(int i) {
-        if (i > (this.a.length << 5)) {
-            int[] iArr = new int[(((int) Math.ceil(i / 0.75f)) + 31) / 32];
-            int[] iArr2 = this.a;
-            System.arraycopy(iArr2, 0, iArr, 0, iArr2.length);
-            this.a = iArr;
-        }
-    }
-
-    public final Object clone() {
-        int i = this.b;
-        ?? obj = new Object();
-        obj.a = (int[]) this.a.clone();
-        obj.b = i;
-        return obj;
-    }
-
-    public final boolean d(int i) {
-        if ((this.a[i >>> 5] & (1 << (i & 31))) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int e() {
-        return (this.b + 7) / 8;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof nl0)) {
-            return false;
-        }
-        nl0 nl0Var = (nl0) obj;
-        if (this.b != nl0Var.b || !Arrays.equals(this.a, nl0Var.a)) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.a) + (this.b * 31);
-    }
-
-    public final String toString() {
-        char c2;
-        int i = this.b;
-        StringBuilder sb = new StringBuilder((i / 8) + i + 1);
-        for (int i2 = 0; i2 < this.b; i2++) {
-            if ((i2 & 7) == 0) {
-                sb.append(' ');
-            }
-            if (d(i2)) {
-                c2 = 'X';
-            } else {
-                c2 = '.';
-            }
-            sb.append(c2);
-        }
-        return sb.toString();
     }
 }

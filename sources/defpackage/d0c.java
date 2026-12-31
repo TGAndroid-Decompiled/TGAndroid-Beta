@@ -2,33 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class d0c extends TLObject {
-    public String data;
-
-    public static d0c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (2104790276 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (d0c) TLObject.TLdeserialize("dataJSON", tLObject, inputSerializedData, i, z);
-    }
-
+public class d0c extends c0c {
     @Override
     public final String getName() {
-        return "dataJSON";
+        return "inputChannel";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.data = inputSerializedData.readString(z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.channel_id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2104790276);
-        outputSerializedData.writeString(this.data);
+        outputSerializedData.writeInt32(-212145112);
+        outputSerializedData.writeInt64(this.channel_id);
+        outputSerializedData.writeInt64(this.access_hash);
     }
 }

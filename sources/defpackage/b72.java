@@ -1,130 +1,186 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Point;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public abstract class b72 extends zm8 {
-    public final ChatAttachAlertPhotoLayout a;
+import org.telegram.ui.ActionBar.a;
+public final class b72 extends View {
+    public final byte a;
 
-    public b72(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
-        this.a = chatAttachAlertPhotoLayout;
+    public b72(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 
     @Override
-    public final int D(int i, ydf ydfVar) {
-        boolean z;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.a;
-        r62 r62Var = chatAttachAlertPhotoLayout.N;
-        r62 r62Var2 = chatAttachAlertPhotoLayout.T;
-        w22 w22Var = chatAttachAlertPhotoLayout.d;
-        if (w22Var.Z2 < 0 || ChatAttachAlertPhotoLayout.V1.size() < w22Var.Z2 || w(i)) {
-            boolean z2 = ChatAttachAlertPhotoLayout.T1;
-            bw6 x0 = chatAttachAlertPhotoLayout.x0(i);
-            if (x0 != null && !chatAttachAlertPhotoLayout.o0(x0)) {
-                int i2 = 1;
-                if (ChatAttachAlertPhotoLayout.V1.size() + 1 <= chatAttachAlertPhotoLayout.E0()) {
-                    int f0 = chatAttachAlertPhotoLayout.f0(x0, -1);
-                    if (f0 == -1) {
-                        f0 = ChatAttachAlertPhotoLayout.W1.indexOf(Integer.valueOf(x0.C));
-                        z = true;
-                    } else {
-                        x0.s = null;
-                        z = false;
-                    }
-                    x0.s = ydfVar;
-                    int childCount = r62Var2.getChildCount();
-                    int i3 = 0;
-                    while (true) {
-                        if (i3 >= childCount) {
-                            break;
-                        }
-                        View childAt = r62Var2.getChildAt(i3);
-                        if ((childAt instanceof ei8) && ((Integer) childAt.getTag()).intValue() == i) {
-                            if ((w22Var.n1 instanceof yv1) && w22Var.a3) {
-                                ((ei8) childAt).e(f0, z, false);
-                            } else {
-                                ((ei8) childAt).e(-1, z, false);
-                            }
-                        } else {
-                            i3++;
-                        }
-                    }
-                    int childCount2 = r62Var.getChildCount();
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 >= childCount2) {
-                            break;
-                        }
-                        View childAt2 = r62Var.getChildAt(i4);
-                        if ((childAt2 instanceof ei8) && ((Integer) childAt2.getTag()).intValue() == i) {
-                            if ((w22Var.n1 instanceof yv1) && w22Var.a3) {
-                                ((ei8) childAt2).e(f0, z, false);
-                            } else {
-                                ((ei8) childAt2).e(-1, z, false);
-                            }
-                        } else {
-                            i4++;
-                        }
-                    }
-                    if (!z) {
-                        i2 = 2;
-                    }
-                    w22Var.m1(i2);
-                    return f0;
+    public final void onDraw(Canvas canvas) {
+        int i = 0;
+        float f = 0.0f;
+        switch (this.a) {
+            case 15:
+                if (!rf6.a0) {
+                    f = pm.M(20.0f);
                 }
-            }
+                float f2 = f;
+                float measuredHeight = getMeasuredHeight() - 1;
+                int measuredWidth = getMeasuredWidth();
+                if (rf6.a0) {
+                    i = pm.M(20.0f);
+                }
+                canvas.drawLine(f2, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, ave.h0);
+                return;
+            case 16:
+                if (!rf6.a0) {
+                    f = pm.M(20.0f);
+                }
+                float f3 = f;
+                float measuredHeight2 = getMeasuredHeight() - 1;
+                int measuredWidth2 = getMeasuredWidth();
+                if (rf6.a0) {
+                    i = pm.M(20.0f);
+                }
+                canvas.drawLine(f3, measuredHeight2, measuredWidth2 - i, getMeasuredHeight() - 1, ave.h0);
+                return;
+            case 17:
+                if (!rf6.a0) {
+                    f = pm.M(20.0f);
+                }
+                float f4 = f;
+                float measuredHeight3 = getMeasuredHeight() - 1;
+                int measuredWidth3 = getMeasuredWidth();
+                if (rf6.a0) {
+                    i = pm.M(20.0f);
+                }
+                canvas.drawLine(f4, measuredHeight3, measuredWidth3 - i, getMeasuredHeight() - 1, ave.h0);
+                return;
+            case 18:
+                if (!rf6.a0) {
+                    f = pm.M(20.0f);
+                }
+                float f5 = f;
+                float measuredHeight4 = getMeasuredHeight() - 1;
+                int measuredWidth4 = getMeasuredWidth();
+                if (rf6.a0) {
+                    i = pm.M(20.0f);
+                }
+                canvas.drawLine(f5, measuredHeight4, measuredWidth4 - i, getMeasuredHeight() - 1, ave.h0);
+                return;
+            case 28:
+                super.onDraw(canvas);
+                canvas.drawLine(0.0f, pm.M(14.0f), 2.0f, getMeasuredHeight() - pm.M(14.0f), ave.h0);
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
         }
-        return -1;
     }
 
     @Override
-    public final int G() {
-        return ChatAttachAlertPhotoLayout.V1.size();
-    }
-
-    @Override
-    public final boolean O() {
-        w22 w22Var = this.a.d;
-        if (w22Var != null && w22Var.r1) {
-            return true;
+    public final void onMeasure(int i, int i2) {
+        boolean z;
+        float f;
+        float f2 = 8.0f;
+        switch (this.a) {
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(6.0f), 1073741824));
+                return;
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (pm.q.y * 0.4f), 1073741824));
+                return;
+            case 3:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pm.M(300.0f), 1073741824));
+                return;
+            case 4:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(60.0f), 1073741824));
+                return;
+            case 5:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pm.M(52.0f), 1073741824));
+                return;
+            case 6:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(4.0f), 1073741824));
+                return;
+            case 7:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(81.0f), 1073741824));
+                return;
+            case 8:
+                Point point = pm.q;
+                int i3 = point.x;
+                int i4 = point.y;
+                if (i3 < i4) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                float f3 = i4;
+                if (z) {
+                    f = 0.56f;
+                } else {
+                    f = 0.3f;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (f3 * f), 1073741824));
+                return;
+            case 9:
+                setMeasuredDimension(View.MeasureSpec.getSize(i), a.getCurrentActionBarHeight());
+                return;
+            case 10:
+                if (rd5.t5) {
+                    f2 = 0.0f;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(f2), 1073741824));
+                return;
+            case 11:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(5.0f), 1073741824));
+                return;
+            case 12:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(16.0f), 1073741824));
+                return;
+            case 13:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(52.0f), 1073741824));
+                return;
+            case 14:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pm.M(8.0f), 1073741824));
+                return;
+            case 15:
+            case 16:
+            case 17:
+            case 18:
+            case 28:
+            default:
+                super.onMeasure(i, i2);
+                return;
+            case 19:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pm.M(12.0f), 1073741824));
+                return;
+            case 20:
+                setMeasuredDimension(View.MeasureSpec.getSize(i), pm.M(36.0f));
+                return;
+            case 21:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(68.0f), 1073741824));
+                return;
+            case 22:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pm.M(7.33f), 1073741824));
+                return;
+            case 23:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pm.M(16.0f), 1073741824));
+                return;
+            case 24:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pm.M(52.0f), 1073741824));
+                return;
+            case 25:
+                super.onMeasure(i, i2);
+                setPivotX(getMeasuredWidth() / 2);
+                setPivotY(getMeasuredHeight());
+                return;
+            case 26:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(52.0f), 1073741824));
+                return;
+            case 27:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(32.0f), 1073741824));
+                return;
+            case 29:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(4.0f), 1073741824));
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final int S(int i) {
-        boolean z = ChatAttachAlertPhotoLayout.T1;
-        bw6 x0 = this.a.x0(i);
-        if (x0 == null) {
-            return -1;
-        }
-        return ChatAttachAlertPhotoLayout.W1.indexOf(Integer.valueOf(x0.C));
-    }
-
-    @Override
-    public final ArrayList d() {
-        return ChatAttachAlertPhotoLayout.W1;
-    }
-
-    @Override
-    public final void m() {
-        boolean z = ChatAttachAlertPhotoLayout.T1;
-        this.a.X0();
-    }
-
-    @Override
-    public final HashMap u() {
-        return ChatAttachAlertPhotoLayout.V1;
-    }
-
-    @Override
-    public final boolean w(int i) {
-        boolean z = ChatAttachAlertPhotoLayout.T1;
-        bw6 x0 = this.a.x0(i);
-        if (x0 != null && ChatAttachAlertPhotoLayout.V1.containsKey(Integer.valueOf(x0.C))) {
-            return true;
-        }
-        return false;
     }
 }

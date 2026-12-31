@@ -1,24 +1,22 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class sld extends qld {
-    @Override
-    public final String getName() {
-        return "users.usersSlice";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.count = inputSerializedData.readInt32(z);
-        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(828000628);
-        outputSerializedData.writeInt32(this.count);
-        Vector.serialize(outputSerializedData, this.users);
+import org.telegram.tgnet.TLObject;
+public abstract class sld extends TLObject {
+    public static sld a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != 1146512295) {
+            if (i != 1640638931) {
+                tLObject = null;
+            } else {
+                ?? tLObject2 = new TLObject();
+                tLObject2.users = new ArrayList<>();
+                tLObject = tLObject2;
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (sld) TLObject.TLdeserialize("messages.ChatInviteJoinResult", tLObject, inputSerializedData, i, z);
     }
 }

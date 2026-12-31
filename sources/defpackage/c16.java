@@ -1,34 +1,36 @@
 package defpackage;
 
-import android.graphics.Path;
 import android.view.View;
-public final class c16 implements ubf {
-    public final byte a;
-    public final float b;
-    public final float c;
-    public final View d;
+import android.view.ViewTreeObserver;
+public final class c16 implements View.OnAttachStateChangeListener {
+    public final boolean a;
+    public final View b;
+    public final d16 c;
 
-    public c16(View view, float f, float f2, byte b) {
-        this.a = b;
-        this.d = view;
-        this.b = f;
-        this.c = f2;
+    public c16(d16 d16Var, boolean z, View view) {
+        this.c = d16Var;
+        this.a = z;
+        this.b = view;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        float f = this.c;
-        float f2 = this.b;
-        View view = this.d;
-        switch (b) {
-            case 0:
-                ((d16) view).b(f2, f, (Path) obj);
-                return;
-            default:
-                Boolean bool = (Boolean) obj;
-                ((qsa) view).n(f2, f);
-                return;
+    public final void onViewAttachedToWindow(View view) {
+        boolean z = this.a;
+        d16 d16Var = this.c;
+        if (z) {
+            d16Var.b = view.getRootView();
         }
+        View view2 = this.b;
+        view2.getViewTreeObserver().addOnGlobalLayoutListener(d16Var.j);
+        view2.addOnLayoutChangeListener(d16Var.i);
+    }
+
+    @Override
+    public final void onViewDetachedFromWindow(View view) {
+        View view2 = this.b;
+        ViewTreeObserver viewTreeObserver = view2.getViewTreeObserver();
+        d16 d16Var = this.c;
+        viewTreeObserver.removeOnGlobalLayoutListener(d16Var.j);
+        view2.removeOnLayoutChangeListener(d16Var.i);
     }
 }

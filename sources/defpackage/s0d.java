@@ -1,30 +1,38 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class s0d extends rvc {
-    public ukc peer;
-    public TLRPC.Reaction reaction;
-    public int story_id;
+import org.telegram.tgnet.TLObject;
+public abstract class s0d extends TLObject {
+    public boolean blocked;
+    public boolean blocked_my_stories_from;
+    public int date;
+    public fac message;
+    public long paid_reaction_count;
+    public boolean paid_unlocked;
+    public bnc peer_id;
+    public qqc reaction;
+    public e0d story;
+    public long user_id;
 
-    @Override
-    public final String getName() {
-        return "updateSentStoryReaction";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.story_id = inputSerializedData.readInt32(z);
-        this.reaction = TLRPC.Reaction.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2103604867);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.story_id);
-        this.reaction.serializeToStream(outputSerializedData);
+    public static s0d a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        switch (i) {
+            case -1870436597:
+                tLObject = new TLObject();
+                break;
+            case -1329730875:
+                tLObject = new TLObject();
+                break;
+            case -1116418231:
+                tLObject = new TLObject();
+                break;
+            case 253083585:
+                tLObject = new TLObject();
+                break;
+            default:
+                tLObject = null;
+                break;
+        }
+        return (s0d) TLObject.TLdeserialize("StoryView", tLObject, inputSerializedData, i, z);
     }
 }

@@ -1,27 +1,8 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
-public final class lud extends TLMethod {
-    public y4c channel;
-    public boolean enabled;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "channels.toggleAntiSpam";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1760814315);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.enabled);
-    }
+public abstract class lud extends TLObject {
+    public int count;
+    public ArrayList<s8d> users = new ArrayList<>();
 }

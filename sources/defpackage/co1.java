@@ -1,51 +1,48 @@
 package defpackage;
+public final class co1 implements rjf {
+    public final byte a;
+    public final wu1 b;
+    public final String c;
+    public final zv0 d;
 
-import android.content.Context;
-import android.text.style.CharacterStyle;
-public final class co1 implements Runnable {
-    public final byte a = 1;
-    public final int b;
-    public final byte c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-
-    public co1(yv1 yv1Var, int i, int i2, CharacterStyle characterStyle, pd2 pd2Var) {
-        this.d = yv1Var;
-        this.b = i;
-        this.c = i2;
-        this.e = characterStyle;
-        this.f = pd2Var;
+    public co1(byte b, zv0 zv0Var, wu1 wu1Var, String str) {
+        this.a = b;
+        this.b = wu1Var;
+        this.c = str;
+        this.d = zv0Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        Object obj = this.f;
-        byte b2 = this.c;
-        int i = this.b;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
+        zv0 zv0Var = this.d;
+        String str = this.c;
+        wu1 wu1Var = this.b;
+        Boolean bool = (Boolean) obj;
+        Boolean bool2 = (Boolean) obj2;
+        wu1Var.getClass();
         switch (b) {
             case 0:
-                yv1 yv1Var = (yv1) obj3;
-                yv1Var.Gc = i;
-                yv1Var.Hc = b2;
-                yv1Var.Ic = (CharacterStyle) obj2;
-                ((pd2) obj).invalidate();
+                if (bool.booleanValue()) {
+                    if (bool2.booleanValue()) {
+                        wu1Var.getMessagesController().m(str, false);
+                    }
+                    zv0Var.run();
+                    wu1Var.getParentActivity();
+                    j4h.p(str);
+                    return;
+                }
                 return;
             default:
-                zrf zrfVar = (zrf) obj;
-                nm.h3(new def((csf) obj3, new yrf(((Context) obj2).getApplicationContext(), i, b2, zrfVar), zrfVar, (byte) 15));
+                if (bool.booleanValue()) {
+                    if (bool2.booleanValue()) {
+                        wu1Var.getMessagesController().m(str, true);
+                    }
+                    zv0Var.run();
+                    j4h.o(wu1Var.getParentActivity(), str, false, null);
+                    return;
+                }
                 return;
         }
-    }
-
-    public co1(csf csfVar, Context context, int i, int i2, zrf zrfVar) {
-        this.d = csfVar;
-        this.e = context;
-        this.b = i;
-        this.c = i2;
-        this.f = zrfVar;
     }
 }

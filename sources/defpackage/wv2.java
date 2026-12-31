@@ -1,63 +1,69 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class wv2 implements Runnable {
-    public final byte a = 0;
-    public final byte b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
+import org.telegram.messenger.voip.VoIPPendingCall;
+public final class wv2 implements ss7 {
+    public final byte a;
+    public final Object b;
 
-    public wv2(cw2 cw2Var, TLRPC.FileLocation fileLocation, g6c g6cVar, TLObject tLObject, TLRPC.FileLocation fileLocation2, int i) {
-        this.c = cw2Var;
-        this.d = fileLocation;
-        this.f = g6cVar;
-        this.h = tLObject;
-        this.e = fileLocation2;
-        this.b = i;
+    public wv2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void run() {
+    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
+        za zaVar;
         byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
-        Object obj5 = this.c;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                ((cw2) obj5).o0((TLRPC.FileLocation) obj4, (g6c) obj2, (TLObject) obj, (TLRPC.FileLocation) obj3, this.b);
+                y40 y40Var = (y40) obj;
+                if (i == 25) {
+                    y40Var.o(false);
+                    return;
+                }
+                return;
+            case 1:
+                pte pteVar = (pte) obj;
+                if (i == 269) {
+                    pteVar.getTextView().invalidate();
+                    return;
+                }
+                return;
+            case 2:
+                h85 h85Var = (h85) obj;
+                if (h85Var.p >= 0 && h85Var.i()) {
+                    h85Var.r();
+                    return;
+                }
+                return;
+            case 3:
+                ((ky0) obj).invalidate();
+                return;
+            case 4:
+                h59 h59Var = (h59) obj;
+                if (objArr.length > 1 && objArr[1] == h59Var.n2) {
+                    h59Var.y0();
+                    return;
+                }
+                return;
+            case 5:
+                bre breVar = (bre) obj;
+                if (i == 263) {
+                    pm.h3(new ocb(breVar, (byte) 11));
+                    return;
+                }
+                return;
+            case 6:
+                VoIPPendingCall.b((VoIPPendingCall) obj, i, i2, objArr);
                 return;
             default:
-                zz6 zz6Var = (zz6) obj5;
-                boolean[] zArr = (boolean[]) obj4;
-                ArrayList arrayList = (ArrayList) obj3;
-                Context context = (Context) obj2;
-                e eVar = (e) obj;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        zz6Var.l2(context, 0, eVar, null, true, (TLObject) arrayList.get(i), ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set, null, this.b, false);
-                    }
+                m3g m3gVar = (m3g) obj;
+                if (!m3gVar.r && (zaVar = m3gVar.a) != null) {
+                    zaVar.j3.O(true);
                     return;
                 }
                 return;
         }
-    }
-
-    public wv2(zz6 zz6Var, boolean[] zArr, ArrayList arrayList, Context context, e eVar, int i) {
-        this.c = zz6Var;
-        this.d = zArr;
-        this.e = arrayList;
-        this.f = context;
-        this.h = eVar;
-        this.b = i;
     }
 }

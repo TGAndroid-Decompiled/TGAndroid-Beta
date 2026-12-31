@@ -1,41 +1,60 @@
 package defpackage;
 
-import android.view.MenuItem;
-import java.lang.reflect.Method;
-public final class dqb implements MenuItem.OnMenuItemClickListener {
-    public static final Class[] d = {MenuItem.class};
-    public final byte a = 0;
-    public Object b;
-    public Object c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class dqb extends cqb {
+    public final byte a;
 
-    public dqb(x97 x97Var, MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
-        this.c = x97Var;
-        this.b = onMenuItemClickListener;
+    public dqb(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final boolean onMenuItemClick(MenuItem menuItem) {
+    public final String getName() {
         switch (this.a) {
             case 0:
-                Object obj = this.b;
-                Method method = (Method) this.c;
-                boolean z = false;
-                try {
-                    if (method.getReturnType() == Boolean.TYPE) {
-                        z = ((Boolean) method.invoke(obj, menuItem)).booleanValue();
-                    } else {
-                        method.invoke(obj, menuItem);
-                        z = true;
-                    }
-                } catch (Exception e) {
-                    cze.i(e);
-                }
-                return z;
+                return "channelParticipantsAdmins";
+            case 1:
+                return "channelParticipantsBanned";
+            case 2:
+                return "channelParticipantsKicked";
             default:
-                return ((MenuItem.OnMenuItemClickListener) this.b).onMenuItemClick(((x97) this.c).f(menuItem));
+                return "channelParticipantsRecent";
         }
     }
 
-    public dqb() {
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        switch (this.a) {
+            case 1:
+                this.q = inputSerializedData.readString(z);
+                return;
+            case 2:
+                this.q = inputSerializedData.readString(z);
+                return;
+            default:
+                super.readParams(inputSerializedData, z);
+                return;
+        }
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        switch (this.a) {
+            case 0:
+                outputSerializedData.writeInt32(-1268741783);
+                return;
+            case 1:
+                outputSerializedData.writeInt32(338142689);
+                outputSerializedData.writeString(this.q);
+                return;
+            case 2:
+                outputSerializedData.writeInt32(-1548400251);
+                outputSerializedData.writeString(this.q);
+                return;
+            default:
+                outputSerializedData.writeInt32(-566281095);
+                return;
+        }
     }
 }

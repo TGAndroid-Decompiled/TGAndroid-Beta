@@ -2,31 +2,34 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public class a5d extends z4d {
-    public static final int constructor = 475467473;
+import org.telegram.tgnet.TLObject;
+public final class a5d extends a2d {
+    public long channel_id;
+    public boolean exception;
+    private int flags;
+    public bnc saved_peer_id;
 
     @Override
-    public String getName() {
-        return "webDocument";
+    public final String getName() {
+        return "updateMonoForumNoPaidException";
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.url = inputSerializedData.readString(z);
-        this.access_hash = inputSerializedData.readInt64(z);
-        this.size = inputSerializedData.readInt32(z);
-        this.mime_type = inputSerializedData.readString(z);
-        this.attributes = Vector.deserialize(inputSerializedData, new nfe((byte) 7), z);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.exception = TLObject.hasFlag(readInt32, 1);
+        this.channel_id = inputSerializedData.readInt64(z);
+        this.saved_peer_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
-    public void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(475467473);
-        outputSerializedData.writeString(this.url);
-        outputSerializedData.writeInt64(this.access_hash);
-        outputSerializedData.writeInt32(this.size);
-        outputSerializedData.writeString(this.mime_type);
-        Vector.serialize(outputSerializedData, this.attributes);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1618924792);
+        int flag = TLObject.setFlag(this.flags, 1, this.exception);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.channel_id);
+        this.saved_peer_id.serializeToStream(outputSerializedData);
     }
 }

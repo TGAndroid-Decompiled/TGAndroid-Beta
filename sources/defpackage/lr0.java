@@ -1,62 +1,101 @@
 package defpackage;
 
-import android.text.style.ClickableSpan;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLRPC;
-public final class lr0 implements nbf {
-    public final byte a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class lr0 extends Drawable {
+    public final long a;
+    public final Drawable b;
+    public final Paint c;
+    private final Path d;
+    public boolean e;
+    public final un f;
 
-    public lr0(byte b) {
-        this.a = b;
+    public lr0(Context context) {
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Path path = new Path();
+        this.d = path;
+        this.e = false;
+        this.f = new un(new mz(this, (byte) 26), 420L, t43.h, 0);
+        this.a = System.currentTimeMillis();
+        this.b = c50.e(context, 2131231253);
+        paint.setPathEffect(new CornerPathEffect(pm.M(1.0f)));
+        path.rewind();
+        path.moveTo(-pm.O(1.33f), pm.O(0.16f));
+        path.lineTo(-pm.O(1.33f), -pm.O(3.5f));
+        path.lineTo(pm.O(1.33f), -pm.O(3.5f));
+        path.lineTo(pm.O(1.33f), pm.O(0.16f));
+        path.lineTo(pm.O(3.5f), pm.O(0.16f));
+        path.lineTo(0.0f, pm.O(3.5f));
+        path.lineTo(-pm.O(3.5f), pm.O(0.16f));
+        path.close();
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                TLEnumObject tLEnumObject = (TLEnumObject) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                return;
-            case 1:
-                ArrayList arrayList = (ArrayList) obj;
-                f8f f8fVar = (f8f) obj2;
-                ArrayList p = x3f.p();
-                int size = p.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj3 = p.get(i);
-                    i++;
-                    int i2 = ct0.b;
-                    v6f M = v6f.M(ct0.class);
-                    M.H = (p3f) obj3;
-                    arrayList.add(M);
-                }
-                return;
-            case 2:
-                y1d y1dVar = (y1d) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                return;
-            case 3:
-                ClickableSpan clickableSpan = (ClickableSpan) obj;
-                TextView textView = (TextView) obj2;
-                return;
-            default:
-                Boolean bool = (Boolean) obj;
-                HashSet<Long> hashSet = (HashSet) obj2;
-                VoIPService sharedInstance = VoIPService.getSharedInstance();
-                if (sharedInstance != null) {
-                    sharedInstance.convertToConferenceCall(bool.booleanValue(), hashSet);
-                    return;
-                }
-                return;
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        Drawable drawable = this.b;
+        drawable.setBounds(bounds);
+        drawable.draw(canvas);
+        float e = this.f.e(this.e);
+        if (e > 0.0f) {
+            canvas.save();
+            canvas.translate(getBounds().centerX(), getBounds().centerY());
+            canvas.translate(-pm.O(8.166f), pm.O(5.0f));
+            float f = (e * 0.5f) + 0.5f;
+            canvas.scale(f, f);
+            int q1 = ave.q1(0.4f, -1);
+            Paint paint = this.c;
+            paint.setColor(q1);
+            canvas.drawPath(this.d, paint);
+            float currentTimeMillis = ((float) ((System.currentTimeMillis() - this.a) % 450)) / 450.0f;
+            float f2 = 0.5f + currentTimeMillis;
+            canvas.save();
+            canvas.clipRect(-pm.M(5.0f), pm.V1(-pm.O(3.5f), pm.O(3.5f), currentTimeMillis), pm.M(5.0f), pm.V1(-pm.O(3.5f), pm.O(3.5f), f2));
+            paint.setColor(ave.q1(1.0f, -1));
+            canvas.drawPath(this.d, paint);
+            canvas.restore();
+            if (f2 > 1.0f) {
+                canvas.save();
+                canvas.clipRect(-pm.M(5.0f), pm.V1(-pm.O(3.5f), pm.O(3.5f), 0.0f), pm.M(5.0f), pm.V1(-pm.O(3.5f), pm.O(3.5f), f2 - 1.0f));
+                paint.setColor(ave.q1(1.0f, -1));
+                canvas.drawPath(this.d, paint);
+                canvas.restore();
+            }
+            canvas.restore();
+            invalidateSelf();
         }
     }
 
-    public lr0(Object obj, byte b) {
-        this.a = b;
+    @Override
+    public final int getIntrinsicHeight() {
+        return this.b.getIntrinsicHeight();
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return this.b.getIntrinsicWidth();
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.c.setColorFilter(colorFilter);
+        this.b.setColorFilter(colorFilter);
     }
 }

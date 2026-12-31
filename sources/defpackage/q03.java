@@ -1,47 +1,45 @@
 package defpackage;
 
-import android.util.Log;
-import j$.util.Objects;
-import java.io.File;
-import java.util.Collections;
-import java.util.List;
-public final class q03 {
-    public final q83 a;
-    public final d57 b;
+import android.os.Looper;
+public final class q03 extends hv4 implements fu4 {
+    public final byte a;
 
-    public q03(q83 q83Var, bi4 bi4Var) {
-        this.a = q83Var;
-        this.b = new d57(bi4Var);
+    public q03(int i, Object obj, Class cls, String str, String str2, int i2, byte b) {
+        super(i, obj, cls, str, str2, i2);
+        this.a = b;
     }
 
-    public final String a(String str) {
-        String substring;
-        d57 d57Var = this.b;
-        synchronized (d57Var) {
-            if (Objects.equals((String) d57Var.c, str)) {
-                return (String) d57Var.d;
-            }
-            p03 p03Var = d57.n;
-            File file = new File((File) ((bi4) d57Var.b).d, str);
-            file.mkdirs();
-            List e = bi4.e(file.listFiles(p03Var));
-            if (e.isEmpty()) {
-                substring = null;
-                Log.w("FirebaseCrashlytics", "Unable to read App Quality Sessions session id.", null);
-            } else {
-                substring = ((File) Collections.min(e, d57.r)).getName().substring(4);
-            }
-            return substring;
-        }
-    }
-
-    public final void b(String str) {
-        d57 d57Var = this.b;
-        synchronized (d57Var) {
-            if (!Objects.equals((String) d57Var.c, str)) {
-                d57.X((bi4) d57Var.b, str, (String) d57Var.d);
-                d57Var.c = str;
-            }
+    @Override
+    public final Object invoke() {
+        byte b = this.a;
+        boolean z = false;
+        fgf fgfVar = fgf.a;
+        switch (b) {
+            case 0:
+                ((r03) this.receiver).getClass();
+                String name = Thread.currentThread().getName();
+                name.getClass();
+                if (zfb.f(0, 2, name, "Firebase Background Thread #") >= 0) {
+                    z = true;
+                }
+                return Boolean.valueOf(z);
+            case 1:
+                ((r03) this.receiver).getClass();
+                String name2 = Thread.currentThread().getName();
+                name2.getClass();
+                if (zfb.f(0, 2, name2, "Firebase Blocking Thread #") >= 0) {
+                    z = true;
+                }
+                return Boolean.valueOf(z);
+            case 2:
+                ((r03) this.receiver).getClass();
+                return Boolean.valueOf(!Looper.getMainLooper().isCurrentThread());
+            case 3:
+                ((tx7) this.receiver).c();
+                return fgfVar;
+            default:
+                ((tx7) this.receiver).c();
+                return fgfVar;
         }
     }
 }

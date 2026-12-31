@@ -1,28 +1,18 @@
 package defpackage;
+public final class d3i {
+    public final Long a;
+    public final Long b;
+    public final Long c;
+    public final Long d;
+    public final Long e;
+    public final Long f;
 
-import java.util.concurrent.Callable;
-public final class d3i implements Callable {
-    public final byte a;
-    public final ssa b;
-
-    public d3i(ssa ssaVar, byte b) {
-        this.a = b;
-        this.b = ssaVar;
-    }
-
-    @Override
-    public final Object call() {
-        switch (this.a) {
-            case 0:
-                return this.b.a();
-            case 1:
-                return this.b.a();
-            case 2:
-                return this.b.a();
-            case 3:
-                return this.b.a();
-            default:
-                return this.b.a();
-        }
+    public d3i(r2i r2iVar) {
+        this.a = r2iVar.a;
+        this.b = r2iVar.b;
+        this.c = r2iVar.c;
+        this.d = r2iVar.d;
+        this.e = r2iVar.e;
+        this.f = r2iVar.f;
     }
 }

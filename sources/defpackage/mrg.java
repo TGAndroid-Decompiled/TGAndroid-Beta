@@ -1,17 +1,29 @@
 package defpackage;
-public final class mrg implements s08 {
-    public static final mrg a = new Object();
 
-    static {
-        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)));
+import java.util.AbstractMap;
+public final class mrg extends sng {
+    public final rrg h;
+
+    public mrg(rrg rrgVar) {
+        super((byte) 0);
+        this.h = rrgVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        rrg rrgVar = this.h;
+        hli.a(i, rrgVar.r ? 1 : 0);
+        Object[] objArr = rrgVar.n;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override
+    public final int size() {
+        return this.h.r ? 1 : 0;
     }
 }

@@ -1,30 +1,9 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public abstract class dmc extends TLObject {
-    public long id;
-    public String ip;
-    public String ipv6;
-    public String password;
-    public byte[] peer_tag;
-    public int port;
-    public boolean stun;
-    public boolean tcp;
-    public boolean turn;
-    public String username;
-
-    public static dmc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1665063993) {
-            if (i != 1667228533) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            tLObject = new TLObject();
-        }
-        return (dmc) TLObject.TLdeserialize("PhoneConnection", tLObject, inputSerializedData, i, z);
+public final class dmc extends cmc {
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.text = urc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 }

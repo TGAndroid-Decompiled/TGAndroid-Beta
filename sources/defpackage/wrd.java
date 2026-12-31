@@ -1,39 +1,51 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class wrd extends TLMethod {
-    public boolean auto_code_entry;
-    public String first_name;
+import org.telegram.tgnet.Vector;
+public final class wrd extends TLObject {
+    public int count;
     private int flags;
-    public String last_name;
-    public boolean no_joined_notifications;
-    public String phone_code_hash;
-    public String phone_number;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return c8d.a(inputSerializedData, i, z);
-    }
+    public String next_offset;
+    public ArrayList<wxc> suggested_bots;
+    public ArrayList<s8d> users;
 
     @Override
     public final String getName() {
-        return "auth.signUp";
+        return "payments.suggestedStarRefBots";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.count = inputSerializedData.readInt32(z);
+        this.suggested_bots = Vector.deserialize(inputSerializedData, new ppd((byte) 17), z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.next_offset = inputSerializedData.readString(z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1429752041);
-        int flag = TLObject.setFlag(this.flags, 1, this.no_joined_notifications);
+        boolean z;
+        outputSerializedData.writeInt32(-1261053863);
+        int i = this.flags;
+        if (this.next_offset != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.auto_code_entry);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        outputSerializedData.writeString(this.phone_number);
-        outputSerializedData.writeString(this.phone_code_hash);
-        outputSerializedData.writeString(this.first_name);
-        outputSerializedData.writeString(this.last_name);
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.count);
+        Vector.serialize(outputSerializedData, this.suggested_bots);
+        Vector.serialize(outputSerializedData, this.users);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.next_offset);
+        }
     }
 }

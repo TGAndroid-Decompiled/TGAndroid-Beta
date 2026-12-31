@@ -1,10 +1,19 @@
 package defpackage;
-public final class ype {
-    public final n55 a;
-    public final long b;
 
-    public ype(n55 n55Var, long j) {
-        this.a = n55Var;
-        this.b = j;
-    }
+import android.graphics.Canvas;
+import android.view.View;
+public interface ype extends kte {
+    int b();
+
+    void d(Canvas canvas, View view);
+
+    void h(View view);
+
+    void i(int i);
+
+    void j(int i);
+
+    void k(View view);
+
+    void l(int i);
 }

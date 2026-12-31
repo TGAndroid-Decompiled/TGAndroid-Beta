@@ -1,37 +1,12 @@
 package defpackage;
+public final class pdf {
+    public final float a;
+    public final int b;
+    public final int c;
 
-import org.telegram.messenger.voip.VideoCapturerDevice;
-public final class pdf implements Runnable {
-    public final byte a = 0;
-    public final VideoCapturerDevice b;
-    public final long c;
-    public final int d;
-
-    public pdf(VideoCapturerDevice videoCapturerDevice, int i, long j) {
-        this.b = videoCapturerDevice;
-        this.d = i;
-        this.c = j;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        long j = this.c;
-        VideoCapturerDevice videoCapturerDevice = this.b;
-        switch (b) {
-            case 0:
-                VideoCapturerDevice.j(videoCapturerDevice, i, j);
-                return;
-            default:
-                VideoCapturerDevice.i(videoCapturerDevice, i, j);
-                return;
-        }
-    }
-
-    public pdf(VideoCapturerDevice videoCapturerDevice, long j, int i) {
-        this.b = videoCapturerDevice;
-        this.c = j;
-        this.d = i;
+    public pdf(float f, int i, int i2) {
+        this.a = f;
+        this.b = i;
+        this.c = i2;
     }
 }

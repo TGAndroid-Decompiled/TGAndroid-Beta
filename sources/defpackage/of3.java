@@ -1,206 +1,164 @@
 package defpackage;
 
-import android.util.Log;
-import android.view.ViewGroup;
-import java.util.ArrayList;
+import java.lang.reflect.Array;
+import java.nio.ByteBuffer;
+import java.util.Arrays;
+import java.util.Collection;
 import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.NoSuchElementException;
-public final class of3 {
-    public final ViewGroup a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public boolean d;
-    public boolean e;
+public abstract class of3 {
+    public static final Object[] a = new Object[0];
 
-    public of3(ViewGroup viewGroup) {
-        viewGroup.getClass();
-        this.a = viewGroup;
-        this.b = new ArrayList();
-        this.c = new ArrayList();
-    }
-
-    public final void a(ArrayList arrayList, boolean z) {
-        if (cv4.K(2)) {
-            Log.v("FragmentManager", "Collecting Effects");
-        }
-        Iterator it = arrayList.iterator();
-        if (!it.hasNext()) {
-            ListIterator listIterator = arrayList.listIterator(arrayList.size());
-            if (!listIterator.hasPrevious()) {
-                if (cv4.K(2)) {
-                    Log.v("FragmentManager", "Executing operations from null to null");
-                }
-                if (!arrayList.isEmpty()) {
-                    mya myaVar = (mya) h50.g(1, arrayList);
-                    throw null;
-                }
-                throw new NoSuchElementException("List is empty.");
-            }
-            mya myaVar2 = (mya) listIterator.previous();
-            throw null;
-        }
-        mya myaVar3 = (mya) it.next();
-        throw null;
-    }
-
-    public final void b() {
-        if (!this.a.isAttachedToWindow()) {
-            c();
-            this.e = false;
-            return;
-        }
-        synchronized (this.b) {
-            ArrayList arrayList = new ArrayList(this.c);
-            this.c.clear();
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                mya myaVar = (mya) obj;
-                if (this.b.isEmpty()) {
-                    myaVar.getClass();
+    public static void a(pe peVar, pe peVar2) {
+        boolean H;
+        int[] iArr = {0};
+        do {
+            H = peVar.H(iArr[0]);
+            iArr[0] = iArr[0] + 1;
+            int U = peVar.U(iArr, 2);
+            if (U != 0) {
+                if (U != 1) {
+                    if (U == 2) {
+                        wr[] wrVarArr = new wr[2];
+                        pf3.d(peVar, iArr, wrVarArr);
+                        b(peVar, iArr, peVar2, wrVarArr[0], wrVarArr[1]);
+                    } else {
+                        throw new Exception(String.format("[%s] Bad compression type '11' at the bit index '%d'.", of3.class.getSimpleName(), Integer.valueOf(iArr[0])));
+                    }
                 } else {
-                    throw null;
+                    b(peVar, iArr, peVar2, hm4.e, cm4.e);
                 }
+            } else {
+                int i = ((iArr[0] + 7) & (-8)) / 8;
+                int B = (peVar.B(i) & 255) + ((peVar.B(i + 1) & 255) << 8);
+                int i2 = i + 4;
+                peVar2.getClass();
+                byte[] array = ((ByteBuffer) peVar.c).array();
+                int capacity = ((ByteBuffer) peVar2.c).capacity();
+                int i3 = peVar2.b + B;
+                if (capacity < i3) {
+                    peVar2.u(i3 + 1024);
+                }
+                ((ByteBuffer) peVar2.c).put(array, i2, B);
+                peVar2.b += B;
+                iArr[0] = (i2 + B) << 3;
             }
-            int size2 = arrayList.size();
-            int i2 = 0;
-            while (i2 < size2) {
-                Object obj2 = arrayList.get(i2);
-                i2++;
-                mya myaVar2 = (mya) obj2;
-                if (this.d) {
-                    if (cv4.K(2)) {
-                        Log.v("FragmentManager", "SpecialEffectsController: Completing non-seekable operation " + myaVar2);
+            if (peVar.b <= iArr[0] / 8) {
+                H = true;
+                continue;
+            }
+        } while (!H);
+    }
+
+    public static void b(pe peVar, int[] iArr, pe peVar2, wr wrVar, wr wrVar2) {
+        while (true) {
+            int q = wrVar.q(peVar, iArr);
+            if (q == 256) {
+                return;
+            }
+            if (q >= 0 && q <= 255) {
+                peVar2.R(q);
+            } else {
+                int e = pf3.e(peVar, iArr, q);
+                int c = pf3.c(peVar, iArr, wrVar2);
+                int i = peVar2.b;
+                byte[] bArr = new byte[e];
+                int i2 = i - c;
+                int i3 = 0;
+                int i4 = i2;
+                while (i3 < e) {
+                    if (i <= i4) {
+                        i4 = i2;
                     }
-                    myaVar2.b();
-                    throw null;
+                    bArr[i3] = peVar2.B(i4);
+                    i3++;
+                    i4++;
                 }
-                if (cv4.K(2)) {
-                    Log.v("FragmentManager", "SpecialEffectsController: Cancelling operation " + myaVar2);
-                }
-                myaVar2.a(this.a);
-                this.d = false;
-                this.c.add(myaVar2);
-            }
-            if (!this.b.isEmpty()) {
-                e();
-                ArrayList arrayList2 = new ArrayList(this.b);
-                if (arrayList2.isEmpty()) {
-                    return;
-                }
-                this.b.clear();
-                this.c.addAll(arrayList2);
-                if (cv4.K(2)) {
-                    Log.v("FragmentManager", "SpecialEffectsController: Executing pending operations");
-                }
-                a(arrayList2, this.e);
-                throw null;
+                peVar2.S(bArr);
             }
         }
     }
 
-    public final void c() {
-        String str;
-        String str2;
-        if (cv4.K(2)) {
-            Log.v("FragmentManager", "SpecialEffectsController: Forcing all operations to complete");
-        }
-        boolean isAttachedToWindow = this.a.isAttachedToWindow();
-        synchronized (this.b) {
-            e();
-            d(this.b);
-            ArrayList arrayList = new ArrayList(this.c);
-            int size = arrayList.size();
-            int i = 0;
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                ((mya) obj).getClass();
-            }
-            int size2 = arrayList.size();
-            int i3 = 0;
-            while (i3 < size2) {
-                Object obj2 = arrayList.get(i3);
-                i3++;
-                mya myaVar = (mya) obj2;
-                if (cv4.K(2)) {
-                    if (isAttachedToWindow) {
-                        str2 = "";
-                    } else {
-                        str2 = "Container " + this.a + " is not attached to window. ";
+    public static final Object[] c(Collection collection) {
+        int size = collection.size();
+        if (size != 0) {
+            Iterator it = collection.iterator();
+            if (it.hasNext()) {
+                Object[] objArr = new Object[size];
+                int i = 0;
+                while (true) {
+                    int i2 = i + 1;
+                    objArr[i] = it.next();
+                    if (i2 >= objArr.length) {
+                        if (!it.hasNext()) {
+                            return objArr;
+                        }
+                        int i3 = ((i2 * 3) + 1) >>> 1;
+                        if (i3 <= i2) {
+                            i3 = 2147483645;
+                            if (i2 >= 2147483645) {
+                                throw new OutOfMemoryError();
+                            }
+                        }
+                        objArr = Arrays.copyOf(objArr, i3);
+                    } else if (!it.hasNext()) {
+                        return Arrays.copyOf(objArr, i2);
                     }
-                    Log.v("FragmentManager", "SpecialEffectsController: " + str2 + "Cancelling running operation " + myaVar);
+                    i = i2;
                 }
-                myaVar.a(this.a);
-            }
-            ArrayList arrayList2 = new ArrayList(this.b);
-            int size3 = arrayList2.size();
-            int i4 = 0;
-            while (i4 < size3) {
-                Object obj3 = arrayList2.get(i4);
-                i4++;
-                ((mya) obj3).getClass();
-            }
-            int size4 = arrayList2.size();
-            while (i < size4) {
-                Object obj4 = arrayList2.get(i);
-                i++;
-                mya myaVar2 = (mya) obj4;
-                if (cv4.K(2)) {
-                    if (isAttachedToWindow) {
-                        str = "";
-                    } else {
-                        str = "Container " + this.a + " is not attached to window. ";
-                    }
-                    Log.v("FragmentManager", "SpecialEffectsController: " + str + "Cancelling pending operation " + myaVar2);
-                }
-                myaVar2.a(this.a);
             }
         }
+        return a;
     }
 
-    public final void d(ArrayList arrayList) {
-        if (arrayList.size() <= 0) {
-            ArrayList arrayList2 = new ArrayList();
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((mya) obj).getClass();
-                tn2.d(null, arrayList2);
-            }
-            List k = nn2.k(nn2.m(arrayList2));
-            int size2 = k.size();
-            for (int i2 = 0; i2 < size2; i2++) {
-                lya lyaVar = (lya) k.get(i2);
-                lyaVar.getClass();
-                ViewGroup viewGroup = this.a;
-                viewGroup.getClass();
-                if (!lyaVar.a) {
-                    lyaVar.c(viewGroup);
-                }
-                lyaVar.a = true;
-            }
-            return;
-        }
-        mya myaVar = (mya) arrayList.get(0);
-        throw null;
-    }
-
-    public final void e() {
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
+    public static final Object[] d(Collection collection, Object[] objArr) {
+        Object[] objArr2;
+        int size = collection.size();
         int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((mya) obj).getClass();
+        if (size == 0) {
+            if (objArr.length > 0) {
+                objArr[0] = null;
+                return objArr;
+            }
+        } else {
+            Iterator it = collection.iterator();
+            if (!it.hasNext()) {
+                if (objArr.length > 0) {
+                    objArr[0] = null;
+                }
+            } else {
+                if (size <= objArr.length) {
+                    objArr2 = objArr;
+                } else {
+                    Object newInstance = Array.newInstance(objArr.getClass().getComponentType(), size);
+                    newInstance.getClass();
+                    objArr2 = (Object[]) newInstance;
+                }
+                while (true) {
+                    int i2 = i + 1;
+                    objArr2[i] = it.next();
+                    if (i2 >= objArr2.length) {
+                        if (!it.hasNext()) {
+                            return objArr2;
+                        }
+                        int i3 = ((i2 * 3) + 1) >>> 1;
+                        if (i3 <= i2) {
+                            i3 = 2147483645;
+                            if (i2 >= 2147483645) {
+                                throw new OutOfMemoryError();
+                            }
+                        }
+                        objArr2 = Arrays.copyOf(objArr2, i3);
+                    } else if (!it.hasNext()) {
+                        if (objArr2 == objArr) {
+                            objArr[i2] = null;
+                            return objArr;
+                        }
+                        return Arrays.copyOf(objArr2, i2);
+                    }
+                    i = i2;
+                }
+            }
         }
+        return objArr;
     }
 }

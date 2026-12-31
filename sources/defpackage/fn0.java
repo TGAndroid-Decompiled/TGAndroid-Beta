@@ -1,92 +1,59 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.NinePatchDrawable;
-public final class fn0 extends zvg {
-    public NinePatchDrawable d;
-    public long e;
-    public final in0 g;
-    public final epb a = new Object();
-    public final Paint b = new Paint(1);
-    public final Rect c = new Rect();
-    public final Bitmap[] f = new Bitmap[1];
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnectionFactory;
+public final class fn0 implements gn0, mb6, m17, zt2, NativeLifecycleLock.NativePointerCallable {
+    public final byte a;
+    public final int b;
+    public final int c;
 
-    public fn0(in0 in0Var) {
-        this.g = in0Var;
+    public fn0(int i, int i2, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = i2;
     }
 
     @Override
-    public final void b(Canvas canvas, v65 v65Var) {
-        int i;
-        v65 w = in0.w(v65Var);
-        in0 in0Var = this.g;
-        if (Color.alpha(in0Var.y) != 255 && (w instanceof a75)) {
-            i = ((a75) w).b;
-        } else {
-            i = 0;
+    public final void accept(Object obj) {
+        switch (this.a) {
+            case 4:
+                ((yl8) obj).J(this.b, this.c);
+                return;
+            default:
+                ((yl8) obj).s0(this.b, this.c);
+                return;
         }
-        c(canvas, so2.l(in0Var.y, i));
     }
 
-    public final void c(Canvas canvas, int i) {
-        long j;
-        int i2;
-        in0 in0Var = this.g;
-        hn0 hn0Var = in0Var.V;
-        if (Color.alpha(i) == 0 && Color.alpha(in0Var.x) == 0) {
-            return;
+    @Override
+    public final void c(k07 k07Var, int i) {
+        k07Var.d(i, this.b, this.c);
+    }
+
+    @Override
+    public final Object call(long j) {
+        Boolean lambda$startAecDump$10;
+        lambda$startAecDump$10 = PeerConnectionFactory.lambda$startAecDump$10(this.b, this.c, j);
+        return lambda$startAecDump$10;
+    }
+
+    @Override
+    public final int e(wue wueVar, boolean z) {
+        if (z) {
+            return this.b;
         }
-        if (hn0Var.e()) {
-            float f = in0Var.c / 255.0f;
-            int q1 = yle.q1(f, i);
-            Paint paint = this.b;
-            paint.setColor(q1);
-            int q12 = yle.q1(f * in0Var.a0, in0Var.x);
-            if (Color.alpha(q12) != 0) {
-                paint.setShadowLayer(in0Var.Y, 0.0f, in0Var.Z, q12);
-            } else {
-                paint.clearShadowLayer();
-            }
-            canvas.drawPath(hn0Var.k, paint);
-            return;
+        return this.c;
+    }
+
+    @Override
+    public final void invoke(Object obj) {
+        switch (this.a) {
+            case 1:
+                ((ll8) obj).N(this.b, this.c);
+                return;
+            default:
+                ((ll8) obj).N(this.b, this.c);
+                return;
         }
-        epb epbVar = this.a;
-        epbVar.a = 0L;
-        epbVar.b = false;
-        epbVar.a(i);
-        epbVar.a(in0Var.x);
-        for (float f2 : hn0Var.b) {
-            epbVar.c(f2);
-        }
-        epbVar.c(in0Var.Y);
-        epbVar.c(0.0f);
-        epbVar.c(in0Var.Z);
-        if (epbVar.b) {
-            j = -1;
-        } else {
-            j = epbVar.a;
-        }
-        NinePatchDrawable ninePatchDrawable = this.d;
-        Rect rect = this.c;
-        if (ninePatchDrawable == null || this.e != j) {
-            this.e = j;
-            if (Color.alpha(i) == 255) {
-                i2 = i;
-            } else {
-                i2 = 1;
-            }
-            NinePatchDrawable b = axh.b(this.f, i, hn0Var.b, in0Var.Y, in0Var.x, in0Var.Z, i2);
-            this.d = b;
-            b.getPadding(rect);
-        }
-        NinePatchDrawable ninePatchDrawable2 = this.d;
-        Rect rect2 = hn0Var.m;
-        ninePatchDrawable2.setBounds(rect2.left - rect.left, rect2.top - rect.top, rect2.right + rect.right, rect2.bottom + rect.bottom);
-        ninePatchDrawable2.setAlpha(in0Var.c);
-        ninePatchDrawable2.draw(canvas);
     }
 }

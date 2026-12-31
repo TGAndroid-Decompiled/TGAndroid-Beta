@@ -1,3 +1,31 @@
 package defpackage;
-public interface fie {
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class fie extends TLMethod {
+    public h4c peer;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (961445665 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (qrd) TLObject.TLdeserialize("payments.starsRevenueAdsAccountUrl", tLObject, inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "payments.getStarsRevenueAdsAccountUrl";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-774377531);
+        this.peer.serializeToStream(outputSerializedData);
+    }
 }

@@ -2,22 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class nac extends lac {
-    public String slug;
+public final class nac extends gac {
+    public long new_creator_id;
 
     @Override
     public final String getName() {
-        return "inputStarGiftAuctionSlug";
+        return "messageActionChangeCreator";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.slug = inputSerializedData.readString(z);
+        this.new_creator_id = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2058715912);
-        outputSerializedData.writeString(this.slug);
+        outputSerializedData.writeInt32(-511160261);
+        outputSerializedData.writeInt64(this.new_creator_id);
     }
 }

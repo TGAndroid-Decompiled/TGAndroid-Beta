@@ -2,32 +2,30 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class fae extends TLMethod {
-    private int flags;
-    public boolean keep_on_profile;
-    public w9c stargift;
-    public byte[] tmp_password;
+    public String lang_code;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+        TLObject tLObject;
+        if (-1519029347 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (xwb) TLObject.TLdeserialize("emojiURL", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "payments.withdrawStarGift";
+        return "messages.getEmojiURL";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-333434706);
-        int flag = TLObject.setFlag(this.flags, 1, this.keep_on_profile);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.stargift.serializeToStream(outputSerializedData);
-        outputSerializedData.writeByteArray(this.tmp_password);
+        outputSerializedData.writeInt32(-709817306);
+        outputSerializedData.writeString(this.lang_code);
     }
 }

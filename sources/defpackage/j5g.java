@@ -1,38 +1,96 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import java.util.ArrayList;
-public final class j5g extends w6g {
-    public final IBinder h;
-    public final wia n;
+import java.math.RoundingMode;
+public final class j5g implements k5g {
+    public static final int[] m = {-1, -1, -1, -1, 2, 4, 6, 8, -1, -1, -1, -1, 2, 4, 6, 8};
+    public static final int[] n = {7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45, 50, 55, 60, 66, 73, 80, 88, 97, 107, 118, 130, 143, 157, 173, 190, 209, 230, 253, 279, 307, 337, 371, 408, 449, 494, 544, 598, 658, 724, 796, 876, 963, 1060, 1166, 1282, 1411, 1552, 1707, 1878, 2066, 2272, 2499, 2749, 3024, 3327, 3660, 4026, 4428, 4871, 5358, 5894, 6484, 7132, 7845, 8630, 9493, 10442, 11487, 12635, 13899, 15289, 16818, 18500, 20350, 22385, 24623, 27086, 29794, 32767};
+    public final y94 a;
+    public final m8f b;
+    public final im2 c;
+    public final int d;
+    public final byte[] e;
+    public final h48 f;
+    public final int g;
+    public final qq4 h;
+    public int i;
+    public long j;
+    public int k;
+    public long l;
 
-    public j5g(wia wiaVar, IBinder iBinder) {
-        this.h = iBinder;
-        this.n = wiaVar;
+    public j5g(y94 y94Var, m8f m8fVar, im2 im2Var) {
+        int i;
+        this.a = y94Var;
+        this.b = m8fVar;
+        this.c = im2Var;
+        int i2 = im2Var.b;
+        int max = Math.max(1, i2 / 10);
+        this.g = max;
+        h48 h48Var = new h48((byte[]) im2Var.e);
+        h48Var.t();
+        int t = h48Var.t();
+        this.d = t;
+        int i3 = im2Var.a;
+        int i4 = im2Var.c;
+        int i5 = (((i4 - (i3 << 2)) << 3) / (im2Var.d * i3)) + 1;
+        if (t == i5) {
+            int g = pjf.g(max, t);
+            this.e = new byte[g * i4];
+            this.f = new h48((t << 1) * i3 * g);
+            int i6 = ((i4 * i2) << 3) / t;
+            pq4 pq4Var = new pq4();
+            pq4Var.s = rj7.n("audio/raw");
+            pq4Var.i = i6;
+            pq4Var.j = i6;
+            pq4Var.t = (max << 1) * i3;
+            pq4Var.M = i3;
+            int i7 = im2Var.f;
+            if (i7 == 0) {
+                i = -1;
+            } else {
+                i = i7 << 2;
+            }
+            pq4Var.N = i;
+            pq4Var.O = i2;
+            pq4Var.P = 2;
+            this.h = new qq4(pq4Var);
+            return;
+        }
+        throw k48.a("Expected frames per block: " + i5 + "; got: " + t, null);
     }
 
     @Override
-    public final void b() {
-        l5g l5gVar = (l5g) this.n.b;
-        l5gVar.n = (IInterface) l5gVar.i.a(this.h);
-        u6g u6gVar = l5gVar.b;
-        int i = 0;
-        u6gVar.b("linkToDeath", new Object[0]);
-        try {
-            l5gVar.n.asBinder().linkToDeath(l5gVar.k, 0);
-        } catch (RemoteException e) {
-            u6gVar.a(e, "linkToDeath failed", new Object[0]);
-        }
-        l5gVar.g = false;
-        ArrayList arrayList = l5gVar.d;
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Runnable) obj).run();
-        }
-        l5gVar.d.clear();
+    public final boolean a(defpackage.ec3 r26, long r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.j5g.a(ec3, long):boolean");
+    }
+
+    @Override
+    public final void b(long j) {
+        this.i = 0;
+        this.j = j;
+        this.k = 0;
+        this.l = 0L;
+    }
+
+    @Override
+    public final void c(int i, long j) {
+        o5g o5gVar = new o5g(this.c, this.d, i, j);
+        this.a.S1(o5gVar);
+        qq4 qq4Var = this.h;
+        m8f m8fVar = this.b;
+        m8fVar.g(qq4Var);
+        m8fVar.d(o5gVar.e);
+    }
+
+    public final void d(int i) {
+        long j = this.j;
+        long j2 = this.l;
+        im2 im2Var = this.c;
+        long j3 = im2Var.b;
+        String str = pjf.a;
+        long g0 = j + pjf.g0(j2, 1000000L, j3, RoundingMode.DOWN);
+        int i2 = (i << 1) * im2Var.a;
+        this.b.a(g0, 1, i2, this.k - i2, null);
+        this.l += i;
+        this.k -= i2;
     }
 }

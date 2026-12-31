@@ -1,777 +1,209 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.ActivityManager;
 import android.content.Context;
-import android.content.Intent;
-import android.content.SharedPreferences;
-import android.content.pm.ConfigurationInfo;
-import android.media.MediaCodecInfo;
-import android.media.MediaCodecList;
-import android.os.Build;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.webkit.CookieManager;
-import android.webkit.WebStorage;
-import android.webkit.WebView;
-import android.widget.Toast;
+import android.net.Uri;
+import android.text.TextUtils;
+import j$.util.Objects;
 import java.util.ArrayList;
-import java.util.Set;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.messenger.voip.CallAudioDevice;
-import org.telegram.messenger.voip.GroupCallEngine;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Dictation.DictationLid;
-import org.telegram.ui.LaunchActivity;
-public final class lb3 extends i8f {
-    public static void l0(String str, StringBuilder sb) {
-        String[] supportedTypes;
-        ArrayList arrayList;
-        try {
-            int codecCount = MediaCodecList.getCodecCount();
-            ArrayList arrayList2 = new ArrayList();
-            ArrayList arrayList3 = new ArrayList();
-            for (int i = 0; i < codecCount; i++) {
-                MediaCodecInfo codecInfoAt = MediaCodecList.getCodecInfoAt(i);
-                if (codecInfoAt != null && (supportedTypes = codecInfoAt.getSupportedTypes()) != null) {
-                    int i2 = 0;
-                    while (true) {
-                        if (i2 >= supportedTypes.length) {
-                            break;
-                        } else if (supportedTypes[i2].equals(str)) {
-                            if (codecInfoAt.isEncoder()) {
-                                arrayList = arrayList3;
-                            } else {
-                                arrayList = arrayList2;
-                            }
-                            arrayList.add(Integer.valueOf(i));
-                        } else {
-                            i2++;
-                        }
-                    }
-                }
-            }
-            if (!arrayList2.isEmpty() || !arrayList3.isEmpty()) {
-                sb.append("\n");
-                sb.append(arrayList2.size());
-                sb.append("+");
-                sb.append(arrayList3.size());
-                sb.append(" ");
-                sb.append(str.substring(6));
-                sb.append(" codecs:\n");
-                for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                    if (i3 > 0) {
-                        sb.append("\n");
-                    }
-                    MediaCodecInfo codecInfoAt2 = MediaCodecList.getCodecInfoAt(((Integer) arrayList2.get(i3)).intValue());
-                    sb.append("{d} ");
-                    sb.append(codecInfoAt2.getName());
-                    sb.append(" (");
-                    if (Build.VERSION.SDK_INT >= 29) {
-                        if (codecInfoAt2.isHardwareAccelerated()) {
-                            sb.append("gpu");
-                        }
-                        if (codecInfoAt2.isSoftwareOnly()) {
-                            sb.append("cpu");
-                        }
-                        if (codecInfoAt2.isVendor()) {
-                            sb.append(", v");
-                        }
-                    }
-                    MediaCodecInfo.CodecCapabilities capabilitiesForType = codecInfoAt2.getCapabilitiesForType(str);
-                    sb.append("; mi=");
-                    sb.append(capabilitiesForType.getMaxSupportedInstances());
-                    sb.append(")");
-                }
-                for (int i4 = 0; i4 < arrayList3.size(); i4++) {
-                    if (i4 > 0 || !arrayList2.isEmpty()) {
-                        sb.append("\n");
-                    }
-                    MediaCodecInfo codecInfoAt3 = MediaCodecList.getCodecInfoAt(((Integer) arrayList3.get(i4)).intValue());
-                    sb.append("{e} ");
-                    sb.append(codecInfoAt3.getName());
-                    sb.append(" (");
-                    if (Build.VERSION.SDK_INT >= 29) {
-                        if (codecInfoAt3.isHardwareAccelerated()) {
-                            sb.append("gpu");
-                        }
-                        if (codecInfoAt3.isSoftwareOnly()) {
-                            sb.append("cpu");
-                        }
-                        if (codecInfoAt3.isVendor()) {
-                            sb.append(", v");
-                        }
-                    }
-                    MediaCodecInfo.CodecCapabilities capabilitiesForType2 = codecInfoAt3.getCapabilitiesForType(str);
-                    sb.append("; mi=");
-                    sb.append(capabilitiesForType2.getMaxSupportedInstances());
-                    sb.append(")");
-                }
-                sb.append("\n");
-            }
-        } catch (Exception unused) {
+import java.util.Collections;
+import java.util.Map;
+public final class lb3 implements t73 {
+    public final Context a;
+    public final ArrayList b;
+    public final t73 c;
+    public ld4 d;
+    public py e;
+    public cw2 f;
+    public t73 h;
+    public jff n;
+    public m73 r;
+    public x79 s;
+    public t73 w;
+
+    public lb3(Context context, t73 t73Var) {
+        this.a = context.getApplicationContext();
+        t73Var.getClass();
+        this.c = t73Var;
+        this.b = new ArrayList();
+    }
+
+    public static void b(t73 t73Var, l9f l9fVar) {
+        if (t73Var != null) {
+            t73Var.addTransferListener(l9fVar);
         }
     }
 
-    @Override
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.fragmentView = super.createView(context);
-        this.a.z1();
-        this.a.setSectionsDrawBackground(true);
-        return this.fragmentView;
-    }
-
-    @Override
-    public final ch9 getListViewForSimpleGlass() {
-        return this.a;
-    }
-
-    @Override
-    public final CharSequence i0() {
-        return fj6.M0(2131751569, null);
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public final void j0(v6f v6fVar, View view) {
-        boolean z;
-        int i;
-        long j;
-        Long l;
-        long j2;
-        String str;
-        String str2;
-        String str3;
-        String str4;
-        String str5;
-        int i2;
-        String str6;
-        int i3 = ex7.u1;
-        int i4 = v6fVar.d;
-        String str7 = "";
-        int i5 = 0;
-        switch (i4) {
-            case 1:
-                z = true;
-                getUserConfig().Y = true;
-                getUserConfig().u(false);
-                getContactsController().l();
-                break;
-            case 2:
-                getContactsController().A(0L, false);
-                z = true;
-                break;
-            case 3:
-                getContactsController().K();
-                z = true;
-                break;
-            case 4:
-                getMessagesController().B0();
-                z = true;
-                break;
-            case 5:
-                cn7 messagesStorage = getMessagesStorage();
-                messagesStorage.a.b(new tk7(messagesStorage, -1, (byte) 2));
-                z = true;
-                break;
-            case 6:
-                z21.a = !z21.a;
-                a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("logsEnabled", z21.a).commit();
-                if (z21.a) {
-                    nu8.r(a.s, new StringBuilder("app start time = "));
-                    try {
-                        ug4.b("buildVersion = " + a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode);
-                    } catch (Exception e) {
-                        z = true;
-                        ug4.g(e, true);
-                        break;
-                    }
-                }
-                z = true;
-                break;
-            case 7:
-                apa.t0 = !apa.t0;
-                SharedPreferences.Editor edit = mk7.g1().edit();
-                edit.putBoolean("inappCamera", apa.t0);
-                edit.apply();
-                z = true;
-                break;
-            case 8:
-                cn7 messagesStorage2 = getMessagesStorage();
-                messagesStorage2.a.b(new rk7(messagesStorage2, (byte) 15));
-                tg2 e2 = tg2.e(this.currentAccount);
-                e2.c = 0L;
-                e2.d = 0L;
-                e2.f().edit().clear().apply();
-                getMessagesController().d4.edit().remove("peerColors").remove("profilePeerColors").apply();
-                DictationLid.b();
-                vwh.a();
-                z = true;
-                break;
-            case 9:
-                ulf.i(getParentActivity());
-                z = true;
-                break;
-            case 10:
-                z = true;
-                ((LaunchActivity) getParentActivity()).A(true);
-                break;
-            case 11:
-                z = true;
-                apa.T = !apa.T;
-                SharedPreferences.Editor edit2 = mk7.g1().edit();
-                edit2.putBoolean("disableVoiceAudioEffects", apa.T);
-                edit2.apply();
-                break;
-            case 12:
-                apa.f1 = null;
-                apa.z();
-                ex7.e().k(ex7.Z4, new Object[0]);
-                z = true;
-                break;
-            case 13:
-                Set set = getMessagesController().A3;
-                set.add("VALIDATE_PHONE_NUMBER");
-                set.add("VALIDATE_PASSWORD");
-                getNotificationCenter().k(i3, new Object[0]);
-                z = true;
-                break;
-            case 14:
-                a.b.deleteDatabase("webview.db");
-                a.b.deleteDatabase("webviewCache.db");
-                WebStorage.getInstance().deleteAllData();
-                try {
-                    WebView webView = new WebView(a.b);
-                    webView.clearHistory();
-                    webView.destroy();
-                } catch (Exception unused) {
-                }
-                z = true;
-                break;
-            case 15:
-                CookieManager cookieManager = CookieManager.getInstance();
-                cookieManager.removeAllCookies(null);
-                cookieManager.flush();
-                z = true;
-                break;
-            case 16:
-                apa.L();
-                Activity parentActivity = getParentActivity();
-                if (apa.F0) {
-                    i = 2131751541;
-                } else {
-                    i = 2131751542;
-                }
-                Toast.makeText(parentActivity, fj6.M0(i, null), 0).show();
-                z = true;
-                break;
-            case 17:
-                apa.U = !apa.U;
-                SharedPreferences.Editor edit3 = mk7.g1().edit();
-                edit3.putBoolean("forceDisableTabletMode", apa.U);
-                edit3.apply();
-                Activity parentActivity2 = getParentActivity();
-                if (parentActivity2 != null) {
-                    Intent launchIntentForPackage = parentActivity2.getPackageManager().getLaunchIntentForPackage(parentActivity2.getPackageName());
-                    parentActivity2.finishAffinity();
-                    parentActivity2.startActivity(launchIntentForPackage);
-                }
-                System.exit(0);
-                z = true;
-                break;
-            case 18:
-                woh.a((LaunchActivity) getParentActivity(), !apa.t1, true);
-                z = true;
-                break;
-            case 19:
-                getMessagesController().c3(true);
-                ?? tLMethod = new TLMethod();
-                tLMethod.suggestion = "VALIDATE_PHONE_NUMBER";
-                tLMethod.peer = new TLObject();
-                getConnectionsManager().sendRequest(tLMethod, new ib3(this, (byte) 0));
-                z = true;
-                break;
-            case 20:
-                int i6 = ConnectionsManager.CPU_COUNT;
-                int memoryClass = ((ActivityManager) a.b.getSystemService("activity")).getMemoryClass();
-                StringBuilder sb = new StringBuilder();
-                int i7 = 0;
-                long j3 = 0;
-                long j4 = 0;
-                long j5 = 0;
-                long j6 = 0;
-                long j7 = 0;
-                long j8 = 0;
-                long j9 = 0;
-                long j10 = 0;
-                while (i7 < i6) {
-                    StringBuilder sb2 = new StringBuilder("/sys/devices/system/cpu/cpu");
-                    sb2.append(i7);
-                    long j11 = j3;
-                    sb2.append("/cpufreq/cpuinfo_min_freq");
-                    Long l1 = nm.l1(sb2.toString());
-                    Long l12 = nm.l1("/sys/devices/system/cpu/cpu" + i7 + "/cpufreq/cpuinfo_cur_freq");
-                    Long l13 = nm.l1("/sys/devices/system/cpu/cpu" + i7 + "/cpufreq/cpuinfo_max_freq");
-                    Long l14 = nm.l1("/sys/devices/system/cpu/cpu" + i7 + "/cpu_capacity");
-                    sb.append("#");
-                    sb.append(i7);
-                    sb.append(" ");
-                    if (l1 != null) {
-                        sb.append("min=");
-                        l = l12;
-                        sb.append(l1.longValue() / 1000);
-                        sb.append(" ");
-                        j2 = (l1.longValue() / 1000) + j11;
-                        j4++;
-                    } else {
-                        l = l12;
-                        j2 = j11;
-                    }
-                    long j12 = j2;
-                    if (l != null) {
-                        sb.append("cur=");
-                        sb.append(l.longValue() / 1000);
-                        sb.append(" ");
-                        j6++;
-                        j5 = (l.longValue() / 1000) + j5;
-                    }
-                    if (l13 != null) {
-                        sb.append("max=");
-                        sb.append(l13.longValue() / 1000);
-                        sb.append(" ");
-                        j8++;
-                        j7 = (l13.longValue() / 1000) + j7;
-                    }
-                    if (l14 != null) {
-                        sb.append("cpc=");
-                        sb.append(l14);
-                        sb.append(" ");
-                        j10++;
-                        j9 = l14.longValue() + j9;
-                    }
-                    sb.append("\n");
-                    i7++;
-                    j3 = j12;
-                }
-                long j13 = j3;
-                StringBuilder sb3 = new StringBuilder();
-                sb3.append(Build.MANUFACTURER);
-                sb3.append(", ");
-                sb3.append(Build.MODEL);
-                sb3.append(" (");
-                sb3.append(Build.PRODUCT);
-                sb3.append(", ");
-                sb3.append(Build.DEVICE);
-                sb3.append(")  (android ");
-                int i8 = Build.VERSION.SDK_INT;
-                sb3.append(i8);
-                sb3.append(")\n");
-                if (i8 >= 31) {
-                    sb3.append("SoC: ");
-                    sb3.append(Build.SOC_MANUFACTURER);
-                    sb3.append(", ");
-                    sb3.append(Build.SOC_MODEL);
-                    sb3.append("\n");
-                }
-                String m1 = nm.m1("/sys/kernel/gpu/gpu_model");
-                if (m1 != null) {
-                    sb3.append("GPU: ");
-                    sb3.append(m1);
-                    Long l15 = nm.l1("/sys/kernel/gpu/gpu_min_clock");
-                    Long l16 = nm.l1("/sys/kernel/gpu/gpu_mm_min_clock");
-                    Long l17 = nm.l1("/sys/kernel/gpu/gpu_max_clock");
-                    if (l15 != null) {
-                        sb3.append(", min=");
-                        j = j4;
-                        sb3.append(l15.longValue() / 1000);
-                    } else {
-                        j = j4;
-                    }
-                    if (l16 != null) {
-                        sb3.append(", mmin=");
-                        sb3.append(l16.longValue() / 1000);
-                    }
-                    if (l17 != null) {
-                        sb3.append(", max=");
-                        sb3.append(l17.longValue() / 1000);
-                    }
-                    sb3.append("\n");
-                } else {
-                    j = j4;
-                }
-                ConfigurationInfo deviceConfigurationInfo = ((ActivityManager) a.b.getSystemService("activity")).getDeviceConfigurationInfo();
-                sb3.append("GLES Version: ");
-                sb3.append(deviceConfigurationInfo.getGlEsVersion());
-                sb3.append("\nMemory: class=");
-                sb3.append(nm.j0(memoryClass << 20, false, false));
-                ActivityManager.MemoryInfo memoryInfo = new ActivityManager.MemoryInfo();
-                ((ActivityManager) a.b.getSystemService("activity")).getMemoryInfo(memoryInfo);
-                sb3.append(", total=");
-                sb3.append(nm.j0(memoryInfo.totalMem, false, false));
-                sb3.append(", avail=");
-                sb3.append(nm.j0(memoryInfo.availMem, false, false));
-                sb3.append(", low?=");
-                sb3.append(memoryInfo.lowMemory);
-                sb3.append(" (threshold=");
-                sb3.append(nm.j0(memoryInfo.threshold, false, false));
-                sb3.append(")\nCurrent class: ");
-                sb3.append(apa.w(apa.o()));
-                sb3.append(", measured: ");
-                sb3.append(apa.w(apa.u()));
-                if (i8 >= 31) {
-                    sb3.append(", suggest=");
-                    sb3.append(Build.VERSION.MEDIA_PERFORMANCE_CLASS);
-                }
-                sb3.append("\n");
-                sb3.append(i6);
-                sb3.append(" CPUs");
-                if (j > 0) {
-                    sb3.append(", avgMinFreq=");
-                    sb3.append(j13 / j);
-                }
-                if (j6 > 0) {
-                    sb3.append(", avgCurFreq=");
-                    sb3.append(j5 / j6);
-                }
-                if (j8 > 0) {
-                    sb3.append(", avgMaxFreq=");
-                    sb3.append(j7 / j8);
-                }
-                if (j10 > 0) {
-                    sb3.append(", avgCapacity=");
-                    sb3.append(j9 / j10);
-                }
-                sb3.append("\n");
-                sb3.append((CharSequence) sb);
-                l0("video/avc", sb3);
-                l0("video/hevc", sb3);
-                l0("video/x-vnd.on2.vp8", sb3);
-                l0("video/x-vnd.on2.vp9", sb3);
-                showDialog(new kb3(this, getParentActivity(), sb3.toString()));
-                z = true;
-                break;
-            case 21:
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
-                alertDialog$Builder.a.V = "Force performance class";
-                int o = apa.o();
-                int u = apa.u();
-                if (o == 2) {
-                    str = "**HIGH**";
-                } else {
-                    str = "HIGH";
-                }
-                if (u != 2) {
-                    str2 = "";
-                } else {
-                    str2 = " (measured)";
-                }
-                SpannableStringBuilder X2 = nm.X2(str.concat(str2));
-                if (o == 1) {
-                    str3 = "**AVERAGE**";
-                } else {
-                    str3 = "AVERAGE";
-                }
-                if (u != 1) {
-                    str4 = "";
-                } else {
-                    str4 = " (measured)";
-                }
-                SpannableStringBuilder X22 = nm.X2(str3.concat(str4));
-                if (o == 0) {
-                    str5 = "**LOW**";
-                } else {
-                    str5 = "LOW";
-                }
-                if (u == 0) {
-                    str7 = " (measured)";
-                }
-                alertDialog$Builder.e(new CharSequence[]{X2, X22, nm.X2(str5.concat(str7))}, new jb3(u, (byte) 0));
-                nu8.z(null, 2131752532, alertDialog$Builder, null);
-                z = true;
-                break;
-            case 22:
-            case 28:
-            case 31:
-            case 38:
-            case 40:
-            case 42:
-            case 46:
-            case 50:
-            default:
+    public final void a(t73 t73Var) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                t73Var.addTransferListener((l9f) arrayList.get(i));
+                i++;
+            } else {
                 return;
-            case 23:
-                boolean g0 = qv3.g0(getParentActivity());
-                mk7.g1().edit().putBoolean("dual_available", !g0).apply();
-                try {
-                    Activity parentActivity3 = getParentActivity();
-                    if (!g0) {
-                        i2 = 2131751556;
-                    } else {
-                        i2 = 2131751558;
-                    }
-                    Toast.makeText(parentActivity3, fj6.M0(i2, null), 0).show();
-                } catch (Exception unused2) {
-                }
-                z = true;
-                break;
-            case 24:
-                apa.O();
-                while (i5 < getParentLayout().getFragmentStack().size()) {
-                    ((e) getParentLayout().getFragmentStack().get(i5)).clearSheets();
-                    i5++;
-                }
-                z = true;
-                break;
-            case 25:
-                apa.N();
-                z = true;
-                break;
-            case 26:
-                apa.M();
-                z = true;
-                break;
-            case 27:
-                getMediaDataController().I0(false, true, null);
-                z = true;
-                break;
-            case 29:
-                qq0.a();
-                ps0.b();
-                ir0.a();
-                pma.c();
-                z = true;
-                break;
-            case 30:
-                eug.a();
-                z = true;
-                break;
-            case 32:
-                apa.K();
-                z = true;
-                break;
-            case 33:
-                apa.N0 = !apa.N0;
-                SharedPreferences.Editor edit4 = mk7.g1().edit();
-                edit4.putBoolean("debugVideoQualities", apa.N0);
-                edit4.apply();
-                z = true;
-                break;
-            case 34:
-                apa.R0 = !apa.R0;
-                nm.a = null;
-                SharedPreferences.Editor edit5 = mk7.g1().edit();
-                edit5.putBoolean("useSystemBoldFont", apa.R0);
-                edit5.apply();
-                z = true;
-                break;
-            case 35:
-                mk7.w1(this.currentAccount).c3(true);
-                z = true;
-                break;
-            case 36:
-                apa.m = !apa.m;
-                SharedPreferences.Editor edit6 = mk7.g1().edit();
-                edit6.putBoolean("forceForumTabs", apa.m);
-                edit6.apply();
-                z = true;
-                break;
-            case 37:
-                ug4.j();
-                ug4.c(true);
-                z = true;
-                break;
-            case 39:
-                apa.n = !apa.n;
-                SharedPreferences.Editor edit7 = mk7.g1().edit();
-                edit7.putBoolean("frameMetricsEnabled", apa.n);
-                edit7.apply();
-                LaunchActivity launchActivity = LaunchActivity.N1;
-                if (launchActivity != null) {
-                    launchActivity.C();
-                }
-                z = true;
-                break;
-            case 41:
-                SharedPreferences.Editor edit8 = a.b.getSharedPreferences("mainconfig", 0).edit();
-                boolean z2 = !apa.c1;
-                apa.c1 = z2;
-                edit8.putBoolean("debugViewMetrics", z2).apply();
-                z = true;
-                break;
-            case 43:
-                for (int i9 = 0; i9 < 4; i9++) {
-                    if (t9f.h(i9).o()) {
-                        cn7 c0 = cn7.c0(i9);
-                        c0.a.b(new rk7(c0, (byte) 0));
-                    }
-                }
-                v41.b0(this).Q(2131624000, 36, "Widget heights cleared").j();
-                z = true;
-                break;
-            case 44:
-                apa.G0 = !apa.G0;
-                mk7.g1().edit().putBoolean("widgetStaticLayers", apa.G0).apply();
-                z = true;
-                break;
-            case 45:
-                apa.E(false);
-                zt6.j(zt6.j(zt6.j(zt6.j(zt6.j(zt6.j(zt6.j(zt6.j(zt6.j(zt6.j(mk7.g1().edit().remove("archivehint").remove("proximityhint").remove("archivehint_l").remove("searchpostsnew"), "speedhint", "gifhint", "reminderhint", "soundHint"), "themehint", "bganimationhint", "filterhint", "n_0"), "storyprvhint", "storyhint", "storyhint2", "storydualhint"), "storysvddualhint", "stories_camera", "dualcam", "dualmatrix"), "dual_available", "archivehint", "askNotificationsAfter", "askNotificationsDuration"), "viewoncehint", "voicepausehint", "taptostorysoundhint", "nothanos"), "voiceoncehint", "savedhint", "savedsearchhint", "savedsearchtaghint"), "newppsms", "monetizationadshint", "seekSpeedHintShowed", "unsupport_video/av01"), "statusgiftpage", "multistorieshint", "trimvoicehint", "taptostoryhighlighthint"), "proxycheckstatusip", "callmiconstart", "showchattagsinfo", "language_showed2").remove("aihintshown").remove("savedmsgschatshint").remove("walletcardstickerhint").apply();
-                yqh.a();
-                DictationLid.b();
-                vwh.a();
-                f1i.a(this.currentAccount);
-                mk7.w1(this.currentAccount).e4.edit().remove("featured_hidden").remove("emoji_featured_hidden").commit();
-                mk7.h1().edit().remove("disable_sharing_learn").remove("askedAboutFSILockscreen").apply();
-                apa.H = 0;
-                apa.M = 0;
-                apa.P = false;
-                apa.N = false;
-                apa.O = false;
-                apa.Y0 = 3;
-                apa.Z0 = 3;
-                apa.a1 = 3;
-                apa.r1 = 3;
-                apa.Z = 2;
-                apa.R(2);
-                apa.I(false);
-                apa.H(false);
-                apa.D(false);
-                getNotificationCenter().k(i3, new Object[0]);
-                zn9.i0();
-                fh8.e(this.currentAccount).a();
-                SharedPreferences sharedPreferences = getMessagesController().d4;
-                SharedPreferences.Editor edit9 = sharedPreferences.edit();
-                edit9.remove("boostingappearance").remove("bizbothint").remove("movecaptionhint");
-                for (String str8 : sharedPreferences.getAll().keySet()) {
-                    if (str8.contains("show_gift_for_") || str8.contains("bdayhint_") || str8.contains("bdayanim_") || str8.startsWith("ask_paid_message_") || str8.startsWith("topicssidetabs")) {
-                        edit9.remove(str8);
-                    }
-                }
-                edit9.apply();
-                SharedPreferences.Editor edit10 = mk7.w1(this.currentAccount).c4.edit();
-                for (String str9 : mk7.w1(this.currentAccount).c4.getAll().keySet()) {
-                    if (str9.startsWith("dialog_bar_botver")) {
-                        edit10.remove(str9);
-                    }
-                }
-                edit10.apply();
-                z = true;
-                break;
-            case 47:
-                String[] strArr = {"", "java", "opensles", "auto"};
-                String debugOverride = CallAudioDevice.getDebugOverride();
-                int i10 = 0;
-                while (true) {
-                    if (i10 < 4) {
-                        if (strArr[i10].equals(debugOverride)) {
-                            i5 = i10;
-                        } else {
-                            i10++;
-                        }
-                    }
-                }
-                CallAudioDevice.setDebugOverride(strArr[(i5 + 1) % 4]);
-                this.a.j3.O(true);
-                z = true;
-                break;
-            case 48:
-                String[] strArr2 = {"", "reference", "custom"};
-                String debugOverride2 = GroupCallEngine.getDebugOverride();
-                int i11 = 0;
-                while (true) {
-                    if (i11 < 3) {
-                        if (strArr2[i11].equals(debugOverride2)) {
-                            i5 = i11;
-                        } else {
-                            i11++;
-                        }
-                    }
-                }
-                GroupCallEngine.setDebugOverride(strArr2[(i5 + 1) % 3]);
-                this.a.j3.O(true);
-                z = true;
-                break;
-            case 49:
-                nm.h3(new rk7(cn7.c0(this.currentAccount), (byte) 2));
-                v41.b0(this).Q(2131624084, 36, "Go back to the chat list: the hint stays for 15 seconds").j();
-                z = true;
-                break;
-            case 51:
-                presentFragment(new jz9(null, (byte) 0));
-                z = true;
-                break;
-            case 52:
-                presentFragment(new jz9(null, (byte) 1));
-                z = true;
-                break;
-            case 53:
-                ?? i8fVar = new i8f();
-                i8fVar.e = true;
-                presentFragment((e) i8fVar);
-                z = true;
-                break;
-            case 54:
-                presentFragment(new g18());
-                z = true;
-                break;
-            case 55:
-                rua.m0(this, new sd((byte) 10));
-                z = true;
-                break;
-            case 56:
-            case 57:
-            case 58:
-                if (i4 != 57) {
-                    if (i4 == 58) {
-                        i5 = 2;
-                    } else {
-                        i5 = 1;
-                    }
-                }
-                if (i5 == 0) {
-                    str6 = "Matched";
-                } else if (i5 == 2) {
-                    str6 = "Number mismatch";
-                } else {
-                    str6 = "SIM missing";
-                }
-                yua n = yua.n(this.currentAccount);
-                if (!n.r()) {
-                    v41.b0(this).Q(2131624084, 36, "This session is not the SIM binding primary: nothing is reported").j();
-                } else {
-                    Utilities.d.b(new lg4(n, new ox1(this, str6, (byte) 14), i5, (byte) 15));
-                }
-                z = true;
-                break;
-        }
-        if (v6fVar.a == 4) {
-            this.a.j3.O(z);
+            }
         }
     }
 
     @Override
-    public final boolean k0(v6f v6fVar, View view) {
-        return false;
+    public final void addTransferListener(l9f l9fVar) {
+        l9fVar.getClass();
+        this.c.addTransferListener(l9fVar);
+        this.b.add(l9fVar);
+        b(this.d, l9fVar);
+        b(this.e, l9fVar);
+        b(this.f, l9fVar);
+        b(this.h, l9fVar);
+        b(this.n, l9fVar);
+        b(this.r, l9fVar);
+        b(this.s, l9fVar);
     }
 
     @Override
-    public final boolean onFragmentCreate() {
-        DictationLid.b();
-        return super.onFragmentCreate();
+    public final void close() {
+        t73 t73Var = this.w;
+        if (t73Var != null) {
+            try {
+                t73Var.close();
+            } finally {
+                this.w = null;
+            }
+        }
     }
 
     @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+    public final Map getResponseHeaders() {
+        t73 t73Var = this.w;
+        if (t73Var == null) {
+            return Collections.EMPTY_MAP;
+        }
+        return t73Var.getResponseHeaders();
+    }
+
+    @Override
+    public final Uri getUri() {
+        t73 t73Var = this.w;
+        if (t73Var == null) {
+            return null;
+        }
+        return t73Var.getUri();
+    }
+
+    @Override
+    public final long open(z73 z73Var) {
+        boolean z;
+        t73 t73Var;
+        if (this.w == null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        a7i.q(z);
+        Uri uri = z73Var.a;
+        String scheme = uri.getScheme();
+        String str = pjf.a;
+        String scheme2 = uri.getScheme();
+        boolean isEmpty = TextUtils.isEmpty(scheme2);
+        Context context = this.a;
+        if (!isEmpty && !Objects.equals(scheme2, "file")) {
+            if ("asset".equals(scheme)) {
+                if (this.e == null) {
+                    py pyVar = new py(context);
+                    this.e = pyVar;
+                    a(pyVar);
+                }
+                t73Var = this.e;
+                this.w = t73Var;
+            } else if ("content".equals(scheme)) {
+                if (this.f == null) {
+                    cw2 cw2Var = new cw2(context);
+                    this.f = cw2Var;
+                    a(cw2Var);
+                }
+                t73Var = this.f;
+                this.w = t73Var;
+            } else {
+                boolean equals = "rtmp".equals(scheme);
+                t73 t73Var2 = this.c;
+                if (equals) {
+                    t73Var = this.h;
+                    if (t73Var == null) {
+                        try {
+                            t73 t73Var3 = (t73) Class.forName("androidx.media3.datasource.rtmp.RtmpDataSource").getConstructor(null).newInstance(null);
+                            this.h = t73Var3;
+                            a(t73Var3);
+                        } catch (ClassNotFoundException unused) {
+                            log.g("DefaultDataSource", "Attempting to play RTMP stream without depending on the RTMP extension");
+                        } catch (Exception e) {
+                            v8f.h("Error instantiating RTMP extension", e);
+                            return 0L;
+                        }
+                        t73 t73Var4 = this.h;
+                        if (t73Var4 == null) {
+                            this.h = t73Var2;
+                        } else {
+                            t73Var2 = t73Var4;
+                        }
+                        t73Var = t73Var2;
+                    }
+                    this.w = t73Var;
+                } else if ("udp".equals(scheme)) {
+                    if (this.n == null) {
+                        jff jffVar = new jff();
+                        this.n = jffVar;
+                        a(jffVar);
+                    }
+                    t73Var = this.n;
+                    this.w = t73Var;
+                } else if ("data".equals(scheme)) {
+                    if (this.r == null) {
+                        ?? kh0Var = new kh0(false);
+                        this.r = kh0Var;
+                        a(kh0Var);
+                    }
+                    t73Var = this.r;
+                    this.w = t73Var;
+                } else if (!"rawresource".equals(scheme) && !"android.resource".equals(scheme)) {
+                    this.w = t73Var2;
+                    t73Var = t73Var2;
+                } else {
+                    if (this.s == null) {
+                        x79 x79Var = new x79(context);
+                        this.s = x79Var;
+                        a(x79Var);
+                    }
+                    t73Var = this.s;
+                    this.w = t73Var;
+                }
+            }
+        } else {
+            String path = uri.getPath();
+            if (path != null && path.startsWith("/android_asset/")) {
+                if (this.e == null) {
+                    py pyVar2 = new py(context);
+                    this.e = pyVar2;
+                    a(pyVar2);
+                }
+                t73Var = this.e;
+                this.w = t73Var;
+            } else {
+                if (this.d == null) {
+                    ?? kh0Var2 = new kh0(false);
+                    this.d = kh0Var2;
+                    a(kh0Var2);
+                }
+                t73Var = this.d;
+                this.w = t73Var;
+            }
+        }
+        return t73Var.open(z73Var);
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        t73 t73Var = this.w;
+        t73Var.getClass();
+        return t73Var.read(bArr, i, i2);
     }
 }

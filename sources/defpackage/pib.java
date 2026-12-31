@@ -1,26 +1,36 @@
 package defpackage;
+public final class pib implements nib {
+    public final Object a = new Object();
+    public volatile nib b;
+    public Object c;
 
-import android.view.View;
-public final class pib implements View.OnClickListener {
-    public final byte a;
-    public final uib b;
-
-    public pib(uib uibVar, byte b) {
-        this.a = b;
-        this.b = uibVar;
+    public pib(nib nibVar) {
+        this.b = nibVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        uib uibVar = this.b;
-        switch (b) {
-            case 0:
-                uibVar.V0();
-                return;
-            default:
-                uibVar.Y0();
-                return;
+    public final Object get() {
+        if (this.b != null) {
+            synchronized (this.a) {
+                if (this.b != null) {
+                    Object obj = this.b.get();
+                    this.c = obj;
+                    this.b = null;
+                    return obj;
+                }
+            }
         }
+        return this.c;
+    }
+
+    public final String toString() {
+        Object obj = this.b;
+        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
+        if (obj == null) {
+            obj = "<supplier that returned " + this.c + ">";
+        }
+        sb.append(obj);
+        sb.append(")");
+        return sb.toString();
     }
 }

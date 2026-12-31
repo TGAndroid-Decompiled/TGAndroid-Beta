@@ -1,60 +1,50 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.concurrent.CopyOnWriteArrayList;
-import org.telegram.messenger.a;
-public final class c0a implements Runnable {
-    public final byte a;
-    public final g0a b;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class c0a {
+    public static ArrayList d;
+    public final String a;
+    public final String b;
+    public final String c;
 
-    public c0a(g0a g0aVar, byte b) {
-        this.a = b;
-        this.b = g0aVar;
+    public c0a(String str, String str2, String str3) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        g0a g0aVar = this.b;
-        switch (b) {
-            case 0:
-                p1a p1aVar = g0aVar.Y;
-                if (p1aVar != null && g0aVar.a0) {
-                    g0aVar.a0 = false;
-                    p11 p11Var = p1aVar.e;
-                    Objects.requireNonNull(p11Var);
-                    p1aVar.b.post(new y01(p11Var, (byte) 7));
-                    return;
-                } else if (!g0aVar.w && g0aVar.S != null && p1aVar == null) {
-                    g0aVar.Y = new p1a(g0aVar.e, g0aVar.f, g0aVar.k(), new xa8(g0aVar, (byte) 18));
-                    q1a q1aVar = new q1a();
-                    g0aVar.Z = q1aVar;
-                    e0a e0aVar = g0aVar.T;
-                    if (e0aVar != null) {
-                        CopyOnWriteArrayList copyOnWriteArrayList = q1aVar.a;
-                        if (!copyOnWriteArrayList.contains(e0aVar)) {
-                            copyOnWriteArrayList.add(e0aVar);
-                        }
-                    }
-                    g0aVar.Y.l(g0aVar.Z, null);
-                    p1a p1aVar2 = g0aVar.Y;
-                    float f = g0aVar.K;
-                    p1aVar2.getClass();
-                    p1aVar2.b.post(new su(p1aVar2, f, (byte) 6));
-                    g0aVar.Y.k(a.o());
-                    p1a p1aVar3 = g0aVar.Y;
-                    p1aVar3.getClass();
-                    p1aVar3.b.post(new k0a(p1aVar3, (byte) 3));
-                    return;
-                } else {
-                    return;
-                }
-            case 1:
-                g0aVar.C(true);
-                return;
-            default:
-                g0aVar.C(true);
-                return;
+    public static c0a a() {
+        ArrayList b = b();
+        if (b.isEmpty()) {
+            return new c0a("Google", "https://www.google.com/search?q=", "https://suggestqueries.google.com/complete/search?client=chrome&amp;q=");
         }
+        return (c0a) b.get(Utilities.j(oia.k0, b.size() - 1, 0));
+    }
+
+    public static ArrayList b() {
+        if (d == null) {
+            d = new ArrayList();
+            int i = 1;
+            while (true) {
+                String c = c(rf6.N0("SearchEngine" + i + "Name"));
+                if (c == null) {
+                    break;
+                }
+                String c2 = c(rf6.N0("SearchEngine" + i + "SearchURL"));
+                String c3 = c(rf6.N0("SearchEngine" + i + "AutocompleteURL"));
+                c(rf6.N0("SearchEngine" + i + "PrivacyPolicyURL"));
+                d.add(new c0a(c, c2, c3));
+                i++;
+            }
+        }
+        return d;
+    }
+
+    public static String c(String str) {
+        if (!str.startsWith("LOC_ERR") && !"reserved".equals(str)) {
+            return str;
+        }
+        return null;
     }
 }

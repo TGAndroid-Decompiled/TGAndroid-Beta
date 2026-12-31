@@ -1,59 +1,88 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class gq1 implements Runnable {
-    public final byte a;
-    public final yv1 b;
+import android.content.Context;
+import android.util.SparseArray;
+import android.util.SparseIntArray;
+import android.view.View;
+import java.util.List;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
+public final class gq1 extends y08 {
     public final int c;
-    public final TLObject d;
-    public final TLRPC.TL_error e;
-    public final int f;
-    public final dc7 h;
-    public final w0e n;
-    public final bxb r;
-    public final int s;
-    public final dc7 w;
+    public final SparseArray d;
+    public final boolean e;
+    public final List f;
+    public final z77 g;
+    public final b89 h;
+    public final z77 i;
+    public final SparseIntArray j;
+    public final int k;
+    public final erf l;
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout m;
+    public final int[] n;
+    public final int o;
+    public final wu1 p;
 
-    public gq1(yv1 yv1Var, int i, TLObject tLObject, TLRPC.TL_error tL_error, int i2, dc7 dc7Var, w0e w0eVar, bxb bxbVar, int i3, dc7 dc7Var2, byte b) {
-        this.a = b;
-        this.b = yv1Var;
+    public gq1(wu1 wu1Var, int i, SparseArray sparseArray, boolean z, List list, z77 z77Var, b89 b89Var, z77 z77Var2, SparseIntArray sparseIntArray, int i2, erf erfVar, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr, int i3) {
+        this.p = wu1Var;
         this.c = i;
-        this.d = tLObject;
-        this.e = tL_error;
-        this.f = i2;
-        this.h = dc7Var;
-        this.n = w0eVar;
-        this.r = bxbVar;
-        this.s = i3;
-        this.w = dc7Var2;
+        this.d = sparseArray;
+        this.e = z;
+        this.f = list;
+        this.g = z77Var;
+        this.h = b89Var;
+        this.i = z77Var2;
+        this.j = sparseIntArray;
+        this.k = i2;
+        this.l = erfVar;
+        this.m = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.n = iArr;
+        this.o = i3;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                yv1 yv1Var = this.b;
-                yv1Var.G6(new gq1(yv1Var, this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w, (byte) 1));
-                return;
-            default:
-                yv1 yv1Var2 = this.b;
-                if (this.c == yv1Var2.vd) {
-                    yv1Var2.xd = -1;
-                    TLObject tLObject = this.d;
-                    if (tLObject != null) {
-                        yv1Var2.Cd = (ifd) tLObject;
-                    } else if ("CHANNEL_PRIVATE".equals(this.e.text)) {
-                        mk7.k5(fj6.M0(2131752381, null), yv1Var2);
-                        yv1Var2.yd = 0;
-                        yv1Var2.zd = false;
-                        yv1Var2.E0.n1();
-                        return;
-                    }
-                    yv1Var2.ab(yv1Var2.Bd, yv1Var2.Cd, this.f, this.h, this.n, this.r, this.s, this.w);
-                    return;
-                }
-                return;
+    public final int b() {
+        return this.c;
+    }
+
+    @Override
+    public final Object e(erf erfVar, int i) {
+        int i2;
+        rqc rqcVar;
+        int i3;
+        SparseArray sparseArray = this.d;
+        View view = (View) sparseArray.get(i);
+        if (view != null) {
+            erfVar.addView(view);
+            return view;
         }
+        if (this.e) {
+            i2 = i - 1;
+        } else {
+            i2 = i;
+        }
+        if (i2 >= 0) {
+            rqcVar = (rqc) this.f.get(i2);
+        } else {
+            rqcVar = null;
+        }
+        rqc rqcVar2 = rqcVar;
+        Context context = erfVar.getContext();
+        wu1 wu1Var = this.p;
+        uu1 uu1Var = wu1Var.Na;
+        i3 = ((e) wu1Var).currentAccount;
+        k89 k89Var = new k89(context, uu1Var, i3, this.g, rqcVar2, true);
+        b89 b89Var = this.h;
+        k89Var.d(b89Var.getSeenUsers());
+        k89Var.K = new xc1(this, (byte) 8);
+        k89Var.I = new o11(this, this.i, (byte) 16);
+        k89Var.H = new ko0(this.j, i, this.k, this.l, this.m, this.n);
+        if (i2 < 0) {
+            k89Var.setPredictiveCount(this.o);
+            b89Var.setSeenCallback(new lx(k89Var, (byte) 3));
+        }
+        erfVar.addView(k89Var);
+        sparseArray.put(i, k89Var);
+        return k89Var;
     }
 }

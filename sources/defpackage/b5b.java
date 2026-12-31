@@ -1,127 +1,35 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import java.util.ArrayList;
-public class b5b {
-    public boolean B;
-    public Matrix[] C;
-    public float[][] D;
-    public int[] E;
-    public float[] F;
-    public boolean G;
-    public boolean M;
-    public ule O;
-    public long Q;
-    public long R;
-    public boolean g;
-    public boolean h;
-    public vbf l;
-    public boolean m;
-    public final short p;
-    public boolean q;
-    public int z;
-    public final RectF a = new RectF();
-    public final RectF b = new RectF();
-    public final RectF c = new RectF();
-    public Bitmap[] d = new Bitmap[3];
-    public boolean[] e = new boolean[3];
-    public boolean[] f = new boolean[3];
-    public final Paint i = new Paint();
-    public float j = 0.0f;
-    public float k = 0.0f;
-    public final ArrayList n = new ArrayList();
-    public float o = 1.0f;
-    public byte r = 14;
-    public byte s = 12;
-    public byte t = 10;
-    public float u = 0.85f;
-    public float v = 0.85f;
-    public float w = 0.9f;
-    public short x = 2000;
-    public short y = 1000;
-    public final float A = 1000.0f / nm.r;
-    public boolean H = false;
-    public boolean I = true;
-    public boolean J = false;
-    public boolean K = false;
-    public boolean L = true;
-    public int N = -1;
-    public int P = yle.Dk;
-    public int S = 0;
+import j$.util.Objects;
+import java.util.HashMap;
+public final class b5b {
+    public final String a;
+    public final zr5 b;
+    public final zr5 c;
+    public final zr5 d;
 
-    public b5b(int i) {
-        this.p = i;
-        this.B = i < 50;
+    public b5b(String str, HashMap hashMap, HashMap hashMap2, HashMap hashMap3) {
+        this.a = str;
+        this.b = zr5.b(hashMap);
+        this.c = zr5.b(hashMap2);
+        this.d = zr5.b(hashMap3);
     }
 
-    public final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b5b.a():void");
-    }
-
-    public int b() {
-        int i = this.N;
-        int i2 = this.P;
-        ule uleVar = this.O;
-        if (i == 100) {
-            return so2.p(yle.u0(i2, uleVar), 200);
-        }
-        return yle.u0(i2, uleVar);
-    }
-
-    public final void c() {
-        a();
-        boolean z = this.G;
-        short s = this.p;
-        if (z) {
-            int length = this.d.length;
-            this.C = new Matrix[length];
-            this.D = new float[length];
-            this.E = new int[length];
-            this.F = new float[length];
-            for (int i = 0; i < length; i++) {
-                this.C[i] = new Matrix();
-                this.D[i] = new float[s << 1];
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof b5b) {
+                b5b b5bVar = (b5b) obj;
+                if (Objects.equals(this.a, b5bVar.a) && this.b.equals(b5bVar.b) && this.c.equals(b5bVar.c) && this.d.equals(b5bVar.d)) {
+                    return true;
+                }
+                return false;
             }
+            return false;
         }
-        ArrayList arrayList = this.n;
-        if (arrayList.isEmpty()) {
-            for (int i2 = 0; i2 < s; i2++) {
-                arrayList.add(new a5b(this));
-            }
-        }
+        return true;
     }
 
-    public final void d(Canvas canvas) {
-        e(canvas, 1.0f);
-    }
-
-    public final void e(android.graphics.Canvas r19, float r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b5b.e(android.graphics.Canvas, float):void");
-    }
-
-    public final void f() {
-        long currentTimeMillis = System.currentTimeMillis();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.n;
-            if (i < arrayList.size()) {
-                ((a5b) arrayList.get(i)).b(currentTimeMillis);
-                i++;
-            } else {
-                return;
-            }
-        }
-    }
-
-    public final void g() {
-        int u0 = yle.u0(this.P, this.O);
-        if (this.z != u0) {
-            this.z = u0;
-            a();
-        }
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c, this.d);
     }
 }

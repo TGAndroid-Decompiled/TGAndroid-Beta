@@ -1,178 +1,183 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Matrix;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Wallet.c;
-public final class wcb implements Runnable {
-    public final byte a;
-    public final int b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+public final class wcb extends rbb {
+    public final p99 M;
+    public final vcb N;
+    public final l89 O;
+    public final ImageReceiver P;
+    public final un Q;
+    public final wo R;
+    public boolean S;
 
-    public wcb(zhe zheVar, int i, ArrayList arrayList, sp6 sp6Var, sp6 sp6Var2) {
-        this.a = (byte) 2;
-        this.c = zheVar;
-        this.b = i;
-        this.e = arrayList;
-        this.d = sp6Var;
-        this.f = sp6Var2;
-    }
-
-    @Override
-    public final void run() {
-        int i;
-        int i2;
-        switch (this.a) {
-            case 0:
-                fdb fdbVar = (fdb) this.c;
-                int i3 = this.b;
-                List list = (List) this.d;
-                ArrayList arrayList = (ArrayList) this.e;
-                fk8 fk8Var = (fk8) this.f;
-                if (fdbVar.M != null && !fdbVar.H) {
-                    Matrix matrix = new Matrix();
-                    matrix.postScale(1.0f / fdbVar.M.getWidth(), 1.0f / fdbVar.M.getHeight());
-                    matrix.postTranslate(-0.5f, -0.5f);
-                    matrix.postRotate(i3);
-                    matrix.postTranslate(0.5f, 0.5f);
-                    int i4 = (i3 / 90) % 2;
-                    Bitmap bitmap = fdbVar.M;
-                    if (i4 != 0) {
-                        matrix.postScale(bitmap.getHeight(), fdbVar.M.getWidth());
-                    } else {
-                        matrix.postScale(bitmap.getWidth(), fdbVar.M.getHeight());
-                    }
-                    if (list.isEmpty()) {
-                        cdb cdbVar = new cdb(fdbVar);
-                        cdbVar.h.set(0.0f, 0.0f, fdbVar.M.getWidth(), fdbVar.M.getHeight());
-                        cdbVar.i.set(cdbVar.h);
-                        matrix.mapRect(cdbVar.i);
-                        cdbVar.c = i3;
-                        Bitmap e = fdbVar.e(0, 0, fdbVar.M, false);
-                        cdbVar.d = e;
-                        if (e == null) {
-                            ug4.g(new RuntimeException("createSmoothEdgesSegmentedImage failed on empty image"), true);
-                            return;
-                        }
-                        cdbVar.f = cdbVar.g();
-                        fdb.d(cdbVar, fdbVar.a0, fdbVar.b0);
-                        fdbVar.S = cdbVar.j;
-                        fdbVar.T = cdbVar.k;
-                        arrayList.add(cdbVar);
-                        nm.h3(new p1b(fdbVar, arrayList, fk8Var, cdbVar, (byte) 8));
-                        fdbVar.I = cdbVar;
-                        fdbVar.H = true;
-                        fdbVar.y = false;
-                        return;
-                    }
-                    for (int i5 = 0; i5 < list.size(); i5++) {
-                        edb edbVar = (edb) list.get(i5);
-                        cdb cdbVar2 = new cdb(fdbVar);
-                        cdbVar2.h.set(edbVar.b, edbVar.c, i + edbVar.d, i2 + edbVar.e);
-                        cdbVar2.i.set(cdbVar2.h);
-                        matrix.mapRect(cdbVar2.i);
-                        cdbVar2.c = i3;
-                        Bitmap e2 = fdbVar.e(edbVar.b, edbVar.c, edbVar.a, false);
-                        cdbVar2.d = e2;
-                        if (e2 != null) {
-                            cdbVar2.f = cdbVar2.g();
-                            fdb.d(cdbVar2, fdbVar.a0, fdbVar.b0);
-                            fdbVar.S = cdbVar2.j;
-                            fdbVar.T = cdbVar2.k;
-                            arrayList.add(cdbVar2);
-                        }
-                    }
-                    fdbVar.I = null;
-                    fdbVar.H = true;
-                    fdbVar.y = false;
-                    nm.h3(new o1b(fdbVar, arrayList, (byte) 21));
-                    return;
-                }
-                return;
-            case 1:
-                ((uhb) this.c).m(this.b, (mhb) this.d, (cl2) this.e, ((String[]) this.f)[0]);
-                return;
-            case 2:
-                zhe zheVar = (zhe) this.c;
-                int i6 = this.b;
-                ArrayList arrayList2 = (ArrayList) this.e;
-                sp6 sp6Var = (sp6) this.d;
-                sp6 sp6Var2 = (sp6) this.f;
-                ArrayList arrayList3 = zheVar.o;
-                sp6 sp6Var3 = zheVar.i;
-                sp6 sp6Var4 = zheVar.h;
-                ArrayList arrayList4 = zheVar.g;
-                if (i6 == zheVar.c) {
-                    arrayList4.clear();
-                    arrayList4.addAll(arrayList2);
-                    sp6Var4.b();
-                    for (int i7 = 0; i7 < sp6Var.m(); i7++) {
-                        sp6Var4.k(sp6Var.j(i7), (k2d) sp6Var.n(i7));
-                    }
-                    sp6Var3.b();
-                    for (int i8 = 0; i8 < sp6Var2.m(); i8++) {
-                        sp6Var3.k(sp6Var2.j(i8), (bxb) sp6Var2.n(i8));
-                    }
-                    zheVar.e = true;
-                    zheVar.f = false;
-                    if (zheVar.d == 0 && !arrayList4.isEmpty()) {
-                        zheVar.d = ((Long) arrayList4.get(0)).longValue();
-                    }
-                    ArrayList arrayList5 = new ArrayList(arrayList3);
-                    arrayList3.clear();
-                    for (int i9 = 0; i9 < arrayList5.size(); i9++) {
-                        yhe yheVar = (yhe) arrayList5.get(i9);
-                        zheVar.c(yheVar.a, yheVar.b);
-                    }
-                    return;
-                }
-                return;
-            case 3:
-                xv4 xv4Var = (xv4) this.d;
-                int i10 = this.b;
-                String str = (String) this.e;
-                am0 am0Var = (am0) this.f;
-                if (((c) this.c).R() && !xv4Var.L) {
-                    yaf.c(i10, str, xv4Var, am0Var);
-                    return;
-                }
-                return;
-            case 4:
-                ((VoIPService) this.c).lambda$startConferenceGroupCall$36((TLObject) this.d, this.b, (String) this.e, (TLRPC.TL_error) this.f);
-                return;
-            default:
-                int i11 = this.b;
-                sd0 sd0Var = (sd0) this.d;
-                k2d k2dVar = (k2d) this.e;
-                ((int[]) this.c)[0] = i11;
-                sd0Var.p(k2dVar);
-                ((cg0) this.f).g(k2dVar, sd0Var);
-                return;
+    public wcb(Context context, tbb tbbVar, bac bacVar, by3 by3Var) {
+        super(context, tbbVar, bacVar);
+        blb blbVar;
+        ArrayList arrayList;
+        vcb vcbVar = new vcb(this);
+        this.N = vcbVar;
+        l89 l89Var = new l89(this);
+        this.O = l89Var;
+        this.P = new ImageReceiver(this);
+        this.Q = new un(this);
+        this.R = new wo(false, false, false);
+        p99 e = p99.e(bacVar.reaction);
+        this.M = e;
+        if (bacVar.flipped) {
+            vcbVar.b(true, false);
+        }
+        vcbVar.c(getScaleX());
+        l89Var.e(e);
+        by3Var.getClass();
+        String str = e.f;
+        str = str == null ? z77.V(en.e(by3Var.b, e.g)) : str;
+        if (str != null && (arrayList = (ArrayList) by3Var.e.get(str)) != null && !arrayList.isEmpty()) {
+            int min = Math.min(1, arrayList.size());
+            for (int i = 0; i < min; i++) {
+                by3Var.m((TLRPC.Document) arrayList.get(i));
+            }
+        }
+        if (this.M.f != null && (blbVar = (blb) cw6.e0(zhf.w0).r.get(this.M.f)) != null) {
+            this.P.b0(tq5.c(blbVar.center_icon), "40_40_lastreactframe", null, "webp", blbVar, 1);
+        }
+        wo woVar = this.R;
+        woVar.b = 17;
+        woVar.x(pm.r1("fonts/rcondensedbold.ttf"));
+        this.R.w(pm.M(18.0f));
+        this.R.N = pm.q.x;
+        if (bacVar.dark) {
+            this.N.a();
+            this.R.u(-1);
         }
     }
 
-    public wcb(byte b, int i, Object obj, Object obj2, Object obj3, String str) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = i;
-        this.e = str;
-        this.f = obj3;
+    @Override
+    public final void a(Canvas canvas) {
+        float f;
+        int i;
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight = getMeasuredHeight();
+        vcb vcbVar = this.N;
+        vcbVar.setBounds(0, 0, measuredWidth, measuredHeight);
+        vcbVar.draw(canvas);
+        float measuredWidth2 = ((int) (getMeasuredWidth() * 0.61f)) / 2.0f;
+        float centerX = vcbVar.getBounds().centerX() - measuredWidth2;
+        float centerY = vcbVar.getBounds().centerY() - measuredWidth2;
+        float centerX2 = vcbVar.getBounds().centerX() + measuredWidth2;
+        float centerY2 = vcbVar.getBounds().centerY() + measuredWidth2;
+        float height = (vcbVar.getBounds().height() * 0.427f) + vcbVar.getBounds().top;
+        float f2 = height - measuredWidth2;
+        float f3 = height + measuredWidth2;
+        if (this.S) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        float f4 = this.Q.f(false, f);
+        Rect rect = pm.Q;
+        rect.set((int) centerX, (int) pm.V1(centerY, f2, f4), (int) centerX2, (int) pm.V1(centerY2, f3, f4));
+        if (vcbVar.a == 1) {
+            i = -1;
+        } else {
+            i = -16777216;
+        }
+        l89 l89Var = this.O;
+        l89Var.d(i);
+        l89Var.c(rect);
+        l89Var.a(canvas);
+        float height2 = (vcbVar.getBounds().height() * 0.839f) + vcbVar.getBounds().top;
+        wo woVar = this.R;
+        woVar.setBounds(vcbVar.getBounds().left, (int) (height2 - pm.M(10.0f)), vcbVar.getBounds().right, (int) (pm.M(10.0f) + height2));
+        canvas.save();
+        canvas.scale(f4, f4, vcbVar.getBounds().centerX(), height2);
+        woVar.draw(canvas);
+        canvas.restore();
     }
 
-    public wcb(Object obj, int i, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
-        this.e = obj3;
-        this.f = obj4;
+    public final void c(x0d x0dVar, boolean z) {
+        boolean z2;
+        boolean z3;
+        float f = 0.0f;
+        un unVar = this.Q;
+        if (x0dVar != null) {
+            for (int i = 0; i < x0dVar.reactions.size(); i++) {
+                if (s99.c(x0dVar.reactions.get(i).reaction, this.M)) {
+                    if (z && this.S) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    if (x0dVar.reactions.get(i).count > 0) {
+                        z3 = true;
+                    } else {
+                        z3 = false;
+                    }
+                    this.S = z3;
+                    this.R.t(pm.p0(x0dVar.reactions.get(i).count, 0), z2, true);
+                    if (!z) {
+                        if (this.S) {
+                            f = 1.0f;
+                        }
+                        unVar.f(true, f);
+                        return;
+                    }
+                    return;
+                }
+            }
+        }
+        this.S = false;
+        invalidate();
+        if (!z) {
+            if (this.S) {
+                f = 1.0f;
+            }
+            unVar.f(true, f);
+        }
+    }
+
+    public en getAnimatedEmojiDrawable() {
+        return this.O.b;
+    }
+
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        if (getParent() instanceof View) {
+            ((View) getParent()).invalidate();
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.O.b(true);
+        this.P.H();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.O.b(false);
+        this.P.J();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.R.w(Math.min(pm.M(18.0f), getMeasuredHeight() * 0.156f));
+    }
+
+    @Override
+    public void setScaleX(float f) {
+        if (getScaleX() != f) {
+            this.N.c(f);
+            super.setScaleX(f);
+        }
     }
 }

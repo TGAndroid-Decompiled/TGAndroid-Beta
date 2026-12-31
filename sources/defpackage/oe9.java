@@ -1,50 +1,103 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-public final class oe9 extends qba {
-    public final qe9 i2;
-    public final hba[] j2;
-    public final re9 k2;
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.net.URLConnection;
+import java.util.Map;
+import javax.net.ssl.HttpsURLConnection;
+import org.json.JSONObject;
+public final class oe9 extends ajb implements vu4 {
+    public byte a;
+    public final pe9 b;
+    public final Map c;
+    public final gj1 d;
+    public final h83 e;
 
-    public oe9(re9 re9Var, re9 re9Var2, Activity activity, Integer num, qe9 qe9Var, hba[] hbaVarArr) {
-        super(re9Var2, activity, false, num, 2, null);
-        this.k2 = re9Var;
-        this.i2 = qe9Var;
-        this.j2 = hbaVarArr;
+    public oe9(pe9 pe9Var, Map map, gj1 gj1Var, h83 h83Var, hx2 hx2Var) {
+        super(2, hx2Var);
+        this.b = pe9Var;
+        this.c = map;
+        this.d = gj1Var;
+        this.e = h83Var;
     }
 
     @Override
-    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        int i;
-        if (l != null) {
-            re9 re9Var = this.k2;
-            i = ((e) re9Var).currentAccount;
-            zz6 e0 = zz6.e0(i);
-            e0.e2("animated_" + l);
-            this.i2.a(true);
-            hba hbaVar = this.j2[0];
-            if (hbaVar != null) {
-                re9Var.n = null;
-                hbaVar.dismiss();
+    public final hx2 create(Object obj, hx2 hx2Var) {
+        return new oe9(this.b, this.c, this.d, this.e, hx2Var);
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        return ((oe9) create((cy2) obj, (hx2) obj2)).invokeSuspend(fgf.a);
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        fgf fgfVar = fgf.a;
+        h83 h83Var = this.e;
+        dy2 dy2Var = dy2.a;
+        try {
+        } catch (Exception e) {
+            String message = e.getMessage();
+            if (message == null) {
+                message = e.toString();
+            }
+            this.a = (byte) 3;
+            h83Var.invoke(message, this);
+            if (fgfVar == dy2Var) {
             }
         }
-    }
-
-    @Override
-    public final void p(aba abaVar, af9 af9Var) {
-        int i;
-        re9 re9Var = this.k2;
-        i = ((e) re9Var).currentAccount;
-        zz6.e0(i).e2(af9Var.f);
-        this.i2.a(true);
-        hba hbaVar = this.j2[0];
-        if (hbaVar != null) {
-            re9Var.n = null;
-            hbaVar.dismiss();
+        if (b != 0) {
+            if (b != 1 && b != 2) {
+                if (b == 3) {
+                    x7i.b(obj);
+                } else {
+                    une.b("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+            } else {
+                x7i.b(obj);
+            }
+        } else {
+            x7i.b(obj);
+            URLConnection openConnection = this.b.a().openConnection();
+            openConnection.getClass();
+            HttpsURLConnection httpsURLConnection = (HttpsURLConnection) openConnection;
+            httpsURLConnection.setRequestMethod("GET");
+            httpsURLConnection.setRequestProperty("Accept", "application/json");
+            for (Map.Entry entry : this.c.entrySet()) {
+                httpsURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
+            }
+            int responseCode = httpsURLConnection.getResponseCode();
+            if (responseCode == 200) {
+                InputStream inputStream = httpsURLConnection.getInputStream();
+                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream));
+                StringBuilder sb = new StringBuilder();
+                while (true) {
+                    String readLine = bufferedReader.readLine();
+                    if (readLine == null) {
+                        break;
+                    }
+                    sb.append(readLine);
+                }
+                bufferedReader.close();
+                inputStream.close();
+                JSONObject jSONObject = new JSONObject(sb.toString());
+                gj1 gj1Var = this.d;
+                this.a = (byte) 1;
+                if (gj1Var.invoke(jSONObject, this) == dy2Var) {
+                    return dy2Var;
+                }
+            } else {
+                this.a = (byte) 2;
+                h83Var.invoke("Bad response code: " + responseCode, this);
+                if (fgfVar == dy2Var) {
+                    return dy2Var;
+                }
+            }
         }
+        return fgfVar;
     }
 }

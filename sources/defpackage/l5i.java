@@ -1,8 +1,31 @@
 package defpackage;
 
-import android.view.View;
-public abstract class l5i {
-    public static void a(View view, float f, float f2, float f3, float f4) {
-        view.setPadding(nm.M(f), nm.M(f2), nm.M(f3), nm.M(f4));
+import android.os.Bundle;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class l5i extends dkg {
+    public final byte c;
+    public final TaskCompletionSource d;
+
+    public l5i(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 0);
+        this.c = b;
+        this.d = taskCompletionSource;
+    }
+
+    @Override
+    public final void U(Bundle bundle) {
+        byte b = this.c;
+        TaskCompletionSource taskCompletionSource = this.d;
+        switch (b) {
+            case 0:
+                taskCompletionSource.setResult(bundle);
+                return;
+            case 1:
+                taskCompletionSource.setResult(bundle);
+                return;
+            default:
+                taskCompletionSource.setResult(bundle);
+                return;
+        }
     }
 }

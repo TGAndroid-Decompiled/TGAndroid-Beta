@@ -1,22 +1,50 @@
 package defpackage;
-public abstract class v21 {
-    public static final gl1 a = new gl1(-1, null, null, 0);
-    public static final int b = y2i.b(32, 12, "kotlinx.coroutines.bufferedChannel.segmentSize");
-    public static final int c = y2i.b(10000, 12, "kotlinx.coroutines.bufferedChannel.expandBufferCompletionWaitIterations");
-    public static final mv2 d = new mv2("BUFFERED", (byte) 3);
-    public static final mv2 e = new mv2("SHOULD_BUFFER", (byte) 3);
-    public static final mv2 f = new mv2("S_RESUMING_BY_RCV", (byte) 3);
-    public static final mv2 g = new mv2("RESUMING_BY_EB", (byte) 3);
-    public static final mv2 h = new mv2("POISONED", (byte) 3);
-    public static final mv2 i = new mv2("DONE_RCV", (byte) 3);
-    public static final mv2 j = new mv2("INTERRUPTED_SEND", (byte) 3);
-    public static final mv2 k = new mv2("INTERRUPTED_RCV", (byte) 3);
-    public static final mv2 l = new mv2("CHANNEL_CLOSED", (byte) 3);
-    public static final mv2 m = new mv2("SUSPEND", (byte) 3);
-    public static final mv2 n = new mv2("SUSPEND_NO_WAITER", (byte) 3);
-    public static final mv2 o = new mv2("FAILED", (byte) 3);
-    public static final mv2 p = new mv2("NO_RECEIVE_RESULT", (byte) 3);
-    public static final mv2 q = new mv2("CLOSE_HANDLER_CLOSED", (byte) 3);
-    public static final mv2 r = new mv2("CLOSE_HANDLER_INVOKED", (byte) 3);
-    public static final mv2 s = new mv2("NO_CLOSE_CAUSE", (byte) 3);
+
+import android.content.Context;
+import android.view.View;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+public final class v21 extends FrameLayout {
+    public final w21 a;
+
+    public v21(w21 w21Var, Context context) {
+        super(context);
+        this.a = w21Var;
+    }
+
+    @Override
+    public final void addView(View view) {
+        super.addView(view);
+        this.a.show();
+    }
+
+    public WindowManager.LayoutParams getLayout() {
+        return this.a.b;
+    }
+
+    @Override
+    public final void removeView(View view) {
+        w21 w21Var = this.a;
+        super.removeView(view);
+        try {
+            w21Var.dismiss();
+        } catch (Exception unused) {
+        }
+        c41.h(w21Var.a);
+    }
+
+    public void setTouchable(boolean z) {
+        w21 w21Var = this.a;
+        WindowManager.LayoutParams layoutParams = w21Var.b;
+        if (layoutParams == null) {
+            return;
+        }
+        int i = layoutParams.flags;
+        if (!z) {
+            layoutParams.flags = i | 16;
+        } else {
+            layoutParams.flags = i & (-17);
+        }
+        w21Var.getWindow().setAttributes(layoutParams);
+    }
 }

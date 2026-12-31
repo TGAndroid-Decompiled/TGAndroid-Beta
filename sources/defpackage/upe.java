@@ -1,8 +1,11 @@
 package defpackage;
 public final class upe {
-    public static final upe a = new Object();
+    public final aqe a;
+    public final cqe b;
+    public boolean c = true;
 
-    public static qpe a() {
-        return new qpe(System.currentTimeMillis());
+    public upe(aqe aqeVar, cqe cqeVar) {
+        this.a = aqeVar;
+        this.b = cqeVar;
     }
 }

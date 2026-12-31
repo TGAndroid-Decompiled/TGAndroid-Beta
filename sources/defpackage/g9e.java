@@ -1,42 +1,44 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class g9e extends TLMethod {
-    public long amount;
-    public int flags;
-    public n5c password;
-    public g8c peer;
-    public boolean ton;
+    public boolean emojis;
+    private int flags;
+    public int limit;
+    public boolean masks;
+    public long offset_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
         TLObject tLObject;
-        if (497778871 != i) {
+        if (1338747336 != i) {
             tLObject = null;
         } else {
-            tLObject = new TLObject();
+            ?? tLObject2 = new TLObject();
+            tLObject2.sets = new ArrayList<>();
+            tLObject = tLObject2;
         }
-        return (zid) TLObject.TLdeserialize("payments.starsRevenueWithdrawalUrl", tLObject, inputSerializedData, i, z);
+        return (bld) TLObject.TLdeserialize("messages.archivedStickers", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "payments.getStarsRevenueWithdrawalUrl";
+        return "messages.getArchivedStickers";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(607378578);
-        int flag = TLObject.setFlag(this.flags, 1, this.ton);
+        outputSerializedData.writeInt32(1475442322);
+        int flag = TLObject.setFlag(this.flags, 1, this.masks);
         this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt64(this.amount);
-        }
-        this.password.serializeToStream(outputSerializedData);
+        int flag2 = TLObject.setFlag(flag, 2, this.emojis);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt64(this.offset_id);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

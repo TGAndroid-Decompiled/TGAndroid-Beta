@@ -1,15 +1,28 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-public final class lpc extends jpc {
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class lpc extends TLObject {
+    public static final int a = 0;
+    public long client_id;
+    public int importers;
+
+    @Override
+    public final String getName() {
+        return "popularContact";
+    }
+
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.id = inputSerializedData.readInt64(z);
-        this.access_hash = inputSerializedData.readInt64(z);
-        this.size = inputSerializedData.readInt32(z);
-        this.dc_id = inputSerializedData.readInt32(z);
-        this.date = inputSerializedData.readInt32(z);
-        this.file_hash = inputSerializedData.readByteArray(z);
-        this.secret = inputSerializedData.readByteArray(z);
+        this.client_id = inputSerializedData.readInt64(z);
+        this.importers = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1558266229);
+        outputSerializedData.writeInt64(this.client_id);
+        outputSerializedData.writeInt32(this.importers);
     }
 }

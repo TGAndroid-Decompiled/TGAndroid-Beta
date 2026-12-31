@@ -1,28 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class gz1 extends View {
+import java.util.HashMap;
+public final class gz1 extends HashMap {
     public final byte a;
-    public final iof b;
+    public final Object b;
 
-    public gz1(Context context, iof iofVar, byte b) {
-        super(context);
+    public gz1(Object obj, byte b) {
         this.a = b;
-        this.b = iofVar;
+        this.b = obj;
     }
 
     @Override
-    public final void setAlpha(float f) {
+    public final Object get(Object obj) {
         switch (this.a) {
             case 0:
-                super.setAlpha(f);
-                this.b.setLanguagePillAlpha(f);
-                return;
+                byte b = ((jz1) this.b).w;
+                a79 a79Var = (a79) super.get(obj);
+                if (a79Var == null) {
+                    iz1 iz1Var = (iz1) obj;
+                    a79 a79Var2 = new a79(iz1Var.c, pm.M(b), pm.M(b));
+                    put(iz1Var, a79Var2);
+                    return a79Var2;
+                }
+                return a79Var;
             default:
-                super.setAlpha(f);
-                this.b.setPillAlpha(f);
-                return;
+                return super.get(obj);
+        }
+    }
+
+    @Override
+    public final Object put(Object obj, Object obj2) {
+        String lowerCase;
+        switch (this.a) {
+            case 1:
+                String str = (String) obj;
+                String str2 = (String) obj2;
+                HashMap hashMap = ((go7) this.b).f;
+                if (str == null) {
+                    lowerCase = str;
+                } else {
+                    lowerCase = str.toLowerCase();
+                }
+                hashMap.put(lowerCase, str2);
+                return (String) super.put(str, str2);
+            default:
+                return super.put(obj, obj2);
         }
     }
 }

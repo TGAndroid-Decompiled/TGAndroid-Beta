@@ -1,68 +1,34 @@
 package defpackage;
 
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.Space;
-import android.widget.TextView;
-public abstract class jw1 extends LinearLayout {
-    public ImageView a;
-    public TextView b;
-    public Space c;
-    public boolean d;
+import android.graphics.Canvas;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class jw1 implements yjf {
+    public final byte a;
+    public final ChatActivityEnterView b;
 
-    public final void a(ImageView imageView, LinearLayout.LayoutParams layoutParams) {
-        if (this.a == null) {
-            this.a = imageView;
-            addView(imageView, layoutParams);
-        }
+    public jw1(ChatActivityEnterView chatActivityEnterView, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
     }
 
-    public final void b(Space space, LinearLayout.LayoutParams layoutParams) {
-        if (this.c == null) {
-            this.c = space;
-            addView(space, layoutParams);
-        }
-    }
-
-    public final void c(TextView textView, LinearLayout.LayoutParams layoutParams) {
-        if (this.b == null) {
-            this.b = textView;
-            addView(textView, layoutParams);
-        }
-    }
-
-    public abstract void d();
-
-    public ImageView getImageView() {
-        return this.a;
-    }
-
-    public TextView getTextView() {
-        return this.b;
-    }
-
-    public void setEditButton(boolean z) {
-        this.d = z;
-    }
-
-    public void setOnlyIconMode(boolean z) {
-        int i;
-        TextView textView = this.b;
-        int i2 = 0;
-        if (textView != null) {
-            if (z) {
-                i = 8;
-            } else {
-                i = 0;
-            }
-            textView.setVisibility(i);
-        }
-        Space space = this.c;
-        if (space != null) {
-            if (z) {
-                i2 = 8;
-            }
-            space.setVisibility(i2);
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                float f = ChatActivityEnterView.s9;
+                chatActivityEnterView.x0((Canvas) obj, false);
+                return;
+            case 1:
+                chatActivityEnterView.J1((trc) obj);
+                return;
+            default:
+                CharSequence charSequence = (CharSequence) obj;
+                float f2 = ChatActivityEnterView.s9;
+                chatActivityEnterView.I0.setText(charSequence);
+                chatActivityEnterView.I0.setSelection(charSequence.length(), charSequence.length());
+                return;
         }
     }
 }

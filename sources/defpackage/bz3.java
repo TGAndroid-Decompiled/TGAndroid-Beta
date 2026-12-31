@@ -1,77 +1,63 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.view.OrientationEventListener;
-import org.telegram.ui.PhotoViewer;
-public final class bz3 extends OrientationEventListener {
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import java.net.Socket;
+import java.util.ArrayDeque;
+import java.util.TimerTask;
+public final class bz3 extends TimerTask {
     public final byte a;
     public final Object b;
 
-    public bz3(byte b, Context context, Object obj) {
-        super(context);
+    public bz3(Object obj, byte b) {
         this.a = b;
         this.b = obj;
     }
 
     @Override
-    public final void onOrientationChanged(int i) {
-        Activity activity;
-        fm8 fm8Var;
-        Activity activity2;
-        byte b;
-        byte b2 = this.a;
+    public final void run() {
+        BasePendingResult basePendingResult;
+        byte b = this.a;
         Object obj = this.b;
-        switch (b2) {
+        switch (b) {
             case 0:
-                hz3 hz3Var = (hz3) obj;
-                vzf vzfVar = hz3Var.l1;
-                if (hz3Var.y1 != null && vzfVar.getVisibility() == 0 && (activity = hz3Var.r1) != null && vzfVar.a0 && hz3Var.F1) {
-                    if (i >= 240 && i <= 300) {
-                        hz3Var.G1 = true;
-                        return;
-                    } else if (hz3Var.G1 && i > 0) {
-                        if (i >= 330 || i <= 30) {
-                            activity.setRequestedOrientation(hz3Var.E1);
-                            hz3Var.F1 = false;
-                            hz3Var.G1 = false;
-                            return;
-                        }
-                        return;
-                    } else {
-                        return;
-                    }
+                pm.h3(new xx3(this, (byte) 5));
+                return;
+            case 1:
+                if (((vj6) obj).R != null) {
+                    pm.h3(new zv5(this, (byte) 20));
+                    return;
                 }
                 return;
-            default:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                if (photoViewer.Z3 != null && (fm8Var = photoViewer.C2) != null && fm8Var.getVisibility() == 0 && (activity2 = photoViewer.H) != null && (b = photoViewer.b4) != 0) {
-                    if (b == 1) {
-                        if (i >= 240 && i <= 300) {
-                            photoViewer.c4 = true;
-                            return;
-                        } else if (photoViewer.c4 && i > 0) {
-                            if (i >= 330 || i <= 30) {
-                                activity2.setRequestedOrientation(photoViewer.a4);
-                                photoViewer.b4 = (byte) 0;
-                                photoViewer.c4 = false;
-                                return;
-                            }
-                            return;
-                        } else {
-                            return;
-                        }
-                    } else if (i > 0 && (i >= 330 || i <= 30)) {
-                        photoViewer.c4 = true;
-                        return;
-                    } else if (photoViewer.c4 && i >= 240 && i <= 300) {
-                        activity2.setRequestedOrientation(photoViewer.a4);
-                        photoViewer.b4 = (byte) 0;
-                        photoViewer.c4 = false;
-                        return;
-                    } else {
+            case 2:
+                try {
+                    Socket socket = ((v99) obj).a.a.g;
+                    if (socket != null) {
+                        socket.close();
                         return;
                     }
+                    return;
+                } catch (Throwable unused) {
+                    return;
+                }
+            default:
+                kw6 kw6Var = (kw6) obj;
+                ArrayDeque arrayDeque = (ArrayDeque) kw6Var.h;
+                if (!arrayDeque.isEmpty() && ((BasePendingResult) kw6Var.k) == null && kw6Var.a != 0) {
+                    ie9 ie9Var = (ie9) kw6Var.c;
+                    int[] e = se1.e(arrayDeque);
+                    ie9Var.getClass();
+                    z6i.e("Must be called from the main thread.");
+                    if (!ie9Var.w()) {
+                        basePendingResult = ie9.t();
+                    } else {
+                        gng gngVar = new gng(ie9Var, e);
+                        ie9.x(gngVar);
+                        basePendingResult = gngVar;
+                    }
+                    kw6Var.k = basePendingResult;
+                    basePendingResult.i(new sii(kw6Var, (byte) 1));
+                    arrayDeque.clear();
+                    return;
                 }
                 return;
         }

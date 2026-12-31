@@ -1,13 +1,17 @@
 package defpackage;
-public final class xbh {
-    public final Throwable a;
+public final class xbh implements lw7 {
+    public static final xbh a = new Object();
 
     static {
-        new xbh(new i2("Failure occurred while trying to finish a future.", (byte) 3));
+        emg.o(loa.q(ykg.class, new xjg(1)));
     }
 
-    public xbh(Throwable th) {
-        boolean z = tai.d;
-        this.a = th;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

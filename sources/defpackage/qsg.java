@@ -1,17 +1,11 @@
 package defpackage;
-public final class qsg implements s08 {
-    public static final qsg a = new Object();
+public final class qsg {
+    public static final int a = 0;
 
     static {
-        zkg.l(mob.p(jdg.class, new icg(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
+        try {
+            Class.forName("com.google.protobuf.Extension");
+        } catch (ClassNotFoundException unused) {
         }
-        throw new ClassCastException();
     }
 }

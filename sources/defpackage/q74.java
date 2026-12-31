@@ -1,90 +1,22 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class q74 extends y2 implements p74, Serializable {
-    public final Enum[] a;
+import android.content.Context;
+import android.media.metrics.LogSessionId;
+public final class q74 {
+    public final Context a;
+    public final wk0 b;
+    public final ge3 c;
+    public final LogSessionId d;
+    public final nib e;
 
-    public q74(Enum[] enumArr) {
-        enumArr.getClass();
-        this.a = enumArr;
-    }
-
-    @Override
-    public final int c() {
-        return this.a.length;
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        Enum r2;
-        if (obj instanceof Enum) {
-            Enum r3 = (Enum) obj;
-            int ordinal = r3.ordinal();
-            Enum[] enumArr = this.a;
-            enumArr.getClass();
-            if (ordinal >= 0 && ordinal < enumArr.length) {
-                r2 = enumArr[ordinal];
-            } else {
-                r2 = null;
-            }
-            if (r2 == r3) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object get(int i) {
-        Enum[] enumArr = this.a;
-        int length = enumArr.length;
-        if (i >= 0 && i < length) {
-            return enumArr[i];
-        }
-        bs3.d(h50.h(i, length, "index: ", ", size: "));
-        return null;
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        Enum r3;
-        if (!(obj instanceof Enum)) {
-            return -1;
-        }
-        Enum r4 = (Enum) obj;
-        int ordinal = r4.ordinal();
-        Enum[] enumArr = this.a;
-        enumArr.getClass();
-        if (ordinal >= 0 && ordinal < enumArr.length) {
-            r3 = enumArr[ordinal];
-        } else {
-            r3 = null;
-        }
-        if (r3 != r4) {
-            return -1;
-        }
-        return ordinal;
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        Enum r3;
-        if (!(obj instanceof Enum)) {
-            return -1;
-        }
-        Enum r4 = (Enum) obj;
-        int ordinal = r4.ordinal();
-        Enum[] enumArr = this.a;
-        enumArr.getClass();
-        if (ordinal >= 0 && ordinal < enumArr.length) {
-            r3 = enumArr[ordinal];
-        } else {
-            r3 = null;
-        }
-        if (r3 != r4) {
-            return -1;
-        }
-        return ordinal;
+    public q74(Context context, wk0 wk0Var, LogSessionId logSessionId) {
+        this.a = context;
+        this.b = wk0Var;
+        ke3 ke3Var = new ke3();
+        ke3Var.G = true;
+        ke3Var.N = false;
+        this.c = new ge3(new le3(ke3Var));
+        this.d = logSessionId;
+        this.e = new j60((byte) 3);
     }
 }

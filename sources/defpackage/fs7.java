@@ -1,12 +1,17 @@
 package defpackage;
-public final class fs7 {
-    public final int a;
-    public final byte b;
-    public final int c;
+public final class fs7 extends u99 {
+    public static final fs7 c;
 
-    public fs7(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    static {
+        ?? exc = new Exception();
+        c = exc;
+        exc.setStackTrace(u99.b);
+    }
+
+    public static fs7 a() {
+        if (u99.a) {
+            return new Exception();
+        }
+        return c;
     }
 }

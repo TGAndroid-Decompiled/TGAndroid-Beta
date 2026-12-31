@@ -1,35 +1,20 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.util.Log;
-public final class tmi {
-    public final Context a;
-    public int b;
-    public byte c = 0;
+import java.util.HashMap;
+public abstract class tmi {
+    public static final String[] a = {"text1", "text2", "icon", "intent_action", "intent_data", "intent_data_id", "intent_extra_data", "suggest_large_icon", "intent_activity", "thing_proto"};
+    public static final HashMap b = new HashMap(10);
 
-    public tmi(Context context) {
-        this.a = context;
-    }
-
-    public final synchronized int a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tmi.a():int");
-    }
-
-    public final synchronized int b() {
-        PackageInfo packageInfo;
-        if (this.b == 0) {
-            try {
-                packageInfo = v4g.a(this.a).a(0, "com.google.android.gms");
-            } catch (PackageManager.NameNotFoundException e) {
-                Log.w("Metadata", "Failed to find package ".concat(e.toString()));
-                packageInfo = null;
-            }
-            if (packageInfo != null) {
-                this.b = packageInfo.versionCode;
+    static {
+        int i = 0;
+        while (true) {
+            String[] strArr = a;
+            if (i < 10) {
+                b.put(strArr[i], Integer.valueOf(i));
+                i++;
+            } else {
+                return;
             }
         }
-        return this.b;
     }
 }

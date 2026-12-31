@@ -1,41 +1,60 @@
 package defpackage;
 
-import java.util.Set;
-public abstract class ygg extends afg implements Set {
-    public transient dgg f;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class ygg implements Handler.Callback {
+    public final m59 a;
+    public final od9 n;
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public volatile boolean e = false;
+    public final AtomicInteger f = new AtomicInteger(0);
+    public boolean h = false;
+    public final Object r = new Object();
 
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    if (containsAll(set)) {
-                        return true;
-                    }
-                    return false;
-                }
-            } catch (ClassCastException | NullPointerException unused) {
+    public ygg(Looper looper, m59 m59Var) {
+        this.a = m59Var;
+        this.n = new od9(looper, this);
+    }
+
+    public final void a(d55 d55Var) {
+        z6i.h(d55Var);
+        synchronized (this.r) {
+            ArrayList arrayList = this.d;
+            if (arrayList.contains(d55Var)) {
+                String valueOf = String.valueOf(d55Var);
+                StringBuilder sb = new StringBuilder(valueOf.length() + 67);
+                sb.append("registerConnectionFailedListener(): listener ");
+                sb.append(valueOf);
+                sb.append(" is already registered");
+                Log.w("GmsClientEvents", sb.toString());
+            } else {
+                arrayList.add(d55Var);
             }
         }
-        return false;
     }
 
     @Override
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        for (Object obj : this) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
+    public final boolean handleMessage(Message message) {
+        int i = message.what;
+        if (i == 1) {
+            c55 c55Var = (c55) message.obj;
+            synchronized (this.r) {
+                if (this.e && this.a.K() && this.b.contains(c55Var)) {
+                    c55Var.onConnected(null);
+                }
             }
-            i2 += i;
+            return true;
         }
-        return i2;
+        StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 34);
+        sb.append("Don't know how to handle message: ");
+        sb.append(i);
+        Log.wtf("GmsClientEvents", sb.toString(), new Exception());
+        return false;
     }
 }

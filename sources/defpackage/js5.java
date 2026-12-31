@@ -1,4 +1,31 @@
 package defpackage;
-public interface js5 {
-    boolean d(int i, int i2, int i3, int i4, int i5);
+
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class js5 extends FrameLayout {
+    public View a;
+    public TextView b;
+    public d79 c;
+    public LinearLayout d;
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(80.0f), 1073741824));
+    }
+
+    public void setGravity(int i) {
+        this.b.setGravity(i);
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        TextView textView = this.b;
+        bwe.q(textView);
+        textView.setTextColor(i);
+    }
 }

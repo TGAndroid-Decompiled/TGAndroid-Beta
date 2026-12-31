@@ -1,26 +1,24 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class eqd extends TLMethod {
-    public y4c channel;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
-    }
-
-    @Override
-    public final String getName() {
-        return "account.updatePersonalChannel";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-649919008);
-        this.channel.serializeToStream(outputSerializedData);
+import org.telegram.tgnet.TLRPC;
+public abstract class eqd extends TLObject {
+    public static eqd TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -512366993) {
+            if (i != 13456752) {
+                if (i != 1130879648) {
+                    tLObject = null;
+                } else {
+                    tLObject = new TLObject();
+                }
+            } else {
+                tLObject = new TLRPC.TL_payments_giveawayInfoResults_layer186();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (eqd) TLObject.TLdeserialize("payments.GiveawayInfo", tLObject, inputSerializedData, i, z);
     }
 }

@@ -3,35 +3,39 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class isd extends TLMethod {
-    public sbc bot;
-    public String lang_code;
+import org.telegram.tgnet.Vector;
+public final class isd extends TLObject {
+    public znc phone_call;
+    public ArrayList<s8d> users;
 
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+    public static isd a(InputSerializedData inputSerializedData, int i, boolean z) {
         TLObject tLObject;
-        if (212278628 != i) {
+        if (-326966976 != i) {
             tLObject = null;
         } else {
             ?? tLObject2 = new TLObject();
-            tLObject2.media = new ArrayList<>();
-            tLObject2.lang_codes = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
             tLObject = tLObject2;
         }
-        return (c9d) TLObject.TLdeserialize("bots.previewInfo", tLObject, inputSerializedData, i, z);
+        return (isd) TLObject.TLdeserialize("phone.phoneCall", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "bots.getPreviewInfo";
+        return "phone.phoneCall";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.phone_call = znc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1111143341);
-        this.bot.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.lang_code);
+        outputSerializedData.writeInt32(-326966976);
+        this.phone_call.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

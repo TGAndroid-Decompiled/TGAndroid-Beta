@@ -1,112 +1,143 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
+import android.graphics.Bitmap;
 import android.view.View;
-public final class asf extends View {
-    public boolean a;
-    public final csf b;
+import android.view.animation.BaseInterpolator;
+import java.util.ArrayList;
+import java.util.Arrays;
+public final class asf implements vri {
+    public long a;
+    public boolean b;
+    public final Object c;
+    public Object d;
+    public Object e;
+    public final Object f;
 
-    public asf(csf csfVar, Context context) {
-        super(context);
-        this.b = csfVar;
+    public asf() {
+        this.a = -1L;
+        this.f = new zrf(this);
+        this.c = new ArrayList();
+    }
+
+    public final void a() {
+        if (!this.b) {
+            return;
+        }
+        ArrayList arrayList = (ArrayList) this.c;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((yrf) obj).b();
+        }
+        this.b = false;
+    }
+
+    public final void b() {
+        View view;
+        if (this.b) {
+            return;
+        }
+        ArrayList arrayList = (ArrayList) this.c;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            yrf yrfVar = (yrf) obj;
+            long j = this.a;
+            if (j >= 0) {
+                yrfVar.c(j);
+            }
+            BaseInterpolator baseInterpolator = (BaseInterpolator) this.d;
+            if (baseInterpolator != null && (view = (View) yrfVar.a.get()) != null) {
+                view.animate().setInterpolator(baseInterpolator);
+            }
+            if (((csf) this.e) != null) {
+                yrfVar.d((zrf) this.f);
+            }
+            View view2 = (View) yrfVar.a.get();
+            if (view2 != null) {
+                view2.animate().start();
+            }
+        }
+        this.b = true;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        boolean z;
-        super.onDraw(canvas);
-        int save = canvas.save();
-        float f4 = 336.0f;
-        float f5 = 205.0f;
-        canvas.scale(getWidth() / 336.0f, getHeight() / 205.0f);
-        csf csfVar = this.b;
-        yrf yrfVar = csfVar.b;
-        int i = 0;
-        if (yrfVar != null) {
-            if (!csfVar.a && this.a) {
-                z = true;
-            } else {
-                z = false;
+    public final yy zza() {
+        long j = this.a;
+        boolean z = this.b;
+        ysi ysiVar = (ysi) this.f;
+        hm2 hm2Var = new hm2((byte) 26, false);
+        qqf qqfVar = new qqf((byte) 25);
+        qqfVar.b = Long.valueOf(j & Long.MAX_VALUE);
+        qqfVar.c = (uii) this.d;
+        qqfVar.d = Boolean.valueOf(z);
+        hm2Var.b = new ihi(qqfVar);
+        e0i.x.getClass();
+        Bitmap bitmap = ((rt5) this.e).a;
+        z6i.h(bitmap);
+        int allocationByteCount = bitmap.getAllocationByteCount();
+        ?? obj = new Object();
+        obj.a = ugi.BITMAP;
+        obj.b = Integer.valueOf(allocationByteCount & Integer.MAX_VALUE);
+        hm2Var.c = new xgi(obj);
+        hm2Var.d = ((e0i) this.c).e.a();
+        if (ysiVar != null) {
+            ArrayList arrayList = ysiVar.d;
+            cng cngVar = sng.f;
+            Object[] array = arrayList.toArray();
+            int length = array.length;
+            ngi.a(length, array);
+            hm2Var.f = sng.m(length, array);
+            ArrayList arrayList2 = ysiVar.a;
+            if (!arrayList2.isEmpty()) {
+                Object[] objArr = new Object[4];
+                int size = arrayList2.size();
+                int i = 0;
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj2 = arrayList2.get(i2);
+                    i2++;
+                    wsi wsiVar = (wsi) obj2;
+                    sca scaVar = new sca((byte) 25, false);
+                    scaVar.b = Integer.valueOf(wsiVar.c & Integer.MAX_VALUE);
+                    scaVar.c = Integer.valueOf(wsiVar.d & Integer.MAX_VALUE);
+                    scaVar.d = Integer.valueOf(wsiVar.e & Integer.MAX_VALUE);
+                    scaVar.e = Integer.valueOf(wsiVar.f & Integer.MAX_VALUE);
+                    qpi qpiVar = new qpi(scaVar);
+                    int i3 = i + 1;
+                    int length2 = objArr.length;
+                    if (length2 < i3) {
+                        int i4 = length2 + (length2 >> 1) + 1;
+                        if (i4 < i3) {
+                            i4 = Integer.highestOneBit(i) << 1;
+                        }
+                        if (i4 < 0) {
+                            i4 = Integer.MAX_VALUE;
+                        }
+                        objArr = Arrays.copyOf(objArr, i4);
+                    }
+                    objArr[i] = qpiVar;
+                    i = i3;
+                }
+                hm2Var.e = sng.m(i, objArr);
             }
-            yrfVar.g(canvas, z);
         }
-        yrf yrfVar2 = csfVar.b;
-        if (yrfVar2 != null && !csfVar.a) {
-            yrfVar2.f(canvas);
-        }
-        yrf yrfVar3 = csfVar.b;
-        if (yrfVar3 != null) {
-            RectF rectF = yrfVar3.g;
-            Paint paint = yrfVar3.d;
-            double radians = Math.toRadians((yrfVar3.T * 3.6d) - (yrfVar3.S * 3.2d)) - 2.0420352248333655d;
-            float cos = (float) Math.cos(radians);
-            float sin = (float) Math.sin(radians);
-            float abs = ((Math.abs(sin) * 205.0f) + (Math.abs(cos) * 336.0f)) * 0.5f;
-            while (true) {
-                float f6 = 0.8f;
-                if (i >= 3) {
-                    break;
-                }
-                if (i == 0) {
-                    f6 = 0.66f;
-                } else if (i != 1) {
-                    f6 = 0.92f;
-                }
-                if (i == 0) {
-                    f = 0.4f;
-                } else if (i == 1) {
-                    f = 0.24f;
-                } else {
-                    f = 0.1f;
-                }
-                float f7 = f4;
-                float f8 = f5;
-                int rgb = Color.rgb(Math.round(Color.red(yrfVar3.g0) * f6), Math.round(Color.green(yrfVar3.g0) * f6), Math.round(Color.blue(yrfVar3.g0) * f6));
-                int f9 = so2.f(0.45f, yrfVar3.g0, yrfVar3.h0);
-                int f10 = so2.f(f, yrfVar3.h0, -1);
-                float f11 = cos * abs;
-                float f12 = sin * abs;
-                paint.setShader(new LinearGradient(168.0f - f11, 102.5f - f12, f11 + 168.0f, f12 + 102.5f, new int[]{rgb, rgb, f9, f10, f10}, new float[]{0.0f, 0.32f, 0.53f, 0.76f, 1.0f}, Shader.TileMode.CLAMP));
-                if (i == 0) {
-                    f2 = 0.3f;
-                } else if (i == 1) {
-                    f2 = 0.88f;
-                } else {
-                    f2 = 1.47f;
-                }
-                if (i == 0) {
-                    f3 = 0.6f;
-                } else if (i == 1) {
-                    f3 = 1.0f;
-                } else {
-                    f3 = 0.43f;
-                }
-                paint.setStrokeWidth(f3);
-                rectF.set(f2, f2, f7 - f2, f8 - f2);
-                float f13 = 25.2f - f2;
-                canvas.drawRoundRect(rectF, f13, f13, paint);
-                i++;
-                f4 = f7;
-                f5 = f8;
-            }
-            float c = yrf.c(((float) Math.sin(Math.toRadians(yrfVar3.T))) * 1.7f);
-            float c2 = yrf.c((-((float) Math.sin(Math.toRadians(yrfVar3.T)))) * 1.7f);
-            int f14 = so2.f(0.38f, yrfVar3.h0, -1);
-            paint.setShader(new LinearGradient(0.0f, 102.5f, 336.0f, 102.5f, new int[]{yrf.a(c2 * 0.8f, f14), yrf.a(c2 * 0.38f, f14), yrf.a(0.0f, f14), yrf.a(0.0f, f14), yrf.a(0.38f * c, f14), yrf.a(c * 0.8f, f14)}, new float[]{0.0f, 0.15f, 0.34f, 0.66f, 0.85f, 1.0f}, Shader.TileMode.CLAMP));
-            paint.setStrokeWidth(1.05f);
-            rectF.set(0.95f, 0.95f, 335.05f, 204.05f);
-            canvas.drawRoundRect(rectF, 24.25f, 24.25f, paint);
-            paint.setShader(null);
-        }
-        canvas.restoreToCount(save);
+        o4f o4fVar = new o4f((byte) 4);
+        o4fVar.d = dii.TYPE_THIN;
+        o4fVar.g = new ooi(hm2Var);
+        return new yy(o4fVar, 0);
+    }
+
+    public asf(e0i e0iVar, long j, uii uiiVar, boolean z, rt5 rt5Var, ysi ysiVar) {
+        this.c = e0iVar;
+        this.a = j;
+        this.d = uiiVar;
+        this.b = z;
+        this.e = rt5Var;
+        this.f = ysiVar;
     }
 }

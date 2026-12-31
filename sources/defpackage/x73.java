@@ -1,54 +1,53 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-public final class x73 extends y73 {
-    public final byte g;
+import java.io.InputStream;
+public final class x73 extends InputStream {
+    public final t73 a;
+    public final z73 b;
+    public boolean d = false;
+    public boolean e = false;
+    public final byte[] c = new byte[1];
 
-    public x73() {
-        this.g = (byte) 0;
-        this.b.put(yle.X5, -14537933);
-        this.b.put(yle.b5, -14537933);
-        this.b.put(yle.U6, -13616313);
-        this.b.put(yle.Y6, -14142917);
-        this.b.put(yle.Z6, -8090220);
-        this.b.put(yle.Li, -14142917);
-        this.b.put(yle.A8, -13616313);
-        this.b.put(yle.B8, -14733761);
-        this.b.put(yle.z8, -1);
-        this.b.put(yle.y8, -1);
-        this.b.put(yle.oj, -231982259);
-        this.b.put(yle.p6, -11683585);
-        this.b.put(yle.o6, -10637330);
-        this.b.put(yle.Q6, -12692893);
-        this.b.put(yle.c7, -15033089);
+    public x73(t73 t73Var, z73 z73Var) {
+        this.a = t73Var;
+        this.b = z73Var;
     }
 
     @Override
-    public final void k() {
-        byte b = this.g;
-        SparseIntArray sparseIntArray = this.b;
-        switch (b) {
-            case 1:
-                sparseIntArray.put(yle.X6, 352321535);
-                return;
-            case 2:
-                sparseIntArray.append(yle.b5, -14671840);
-                return;
-            case 3:
-                int i = yle.U6;
-                int i2 = yle.b5;
-                sparseIntArray.put(i, h(i2));
-                sparseIntArray.put(yle.X6, -15264235);
-                sparseIntArray.put(yle.Ie, yle.q1(0.45f, -1));
-                sparseIntArray.put(yle.c5, 352321535);
-                sparseIntArray.put(yle.tf, h(i2));
-                return;
-            default:
-                return;
+    public final void close() {
+        if (!this.e) {
+            this.a.close();
+            this.e = true;
         }
     }
 
-    public x73(byte b) {
-        this.g = b;
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        a7i.q(!this.e);
+        boolean z = this.d;
+        t73 t73Var = this.a;
+        if (!z) {
+            t73Var.open(this.b);
+            this.d = true;
+        }
+        int read = t73Var.read(bArr, i, i2);
+        if (read == -1) {
+            return -1;
+        }
+        return read;
+    }
+
+    @Override
+    public final int read(byte[] bArr) {
+        return read(bArr, 0, bArr.length);
+    }
+
+    @Override
+    public final int read() {
+        byte[] bArr = this.c;
+        if (read(bArr, 0, bArr.length) == -1) {
+            return -1;
+        }
+        return bArr[0] & 255;
     }
 }

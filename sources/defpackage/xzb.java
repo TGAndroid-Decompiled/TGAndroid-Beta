@@ -1,63 +1,61 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.Vector;
 public final class xzb extends TLObject {
-    public static final int a = 0;
-    public long bot_id;
-    public int date;
-    public String device;
+    public boolean contacts;
+    public boolean exclude_selected;
+    public boolean existing_chats;
     public int flags;
-    public String location;
-    public dub recipients;
-    public TL_account.TL_businessBotRights rights;
+    public boolean new_chats;
+    public boolean non_contacts;
+    public ArrayList<w7c> users = new ArrayList<>();
+    public ArrayList<w7c> exclude_users = new ArrayList<>();
 
     @Override
     public final String getName() {
-        return "connectedBot";
+        return "inputBusinessBotRecipients";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        dub dubVar;
-        this.flags = inputSerializedData.readInt32(z);
-        this.bot_id = inputSerializedData.readInt64(z);
         int readInt32 = inputSerializedData.readInt32(z);
-        if (-1198722189 != readInt32) {
-            dubVar = null;
-        } else {
-            dubVar = new dub();
+        this.flags = readInt32;
+        this.existing_chats = TLObject.hasFlag(readInt32, 1);
+        this.new_chats = TLObject.hasFlag(this.flags, 2);
+        this.contacts = TLObject.hasFlag(this.flags, 4);
+        this.non_contacts = TLObject.hasFlag(this.flags, 8);
+        this.exclude_selected = TLObject.hasFlag(this.flags, 32);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.users = Vector.deserialize(inputSerializedData, new nkb((byte) 13), z);
         }
-        this.recipients = (dub) TLObject.TLdeserialize("businessBotRecipients", dubVar, inputSerializedData, readInt32, z);
-        this.rights = TL_account.TL_businessBotRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.device = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.date = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.location = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.exclude_users = Vector.deserialize(inputSerializedData, new nkb((byte) 13), z);
         }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(54448129);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeInt64(this.bot_id);
-        this.recipients.serializeToStream(outputSerializedData);
-        this.rights.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.device);
+        outputSerializedData.writeInt32(-991587810);
+        int flag = TLObject.setFlag(this.flags, 1, this.existing_chats);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.new_chats);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.contacts);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 8, this.non_contacts);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 32, this.exclude_selected);
+        this.flags = flag5;
+        outputSerializedData.writeInt32(flag5);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            Vector.serialize(outputSerializedData, this.users);
         }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt32(this.date);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeString(this.location);
+        if (TLObject.hasFlag(this.flags, 64)) {
+            Vector.serialize(outputSerializedData, this.exclude_users);
         }
     }
 }

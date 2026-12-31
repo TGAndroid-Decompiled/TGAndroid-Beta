@@ -1,25 +1,36 @@
 package defpackage;
 
-import android.text.TextUtils;
-public final class gd4 {
-    public boolean a = true;
-    public byte b = 0;
-    public String c = "Ad";
-    public boolean d = true;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class gd4 extends e4 {
+    public static final Parcelable.Creator<gd4> CREATOR = new cti((byte) 11);
+    public final String a;
+
+    public gd4(String str) {
+        z6i.h(str);
+        this.a = str;
+    }
 
     public final boolean equals(Object obj) {
-        if (obj instanceof gd4) {
-            gd4 gd4Var = (gd4) obj;
-            if (this.a == gd4Var.a && this.b == gd4Var.b && this.d == gd4Var.d && TextUtils.equals(this.c, gd4Var.c)) {
-                return true;
-            }
+        if (!(obj instanceof gd4)) {
             return false;
         }
-        return false;
+        return this.a.equals(((gd4) obj).a);
     }
 
     public final int hashCode() {
-        int i = this.b * 7;
-        return this.c.hashCode() + i + ((this.a ? 1 : 0) * 31) + (this.d ? 1 : 0) + 2;
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    public final String toString() {
+        return c50.k(new StringBuilder("FidoAppIdExtension{appid='"), this.a, "'}");
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.l(parcel, 2, this.a);
+        o8i.s(parcel, r);
     }
 }

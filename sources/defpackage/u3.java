@@ -1,24 +1,94 @@
 package defpackage;
 
-import java.util.concurrent.CancellationException;
-public final class u3 {
-    public static final u3 c;
-    public static final u3 d;
-    public final boolean a;
-    public final CancellationException b;
+import java.util.AbstractList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
+public abstract class u3 extends AbstractList implements fv5 {
+    public boolean a;
 
-    static {
-        if (b4.d) {
-            d = null;
-            c = null;
-            return;
-        }
-        d = new u3(false, null);
-        c = new u3(true, null);
+    @Override
+    public final boolean addAll(Collection collection) {
+        c();
+        return super.addAll(collection);
     }
 
-    public u3(boolean z, CancellationException cancellationException) {
-        this.a = z;
-        this.b = cancellationException;
+    public final void c() {
+        if (this.a) {
+            return;
+        }
+        scg.a();
+    }
+
+    @Override
+    public final void clear() {
+        c();
+        super.clear();
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof List)) {
+            return false;
+        }
+        if (!(obj instanceof RandomAccess)) {
+            return super.equals(obj);
+        }
+        List list = (List) obj;
+        int size = size();
+        if (size != list.size()) {
+            return false;
+        }
+        for (int i = 0; i < size; i++) {
+            if (!get(i).equals(list.get(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override
+    public abstract Object remove(int i);
+
+    @Override
+    public final boolean remove(Object obj) {
+        c();
+        int indexOf = indexOf(obj);
+        if (indexOf == -1) {
+            return false;
+        }
+        remove(indexOf);
+        return true;
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        c();
+        return super.removeAll(collection);
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        c();
+        return super.retainAll(collection);
+    }
+
+    @Override
+    public final boolean addAll(int i, Collection collection) {
+        c();
+        return super.addAll(i, collection);
     }
 }

@@ -1,24 +1,14 @@
 package defpackage;
-public final class vo7 extends p2 implements Runnable {
-    public final Runnable n;
 
-    public vo7(Runnable runnable) {
-        runnable.getClass();
-        this.n = runnable;
-    }
+import android.view.View;
+public interface vo7 {
+    void k(int i, View view);
 
-    @Override
-    public final String j() {
-        return "task=[" + this.n + "]";
-    }
+    void m(View view, int i, int i2, int i3, int i4, int i5);
 
-    @Override
-    public final void run() {
-        try {
-            this.n.run();
-        } catch (Throwable th) {
-            m(th);
-            throw th;
-        }
-    }
+    boolean n(View view, View view2, int i, int i2);
+
+    void q(View view, View view2, int i, int i2);
+
+    void r(View view, int i, int i2, int[] iArr, int i3);
 }

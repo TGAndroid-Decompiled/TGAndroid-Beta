@@ -1,18 +1,28 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public abstract class zkd extends TLObject {
-    public int date;
-    public eld intermediate_state;
-    public int pts;
-    public int seq;
-    public eld state;
-    public ArrayList<TLRPC.ForumTopic> topics;
-    public ArrayList<TLRPC.Message> new_messages = new ArrayList<>();
-    public ArrayList<h2c> new_encrypted_messages = new ArrayList<>();
-    public ArrayList<rvc> other_updates = new ArrayList<>();
-    public ArrayList<bxb> chats = new ArrayList<>();
-    public ArrayList<k2d> users = new ArrayList<>();
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
+public final class zkd extends ykd {
+    public long hash2;
+    public ArrayList<rzc> sets = new ArrayList<>();
+
+    @Override
+    public final String getName() {
+        return "messages.allStickers";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash2 = inputSerializedData.readInt64(z);
+        this.sets = Vector.deserialize(inputSerializedData, new mid((byte) 10), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-843329861);
+        outputSerializedData.writeInt64(this.hash2);
+        Vector.serialize(outputSerializedData, this.sets);
+    }
 }

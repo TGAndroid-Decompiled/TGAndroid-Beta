@@ -1,20 +1,17 @@
 package defpackage;
-public interface s2i {
-    boolean a(Object obj);
+public final class s2i implements lw7 {
+    public static final s2i a = new Object();
 
-    void b(Object obj);
+    static {
+        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)));
+    }
 
-    void c(Object obj, byte[] bArr, int i, int i2, vgg vggVar);
-
-    void d(Object obj, whe wheVar);
-
-    boolean e(ith ithVar, ith ithVar2);
-
-    void f(ith ithVar, ith ithVar2);
-
-    int g(ith ithVar);
-
-    Object zza();
-
-    int zzb(Object obj);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

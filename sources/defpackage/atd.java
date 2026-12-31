@@ -1,25 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class atd extends TLMethod {
-    public y4c channel;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
-    }
-
+public final class atd extends ysd {
     @Override
     public final String getName() {
-        return "channels.deleteChannel";
+        return "stories.albumsNotModified";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1072619549);
-        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1448008427);
     }
 }

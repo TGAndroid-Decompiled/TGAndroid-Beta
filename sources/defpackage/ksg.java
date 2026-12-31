@@ -1,17 +1,26 @@
 package defpackage;
-public final class ksg implements s08 {
-    public static final ksg a = new Object();
 
-    static {
-        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)), 4)));
+import java.io.Serializable;
+import java.util.Arrays;
+public final class ksg implements Serializable {
+    public final Object a;
+
+    public ksg(Object obj) {
+        this.a = obj;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj instanceof ksg) {
+            return kgi.a(this.a, ((ksg) obj).a);
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    public final String toString() {
+        return zo6.o("Suppliers.ofInstance(", this.a.toString(), ")");
     }
 }

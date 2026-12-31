@@ -1,3 +1,4 @@
 package defpackage;
-public final class x19 extends t49 {
+public interface x19 {
+    Object get();
 }

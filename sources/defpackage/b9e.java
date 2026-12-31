@@ -1,40 +1,28 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class b9e extends TLMethod {
-    public int hash;
+    public c1c id;
+    public boolean unfave;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1551326360) {
-            if (i != 785918357) {
-                tLObject = null;
-            } else {
-                ?? tLObject2 = new TLObject();
-                tLObject2.gifts = new ArrayList<>();
-                tLObject2.chats = new ArrayList<>();
-                tLObject2.users = new ArrayList<>();
-                tLObject = tLObject2;
-            }
-        } else {
-            tLObject = new TLObject();
-        }
-        return (uid) TLObject.TLdeserialize("payments.StarGifts", tLObject, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "payments.getStarGifts";
+        return "messages.faveSticker";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1000983152);
-        outputSerializedData.writeInt32(this.hash);
+        outputSerializedData.writeInt32(-1174420133);
+        this.id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.unfave);
     }
 }

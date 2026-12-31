@@ -1,58 +1,33 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.widget.TextView;
-import androidx.appcompat.widget.SearchView;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class xy1 implements TextView.OnEditorActionListener {
+import org.telegram.ui.Components.l;
+public final class xy1 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final l b;
+    public final dz1 c;
 
-    public xy1(Object obj, byte b) {
+    public xy1(l lVar, dz1 dz1Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = lVar;
+        this.c = dz1Var;
     }
 
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+    public final void run() {
         byte b = this.a;
-        Object obj = this.b;
+        dz1 dz1Var = this.c;
+        l lVar = this.b;
         switch (b) {
             case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
-                if (i == 4) {
-                    chatActivityEnterView.K1();
-                } else if (keyEvent == null || i != 0 || keyEvent.isShiftPressed()) {
-                    return false;
-                } else {
-                    if (chatActivityEnterView.t3) {
-                        if (keyEvent.isCtrlPressed()) {
-                            return false;
-                        }
-                    } else if (!keyEvent.isCtrlPressed()) {
-                        return false;
-                    }
-                    if (keyEvent.getAction() != 0 || chatActivityEnterView.R2 != null) {
-                        return false;
-                    }
-                    chatActivityEnterView.K1();
+                lVar.removeView(dz1Var);
+                if (lVar.a == dz1Var) {
+                    lVar.a = null;
+                    return;
                 }
-                return true;
-            case 1:
-                if (i != 6) {
-                    return false;
-                }
-                ((fd3) obj).run();
-                return true;
-            case 2:
-                if (i != 6) {
-                    return false;
-                }
-                ((Runnable) obj).run();
-                return true;
+                return;
             default:
-                ((SearchView) obj).p();
-                return true;
+                lVar.removeView(dz1Var);
+                return;
         }
     }
 }

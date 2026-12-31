@@ -1,94 +1,157 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RuntimeShader;
-import android.graphics.Shader;
-import android.os.Build;
-public abstract class fd implements exf {
-    public final Paint a;
-    public final RuntimeShader b;
-    public final rma c;
-    public final float[] d;
-    public final Matrix e;
-    public final Matrix f;
-    public boolean h;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class fd extends FrameLayout {
+    public final wue a;
+    public final wf0 b;
+    public final nd0 c;
+    public final cn d;
+    public final TextView e;
+    public final TextView f;
+    public final ImageView h;
+    public final ImageView n;
+    public boolean r;
 
-    public fd(String str) {
-        Paint paint = new Paint();
-        this.a = paint;
-        this.c = new rma(Shader.TileMode.REPEAT);
-        this.d = new float[4];
-        this.e = new Matrix();
-        this.f = new Matrix();
-        RuntimeShader b = ed.b(str);
-        this.b = b;
-        paint.setShader(b);
-    }
-
-    public final void a(Canvas canvas, rwf rwfVar) {
-        int i = rwfVar.a;
-        Paint paint = this.a;
-        if (i >= 255) {
-            paint.setXfermode(ld.a);
-            paint.setAlpha(255);
+    public fd(int i, wue wueVar, Context context) {
+        super(context);
+        int i2;
+        int i3;
+        int i4;
+        float f;
+        float f2;
+        int i5;
+        nd0 nd0Var = new nd0((wue) null);
+        this.c = nd0Var;
+        this.a = wueVar;
+        wf0 wf0Var = new wf0(context);
+        this.b = wf0Var;
+        wf0Var.setRoundRadius(pm.M(8.0f));
+        nd0Var.r = pm.M(8.0f);
+        if (rf6.a0) {
+            i2 = 5;
         } else {
-            paint.setXfermode(null);
-            paint.setAlpha(rwfVar.a);
+            i2 = 3;
         }
-        canvas.drawRect(rwfVar.b, paint);
+        addView(wf0Var, g2i.d(28, 28.0f, i2 | 16, 15.0f, 0.0f, 15.0f, 0.0f));
+        cn cnVar = new cn(pm.M(28.0f), 7, wf0Var, false);
+        this.d = cnVar;
+        cnVar.y = Integer.valueOf(i);
+        LinearLayout j = dd8.j(context, 1);
+        TextView textView = new TextView(context);
+        this.e = textView;
+        textView.setTextSize(1, 16.0f);
+        textView.setTextColor(ave.u0(ave.A6, wueVar));
+        textView.setSingleLine();
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        if (rf6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        textView.setGravity(i3);
+        j.addView(textView, g2i.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        this.f = textView2;
+        textView2.setTextSize(1, 13.0f);
+        textView2.setTextColor(ave.u0(ave.s6, wueVar));
+        textView2.setSingleLine();
+        textView2.setEllipsize(truncateAt);
+        if (rf6.a0) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        textView2.setGravity(i4);
+        j.addView(textView2, g2i.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
+        boolean z = rf6.a0;
+        if (z) {
+            f = 56.0f;
+        } else {
+            f = 61.0f;
+        }
+        if (z) {
+            f2 = 61.0f;
+        } else {
+            f2 = 56.0f;
+        }
+        addView(j, g2i.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.h = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        imageView.setImageResource(2131231010);
+        int u0 = ave.u0(ave.vi, wueVar);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        imageView.setColorFilter(new PorterDuffColorFilter(u0, mode));
+        if (rf6.a0) {
+            i5 = 3;
+        } else {
+            i5 = 5;
+        }
+        addView(imageView, g2i.d(24, 24.0f, i5 | 16, 18.0f, 0.0f, 18.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.n = imageView2;
+        imageView2.setScaleType(scaleType);
+        imageView2.setImageResource(2131232074);
+        imageView2.setColorFilter(new PorterDuffColorFilter(ave.u0(ave.g6, wueVar), mode));
+        if (rf6.a0) {
+            imageView2.setScaleX(-1.0f);
+        }
+        addView(imageView2, g2i.d(24, 24.0f, (rf6.a0 ? 3 : 5) | 16, 14.0f, 0.0f, 14.0f, 0.0f));
+        setWillNotDraw(false);
     }
 
-    public final boolean b(rwf rwfVar) {
-        boolean z = this.h;
-        Matrix matrix = this.f;
-        if (z && matrix.equals(rwfVar.c)) {
-            return false;
-        }
-        this.h = true;
-        matrix.set(rwfVar.c);
-        return true;
+    public final void a(defpackage.vfd r10, java.lang.String r11, boolean r12, boolean r13, boolean r14, boolean r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fd.a(vfd, java.lang.String, boolean, boolean, boolean, boolean):void");
     }
 
-    public final void c(String str, rma rmaVar, Bitmap bitmap, Matrix matrix, boolean z) {
-        if (!rmaVar.c(bitmap) && !z) {
-            return;
-        }
-        rmaVar.d.setLocalMatrix(matrix);
-        this.b.setInputBuffer(str, rmaVar.d);
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.d.a();
     }
 
-    public final void d(rwf rwfVar) {
-        Bitmap bitmap = rwfVar.k;
-        Matrix matrix = rwfVar.d;
-        rma rmaVar = this.c;
-        boolean c = rmaVar.c(bitmap);
-        Matrix matrix2 = this.e;
-        if (!c && matrix2.equals(matrix)) {
-            return;
-        }
-        matrix2.set(matrix);
-        rmaVar.d.setLocalMatrix(matrix);
-        float[] fArr = this.d;
-        rma.d(matrix, fArr);
-        boolean z = false;
-        int i = 1;
-        if (rma.a(fArr[0]) && rma.a(fArr[1])) {
-            z = true;
-        }
-        if (rmaVar.c != z) {
-            rmaVar.c = z;
-            BitmapShader bitmapShader = rmaVar.d;
-            if (bitmapShader != null && Build.VERSION.SDK_INT >= 33) {
-                if (!z) {
-                    i = 2;
-                }
-                bitmapShader.setFilterMode(i);
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.d.b();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        super.onDraw(canvas);
+        if (this.r) {
+            if (rf6.a0) {
+                M = 0.0f;
+            } else {
+                M = pm.M(61.0f);
             }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (rf6.a0) {
+                i = pm.M(61.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, ave.V0(this.a));
         }
-        this.b.setInputBuffer("shaderPattern", rmaVar.d);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pm.M(60.0f) + (this.r ? 1 : 0), 1073741824));
     }
 }

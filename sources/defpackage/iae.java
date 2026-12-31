@@ -7,23 +7,23 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 public final class iae extends TLMethod {
-    public y6c call;
-    public ArrayList<Integer> sources = new ArrayList<>();
+    public ArrayList<Integer> id = new ArrayList<>();
+    public h4c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserializeInt(inputSerializedData, i, z);
+        return g8d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "phone.checkGroupCall";
+        return "messages.getExtendedMedia";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1248003721);
-        this.call.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.sources);
+        outputSerializedData.writeInt32(-2064119788);
+        this.peer.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.id);
     }
 }

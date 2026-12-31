@@ -1,33 +1,24 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnum;
-import org.telegram.tgnet.TLObject;
-public enum nvc implements TLEnum {
-    topPeerCategoryBotsApp(-39945236),
-    topPeerCategoryBotsGuestChat(1814361053),
-    topPeerCategoryBotsInline(344356834),
-    topPeerCategoryBotsPM(-1419371685),
-    topPeerCategoryChannels(371037736),
-    topPeerCategoryCorrespondents(104314861),
-    topPeerCategoryForwardChats(-68239120),
-    topPeerCategoryForwardUsers(-1472172887),
-    topPeerCategoryGroups(-1122524854),
-    topPeerCategoryPhoneCalls(511092620);
-    
-    private final int constructor;
+public class nvc extends uuc {
+    public static final int constructor = 608050278;
+    public int progress;
 
-    nvc(int i) {
-        this.constructor = i;
+    @Override
+    public String getName() {
+        return "sendMessageUploadRoundAction";
     }
 
     @Override
-    public final boolean is(TLObject tLObject) {
-        return mob.d(this, tLObject);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.progress = inputSerializedData.readInt32(z);
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(this.constructor);
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(608050278);
+        outputSerializedData.writeInt32(this.progress);
     }
 }

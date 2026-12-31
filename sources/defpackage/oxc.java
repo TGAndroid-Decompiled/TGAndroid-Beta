@@ -1,67 +1,58 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class oxc extends rvc {
-    public boolean closed;
-    public int flags;
-    public boolean hidden;
-    public long icon_emoji_id;
-    public ukc peer;
-    public String title;
-    public int topic_id;
-
-    @Override
-    public final String getName() {
-        return "updateEditForumTopic";
-    }
-
+import org.telegram.tgnet.Vector;
+public final class oxc extends nxc {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.topic_id = inputSerializedData.readInt32(z);
+        int readInt32 = inputSerializedData.readInt32(z) & (-8372225);
+        this.flags = readInt32;
+        this.require_premium = TLObject.hasFlag(readInt32, 64);
+        this.resale_ton_only = TLObject.hasFlag(this.flags, 128);
+        this.theme_available = TLObject.hasFlag(this.flags, 512);
+        this.id = inputSerializedData.readInt64(z);
+        this.gift_id = inputSerializedData.readInt64(z);
+        this.title = inputSerializedData.readString(z);
+        this.slug = inputSerializedData.readString(z);
+        this.num = inputSerializedData.readInt32(z);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.title = inputSerializedData.readString(z);
+            this.owner_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
         if (TLObject.hasFlag(this.flags, 2)) {
-            this.icon_emoji_id = inputSerializedData.readInt64(z);
+            this.owner_name = inputSerializedData.readString(z);
         }
         if (TLObject.hasFlag(this.flags, 4)) {
-            this.closed = inputSerializedData.readBool(z);
+            this.owner_address = inputSerializedData.readString(z);
         }
+        this.attributes = Vector.deserialize(inputSerializedData, new une((byte) 18), z);
+        this.availability_issued = inputSerializedData.readInt32(z);
+        this.availability_total = inputSerializedData.readInt32(z);
         if (TLObject.hasFlag(this.flags, 8)) {
-            this.hidden = inputSerializedData.readBool(z);
+            this.gift_address = inputSerializedData.readString(z);
         }
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(593913436);
-        int i = this.flags;
-        if (this.title != null) {
-            z = true;
-        } else {
-            z = false;
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.resell_amount = Vector.deserialize(inputSerializedData, new une((byte) 19), z);
         }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.topic_id);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.title);
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.released_by = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt64(this.icon_emoji_id);
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.value_amount = inputSerializedData.readInt64(z);
+            this.value_currency = inputSerializedData.readString(z);
+            this.value_usd_amount = inputSerializedData.readInt64(z);
         }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeBool(this.closed);
+        if (TLObject.hasFlag(this.flags, 1024)) {
+            this.theme_peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeBool(this.hidden);
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            this.peer_color = dnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 4096)) {
+            this.host_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 8192)) {
+            this.offer_min_stars = inputSerializedData.readInt32(z);
         }
     }
 }

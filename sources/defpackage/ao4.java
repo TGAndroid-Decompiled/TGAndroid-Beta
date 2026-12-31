@@ -1,55 +1,114 @@
 package defpackage;
-public final class ao4 extends lqb implements lx4 {
-    public final byte a;
-    public byte b;
-    public Object c;
-    public final Object d;
 
-    public ao4(Object obj, Object obj2, wy2 wy2Var, byte b) {
-        super(2, wy2Var);
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
+import android.content.SharedPreferences;
+import android.graphics.Point;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import org.telegram.messenger.a;
+public final class ao4 {
+    public static ao4 b;
+    public static ao4 c;
+    public final SharedPreferences a;
+
+    public ao4(String str, int i, int i2) {
+        this.a = a.b.getSharedPreferences(c50.h(i, i2, str, "_"), 0);
     }
 
-    @Override
-    public final wy2 create(Object obj, wy2 wy2Var) {
-        byte b = this.a;
-        Object obj2 = this.d;
-        switch (b) {
-            case 0:
-                return new ao4((bo4) this.c, (ala) obj2, wy2Var, (byte) 0);
-            case 1:
-                return new ao4((fta) this.c, (oja) obj2, wy2Var, (byte) 1);
-            default:
-                return new ao4((zia) obj2, wy2Var);
+    public static ao4 c(boolean z) {
+        if (z) {
+            ao4 ao4Var = c;
+            if (ao4Var == null) {
+                Point point = pm.q;
+                ao4 ao4Var2 = new ao4("pip_round_", point.x, point.y);
+                c = ao4Var2;
+                return ao4Var2;
+            }
+            return ao4Var;
+        }
+        ao4 ao4Var3 = b;
+        if (ao4Var3 == null) {
+            Point point2 = pm.q;
+            ao4 ao4Var4 = new ao4("pip_floating_", point2.x, point2.y);
+            b = ao4Var4;
+            return ao4Var4;
+        }
+        return ao4Var3;
+    }
+
+    public final void a(long j) {
+        HashMap b2 = b();
+        Integer num = (Integer) b2.get(Long.valueOf(j));
+        Long valueOf = Long.valueOf(j);
+        int i = 1;
+        if (num != null) {
+            i = 1 + num.intValue();
+        }
+        b2.put(valueOf, Integer.valueOf(i));
+        f(b2);
+    }
+
+    public final HashMap b() {
+        String[] split;
+        HashMap hashMap = new HashMap();
+        String string = this.a.getString("market_search_collections", "");
+        if (!TextUtils.isEmpty(string)) {
+            for (String str : string.split(",")) {
+                int indexOf = str.indexOf(58);
+                if (indexOf > 0) {
+                    try {
+                        hashMap.put(Long.valueOf(Long.parseLong(str.substring(0, indexOf))), Integer.valueOf(Integer.parseInt(str.substring(indexOf + 1))));
+                    } catch (NumberFormatException unused) {
+                    }
+                }
+            }
+        }
+        return hashMap;
+    }
+
+    public final ArrayList d() {
+        String[] split;
+        ArrayList arrayList = new ArrayList();
+        String string = this.a.getString("market_search_recent", "");
+        if (!TextUtils.isEmpty(string)) {
+            for (String str : string.split("\n")) {
+                if (!TextUtils.isEmpty(str)) {
+                    arrayList.add(str);
+                }
+            }
+        }
+        return arrayList;
+    }
+
+    public final void e(String str) {
+        ArrayList d = d();
+        boolean z = false;
+        for (int size = d.size() - 1; size >= 0; size--) {
+            if (((String) d.get(size)).equalsIgnoreCase(str)) {
+                d.remove(size);
+                z = true;
+            }
+        }
+        if (z) {
+            this.a.edit().putString("market_search_recent", TextUtils.join("\n", d)).apply();
         }
     }
 
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        a8f a8fVar = a8f.a;
-        rz2 rz2Var = (rz2) obj;
-        wy2 wy2Var = (wy2) obj2;
-        switch (b) {
-            case 0:
-                return ((ao4) create(rz2Var, wy2Var)).invokeSuspend(a8fVar);
-            case 1:
-                return ((ao4) create(rz2Var, wy2Var)).invokeSuspend(a8fVar);
-            default:
-                return ((ao4) create(rz2Var, wy2Var)).invokeSuspend(a8fVar);
+    public final void f(HashMap hashMap) {
+        StringBuilder sb = new StringBuilder();
+        for (Map.Entry entry : hashMap.entrySet()) {
+            if (sb.length() > 0) {
+                sb.append(',');
+            }
+            sb.append(entry.getKey());
+            sb.append(':');
+            sb.append(entry.getValue());
         }
+        this.a.edit().putString("market_search_collections", sb.toString()).apply();
     }
 
-    @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ao4.invokeSuspend(java.lang.Object):java.lang.Object");
-    }
-
-    public ao4(zia ziaVar, wy2 wy2Var) {
-        super(2, wy2Var);
-        this.a = (byte) 2;
-        this.d = ziaVar;
+    public ao4(int i) {
+        this.a = gg7.w1(i).d4;
     }
 }

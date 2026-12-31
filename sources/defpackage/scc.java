@@ -1,14 +1,14 @@
 package defpackage;
 
 import org.telegram.tgnet.OutputSerializedData;
-public final class scc extends pcc {
+public final class scc extends gac {
     @Override
     public final String getName() {
-        return "jsonNull";
+        return "messageActionPinMessage";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1064139624);
+        outputSerializedData.writeInt32(-1799538451);
     }
 }

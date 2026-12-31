@@ -2,34 +2,54 @@ package defpackage;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import com.google.android.gms.location.LocationRequest;
-public final class iug extends c4 {
-    public static final Parcelable.Creator<iug> CREATOR = new img((byte) 28);
-    public final LocationRequest a;
+import java.util.Arrays;
+public final class iug extends e4 {
+    public static final Parcelable.Creator<iug> CREATOR = new xtg((byte) 18);
+    public final boolean a;
+    public final long b;
+    public final long c;
 
-    public iug(com.google.android.gms.location.LocationRequest r26, java.util.ArrayList r27, boolean r28, boolean r29, java.lang.String r30, boolean r31, boolean r32, java.lang.String r33, long r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.iug.<init>(com.google.android.gms.location.LocationRequest, java.util.ArrayList, boolean, boolean, java.lang.String, boolean, boolean, java.lang.String, long):void");
+    public iug(long j, long j2, boolean z) {
+        this.a = z;
+        this.b = j;
+        this.c = j2;
     }
 
     public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
         if (obj instanceof iug) {
-            return kxh.a(this.a, ((iug) obj).a);
+            iug iugVar = (iug) obj;
+            if (this.a == iugVar.a && this.b == iugVar.b && this.c == iugVar.c) {
+                return true;
+            }
         }
         return false;
     }
 
     public final int hashCode() {
-        return this.a.hashCode();
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), Long.valueOf(this.b), Long.valueOf(this.c)});
     }
 
     public final String toString() {
-        return this.a.toString();
+        StringBuilder sb = new StringBuilder("CollectForDebugParcelable[skipPersistentStorage: ");
+        sb.append(this.a);
+        sb.append(",collectForDebugStartTimeMillis: ");
+        sb.append(this.b);
+        sb.append(",collectForDebugExpiryTimeMillis: ");
+        return zo6.r(sb, this.c, "]");
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.k(parcel, 1, this.a, i);
-        n0i.s(parcel, r);
+        int r = o8i.r(parcel, 20293);
+        o8i.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        o8i.q(parcel, 2, 8);
+        parcel.writeLong(this.c);
+        o8i.q(parcel, 3, 8);
+        parcel.writeLong(this.b);
+        o8i.s(parcel, r);
     }
 }

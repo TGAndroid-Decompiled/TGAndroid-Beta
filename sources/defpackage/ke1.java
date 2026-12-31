@@ -1,223 +1,259 @@
 package defpackage;
 
-import android.graphics.PointF;
-import androidx.car.app.model.CarIcon;
-import androidx.core.graphics.drawable.IconCompat;
-import java.lang.reflect.Array;
-import java.util.ArrayList;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.net.ConnectivityManager;
+import android.net.LinkProperties;
+import android.net.Network;
+import android.net.NetworkRequest;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.text.TextUtils;
+import android.util.Log;
+import j$.util.DesugarCollections;
+import java.lang.reflect.InvocationTargetException;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import org.telegram.messenger.chromecast.ChromecastOptionsProvider;
 public final class ke1 {
-    public static final ke1 b;
-    public int[] a;
+    public static final ii6 l = new ii6("CastContext", null);
+    public static final Object m = new Object();
+    public static volatile ke1 n;
+    public final Context a;
+    public final elg b;
+    public final tda c;
+    public final rjg d;
+    public final ne1 e;
+    public final fd4 f;
+    public final hkg g;
+    public final jog h;
+    public final List i;
+    public final nrg j;
+    public final wkg k;
 
-    static {
-        ?? obj = new Object();
-        obj.a = new int[]{1, 2};
-        b = obj;
-    }
-
-    public static float[] a(ArrayList arrayList) {
-        float f;
-        int i;
-        int i2;
-        float f2;
-        double d;
-        double d2;
-        double[] dArr;
-        ArrayList arrayList2;
-        float f3;
-        float f4;
-        int i3;
-        float f5;
-        int size = arrayList.size();
-        int i4 = 0;
-        int i5 = 0;
-        while (true) {
-            f = 255.0f;
-            if (i5 >= size) {
-                break;
-            }
-            PointF pointF = (PointF) arrayList.get(i5);
-            pointF.x *= 255.0f;
-            pointF.y *= 255.0f;
-            i5++;
-        }
-        int size2 = arrayList.size();
-        int i6 = 1;
-        double d3 = 1.0d;
-        if (size2 > 0 && size2 != 1) {
-            char c = 2;
-            double[][] dArr2 = (double[][]) Array.newInstance(Double.TYPE, size2, 3);
-            double[] dArr3 = new double[size2];
-            double[] dArr4 = dArr2[0];
-            dArr4[1] = 1.0d;
-            double d4 = 0.0d;
-            dArr4[0] = 0.0d;
-            dArr4[2] = 0.0d;
-            int i7 = 1;
-            while (true) {
-                i3 = size2 - 1;
-                if (i7 >= i3) {
-                    break;
-                }
-                PointF pointF2 = (PointF) arrayList.get(i7 - 1);
-                PointF pointF3 = (PointF) arrayList.get(i7);
-                int i8 = i7 + 1;
-                double d5 = d3;
-                PointF pointF4 = (PointF) arrayList.get(i8);
-                double[] dArr5 = dArr2[i7];
-                char c2 = c;
-                float f6 = pointF3.x;
-                double d6 = d4;
-                int i9 = i4;
-                int i10 = i6;
-                double d7 = f6 - pointF2.x;
-                dArr5[i9] = d7 / 6.0d;
-                float f7 = pointF4.x;
-                float f8 = f;
-                dArr5[i10] = (f7 - f5) / 3.0d;
-                double d8 = f7 - f6;
-                dArr5[c2] = d8 / 6.0d;
-                float f9 = pointF4.y;
-                float f10 = pointF3.y;
-                dArr3[i7] = ((f9 - f10) / d8) - ((f10 - pointF2.y) / d7);
-                i7 = i8;
-                c = c2;
-                d3 = d5;
-                d4 = d6;
-                i4 = i9;
-                i6 = i10;
-                f = f8;
-            }
-            i = i4;
-            i2 = i6;
-            f2 = f;
-            d = d3;
-            char c3 = c;
-            double d9 = d4;
-            d2 = 6.0d;
-            dArr3[i] = d9;
-            dArr3[i3] = d9;
-            double[] dArr6 = dArr2[i3];
-            dArr6[i2] = d;
-            dArr6[i] = d9;
-            dArr6[c3] = d9;
-            for (int i11 = i2; i11 < size2; i11++) {
-                double[] dArr7 = dArr2[i11];
-                double d10 = dArr7[i];
-                int i12 = i11 - 1;
-                double[] dArr8 = dArr2[i12];
-                double d11 = d10 / dArr8[i2];
-                dArr7[i2] = dArr7[i2] - (dArr8[c3] * d11);
-                dArr7[i] = d9;
-                dArr3[i11] = dArr3[i11] - (d11 * dArr3[i12]);
-            }
-            for (int i13 = size2 - 2; i13 >= 0; i13--) {
-                double[] dArr9 = dArr2[i13];
-                double d12 = dArr9[c3];
-                int i14 = i13 + 1;
-                double[] dArr10 = dArr2[i14];
-                double d13 = d12 / dArr10[i2];
-                dArr9[i2] = dArr9[i2] - (dArr10[i] * d13);
-                dArr9[c3] = d9;
-                dArr3[i13] = dArr3[i13] - (d13 * dArr3[i14]);
-            }
-            dArr = new double[size2];
-            for (int i15 = i; i15 < size2; i15++) {
-                dArr[i15] = dArr3[i15] / dArr2[i15][i2];
-            }
+    public ke1(Context context, ne1 ne1Var, List list, eqg eqgVar, fd4 fd4Var) {
+        jmg jmgVar;
+        fog fogVar;
+        spi spiVar;
+        spi spiVar2;
+        LinkProperties linkProperties;
+        this.a = context;
+        this.e = ne1Var;
+        this.f = fd4Var;
+        this.i = list;
+        this.h = new jog(context);
+        this.j = eqgVar.e;
+        if (!TextUtils.isEmpty(ne1Var.a)) {
+            this.k = new wkg(context, ne1Var, eqgVar);
         } else {
-            i = 0;
-            i2 = 1;
-            f2 = 255.0f;
-            d = 1.0d;
-            d2 = 6.0d;
-            dArr = null;
+            this.k = null;
         }
-        int length = dArr.length;
-        if (length < i2) {
-            arrayList2 = null;
-            f3 = 0.0f;
-        } else {
-            arrayList2 = new ArrayList(length + 1);
-            int i16 = i;
-            while (i16 < length - 1) {
-                PointF pointF5 = (PointF) arrayList.get(i16);
-                int i17 = i16 + 1;
-                PointF pointF6 = (PointF) arrayList.get(i17);
-                int i18 = (int) pointF5.x;
-                while (true) {
-                    float f11 = pointF6.x;
-                    if (i18 < ((int) f11)) {
-                        float f12 = i18;
-                        PointF pointF7 = pointF5;
-                        double d14 = f11 - pointF5.x;
-                        double d15 = (f12 - f4) / d14;
-                        double d16 = d - d15;
-                        int i19 = length;
-                        double[] dArr11 = dArr;
-                        float f13 = (float) (((((((d15 * d15) * d15) - d15) * dArr11[i17]) + ((((d16 * d16) * d16) - d16) * dArr11[i16])) * ((d14 * d14) / d2)) + (pointF6.y * d15) + (pointF7.y * d16));
-                        if (f13 > f2) {
-                            f13 = f2;
-                        } else if (f13 < 0.0f) {
-                            f13 = 0.0f;
-                        }
-                        arrayList2.add(new PointF(f12, f13));
-                        i18++;
-                        dArr = dArr11;
-                        pointF5 = pointF7;
-                        length = i19;
+        HashMap hashMap = new HashMap();
+        wkg wkgVar = this.k;
+        if (wkgVar != null) {
+            hashMap.put(wkgVar.b, wkgVar.c);
+        }
+        if (list != null) {
+            Iterator it = list.iterator();
+            while (it.hasNext()) {
+                wkg wkgVar2 = (wkg) it.next();
+                z6i.i(wkgVar2, "Additional SessionProvider must not be null.");
+                String str = wkgVar2.b;
+                z6i.g(str, "Category for SessionProvider must not be null or empty string.");
+                z6i.a("SessionProvider for category " + str + " already added", !hashMap.containsKey(str));
+                hashMap.put(str, wkgVar2.c);
+            }
+        }
+        ne1Var.J = new x9i(1);
+        try {
+            elg a = lkg.a(context, ne1Var, eqgVar, hashMap);
+            this.b = a;
+            try {
+                ukg ukgVar = (ukg) a;
+                Parcel T = ukgVar.T(ukgVar.R(), 6);
+                IBinder readStrongBinder = T.readStrongBinder();
+                if (readStrongBinder == null) {
+                    jmgVar = 0;
+                } else {
+                    IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.IDiscoveryManager");
+                    if (queryLocalInterface instanceof jmg) {
+                        jmgVar = (jmg) queryLocalInterface;
+                    } else {
+                        jmgVar = new ycg(readStrongBinder, "com.google.android.gms.cast.framework.IDiscoveryManager", (byte) 3);
                     }
                 }
-                i16 = i17;
+                T.recycle();
+                this.d = new rjg(jmgVar);
+                try {
+                    ukg ukgVar2 = (ukg) a;
+                    Parcel T2 = ukgVar2.T(ukgVar2.R(), 5);
+                    IBinder readStrongBinder2 = T2.readStrongBinder();
+                    if (readStrongBinder2 == null) {
+                        fogVar = 0;
+                    } else {
+                        IInterface queryLocalInterface2 = readStrongBinder2.queryLocalInterface("com.google.android.gms.cast.framework.ISessionManager");
+                        if (queryLocalInterface2 instanceof fog) {
+                            fogVar = (fog) queryLocalInterface2;
+                        } else {
+                            fogVar = new ycg(readStrongBinder2, "com.google.android.gms.cast.framework.ISessionManager", (byte) 3);
+                        }
+                    }
+                    T2.recycle();
+                    tda tdaVar = new tda(fogVar, context);
+                    this.c = tdaVar;
+                    z6i.g("PrecacheManager", "The log tag cannot be null or empty.");
+                    nrg nrgVar = this.j;
+                    if (nrgVar != null) {
+                        nrgVar.f = tdaVar;
+                        nrgVar.c.post(new zqg(nrgVar, (byte) 1));
+                    }
+                    ExecutorService newFixedThreadPool = Executors.newFixedThreadPool(3);
+                    if (newFixedThreadPool instanceof spi) {
+                        spiVar2 = (spi) newFixedThreadPool;
+                    } else {
+                        if (newFixedThreadPool instanceof ScheduledExecutorService) {
+                            spiVar = new fqi((ScheduledExecutorService) newFixedThreadPool);
+                        } else {
+                            spiVar = new spi(newFixedThreadPool);
+                        }
+                        spiVar2 = spiVar;
+                    }
+                    b2h b2hVar = new b2h(context, spiVar2);
+                    z6i.g("BaseNetUtils", "The log tag cannot be null or empty.");
+                    ConnectivityManager connectivityManager = b2hVar.c;
+                    b2h.j.b("Start monitoring connectivity changes", new Object[0]);
+                    if (!b2hVar.f && connectivityManager != null && re.b(b2hVar.g, "android.permission.ACCESS_NETWORK_STATE") == 0) {
+                        Network activeNetwork = connectivityManager.getActiveNetwork();
+                        if (activeNetwork != null && (linkProperties = connectivityManager.getLinkProperties(activeNetwork)) != null) {
+                            b2hVar.a(activeNetwork, linkProperties);
+                        }
+                        connectivityManager.registerNetworkCallback(new NetworkRequest.Builder().addTransportType(1).build(), b2hVar.b);
+                        b2hVar.f = true;
+                    }
+                    hkg hkgVar = new hkg();
+                    this.g = hkgVar;
+                    try {
+                        ukg ukgVar3 = (ukg) a;
+                        Parcel R = ukgVar3.R();
+                        ytg.d(R, hkgVar);
+                        ukgVar3.V(R, 3);
+                        hkgVar.b.add(this.h.a);
+                        if (!DesugarCollections.unmodifiableList(ne1Var.x).isEmpty()) {
+                            ii6 ii6Var = l;
+                            Log.i(ii6Var.a, ii6Var.d("Setting Route Discovery for appIds: ".concat(String.valueOf(DesugarCollections.unmodifiableList(this.e.x))), new Object[0]));
+                            jog jogVar = this.h;
+                            List<String> unmodifiableList = DesugarCollections.unmodifiableList(this.e.x);
+                            jogVar.getClass();
+                            jog.f.b(of4.q(unmodifiableList.size(), "SetRouteDiscovery for ", " IDs"), new Object[0]);
+                            LinkedHashSet<String> linkedHashSet = new LinkedHashSet();
+                            for (String str2 : unmodifiableList) {
+                                linkedHashSet.add(sji.a(str2));
+                            }
+                            jog.f.b("resetting routes. appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(jogVar.c.keySet())), new Object[0]);
+                            HashMap hashMap2 = new HashMap();
+                            synchronized (jogVar.c) {
+                                for (String str3 : linkedHashSet) {
+                                    aog aogVar = (aog) jogVar.c.get(sji.a(str3));
+                                    if (aogVar != null) {
+                                        hashMap2.put(str3, aogVar);
+                                    }
+                                }
+                                jogVar.c.clear();
+                                jogVar.c.putAll(hashMap2);
+                            }
+                            jog.f.b("Routes reset. appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(jogVar.c.keySet())), new Object[0]);
+                            synchronized (jogVar.d) {
+                                jogVar.d.clear();
+                                jogVar.d.addAll(linkedHashSet);
+                            }
+                            jogVar.m();
+                        }
+                        fd4Var.m(new String[]{"com.google.android.gms.cast.FLAG_CLIENT_SESSION_ANALYTICS_ENABLED", "com.google.android.gms.cast.FLAG_CLIENT_SESSION_ANALYTICS_MODE", "com.google.android.gms.cast.FLAG_FIRELOG_UPLOAD_MODE", "com.google.android.gms.cast.FLAG_ANALYTICS_LOGGING_BUCKET_SIZE", "com.google.android.gms.cast.FLAG_CLIENT_FEATURE_USAGE_ANALYTICS_ENABLED"}).addOnSuccessListener(new y6g(this, (byte) 9));
+                        wqe b = xqe.b();
+                        b.a = new kig(fd4Var, new String[]{"com.google.android.gms.cast.MAP_CAST_STATUS_CODES_TO_CAST_REASON_CODES"}, (byte) 5);
+                        b.c = new sa4[]{lsg.d};
+                        b.b = false;
+                        b.d = (char) 8427;
+                        fd4Var.e(0, b.a()).addOnSuccessListener(new pqf(this));
+                    } catch (RemoteException e) {
+                        lq3.e("Failed to call addAppVisibilityListener", e);
+                        throw null;
+                    }
+                } catch (RemoteException e2) {
+                    lq3.e("Failed to call getSessionManagerImpl", e2);
+                    throw null;
+                }
+            } catch (RemoteException e3) {
+                lq3.e("Failed to call getDiscoveryManagerImpl", e3);
+                throw null;
             }
-            f3 = 0.0f;
-            arrayList2.add((PointF) h50.g(1, arrayList));
+        } catch (RemoteException e4) {
+            lq3.e("Failed to call newCastContextImpl", e4);
+            throw null;
         }
-        int i20 = i;
-        float f14 = ((PointF) arrayList2.get(i20)).x;
-        if (f14 > f3) {
-            for (int i21 = (int) f14; i21 >= 0; i21--) {
-                arrayList2.add(i20, new PointF(i21, f3));
-            }
-        }
-        float f15 = ((PointF) h50.g(1, arrayList2)).x;
-        if (f15 < f2) {
-            for (int i22 = ((int) f15) + 1; i22 <= 255; i22++) {
-                arrayList2.add(new PointF(i22, f2));
-            }
-        }
-        float[] fArr = new float[arrayList2.size()];
-        int size3 = arrayList2.size();
-        while (i20 < size3) {
-            PointF pointF8 = (PointF) arrayList2.get(i20);
-            float sqrt = (float) Math.sqrt(Math.pow(pointF8.x - pointF8.y, 2.0d));
-            if (pointF8.x > pointF8.y) {
-                sqrt = -sqrt;
-            }
-            fArr[i20] = sqrt;
-            i20++;
-        }
-        return fArr;
     }
 
-    public final void b(CarIcon carIcon) {
-        if (carIcon != null && carIcon.getType() == 1) {
-            IconCompat icon = carIcon.getIcon();
-            if (icon != null) {
-                int i = icon.i();
-                for (int i2 : this.a) {
-                    if (i == i2) {
-                        if (i == 4 && !"content".equalsIgnoreCase(icon.j().getScheme())) {
-                            ej6.i(icon, "Unsupported URI scheme for: ");
-                            return;
-                        }
-                        return;
+    public static ke1 c(Context context) {
+        z6i.e("Must be called from the main thread.");
+        if (n == null) {
+            synchronized (m) {
+                if (n == null) {
+                    Context applicationContext = context.getApplicationContext();
+                    ChromecastOptionsProvider d = d(applicationContext);
+                    ne1 castOptions = d.getCastOptions(applicationContext);
+                    ?? z45Var = new z45(applicationContext, fd4.u, lp.g, y45.c);
+                    try {
+                        n = new ke1(applicationContext, castOptions, d.getAdditionalSessionProviders(applicationContext), new eqg(applicationContext, zz6.d(applicationContext), castOptions, z45Var), z45Var);
+                    } catch (mk7 e) {
+                        throw new RuntimeException(e);
                     }
                 }
-                ej6.j(mob.j(i, "Custom icon type is not allowed: "));
-                return;
             }
-            rfe.b("Custom icon does not have a backing IconCompat");
         }
+        return n;
+    }
+
+    public static ChromecastOptionsProvider d(Context context) {
+        try {
+            ml0 a = kcg.a(context);
+            Bundle bundle = a.a.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData;
+            if (bundle == null) {
+                l.c(new Object[0]);
+            }
+            String string = bundle.getString("com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME");
+            if (string != null) {
+                return (ChromecastOptionsProvider) Class.forName(string).asSubclass(ChromecastOptionsProvider.class).getDeclaredConstructor(null).newInstance(null);
+            }
+            throw new IllegalStateException("The fully qualified name of the implementation of OptionsProvider must be provided as a metadata in the AndroidManifest.xml with key com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME.");
+        } catch (PackageManager.NameNotFoundException | ClassNotFoundException | IllegalAccessException | InstantiationException | NoSuchMethodException | NullPointerException | InvocationTargetException e) {
+            lq3.e("Failed to initialize CastContext.", e);
+            return null;
+        }
+    }
+
+    public final rz6 a() {
+        z6i.e("Must be called from the main thread.");
+        try {
+            ukg ukgVar = (ukg) this.b;
+            Parcel T = ukgVar.T(ukgVar.R(), 1);
+            T.recycle();
+            return rz6.b((Bundle) ytg.a(T, Bundle.CREATOR));
+        } catch (RemoteException e) {
+            l.a(e, "Unable to call %s on %s.", "getMergedSelectorAsBundle", elg.class.getSimpleName());
+            return null;
+        }
+    }
+
+    public final tda b() {
+        z6i.e("Must be called from the main thread.");
+        return this.c;
     }
 }

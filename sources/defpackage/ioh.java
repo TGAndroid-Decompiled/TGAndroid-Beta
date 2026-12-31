@@ -1,11 +1,17 @@
 package defpackage;
-public final class ioh {
-    public static final t9 a;
+public final class ioh implements lw7 {
+    public static final ioh a = new Object();
 
     static {
-        int i = mog.r;
-        Object[] objArr = urg.I;
-        new ysg("FIDO");
-        a = new t9(Boolean.FALSE);
+        emg.o(emg.j(yxg.class, emg.n(emg.j(yxg.class, new rwg(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

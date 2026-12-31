@@ -1,10 +1,17 @@
 package defpackage;
-public abstract class vwg {
-    public static final e46 a(e46 e46Var) {
-        e46Var.getClass();
-        if (e46Var.d().c()) {
-            return e46Var;
+public final class vwg implements lw7 {
+    public static final vwg a = new Object();
+
+    static {
+        emg.o(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, new tkg(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
         }
-        return new wz7(e46Var);
+        throw new ClassCastException();
     }
 }

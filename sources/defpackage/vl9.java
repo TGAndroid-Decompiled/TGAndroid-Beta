@@ -1,17 +1,8 @@
 package defpackage;
+public final class vl9 {
+    public final om9 a;
 
-import android.os.Process;
-public final class vl9 extends Thread {
-    public final byte a;
-
-    public vl9(Runnable runnable) {
-        super(runnable, "fonts-androidx");
-        this.a = (byte) 10;
-    }
-
-    @Override
-    public final void run() {
-        Process.setThreadPriority(this.a);
-        super.run();
+    public vl9(om9 om9Var) {
+        this.a = om9Var;
     }
 }

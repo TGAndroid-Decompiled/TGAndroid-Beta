@@ -3,25 +3,25 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
-public final class jkc extends TLObject {
-    public static final int a = 0;
-    public ArrayList<ikc> cells = new ArrayList<>();
+public class jkc extends wjc {
+    public ArrayList<wjc> items = new ArrayList<>();
 
     @Override
     public final String getName() {
-        return "pageTableRow";
+        return "pageBlockCollage";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.cells = Vector.deserialize(inputSerializedData, new xrb((byte) 20), z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.items = Vector.deserialize(inputSerializedData, new une((byte) 14), z);
+        this.caption = ylc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-524237339);
-        Vector.serialize(outputSerializedData, this.cells);
+        outputSerializedData.writeInt32(1705048653);
+        Vector.serialize(outputSerializedData, this.items);
+        this.caption.serializeToStream(outputSerializedData);
     }
 }

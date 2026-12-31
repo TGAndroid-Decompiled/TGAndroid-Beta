@@ -60,10 +60,10 @@ public class Camera1Enumerator implements CameraEnumerator {
                     Logging.e("Camera1Enumerator", "getSupportedFormats() failed on camera index " + i, e);
                 }
                 long elapsedRealtime2 = SystemClock.elapsedRealtime();
-                StringBuilder m = mob.m(i, "Get supported formats for camera index ", " done. Time spent: ");
-                m.append(elapsedRealtime2 - elapsedRealtime);
-                m.append(" ms.");
-                Logging.d("Camera1Enumerator", m.toString());
+                StringBuilder n = loa.n(i, "Get supported formats for camera index ", " done. Time spent: ");
+                n.append(elapsedRealtime2 - elapsedRealtime);
+                n.append(" ms.");
+                Logging.d("Camera1Enumerator", n.toString());
                 return arrayList;
             } catch (RuntimeException e2) {
                 Logging.e("Camera1Enumerator", "Open camera failed on camera index " + i, e2);
@@ -88,7 +88,7 @@ public class Camera1Enumerator implements CameraEnumerator {
                 return i;
             }
         }
-        ej6.j(h50.i("No such camera: ", str));
+        qf6.j(c50.i("No such camera: ", str));
         return 0;
     }
 

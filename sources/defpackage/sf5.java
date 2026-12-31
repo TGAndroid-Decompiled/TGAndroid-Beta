@@ -1,26 +1,68 @@
 package defpackage;
 
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-public final class sf5 extends noa {
-    public final og5 T2;
+public final class sf5 extends kpa {
+    public float R0;
+    public final int S0;
+    public final vf5 T0;
 
-    public sf5(og5 og5Var, Context context, String str, String str2, String str3, String str4) {
-        super(context, null, str, str2, false, str3, str4, true);
-        this.T2 = og5Var;
+    public sf5(vf5 vf5Var, Context context, int i) {
+        super(context);
+        this.T0 = vf5Var;
+        this.S0 = i;
     }
 
     @Override
-    public final void H0(sp6 sp6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (!z) {
-            return;
+    public final float getAlpha() {
+        return this.R0;
+    }
+
+    @Override
+    public final void setAlpha(float f) {
+        this.R0 = f;
+        vf5 vf5Var = this.T0;
+        kpa[] kpaVarArr = vf5Var.d;
+        if (this.S0 == 4) {
+            float fullAlpha = kpaVarArr[4].getFullAlpha();
+            if (vf5Var.c()) {
+                float f2 = vf5Var.i0;
+                if (f2 > 0.0f) {
+                    super.setAlpha(1.0f - f2);
+                    return;
+                }
+            }
+            if (fullAlpha > 0.0f) {
+                super.setAlpha(Math.max(f, fullAlpha));
+                return;
+            } else {
+                super.setAlpha(f);
+                return;
+            }
         }
-        int m = sp6Var.m();
-        og5 og5Var = this.T2;
-        if (m == 1) {
-            og5Var.Y0().m(((g0c) sp6Var.n(0)).id, Integer.valueOf(i), 41);
-        } else {
-            og5Var.Y0().k(0L, 41, Integer.valueOf(i), Integer.valueOf(sp6Var.m()), null, null);
+        super.setAlpha((1.0f - kpaVarArr[4].getFullAlpha()) * f);
+    }
+
+    @Override
+    public final void setFullAlpha(float f) {
+        super.setFullAlpha(f);
+        int i = 0;
+        while (true) {
+            kpa[] kpaVarArr = this.T0.d;
+            if (i < kpaVarArr.length) {
+                kpa kpaVar = kpaVarArr[i];
+                kpaVar.setAlpha(kpaVar.getAlpha());
+                i++;
+            } else {
+                return;
+            }
         }
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        if (this.S0 == 4 && getFullAlpha() > 0.0f) {
+            f = 0.0f;
+        }
+        super.setTranslationY(f);
     }
 }

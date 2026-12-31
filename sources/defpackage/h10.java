@@ -1,9 +1,12 @@
 package defpackage;
 
-import android.view.MotionEvent;
-public final class h10 extends q45 {
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
+import android.media.AudioAttributes;
+public abstract class h10 {
+    public static void a(AudioAttributes.Builder builder, boolean z) {
+        builder.setIsContentSpatialized(z);
+    }
+
+    public static void b(AudioAttributes.Builder builder, int i) {
+        builder.setSpatializationBehavior(i);
     }
 }

@@ -1,86 +1,58 @@
 package defpackage;
 
-import android.net.Uri;
-public final class ewa extends dqe {
-    public static final Object r = new Object();
-    public final long e;
-    public final long f;
-    public final long g = -9223372036854775807L;
-    public final long h;
-    public final long i;
-    public final long j;
-    public final long k;
-    public final boolean l;
-    public final boolean m;
-    public final boolean n;
-    public final yji o;
-    public final u07 p;
-    public final o07 q;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class ewa extends AnimatorListenerAdapter {
+    public final byte a;
+    public final xw7 b;
+    public final zxa c;
 
-    static {
-        h07 h07Var = new h07();
-        h07Var.b = "SinglePeriodTimeline";
-        h07Var.e = Uri.EMPTY;
-        h07Var.a();
-    }
-
-    public ewa(long j, long j2, long j3, long j4, long j5, long j6, boolean z, boolean z2, boolean z3, yji yjiVar, u07 u07Var, o07 o07Var) {
-        this.e = j;
-        this.f = j2;
-        this.h = j3;
-        this.i = j4;
-        this.j = j5;
-        this.k = j6;
-        this.l = z;
-        this.m = z2;
-        this.n = z3;
-        this.o = yjiVar;
-        u07Var.getClass();
-        this.p = u07Var;
-        this.q = o07Var;
+    public ewa(zxa zxaVar, int i, xw7 xw7Var) {
+        this.c = zxaVar;
+        this.a = i;
+        this.b = xw7Var;
     }
 
     @Override
-    public final int b(Object obj) {
-        if (r != obj) {
-            return -1;
-        }
-        return 0;
-    }
-
-    @Override
-    public final aqe f(int i, aqe aqeVar, boolean z) {
-        Object obj;
-        wyh.j(i, 1);
-        if (z) {
-            obj = r;
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        int i2;
+        int i3;
+        zxa zxaVar = this.c;
+        zxaVar.P1();
+        kwa kwaVar = zxaVar.a2;
+        int i4 = 8;
+        byte b = this.a;
+        if (b == 0) {
+            i = 0;
         } else {
-            obj = null;
+            i = 8;
         }
-        Object obj2 = obj;
-        fa faVar = fa.c;
-        aqeVar.h(null, obj2, 0, this.h, -this.j, false);
-        return aqeVar;
-    }
-
-    @Override
-    public final int h() {
-        return 1;
-    }
-
-    @Override
-    public final Object l(int i) {
-        wyh.j(i, 1);
-        return r;
-    }
-
-    @Override
-    public final defpackage.cqe m(int r25, defpackage.cqe r26, long r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ewa.m(int, cqe, long):cqe");
-    }
-
-    @Override
-    public final int o() {
-        return 1;
+        kwaVar.setVisibility(i);
+        kwa kwaVar2 = zxaVar.p2;
+        if (b == 1) {
+            i2 = 0;
+        } else {
+            i2 = 8;
+        }
+        kwaVar2.setVisibility(i2);
+        kwa kwaVar3 = zxaVar.y2;
+        if (b == 2) {
+            i3 = 0;
+        } else {
+            i3 = 8;
+        }
+        kwaVar3.setVisibility(i3);
+        kwa kwaVar4 = zxaVar.A2;
+        if (b == 3) {
+            i4 = 0;
+        }
+        kwaVar4.setVisibility(i4);
+        zxaVar.G2();
+        zxaVar.d3 = null;
+        xw7 xw7Var = this.b;
+        if (xw7Var != null) {
+            xw7Var.run();
+        }
     }
 }

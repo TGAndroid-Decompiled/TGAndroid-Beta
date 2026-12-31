@@ -1,38 +1,242 @@
 package defpackage;
-public final class ngh implements s08 {
-    public static final ngh a = new Object();
-    public static final lf4 b = new lf4("appId", h50.o(mob.p(jdg.class, new icg(1))));
-    public static final lf4 c = new lf4("appVersion", h50.o(mob.p(jdg.class, new icg(2))));
-    public static final lf4 d = new lf4("firebaseProjectId", h50.o(mob.p(jdg.class, new icg(3))));
-    public static final lf4 e = new lf4("mlSdkVersion", h50.o(mob.p(jdg.class, new icg(4))));
-    public static final lf4 f = new lf4("tfliteSchemaVersion", h50.o(mob.p(jdg.class, new icg(5))));
-    public static final lf4 g = new lf4("gcmSenderId", h50.o(mob.p(jdg.class, new icg(6))));
-    public static final lf4 h = new lf4("apiKey", h50.o(mob.p(jdg.class, new icg(7))));
-    public static final lf4 i = new lf4("languages", h50.o(mob.p(jdg.class, new icg(8))));
-    public static final lf4 j = new lf4("mlSdkInstanceId", h50.o(mob.p(jdg.class, new icg(9))));
-    public static final lf4 k = new lf4("isClearcutClient", h50.o(mob.p(jdg.class, new icg(10))));
-    public static final lf4 l = new lf4("isStandaloneMlkit", h50.o(mob.p(jdg.class, new icg(11))));
-    public static final lf4 m = new lf4("isJsonLogging", h50.o(mob.p(jdg.class, new icg(12))));
-    public static final lf4 n = new lf4("buildLevel", h50.o(mob.p(jdg.class, new icg(13))));
-    public static final lf4 o = new lf4("optionalModuleVersion", h50.o(mob.p(jdg.class, new icg(14))));
+public final class ngh {
+    public static final ngh b = new ngh((byte) 0);
+    public static final ngh c = new ngh((byte) 1);
+    public static final ngh d = new ngh((byte) 2);
+    public static final ngh e = new ngh((byte) 3);
+    public static final ngh f = new ngh((byte) 4);
+    public static final ngh g = new ngh((byte) 5);
+    public static final ngh h = new ngh((byte) 6);
+    public static final ngh i = new ngh((byte) 7);
+    public final byte a;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        k2i k2iVar = (k2i) obj;
-        t08 t08Var = (t08) obj2;
-        t08Var.a(b, k2iVar.a);
-        t08Var.a(c, k2iVar.b);
-        t08Var.a(d, null);
-        t08Var.a(e, k2iVar.c);
-        t08Var.a(f, k2iVar.d);
-        t08Var.a(g, null);
-        t08Var.a(h, null);
-        t08Var.a(i, k2iVar.e);
-        t08Var.a(j, k2iVar.f);
-        t08Var.a(k, k2iVar.g);
-        t08Var.a(l, k2iVar.h);
-        t08Var.a(m, k2iVar.i);
-        t08Var.a(n, k2iVar.j);
-        t08Var.a(o, k2iVar.k);
+    public ngh(byte b2) {
+        this.a = b2;
+    }
+
+    public final boolean a(int i2) {
+        k1i k1iVar = null;
+        switch (this.a) {
+            case 0:
+                if (i2 != 0) {
+                    if (i2 != 1) {
+                        if (i2 != 2) {
+                            if (i2 == 3) {
+                                k1iVar = peh.REASON_INVALID;
+                            }
+                        } else {
+                            k1iVar = peh.REASON_UPGRADE;
+                        }
+                    } else {
+                        k1iVar = peh.REASON_MISSING;
+                    }
+                } else {
+                    k1iVar = peh.REASON_UNKNOWN;
+                }
+                if (k1iVar == null) {
+                    return false;
+                }
+                return true;
+            case 1:
+                if (i2 != 0) {
+                    if (i2 != 1) {
+                        if (i2 != 2) {
+                            if (i2 == 3) {
+                                k1iVar = reh.RESULT_SKIPPED;
+                            }
+                        } else {
+                            k1iVar = reh.RESULT_FAIL;
+                        }
+                    } else {
+                        k1iVar = reh.RESULT_SUCCESS;
+                    }
+                } else {
+                    k1iVar = reh.RESULT_UNKNOWN;
+                }
+                if (k1iVar == null) {
+                    return false;
+                }
+                return true;
+            case 2:
+                if (i2 != 0) {
+                    if (i2 != 1) {
+                        if (i2 == 2) {
+                            k1iVar = ueh.CLASSIFICATION_ALL;
+                        }
+                    } else {
+                        k1iVar = ueh.CLASSIFICATION_NONE;
+                    }
+                } else {
+                    k1iVar = ueh.CLASSIFICATION_UNKNOWN;
+                }
+                if (k1iVar == null) {
+                    return false;
+                }
+                return true;
+            case 3:
+                if (i2 != 0) {
+                    if (i2 != 1) {
+                        if (i2 != 2) {
+                            if (i2 == 3) {
+                                k1iVar = veh.LANDMARK_CONTOUR;
+                            }
+                        } else {
+                            k1iVar = veh.LANDMARK_ALL;
+                        }
+                    } else {
+                        k1iVar = veh.LANDMARK_NONE;
+                    }
+                } else {
+                    k1iVar = veh.LANDMARK_UNKNOWN;
+                }
+                if (k1iVar == null) {
+                    return false;
+                }
+                return true;
+            case 4:
+                if (i2 != 0) {
+                    if (i2 != 1) {
+                        if (i2 != 2) {
+                            if (i2 == 3) {
+                                k1iVar = weh.MODE_SELFIE;
+                            }
+                        } else {
+                            k1iVar = weh.MODE_FAST;
+                        }
+                    } else {
+                        k1iVar = weh.MODE_ACCURATE;
+                    }
+                } else {
+                    k1iVar = weh.MODE_UNKNOWN;
+                }
+                if (k1iVar == null) {
+                    return false;
+                }
+                return true;
+            case 5:
+                if (i2 != 0) {
+                    if (i2 != 1) {
+                        if (i2 != 2) {
+                            if (i2 == 3) {
+                                k1iVar = bfh.FORMAT_MONOCHROME;
+                            }
+                        } else {
+                            k1iVar = bfh.FORMAT_RGB8;
+                        }
+                    } else {
+                        k1iVar = bfh.FORMAT_LUMINANCE;
+                    }
+                } else {
+                    k1iVar = bfh.FORMAT_UNKNOWN;
+                }
+                if (k1iVar == null) {
+                    return false;
+                }
+                return true;
+            case 6:
+                switch (i2) {
+                    case 0:
+                        k1iVar = jph.UNRECOGNIZED;
+                        break;
+                    case 1:
+                        k1iVar = jph.CODE_128;
+                        break;
+                    case 2:
+                        k1iVar = jph.CODE_39;
+                        break;
+                    case 3:
+                        k1iVar = jph.CODE_93;
+                        break;
+                    case 4:
+                        k1iVar = jph.CODABAR;
+                        break;
+                    case 5:
+                        k1iVar = jph.DATA_MATRIX;
+                        break;
+                    case 6:
+                        k1iVar = jph.EAN_13;
+                        break;
+                    case 7:
+                        k1iVar = jph.EAN_8;
+                        break;
+                    case 8:
+                        k1iVar = jph.ITF;
+                        break;
+                    case 9:
+                        k1iVar = jph.QR_CODE;
+                        break;
+                    case 10:
+                        k1iVar = jph.UPC_A;
+                        break;
+                    case 11:
+                        k1iVar = jph.UPC_E;
+                        break;
+                    case 12:
+                        k1iVar = jph.PDF417;
+                        break;
+                    case 13:
+                        k1iVar = jph.AZTEC;
+                        break;
+                    case 14:
+                        k1iVar = jph.DATABAR;
+                        break;
+                    case 16:
+                        k1iVar = jph.TEZ_CODE;
+                        break;
+                }
+                if (k1iVar == null) {
+                    return false;
+                }
+                return true;
+            default:
+                switch (i2) {
+                    case 0:
+                        k1iVar = aqh.UNKNOWN_FORMAT;
+                        break;
+                    case 1:
+                        k1iVar = aqh.CONTACT_INFO;
+                        break;
+                    case 2:
+                        k1iVar = aqh.EMAIL;
+                        break;
+                    case 3:
+                        k1iVar = aqh.ISBN;
+                        break;
+                    case 4:
+                        k1iVar = aqh.PHONE;
+                        break;
+                    case 5:
+                        k1iVar = aqh.PRODUCT;
+                        break;
+                    case 6:
+                        k1iVar = aqh.SMS;
+                        break;
+                    case 7:
+                        k1iVar = aqh.TEXT;
+                        break;
+                    case 8:
+                        k1iVar = aqh.URL;
+                        break;
+                    case 9:
+                        k1iVar = aqh.WIFI;
+                        break;
+                    case 10:
+                        k1iVar = aqh.GEO;
+                        break;
+                    case 11:
+                        k1iVar = aqh.CALENDAR_EVENT;
+                        break;
+                    case 12:
+                        k1iVar = aqh.DRIVER_LICENSE;
+                        break;
+                    case 13:
+                        k1iVar = aqh.BOARDING_PASS;
+                        break;
+                }
+                if (k1iVar == null) {
+                    return false;
+                }
+                return true;
+        }
     }
 }

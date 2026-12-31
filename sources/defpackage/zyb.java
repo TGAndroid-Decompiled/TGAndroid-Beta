@@ -1,29 +1,30 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class zyb extends yyb {
-    public boolean allow_custom;
-    private int flags;
+import org.telegram.tgnet.Vector;
+public final class zyb extends TLObject {
+    public static final int a = 0;
+    public String semantics;
+    public ArrayList<Integer> sources = new ArrayList<>();
 
     @Override
     public final String getName() {
-        return "chatReactionsAll";
+        return "groupCallParticipantVideoSourceGroup";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.allow_custom = TLObject.hasFlag(readInt32, 1);
+        this.semantics = inputSerializedData.readString(z);
+        this.sources = Vector.deserializeInt(inputSerializedData, z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1385335754);
-        int flag = TLObject.setFlag(this.flags, 1, this.allow_custom);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(-592373577);
+        outputSerializedData.writeString(this.semantics);
+        Vector.serializeInt(outputSerializedData, this.sources);
     }
 }

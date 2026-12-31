@@ -1,23 +1,32 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public abstract class tsb extends TLObject {
-    public String command;
-    public String description;
-    public boolean ephemeral;
+public class tsb extends rsb {
+    public int flags;
 
-    public static tsb a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1739401518) {
-            if (i != -1032140601) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            tLObject = new TLObject();
+    @Override
+    public final String getName() {
+        return "chatParticipantsForbidden";
+    }
+
+    @Override
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.chat_id = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.self_participant = ksb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        return (tsb) TLObject.TLdeserialize("BotCommand", tLObject, inputSerializedData, i, z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2023500831);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt64(this.chat_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.self_participant.serializeToStream(outputSerializedData);
+        }
     }
 }

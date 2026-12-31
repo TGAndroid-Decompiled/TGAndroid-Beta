@@ -1,10 +1,5 @@
 package defpackage;
-
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class bd4 extends FrameLayout {
-    public TextView a;
-    public TextView b;
-    public ImageView c;
+public final class bd4 {
+    public String a;
+    public long b;
 }

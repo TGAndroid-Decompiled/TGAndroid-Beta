@@ -1,24 +1,29 @@
 package defpackage;
 
 import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-public final class im extends CharacterStyle {
-    public final boolean a;
-    public final int b;
-    public final ule c;
+import android.text.style.ClickableSpan;
+import android.view.View;
+public final class im extends ClickableSpan {
+    public final int a;
+    public final Runnable b;
 
-    public im(boolean z, int i, ule uleVar) {
-        this.a = z;
-        this.b = i;
-        this.c = uleVar;
+    public im(int i, Runnable runnable) {
+        this.a = i;
+        this.b = runnable;
+    }
+
+    @Override
+    public final void onClick(View view) {
+        Runnable runnable = this.b;
+        if (runnable != null) {
+            runnable.run();
+        }
     }
 
     @Override
     public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
         textPaint.setUnderlineText(false);
-        if (this.a) {
-            textPaint.setTypeface(nm.o());
-        }
-        textPaint.setColor(yle.u0(this.b, this.c));
+        textPaint.setColor(this.a);
     }
 }

@@ -1,39 +1,49 @@
 package defpackage;
 
-import org.telegram.ui.Wallet.c;
-public final class ew0 implements nbf {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+import android.view.View;
+import android.webkit.WebView;
+public final class ew0 implements View.OnLongClickListener {
+    public final sw0 a;
 
-    public ew0(pvf pvfVar, c cVar, k2d k2dVar, String str) {
-        this.a = (byte) 18;
-        this.b = pvfVar;
-        this.c = cVar;
-        this.e = k2dVar;
-        this.d = str;
+    public ew0(sw0 sw0Var) {
+        this.a = sw0Var;
     }
 
     @Override
-    public final void a(java.lang.Object r25, java.lang.Object r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ew0.a(java.lang.Object, java.lang.Object):void");
-    }
+    public final boolean onLongClick(View view) {
+        WebView.HitTestResult hitTestResult = this.a.getHitTestResult();
+        if (hitTestResult.getType() == 7) {
+            final String extra = hitTestResult.getExtra();
+            pm.h3(new Runnable(this) {
+                public final ew0 b;
 
-    public ew0(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-    }
+                {
+                    this.b = this;
+                }
 
-    public ew0(Object obj, String str, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = str;
-        this.c = obj2;
-        this.e = obj3;
+                @Override
+                public final void run() {
+                    throw new UnsupportedOperationException("Method not decompiled: defpackage.cw0.run():void");
+                }
+            });
+            return true;
+        } else if (hitTestResult.getType() != 5) {
+            return false;
+        } else {
+            final String extra2 = hitTestResult.getExtra();
+            pm.h3(new Runnable(this) {
+                public final ew0 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void run() {
+                    throw new UnsupportedOperationException("Method not decompiled: defpackage.cw0.run():void");
+                }
+            });
+            return true;
+        }
     }
 }

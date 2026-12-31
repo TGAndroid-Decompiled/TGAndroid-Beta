@@ -2,30 +2,28 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class qyb extends nyb {
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-15361);
-        this.flags = readInt32;
-        this.channel = TLObject.hasFlag(readInt32, 1);
-        this.broadcast = TLObject.hasFlag(this.flags, 2);
-        this.isPublic = TLObject.hasFlag(this.flags, 4);
-        this.megagroup = TLObject.hasFlag(this.flags, 8);
-        this.request_needed = TLObject.hasFlag(this.flags, 64);
-        this.verified = TLObject.hasFlag(this.flags, 128);
-        this.scam = TLObject.hasFlag(this.flags, 256);
-        this.fake = TLObject.hasFlag(this.flags, 512);
-        this.title = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.about = inputSerializedData.readString(z);
+public abstract class qyb extends TLObject {
+    public boolean archive_and_mute_new_noncontact_peers;
+    public ivb disallowed_stargifts;
+    public boolean display_gifts_button;
+    public int flags;
+    public boolean hide_read_marks;
+    public boolean keep_archived_folders;
+    public boolean keep_archived_unmuted;
+    public boolean new_noncontact_peers_require_premium;
+    public long noncontact_peers_paid_stars;
+
+    public static qyb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -908533988) {
+            if (i != -29248689) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
         }
-        this.photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.participants_count = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.participants = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
-        }
-        this.color = inputSerializedData.readInt32(z);
+        return (qyb) TLObject.TLdeserialize("GlobalPrivacySettings", tLObject, inputSerializedData, i, z);
     }
 }

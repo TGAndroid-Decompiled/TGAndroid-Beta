@@ -1,20 +1,30 @@
 package defpackage;
 
-import java.io.Serializable;
-public abstract class y56 implements vx4, Serializable {
-    public final byte a;
+import j$.util.DesugarCollections;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.Collections;
+import java.util.Set;
+public final class y56 implements x19 {
+    public volatile Set a;
+    public volatile Set b;
 
-    public y56(int i) {
-        this.a = i;
+    public final synchronized void a() {
+        for (x19 x19Var : this.a) {
+            this.b.add(x19Var.get());
+        }
+        this.a = null;
     }
 
     @Override
-    public final int getArity() {
-        return this.a;
-    }
-
-    public final String toString() {
-        pi9.a.getClass();
-        return qi9.a(this);
+    public final Object get() {
+        if (this.b == null) {
+            synchronized (this) {
+                if (this.b == null) {
+                    this.b = Collections.newSetFromMap(new ConcurrentHashMap());
+                    a();
+                }
+            }
+        }
+        return DesugarCollections.unmodifiableSet(this.b);
     }
 }

@@ -1,26 +1,25 @@
 package defpackage;
-public final class qge extends uge {
-    public int d;
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class qge extends TLMethod {
+    public int offer_msg_id;
 
     @Override
-    public final int a(che cheVar, wge wgeVar, pge pgeVar, int i, boolean z) {
-        return Math.max(0, this.a - pgeVar.a(wgeVar, i));
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return erd.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void b(int i, int i2) {
-        super.b(i, i2);
-        this.d = Math.max(this.d, i + i2);
+    public final String getName() {
+        return "payments.cancelStarGiftOnchainOffer";
     }
 
     @Override
-    public final void c() {
-        super.c();
-        this.d = Integer.MIN_VALUE;
-    }
-
-    @Override
-    public final int d(boolean z) {
-        return Math.max(super.d(z), this.d);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(470989500);
+        outputSerializedData.writeInt32(this.offer_msg_id);
     }
 }

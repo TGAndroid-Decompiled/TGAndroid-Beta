@@ -1,30 +1,26 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class gpc extends TLObject {
-    public byte[] data;
-    public byte[] hash;
-    public byte[] secret;
-
-    @Override
-    public final String getName() {
-        return "secureCredentialsEncrypted";
-    }
-
+import org.telegram.tgnet.Vector;
+public final class gpc extends bpc {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.data = inputSerializedData.readByteArray(z);
-        this.hash = inputSerializedData.readByteArray(z);
-        this.secret = inputSerializedData.readByteArray(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(871426631);
-        outputSerializedData.writeByteArray(this.data);
-        outputSerializedData.writeByteArray(this.hash);
-        outputSerializedData.writeByteArray(this.secret);
+        int readInt32 = inputSerializedData.readInt32(z) & (-225);
+        this.flags = readInt32;
+        this.min = TLObject.hasFlag(readInt32, 1);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.results = Vector.deserialize(inputSerializedData, new zgc((byte) 8), z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.total_voters = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.recent_voters = Vector.deserialize(inputSerializedData, new u27((byte) 26), z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.solution = inputSerializedData.readString(z);
+            this.solution_entities = Vector.deserialize(inputSerializedData, new u27((byte) 28), z);
+        }
     }
 }

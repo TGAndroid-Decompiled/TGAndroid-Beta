@@ -1,26 +1,30 @@
 package defpackage;
-public final class mgi extends pki {
+public final class mgi extends asi {
     private static final mgi zzb;
     private int zzd;
     private int zze;
-    private xki zzf;
-    private xki zzg;
-    private int zzh;
+    private boolean zzf;
+    private int zzg;
+    private boolean zzh;
+    private isi zzi;
+    private isi zzj;
+    private String zzk;
 
     static {
         mgi mgiVar = new mgi();
         zzb = mgiVar;
-        pki.e(mgi.class, mgiVar);
+        asi.e(mgi.class, mgiVar);
     }
 
     public mgi() {
-        lmi lmiVar = lmi.d;
-        this.zzf = lmiVar;
-        this.zzg = lmiVar;
+        wti wtiVar = wti.d;
+        this.zzi = wtiVar;
+        this.zzj = wtiVar;
+        this.zzk = "";
     }
 
     @Override
-    public final Object h(int i, pki pkiVar) {
+    public final Object h(int i, asi asiVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -31,11 +35,11 @@ public final class mgi extends pki {
                         }
                         return zzb;
                     }
-                    return new oki(zzb);
+                    return new zri(zzb);
                 }
                 return new mgi();
             }
-            return new mmi(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001᠌\u0000\u0002\u001b\u0003\u001b\u0004င\u0001", new Object[]{"zzd", "zze", ll2.y, "zzf", rei.class, "zzg", rei.class, "zzh"});
+            return new xti(zzb, "\u0001\u0007\u0000\u0001\u0001\t\u0007\u0000\u0002\u0000\u0001᠌\u0000\u0002ဇ\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0007\u001b\b\u001b\tဈ\u0004", new Object[]{"zzd", "zze", qci.n, "zzf", "zzg", fk7.r, "zzh", "zzi", dmi.class, "zzj", dmi.class, "zzk"});
         }
         return (byte) 1;
     }

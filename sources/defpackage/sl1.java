@@ -1,47 +1,28 @@
 package defpackage;
-public final class sl1 extends rl1 {
+public final class sl1 implements Runnable {
     public final byte a;
-    public final char b;
+    public final wl1 b;
 
-    public sl1(char c, byte b) {
+    public sl1(wl1 wl1Var, byte b) {
         this.a = b;
-        this.b = c;
+        this.b = wl1Var;
     }
 
     @Override
-    public final boolean b(char c) {
-        switch (this.a) {
-            case 0:
-                if (c == this.b) {
-                    return true;
-                }
-                return false;
-            default:
-                if (c != this.b) {
-                    return true;
-                }
-                return false;
-        }
-    }
-
-    @Override
-    public final vl1 c() {
-        switch (this.a) {
-            case 0:
-                return new sl1(this.b, (byte) 1);
-            default:
-                return new sl1(this.b, (byte) 0);
-        }
-    }
-
-    public final String toString() {
+    public final void run() {
         byte b = this.a;
-        char c = this.b;
+        wl1 wl1Var = this.b;
         switch (b) {
             case 0:
-                return "CharMatcher.is('" + vl1.d(c) + "')";
+                tl1 tl1Var = wl1Var.o0;
+                if (tl1Var != null) {
+                    tl1Var.J0(wl1Var);
+                    return;
+                }
+                return;
             default:
-                return "CharMatcher.isNot('" + vl1.d(c) + "')";
+                wl1Var.requestLayout();
+                return;
         }
     }
 }

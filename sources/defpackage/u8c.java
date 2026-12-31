@@ -1,27 +1,36 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class u8c extends TLObject {
-    public long access_hash;
-    public long id;
-
-    @Override
-    public final String getName() {
-        return "inputPhoneCall";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.id = inputSerializedData.readInt64(z);
-        this.access_hash = inputSerializedData.readInt64(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(506920429);
-        outputSerializedData.writeInt64(this.id);
-        outputSerializedData.writeInt64(this.access_hash);
+public abstract class u8c extends TLObject {
+    public static u8c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        z8c z8cVar;
+        switch (i) {
+            case -1715350371:
+                z8cVar = new z8c();
+                break;
+            case -1222740358:
+                z8cVar = new TLObject();
+                break;
+            case -952869270:
+                z8cVar = new TLObject();
+                break;
+            case -146520221:
+                ?? tLObject = new TLObject();
+                tLObject.value = new ArrayList<>();
+                z8cVar = tLObject;
+                break;
+            case 736157604:
+                z8cVar = new TLObject();
+                break;
+            case 1064139624:
+                z8cVar = new TLObject();
+                break;
+            default:
+                z8cVar = null;
+                break;
+        }
+        return (u8c) TLObject.TLdeserialize("JSONValue", z8cVar, inputSerializedData, i, z);
     }
 }

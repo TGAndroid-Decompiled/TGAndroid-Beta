@@ -1,12 +1,17 @@
 package defpackage;
+public final class egh implements lw7 {
+    public static final egh a = new Object();
 
-import j$.util.concurrent.ConcurrentHashMap;
-public final class egh {
-    public static final egh c = new egh();
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final j75 a = new j75((byte) 2);
+    static {
+        emg.o(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, new tkg(1)), 2)), 3)));
+    }
 
-    public final defpackage.wgh a(java.lang.Class r39) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.egh.a(java.lang.Class):wgh");
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

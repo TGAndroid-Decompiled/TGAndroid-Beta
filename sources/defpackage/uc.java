@@ -1,142 +1,375 @@
 package defpackage;
 
+import android.animation.TimeInterpolator;
+import android.animation.ValueAnimator;
 import android.content.Context;
+import android.graphics.BlendMode;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PathMeasure;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.os.Build;
 import android.text.TextUtils;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.e;
-public final class uc extends LinearLayout implements ax7 {
-    public static final int h = 0;
-    public final int a;
-    public final e b;
-    public final ule c;
-    public final tc d;
-    public int e;
-    public boolean f;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.view.animation.OvershootInterpolator;
+import java.util.Random;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+public final class uc extends View {
+    public static final int[] r0 = {-9648385, -13660938, -8758017};
+    public static final int[] s0 = {-6650113, -11127568, -9815041};
+    public static final t43 t0 = new t43(0.23d, 1.0d, 0.32d, 1.0d);
+    public static final t43 u0 = new t43(0.4d, 0.0d, 0.2d, 1.0d);
+    public static final t43 v0 = new t43(0.42d, 0.0d, 0.58d, 1.0d);
+    public boolean H;
+    public boolean I;
+    public float J;
+    public float K;
+    public int L;
+    public final int M;
+    public final float[] N;
+    public final float[] O;
+    public final float[] P;
+    public final float[] Q;
+    public final float[] R;
+    public final long S;
+    public long T;
+    public float U;
+    public float V;
+    public float W;
+    public final wue a;
+    public float a0;
+    public final byte b;
+    public float b0;
+    public final int c;
+    public float c0;
+    public qc d;
+    public final Paint d0;
+    public float e;
+    public final Paint e0;
+    public float f;
+    public final Paint f0;
+    public final RectF g0;
+    public float h;
+    private final Path h0;
+    private final Path i0;
+    public final PathMeasure j0;
+    public final float[] k0;
+    public tc l0;
+    public LinearGradient m0;
+    public float n;
+    public int n0;
+    public int o0;
+    public int p0;
+    public int q0;
+    public boolean r;
+    public ValueAnimator s;
+    public ValueAnimator w;
+    public ValueAnimator x;
+    public ValueAnimator y;
 
-    public uc(Context context, int i, e eVar, ule uleVar) {
+    public uc(Context context, wue wueVar) {
         super(context);
-        this.e = Integer.MAX_VALUE;
-        this.a = i;
-        this.b = eVar;
-        this.c = uleVar;
-        setOrientation(0);
-        setGravity(16);
-        tc tcVar = new tc(this, context);
-        this.d = tcVar;
-        tcVar.setOnClickListener(new j1(this, (byte) 7));
-        u0i.b(tcVar, 0.05f, 1.2f);
-        addView(tcVar, euh.r(-2, 26, 16));
-        a();
-    }
-
-    public final void a() {
-        String str;
-        String M0;
-        nc c = nc.c(this.a);
-        y7d y7dVar = c.d;
-        int i = yle.Fe;
-        ule uleVar = this.c;
-        int u0 = yle.u0(i, uleVar);
-        if (y7dVar == null) {
-            str = null;
-        } else if (!TextUtils.isEmpty(y7dVar.model_name)) {
-            str = y7dVar.model_name;
+        this.c = pm.M(14.0f);
+        this.N = new float[64];
+        this.O = new float[64];
+        this.P = new float[64];
+        this.Q = new float[64];
+        this.R = new float[64];
+        this.S = System.nanoTime();
+        this.a0 = -1.0f;
+        this.d0 = new Paint(1);
+        this.e0 = new Paint(1);
+        Paint paint = new Paint(1);
+        this.f0 = paint;
+        this.g0 = new RectF();
+        this.h0 = new Path();
+        this.i0 = new Path();
+        this.j0 = new PathMeasure();
+        this.k0 = new float[2];
+        this.b = (byte) 4;
+        this.a = wueVar;
+        this.M = ViewConfiguration.get(context).getScaledTouchSlop();
+        paint.setDither(true);
+        if (Build.VERSION.SDK_INT >= 29) {
+            paint.setBlendMode(BlendMode.PLUS);
         } else {
-            str = y7dVar.model;
+            paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.ADD));
         }
-        tc tcVar = this.d;
-        TextView textView = tcVar.a;
-        TextView textView2 = tcVar.b;
-        if (TextUtils.isEmpty(str)) {
-            str = fj6.M0(2131754273, null);
+        Random random = new Random(27L);
+        for (int i = 0; i < 64; i++) {
+            this.N[i] = random.nextFloat();
+            this.O[i] = (random.nextFloat() * 2.0f) - 1.0f;
+            this.P[i] = random.nextFloat() + 0.5f;
+            this.Q[i] = qp8.f(random, 0.8f, 0.6f);
+            this.R[i] = random.nextFloat() * 3.1415927f * 2.0f;
+            random.nextFloat();
         }
-        textView.setText(str);
-        tcVar.a.setTextColor(u0);
-        String b = c.b();
-        b.getClass();
-        int i2 = 0;
-        char c2 = 65535;
-        switch (b.hashCode()) {
-            case -1289163222:
-                if (b.equals("expert")) {
-                    c2 = 0;
-                    break;
-                }
-                break;
-            case 3135580:
-                if (b.equals("fast")) {
-                    c2 = 1;
-                    break;
-                }
-                break;
-            case 111384492:
-                if (b.equals("ultra")) {
-                    c2 = 2;
-                    break;
-                }
-                break;
-        }
-        switch (c2) {
-            case 0:
-                M0 = fj6.M0(2131754279, null);
-                break;
-            case 1:
-                M0 = fj6.M0(2131754278, null);
-                break;
-            case 2:
-                M0 = fj6.M0(2131754275, null);
-                break;
-            default:
-                M0 = fj6.M0(2131754277, null);
-                break;
-        }
-        textView2.setText(M0);
-        textView2.setTextColor(yle.q1(0.5f, u0));
-        textView2.setVisibility((y7dVar == null || !y7dVar.effort_supported) ? 8 : 8);
-        if (!this.f || tcVar.getBackground() != null) {
-            this.f = true;
-            int M = nm.M(13.0f);
-            int q1 = yle.q1(0.06f, yle.u0(i, uleVar));
-            int q12 = yle.q1(0.12f, u0);
-            tcVar.setBackground(yle.h0(M, M, M, M, q1, q12, q12));
-        }
-        tcVar.requestLayout();
     }
 
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        bd bdVar;
-        if (i == ex7.g4) {
-            a();
-            e eVar = this.b;
-            if ((eVar instanceof yv1) && (bdVar = ((yv1) eVar).xc) != null) {
-                xc xcVar = bdVar.H;
-                if (bdVar.c.g(bdVar)) {
-                    xcVar.c();
-                    xcVar.d(true);
+    public static int b(int i, int i2, float f, int i3) {
+        float i4 = Utilities.i(f, 1.0f, 0.0f);
+        if (i4 < 0.5f) {
+            return g(i4 * 2.0f, i, i2);
+        }
+        return g((i4 - 0.5f) * 2.0f, i2, i3);
+    }
+
+    public static int g(float f, int i, int i2) {
+        return en2.f(Utilities.i(f, 1.0f, 0.0f), i, i2);
+    }
+
+    private void setPos(float f) {
+        boolean z;
+        float f2;
+        this.e = f;
+        if (f > this.b - 1.5f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z != this.r) {
+            this.r = z;
+            ValueAnimator valueAnimator = this.y;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            float f3 = this.n;
+            if (z) {
+                f2 = 1.0f;
+            } else {
+                f2 = 0.0f;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(f3, f2);
+            this.y = ofFloat;
+            ofFloat.addUpdateListener(new pc(this, (byte) 3));
+            this.y.setDuration(420L);
+            this.y.setInterpolator(u0);
+            this.y.start();
+        }
+        invalidate();
+    }
+
+    public final void a(int i) {
+        float f;
+        float f2;
+        ValueAnimator valueAnimator = this.s;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.e, i);
+        this.s = ofFloat;
+        ofFloat.addUpdateListener(new pc(this, (byte) 1));
+        this.s.setDuration(Math.max(180L, Math.abs(f2 - f) * 220.0f));
+        this.s.setInterpolator(t0);
+        this.s.start();
+    }
+
+    public final void c(boolean z) {
+        int i;
+        int i2;
+        try {
+            int i3 = Build.VERSION.SDK_INT;
+            if (z) {
+                if (i3 >= 30) {
+                    i2 = 16;
+                } else {
+                    i2 = 0;
                 }
+                performHapticFeedback(i2, 1);
+                return;
+            }
+            if (i3 >= 27) {
+                i = 9;
+            } else {
+                i = 3;
+            }
+            performHapticFeedback(i, 1);
+        } catch (Exception unused) {
+        }
+    }
+
+    public final void d(boolean z) {
+        float f;
+        long j;
+        TimeInterpolator overshootInterpolator;
+        ValueAnimator valueAnimator = this.w;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        float f2 = this.f;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        this.w = ofFloat;
+        ofFloat.addUpdateListener(new pc(this, (byte) 0));
+        ValueAnimator valueAnimator2 = this.w;
+        if (z) {
+            j = 220;
+        } else {
+            j = 300;
+        }
+        valueAnimator2.setDuration(j);
+        ValueAnimator valueAnimator3 = this.w;
+        if (z) {
+            overshootInterpolator = t0;
+        } else {
+            overshootInterpolator = new OvershootInterpolator(1.3f);
+        }
+        valueAnimator3.setInterpolator(overshootInterpolator);
+        this.w.start();
+    }
+
+    public final float e(float f) {
+        float M = pm.M(40.0f);
+        float M2 = pm.M(3.0f);
+        return (((((getWidth() - (this.c << 1)) - (M2 * 2.0f)) - M) * f) / (this.b - 1)) + (M / 2.0f) + M2;
+    }
+
+    public final void f(ValueAnimator valueAnimator) {
+        setPos(((Float) valueAnimator.getAnimatedValue()).floatValue());
+    }
+
+    public int getStop() {
+        return Math.round(this.e);
+    }
+
+    public final void h(int i) {
+        boolean z;
+        float f = this.e;
+        int i2 = this.b - 1;
+        if (i == i2 && f < i2 - 0.001f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        a(i);
+        if (!z && i != i2) {
+            c(false);
+        } else {
+            c(true);
+            this.V = 0.0f;
+            ValueAnimator valueAnimator = this.x;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.x = ofFloat;
+            ofFloat.addUpdateListener(new pc(this, (byte) 2));
+            this.x.addListener(new g0(this, (byte) 7));
+            this.x.setDuration(460L);
+            this.x.start();
+        }
+        qc qcVar = this.d;
+        if (qcVar != null) {
+            zc zcVar = (zc) ((l0) qcVar).b;
+            zcVar.b(i, true);
+            dd ddVar = zcVar.w;
+            String str = oc.i[i];
+            oc ocVar = ddVar.y;
+            if (!TextUtils.equals(ocVar.b(), str)) {
+                agd agdVar = (agd) ocVar.h;
+                if (agdVar != null) {
+                    agdVar.effort = str;
+                    ocVar.i();
+                }
+                ?? tLMethod = new TLMethod();
+                tLMethod.effort = str;
+                ConnectionsManager.getInstance(ocVar.a).sendRequestTyped(tLMethod, new mc((byte) 0), new nc(ocVar, (byte) 5));
             }
         }
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ex7.f(this.a).a(this, ex7.g4);
-        a();
+    public final void onDraw(android.graphics.Canvas r75) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uc.onDraw(android.graphics.Canvas):void");
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ex7.f(this.a).n(this, ex7.g4);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pm.M(28.0f) + (this.c << 1), 1073741824));
     }
 
-    public void setChipMaxWidth(int i) {
-        if (this.e != i) {
-            this.e = i;
-            this.d.requestLayout();
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        int i = this.c;
+        boolean z = false;
+        if (actionMasked != 0) {
+            byte b = this.b;
+            if (actionMasked != 1) {
+                if (actionMasked != 2) {
+                    if (actionMasked != 3) {
+                        return super.onTouchEvent(motionEvent);
+                    }
+                } else {
+                    float x = (motionEvent.getX() - i) - this.J;
+                    if (!this.I && Math.abs(x) > this.M) {
+                        this.I = true;
+                        this.H = true;
+                    }
+                    if (this.I) {
+                        float f = b - 1;
+                        float i2 = Utilities.i(((x / Math.max(1.0f, e(f) - e(0.0f))) * f) + this.K, f, 0.0f);
+                        setPos(i2);
+                        int round = Math.round(i2);
+                        if (round != this.L && Math.abs(i2 - round) < 0.12f) {
+                            this.L = round;
+                            c(false);
+                            return true;
+                        }
+                    }
+                }
+            }
+            d(false);
+            boolean z2 = this.I;
+            this.H = false;
+            this.I = false;
+            if (z2) {
+                h(Math.round(this.e));
+                return true;
+            } else if (motionEvent.getActionMasked() == 1) {
+                float f2 = this.J;
+                float M = pm.M(40.0f);
+                float M2 = pm.M(3.0f);
+                float max = ((f2 - M2) - (M / 2.0f)) / Math.max(1.0f, ((getWidth() - (i << 1)) - (M2 * 2.0f)) - M);
+                float f3 = b - 1;
+                h(Math.round(Utilities.i(max * f3, f3, 0.0f)));
+                return true;
+            }
+        } else {
+            d(true);
+            ValueAnimator valueAnimator = this.s;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            float x2 = motionEvent.getX() - i;
+            this.J = x2;
+            float f4 = this.e;
+            this.K = f4;
+            if (Math.abs(x2 - e(f4)) < pm.M(40.0f)) {
+                z = true;
+            }
+            this.I = z;
+            this.H = z;
+            this.L = Math.round(this.K);
+            if (getParent() != null) {
+                getParent().requestDisallowInterceptTouchEvent(true);
+            }
         }
+        return true;
+    }
+
+    public void setListener(qc qcVar) {
+        this.d = qcVar;
     }
 }

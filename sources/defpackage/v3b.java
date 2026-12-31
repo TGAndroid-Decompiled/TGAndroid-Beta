@@ -1,65 +1,60 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
-public final class v3b extends View {
-    public final j4b a;
-    public final ImageReceiver b;
-    public final Drawable c;
+import android.widget.FrameLayout;
+public final class v3b extends mrf {
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final FrameLayout d;
+    public final t4b e;
 
-    public v3b(Context context, TL_stars.StarGift starGift, TLObject tLObject) {
-        super(context);
-        j4b j4bVar = new j4b(this, starGift, 60, 0.27f);
-        this.a = j4bVar;
-        j4bVar.O = (byte) 3;
-        sd0 sd0Var = new sd0((ule) null);
-        sd0Var.n(tLObject);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.b = imageReceiver;
-        imageReceiver.o0(nm.M(30.0f));
-        imageReceiver.S(tLObject, sd0Var, null);
-        Drawable mutate = context.getDrawable(2131231007).mutate();
-        this.c = mutate;
-        ane.x(this, mutate, yle.t6, null, PorterDuff.Mode.MULTIPLY);
-        mutate.setBounds(nm.M(-12.0f), nm.M(-12.0f), nm.M(12.0f), nm.M(12.0f));
+    public v3b(t4b t4bVar, boolean z, boolean z2, boolean z3, FrameLayout frameLayout) {
+        this.e = t4bVar;
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = frameLayout;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.b.H();
+    public final View d(int i) {
+        t4b t4bVar = this.e;
+        if (t4bVar.r0) {
+            return t4bVar.m0;
+        }
+        if (this.a) {
+            if (i != 0) {
+                i--;
+            }
+            return this.d;
+        }
+        if (this.b) {
+            if (i == 0) {
+                return t4bVar.m0;
+            }
+            i--;
+        }
+        if (this.c && i == 0) {
+            return t4bVar.n0;
+        }
+        return this.d;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.b.J();
+    public final int e() {
+        if (this.e.r0) {
+            return 1;
+        }
+        return (this.a ? 1 : 0) + (this.b ? 1 : 0) + (this.c ? 1 : 0);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int width = (getWidth() / 2) - (nm.M(156.0f) / 2);
-        int height = (getHeight() / 2) - nm.M(30.0f);
-        j4b j4bVar = this.a;
-        j4bVar.setBounds(width, height, nm.M(60.0f) + width, nm.M(60.0f) + height);
-        j4bVar.draw(canvas);
-        canvas.save();
-        canvas.translate(getWidth() / 2.0f, getHeight() / 2.0f);
-        this.c.draw(canvas);
-        canvas.restore();
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.g0(nm.M(96.0f) + width, height, nm.M(60.0f), nm.M(60.0f));
-        imageReceiver.g(canvas);
+    public final int h(int i) {
+        return i;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(100.0f), 1073741824));
+    public final void b(View view, int i, int i2) {
     }
 }

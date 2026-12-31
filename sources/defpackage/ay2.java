@@ -1,34 +1,31 @@
 package defpackage;
-public final class ay2 implements Runnable {
-    public final byte a;
-    public final oy2 b;
+public final class ay2 {
+    public static final ay2 a;
+    public static final ay2 b;
+    public static final ay2 c;
+    public static final ay2 d;
+    public static final ay2 e;
+    public static final ay2[] f;
 
-    public ay2(oy2 oy2Var, byte b) {
-        this.a = b;
-        this.b = oy2Var;
+    static {
+        ?? r0 = new Enum("CPU_ACQUIRED", 0);
+        a = r0;
+        ?? r1 = new Enum("BLOCKING", 1);
+        b = r1;
+        ?? r3 = new Enum("PARKING", 2);
+        c = r3;
+        ?? r5 = new Enum("DORMANT", 3);
+        d = r5;
+        ?? r7 = new Enum("TERMINATED", 4);
+        e = r7;
+        f = new ay2[]{r0, r1, r3, r5, r7};
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        oy2 oy2Var = this.b;
-        switch (b) {
-            case 0:
-                oy2Var.c0 = null;
-                return;
-            case 1:
-                oy2Var.A.e0(null);
-                d88 d88Var = oy2Var.C;
-                if (d88Var != null) {
-                    d88Var.a();
-                    oy2Var.z.removeView(oy2Var.C);
-                    oy2Var.C = null;
-                    return;
-                }
-                return;
-            default:
-                oy2Var.Q.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(420L).setInterpolator(i63.h).start();
-                return;
-        }
+    public static ay2 valueOf(String str) {
+        return (ay2) Enum.valueOf(ay2.class, str);
+    }
+
+    public static ay2[] values() {
+        return (ay2[]) f.clone();
     }
 }

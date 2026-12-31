@@ -1,57 +1,42 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class ze9 extends ye9 {
-    public final bf9 g0;
+import android.os.Looper;
+public final class ze9 implements Runnable {
+    public final byte a;
+    public final af9 b;
 
-    public ze9(bf9 bf9Var, ye9 ye9Var, TLRPC.ReactionCount reactionCount, boolean z) {
-        super(ye9Var, bf9Var.l, bf9Var.w, reactionCount, z, bf9Var.y);
-        this.g0 = bf9Var;
+    public ze9(af9 af9Var, byte b) {
+        this.a = b;
+        this.b = af9Var;
     }
 
     @Override
-    public final float j() {
-        return this.g0.a;
-    }
-
-    @Override
-    public final ImageReceiver k() {
-        return (ImageReceiver) this.g0.E.get(this.r);
-    }
-
-    @Override
-    public final xia l() {
-        return this.g0.K;
-    }
-
-    @Override
-    public final boolean m() {
-        return this.g0.x.c4();
-    }
-
-    @Override
-    public final boolean n() {
-        bf9 bf9Var = this.g0;
-        int j1 = bf9Var.x.j1();
-        long h1 = bf9Var.x.h1();
-        we9 we9Var = we9.B;
-        if (we9Var != null) {
-            int i = we9Var.a;
-            if (i == 2 || i == 0) {
-                long j = we9Var.o;
-                if (((j != 0 && h1 == j) || j1 == we9Var.n) && we9Var.p.equals(this.r)) {
-                    return true;
+    public final void run() {
+        byte b = this.a;
+        af9 af9Var = this.b;
+        switch (b) {
+            case 0:
+                js6 js6Var = af9Var.x;
+                ze9 ze9Var = af9Var.s;
+                if (ze9Var != null) {
+                    af9Var.cancelRunnable(ze9Var);
+                    af9Var.s = null;
                 }
-                return false;
-            }
-            return false;
+                af9Var.cancelRunnable(js6Var);
+                af9Var.postRunnable(js6Var);
+                return;
+            case 1:
+                af9Var.finish();
+                Looper myLooper = Looper.myLooper();
+                if (myLooper != null) {
+                    myLooper.quit();
+                    return;
+                }
+                return;
+            default:
+                af9Var.s = null;
+                af9Var.x.run();
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final void o() {
-        this.g0.E.remove(this.r);
     }
 }

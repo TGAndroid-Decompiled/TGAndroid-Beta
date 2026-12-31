@@ -1,29 +1,48 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class z54 extends FrameLayout {
-    public int a;
+import java.util.UUID;
+public final class z54 implements jt3 {
+    public final it3 a;
 
-    public z54(Context context) {
-        this(context, 8);
+    public z54(it3 it3Var) {
+        this.a = it3Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
+    public final UUID a() {
+        return w61.b;
     }
 
-    public void setHeight(int i) {
-        if (this.a != i) {
-            this.a = i;
-            requestLayout();
-        }
+    @Override
+    public final boolean b() {
+        return false;
     }
 
-    public z54(Context context, int i) {
-        super(context);
-        this.a = i;
+    @Override
+    public final int e() {
+        return 1;
+    }
+
+    @Override
+    public final boolean f(String str) {
+        return false;
+    }
+
+    @Override
+    public final it3 g() {
+        return this.a;
+    }
+
+    @Override
+    public final au4 h() {
+        return null;
+    }
+
+    @Override
+    public final void c(mt3 mt3Var) {
+    }
+
+    @Override
+    public final void d(mt3 mt3Var) {
     }
 }

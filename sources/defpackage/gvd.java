@@ -1,26 +1,26 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
-public final class gvd extends TLMethod {
-    public m5c chatlist;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new r67((byte) 26));
-    }
+public final class gvd extends TLObject {
+    public ArrayList<u1d> sessions;
 
     @Override
     public final String getName() {
-        return "chatlists.getLeaveChatlistSuggestions";
+        return "wallet.tonConnectSessions";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.sessions = Vector.deserialize(inputSerializedData, new ctd((byte) 11), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-37955820);
-        this.chatlist.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(236939414);
+        Vector.serialize(outputSerializedData, this.sessions);
     }
 }

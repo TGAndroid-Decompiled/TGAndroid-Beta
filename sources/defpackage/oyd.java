@@ -2,27 +2,30 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class oyd extends TLMethod {
-    public String match_code;
-    public String url;
+    public yqc settings;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+        TLObject tLObject;
+        if (1910827608 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (yqc) TLObject.TLdeserialize("reactionsNotifySettings", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.checkUrlAuthMatchCode";
+        return "account.setReactionsNotifySettings";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-911967477);
-        outputSerializedData.writeString(this.url);
-        outputSerializedData.writeString(this.match_code);
+        outputSerializedData.writeInt32(829220168);
+        this.settings.serializeToStream(outputSerializedData);
     }
 }

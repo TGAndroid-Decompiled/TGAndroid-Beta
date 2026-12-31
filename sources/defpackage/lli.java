@@ -1,48 +1,34 @@
 package defpackage;
+public final class lli extends asi {
+    private static final lli zzb;
+    private int zzd;
+    private String zze = "";
+    private String zzf = "";
 
-import android.graphics.Bitmap;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class lli extends c4 {
-    public static final Parcelable.Creator<lli> CREATOR = new w5i((byte) 28);
-    public final float[] a;
-    public final Bitmap b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int h;
-
-    public lli(float[] fArr, Bitmap bitmap, int i, int i2, int i3, int i4, int i5) {
-        this.a = fArr;
-        this.b = bitmap;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
-        this.h = i5;
+    static {
+        lli lliVar = new lli();
+        zzb = lliVar;
+        asi.e(lli.class, lliVar);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        float[] fArr = this.a;
-        if (fArr != null) {
-            int r2 = n0i.r(parcel, 1);
-            parcel.writeFloatArray(fArr);
-            n0i.s(parcel, r2);
+    public final Object h(int i, asi asiVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new zri(zzb);
+                }
+                return new lli();
+            }
+            return new xti(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
-        n0i.k(parcel, 2, this.b, i);
-        n0i.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        n0i.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        n0i.q(parcel, 5, 4);
-        parcel.writeInt(this.e);
-        n0i.q(parcel, 6, 4);
-        parcel.writeInt(this.f);
-        n0i.q(parcel, 7, 4);
-        parcel.writeInt(this.h);
-        n0i.s(parcel, r);
+        return (byte) 1;
     }
 }

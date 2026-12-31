@@ -1,44 +1,25 @@
 package defpackage;
+public final class k3g implements Runnable {
+    public final byte a;
+    public final m3g b;
 
-import android.view.WindowInsetsAnimation;
-import android.widget.FrameLayout;
-public final class k3g extends l3g {
-    public final WindowInsetsAnimation e;
-
-    public k3g(WindowInsetsAnimation windowInsetsAnimation) {
-        super(0, null, 0L);
-        this.e = windowInsetsAnimation;
-    }
-
-    public static ex5 e(WindowInsetsAnimation.Bounds bounds) {
-        return ex5.c(bounds.getUpperBound());
-    }
-
-    public static ex5 f(WindowInsetsAnimation.Bounds bounds) {
-        return ex5.c(bounds.getLowerBound());
-    }
-
-    public static void g(FrameLayout frameLayout, y2g y2gVar) {
-        frameLayout.setWindowInsetsAnimationCallback(new j3g(y2gVar));
+    public k3g(m3g m3gVar, byte b) {
+        this.a = b;
+        this.b = m3gVar;
     }
 
     @Override
-    public final long a() {
-        return this.e.getDurationMillis();
-    }
-
-    @Override
-    public final float b() {
-        return this.e.getInterpolatedFraction();
-    }
-
-    @Override
-    public final int c() {
-        return this.e.getTypeMask();
-    }
-
-    @Override
-    public final void d(float f) {
-        this.e.setFraction(f);
+    public final void run() {
+        byte b = this.a;
+        m3g m3gVar = this.b;
+        switch (b) {
+            case 0:
+                m3gVar.h0 = null;
+                return;
+            default:
+                m3gVar.getClass();
+                j41.b0(m3gVar).N(rf6.M0(2131745390, null), rf6.M0(2131751028, null)).j();
+                return;
+        }
     }
 }

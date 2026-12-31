@@ -1,73 +1,80 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-public abstract class kq0 extends View {
-    public final xia a;
-    public final lq0 b;
-    public final hwe c;
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_keyboard;
+public final class kq0 {
+    public final Runnable a;
+    public boolean b;
+    public float c;
     public int d;
     public float e;
+    public int f;
+    public int g;
+    public ore h;
+    public TL_keyboard.KeyboardInlineButton i;
+    public wr0 j;
+    public ur0 k;
+    public boolean l;
+    public boolean m;
+    private final Path n = new Path();
+    public final Paint o = new Paint(1);
+    public final RectF p = new RectF();
+    public final float[] q = new float[8];
+    public ge6 r;
+    public rq9 s;
+    public Drawable t;
+    public en u;
+    public boolean v;
+    public float w;
+    public ValueAnimator x;
 
-    public kq0(int i, ule uleVar, Context context) {
-        super(context);
-        xia xiaVar = new xia(uleVar);
-        this.a = xiaVar;
-        this.b = new lq0(context, i, uleVar, xiaVar);
-        hwe hweVar = new hwe(i, this, uleVar, xiaVar, true);
-        this.c = hweVar;
-        hweVar.f = new mie("", 14.0f, nm.o());
+    public kq0(Runnable runnable) {
+        this.a = runnable;
     }
 
-    public final void a(float f, int i) {
-        this.d = i;
-        this.e = f;
+    public final boolean a(android.graphics.Canvas r18, android.graphics.RectF r19, boolean r20, boolean r21, boolean r22, defpackage.wue r23, defpackage.qca r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kq0.a(android.graphics.Canvas, android.graphics.RectF, boolean, boolean, boolean, wue, qca):boolean");
     }
 
-    public int getSideMenuWidth() {
-        return 0;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int sideMenuWidth = getSideMenuWidth();
-        int measuredWidth = getMeasuredWidth();
-        lq0 lq0Var = this.b;
-        int i = ((measuredWidth - lq0Var.i) + sideMenuWidth) / 2;
-        int M = nm.M(34.0f);
-        float f = sideMenuWidth;
-        this.a.c(getMeasuredWidth(), this.d, f / 2.0f, this.e);
-        this.c.c(canvas, getWidth(), f, 0.0f, 1.0f, 1.0f, false);
-        lq0Var.setBounds(i, M, lq0Var.i + i, lq0Var.j + M);
-        lq0Var.draw(canvas);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(40.0f) + this.b.j, 1073741824));
-    }
-
-    public void setDialogId(long j) {
-        lq0 lq0Var = this.b;
-        mie mieVar = lq0Var.e;
-        k2d b2 = mk7.w1(lq0Var.b).b2(Long.valueOf(j));
-        mie mieVar2 = lq0Var.f;
-        mieVar2.l(1);
-        mieVar2.o(9999.0f);
-        mieVar2.p(fj6.a0(null, null, 2131753025, faf.r(b2)));
-        float b = (mieVar2.b() / 2.0f) * 1.2f;
-        mieVar2.l(4);
-        float f = (int) (nm.q.x * 0.95f);
-        mieVar2.o(Math.min(f, b));
-        if (mieVar2.b.getLineCount() > 2) {
-            mieVar2.o(Math.min(f, b * 1.2f));
+    public final float b() {
+        if (this.v) {
+            float f = this.w;
+            if (f != 1.0f) {
+                float min = (Math.min(40.0f, 1000.0f / pm.r) / 100.0f) + f;
+                this.w = min;
+                this.w = Utilities.i(min, 1.0f, 0.0f);
+                this.a.run();
+            }
         }
-        float min = Math.min(Math.max(Math.max(0.0f, mieVar2.b()), mieVar.b()) + nm.M(32.0f), f);
-        float h = mieVar.h();
-        float h2 = mieVar2.h();
-        lq0Var.i = (int) min;
-        lq0Var.j = (int) (h2 + h + nm.M(17.0f) + 0.0f + nm.M(70.0f) + nm.M(14.0f) + nm.M(4.0f) + nm.M(2.0f) + nm.M(20.0f) + nm.M(5.0f));
+        return of4.A(1.0f, this.w, 0.04f, 0.96f);
+    }
+
+    public final void c(boolean z) {
+        ValueAnimator valueAnimator;
+        if (this.v != z) {
+            this.v = z;
+            this.a.run();
+            if (z && (valueAnimator = this.x) != null) {
+                valueAnimator.removeAllListeners();
+                this.x.cancel();
+            }
+            if (!z) {
+                float f = this.w;
+                if (f != 0.0f) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                    this.x = ofFloat;
+                    ofFloat.addUpdateListener(new f0(this, (byte) 18));
+                    this.x.addListener(new g0(this, (byte) 25));
+                    c50.p(2.0f, this.x);
+                    this.x.setDuration(350L);
+                    this.x.start();
+                }
+            }
+        }
     }
 }

@@ -10,6 +10,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.WalletEngine2;
 public final class b {
@@ -17,7 +18,7 @@ public final class b {
     public boolean j;
     public boolean l;
     public final c n;
-    public final q0f a = new q0f();
+    public final a9f a = new a9f();
     public final ArrayList b = new ArrayList();
     public final ArrayList c = new ArrayList();
     public final HashSet d = new HashSet();
@@ -45,7 +46,7 @@ public final class b {
         String optString = jSONObject.optString("lt", "");
         String optString2 = jSONObject.optString("hash", "");
         if (!TextUtils.isEmpty(optString) && !TextUtils.isEmpty(optString2)) {
-            return sh4.r(optString, ":", optString2);
+            return of4.s(optString, ":", optString2);
         }
         return null;
     }
@@ -189,7 +190,7 @@ public final class b {
                                     jSONObject3 = (JSONObject) arrayList.get(0);
                                 }
                                 long parseLong = Long.parseLong(jSONObject3.getString("value"));
-                                if (!z2 || parseLong >= mk7.w1(cVar.a).r4.F0.f()) {
+                                if (!z2 || parseLong >= gg7.w1(cVar.a).r4.F0.f()) {
                                     TL_wallet.walletTransaction wallettransaction = new TL_wallet.walletTransaction();
                                     String k = k(jSONObject);
                                     wallettransaction.id = k;
@@ -258,23 +259,23 @@ public final class b {
                                             }
                                         }
                                         jSONObject4 = null;
-                                        TL_wallet.walletTransactionPeerAddress wallettransactionpeeraddress = new TL_wallet.walletTransactionPeerAddress();
+                                        ?? tLObject = new TLObject();
                                         if (jSONObject4 == null) {
                                             optString2 = c.l0(string, false);
                                         } else {
                                             optString2 = jSONObject4.optString("user_friendly", string);
                                         }
-                                        wallettransactionpeeraddress.address = optString2;
+                                        tLObject.address = optString2;
                                         if (jSONObject4 != null && !jSONObject4.isNull("domain")) {
                                             str = jSONObject4.optString("domain", null);
                                         } else {
                                             str = null;
                                         }
-                                        wallettransactionpeeraddress.domain = str;
-                                        if (!c.b(wallettransactionpeeraddress.address, string)) {
+                                        tLObject.domain = str;
+                                        if (!c.b(tLObject.address, string)) {
                                             return null;
                                         }
-                                        wallettransaction.peer = wallettransactionpeeraddress;
+                                        wallettransaction.peer = tLObject;
                                         return wallettransaction;
                                     }
                                     return null;
@@ -319,7 +320,7 @@ public final class b {
         tLMethod.limit = 10;
         tLMethod.offset = "";
         this.j = true;
-        this.k = ConnectionsManager.getInstance(this.n.a).sendRequestTyped(tLMethod, new lc((byte) 0), new qa5(this, tLMethod, (byte) 1));
+        this.k = ConnectionsManager.getInstance(this.n.a).sendRequestTyped(tLMethod, new mc((byte) 0), new w75(this, tLMethod, (byte) 1));
     }
 
     public final void i() {
@@ -332,21 +333,21 @@ public final class b {
         tLMethod.limit = 10;
         tLMethod.offset = this.h;
         this.l = true;
-        this.m = ConnectionsManager.getInstance(this.n.a).sendRequestTyped(tLMethod, new lc((byte) 0), new qa5(this, tLMethod, (byte) 0));
+        this.m = ConnectionsManager.getInstance(this.n.a).sendRequestTyped(tLMethod, new mc((byte) 0), new w75(this, tLMethod, (byte) 0));
     }
 
     public final void j() {
         c cVar = this.n;
-        ex7.f(cVar.a).k(ex7.j4, this, cVar);
+        ws7.f(cVar.a).k(ws7.j4, this, cVar);
     }
 
     public final void l() {
         int i;
-        TL_wallet.WalletTransactionPeer walletTransactionPeer;
+        dcd dcdVar;
         String str;
-        q0f q0fVar = this.a;
-        HashMap hashMap = q0fVar.b;
-        HashSet hashSet = q0fVar.a;
+        a9f a9fVar = this.a;
+        HashMap hashMap = a9fVar.b;
+        HashSet hashSet = a9fVar.a;
         c cVar = this.n;
         ArrayList arrayList = cVar.p;
         cVar.z0(arrayList);
@@ -374,9 +375,9 @@ public final class b {
                             wallettransaction2.normalMessageBodyHash = wallettransaction.normalMessageBodyHash;
                         }
                         arrayList.remove(size);
-                        ta5 ta5Var = (ta5) cVar.u.remove(wallettransaction);
-                        if (ta5Var != null) {
-                            ta5Var.c();
+                        z75 z75Var = (z75) cVar.u.remove(wallettransaction);
+                        if (z75Var != null) {
+                            z75Var.c();
                         }
                     }
                 }
@@ -396,7 +397,7 @@ public final class b {
         arrayList3.clear();
         arrayList3.addAll(arrayList);
         arrayList3.addAll(arrayList2);
-        List.EL.sort(arrayList3, new b23((byte) 26));
+        List.EL.sort(arrayList3, new m03((byte) 26));
         hashSet.clear();
         hashMap.clear();
         int size3 = arrayList3.size();
@@ -404,11 +405,11 @@ public final class b {
             Object obj2 = arrayList3.get(i);
             i++;
             TL_wallet.walletTransaction wallettransaction3 = (TL_wallet.walletTransaction) obj2;
-            if (wallettransaction3 != null && (walletTransactionPeer = wallettransaction3.peer) != null && (str = walletTransactionPeer.address) != null && !str.isEmpty()) {
+            if (wallettransaction3 != null && (dcdVar = wallettransaction3.peer) != null && (str = dcdVar.address) != null && !str.isEmpty()) {
                 hashSet.add(str);
             }
         }
         hashMap.clear();
-        q0fVar.b(4, new ArrayList(hashSet));
+        a9fVar.b(4, new ArrayList(hashSet));
     }
 }

@@ -1,11 +1,42 @@
 package defpackage;
 
-import android.content.Context;
-public final class bmb extends ip5 {
-    public final lmb V0;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public class bmb extends amb {
+    public int flags;
 
-    public bmb(lmb lmbVar, int i, Context context, lmb lmbVar2, y73 y73Var) {
-        super(i, context, lmbVar2, y73Var);
-        this.V0 = lmbVar;
+    @Override
+    public final String getName() {
+        return "botInlineMessageMediaAuto";
+    }
+
+    @Override
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.invert_media = TLObject.hasFlag(readInt32, 8);
+        this.message = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.entities = Vector.deserialize(inputSerializedData, new u27((byte) 28), z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.reply_markup = TLRPC.ReplyMarkup.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1984755728);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeString(this.message);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            Vector.serialize(outputSerializedData, this.entities);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.reply_markup.serializeToStream(outputSerializedData);
+        }
     }
 }

@@ -1,3 +1,6 @@
 package defpackage;
-public final class eki extends i5g implements lp5 {
+public abstract class eki {
+    public static int a(int i) {
+        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
+    }
 }

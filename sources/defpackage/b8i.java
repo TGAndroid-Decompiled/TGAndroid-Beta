@@ -1,13 +1,20 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+import android.graphics.Rect;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 public abstract class b8i {
-    public static boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, aqg aqgVar, Object obj, Object obj2) {
-        while (!atomicReferenceFieldUpdater.compareAndSet(aqgVar, obj, obj2)) {
-            if (atomicReferenceFieldUpdater.get(aqgVar) != obj && atomicReferenceFieldUpdater.get(aqgVar) != obj) {
-                return false;
-            }
+    public static StaticLayout a;
+
+    public static hj9 a(int i, int i2, int i3, int i4) {
+        Rect rect = new Rect(i, i2, i3, i4);
+        StaticLayout staticLayout = a;
+        if (staticLayout == null) {
+            StaticLayout staticLayout2 = new StaticLayout(" ", new TextPaint(), 1, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            a = staticLayout2;
+            staticLayout = staticLayout2;
         }
-        return true;
+        return new hj9(staticLayout, rect);
     }
 }

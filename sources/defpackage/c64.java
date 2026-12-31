@@ -1,52 +1,26 @@
 package defpackage;
 
-import java.util.ListIterator;
-import java.util.NoSuchElementException;
-public final class c64 implements ListIterator {
-    public static final c64 a = new Object();
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayDeque;
+import java.util.HashMap;
+import java.util.concurrent.Executor;
+public final class c64 implements ihb, b39 {
+    public final HashMap a = new HashMap();
+    public ArrayDeque b = new ArrayDeque();
+    public final Executor c;
 
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public c64(Executor executor) {
+        this.c = executor;
     }
 
-    @Override
-    public final boolean hasNext() {
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        throw new NoSuchElementException();
-    }
-
-    @Override
-    public final int nextIndex() {
-        return 0;
-    }
-
-    @Override
-    public final Object previous() {
-        throw new NoSuchElementException();
-    }
-
-    @Override
-    public final int previousIndex() {
-        return -1;
-    }
-
-    @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public final void a(tk4 tk4Var) {
+        Executor executor = this.c;
+        synchronized (this) {
+            executor.getClass();
+            if (!this.a.containsKey(d73.class)) {
+                this.a.put(d73.class, new ConcurrentHashMap());
+            }
+            ((ConcurrentHashMap) this.a.get(d73.class)).put(tk4Var, executor);
+        }
     }
 }

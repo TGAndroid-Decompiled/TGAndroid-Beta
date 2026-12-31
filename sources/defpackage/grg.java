@@ -1,21 +1,12 @@
 package defpackage;
 
 import java.io.Serializable;
-public enum grg {
-    VOID(Void.class, null),
-    INT(Integer.class, 0),
-    LONG(Long.class, 0L),
-    FLOAT(Float.class, Float.valueOf(0.0f)),
-    DOUBLE(Double.class, Double.valueOf(0.0d)),
-    BOOLEAN(Boolean.class, Boolean.FALSE),
-    STRING(String.class, ""),
-    BYTE_STRING(cjg.class, cjg.c),
-    ENUM(Integer.class, null),
-    MESSAGE(Object.class, null);
-    
-    public final Class a;
+public abstract class grg implements Serializable {
+    public Object a() {
+        throw new IllegalStateException("Optional.get() cannot be called on an absent value");
+    }
 
-    grg(Class cls, Serializable serializable) {
-        this.a = cls;
+    public boolean b() {
+        return false;
     }
 }

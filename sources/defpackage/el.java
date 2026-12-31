@@ -1,50 +1,15 @@
 package defpackage;
 
-import android.os.Build;
-import java.util.ArrayList;
-public final class el {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final py8 d;
-    public final ArrayList e;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+public final class el extends MetricAffectingSpan {
+    public String a;
 
-    public el(String str, String str2, String str3, py8 py8Var, ArrayList arrayList) {
-        String str4 = Build.MANUFACTURER;
-        str2.getClass();
-        str3.getClass();
-        str4.getClass();
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = py8Var;
-        this.e = arrayList;
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof el) {
-                el elVar = (el) obj;
-                if (this.a.equals(elVar.a) && vy5.a(this.b, elVar.b) && vy5.a(this.c, elVar.c)) {
-                    String str = Build.MANUFACTURER;
-                    if (!vy5.a(str, str) || !this.d.equals(elVar.d) || !this.e.equals(elVar.e)) {
-                        return false;
-                    }
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int k = eu2.k(eu2.k(eu2.k(this.a.hashCode() * 31, 31, this.b), 31, this.c), 31, Build.MANUFACTURER);
-        return this.e.hashCode() + ((this.d.hashCode() + k) * 31);
-    }
-
-    public final String toString() {
-        return "AndroidApplicationInfo(packageName=" + this.a + ", versionName=" + this.b + ", appBuildVersion=" + this.c + ", deviceManufacturer=" + Build.MANUFACTURER + ", currentProcessDetails=" + this.d + ", appProcessDetails=" + this.e + ')';
+    @Override
+    public final void updateMeasureState(TextPaint textPaint) {
     }
 }

@@ -1,52 +1,64 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.TextView;
-public abstract class wke extends TextView {
-    public boolean a;
-    public final sn b;
-    public final yj2 c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class wke extends TLMethod {
+    public c2c call;
+    private int flags;
+    public Boolean join_muted;
+    public Boolean messages_enabled;
+    public boolean reset_invite_hash;
+    public Long send_paid_messages_stars;
 
-    public wke(Context context) {
-        super(context);
-        this.a = false;
-        this.b = new sn(320L, this, i63.h);
-        this.c = new yj2(-1);
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return g8d.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float e = this.b.e(this.a);
-        if (e < 1.0f) {
-            if (e <= 0.0f) {
-                canvas.save();
-                canvas2 = canvas;
-            } else {
-                canvas2 = canvas;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - e) * 255.0f), 31);
-            }
-            canvas2.translate(0.0f, nm.M(6.0f) * e);
-            super.onDraw(canvas2);
-            canvas2.restore();
+    public final String getName() {
+        return "phone.toggleGroupCallSettings";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        boolean z2;
+        outputSerializedData.writeInt32(-1757179150);
+        int flag = TLObject.setFlag(this.flags, 2, this.reset_invite_hash);
+        this.flags = flag;
+        boolean z3 = false;
+        if (this.join_muted != null) {
+            z = true;
         } else {
-            canvas2 = canvas;
+            z = false;
         }
-        if (e > 0.0f) {
-            int height = getHeight() / 2;
-            int width = (getWidth() / 2) - ((int) ((1.0f - e) * nm.M(6.0f)));
-            yj2 yj2Var = this.c;
-            yj2Var.setAlpha((int) (e * 255.0f));
-            yj2Var.setBounds(width - (yj2Var.getIntrinsicWidth() / 2), height - (yj2Var.getIntrinsicWidth() / 2), (yj2Var.getIntrinsicWidth() / 2) + width, (yj2Var.getIntrinsicHeight() / 2) + height);
-            yj2Var.draw(canvas2);
-            invalidate();
+        int flag2 = TLObject.setFlag(flag, 1, z);
+        this.flags = flag2;
+        if (this.messages_enabled != null) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-    }
-
-    @Override
-    public void setTextColor(int i) {
-        super.setTextColor(i);
-        this.c.b(i);
+        int flag3 = TLObject.setFlag(flag2, 4, z2);
+        this.flags = flag3;
+        if (this.send_paid_messages_stars != null) {
+            z3 = true;
+        }
+        int flag4 = TLObject.setFlag(flag3, 8, z3);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
+        this.call.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeBool(this.join_muted.booleanValue());
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeBool(this.messages_enabled.booleanValue());
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeInt64(this.send_paid_messages_stars.longValue());
+        }
     }
 }

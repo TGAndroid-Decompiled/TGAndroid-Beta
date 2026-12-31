@@ -1,5 +1,29 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-public abstract class p6d extends TLObject {
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class p6d extends a2d {
+    public long channel_id;
+    public int read_max_id;
+    public bnc saved_peer_id;
+
+    @Override
+    public final String getName() {
+        return "updateReadMonoForumInbox";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.channel_id = inputSerializedData.readInt64(z);
+        this.saved_peer_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.read_max_id = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2008081266);
+        outputSerializedData.writeInt64(this.channel_id);
+        this.saved_peer_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.read_max_id);
+    }
 }

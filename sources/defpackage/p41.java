@@ -1,24 +1,40 @@
 package defpackage;
-public final class p41 implements Runnable {
-    public final byte a;
-    public final v31 b;
 
-    public p41(v31 v31Var, byte b) {
-        this.a = b;
-        this.b = v31Var;
+import android.os.SharedMemory;
+import android.system.OsConstants;
+import java.nio.ByteBuffer;
+public final class p41 {
+    public final SharedMemory a;
+
+    public p41(SharedMemory sharedMemory) {
+        this.a = sharedMemory;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        v31 v31Var = this.b;
-        switch (b) {
-            case 0:
-                v31Var.performHapticFeedback(3, 2);
-                return;
-            default:
-                v31Var.performHapticFeedback(3, 2);
-                return;
+    public static p41 a(byte[] bArr) {
+        SharedMemory sharedMemory;
+        try {
+            sharedMemory = SharedMemory.create("BundleableByteArray", bArr.length);
+        } catch (Exception e) {
+            e = e;
+            sharedMemory = null;
         }
+        try {
+            ByteBuffer mapReadWrite = sharedMemory.mapReadWrite();
+            mapReadWrite.put(bArr);
+            SharedMemory.unmap(mapReadWrite);
+            sharedMemory.setProtect(OsConstants.PROT_READ);
+            return new p41(sharedMemory);
+        } catch (Exception e2) {
+            e = e2;
+            log.h("BundleableByteArray", "Failed to allocate shared memory for byte array, size=" + bArr.length, e);
+            if (sharedMemory != null) {
+                sharedMemory.close();
+            }
+            return null;
+        }
+    }
+
+    public static byte[] b(android.os.Bundle r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p41.b(android.os.Bundle):byte[]");
     }
 }

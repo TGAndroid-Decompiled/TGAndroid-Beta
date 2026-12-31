@@ -1,10 +1,26 @@
 package defpackage;
-public interface zb4 {
-    public static final jbi v = new jbi((byte) 20);
+public final class zb4 implements Runnable {
+    public final byte a;
+    public final ec4 b;
 
-    e0f Z0(int i, int i2);
+    public zb4(ec4 ec4Var, byte b) {
+        this.a = b;
+        this.b = ec4Var;
+    }
 
-    void h1(b9a b9aVar);
-
-    void z0();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ec4 ec4Var = this.b;
+        switch (b) {
+            case 0:
+                ec4Var.a0 = false;
+                ec4Var.W = true;
+                ec4Var.h();
+                return;
+            default:
+                ec4Var.post(new zb4(ec4Var, (byte) 0));
+                return;
+        }
+    }
 }

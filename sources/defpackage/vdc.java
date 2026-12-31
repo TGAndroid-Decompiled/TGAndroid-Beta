@@ -2,24 +2,27 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class vdc extends mdc {
-    public String slug;
+import org.telegram.tgnet.TLObject;
+public final class vdc extends gac {
+    public boolean payer_initiated;
 
     @Override
     public final String getName() {
-        return "mediaAreaStarGift";
+        return "messageActionSuggestedPostRefund";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.coordinates = ndc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.slug = inputSerializedData.readString(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.payer_initiated = TLObject.hasFlag(readInt32, 1);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1468491885);
-        this.coordinates.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.slug);
+        outputSerializedData.writeInt32(1777932024);
+        int flag = TLObject.setFlag(this.flags, 1, this.payer_initiated);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
     }
 }

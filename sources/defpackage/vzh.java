@@ -1,78 +1,86 @@
 package defpackage;
 
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.CancellationSignal;
-import android.util.Log;
-import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
-import java.util.concurrent.Executor;
+import java.lang.reflect.InvocationTargetException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.ServiceConfigurationError;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 public abstract class vzh {
-    public static void a(int i, int i2, Intent intent, Executor executor, d43 d43Var, CancellationSignal cancellationSignal) {
-        u05 u05Var;
-        String string;
-        Bundle bundle;
-        boolean z = n43.c;
-        if (i != z) {
-            Log.w("GetCredentialController", "Returned request code " + (z ? 1 : 0) + " which  does not match what was given " + i);
-            return;
-        }
-        int i3 = n43.d;
-        if (i2 != -1) {
-            r05 q05Var = new q05(ijh.a(i2), (byte) 2);
-            if (i2 == 0) {
-                q05Var = new o05("activity is cancelled by the user.");
+    public static final Logger a = Logger.getLogger(uwh.class.getName());
+    public static final String b = "com.google.protobuf.BlazeGeneratedExtensionRegistryLiteLoader";
+
+    public static ayh a() {
+        String str;
+        String str2;
+        ClassLoader classLoader = vzh.class.getClassLoader();
+        if (!ayh.class.equals(ayh.class)) {
+            if (!ayh.class.getPackage().equals(vzh.class.getPackage())) {
+                qf6.j(ayh.class.getName());
+                return null;
             }
-            CredentialProviderPlayServicesImpl.Companion.getClass();
-            if (!b53.a(cancellationSignal)) {
-                executor.execute(new x43(d43Var, q05Var, (byte) 2));
-            }
-        } else if (intent == null) {
-            CredentialProviderPlayServicesImpl.Companion.getClass();
-            if (!b53.a(cancellationSignal)) {
-                executor.execute(new g33(d43Var, (byte) 10));
-            }
+            str = ayh.class.getPackage().getName() + ".BlazeGenerated" + ayh.class.getSimpleName() + "Loader";
         } else {
-            int i4 = Build.VERSION.SDK_INT;
-            r05 r05Var = null;
-            if (i4 >= 34) {
-                u05Var = u4.g(intent);
-            } else {
-                Bundle bundleExtra = intent.getBundleExtra("android.service.credentials.extra.GET_CREDENTIAL_RESPONSE");
-                if (bundleExtra == null || (string = bundleExtra.getString("androidx.credentials.provider.extra.EXTRA_CREDENTIAL_TYPE")) == null || (bundle = bundleExtra.getBundle("androidx.credentials.provider.extra.EXTRA_CREDENTIAL_DATA")) == null) {
-                    u05Var = null;
-                } else {
-                    u05Var = new u05(hjh.a(string, bundle));
+            str = b;
+        }
+        try {
+            try {
+                try {
+                    os2.u(Class.forName(str, true, classLoader).getConstructor(null).newInstance(null));
+                    throw null;
+                } catch (IllegalAccessException e) {
+                    throw new IllegalStateException(e);
+                } catch (InstantiationException e2) {
+                    throw new IllegalStateException(e2);
                 }
+            } catch (NoSuchMethodException e3) {
+                throw new IllegalStateException(e3);
+            } catch (InvocationTargetException e4) {
+                throw new IllegalStateException(e4);
             }
-            if (u05Var != null) {
-                CredentialProviderPlayServicesImpl.Companion.getClass();
-                if (!b53.a(cancellationSignal)) {
-                    executor.execute(new n99(d43Var, u05Var, (byte) 29));
-                    return;
-                }
-                return;
-            }
-            if (i4 >= 34) {
-                r05Var = u4.f(intent);
-            } else {
-                int i5 = r05.a;
-                Bundle bundleExtra2 = intent.getBundleExtra("android.service.credentials.extra.GET_CREDENTIAL_EXCEPTION");
-                if (bundleExtra2 != null) {
-                    String string2 = bundleExtra2.getString("androidx.credentials.provider.extra.CREATE_CREDENTIAL_EXCEPTION_TYPE");
-                    if (string2 != null) {
-                        r05Var = chh.b(bundleExtra2.getCharSequence("androidx.credentials.provider.extra.CREATE_CREDENTIAL_EXCEPTION_MESSAGE"), string2);
-                    } else {
-                        ej6.j("Bundle was missing exception type.");
-                        return;
+        } catch (ClassNotFoundException unused) {
+            try {
+                ArrayList arrayList = new ArrayList();
+                for (Object obj : Arrays.asList(new vzh[0])) {
+                    try {
+                        if (obj == null) {
+                            throw null;
+                        }
+                        throw new ClassCastException();
+                        break;
+                    } catch (ServiceConfigurationError e5) {
+                        Level level = Level.SEVERE;
+                        String simpleName = ayh.class.getSimpleName();
+                        if (simpleName.length() != 0) {
+                            str2 = "Unable to load ".concat(simpleName);
+                        } else {
+                            str2 = new String("Unable to load ");
+                        }
+                        a.logp(level, "com.google.protobuf.GeneratedExtensionRegistryLoader", "load", str2, (Throwable) e5);
                     }
                 }
+                if (arrayList.size() == 1) {
+                    return (ayh) arrayList.get(0);
+                }
+                if (arrayList.size() == 0) {
+                    return null;
+                }
+                try {
+                    return (ayh) ayh.class.getMethod("combine", Collection.class).invoke(null, arrayList);
+                } catch (IllegalAccessException e6) {
+                    qba.p(e6);
+                    return null;
+                } catch (NoSuchMethodException e7) {
+                    qba.p(e7);
+                    return null;
+                } catch (InvocationTargetException e8) {
+                    qba.p(e8);
+                    return null;
+                }
+            } catch (Throwable th) {
+                throw new ServiceConfigurationError(th.getMessage(), th);
             }
-            CredentialProviderPlayServicesImpl.Companion.getClass();
-            if (b53.a(cancellationSignal)) {
-                return;
-            }
-            executor.execute(new x43(d43Var, r05Var, (byte) 1));
         }
     }
 }

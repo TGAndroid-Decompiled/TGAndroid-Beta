@@ -1,5 +1,5 @@
 package org.telegram.utils.twidget;
-public final class i implements m1g, b2g {
+public final class i implements e9g, s9g {
     public final byte a;
     public final int b;
     public final int c;
@@ -40,7 +40,7 @@ public final class i implements m1g, b2g {
     }
 
     @Override
-    public final void mo22run() {
+    public final void mo21run() {
         ((WidgetEngineBackend) this.e).lambda$canvasRun$8(this.b, this.c, this.d, (int[]) this.f);
     }
 }

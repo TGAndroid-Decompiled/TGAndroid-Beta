@@ -1,36 +1,55 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class kh0 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final nh0 b;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Map;
+public abstract class kh0 implements t73 {
+    private z73 dataSpec;
+    private final boolean isNetwork;
+    private int listenerCount;
+    private final ArrayList<l9f> listeners = new ArrayList<>(1);
 
-    public kh0(nh0 nh0Var, byte b) {
-        this.a = b;
-        this.b = nh0Var;
+    public kh0(boolean z) {
+        this.isNetwork = z;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        nh0 nh0Var = this.b;
-        switch (b) {
-            case 0:
-                nh0Var.n0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nh0Var.L = true;
-                nh0Var.invalidate();
-                return;
-            case 1:
-                nh0Var.o0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nh0Var.L = true;
-                nh0Var.invalidate();
-                return;
-            default:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nh0Var.z0 = floatValue;
-                nh0Var.x0.setAlpha(floatValue);
-                nh0Var.invalidate();
-                return;
+    public final void addTransferListener(l9f l9fVar) {
+        l9fVar.getClass();
+        if (!this.listeners.contains(l9fVar)) {
+            this.listeners.add(l9fVar);
+            this.listenerCount++;
+        }
+    }
+
+    public final void bytesTransferred(int r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kh0.bytesTransferred(int):void");
+    }
+
+    @Override
+    public Map getResponseHeaders() {
+        return Collections.EMPTY_MAP;
+    }
+
+    public final void transferEnded() {
+        z73 z73Var = this.dataSpec;
+        String str = pjf.a;
+        for (int i = 0; i < this.listenerCount; i++) {
+            ((fb3) this.listeners.get(i)).g(z73Var, this.isNetwork);
+        }
+        this.dataSpec = null;
+    }
+
+    public final void transferInitializing(z73 z73Var) {
+        for (int i = 0; i < this.listenerCount; i++) {
+            this.listeners.get(i).getClass();
+        }
+    }
+
+    public final void transferStarted(z73 z73Var) {
+        this.dataSpec = z73Var;
+        for (int i = 0; i < this.listenerCount; i++) {
+            ((fb3) this.listeners.get(i)).h(z73Var, this.isNetwork);
         }
     }
 }

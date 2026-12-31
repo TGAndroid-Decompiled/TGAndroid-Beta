@@ -1,37 +1,15 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class rcd extends TLObject {
-    public int pts;
-    public int pts_count;
-
-    public static rcd a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-2066640507 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (rcd) TLObject.TLdeserialize("messages.affectedMessages", tLObject, inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "messages.affectedMessages";
-    }
-
+import org.telegram.tgnet.Vector;
+public final class rcd extends pcd {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.pts = inputSerializedData.readInt32(z);
-        this.pts_count = inputSerializedData.readInt32(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2066640507);
-        outputSerializedData.writeInt32(this.pts);
-        outputSerializedData.writeInt32(this.pts_count);
+        this.url = inputSerializedData.readString(z);
+        this.access_hash = inputSerializedData.readInt64(z);
+        this.size = inputSerializedData.readInt32(z);
+        this.mime_type = inputSerializedData.readString(z);
+        this.attributes = Vector.deserialize(inputSerializedData, new une((byte) 7), z);
+        inputSerializedData.readInt32(z);
     }
 }

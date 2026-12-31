@@ -1,95 +1,85 @@
 package defpackage;
 
-import java.util.List;
-public final class zn0 implements xb4 {
-    public final byte a;
-    public final jwa b;
+import android.view.View;
+import android.view.animation.Interpolator;
+public final class zn0 implements ka4 {
+    public final int a;
+    public final ka4 b;
+    public Interpolator c;
+    public long d;
+    public float e;
+    public boolean f;
+    public la4 h;
 
-    public zn0(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new jwa(35152, 2, "image/png");
-                return;
-            default:
-                this.b = new jwa(16973, 2, "image/bmp");
-                return;
+    public zn0(int i, ka4 ka4Var, Interpolator interpolator, long j, boolean z) {
+        float f;
+        this.a = i;
+        this.b = ka4Var;
+        this.c = interpolator;
+        this.d = j;
+        this.f = z;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        this.e = f;
+    }
+
+    @Override
+    public final void G0(float f, int i) {
+        this.b.G0(f, this.a);
+    }
+
+    @Override
+    public final void Q(int i, float f, float f2, la4 la4Var) {
+        if (this.e != f) {
+            this.e = f;
+            this.b.Q(this.a, f, -1.0f, null);
         }
     }
 
-    @Override
-    public final xb4 a() {
-        byte b = this.a;
-        return this;
-    }
-
-    @Override
-    public final int b(yb4 yb4Var, p31 p31Var) {
-        byte b = this.a;
-        jwa jwaVar = this.b;
-        switch (b) {
-            case 0:
-                return jwaVar.b(yb4Var, p31Var);
-            default:
-                return jwaVar.b(yb4Var, p31Var);
+    public final void a(boolean z, boolean z2) {
+        float f;
+        if (this.f != z || !z2) {
+            this.f = z;
+            if (z) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            la4 la4Var = this.h;
+            if (z2) {
+                if (la4Var == null) {
+                    la4 la4Var2 = new la4(0, this, this.c, this.d, this.e);
+                    this.h = la4Var2;
+                    la4Var = la4Var2;
+                }
+                la4Var.a(f);
+                return;
+            }
+            if (la4Var != null) {
+                la4Var.c(f);
+            }
+            float f2 = this.e;
+            if (f2 != f) {
+                int i = (f2 > f ? 1 : (f2 == f ? 0 : -1));
+                int i2 = this.a;
+                ka4 ka4Var = this.b;
+                if (i != 0) {
+                    this.e = f;
+                    ka4Var.Q(i2, f, -1.0f, null);
+                }
+                ka4Var.G0(f, i2);
+            }
         }
     }
 
-    @Override
-    public final boolean c(yb4 yb4Var) {
-        byte b = this.a;
-        jwa jwaVar = this.b;
-        switch (b) {
-            case 0:
-                return jwaVar.c(yb4Var);
-            default:
-                return jwaVar.c(yb4Var);
-        }
+    public zn0(int i, ka4 ka4Var, t43 t43Var, long j) {
+        this(i, ka4Var, t43Var, j, false);
     }
 
-    @Override
-    public final void d(long j, long j2) {
-        byte b = this.a;
-        jwa jwaVar = this.b;
-        switch (b) {
-            case 0:
-                jwaVar.d(j, j2);
-                return;
-            default:
-                jwaVar.d(j, j2);
-                return;
-        }
-    }
-
-    @Override
-    public final List e() {
-        byte b = this.a;
-        yr4 yr4Var = fv5.b;
-        return gj9.e;
-    }
-
-    @Override
-    public final void f(zb4 zb4Var) {
-        byte b = this.a;
-        jwa jwaVar = this.b;
-        switch (b) {
-            case 0:
-                jwaVar.f(zb4Var);
-                return;
-            default:
-                jwaVar.f(zb4Var);
-                return;
-        }
-    }
-
-    @Override
-    public final void release() {
-        byte b = this.a;
-    }
-
-    private final void g() {
-    }
-
-    private final void h() {
+    public zn0(long j, View view, Interpolator interpolator) {
+        this(0, new yn0(view), interpolator, j, false);
     }
 }

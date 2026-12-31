@@ -1,31 +1,38 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class fyc extends rvc {
-    public y6c call;
-    public ArrayList<u3c> participants;
-    public int version;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
+public abstract class fyc extends TLObject {
+    public boolean bot_canceled;
+    public boolean can_refulfill;
+    public boolean canceled;
+    public String chat_invite_hash;
+    public int flags;
+    public String id;
+    public String invoice_slug;
+    public boolean missing_balance;
+    public bnc peer;
+    public ocd photo;
+    public gyc pricing;
+    public String title;
+    public int until_date;
 
-    @Override
-    public final String getName() {
-        return "updateGroupCallParticipants";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.call = y6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.participants = Vector.deserialize(inputSerializedData, new wxc((byte) 1), z);
-        this.version = inputSerializedData.readInt32(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-219423922);
-        this.call.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.participants);
-        outputSerializedData.writeInt32(this.version);
+    public static fyc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tL_starsSubscription_old;
+        if (i != -797707802) {
+            if (i != 779004698) {
+                if (i != 1401868056) {
+                    tL_starsSubscription_old = null;
+                } else {
+                    tL_starsSubscription_old = new TLObject();
+                }
+            } else {
+                tL_starsSubscription_old = new TLObject();
+            }
+        } else {
+            tL_starsSubscription_old = new TL_stars.TL_starsSubscription_old();
+        }
+        return (fyc) TLObject.TLdeserialize("StarsSubscription", tL_starsSubscription_old, inputSerializedData, i, z);
     }
 }

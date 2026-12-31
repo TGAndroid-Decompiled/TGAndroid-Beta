@@ -1,35 +1,20 @@
 package defpackage;
 
-import android.media.session.MediaSession;
+import android.content.Context;
 import android.os.Bundle;
-public final class kka {
-    public static final String b;
-    public static final String c;
-    public final lka a;
+public final class kka extends ev1 {
+    public final tla f;
 
-    static {
-        v07.a("media3.session");
-        String str = lbf.a;
-        b = "0";
-        c = "1";
+    public kka(tla tlaVar, Context context, fo5 fo5Var, Bundle bundle) {
+        super(context, fo5Var, bundle);
+        this.f = tlaVar;
     }
 
-    public kka(int i, String str, f77 f77Var, Bundle bundle, MediaSession.Token token) {
-        this.a = new lka(i, str, f77Var, bundle, token);
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof kka)) {
-            return false;
+    @Override
+    public final void b(boolean z) {
+        t7 t7Var = this.f.e0;
+        if (t7Var != null) {
+            t7Var.setShowSearchProgress(z);
         }
-        return this.a.equals(((kka) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
     }
 }

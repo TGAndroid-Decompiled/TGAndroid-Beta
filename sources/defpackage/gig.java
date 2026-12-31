@@ -1,3 +1,3 @@
 package defpackage;
-public final class gig extends Exception {
+public final class gig extends ycg {
 }

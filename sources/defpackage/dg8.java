@@ -1,63 +1,26 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-public final class dg8 implements Runnable {
+import android.net.Uri;
+public final class dg8 implements yjf {
     public final byte a;
-    public final lmb b;
+    public final mg8 b;
 
-    public dg8(lmb lmbVar, byte b) {
+    public dg8(mg8 mg8Var, byte b) {
         this.a = b;
-        this.b = lmbVar;
+        this.b = mg8Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        lmb lmbVar = this.b;
+        mg8 mg8Var = this.b;
+        Uri uri = (Uri) obj;
         switch (b) {
             case 0:
-                lmbVar.U();
-                return;
-            case 1:
-                lmbVar.g0 = true;
-                lmbVar.k(true);
-                return;
-            case 2:
-                if (lmbVar.J != null) {
-                    amb ambVar = lmbVar.w;
-                    if (ambVar != null) {
-                        hp5.c = true;
-                        ambVar.setLayerType(2, null);
-                    }
-                    lmbVar.J.addListener(new ulb(lmbVar, (byte) 0));
-                    lmbVar.J.setDuration(320L);
-                    lmbVar.J.setInterpolator(i63.h);
-                    lmbVar.J.start();
-                    return;
-                }
-                return;
-            case 3:
-                lmbVar.z0 = null;
-                lmbVar.U();
-                return;
-            case 4:
-                lmbVar.P(true);
-                return;
-            case 5:
-                lmbVar.W();
-                imb imbVar = lmbVar.w0;
-                ImageReceiver imageReceiver = imbVar.b;
-                if (imageReceiver != null) {
-                    imageReceiver.t0(false, true);
-                }
-                ImageReceiver imageReceiver2 = imbVar.c;
-                if (imageReceiver2 != null) {
-                    imageReceiver2.t0(false, true);
-                    return;
-                }
+                new j41(mg8Var.b.i0, null).m(i41.r, 1, -115203550, -1, null).j();
                 return;
             default:
-                lmbVar.j();
+                new j41(mg8Var.b.i0, null).m(i41.r, 1, -115203550, -1, null).j();
                 return;
         }
     }

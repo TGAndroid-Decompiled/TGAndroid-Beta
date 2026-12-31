@@ -1,49 +1,52 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public class k26 extends w26 {
-    public final boolean d;
+import j$.util.Objects;
+public final class k26 {
+    public static final String c;
+    public static final String d;
+    public final String a;
+    public final String b;
 
-    public k26() {
-        super(true);
-        ti2 ti2Var;
-        ti2 ti2Var2;
-        boolean z = true;
-        y(null);
-        Unsafe unsafe = ny.a;
-        long j = w26.a;
-        si2 si2Var = (si2) unsafe.getObjectVolatile(this, j);
-        if (si2Var instanceof ti2) {
-            ti2Var = (ti2) si2Var;
-        } else {
-            ti2Var = null;
+    static {
+        String str = pjf.a;
+        c = "0";
+        d = "1";
+    }
+
+    public k26(String str, String str2) {
+        this.a = pjf.Y(str);
+        this.b = str2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (ti2Var != null) {
-            w26 j2 = ti2Var.j();
-            while (!j2.s()) {
-                si2 si2Var2 = (si2) ny.a.getObjectVolatile(j2, j);
-                if (si2Var2 instanceof ti2) {
-                    ti2Var2 = (ti2) si2Var2;
-                } else {
-                    ti2Var2 = null;
-                }
-                if (ti2Var2 != null) {
-                    j2 = ti2Var2.j();
-                }
+        if (obj != null && k26.class == obj.getClass()) {
+            k26 k26Var = (k26) obj;
+            if (Objects.equals(this.a, k26Var.a) && Objects.equals(this.b, k26Var.b)) {
+                return true;
             }
-            this.d = z;
         }
-        z = false;
-        this.d = z;
+        return false;
     }
 
-    @Override
-    public final boolean s() {
-        return this.d;
+    public final int hashCode() {
+        int i;
+        int hashCode = this.b.hashCode() * 31;
+        String str = this.a;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        return hashCode + i;
     }
 
-    @Override
-    public final boolean t() {
-        return true;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("{ lang=");
+        sb.append(this.a);
+        sb.append(", '");
+        return c50.k(sb, this.b, "' }");
     }
 }

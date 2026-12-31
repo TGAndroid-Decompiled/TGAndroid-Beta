@@ -1,28 +1,25 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class pmc extends TLObject {
-    public static final int a = 0;
-    public long client_id;
-    public int importers;
+public abstract class pmc extends TLObject {
+    public h4c peer;
 
-    @Override
-    public final String getName() {
-        return "popularContact";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.client_id = inputSerializedData.readInt64(z);
-        this.importers = inputSerializedData.readInt32(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1558266229);
-        outputSerializedData.writeInt64(this.client_id);
-        outputSerializedData.writeInt32(this.importers);
+    public static pmc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -596837136) {
+            if (i != 520887001) {
+                if (i != 543872158) {
+                    tLObject = null;
+                } else {
+                    tLObject = new TLObject();
+                }
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (pmc) TLObject.TLdeserialize("PaidReactionPrivacy", tLObject, inputSerializedData, i, z);
     }
 }

@@ -1,32 +1,33 @@
 package defpackage;
 
-import java.io.File;
-import java.util.List;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public interface cn8 {
-    boolean a(int i);
+import android.content.Context;
+import android.view.ActionMode;
+import android.view.Menu;
+public final class cn8 extends in8 {
+    public final st J;
 
-    File b(int i);
+    public cn8(st stVar, Context context, int i) {
+        super(context, i, null, null);
+        this.J = stVar;
+    }
 
-    String c(int i);
+    @Override
+    public final void h(l00 l00Var, ActionMode actionMode) {
+        if (l00Var.isFocused() && l00Var.hasSelection()) {
+            Menu menu = actionMode.getMenu();
+            if (menu.findItem(16908321) != null) {
+                wu1.M6(menu, ((fn8) this.J.e).f.h, false, true, true, true);
+            }
+        }
+    }
 
-    TLObject d(int i);
+    @Override
+    public final void j(boolean z) {
+        ((fn8) this.J.e).v0(this, z);
+    }
 
-    boolean e(int i);
-
-    TLRPC.PhotoSize f(TLObject tLObject, int[] iArr);
-
-    Object g();
-
-    TL_iv.PageBlock get(int i);
-
-    List getAll();
-
-    void h(TL_iv.PageBlock pageBlock);
-
-    CharSequence i(int i);
-
-    int j();
+    @Override
+    public final void k(in8 in8Var) {
+        ((fn8) this.J.e).w0(in8Var);
+    }
 }

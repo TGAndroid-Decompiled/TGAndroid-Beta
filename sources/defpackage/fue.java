@@ -1,36 +1,30 @@
 package defpackage;
-public enum fue extends wue {
-    public fue() {
-        super("BeforeDoctypePublicIdentifier", 55);
+public final class fue implements Runnable {
+    public final byte a;
+    public final hue b;
+    public final gue c;
+
+    public fue(hue hueVar, gue gueVar, byte b) {
+        this.a = b;
+        this.b = hueVar;
+        this.c = gueVar;
     }
 
     @Override
-    public final void c(gse gseVar, yl1 yl1Var) {
-        char d = yl1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    rse rseVar = wue.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            gseVar.m(this);
-                            gseVar.c = wue.G0;
-                            return;
-                        }
-                        gseVar.l(this);
-                        gseVar.j();
-                        gseVar.c = rseVar;
-                        return;
-                    }
-                    gseVar.m(this);
-                    gseVar.j();
-                    gseVar.c = rseVar;
-                    return;
-                }
-                gseVar.c = wue.y0;
+    public final void run() {
+        byte b = this.a;
+        gue gueVar = this.c;
+        hue hueVar = this.b;
+        switch (b) {
+            case 0:
+                hueVar.a(gueVar);
                 return;
-            }
-            gseVar.c = wue.x0;
+            case 1:
+                hueVar.a(gueVar);
+                return;
+            default:
+                hueVar.a(gueVar);
+                return;
         }
     }
 }

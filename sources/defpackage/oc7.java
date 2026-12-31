@@ -1,29 +1,53 @@
 package defpackage;
+
+import android.content.SharedPreferences;
+import org.telegram.messenger.BackupAgent;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
 public final class oc7 implements Runnable {
     public final byte a;
-    public final wc7 b;
+    public final TLObject b;
 
-    public oc7(wc7 wc7Var, byte b) {
+    public oc7(TLObject tLObject, byte b) {
         this.a = b;
-        this.b = wc7Var;
+        this.b = tLObject;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        wc7 wc7Var = this.b;
+        TLObject tLObject = this.b;
         switch (b) {
             case 0:
-                boolean z = wc7Var.g0.d.r;
-                ov ovVar = wc7Var.f;
-                if (z) {
-                    ovVar.D0(-ovVar.computeVerticalScrollOffset(), 250, rc2.V);
+                if (tLObject instanceof kgd) {
+                    kgd kgdVar = (kgd) tLObject;
+                    if (kgdVar.future_auth_token != null) {
+                        SharedPreferences sharedPreferences = a.b.getSharedPreferences("saved_tokens", 0);
+                        int i = sharedPreferences.getInt("count", 0);
+                        SerializedData serializedData = new SerializedData(kgdVar.getObjectSize());
+                        kgdVar.serializeToStream(serializedData);
+                        sharedPreferences.edit().putString(loa.k(i, "log_out_token_"), Utilities.f(serializedData.toByteArray())).putInt("count", i + 1).apply();
+                        BackupAgent.a();
+                        return;
+                    }
                     return;
                 }
-                ovVar.D0(ovVar.computeVerticalScrollRange() - (ovVar.computeVerticalScrollExtent() + ovVar.computeVerticalScrollOffset()), 250, rc2.V);
                 return;
             default:
-                wc7Var.g(true, false);
+                if (tLObject instanceof xjd) {
+                    xjd xjdVar = (xjd) tLObject;
+                    String str = xjdVar.countries_langs.data;
+                    int i2 = xjdVar.hash;
+                    oia.e0 = null;
+                    oia.d0 = str;
+                    oia.f0 = i2;
+                    oia.z();
+                    oia.n();
+                    return;
+                }
+                oia.n();
                 return;
         }
     }

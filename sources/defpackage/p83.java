@@ -1,44 +1,20 @@
 package defpackage;
+public final class p83 extends ix2 {
+    public a93 a;
+    public on7 b;
+    public Object c;
+    public final a93 d;
+    public int e;
 
-import org.webrtc.DataChannel;
-import org.webrtc.NativeLifecycleLock;
-public final class p83 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativeCallable {
-    public final byte a;
-    public final DataChannel b;
-
-    public p83(DataChannel dataChannel, byte b) {
-        this.a = b;
-        this.b = dataChannel;
+    public p83(a93 a93Var, ix2 ix2Var) {
+        super(ix2Var);
+        this.d = a93Var;
     }
 
     @Override
-    public final Object call() {
-        byte b = this.a;
-        DataChannel dataChannel = this.b;
-        switch (b) {
-            case 1:
-                return DataChannel.a(dataChannel);
-            case 2:
-            default:
-                return DataChannel.b(dataChannel);
-            case 3:
-                return DataChannel.i(dataChannel);
-            case 4:
-                return DataChannel.e(dataChannel);
-        }
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        DataChannel dataChannel = this.b;
-        switch (b) {
-            case 0:
-                DataChannel.d(dataChannel);
-                return;
-            default:
-                DataChannel.g(dataChannel);
-                return;
-        }
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.e(this);
     }
 }

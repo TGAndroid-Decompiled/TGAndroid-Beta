@@ -1,98 +1,70 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ij7 implements RequestDelegate {
-    public final byte a;
-    public final u81 b;
+import java.util.Arrays;
+import java.util.List;
+public final class ij7 {
+    public final gj7[] a;
+    public final long b;
 
-    public ij7(u81 u81Var, byte b) {
-        this.a = b;
-        this.b = u81Var;
+    public ij7(List list) {
+        this((gj7[]) list.toArray(new gj7[0]));
     }
 
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        int i;
-        fbd fbdVar;
-        int i2;
-        xcd xcdVar;
-        ied iedVar;
-        byte b = this.a;
-        boolean z = true;
-        String str = "";
-        u81 u81Var = this.b;
-        switch (b) {
-            case 0:
-                if (tLObject instanceof gbd) {
-                    Boolean bool = Boolean.TRUE;
-                    u81Var.a(bool, null, 0L, bool);
-                    return;
-                } else if (tLObject instanceof fbd) {
-                    u81Var.a(Boolean.FALSE, (fbd) tLObject, Long.valueOf(fbdVar.hash), Boolean.TRUE);
-                    return;
-                } else {
-                    if (tL_error != null) {
-                        str = tL_error.code + " " + tL_error.text;
-                    }
-                    ug4.d("getting appconfig error ".concat(str));
-                    Boolean bool2 = Boolean.FALSE;
-                    if (tL_error != null && ((i = tL_error.code) == -2000 || i == -2001)) {
-                        z = false;
-                    }
-                    u81Var.a(bool2, null, 0L, Boolean.valueOf(z));
-                    return;
-                }
-            case 1:
-                if (tLObject instanceof ycd) {
-                    Boolean bool3 = Boolean.TRUE;
-                    u81Var.a(bool3, null, 0L, bool3);
-                    return;
-                } else if (tLObject instanceof xcd) {
-                    u81Var.a(Boolean.FALSE, (xcd) tLObject, Long.valueOf(xcdVar.hash), Boolean.TRUE);
-                    return;
-                } else {
-                    if (tL_error != null) {
-                        str = tL_error.code + " " + tL_error.text;
-                    }
-                    ug4.d("getting available effects error ".concat(str));
-                    Boolean bool4 = Boolean.FALSE;
-                    if (tL_error != null && ((i2 = tL_error.code) == -2000 || i2 == -2001)) {
-                        z = false;
-                    }
-                    u81Var.a(bool4, null, 0L, Boolean.valueOf(z));
-                    return;
-                }
-            case 2:
-                if (tLObject instanceof jed) {
-                    Boolean bool5 = Boolean.TRUE;
-                    u81Var.a(bool5, null, 0L, bool5);
-                    return;
-                }
-                boolean z2 = tLObject instanceof ied;
-                Boolean bool6 = Boolean.FALSE;
-                if (z2) {
-                    u81Var.a(bool6, (ied) tLObject, Long.valueOf(iedVar.hash), Boolean.TRUE);
-                    return;
-                }
-                u81Var.a(bool6, null, 0L, Boolean.TRUE);
-                return;
-            default:
-                if (tLObject instanceof b2c) {
-                    Boolean bool7 = Boolean.TRUE;
-                    u81Var.a(bool7, null, 0L, bool7);
-                    return;
-                }
-                boolean z3 = tLObject instanceof a2c;
-                Boolean bool8 = Boolean.FALSE;
-                if (z3) {
-                    a2c a2cVar = (a2c) tLObject;
-                    u81Var.a(bool8, a2cVar, Long.valueOf(a2cVar.hash), Boolean.TRUE);
-                    return;
-                }
-                u81Var.a(bool8, null, 0L, Boolean.TRUE);
-                return;
+    public final ij7 a(gj7... gj7VarArr) {
+        if (gj7VarArr.length == 0) {
+            return this;
         }
+        String str = pjf.a;
+        gj7[] gj7VarArr2 = this.a;
+        Object[] copyOf = Arrays.copyOf(gj7VarArr2, gj7VarArr2.length + gj7VarArr.length);
+        System.arraycopy(gj7VarArr, 0, copyOf, gj7VarArr2.length, gj7VarArr.length);
+        return new ij7(this.b, (gj7[]) copyOf);
+    }
+
+    public final ij7 b(ij7 ij7Var) {
+        if (ij7Var == null) {
+            return this;
+        }
+        return a(ij7Var.a);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ij7.class == obj.getClass()) {
+            ij7 ij7Var = (ij7) obj;
+            if (Arrays.equals(this.a, ij7Var.a) && this.b == ij7Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return of4.h(this.b) + (Arrays.hashCode(this.a) * 31);
+    }
+
+    public final String toString() {
+        String n;
+        StringBuilder sb = new StringBuilder("entries=");
+        sb.append(Arrays.toString(this.a));
+        long j = this.b;
+        if (j == -9223372036854775807L) {
+            n = "";
+        } else {
+            n = zo6.n(j, ", presentationTimeUs=");
+        }
+        sb.append(n);
+        return sb.toString();
+    }
+
+    public ij7(long j, gj7... gj7VarArr) {
+        this.b = j;
+        this.a = gj7VarArr;
+    }
+
+    public ij7(gj7... gj7VarArr) {
+        this(-9223372036854775807L, gj7VarArr);
     }
 }

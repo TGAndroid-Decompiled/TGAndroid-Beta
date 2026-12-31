@@ -1,3 +1,4 @@
 package defpackage;
-public interface qx4 extends mx4 {
+public interface qx4 {
+    Object k(Object obj);
 }

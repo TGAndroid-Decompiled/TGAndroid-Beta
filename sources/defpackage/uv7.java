@@ -1,44 +1,64 @@
 package defpackage;
 
-import java.util.HashSet;
-public final class uv7 implements ubf {
-    public final byte a;
-    public final yv7 b;
+import android.view.ViewConfiguration;
+public final class uv7 implements Runnable {
+    public byte a;
+    public byte b;
+    public final vv7 c;
 
-    public uv7(yv7 yv7Var, byte b) {
-        this.a = b;
-        this.b = yv7Var;
+    public uv7(vv7 vv7Var) {
+        this.c = vv7Var;
+    }
+
+    public final void a() {
+        this.b = (byte) 0;
+        this.a = (byte) 0;
+        vv7 vv7Var = this.c;
+        vv7Var.removeCallbacks(this);
+        if (vv7Var.s0) {
+            vv7Var.s0 = false;
+            vv7Var.invalidate(0, vv7Var.r0, vv7Var.getRight(), vv7Var.getBottom());
+        }
+        vv7Var.t0 = false;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        yv7 yv7Var = this.b;
-        switch (b) {
-            case 0:
-                yv7Var.n0((HashSet) obj);
-                return;
-            case 1:
-                yv7Var.t0((String) obj);
-                return;
-            case 2:
-                int parseInt = Integer.parseInt((String) obj);
-                HashSet hashSet = yv7Var.s;
-                if (!hashSet.remove(Integer.valueOf(parseInt))) {
-                    hashSet.add(Integer.valueOf(parseInt));
+    public final void run() {
+        byte b = this.b;
+        vv7 vv7Var = this.c;
+        if (b != 1) {
+            if (b == 2) {
+                byte b2 = this.a;
+                if (b2 != 1) {
+                    if (b2 == 2) {
+                        if (!vv7Var.t0) {
+                            vv7Var.postDelayed(this, ViewConfiguration.getPressedStateDuration());
+                        }
+                        vv7Var.t0 = !vv7Var.t0;
+                        vv7Var.invalidate(0, 0, vv7Var.getRight(), vv7Var.q0);
+                        return;
+                    }
+                    return;
                 }
-                yv7Var.l0();
+                if (!vv7Var.s0) {
+                    vv7Var.postDelayed(this, ViewConfiguration.getPressedStateDuration());
+                }
+                vv7Var.s0 = !vv7Var.s0;
+                vv7Var.invalidate(0, vv7Var.r0, vv7Var.getRight(), vv7Var.getBottom());
                 return;
-            case 3:
-                yv7Var.o0((String) obj);
-                return;
-            case 4:
-                yv7Var.p0((String) obj);
-                return;
-            default:
-                yv7Var.f = true;
-                yv7Var.L = ((Integer) obj).intValue();
-                return;
+            }
+            return;
         }
+        byte b3 = this.a;
+        if (b3 != 1) {
+            if (b3 != 2) {
+                return;
+            }
+            vv7Var.t0 = true;
+            vv7Var.invalidate(0, 0, vv7Var.getRight(), vv7Var.q0);
+            return;
+        }
+        vv7Var.s0 = true;
+        vv7Var.invalidate(0, vv7Var.r0, vv7Var.getRight(), vv7Var.getBottom());
     }
 }

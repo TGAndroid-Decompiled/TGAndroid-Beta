@@ -1,13 +1,17 @@
 package defpackage;
+public final class eci implements lw7 {
+    public static final eci a = new Object();
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-public abstract class eci {
-    public static boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, tai taiVar, Object obj, Object obj2) {
-        while (!atomicReferenceFieldUpdater.compareAndSet(taiVar, obj, obj2)) {
-            if (atomicReferenceFieldUpdater.get(taiVar) != obj && atomicReferenceFieldUpdater.get(taiVar) != obj) {
-                return false;
-            }
+    static {
+        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
         }
-        return true;
+        throw new ClassCastException();
     }
 }

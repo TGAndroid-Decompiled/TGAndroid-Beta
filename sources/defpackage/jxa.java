@@ -1,49 +1,39 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.Locale;
-public final class jxa {
-    public final long a;
-    public final long b;
-    public final int c;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+public final class jxa extends gxa {
+    public final boolean c;
+    public final ImageReceiver d;
 
-    public jxa(long j, int i, long j2) {
-        boolean z;
-        if (j < j2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        wyh.f(z);
-        this.a = j;
-        this.b = j2;
-        this.c = i;
+    public jxa(View view, vwc vwcVar) {
+        this.a = vwcVar.name;
+        this.b = xbi.a(vwcVar);
+        this.c = true;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.d = imageReceiver;
+        n2b.n1(imageReceiver, vwcVar.document, 160);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void a() {
+        if (this.c) {
+            this.d.J();
         }
-        if (obj != null && jxa.class == obj.getClass()) {
-            jxa jxaVar = (jxa) obj;
-            if (this.a == jxaVar.a && this.b == jxaVar.b && this.c == jxaVar.c) {
-                return true;
-            }
+    }
+
+    @Override
+    public final boolean b() {
+        if (this.d.x() != null) {
+            return true;
         }
         return false;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Integer.valueOf(this.c));
-    }
-
-    public final String toString() {
-        String str = lbf.a;
-        Locale locale = Locale.US;
-        StringBuilder o = nu8.o(this.a, "Segment: startTimeMs=", ", endTimeMs=");
-        o.append(this.b);
-        o.append(", speedDivisor=");
-        o.append(this.c);
-        return o.toString();
+    public jxa(wf0 wf0Var, vwc vwcVar) {
+        this.a = vwcVar.name;
+        this.b = xbi.a(vwcVar);
+        this.c = false;
+        this.d = wf0Var.getImageReceiver();
     }
 }

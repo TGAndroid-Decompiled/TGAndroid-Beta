@@ -1,36 +1,42 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class l5 implements qg9 {
-    public final byte a;
+import android.content.SharedPreferences;
+public final class l5 {
+    public static volatile l5[] b = new l5[4];
+    public int a;
 
-    public l5(byte b) {
-        this.a = b;
-    }
-
-    @Override
-    public final void f(int i, View view) {
-        switch (this.a) {
-            case 0:
-                return;
-            case 1:
-                if (view instanceof k40) {
-                    ((k40) view).a();
-                    return;
+    public static l5 a(int i) {
+        l5 l5Var;
+        l5 l5Var2 = b[i];
+        if (l5Var2 == null) {
+            synchronized (l5.class) {
+                l5Var = b[i];
+                if (l5Var == null) {
+                    l5[] l5VarArr = b;
+                    ?? obj = new Object();
+                    obj.a = i;
+                    l5VarArr[i] = obj;
+                    l5Var = obj;
                 }
-                return;
-            default:
-                boolean z = ChatAttachAlertPhotoLayout.T1;
-                if (view instanceof ei8) {
-                    ei8 ei8Var = (ei8) view;
-                    ei8Var.y.h(ei8Var);
-                    return;
-                }
-                return;
+            }
+            return l5Var;
         }
+        return l5Var2;
     }
 
-    private final void a(int i, View view) {
+    public final gg7 b() {
+        return gg7.w1(this.a);
+    }
+
+    public final ws7 c() {
+        return ws7.f(this.a);
+    }
+
+    public final SharedPreferences d() {
+        return gg7.w1(this.a).c4;
+    }
+
+    public final zhf e() {
+        return zhf.h(this.a);
     }
 }

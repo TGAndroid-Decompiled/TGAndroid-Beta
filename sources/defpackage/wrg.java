@@ -1,17 +1,11 @@
 package defpackage;
-public final class wrg implements s08 {
-    public static final wrg a = new Object();
+public abstract class wrg {
+    public static final sa4 a;
+    public static final sa4[] b;
 
     static {
-        zkg.l(mob.p(jdg.class, new icg(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        sa4 sa4Var = new sa4("moduleinstall", 7L);
+        a = sa4Var;
+        b = new sa4[]{sa4Var};
     }
 }

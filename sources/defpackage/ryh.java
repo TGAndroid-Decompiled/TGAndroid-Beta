@@ -1,93 +1,42 @@
 package defpackage;
 
-import android.os.Handler;
+import android.content.Context;
+import android.content.Intent;
 import android.os.Looper;
-import android.text.TextUtils;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
 public abstract class ryh {
-    public static void a(String str, boolean z) {
-        if (z) {
-            return;
-        }
-        ej6.j(str);
+    public static fd4 a(Context context, GoogleSignInOptions googleSignInOptions) {
+        z6i.h(googleSignInOptions);
+        return new z45(context, n60.a, googleSignInOptions, new y45(new yj2((byte) 14), Looper.getMainLooper()));
     }
 
-    public static void b(boolean z) {
-        if (z) {
-            return;
-        }
-        s98.d();
-    }
-
-    public static void c(boolean z, String str, Object... objArr) {
-        if (z) {
-            return;
-        }
-        throw new IllegalArgumentException(String.format(str, objArr));
-    }
-
-    public static void d(Handler handler) {
-        String str;
-        Looper myLooper = Looper.myLooper();
-        if (myLooper != handler.getLooper()) {
-            if (myLooper != null) {
-                str = myLooper.getThread().getName();
+    public static Task b(Intent intent) {
+        x55 x55Var;
+        GoogleSignInAccount googleSignInAccount;
+        fj0 fj0Var = cig.a;
+        Status status = Status.h;
+        if (intent == null) {
+            x55Var = new x55(null, status);
+        } else {
+            Status status2 = (Status) intent.getParcelableExtra("googleSignInStatus");
+            GoogleSignInAccount googleSignInAccount2 = (GoogleSignInAccount) intent.getParcelableExtra("googleSignInAccount");
+            if (googleSignInAccount2 == null) {
+                if (status2 != null) {
+                    status = status2;
+                }
+                x55Var = new x55(null, status);
             } else {
-                str = "null current looper";
+                x55Var = new x55(googleSignInAccount2, Status.e);
             }
-            String name = handler.getLooper().getThread().getName();
-            int length = String.valueOf(name).length();
-            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + length + 35 + 1);
-            zt6.x(sb, "Must be called on ", name, " thread, but got ", str);
-            cze.h(sb, ".");
         }
-    }
-
-    public static void e(String str) {
-        if (Looper.getMainLooper() == Looper.myLooper()) {
-            return;
+        Status status3 = x55Var.a;
+        if (status3.b() && (googleSignInAccount = x55Var.b) != null) {
+            return Tasks.forResult(googleSignInAccount);
         }
-        rfe.b(str);
-    }
-
-    public static void f(String str) {
-        if (!TextUtils.isEmpty(str)) {
-            return;
-        }
-        ej6.j("Given String is empty or null");
-    }
-
-    public static void g(String str, String str2) {
-        if (!TextUtils.isEmpty(str)) {
-            return;
-        }
-        ej6.j(str2);
-    }
-
-    public static void h(Object obj) {
-        if (obj != null) {
-            return;
-        }
-        i3g.j("null reference");
-    }
-
-    public static void i(Object obj, String str) {
-        if (obj != null) {
-            return;
-        }
-        i3g.j(str);
-    }
-
-    public static void j(String str, boolean z) {
-        if (z) {
-            return;
-        }
-        rfe.b(str);
-    }
-
-    public static void k(boolean z) {
-        if (z) {
-            return;
-        }
-        rfe.a();
+        return Tasks.forException(j0h.a(status3));
     }
 }

@@ -1,263 +1,335 @@
 package defpackage;
 
-import android.os.SystemClock;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.os.Build;
 import android.text.TextUtils;
-import java.util.HashMap;
-import java.util.Map;
-import org.json.JSONObject;
-import org.telegram.utils.twidget.z;
-public final class m2g implements Runnable {
-    public final byte a;
-    public final z b;
+import android.view.View;
+import android.view.animation.LinearInterpolator;
+import java.util.Arrays;
+import java.util.Random;
+public final class m2g extends View {
+    public ValueAnimator H;
+    public final n2g I;
+    public final Paint a;
+    public final char[] b;
+    public final Random c;
+    public final int[] d;
+    public final float[] e;
+    public final float f;
+    public final float h;
+    public final float n;
+    public final float r;
+    public final Paint.FontMetrics s;
+    public String w;
+    public float x;
+    public boolean y;
 
-    public m2g(z zVar, byte b) {
-        this.a = b;
-        this.b = zVar;
+    public m2g(n2g n2gVar, Context context) {
+        super(context);
+        this.I = n2gVar;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new char[1];
+        this.c = new Random();
+        this.d = new int[48];
+        this.e = new float[48];
+        paint.setTypeface(pm.r1("fonts/rmono.ttf"));
+        paint.setTextSize(pm.M(12.0f));
+        this.f = paint.measureText("U");
+        Paint.FontMetrics fontMetrics = paint.getFontMetrics();
+        this.s = fontMetrics;
+        float f = fontMetrics.top;
+        this.n = -f;
+        float f2 = fontMetrics.descent - fontMetrics.ascent;
+        this.h = f2;
+        this.r = (fontMetrics.bottom - f) + f2;
+        setImportantForAccessibility(1);
+        setContentDescription(rf6.M0(2131748415, null));
     }
 
-    private final void a() {
-        o2g o2gVar;
-        JSONObject jSONObject;
-        f2g f2gVar;
-        f2g f2gVar2;
-        k2g k2gVar;
-        z zVar;
-        boolean z;
-        String str;
-        w1g g;
-        int i;
-        double d;
-        int i2;
-        int i3;
-        z zVar2 = this.b;
-        synchronized (zVar2.s) {
-            o2gVar = zVar2.O;
-            zVar2.O = null;
-            jSONObject = zVar2.P;
-            zVar2.P = null;
-            zVar2.Q = false;
+    public final float a() {
+        String str = this.w;
+        int i = 24;
+        if (str != null) {
+            i = Math.min(24, str.length());
         }
-        if (zVar2.A) {
-            if (o2gVar != null) {
-                o2gVar.a.b();
-                return;
-            }
+        return this.f * (Math.max(0, (i - 1) / 4) + i);
+    }
+
+    public final int b() {
+        int max = Math.max(0, Math.min(24, this.w.length()) - 1);
+        return (((max / 4) + max) * 18) + 560;
+    }
+
+    public final void c(String str, boolean z) {
+        boolean z2;
+        if (TextUtils.isEmpty(str)) {
+            str = null;
+        }
+        if (!z && TextUtils.equals(this.w, str)) {
             return;
         }
-        if (o2gVar != null && (i3 = zVar2.M) != 0 && Math.abs(o2gVar.d - i3) > 1) {
-            o2gVar.a.b();
-            zVar2.K = false;
-            o2gVar = null;
+        ValueAnimator valueAnimator = this.H;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.H = null;
         }
-        if (o2gVar != null) {
-            zVar2.N = o2gVar;
-            zVar2.K = false;
-            f2g f2gVar3 = zVar2.R;
-            if (f2gVar3 != null) {
-                f2gVar3.h(zVar2);
+        this.w = str;
+        this.x = 0.0f;
+        Arrays.fill(this.d, -1);
+        String str2 = this.w;
+        if (str2 != null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.y = z2;
+        if (str2 == null) {
+            str2 = rf6.M0(2131748415, null);
+        }
+        setContentDescription(str2);
+        requestLayout();
+        d();
+        invalidate();
+    }
+
+    public final void d() {
+        if (this.y && isAttachedToWindow() && isShown()) {
+            this.y = false;
+            int b = b();
+            if (Build.VERSION.SDK_INT >= 26 && !ValueAnimator.areAnimatorsEnabled()) {
+                this.x = b;
+                invalidate();
+                return;
             }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, b);
+            this.H = ofFloat;
+            ofFloat.setDuration(b);
+            this.H.setInterpolator(new LinearInterpolator());
+            this.H.addUpdateListener(new m1g(this, (byte) 1));
+            this.H.start();
         }
-        if (jSONObject != null && (f2gVar = zVar2.R) != null) {
-            String str2 = f2gVar.a;
-            if (f2gVar.d != null) {
-                w1g g2 = z1g.g(f2gVar);
-                if (z21.a && g2 != null) {
-                    int optInt = jSONObject.optInt("throttled");
-                    double optDouble = jSONObject.optDouble("jsMs", 0.0d);
-                    double optDouble2 = jSONObject.optDouble("validatorMs", 0.0d);
-                    z = true;
-                    str = str2;
-                    double optDouble3 = jSONObject.optDouble("queryMs", 0.0d);
-                    long elapsedRealtime = SystemClock.elapsedRealtime();
-                    int i4 = g2.F;
-                    int i5 = f2gVar.p;
-                    if (i4 == i5 && optInt >= (i2 = g2.G)) {
-                        d = optDouble3;
-                        i = i2;
-                        f2gVar2 = f2gVar;
-                    } else {
-                        g2.F = i5;
-                        i = 0;
-                        g2.G = 0;
-                        f2gVar2 = f2gVar;
-                        d = optDouble3;
-                        g2.J = 0.0d;
-                        g2.I = 0.0d;
-                        g2.H = 0.0d;
-                        g2.K = elapsedRealtime;
-                    }
-                    if (optInt > i) {
-                        if (elapsedRealtime - g2.K >= 5000) {
-                            StringBuilder p = nu8.p("widget ", str, " held by the CPU quota: ");
-                            p.append(optInt - g2.G);
-                            p.append(" tasks deferred in ");
-                            p.append(elapsedRealtime - g2.K);
-                            p.append(" ms (JavaScript ");
-                            p.append(Math.round(optDouble - g2.H));
-                            p.append(" ms, validator ");
-                            p.append(Math.round(optDouble2 - g2.I));
-                            p.append(" ms, layout queries ");
-                            p.append(Math.round(d - g2.J));
-                            p.append(" ms; ");
-                            p.append(optInt);
-                            p.append(" deferred in all); last: ");
-                            p.append(jSONObject.optString("throttle"));
-                            ug4.b(p.toString());
-                            g2.G = optInt;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        d();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        ValueAnimator valueAnimator = this.H;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.H = null;
+        }
+        if (this.w != null && !this.y) {
+            this.x = b();
+        }
+        super.onDetachedFromWindow();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int i;
+        float max;
+        Canvas canvas2;
+        int i2;
+        float f;
+        float f2;
+        Paint paint;
+        int i3;
+        float f3;
+        float f4;
+        float f5;
+        float z;
+        int i4;
+        float f6;
+        float cos;
+        boolean z2;
+        float f7;
+        char charAt;
+        float[] fArr;
+        int i5;
+        float f8;
+        float f9;
+        int i6;
+        int i7;
+        super.onDraw(canvas);
+        int i8 = ave.x6;
+        wue wueVar = this.I.a;
+        int u0 = ave.u0(i8, wueVar);
+        int u02 = ave.u0(ave.A6, wueVar);
+        String str = this.w;
+        int i9 = 48;
+        if (str != null) {
+            i9 = Math.min(48, str.length());
+        }
+        int i10 = i9;
+        int i11 = 0;
+        while (true) {
+            int i12 = i11 << 2;
+            if (i12 < i10) {
+                int i13 = i12 / 24;
+                int i14 = (i11 % 6) * 5;
+                float f10 = this.f;
+                float f11 = i14 * f10;
+                float f12 = i13 * this.h;
+                float f13 = this.n;
+                float f14 = f12 + f13;
+                float f15 = this.x - (i * 90);
+                if (this.w == null) {
+                    max = 1.0f;
+                } else {
+                    max = 1.0f - Math.max(0.0f, Math.min(1.0f, f15 / 180.0f));
+                }
+                int i15 = (max > 0.0f ? 1 : (max == 0.0f ? 0 : -1));
+                float f16 = 0.0f;
+                Paint.FontMetrics fontMetrics = this.s;
+                Paint paint2 = this.a;
+                if (i15 > 0) {
+                    paint2.setColor(u0);
+                    paint2.setAlpha(Math.round(paint2.getAlpha() * 0.22f * max));
+                    i2 = i14;
+                    float y = of4.y(fontMetrics.ascent, fontMetrics.descent, 2.0f, f14);
+                    f = f10;
+                    f2 = f13;
+                    i3 = i11;
+                    f3 = 1.0f;
+                    f5 = f14;
+                    canvas2 = canvas;
+                    canvas2.drawRoundRect(f11, y - pm.M(2.0f), (Math.min(4, i10 - i12) * f10) + f11, y + pm.M(2.0f), pm.M(2.0f), pm.M(2.0f), paint2);
+                    paint = paint2;
+                    f4 = f11;
+                } else {
+                    canvas2 = canvas;
+                    i2 = i14;
+                    f = f10;
+                    f2 = f13;
+                    paint = paint2;
+                    i3 = i11;
+                    f3 = 1.0f;
+                    f4 = f11;
+                    f5 = f14;
+                }
+                if (this.w != null) {
+                    int i16 = 0;
+                    int i17 = 4;
+                    while (i16 < i17) {
+                        int i18 = i12 + i16;
+                        if (i18 < i10) {
+                            float f17 = this.x - ((i2 + i16) * 18);
+                            if (f17 <= f16) {
+                                i7 = i17;
+                                i4 = i12;
+                                f9 = f16;
+                                i6 = i16;
+                            } else {
+                                if (zo6.z(f17, 560.0f, f3, f16) >= f3) {
+                                    f6 = f17;
+                                    i4 = i12;
+                                    cos = 0.0f;
+                                } else {
+                                    i4 = i12;
+                                    f6 = f17;
+                                    cos = (float) (Math.cos(z * 12.0f) * Math.exp((-8.0f) * z));
+                                }
+                                int i19 = (int) (f6 / 50.0f);
+                                if (f6 < 260.0f) {
+                                    z2 = true;
+                                } else {
+                                    z2 = false;
+                                }
+                                if (z2) {
+                                    f7 = f6;
+                                    charAt = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_".charAt(((i19 * 13) + (i18 * 17)) % 64);
+                                } else {
+                                    f7 = f6;
+                                    charAt = this.w.charAt(i18);
+                                }
+                                this.b[0] = charAt;
+                                float[] fArr2 = this.e;
+                                if (z2) {
+                                    int[] iArr = this.d;
+                                    fArr = fArr2;
+                                    if (iArr[i18] != i19) {
+                                        iArr[i18] = i19;
+                                        fArr[i18] = this.c.nextFloat();
+                                    }
+                                } else {
+                                    fArr = fArr2;
+                                }
+                                if (z2) {
+                                    i5 = en2.f(fArr[i18], u0, u02);
+                                } else if ((i3 + i13) % 2 == 0) {
+                                    i5 = u0;
+                                } else {
+                                    i5 = u02;
+                                }
+                                paint.setColor(i5);
+                                paint.setAlpha(Math.round(Math.max(0.0f, Math.min(1.0f, f7 / 100.0f)) * paint.getAlpha()));
+                                int save = canvas2.save();
+                                float M = pm.M(1.0f) + f2 + fontMetrics.descent;
+                                if (i13 == 0) {
+                                    f8 = 0.0f;
+                                } else {
+                                    f8 = M;
+                                }
+                                float width = getWidth();
+                                if (i13 != 0) {
+                                    M = getHeight();
+                                }
+                                f9 = 0.0f;
+                                canvas2.clipRect(0.0f, f8, width, M);
+                                i6 = i16;
+                                i7 = 4;
+                                canvas2.drawText(this.b, 0, 1, (i16 * f) + f4, f5 - (pm.M(24.0f) * cos), paint);
+                                canvas2.restoreToCount(save);
+                            }
+                            i16 = i6 + 1;
+                            f16 = f9;
+                            i17 = i7;
+                            i12 = i4;
+                            f3 = 1.0f;
                         }
                     }
-                    g2.H = optDouble;
-                    g2.I = optDouble2;
-                    g2.J = d;
-                    g2.K = elapsedRealtime;
-                } else {
-                    f2gVar2 = f2gVar;
-                    z = true;
-                    str = str2;
                 }
-                String optString = jSONObject.optString("dead");
-                if (!TextUtils.isEmpty(optString) && (g = z1g.g(f2gVar2)) != null) {
-                    int i6 = g.E;
-                    int i7 = f2gVar2.p;
-                    if (i6 != i7) {
-                        g.E = i7;
-                        g.D++;
-                        g.L = z;
-                        StringBuilder p2 = nu8.p("widget ", str, " stopped (");
-                        p2.append(g.D);
-                        p2.append("): ");
-                        p2.append(optString);
-                        ug4.b(p2.toString());
-                        z1g.s(g);
-                        z1g.b();
-                    }
-                }
+                i11 = i3 + 1;
             } else {
-                f2gVar2 = f2gVar;
-            }
-            if (jSONObject.optBoolean("loaded") && f2gVar2.f != null && (zVar = f2gVar2.e) != null) {
-                f2gVar2.h(zVar);
-            } else if (f2gVar2.f() && (k2gVar = f2gVar2.g) != null) {
-                j2g j2gVar = k2gVar.a;
-                j2gVar.h();
-                j2gVar.d();
+                return;
             }
         }
     }
 
     @Override
-    public final void run() {
-        HashMap hashMap;
-        w1g g;
-        String str;
-        switch (this.a) {
-            case 0:
-                a();
-                return;
-            case 1:
-                this.b.e();
-                return;
-            case 2:
-                z zVar = this.b;
-                zVar.r.set(true);
-                zVar.e();
-                return;
-            case 3:
-                z zVar2 = this.b;
-                zVar2.a0 = false;
-                long j = zVar2.v;
-                if (!zVar2.A && j != 0 && zVar2.o.get()) {
-                    if (zVar2.L && SystemClock.uptimeMillis() - zVar2.Z > 15000) {
-                        zVar2.c.f(j);
-                        return;
-                    }
-                    zVar2.a0 = true;
-                    zVar2.a.postDelayed(zVar2.b0, 5000L);
-                    return;
-                }
-                return;
-            case 4:
-                z zVar3 = this.b;
-                long j2 = zVar3.v;
-                long nanoTime = System.nanoTime();
-                long max = (long) (1.0E9d / Math.max(30.0f, nm.r));
-                if (!zVar3.A && j2 != 0 && zVar3.L && zVar3.p.get() && nanoTime - zVar3.c0 >= (max * 9) / 10 && zVar3.o.compareAndSet(false, true)) {
-                    zVar3.p.set(false);
-                    zVar3.c0 = nanoTime;
-                    zVar3.Z = SystemClock.uptimeMillis();
-                    if (!zVar3.a0) {
-                        zVar3.a0 = true;
-                        zVar3.a.postDelayed(zVar3.b0, 5000L);
-                    }
-                    zVar3.c.j(j2, ((float) (nanoTime - zVar3.m)) / 1000000.0f, true, false, false);
-                    return;
-                }
-                zVar3.e();
-                return;
-            case 5:
-                z zVar4 = this.b;
-                zVar4.y.set(false);
-                float f = zVar4.x;
-                if (!zVar4.A) {
-                    zVar4.a.removeCallbacks(zVar4.X);
-                    int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-                    if (i > 0) {
-                        zVar4.a.postDelayed(zVar4.X, (long) Math.ceil(Math.min(f, 3600000.0f)));
-                        return;
-                    } else if (i == 0) {
-                        zVar4.e();
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                return;
-            default:
-                z zVar5 = this.b;
-                synchronized (zVar5.w) {
-                    hashMap = new HashMap(zVar5.w);
-                    zVar5.w.clear();
-                }
-                if (zVar5.T != null) {
-                    for (Map.Entry entry : hashMap.entrySet()) {
-                        f2g f2gVar = zVar5.T;
-                        String str2 = (String) entry.getKey();
-                        JSONObject jSONObject = (JSONObject) entry.getValue();
-                        if (f2gVar.d != null && (g = z1g.g(f2gVar)) != null) {
-                            String a = g.a();
-                            JSONObject jSONObject2 = (JSONObject) z1g.c.get(a);
-                            if (jSONObject2 == null) {
-                                jSONObject2 = new JSONObject();
-                            }
-                            try {
-                                jSONObject2.put(str2, jSONObject);
-                            } catch (Exception unused) {
-                            }
-                            z1g.c.put(a, jSONObject2);
-                            for (w1g w1gVar : z1g.a.values()) {
-                                if (w1gVar.v != null && a.equals(w1gVar.a())) {
-                                    f2g f2gVar2 = w1gVar.v;
-                                    try {
-                                        str = fj6.D0().y.toLanguageTag();
-                                    } catch (Exception unused2) {
-                                        str = null;
-                                    }
-                                    String jSONObject3 = jSONObject2.toString();
-                                    f2gVar2.s = str;
-                                    f2gVar2.t = jSONObject3;
-                                }
-                            }
-                            if ("local".equals(str2)) {
-                                z1g.d.put(a, g);
-                                uua uuaVar = z1g.e;
-                                nm.r(uuaVar);
-                                nm.i3(uuaVar, 1000L);
-                            }
-                        }
-                    }
-                    return;
-                }
-                return;
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.resolveSize((int) Math.ceil(a()), i), View.resolveSize((int) Math.ceil(this.r), i2));
+    }
+
+    @Override
+    public final void onVisibilityChanged(View view, int i) {
+        float b;
+        super.onVisibilityChanged(view, i);
+        if (isShown()) {
+            d();
+            return;
+        }
+        ValueAnimator valueAnimator = this.H;
+        if (valueAnimator != null) {
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.H = null;
+            }
+            if (this.w == null) {
+                b = 0.0f;
+            } else {
+                b = b();
+            }
+            this.x = b;
         }
     }
 }

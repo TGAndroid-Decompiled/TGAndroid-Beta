@@ -1,14 +1,14 @@
 package defpackage;
 
 import org.telegram.tgnet.OutputSerializedData;
-public final class c9c extends y8c {
+public final class c9c extends b9c {
     @Override
     public final String getName() {
-        return "inputPrivacyValueAllowCloseFriends";
+        return "joinChatBotResultApproved";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(793067081);
+        outputSerializedData.writeInt32(-1374344599);
     }
 }

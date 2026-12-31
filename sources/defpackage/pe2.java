@@ -1,34 +1,29 @@
 package defpackage;
-public final class pe2 {
-    public u3c a;
-    public boolean b;
-    public float c;
+public final class pe2 implements jxe {
+    public final byte a;
+    public final s12 b;
+    public final xh1 c;
 
-    public pe2(u3c u3cVar, boolean z) {
-        this.a = u3cVar;
-        this.b = z;
+    public pe2(s12 s12Var, xh1 xh1Var, byte b) {
+        this.a = b;
+        this.b = s12Var;
+        this.c = xh1Var;
     }
 
-    public final void a(int i, int i2, oe2 oe2Var) {
-        float f = i / i2;
-        if (this.c != f) {
-            this.c = f;
-            if (!og5.t5 && oe2Var.f.size() % 2 == 1) {
-                oe2Var.D();
-            }
+    @Override
+    public final void a(ibd ibdVar) {
+        byte b = this.a;
+        xh1 xh1Var = this.c;
+        s12 s12Var = this.b;
+        switch (b) {
+            case 0:
+                s12Var.d();
+                xh1Var.a(ibdVar);
+                return;
+            default:
+                s12Var.d();
+                xh1Var.a(ibdVar);
+                return;
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && pe2.class == obj.getClass()) {
-            pe2 pe2Var = (pe2) obj;
-            if (this.b == pe2Var.b && dc7.G1(this.a.peer) == dc7.G1(pe2Var.a.peer)) {
-                return true;
-            }
-        }
-        return false;
     }
 }

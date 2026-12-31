@@ -1,56 +1,24 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class idb extends AnimatorListenerAdapter {
+public final class idb implements Runnable {
     public final byte a;
-    public final boolean b;
-    public final kdb c;
+    public final neb b;
 
-    public idb(kdb kdbVar, boolean z, byte b) {
+    public idb(neb nebVar, byte b) {
         this.a = b;
-        this.c = kdbVar;
-        this.b = z;
+        this.b = nebVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
         byte b = this.a;
-        kdb kdbVar = this.c;
-        boolean z = this.b;
+        neb nebVar = this.b;
         switch (b) {
             case 0:
-                if (!z) {
-                    kdbVar.h.setVisibility(4);
-                    return;
-                }
+                nebVar.j0(false);
+                nebVar.i2 = null;
                 return;
             default:
-                if (!z) {
-                    kdbVar.y.setVisibility(4);
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        byte b = this.a;
-        kdb kdbVar = this.c;
-        boolean z = this.b;
-        switch (b) {
-            case 0:
-                if (z) {
-                    kdbVar.h.setVisibility(0);
-                    return;
-                }
-                return;
-            default:
-                if (z) {
-                    kdbVar.y.setVisibility(0);
-                    return;
-                }
+                nebVar.T();
                 return;
         }
     }

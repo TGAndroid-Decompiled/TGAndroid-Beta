@@ -1,81 +1,66 @@
 package defpackage;
 
-import android.content.Context;
-import com.google.android.gms.tasks.TaskExecutors;
-import com.google.mlkit.common.internal.MlKitComponentDiscoveryService;
-import java.util.ArrayList;
-import java.util.concurrent.Executor;
-public final class do7 {
-    public static final Object b = new Object();
-    public static do7 c;
-    public us2 a;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.Socket;
+import java.net.SocketException;
+import java.net.SocketTimeoutException;
+import java.util.List;
+import java.util.logging.Level;
+public final class do7 implements Runnable {
+    public final InputStream a;
+    public final Socket b;
+    public final io7 c;
 
-    public static do7 c() {
-        boolean z;
-        do7 do7Var;
-        synchronized (b) {
-            if (c != null) {
-                z = true;
-            } else {
-                z = false;
+    public do7(io7 io7Var, InputStream inputStream, Socket socket) {
+        this.c = io7Var;
+        this.a = inputStream;
+        this.b = socket;
+    }
+
+    @Override
+    public final void run() {
+        OutputStream outputStream;
+        InputStream inputStream = this.a;
+        io7 io7Var = this.c;
+        Socket socket = this.b;
+        OutputStream outputStream2 = null;
+        try {
+            try {
+                outputStream = socket.getOutputStream();
+            } catch (Throwable th) {
+                th = th;
             }
-            ryh.j("MlKitContext has not been initialized", z);
-            do7Var = c;
-            ryh.h(do7Var);
+        } catch (Exception e) {
+            e = e;
         }
-        return do7Var;
-    }
-
-    public static void d(Context context) {
-        synchronized (b) {
-            e(context, TaskExecutors.MAIN_THREAD);
-        }
-    }
-
-    public static do7 e(Context context, Executor executor) {
-        boolean z;
-        do7 do7Var;
-        synchronized (b) {
-            if (c == null) {
-                z = true;
-            } else {
-                z = false;
+        try {
+            qz1 qz1Var = new qz1(io7Var, new pm4((byte) 1), this.a, outputStream, socket.getInetAddress());
+            while (!socket.isClosed()) {
+                qz1Var.d();
             }
-            ryh.j("MlKitContext is already initialized", z);
-            ?? obj = new Object();
-            c = obj;
-            Context applicationContext = context.getApplicationContext();
-            if (applicationContext != null) {
-                context = applicationContext;
+            io7.c(outputStream);
+        } catch (Exception e2) {
+            e = e2;
+            outputStream2 = outputStream;
+            if ((!(e instanceof SocketException) || !"NanoHttpd Shutdown".equals(e.getMessage())) && !(e instanceof SocketTimeoutException)) {
+                io7.d.log(Level.SEVERE, "Communication with the client broken, or an bug in the handler code", (Throwable) e);
             }
-            ArrayList H = new gj2(context, new kq6(MlKitComponentDiscoveryService.class, (byte) 24), (byte) 20).H();
-            ArrayList arrayList = new ArrayList();
-            ArrayList arrayList2 = new ArrayList();
-            kp2 kp2Var = rs2.q;
-            arrayList.addAll(H);
-            arrayList2.add(cs2.c(context, Context.class, new Class[0]));
-            arrayList2.add(cs2.c(obj, do7.class, new Class[0]));
-            us2 us2Var = new us2(executor, arrayList, arrayList2, kp2Var);
-            obj.a = us2Var;
-            us2Var.l(true);
-            do7Var = c;
+            io7.c(outputStream2);
+            io7.c(inputStream);
+            io7.c(socket);
+            ((List) io7Var.c.c).remove(this);
+        } catch (Throwable th2) {
+            th = th2;
+            outputStream2 = outputStream;
+            io7.c(outputStream2);
+            io7.c(inputStream);
+            io7.c(socket);
+            ((List) io7Var.c.c).remove(this);
+            throw th;
         }
-        return do7Var;
-    }
-
-    public final Object a(Class cls) {
-        boolean z;
-        if (c == this) {
-            z = true;
-        } else {
-            z = false;
-        }
-        ryh.j("MlKitContext has been deleted", z);
-        ryh.h(this.a);
-        return this.a.b(cls);
-    }
-
-    public final Context b() {
-        return (Context) a(Context.class);
+        io7.c(inputStream);
+        io7.c(socket);
+        ((List) io7Var.c.c).remove(this);
     }
 }

@@ -1,243 +1,118 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.io.OutputStream;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.charset.Charset;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Map;
-public final class tqg implements t08 {
-    public static final Charset e = Charset.forName("UTF-8");
-    public static final lf4 f = new lf4("key", h50.o(zkg.i(kqg.class, new cpg(1))));
-    public static final lf4 g = new lf4("value", h50.o(zkg.i(kqg.class, new cpg(2))));
-    public static final vdg h = vdg.h;
-    public OutputStream a;
-    public final HashMap b;
-    public final HashMap c;
-    public final c79 d = new c79(this, (byte) 4);
+import java.io.Serializable;
+import java.util.Iterator;
+public final class tqg implements Serializable, Iterable {
+    public static final tqg c = new tqg(twg.b);
+    public static final fqg d;
+    public int a = 0;
+    public final byte[] b;
 
-    public tqg(ByteArrayOutputStream byteArrayOutputStream, HashMap hashMap, HashMap hashMap2) {
-        this.a = byteArrayOutputStream;
-        this.b = hashMap;
-        this.c = hashMap2;
-    }
-
-    public static int j(lf4 lf4Var) {
-        kqg kqgVar = (kqg) lf4Var.b(kqg.class);
-        if (kqgVar != null) {
-            return kqgVar.zza();
+    static {
+        ?? r0;
+        if (bog.a()) {
+            r0 = new Object();
+        } else {
+            r0 = new Object();
         }
-        throw new RuntimeException("Field has no @Protobuf config");
+        d = r0;
     }
 
-    @Override
-    public final t08 a(lf4 lf4Var, Object obj) {
-        c(lf4Var, obj, true);
-        return this;
+    public tqg(byte[] bArr) {
+        this.b = bArr;
     }
 
-    public final void b(lf4 lf4Var, double d, boolean z) {
-        if (z && d == 0.0d) {
-            return;
-        }
-        l((j(lf4Var) << 3) | 1);
-        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putDouble(d).array());
+    public static tqg g(int i, int i2, byte[] bArr) {
+        return new tqg(d.c(i, i2, bArr));
     }
 
-    public final void c(lf4 lf4Var, Object obj, boolean z) {
-        if (obj != null) {
-            if (obj instanceof CharSequence) {
-                CharSequence charSequence = (CharSequence) obj;
-                if (!z || charSequence.length() != 0) {
-                    l((j(lf4Var) << 3) | 2);
-                    byte[] bytes = charSequence.toString().getBytes(e);
-                    l(bytes.length);
-                    this.a.write(bytes);
-                }
-            } else if (obj instanceof Collection) {
-                for (Object obj2 : (Collection) obj) {
-                    c(lf4Var, obj2, false);
-                }
-            } else if (obj instanceof Map) {
-                for (Map.Entry entry : ((Map) obj).entrySet()) {
-                    k(h, lf4Var, entry, false);
-                }
-            } else if (obj instanceof Double) {
-                b(lf4Var, ((Double) obj).doubleValue(), z);
-            } else if (obj instanceof Float) {
-                float floatValue = ((Float) obj).floatValue();
-                if (!z || floatValue != 0.0f) {
-                    l((j(lf4Var) << 3) | 5);
-                    this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putFloat(floatValue).array());
-                }
-            } else if (obj instanceof Number) {
-                i(lf4Var, ((Number) obj).longValue(), z);
-            } else if (obj instanceof Boolean) {
-                h(lf4Var, ((Boolean) obj).booleanValue() ? 1 : 0, z);
-            } else if (obj instanceof byte[]) {
-                byte[] bArr = (byte[]) obj;
-                if (z && bArr.length == 0) {
-                    return;
-                }
-                l((j(lf4Var) << 3) | 2);
-                l(bArr.length);
-                this.a.write(bArr);
-            } else {
-                s08 s08Var = (s08) this.b.get(obj.getClass());
-                if (s08Var != null) {
-                    k(s08Var, lf4Var, obj, z);
-                    return;
-                }
-                dcf dcfVar = (dcf) this.c.get(obj.getClass());
-                if (dcfVar != null) {
-                    c79 c79Var = this.d;
-                    c79Var.b = false;
-                    c79Var.d = lf4Var;
-                    c79Var.c = z;
-                    dcfVar.a(obj, c79Var);
-                } else if (obj instanceof ypg) {
-                    h(lf4Var, ((ypg) obj).zza(), true);
-                } else if (obj instanceof Enum) {
-                    h(lf4Var, ((Enum) obj).ordinal(), true);
-                } else {
-                    k(vdg.i, lf4Var, obj, z);
-                }
-            }
-        }
+    public final int c() {
+        return 0;
     }
 
-    @Override
-    public final t08 d(lf4 lf4Var, boolean z) {
-        h(lf4Var, z ? 1 : 0, true);
-        return this;
-    }
-
-    @Override
-    public final t08 e(lf4 lf4Var, int i) {
-        h(lf4Var, i, true);
-        return this;
-    }
-
-    @Override
-    public final t08 f(lf4 lf4Var, double d) {
-        b(lf4Var, d, true);
-        return this;
-    }
-
-    @Override
-    public final t08 g(lf4 lf4Var, long j) {
-        i(lf4Var, j, true);
-        return this;
-    }
-
-    public final void h(lf4 lf4Var, int i, boolean z) {
-        if (!z || i != 0) {
-            kqg kqgVar = (kqg) lf4Var.b(kqg.class);
-            if (kqgVar != null) {
-                int ordinal = kqgVar.zzb().ordinal();
-                if (ordinal != 0) {
-                    if (ordinal != 1) {
-                        if (ordinal != 2) {
-                            return;
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if ((obj instanceof tqg) && size() == ((tqg) obj).size()) {
+                if (size() != 0) {
+                    if (obj instanceof tqg) {
+                        tqg tqgVar = (tqg) obj;
+                        int i = this.a;
+                        int i2 = tqgVar.a;
+                        if (i == 0 || i2 == 0 || i == i2) {
+                            int size = size();
+                            if (size <= tqgVar.size()) {
+                                if (size <= tqgVar.size()) {
+                                    byte[] bArr = tqgVar.b;
+                                    int c2 = c() + size;
+                                    int c3 = c();
+                                    int c4 = tqgVar.c();
+                                    while (c3 < c2) {
+                                        if (this.b[c3] != bArr[c4]) {
+                                            return false;
+                                        }
+                                        c3++;
+                                        c4++;
+                                    }
+                                    return true;
+                                }
+                                int size2 = tqgVar.size();
+                                StringBuilder sb = new StringBuilder(59);
+                                sb.append("Ran off end of other: 0, ");
+                                sb.append(size);
+                                sb.append(", ");
+                                sb.append(size2);
+                                throw new IllegalArgumentException(sb.toString());
+                            }
+                            int size3 = size();
+                            StringBuilder sb2 = new StringBuilder(40);
+                            sb2.append("Length too large: ");
+                            sb2.append(size);
+                            sb2.append(size3);
+                            throw new IllegalArgumentException(sb2.toString());
                         }
-                        l((kqgVar.zza() << 3) | 5);
-                        this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(i).array());
-                        return;
+                        return false;
                     }
-                    l(kqgVar.zza() << 3);
-                    l((i << 1) ^ (i >> 31));
-                    return;
+                    return obj.equals(this);
                 }
-                l(kqgVar.zza() << 3);
-                l(i);
-                return;
+                return true;
             }
-            throw new RuntimeException("Field has no @Protobuf config");
+            return false;
         }
+        return true;
     }
 
-    public final void i(lf4 lf4Var, long j, boolean z) {
-        if (!z || j != 0) {
-            kqg kqgVar = (kqg) lf4Var.b(kqg.class);
-            if (kqgVar != null) {
-                int ordinal = kqgVar.zzb().ordinal();
-                if (ordinal != 0) {
-                    if (ordinal != 1) {
-                        if (ordinal != 2) {
-                            return;
-                        }
-                        l((kqgVar.zza() << 3) | 1);
-                        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(j).array());
-                        return;
-                    }
-                    l(kqgVar.zza() << 3);
-                    m((j << 1) ^ (j >> 63));
-                    return;
-                }
-                l(kqgVar.zza() << 3);
-                m(j);
-                return;
-            }
-            throw new RuntimeException("Field has no @Protobuf config");
-        }
+    public final byte h(int i) {
+        return this.b[i];
     }
 
-    public final void k(s08 s08Var, lf4 lf4Var, Object obj, boolean z) {
-        q96 q96Var = new q96((byte) 4);
-        q96Var.b = 0L;
-        try {
-            OutputStream outputStream = this.a;
-            this.a = q96Var;
-            s08Var.a(obj, this);
-            this.a = outputStream;
-            long j = q96Var.b;
-            q96Var.close();
-            if (z && j == 0) {
-                return;
+    public final int hashCode() {
+        int i = this.a;
+        if (i == 0) {
+            int size = size();
+            int c2 = c();
+            int i2 = size;
+            for (int i3 = c2; i3 < c2 + size; i3++) {
+                i2 = (i2 * 31) + this.b[i3];
             }
-            l((j(lf4Var) << 3) | 2);
-            m(j);
-            s08Var.a(obj, this);
-        } catch (Throwable th) {
-            try {
-                q96Var.close();
-            } catch (Throwable th2) {
-                try {
-                    Throwable.class.getDeclaredMethod("addSuppressed", Throwable.class).invoke(th, th2);
-                } catch (Exception unused) {
-                }
+            if (i2 == 0) {
+                i2 = 1;
             }
-            throw th;
+            this.a = i2;
+            return i2;
         }
+        return i;
     }
 
-    public final void l(int i) {
-        while (true) {
-            int i2 = ((i & (-128)) > 0L ? 1 : ((i & (-128)) == 0L ? 0 : -1));
-            OutputStream outputStream = this.a;
-            if (i2 != 0) {
-                outputStream.write((i & 127) | 128);
-                i >>>= 7;
-            } else {
-                outputStream.write(i & 127);
-                return;
-            }
-        }
+    @Override
+    public final Iterator iterator() {
+        return new s61(this);
     }
 
-    public final void m(long j) {
-        while (true) {
-            int i = (((-128) & j) > 0L ? 1 : (((-128) & j) == 0L ? 0 : -1));
-            OutputStream outputStream = this.a;
-            if (i != 0) {
-                outputStream.write((((int) j) & 127) | 128);
-                j >>>= 7;
-            } else {
-                outputStream.write(((int) j) & 127);
-                return;
-            }
-        }
+    public final int size() {
+        return this.b.length;
+    }
+
+    public final String toString() {
+        return String.format("<ByteString@%s size=%d>", Integer.toHexString(System.identityHashCode(this)), Integer.valueOf(size()));
     }
 }

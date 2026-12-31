@@ -4,97 +4,177 @@ import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
+import android.text.InputFilter;
+import android.util.AttributeSet;
 import android.view.ActionMode;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-import android.widget.CheckedTextView;
-public final class zp extends CheckedTextView implements gre {
-    public final aq a;
-    public final tz4 b;
-    public final bs c;
-    public uq d;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+public final class zp extends Button implements c0f {
+    public final dx4 a;
+    public final ds b;
+    public wq c;
 
-    public zp(android.content.Context r8, android.util.AttributeSet r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zp.<init>(android.content.Context, android.util.AttributeSet):void");
+    public zp(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet, 2130968648);
+        a0f.a(context);
+        xxe.a(getContext(), this);
+        dx4 dx4Var = new dx4(this);
+        this.a = dx4Var;
+        dx4Var.h(attributeSet, 2130968648);
+        ds dsVar = new ds(this);
+        this.b = dsVar;
+        dsVar.f(attributeSet, 2130968648);
+        dsVar.b();
+        getEmojiTextViewHelper().a(attributeSet, 2130968648);
     }
 
-    private uq getEmojiTextViewHelper() {
-        uq uqVar = this.d;
-        if (uqVar == null) {
-            uq uqVar2 = new uq(this);
-            this.d = uqVar2;
-            return uqVar2;
+    private wq getEmojiTextViewHelper() {
+        wq wqVar = this.c;
+        if (wqVar == null) {
+            wq wqVar2 = new wq(this);
+            this.c = wqVar2;
+            return wqVar2;
         }
-        return uqVar;
+        return wqVar;
     }
 
     @Override
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        bs bsVar = this.c;
-        if (bsVar != null) {
-            bsVar.b();
+        dx4 dx4Var = this.a;
+        if (dx4Var != null) {
+            dx4Var.b();
         }
-        tz4 tz4Var = this.b;
-        if (tz4Var != null) {
-            tz4Var.b();
-        }
-        aq aqVar = this.a;
-        if (aqVar != null) {
-            aqVar.b();
+        ds dsVar = this.b;
+        if (dsVar != null) {
+            dsVar.b();
         }
     }
 
     @Override
+    public int getAutoSizeMaxTextSize() {
+        if (esf.b) {
+            return super.getAutoSizeMaxTextSize();
+        }
+        ds dsVar = this.b;
+        if (dsVar != null) {
+            return Math.round(dsVar.i.e);
+        }
+        return -1;
+    }
+
+    @Override
+    public int getAutoSizeMinTextSize() {
+        if (esf.b) {
+            return super.getAutoSizeMinTextSize();
+        }
+        ds dsVar = this.b;
+        if (dsVar != null) {
+            return Math.round(dsVar.i.d);
+        }
+        return -1;
+    }
+
+    @Override
+    public int getAutoSizeStepGranularity() {
+        if (esf.b) {
+            return super.getAutoSizeStepGranularity();
+        }
+        ds dsVar = this.b;
+        if (dsVar != null) {
+            return Math.round(dsVar.i.c);
+        }
+        return -1;
+    }
+
+    @Override
+    public int[] getAutoSizeTextAvailableSizes() {
+        if (esf.b) {
+            return super.getAutoSizeTextAvailableSizes();
+        }
+        ds dsVar = this.b;
+        if (dsVar != null) {
+            return dsVar.i.f;
+        }
+        return new int[0];
+    }
+
+    @Override
+    public int getAutoSizeTextType() {
+        if (esf.b) {
+            if (super.getAutoSizeTextType() == 1) {
+                return 1;
+            }
+            return 0;
+        }
+        ds dsVar = this.b;
+        if (dsVar != null) {
+            return dsVar.i.a;
+        }
+        return 0;
+    }
+
+    @Override
     public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return w3i.d(super.getCustomSelectionActionModeCallback());
+        return sci.d(super.getCustomSelectionActionModeCallback());
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        tz4 tz4Var = this.b;
-        if (tz4Var != null) {
-            return tz4Var.f();
+        dx4 dx4Var = this.a;
+        if (dx4Var != null) {
+            return dx4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        tz4 tz4Var = this.b;
-        if (tz4Var != null) {
-            return tz4Var.g();
-        }
-        return null;
-    }
-
-    public ColorStateList getSupportCheckMarkTintList() {
-        aq aqVar = this.a;
-        if (aqVar != null) {
-            return (ColorStateList) aqVar.a;
-        }
-        return null;
-    }
-
-    public PorterDuff.Mode getSupportCheckMarkTintMode() {
-        aq aqVar = this.a;
-        if (aqVar != null) {
-            return (PorterDuff.Mode) aqVar.b;
+        dx4 dx4Var = this.a;
+        if (dx4Var != null) {
+            return dx4Var.g();
         }
         return null;
     }
 
     public ColorStateList getSupportCompoundDrawablesTintList() {
-        return this.c.d();
+        return this.b.d();
     }
 
     public PorterDuff.Mode getSupportCompoundDrawablesTintMode() {
-        return this.c.e();
+        return this.b.e();
     }
 
     @Override
-    public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
-        InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
-        vsg.a(editorInfo, onCreateInputConnection, this);
-        return onCreateInputConnection;
+    public final void onInitializeAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
+        super.onInitializeAccessibilityEvent(accessibilityEvent);
+        accessibilityEvent.setClassName(Button.class.getName());
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName(Button.class.getName());
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        ds dsVar = this.b;
+        if (dsVar != null && !esf.b) {
+            dsVar.i.a();
+        }
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.onTextChanged(charSequence, i, i2, i3);
+        ds dsVar = this.b;
+        if (dsVar != null) {
+            ns nsVar = dsVar.i;
+            if (!esf.b && nsVar.f()) {
+                nsVar.a();
+            }
+        }
     }
 
     @Override
@@ -104,121 +184,130 @@ public final class zp extends CheckedTextView implements gre {
     }
 
     @Override
+    public final void setAutoSizeTextTypeUniformWithConfiguration(int i, int i2, int i3, int i4) {
+        if (esf.b) {
+            super.setAutoSizeTextTypeUniformWithConfiguration(i, i2, i3, i4);
+            return;
+        }
+        ds dsVar = this.b;
+        if (dsVar != null) {
+            dsVar.i(i, i2, i3, i4);
+        }
+    }
+
+    @Override
+    public final void setAutoSizeTextTypeUniformWithPresetSizes(int[] iArr, int i) {
+        if (esf.b) {
+            super.setAutoSizeTextTypeUniformWithPresetSizes(iArr, i);
+            return;
+        }
+        ds dsVar = this.b;
+        if (dsVar != null) {
+            dsVar.j(iArr, i);
+        }
+    }
+
+    @Override
+    public void setAutoSizeTextTypeWithDefaults(int i) {
+        if (esf.b) {
+            super.setAutoSizeTextTypeWithDefaults(i);
+            return;
+        }
+        ds dsVar = this.b;
+        if (dsVar != null) {
+            dsVar.k(i);
+        }
+    }
+
+    @Override
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        tz4 tz4Var = this.b;
-        if (tz4Var != null) {
-            tz4Var.i();
+        dx4 dx4Var = this.a;
+        if (dx4Var != null) {
+            dx4Var.i();
         }
     }
 
     @Override
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        tz4 tz4Var = this.b;
-        if (tz4Var != null) {
-            tz4Var.j(i);
-        }
-    }
-
-    @Override
-    public void setCheckMarkDrawable(Drawable drawable) {
-        super.setCheckMarkDrawable(drawable);
-        aq aqVar = this.a;
-        if (aqVar != null) {
-            if (aqVar.e) {
-                aqVar.e = false;
-                return;
-            }
-            aqVar.e = true;
-            aqVar.b();
-        }
-    }
-
-    @Override
-    public final void setCompoundDrawables(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        super.setCompoundDrawables(drawable, drawable2, drawable3, drawable4);
-        bs bsVar = this.c;
-        if (bsVar != null) {
-            bsVar.b();
-        }
-    }
-
-    @Override
-    public final void setCompoundDrawablesRelative(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        super.setCompoundDrawablesRelative(drawable, drawable2, drawable3, drawable4);
-        bs bsVar = this.c;
-        if (bsVar != null) {
-            bsVar.b();
+        dx4 dx4Var = this.a;
+        if (dx4Var != null) {
+            dx4Var.j(i);
         }
     }
 
     @Override
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(w3i.e(callback, this));
+        super.setCustomSelectionActionModeCallback(sci.e(callback, this));
     }
 
     public void setEmojiCompatEnabled(boolean z) {
         getEmojiTextViewHelper().c(z);
     }
 
+    @Override
+    public void setFilters(InputFilter[] inputFilterArr) {
+        super.setFilters(((xvh) getEmojiTextViewHelper().b.b).a(inputFilterArr));
+    }
+
+    public void setSupportAllCaps(boolean z) {
+        ds dsVar = this.b;
+        if (dsVar != null) {
+            dsVar.a.setAllCaps(z);
+        }
+    }
+
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        tz4 tz4Var = this.b;
-        if (tz4Var != null) {
-            tz4Var.p(colorStateList);
+        dx4 dx4Var = this.a;
+        if (dx4Var != null) {
+            dx4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        tz4 tz4Var = this.b;
-        if (tz4Var != null) {
-            tz4Var.q(mode);
-        }
-    }
-
-    public void setSupportCheckMarkTintList(ColorStateList colorStateList) {
-        aq aqVar = this.a;
-        if (aqVar != null) {
-            aqVar.a = colorStateList;
-            aqVar.c = true;
-            aqVar.b();
-        }
-    }
-
-    public void setSupportCheckMarkTintMode(PorterDuff.Mode mode) {
-        aq aqVar = this.a;
-        if (aqVar != null) {
-            aqVar.b = mode;
-            aqVar.d = true;
-            aqVar.b();
+        dx4 dx4Var = this.a;
+        if (dx4Var != null) {
+            dx4Var.q(mode);
         }
     }
 
     @Override
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
-        bs bsVar = this.c;
-        bsVar.l(colorStateList);
-        bsVar.b();
+        ds dsVar = this.b;
+        dsVar.l(colorStateList);
+        dsVar.b();
     }
 
     @Override
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
-        bs bsVar = this.c;
-        bsVar.m(mode);
-        bsVar.b();
+        ds dsVar = this.b;
+        dsVar.m(mode);
+        dsVar.b();
     }
 
     @Override
     public final void setTextAppearance(Context context, int i) {
         super.setTextAppearance(context, i);
-        bs bsVar = this.c;
-        if (bsVar != null) {
-            bsVar.g(context, i);
+        ds dsVar = this.b;
+        if (dsVar != null) {
+            dsVar.g(context, i);
         }
     }
 
     @Override
-    public void setCheckMarkDrawable(int i) {
-        setCheckMarkDrawable(wsg.a(getContext(), i));
+    public final void setTextSize(int i, float f) {
+        boolean z = esf.b;
+        if (z) {
+            super.setTextSize(i, f);
+            return;
+        }
+        ds dsVar = this.b;
+        if (dsVar != null) {
+            ns nsVar = dsVar.i;
+            if (!z && !nsVar.f()) {
+                nsVar.g(f, i);
+            }
+        }
     }
 }

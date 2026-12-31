@@ -1,22 +1,17 @@
 package defpackage;
-public abstract class mvh {
-    public static float a(float f, float f2, float f3) {
-        if (f < f2) {
-            return f2;
-        }
-        if (f > f3) {
-            return f3;
-        }
-        return f;
+public final class mvh implements lw7 {
+    public static final mvh a = new Object();
+
+    static {
+        emg.o(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, new rwg(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    public static int b(int i, int i2, int i3) {
-        if (i < i2) {
-            return i2;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
         }
-        if (i > i3) {
-            return i3;
-        }
-        return i;
+        throw new ClassCastException();
     }
 }

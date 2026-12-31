@@ -1,28 +1,36 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
-public final class tb7 implements zm {
+public final class tb7 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final gg7 b;
+    public final rfd c;
 
-    public tb7(Object obj, byte b) {
+    public tb7(gg7 gg7Var, rfd rfdVar, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = gg7Var;
+        this.c = rfdVar;
     }
 
     @Override
-    public final void a(TLRPC.Document document) {
+    public final void run() {
         byte b = this.a;
-        Object obj = this.b;
+        rfd rfdVar = this.c;
+        gg7 gg7Var = this.b;
         switch (b) {
             case 0:
-                nm.h3(new y57((dc7) obj, document, (byte) 4));
-                return;
-            case 1:
-                nm.h3(new b99((m99) obj, document));
+                if (rfdVar != null) {
+                    gg7Var.w5 = rfdVar;
+                    gg7Var.getNotificationCenter().k(356, new Object[0]);
+                    return;
+                }
                 return;
             default:
-                nm.h3(new o1b((kdb) obj, document, (byte) 22));
+                je7 je7Var = gg7Var.v5;
+                if (rfdVar != null) {
+                    gg7Var.w5 = rfdVar;
+                    gg7Var.getNotificationCenter().k(356, new Object[0]);
+                }
+                pm.r(je7Var);
+                pm.i3(je7Var, 3600010L);
                 return;
         }
     }

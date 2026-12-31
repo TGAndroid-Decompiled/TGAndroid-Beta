@@ -1,11 +1,17 @@
 package defpackage;
-
-import java.util.Collections;
-import java.util.Map;
-public abstract class l3h {
-    public static final int a = 0;
+public final class l3h implements lw7 {
+    public static final l3h a = new Object();
 
     static {
-        Map map = Collections.EMPTY_MAP;
+        emg.o(emg.h(amg.class, emg.l(emg.h(amg.class, new tkg(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

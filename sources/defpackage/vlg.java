@@ -1,17 +1,4 @@
 package defpackage;
-public final class vlg implements s08 {
-    public static final vlg a = new Object();
-
-    static {
-        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public abstract class vlg extends xcg implements wlg {
+    public static final int b = 0;
 }

@@ -3,47 +3,55 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class y4d extends TLObject {
-    public static final int a = 0;
-    public long bot_id;
-    public String browser;
-    public int date_active;
-    public int date_created;
-    public String domain;
-    public long hash;
-    public String ip;
-    public String platform;
-    public String region;
+public final class y4d extends a2d {
+    private int flags;
+    public int msg_id;
+    public bnc peer;
+    public ygc reactions;
+    public bnc saved_peer_id;
+    public int top_msg_id;
+    public boolean updateUnreadState;
 
     @Override
     public final String getName() {
-        return "webAuthorization";
+        return "updateMessageReactions";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.hash = inputSerializedData.readInt64(z);
-        this.bot_id = inputSerializedData.readInt64(z);
-        this.domain = inputSerializedData.readString(z);
-        this.browser = inputSerializedData.readString(z);
-        this.platform = inputSerializedData.readString(z);
-        this.date_created = inputSerializedData.readInt32(z);
-        this.date_active = inputSerializedData.readInt32(z);
-        this.ip = inputSerializedData.readString(z);
-        this.region = inputSerializedData.readString(z);
+        this.flags = inputSerializedData.readInt32(z);
+        this.peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.msg_id = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.top_msg_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.saved_peer_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.reactions = ygc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1493633966);
-        outputSerializedData.writeInt64(this.hash);
-        outputSerializedData.writeInt64(this.bot_id);
-        outputSerializedData.writeString(this.domain);
-        outputSerializedData.writeString(this.browser);
-        outputSerializedData.writeString(this.platform);
-        outputSerializedData.writeInt32(this.date_created);
-        outputSerializedData.writeInt32(this.date_active);
-        outputSerializedData.writeString(this.ip);
-        outputSerializedData.writeString(this.region);
+        boolean z;
+        outputSerializedData.writeInt32(506035194);
+        int i = this.flags;
+        if (this.saved_peer_id != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 2, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.top_msg_id);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.saved_peer_id.serializeToStream(outputSerializedData);
+        }
+        this.reactions.serializeToStream(outputSerializedData);
     }
 }

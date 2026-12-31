@@ -1,21 +1,17 @@
 package defpackage;
+public final class xqh implements lw7 {
+    public static final xqh a = new Object();
 
-import java.nio.ByteBuffer;
-public abstract class xqh {
-    public static int a(ByteBuffer byteBuffer, int i, int i2) {
-        int i3 = 0;
-        while (i < i2) {
-            int i4 = byteBuffer.get(i) & 255;
-            if (i3 >= 2 && i4 == 1) {
-                return i - 2;
-            }
-            if (i4 == 0) {
-                i3++;
-            } else {
-                i3 = 0;
-            }
-            i++;
+    static {
+        emg.o(emg.j(yxg.class, new rwg(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
         }
-        return i2;
+        throw new ClassCastException();
     }
 }

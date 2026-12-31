@@ -1,44 +1,35 @@
 package defpackage;
 
-import android.util.Log;
-import j$.util.Objects;
-import java.util.regex.Pattern;
-public final class ewe {
-    public static final Pattern d = Pattern.compile("[a-zA-Z0-9-_.~%]{1,900}");
-    public final String a;
-    public final String b;
-    public final String c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.ThemeEditorView;
+import org.telegram.ui.Components.t;
+public final class ewe extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ThemeEditorView b;
 
-    public ewe(String str, String str2) {
-        String str3;
-        if (str2 != null && str2.startsWith("/topics/")) {
-            Log.w("FirebaseMessaging", "Format /topics/topic-name is deprecated. Only 'topic-name' should be used in " + str + ".");
-            str3 = str2.substring(8);
-        } else {
-            str3 = str2;
-        }
-        if (str3 != null && d.matcher(str3).matches()) {
-            this.a = str3;
-            this.b = str;
-            this.c = sh4.r(str, "!", str2);
-            return;
-        }
-        ej6.j(zt6.o("Invalid topic name: ", str3, " does not match the allowed format [a-zA-Z0-9-_.~%]{1,900}."));
-        throw null;
+    public ewe(ThemeEditorView themeEditorView, byte b) {
+        this.a = b;
+        this.b = themeEditorView;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof ewe) {
-            ewe eweVar = (ewe) obj;
-            if (this.a.equals(eweVar.a) && this.b.equals(eweVar.b)) {
-                return true;
-            }
-            return false;
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ThemeEditorView themeEditorView = this.b;
+        switch (b) {
+            case 0:
+                t tVar = themeEditorView.c;
+                if (tVar != null) {
+                    tVar.setBackground(null);
+                    themeEditorView.j.removeView(themeEditorView.c);
+                    return;
+                }
+                return;
+            default:
+                ave.w1(themeEditorView.o, true, false, false);
+                themeEditorView.a();
+                return;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.b, this.a);
     }
 }

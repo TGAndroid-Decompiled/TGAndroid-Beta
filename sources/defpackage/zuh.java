@@ -1,25 +1,19 @@
 package defpackage;
 
-import java.util.Map;
-public abstract class zuh {
-    public static int a(int i) {
-        if (i < 3) {
-            seh.b(i, "expectedSize");
-            return i + 1;
-        } else if (i < 1073741824) {
-            return (int) Math.ceil(i / 0.75d);
-        } else {
-            return Integer.MAX_VALUE;
-        }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class zuh extends e4 {
+    public static final Parcelable.Creator<zuh> CREATOR = new avh((byte) 6);
+    public final byte[] a;
+
+    public zuh(byte[] bArr) {
+        this.a = bArr;
     }
 
-    public static boolean b(Map map, Object obj) {
-        if (map == obj) {
-            return true;
-        }
-        if (obj instanceof Map) {
-            return map.entrySet().equals(((Map) obj).entrySet());
-        }
-        return false;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.c(parcel, 2, this.a);
+        o8i.s(parcel, r);
     }
 }

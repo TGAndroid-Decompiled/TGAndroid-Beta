@@ -1,108 +1,202 @@
 package defpackage;
 
-import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
-import android.view.ContextThemeWrapper;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.io.Serializable;
+import android.util.Pair;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.TreeSet;
 public final class odf {
-    public String a;
-    public Object b;
-    public Object c;
-    public Object d;
-    public Object e;
-    public Object f;
-    public Object g;
-    public Object h = new y73();
-    public Serializable i = new ArrayList();
-    public Serializable j = new ArrayList();
-    public Object k = new axe(this, (byte) 20);
+    public final String a;
+    public final String b;
+    public final boolean c;
+    public final long d;
+    public final long e;
+    public final sdf f;
+    public final String[] g;
+    public final String h;
+    public final String i;
+    public final odf j;
+    public final HashMap k;
+    public final HashMap l;
+    public ArrayList m;
 
-    public odf(ContextThemeWrapper contextThemeWrapper, lt8 lt8Var, fk8 fk8Var) {
-        this.f = contextThemeWrapper;
-        this.g = fk8Var;
-        z06 z06Var = new z06(this, contextThemeWrapper);
-        this.b = z06Var;
-        z06Var.setFitItems(true);
-        a8 c = r7.c(false, false, z06Var, 2131232072, fj6.M0(2131753710, null), false, null);
-        c.setOnClickListener(new z80(lt8Var, (byte) 4));
-        c.d(-328966, -328966);
-        c.setSelectorColor(268435455);
-        FrameLayout frameLayout = new FrameLayout(contextThemeWrapper);
-        frameLayout.setMinimumWidth(nm.M(196.0f));
-        frameLayout.setBackgroundColor(-15198184);
-        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-1, nm.M(8.0f));
-        if (fj6.a0) {
-            layoutParams.gravity = 5;
+    public odf(String str, String str2, long j, long j2, sdf sdfVar, String[] strArr, String str3, String str4, odf odfVar) {
+        boolean z;
+        this.a = str;
+        this.b = str2;
+        this.i = str4;
+        this.f = sdfVar;
+        this.g = strArr;
+        if (str2 != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        z06Var.a(frameLayout, layoutParams);
-        LinearLayout linearLayout = new LinearLayout(contextThemeWrapper);
-        this.c = linearLayout;
-        linearLayout.setOrientation(1);
-        z06Var.addView(linearLayout);
-        LinearLayout linearLayout2 = new LinearLayout(contextThemeWrapper);
-        this.d = linearLayout2;
-        linearLayout2.setOrientation(1);
-        cm3 cm3Var = new cm3(contextThemeWrapper, (byte) 7);
-        this.e = cm3Var;
-        cm3Var.setVerticalScrollBarEnabled(false);
-        cm3Var.setNestedScrollingEnabled(true);
-        cm3Var.addView(linearLayout2);
+        this.c = z;
+        this.d = j;
+        this.e = j2;
+        str3.getClass();
+        this.h = str3;
+        this.j = odfVar;
+        this.k = new HashMap();
+        this.l = new HashMap();
     }
 
-    public static SpannableStringBuilder b(long j) {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        SpannableString spannableString = new SpannableString("s ");
-        to2 to2Var = new to2(2131232243, 0);
-        to2Var.w = 90.0f;
-        to2Var.r = 0.0f;
-        to2Var.s = nm.M(1.0f);
-        to2Var.K = 0.85f;
-        spannableString.setSpan(to2Var, 0, 1, 33);
-        spannableStringBuilder.append((CharSequence) spannableString);
-        spannableStringBuilder.append(nm.j0(j, false, false));
-        return spannableStringBuilder;
+    public static odf a(String str) {
+        return new odf(null, str.replaceAll("\r\n", "\n").replaceAll(" *\n *", "\n").replaceAll("\n", " ").replaceAll("[ \t\\x0B\f\r]+", " "), -9223372036854775807L, -9223372036854775807L, null, null, "", null, null);
     }
 
-    public final a8 a(LinearLayout linearLayout, String str) {
-        a8 a8Var = new a8(2, (y73) this.h, (ContextThemeWrapper) this.f, false, false);
-        a8Var.k(str, 0, null);
-        a8Var.setMinimumWidth(nm.M(196.0f));
-        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-1, nm.M(48.0f));
-        if (fj6.a0) {
-            layoutParams.gravity = 5;
+    public static SpannableStringBuilder e(String str, TreeMap treeMap) {
+        if (!treeMap.containsKey(str)) {
+            u43 u43Var = new u43();
+            u43Var.a = new SpannableStringBuilder();
+            u43Var.b = null;
+            treeMap.put(str, u43Var);
         }
-        linearLayout.addView(a8Var, layoutParams);
-        return a8Var;
+        CharSequence charSequence = ((u43) treeMap.get(str)).a;
+        charSequence.getClass();
+        return (SpannableStringBuilder) charSequence;
     }
 
-    public final void c() {
-        ArrayList arrayList = (ArrayList) this.i;
-        if (this.a != null) {
-            for (int i = 0; i < arrayList.size(); i++) {
-                a8 a8Var = (a8) arrayList.get(i);
-                String[] o = qi6.o(this.a, (String) ((ArrayList) this.j).get(i));
-                CharSequence charSequence = null;
-                if (qi6.d(o)) {
-                    long[] p = qi6.p(o);
-                    long j = p[1];
-                    if (j > 0) {
-                        charSequence = fj6.a0(null, null, 2131744126, nm.j0(Math.min(p[0], j), false, false), nm.j0(p[1], false, false));
+    public final odf b(int i) {
+        ArrayList arrayList = this.m;
+        if (arrayList != null) {
+            return (odf) arrayList.get(i);
+        }
+        throw new IndexOutOfBoundsException();
+    }
+
+    public final int c() {
+        ArrayList arrayList = this.m;
+        if (arrayList == null) {
+            return 0;
+        }
+        return arrayList.size();
+    }
+
+    public final void d(TreeSet treeSet, boolean z) {
+        boolean z2;
+        String str = this.a;
+        boolean equals = "p".equals(str);
+        boolean equals2 = "div".equals(str);
+        if (z || equals || (equals2 && this.i != null)) {
+            long j = this.d;
+            if (j != -9223372036854775807L) {
+                treeSet.add(Long.valueOf(j));
+            }
+            long j2 = this.e;
+            if (j2 != -9223372036854775807L) {
+                treeSet.add(Long.valueOf(j2));
+            }
+        }
+        if (this.m != null) {
+            for (int i = 0; i < this.m.size(); i++) {
+                odf odfVar = (odf) this.m.get(i);
+                if (!z && !equals) {
+                    z2 = false;
+                } else {
+                    z2 = true;
+                }
+                odfVar.d(treeSet, z2);
+            }
+        }
+    }
+
+    public final boolean f(long j) {
+        long j2 = this.d;
+        int i = (j2 > (-9223372036854775807L) ? 1 : (j2 == (-9223372036854775807L) ? 0 : -1));
+        long j3 = this.e;
+        if (i != 0 || j3 != -9223372036854775807L) {
+            if (j2 > j || j3 != -9223372036854775807L) {
+                if (j2 != -9223372036854775807L || j >= j3) {
+                    if (j2 <= j && j < j3) {
+                        return true;
                     }
-                } else if (!qi6.b(o)) {
-                    long m = qi6.m(o);
-                    if (m > 0) {
-                        charSequence = b(m);
+                    return false;
+                }
+                return true;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    public final void g(long j, String str, ArrayList arrayList) {
+        String str2;
+        String str3 = this.h;
+        if (!"".equals(str3)) {
+            str = str3;
+        }
+        if (f(j) && "div".equals(this.a) && (str2 = this.i) != null) {
+            arrayList.add(new Pair(str, str2));
+            return;
+        }
+        for (int i = 0; i < c(); i++) {
+            b(i).g(j, str, arrayList);
+        }
+    }
+
+    public final void h(long r21, java.util.Map r23, java.util.HashMap r24, java.lang.String r25, java.util.TreeMap r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.odf.h(long, java.util.Map, java.util.HashMap, java.lang.String, java.util.TreeMap):void");
+    }
+
+    public final void i(long j, boolean z, String str, TreeMap treeMap) {
+        String str2;
+        boolean z2;
+        HashMap hashMap = this.k;
+        hashMap.clear();
+        HashMap hashMap2 = this.l;
+        hashMap2.clear();
+        String str3 = this.a;
+        if (!"metadata".equals(str3)) {
+            String str4 = this.h;
+            if ("".equals(str4)) {
+                str2 = str;
+            } else {
+                str2 = str4;
+            }
+            if (this.c && z) {
+                SpannableStringBuilder e = e(str2, treeMap);
+                String str5 = this.b;
+                str5.getClass();
+                e.append((CharSequence) str5);
+            } else if ("br".equals(str3) && z) {
+                e(str2, treeMap).append('\n');
+            } else if (f(j)) {
+                for (Map.Entry entry : treeMap.entrySet()) {
+                    CharSequence charSequence = ((u43) entry.getValue()).a;
+                    charSequence.getClass();
+                    hashMap.put((String) entry.getKey(), Integer.valueOf(charSequence.length()));
+                }
+                boolean equals = "p".equals(str3);
+                for (int i = 0; i < c(); i++) {
+                    odf b = b(i);
+                    if (!z && !equals) {
+                        z2 = false;
+                    } else {
+                        z2 = true;
+                    }
+                    b.i(j, z2, str2, treeMap);
+                }
+                if (equals) {
+                    SpannableStringBuilder e2 = e(str2, treeMap);
+                    int length = e2.length() - 1;
+                    while (true) {
+                        if (length < 0) {
+                            break;
+                        } else if (e2.charAt(length) == ' ') {
+                            length--;
+                        } else if (e2.charAt(length) != '\n') {
+                            e2.append('\n');
+                        }
                     }
                 }
-                a8Var.setSubtext(charSequence);
-                TextView textView = a8Var.b;
-                if (textView != null) {
-                    textView.setPadding(0, 0, 0, 0);
-                    a8Var.setSubtextColor(-1711276033);
+                for (Map.Entry entry2 : treeMap.entrySet()) {
+                    CharSequence charSequence2 = ((u43) entry2.getValue()).a;
+                    charSequence2.getClass();
+                    hashMap2.put((String) entry2.getKey(), Integer.valueOf(charSequence2.length()));
                 }
             }
         }

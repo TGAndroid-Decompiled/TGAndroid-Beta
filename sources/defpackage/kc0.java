@@ -1,179 +1,41 @@
 package defpackage;
 public final class kc0 {
-    public static final int h = 0;
-    public final String a;
-    public final int b;
-    public final String c;
-    public final String d;
-    public final long e;
-    public final long f;
-    public final String g;
+    public final long a;
+    public final long b;
+    public final long c;
 
-    static {
-        byte b = (byte) (((byte) (0 | 2)) | 1);
-        if (b == 3) {
-            return;
-        }
-        StringBuilder sb = new StringBuilder();
-        if ((b & 1) == 0) {
-            sb.append(" expiresInSecs");
-        }
-        if ((b & 2) == 0) {
-            sb.append(" tokenCreationEpochInSecs");
-        }
-        rfe.b(eu2.o("Missing required properties:", sb));
-    }
-
-    public kc0(String str, int i, String str2, String str3, long j, long j2, String str4) {
-        this.a = str;
-        this.b = i;
-        this.c = str2;
-        this.d = str3;
-        this.e = j;
-        this.f = j2;
-        this.g = str4;
-    }
-
-    public final jc0 a() {
-        ?? obj = new Object();
-        obj.a = this.a;
-        obj.b = this.b;
-        obj.c = this.c;
-        obj.d = this.d;
-        obj.e = this.e;
-        obj.f = this.f;
-        obj.g = this.g;
-        obj.h = (byte) 3;
-        return obj;
+    public kc0(long j, long j2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof kc0) {
-                kc0 kc0Var = (kc0) obj;
-                String str = kc0Var.a;
-                String str2 = this.a;
-                if (str2 == null) {
-                    if (str != null) {
-                        return false;
-                    }
-                } else if (!str2.equals(str)) {
-                    return false;
-                }
-                if (nu8.c(this.b, kc0Var.b)) {
-                    String str3 = kc0Var.c;
-                    String str4 = this.c;
-                    if (str4 == null) {
-                        if (str3 != null) {
-                            return false;
-                        }
-                    } else if (!str4.equals(str3)) {
-                        return false;
-                    }
-                    String str5 = kc0Var.d;
-                    String str6 = this.d;
-                    if (str6 == null) {
-                        if (str5 != null) {
-                            return false;
-                        }
-                    } else if (!str6.equals(str5)) {
-                        return false;
-                    }
-                    if (this.e == kc0Var.e && this.f == kc0Var.f) {
-                        String str7 = kc0Var.g;
-                        String str8 = this.g;
-                        if (str8 == null) {
-                            if (str7 == null) {
-                                return true;
-                            }
-                            return false;
-                        } else if (str8.equals(str7)) {
-                            return true;
-                        } else {
-                            return false;
-                        }
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
+        if (obj == this) {
+            return true;
         }
-        return true;
+        if (obj instanceof kc0) {
+            kc0 kc0Var = (kc0) obj;
+            if (this.a == kc0Var.a && this.b == kc0Var.b && this.c == kc0Var.c) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public final int hashCode() {
-        int hashCode;
-        int hashCode2;
-        int hashCode3;
-        int i = 0;
-        String str = this.a;
-        if (str == null) {
-            hashCode = 0;
-        } else {
-            hashCode = str.hashCode();
-        }
-        int F = (((hashCode ^ 1000003) * 1000003) ^ nu8.F(this.b)) * 1000003;
-        String str2 = this.c;
-        if (str2 == null) {
-            hashCode2 = 0;
-        } else {
-            hashCode2 = str2.hashCode();
-        }
-        int i2 = (F ^ hashCode2) * 1000003;
-        String str3 = this.d;
-        if (str3 == null) {
-            hashCode3 = 0;
-        } else {
-            hashCode3 = str3.hashCode();
-        }
-        long j = this.e;
-        long j2 = this.f;
-        int i3 = (((((i2 ^ hashCode3) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003;
-        String str4 = this.g;
-        if (str4 != null) {
-            i = str4.hashCode();
-        }
-        return i3 ^ i;
+        long j = this.a;
+        long j2 = this.b;
+        long j3 = this.c;
+        return ((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ ((int) ((j3 >>> 32) ^ j3));
     }
 
     public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("PersistedInstallationEntry{firebaseInstallationId=");
+        StringBuilder sb = new StringBuilder("StartupTime{epochMillis=");
         sb.append(this.a);
-        sb.append(", registrationStatus=");
-        int i = this.b;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        if (i != 5) {
-                            str = "null";
-                        } else {
-                            str = "REGISTER_ERROR";
-                        }
-                    } else {
-                        str = "REGISTERED";
-                    }
-                } else {
-                    str = "UNREGISTERED";
-                }
-            } else {
-                str = "NOT_GENERATED";
-            }
-        } else {
-            str = "ATTEMPT_MIGRATION";
-        }
-        sb.append(str);
-        sb.append(", authToken=");
-        sb.append(this.c);
-        sb.append(", refreshToken=");
-        sb.append(this.d);
-        sb.append(", expiresInSecs=");
-        sb.append(this.e);
-        sb.append(", tokenCreationEpochInSecs=");
-        sb.append(this.f);
-        sb.append(", fisError=");
-        return h50.k(sb, this.g, "}");
+        sb.append(", elapsedRealtime=");
+        sb.append(this.b);
+        sb.append(", uptimeMillis=");
+        return zo6.r(sb, this.c, "}");
     }
 }

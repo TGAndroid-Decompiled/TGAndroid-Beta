@@ -1,36 +1,73 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ho6 implements RequestDelegate {
+import java.security.MessageDigest;
+import java.util.Arrays;
+public final class ho6 implements Runnable {
     public final byte a;
-    public final po6 b;
-    public final Bundle c;
+    public final ko6 b;
+    public final io6 c;
+    public final byte[] d;
 
-    public ho6(po6 po6Var, Bundle bundle, byte b) {
+    public ho6(ko6 ko6Var, io6 io6Var, byte[] bArr, byte b) {
         this.a = b;
-        this.b = po6Var;
-        this.c = bundle;
+        this.b = ko6Var;
+        this.c = io6Var;
+        this.d = bArr;
+    }
+
+    private final void a() {
+        byte[] bArr;
+        ko6 ko6Var = this.b;
+        io6 io6Var = this.c;
+        byte[] bArr2 = this.d;
+        synchronized (ko6Var) {
+            if (!io6Var.e) {
+                return;
+            }
+            byte[] bArr3 = (byte[]) ko6Var.p.get(Long.valueOf(io6Var.c));
+            try {
+                bArr = MessageDigest.getInstance("SHA-256").digest(bArr2);
+            } catch (Exception unused) {
+                bArr = new byte[0];
+            }
+            if (!Arrays.equals(bArr3, bArr)) {
+                ko6Var.k = false;
+                ko6Var.d(io6Var, "RETRY_CDN_HASH");
+                return;
+            }
+            ko6Var.m(io6Var, bArr2);
+        }
+    }
+
+    private final void b() {
+        ko6 ko6Var = this.b;
+        io6 io6Var = this.c;
+        byte[] bArr = this.d;
+        synchronized (ko6Var) {
+            if (io6Var.e) {
+                ko6Var.i(io6Var, bArr, false);
+            }
+        }
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         switch (this.a) {
             case 0:
-                po6 po6Var = this.b;
-                if (tLObject != null) {
-                    nm.h3(new un6(po6Var, this.c, tLObject, (byte) 3));
-                    return;
-                } else if (tL_error != null && tL_error.text != null) {
-                    nm.h3(new dn6(po6Var, tL_error, (byte) 5));
-                    return;
-                } else {
-                    return;
-                }
+                a();
+                return;
+            case 1:
+                b();
+                return;
             default:
-                nm.h3(new me5(this.b, tL_error, this.c, tLObject, (byte) 18));
+                ko6 ko6Var = this.b;
+                io6 io6Var = this.c;
+                byte[] bArr = this.d;
+                synchronized (ko6Var) {
+                    if (io6Var.e) {
+                        ko6Var.i(io6Var, bArr, true);
+                    }
+                }
                 return;
         }
     }

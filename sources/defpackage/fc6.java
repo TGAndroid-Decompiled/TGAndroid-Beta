@@ -1,31 +1,127 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-public final class fc6 extends noa {
-    public final jc6 T2;
+import android.animation.ValueAnimator;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class fc6 extends Drawable {
+    public static final float[][] h = {new float[]{7.0f, 9.5f, 10.25f}, new float[]{12.0f, 17.0f, 10.25f}, new float[]{7.0f, 13.0f, 13.75f}, new float[]{15.5f, 17.0f, 13.75f}};
+    public final Paint a;
+    public final Paint b;
+    public final RectF c;
+    public float d;
+    public boolean e;
+    public ValueAnimator f;
+    public int g;
 
-    public fc6(jc6 jc6Var, Context context, String str, String str2, ule uleVar) {
-        super(context, null, str, false, str2, false, uleVar);
-        this.T2 = jc6Var;
+    public fc6(boolean z) {
+        float f;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        this.c = new RectF();
+        this.g = 255;
+        this.e = z;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        this.d = f;
+        paint.setColor(-1);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint.setStrokeCap(cap);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint2.setStyle(style);
+        paint2.setStrokeCap(cap);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    }
+
+    public final void a(boolean z, boolean z2) {
+        long j;
+        float f;
+        float f2 = 0.0f;
+        if (this.e == z) {
+            if (this.f == null) {
+                float f3 = this.d;
+                if (z) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                if (f3 == f) {
+                    return;
+                }
+            } else {
+                return;
+            }
+        }
+        this.e = z;
+        ValueAnimator valueAnimator = this.f;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.f = null;
+        }
+        if (!z2) {
+            if (z) {
+                f2 = 1.0f;
+            }
+            this.d = f2;
+            invalidateSelf();
+            return;
+        }
+        float f4 = this.d;
+        if (z) {
+            f2 = 1.0f;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f4, f2);
+        this.f = ofFloat;
+        if (z) {
+            j = 420;
+        } else {
+            j = 340;
+        }
+        ofFloat.setDuration(j);
+        this.f.setInterpolator(t43.h);
+        this.f.addUpdateListener(new c76(this, (byte) 1));
+        this.f.start();
     }
 
     @Override
-    public final void H0(sp6 sp6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        String a0;
-        if (!z) {
-            return;
-        }
-        if (sp6Var != null && sp6Var.m() == 1) {
-            long j = ((g0c) sp6Var.n(0)).id;
-            if (j != 0 && j != t9f.h(this.a).e()) {
-                a0 = fj6.a0(null, null, 2131748826, mk7.w1(this.a).E1(j, true));
-            } else {
-                a0 = fj6.M0(2131748827, null);
-            }
-        } else {
-            a0 = fj6.a0(null, null, 2131748829, fj6.G(i, "Chats", new Object[0]));
-        }
-        this.T2.f(nm.X2(a0));
+    public final void draw(android.graphics.Canvas r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fc6.draw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return pm.M(24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return pm.M(24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.g = i;
+        invalidateSelf();
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+        invalidateSelf();
     }
 }

@@ -2,25 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class fbd extends ebd {
-    public pcc config;
-    public int hash;
+import org.telegram.tgnet.Vector;
+public final class fbd extends dbd {
+    public long emoji_id;
 
     @Override
     public final String getName() {
-        return "help.appConfig";
+        return "videoSizeEmojiMarkup";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.hash = inputSerializedData.readInt32(z);
-        this.config = pcc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.emoji_id = inputSerializedData.readInt64(z);
+        this.background_colors = Vector.deserializeInt(inputSerializedData, z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-585598930);
-        outputSerializedData.writeInt32(this.hash);
-        this.config.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-128171716);
+        outputSerializedData.writeInt64(this.emoji_id);
+        Vector.serializeInt(outputSerializedData, this.background_colors);
     }
 }

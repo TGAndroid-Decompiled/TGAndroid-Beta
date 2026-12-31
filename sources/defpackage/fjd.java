@@ -1,55 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_stars;
-public final class fjd extends TLObject {
-    public ArrayList<bxb> chats;
-    public int count;
-    private int flags;
-    public ArrayList<TL_stars.StarGift> gifts;
-    public String next_offset;
-    public ArrayList<k2d> users;
+public final class fjd extends djd {
+    public long amount;
+    public String nft_address;
+    public byte[] payload;
 
     @Override
     public final String getName() {
-        return "payments.unlistedStarGifts";
+        return "fragment.assignUsernameResultWallet";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.count = inputSerializedData.readInt32(z);
-        this.gifts = Vector.deserialize(inputSerializedData, new rfe((byte) 15), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.next_offset = inputSerializedData.readString(z);
-        }
-        this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
-        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
+        this.nft_address = inputSerializedData.readString(z);
+        this.payload = inputSerializedData.readByteArray(z);
+        this.amount = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-16212822);
-        int i = this.flags;
-        if (this.next_offset != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt32(this.count);
-        Vector.serialize(outputSerializedData, this.gifts);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.next_offset);
-        }
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(-150084943);
+        outputSerializedData.writeString(this.nft_address);
+        outputSerializedData.writeByteArray(this.payload);
+        outputSerializedData.writeInt64(this.amount);
     }
 }

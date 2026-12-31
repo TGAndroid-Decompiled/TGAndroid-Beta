@@ -1,6 +1,12 @@
 package defpackage;
-public interface o4a {
-    void onScrollLimit(int i, int i2, int i3, boolean z);
 
-    void onScrollProgress(int i, int i2, int i3, int i4);
+import android.view.View;
+public final class o4a extends ad3 {
+    @Override
+    public final float A(View view) {
+        if (view instanceof u4a) {
+            return 0.6f;
+        }
+        return 0.0f;
+    }
 }

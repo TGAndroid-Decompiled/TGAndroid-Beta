@@ -1,38 +1,18 @@
 package defpackage;
-
-import org.telegram.ui.LocalTranslate.LocalTranslate;
-public final class ai6 implements Runnable {
+public enum ai6 implements xv7 {
+    LOG_ENVIRONMENT_UNKNOWN(0),
+    LOG_ENVIRONMENT_AUTOPUSH(1),
+    LOG_ENVIRONMENT_STAGING(2),
+    LOG_ENVIRONMENT_PROD(3);
+    
     public final byte a;
-    public final fi6 b;
-    public final String c;
 
-    public ai6(fi6 fi6Var, String str, byte b) {
-        this.a = b;
-        this.b = fi6Var;
-        this.c = str;
+    ai6(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                fi6 fi6Var = this.b;
-                String str = this.c;
-                int i = LocalTranslate.a;
-                if (!fi6Var.f) {
-                    fi6Var.e.b(str);
-                    return;
-                }
-                return;
-            default:
-                fi6 fi6Var2 = this.b;
-                String str2 = this.c;
-                int i2 = LocalTranslate.a;
-                if (!fi6Var2.f) {
-                    fi6Var2.e.a(str2);
-                    return;
-                }
-                return;
-        }
+    public final int a() {
+        return this.a;
     }
 }

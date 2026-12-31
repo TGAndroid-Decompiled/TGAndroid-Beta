@@ -1,89 +1,78 @@
 package defpackage;
 
+import android.text.TextUtils;
 import android.view.View;
-import android.view.Window;
-public class c4g extends k6i {
-    public final Window a;
-    public final v87 b;
+import android.widget.EditText;
+import android.widget.TextView;
+import java.io.File;
+import org.telegram.messenger.ApplicationLoaderImpl;
+import org.telegram.messenger.a;
+import org.telegram.ui.web.HttpGetFileTask;
+public final class c4g implements View.OnClickListener {
+    public final byte a;
+    public final int b;
+    public final Object c;
 
-    public c4g(Window window, v87 v87Var) {
-        this.a = window;
-        this.b = v87Var;
+    public c4g(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 
     @Override
-    public final void a() {
-        for (int i = 1; i <= 512; i <<= 1) {
-            if ((519 & i) != 0) {
-                if (i != 1) {
-                    if (i != 2) {
-                        if (i == 8) {
-                            ((hj8) this.b.b).a2();
-                        }
-                    } else {
-                        h(2);
+    public final void onClick(View view) {
+        byte b = this.a;
+        int i = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                d4g d4gVar = (d4g) obj;
+                EditText editText = d4gVar.a;
+                TextView[] textViewArr = d4gVar.R;
+                TextView textView = textViewArr[i];
+                if (textView != null && !TextUtils.isEmpty(textView.getText())) {
+                    String charSequence = textViewArr[i].getText().toString();
+                    editText.setText(charSequence);
+                    editText.setSelection(charSequence.length());
+                    d4gVar.a();
+                    d4gVar.a();
+                    Runnable runnable = d4gVar.r;
+                    if (runnable != null) {
+                        editText.post(runnable);
+                        return;
                     }
-                } else {
-                    h(4);
+                    return;
                 }
-            }
-        }
-    }
-
-    @Override
-    public final boolean c() {
-        if ((this.a.getDecorView().getSystemUiVisibility() & 8192) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void e(boolean z) {
-        if (z) {
-            Window window = this.a;
-            window.clearFlags(67108864);
-            window.addFlags(Integer.MIN_VALUE);
-            h(8192);
-            return;
-        }
-        i(8192);
-    }
-
-    @Override
-    public final void f() {
-        this.a.getDecorView().setTag(356039078, 2);
-        i(2048);
-        h(4096);
-    }
-
-    @Override
-    public final void g() {
-        for (int i = 1; i <= 512; i <<= 1) {
-            if ((519 & i) != 0) {
-                if (i != 1) {
-                    if (i != 2) {
-                        if (i == 8) {
-                            ((hj8) this.b.b).y2();
+                return;
+            default:
+                lhf lhfVar = (lhf) obj;
+                int i2 = lhfVar.b.i.q;
+                if (i2 == 2) {
+                    ((ApplicationLoaderImpl) a.a).getClass();
+                    ij0.e().b(false);
+                    lhfVar.updateAppUpdateViews(i, true);
+                    return;
+                } else if (i2 == 3) {
+                    ((ApplicationLoaderImpl) a.a).getClass();
+                    ij0 e = ij0.e();
+                    if (e.j) {
+                        HttpGetFileTask httpGetFileTask = e.l;
+                        if (httpGetFileTask != null) {
+                            httpGetFileTask.cancel(false);
                         }
-                    } else {
-                        i(2);
+                        e.j = false;
+                        ws7.e().k(303, new Object[0]);
                     }
+                    lhfVar.updateAppUpdateViews(i, true);
+                    return;
                 } else {
-                    i(4);
-                    this.a.clearFlags(1024);
+                    File g = a.a.g();
+                    if (g != null) {
+                        pm.w2(g, "Telegram.apk", "application/vnd.android.package-archive", lhfVar.d, null, false);
+                        return;
+                    }
+                    return;
                 }
-            }
         }
-    }
-
-    public final void h(int i) {
-        View decorView = this.a.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
-    }
-
-    public final void i(int i) {
-        View decorView = this.a.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
     }
 }

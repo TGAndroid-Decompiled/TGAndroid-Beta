@@ -1,56 +1,41 @@
 package defpackage;
+public final class k59 {
+    public final Class a;
+    public final Class b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public final class k59 extends pie {
-    public final w9b e0;
-    public final int f0;
-    public final gz8 g0;
+    public k59(Class cls, Class cls2) {
+        this.a = cls;
+        this.b = cls2;
+    }
 
-    public k59(int i, ule uleVar, Context context) {
-        super(context, uleVar);
-        int i2;
-        this.e0 = new w9b(1, 15);
-        this.g0 = new gz8(this, (byte) 9);
-        if (i == 1) {
-            i2 = yle.Ok;
-        } else {
-            i2 = yle.vk;
+    public static k59 a(Class cls) {
+        return new k59(j59.class, cls);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        this.f0 = i2;
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        boolean e = tuh.e(131072);
-        gz8 gz8Var = this.g0;
-        if (e) {
-            w9b w9bVar = this.e0;
-            w9bVar.d();
-            w9bVar.a(canvas, yle.v0(null, this.f0, false));
-            ej2.e().a(15, gz8Var);
-        } else {
-            ej2.e().h(gz8Var);
+        if (obj != null && k59.class == obj.getClass()) {
+            k59 k59Var = (k59) obj;
+            if (this.b.equals(k59Var.b)) {
+                return this.a.equals(k59Var.a);
+            }
+            return false;
         }
-        super.dispatchDraw(canvas);
+        return false;
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ej2.e().h(this.g0);
+    public final int hashCode() {
+        return this.a.hashCode() + (this.b.hashCode() * 31);
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        lc9 lc9Var = this.e;
-        float width = (lc9Var.getWidth() / 2.0f) + lc9Var.getX();
-        float y = lc9Var.getY();
-        float height = ((lc9Var.getHeight() / 2.0f) + (y + lc9Var.getPaddingTop())) - nm.M(3.0f);
-        RectF rectF = nm.P;
-        rectF.set(width - nm.M(16.0f), height - nm.M(16.0f), width + nm.M(16.0f), height + nm.M(16.0f));
-        this.e0.g(rectF);
+    public final String toString() {
+        Class cls = this.b;
+        Class cls2 = this.a;
+        if (cls2 == j59.class) {
+            return cls.getName();
+        }
+        return "@" + cls2.getName() + " " + cls.getName();
     }
 }

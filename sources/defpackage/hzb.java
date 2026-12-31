@@ -1,44 +1,37 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class hzb extends gzb {
-    public final byte a;
+public final class hzb extends TLObject {
+    public String start_param;
+    public String text;
 
-    public hzb(byte b) {
-        this.a = b;
+    public static hzb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (1008755359 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (hzb) TLObject.TLdeserialize("inlineBotSwitchPM", tLObject, inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "inlineBotSwitchPM";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        switch (this.a) {
-            case 0:
-                int readInt32 = inputSerializedData.readInt32(z) & (-1025);
-                this.flags = readInt32;
-                this.broadcast = TLObject.hasFlag(readInt32, 32);
-                this.megagroup = TLObject.hasFlag(this.flags, 256);
-                this.id = inputSerializedData.readInt32(z);
-                this.access_hash = inputSerializedData.readInt64(z);
-                this.title = inputSerializedData.readString(z);
-                if (TLObject.hasFlag(this.flags, 65536)) {
-                    this.until_date = inputSerializedData.readInt32(z);
-                    return;
-                }
-                return;
-            case 1:
-                this.id = inputSerializedData.readInt32(z);
-                this.access_hash = inputSerializedData.readInt64(z);
-                this.title = inputSerializedData.readString(z);
-                return;
-            default:
-                int readInt322 = inputSerializedData.readInt32(z) & (-66561);
-                this.flags = readInt322;
-                this.broadcast = TLObject.hasFlag(readInt322, 32);
-                this.megagroup = TLObject.hasFlag(this.flags, 256);
-                this.id = inputSerializedData.readInt32(z);
-                this.access_hash = inputSerializedData.readInt64(z);
-                this.title = inputSerializedData.readString(z);
-                return;
-        }
+        this.text = inputSerializedData.readString(z);
+        this.start_param = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1008755359);
+        outputSerializedData.writeString(this.text);
+        outputSerializedData.writeString(this.start_param);
     }
 }

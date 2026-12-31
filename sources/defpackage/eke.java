@@ -1,54 +1,29 @@
 package defpackage;
 
-import android.graphics.Path;
-import android.graphics.RectF;
 import java.util.ArrayList;
-public class eke extends Path {
-    public static ArrayList d;
-    public float a;
-    public final ArrayList b;
-    public int c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class eke extends TLMethod {
+    public c2c call;
+    public ArrayList<w7c> users;
 
-    private eke() {
-        this.a = 0.0f;
-        this.b = new ArrayList(1);
-        this.c = 0;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return g8d.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        RectF rectF;
-        ArrayList arrayList = d;
-        if (arrayList != null && arrayList.size() > 0) {
-            rectF = (RectF) d.remove(0);
-        } else {
-            rectF = new RectF();
-        }
-        rectF.set(f, f2, f3, f4);
-        this.b.add(rectF);
-        this.c++;
-        super.addRect(f, f2, f3, f4, direction);
-        if (f4 > this.a) {
-            this.a = f4;
-        }
+    public final String getName() {
+        return "phone.inviteToGroupCall";
     }
 
     @Override
-    public final void reset() {
-        super.reset();
-        ArrayList arrayList = d;
-        ArrayList arrayList2 = this.b;
-        if (arrayList == null) {
-            arrayList = new ArrayList(arrayList2.size());
-            d = arrayList;
-        }
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        this.c = 0;
-        this.a = 0.0f;
-    }
-
-    public eke(int i) {
-        this();
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2067345760);
+        this.call.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

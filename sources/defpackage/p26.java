@@ -1,114 +1,141 @@
 package defpackage;
 
-import java.util.ArrayList;
-import sun.misc.Unsafe;
-public final class p26 implements zv5 {
-    public static final long b;
-    public static final long c;
-    public static final long d;
-    private volatile Object _exceptionsHolder$volatile;
-    private volatile int _isCompleting$volatile = 0;
-    private volatile Object _rootCause$volatile;
-    public final kw7 a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.RadioButton;
+public final class p26 extends FrameLayout {
+    public final RadioButton a;
+    public final TextView b;
+    public final TextView c;
+    public boolean d;
+    public of6 e;
+    public final byte f;
 
-    static {
-        Unsafe unsafe = ny.a;
-        c = unsafe.objectFieldOffset(p26.class.getDeclaredField("_isCompleting$volatile"));
-        d = unsafe.objectFieldOffset(p26.class.getDeclaredField("_rootCause$volatile"));
-        b = unsafe.objectFieldOffset(p26.class.getDeclaredField("_exceptionsHolder$volatile"));
-    }
-
-    public p26(kw7 kw7Var, Throwable th) {
-        this.a = kw7Var;
-        this._rootCause$volatile = th;
-    }
-
-    public final void a(Throwable th) {
-        Throwable c2 = c();
-        if (c2 == null) {
-            ny.a.putObjectVolatile(this, d, th);
-        } else if (th != c2) {
-            Unsafe unsafe = ny.a;
-            long j = b;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (objectVolatile == null) {
-                unsafe.putObjectVolatile(this, j, th);
-            } else if (objectVolatile instanceof Throwable) {
-                if (th == objectVolatile) {
-                    return;
-                }
-                ArrayList arrayList = new ArrayList(4);
-                arrayList.add(objectVolatile);
-                arrayList.add(th);
-                unsafe.putObjectVolatile(this, j, arrayList);
-            } else if (objectVolatile instanceof ArrayList) {
-                ((ArrayList) objectVolatile).add(th);
-            } else {
-                wa5.j(objectVolatile, "State is ");
-            }
+    public p26(Context context) {
+        super(context);
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        float f;
+        float f2;
+        int i5;
+        float f3;
+        float f4;
+        this.f = (byte) 62;
+        if (ave.h0 == null) {
+            ave.O(context);
         }
-    }
-
-    @Override
-    public final kw7 b() {
-        return this.a;
-    }
-
-    public final Throwable c() {
-        return (Throwable) ny.a.getObjectVolatile(this, d);
-    }
-
-    public final boolean d() {
-        if (c() != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean e() {
-        if (ny.a.getIntVolatile(this, c) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final ArrayList f(Throwable th) {
-        ArrayList arrayList;
-        Unsafe unsafe = ny.a;
-        long j = b;
-        Object objectVolatile = unsafe.getObjectVolatile(this, j);
-        if (objectVolatile == null) {
-            arrayList = new ArrayList(4);
-        } else if (objectVolatile instanceof Throwable) {
-            ArrayList arrayList2 = new ArrayList(4);
-            arrayList2.add(objectVolatile);
-            arrayList = arrayList2;
-        } else if (objectVolatile instanceof ArrayList) {
-            arrayList = (ArrayList) objectVolatile;
+        setWillNotDraw(false);
+        RadioButton radioButton = new RadioButton(context);
+        this.a = radioButton;
+        radioButton.setSize(pm.M(20.0f));
+        bwe.O(radioButton, ave.x5, ave.y5, null);
+        boolean z = rf6.a0;
+        if (z) {
+            i = 5;
         } else {
-            wa5.j(objectVolatile, "State is ");
-            return null;
+            i = 3;
         }
-        Throwable c2 = c();
-        if (c2 != null) {
-            arrayList.add(0, c2);
+        int i6 = i | 16;
+        if (z) {
+            i2 = 0;
+        } else {
+            i2 = 20;
         }
-        if (th != null && !th.equals(c2)) {
-            arrayList.add(th);
+        addView(radioButton, g2i.d(22, 22.0f, i6, i2, 0.0f, z ? 20 : 0, 0.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        bwe.X(textView, ave.d5, null);
+        textView.setTextSize(1, 16.0f);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        if (rf6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
         }
-        unsafe.putObjectVolatile(this, j, ogg.e);
-        return arrayList;
+        textView.setGravity(i3 | 16);
+        boolean z2 = rf6.a0;
+        if (z2) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        int i7 = i4 | 48;
+        if (z2) {
+            f = 23.0f;
+        } else {
+            f = 62.0f;
+        }
+        if (z2) {
+            f2 = 62.0f;
+        } else {
+            f2 = 23.0f;
+        }
+        addView(textView, g2i.d(-1, -1.0f, i7, f, 0.0f, f2, 17.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        bwe.X(textView2, ave.l5, null);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        if (rf6.a0) {
+            i5 = 5;
+        } else {
+            i5 = 3;
+        }
+        textView2.setGravity(i5 | 16);
+        boolean z3 = rf6.a0;
+        int i8 = (z3 ? 5 : 3) | 48;
+        if (z3) {
+            f3 = 23.0f;
+        } else {
+            f3 = 62.0f;
+        }
+        if (z3) {
+            f4 = 62.0f;
+        } else {
+            f4 = 23.0f;
+        }
+        addView(textView2, g2i.d(-1, -1.0f, i8, f3, 20.0f, f4, 0.0f));
+    }
+
+    public of6 getCurrentLocale() {
+        return this.e;
     }
 
     @Override
-    public final boolean isActive() {
-        if (c() == null) {
-            return true;
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.d) {
+            boolean z = rf6.a0;
+            byte b = this.f;
+            if (z) {
+                M = 0.0f;
+            } else {
+                M = pm.M(b - 3);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (rf6.a0) {
+                i = pm.M(b - 3);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, ave.h0);
         }
-        return false;
     }
 
-    public final String toString() {
-        return "Finishing[cancelling=" + d() + ", completing=" + e() + ", rootCause=" + c() + ", exceptions=" + ny.a.getObjectVolatile(this, b) + ", list=" + this.a + ']';
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pm.M(60.0f) + (this.d ? 1 : 0), 1073741824));
     }
 }

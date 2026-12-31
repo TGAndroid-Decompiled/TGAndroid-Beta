@@ -1,12 +1,12 @@
 package defpackage;
 public final class ve1 {
-    public final ha7 a;
-    public final p97 b;
-    public final int c;
+    public final int a;
+    public final boolean b;
+    public int c;
 
-    public ve1(ha7 ha7Var, p97 p97Var, int i) {
-        this.a = ha7Var;
-        this.b = p97Var;
-        this.c = i;
+    public ve1(int i, int i2, boolean z) {
+        this.a = i;
+        this.b = z;
+        this.c = i2;
     }
 }

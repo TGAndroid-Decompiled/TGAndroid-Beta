@@ -1,137 +1,139 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.NotificationsCustomSettingsActivity;
-public final class nz7 extends bh9 {
-    public final Context c;
-    public ArrayList d = new ArrayList();
-    public ArrayList e = new ArrayList();
-    public mz7 f;
-    public final q5a h;
-    public final NotificationsCustomSettingsActivity n;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
+public final class nz7 {
+    public final byte a;
+    public final int b;
+    public final boolean c;
+    public final int d;
+    public final long e;
+    public final long f;
+    public final long g;
+    public final long h;
+    public long i;
+    public final int j;
+    public boolean k;
+    public final String l;
+    public final int m;
 
-    public nz7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, Context context) {
-        this.n = notificationsCustomSettingsActivity;
-        this.c = context;
-        q5a q5aVar = new q5a(true);
-        this.h = q5aVar;
-        q5aVar.a = new b96(this, (byte) 26);
+    public nz7(int i, int i2, boolean z, int i3, long j, long j2, long j3, long j4, int i4, String str, int i5) {
+        this.a = i;
+        this.b = i2;
+        this.c = z;
+        this.d = i3;
+        this.e = j;
+        this.f = j2;
+        this.g = j3;
+        this.h = j4;
+        this.j = i4;
+        this.l = TextUtils.isEmpty(str) ? null : str;
+        this.m = i5;
     }
 
-    @Override
-    public final boolean D(ci9 ci9Var) {
-        return true;
-    }
-
-    public final Object E(int i) {
-        ArrayList arrayList = this.h.e;
-        if (i >= 0 && i < this.d.size()) {
-            return this.d.get(i);
+    public static String a(pbd pbdVar) {
+        if (pbdVar instanceof vbd) {
+            return ((vbd) pbdVar).counterparty_address;
         }
-        int l = eu2.l(1, i, this.d);
-        if (l >= 0 && l < arrayList.size()) {
-            return arrayList.get(l);
+        if (pbdVar instanceof tbd) {
+            return ((tbd) pbdVar).counterparty_address;
+        }
+        if (pbdVar instanceof ubd) {
+            return ((ubd) pbdVar).counterparty_address;
+        }
+        if (pbdVar instanceof wbd) {
+            return ((wbd) pbdVar).counterparty_address;
+        }
+        if (pbdVar instanceof xbd) {
+            return ((xbd) pbdVar).counterparty_address;
         }
         return null;
     }
 
-    public final void F(String str) {
-        boolean z;
-        if (this.f != null) {
-            Utilities.g.a(this.f);
-            this.f = null;
-        }
-        if (str == null) {
-            this.d.clear();
-            this.e.clear();
-            this.h.f(null, null);
-            q5a q5aVar = this.h;
-            int i = this.n.s;
-            if (i != 1 && i != 3) {
-                z = true;
-            } else {
-                z = false;
-            }
-            q5aVar.g(null, true, z, true, false, 0L, false, 0, 0);
-            f();
-            return;
-        }
-        js3 js3Var = Utilities.g;
-        mz7 mz7Var = new mz7(this, str, (byte) 0);
-        this.f = mz7Var;
-        js3Var.c(mz7Var, 300L);
+    public static defpackage.nz7 c(org.telegram.tgnet.tl.TL_wallet.walletTransaction r33) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nz7.c(org.telegram.tgnet.tl.TL_wallet$walletTransaction):nz7");
     }
 
-    @Override
-    public final int b() {
-        int size = this.d.size();
-        ArrayList arrayList = this.h.e;
-        if (!arrayList.isEmpty()) {
-            return arrayList.size() + 1 + size;
-        }
-        return size;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == this.d.size()) {
-            return 1;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void t(ci9 ci9Var, int i) {
-        int i2 = ci9Var.f;
-        View view = ci9Var.a;
-        boolean z = true;
-        if (i2 != 0) {
-            if (i2 != 1) {
-                return;
-            }
-            ((kd5) view).setText(fj6.M0(2131754369, "AddToExceptions"));
-            return;
-        }
-        q9f q9fVar = (q9f) view;
-        int size = this.d.size();
-        ArrayList arrayList = this.d;
-        boolean z2 = false;
-        if (i < size) {
-            qz7 qz7Var = (qz7) arrayList.get(i);
-            CharSequence charSequence = (CharSequence) this.e.get(i);
-            if (i == this.d.size() - 1) {
-                z = false;
-            }
-            q9fVar.f(qz7Var, charSequence, z);
-            q9fVar.setAddButtonVisible(false);
-            return;
-        }
-        int l = eu2.l(1, i, arrayList);
-        ArrayList arrayList2 = this.h.e;
-        TLObject tLObject = (TLObject) arrayList2.get(l);
-        String M0 = fj6.M0(2131747424, "NotificationsOn");
-        if (l != arrayList2.size() - 1) {
-            z2 = true;
-        }
-        q9fVar.e(tLObject, null, M0, z2);
-        q9fVar.setAddButtonVisible(true);
-    }
-
-    @Override
-    public final ci9 x(ViewGroup viewGroup, int i) {
-        View q9fVar;
-        if (i != 0) {
-            q9fVar = new kd5(this.c, null);
-            q9fVar.setBackgroundColor(0);
-            q9fVar.setTag(-33024);
+    public static nz7 d(int i, TL_wallet.walletTransaction wallettransaction, long j, long j2, long j3, String str) {
+        long j4;
+        long j5 = wallettransaction.amount;
+        if (j5 != 0) {
+            j4 = Math.abs(j5);
         } else {
-            q9fVar = new q9f(4, 0, null, this.c, false, true);
+            j4 = j;
         }
-        return new ci9(q9fVar);
+        return new nz7(i, 2131232882, true, 0, j4, j2, 0L, j3, 0, str, 2131742425);
+    }
+
+    public static SpannableStringBuilder f(int i, long j) {
+        return n2b.j1(true, rf6.a0(null, null, i, "⭐️ " + c.u(j, false)), 0.7f, null);
+    }
+
+    public final CharSequence b() {
+        byte b = this.a;
+        long j = this.e;
+        long j2 = this.f;
+        switch (b) {
+            case 0:
+                if (j2 == 0) {
+                    j2 = Math.abs(j);
+                }
+                return f(2131742466, j2);
+            case 1:
+                if (j != 0) {
+                    j2 = Math.abs(j);
+                }
+                return f(2131742455, j2);
+            case 2:
+                return f(2131742465, Math.abs(j));
+            case 3:
+                if (j2 != 0) {
+                    return f(2131742459, j2);
+                }
+                return rf6.M0(2131742460, null);
+            case 4:
+                return rf6.M0(2131742458, null);
+            case 5:
+                return rf6.M0(2131742461, null);
+            case 6:
+                return rf6.M0(2131742464, null);
+            case 7:
+                return rf6.M0(2131742463, null);
+            case 8:
+                return rf6.M0(2131742462, null);
+            case 9:
+                return f(2131742457, j2);
+            default:
+                return "";
+        }
+    }
+
+    public final String e() {
+        switch (this.a) {
+            case 0:
+                return rf6.M0(2131742452, null);
+            case 1:
+                return rf6.M0(2131742449, null);
+            case 2:
+                return rf6.M0(2131742454, null);
+            case 3:
+                return rf6.M0(2131742451, null);
+            case 4:
+                return rf6.M0(2131742450, null);
+            case 5:
+                return rf6.M0(2131742461, null);
+            case 6:
+                return rf6.M0(2131742464, null);
+            case 7:
+                return rf6.M0(2131742463, null);
+            case 8:
+                return rf6.M0(2131742462, null);
+            case 9:
+                return rf6.M0(2131742453, null);
+            default:
+                return "";
+        }
     }
 }

@@ -1,84 +1,80 @@
 package defpackage;
+public final class rl7 implements hx3 {
+    public String e;
+    public m8f f;
+    public boolean i;
+    public int k;
+    public int l;
+    public int n;
+    public int o;
+    public int s;
+    public boolean u;
+    public byte d = 0;
+    public final h48 a = new h48(2, new byte[15]);
+    public final af1 b = new af1();
+    public final h48 c = new h48();
+    public final x01 p = new x01();
+    public int q = -2147483647;
+    public int r = -1;
+    public long t = -1;
+    public boolean j = true;
+    public boolean m = true;
+    public double g = -9.223372036854776E18d;
+    public double h = -9.223372036854776E18d;
 
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.tl.TL_stars;
-public final class rl7 implements Runnable {
-    public final byte a;
-    public final cn7 b;
-    public final int c;
-    public final ArrayList d;
-    public final long e;
-
-    public rl7(cn7 cn7Var, ArrayList arrayList, int i, long j) {
-        this.a = (byte) 2;
-        this.b = cn7Var;
-        this.d = arrayList;
-        this.c = i;
-        this.e = j;
+    @Override
+    public final void c(defpackage.h48 r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rl7.c(h48):void");
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.e;
-        int i = this.c;
-        ArrayList arrayList = this.d;
-        cn7 cn7Var = this.b;
-        switch (b) {
-            case 0:
-                cn7Var.getMessagesController().C4(i, j, arrayList);
-                return;
-            case 1:
-                cn7Var.getMessagesController().c(null, this.c, -1, this.d, this.e);
-                return;
-            default:
-                SQLiteDatabase sQLiteDatabase = cn7Var.b;
-                SQLitePreparedStatement sQLitePreparedStatement = null;
-                try {
-                    try {
-                        sQLiteDatabase.executeFast("DELETE FROM star_gifts2").stepThis().dispose();
-                        if (arrayList != null) {
-                            sQLitePreparedStatement = sQLiteDatabase.executeFast("REPLACE INTO star_gifts2 VALUES(?, ?, ?, ?, ?)");
-                            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                                TL_stars.StarGift starGift = (TL_stars.StarGift) arrayList.get(i2);
-                                sQLitePreparedStatement.requery();
-                                sQLitePreparedStatement.bindLong(1, starGift.id);
-                                NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(starGift.getObjectSize());
-                                starGift.serializeToStream(nativeByteBuffer);
-                                sQLitePreparedStatement.bindByteBuffer(2, nativeByteBuffer);
-                                sQLitePreparedStatement.bindLong(3, i);
-                                sQLitePreparedStatement.bindLong(4, j);
-                                sQLitePreparedStatement.bindInteger(5, i2);
-                                sQLitePreparedStatement.step();
-                                nativeByteBuffer.reuse();
-                            }
-                        }
-                        if (sQLitePreparedStatement == null) {
-                            return;
-                        }
-                    } catch (Exception e) {
-                        ug4.g(e, true);
-                        if (sQLitePreparedStatement == null) {
-                            return;
-                        }
-                    }
-                    return;
-                } finally {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
-                    }
-                }
+    public final void d() {
+        this.d = (byte) 0;
+        this.l = 0;
+        this.a.K(2);
+        this.n = 0;
+        this.o = 0;
+        this.q = -2147483647;
+        this.r = -1;
+        this.s = 0;
+        this.t = -1L;
+        this.u = false;
+        this.i = false;
+        this.m = true;
+        this.j = true;
+        this.g = -9.223372036854776E18d;
+        this.h = -9.223372036854776E18d;
+    }
+
+    @Override
+    public final void g(int i, long j) {
+        this.k = i;
+        if (!this.j && (this.o != 0 || !this.m)) {
+            this.i = true;
+        }
+        if (j != -9223372036854775807L) {
+            if (this.i) {
+                this.h = j;
+            } else {
+                this.g = j;
+            }
         }
     }
 
-    public rl7(cn7 cn7Var, int i, ArrayList arrayList, long j, byte b) {
-        this.a = b;
-        this.b = cn7Var;
-        this.c = i;
-        this.d = arrayList;
-        this.e = j;
+    @Override
+    public final void h(y94 y94Var, mdf mdfVar) {
+        mdfVar.a();
+        mdfVar.b();
+        this.e = mdfVar.e;
+        mdfVar.b();
+        this.f = y94Var.D1(mdfVar.d, 1);
+    }
+
+    @Override
+    public final void e() {
+    }
+
+    @Override
+    public final void f() {
     }
 }

@@ -1,61 +1,69 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Rect;
-import android.graphics.drawable.NinePatchDrawable;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+import android.app.KeyguardManager;
+import android.graphics.Typeface;
+import android.security.keystore.KeyPermanentlyInvalidatedException;
+import java.security.KeyPairGenerator;
+import java.security.KeyStore;
+import java.security.KeyStoreException;
+import javax.crypto.Cipher;
+import org.telegram.messenger.Utilities;
 import org.telegram.messenger.a;
 public abstract class axh {
-    public static NinePatchDrawable a(Bitmap bitmap, Rect rect, int i, int i2) {
-        if (bitmap != null) {
-            if (!bitmap.isRecycled()) {
-                if (i >= 0 && i < bitmap.getWidth() && i2 >= 0 && i2 < bitmap.getHeight()) {
-                    return new NinePatchDrawable(a.b.getResources(), bitmap, c(i, i + 1, i2, i2 + 1, rect.left, rect.top, rect.right, rect.bottom, bitmap.getPixel(i, i2)).array(), rect, null);
-                }
-                StringBuilder p = eu2.p("center pixel is outside bitmap: (", i, ", ", i2, ") for ");
-                p.append(bitmap.getWidth());
-                p.append("x");
-                i3g.h(bitmap.getHeight(), p);
-                return null;
+    public static KeyStore a;
+    public static KeyPairGenerator b;
+    public static Boolean c;
+
+    public static boolean a() {
+        Boolean bool = c;
+        if (bool != null) {
+            return bool.booleanValue();
+        }
+        try {
+            Cipher.getInstance("RSA/ECB/OAEPWithSHA-256AndMGF1Padding").init(2, a.getKey("tmessages_passcode", null));
+            c = Boolean.FALSE;
+            return false;
+        } catch (KeyPermanentlyInvalidatedException unused) {
+            c = Boolean.TRUE;
+            return true;
+        } catch (Exception e) {
+            qe4.g(e, true);
+            c = Boolean.FALSE;
+            return false;
+        }
+    }
+
+    public static void b(boolean z) {
+        if (!d()) {
+            Typeface typeface = pm.a;
+            if (((KeyguardManager) a.b.getSystemService("keyguard")).isKeyguardSecure() && mk4.b(a.b) && mk4.a(a.b)) {
+                Utilities.e.b(new tn3((byte) 1, z));
             }
-            ej6.j("bitmap is recycled");
+        }
+    }
+
+    public static KeyStore c() {
+        KeyStore keyStore = a;
+        if (keyStore != null) {
+            return keyStore;
+        }
+        try {
+            KeyStore keyStore2 = KeyStore.getInstance("AndroidKeyStore");
+            a = keyStore2;
+            keyStore2.load(null);
+            return a;
+        } catch (Exception e) {
+            qe4.g(e, true);
             return null;
         }
-        ej6.j("bitmap == null");
-        return null;
     }
 
-    public static android.graphics.drawable.NinePatchDrawable b(android.graphics.Bitmap[] r39, int r40, float[] r41, float r42, int r43, float r44, int r45) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.axh.b(android.graphics.Bitmap[], int, float[], float, int, float, int):android.graphics.drawable.NinePatchDrawable");
-    }
-
-    public static ByteBuffer c(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9) {
-        ByteBuffer order = ByteBuffer.allocate(84).order(ByteOrder.nativeOrder());
-        order.put((byte) 1);
-        order.put((byte) 2);
-        order.put((byte) 2);
-        order.put((byte) 9);
-        order.putInt(0);
-        order.putInt(0);
-        order.putInt(i5);
-        order.putInt(i7);
-        order.putInt(i6);
-        order.putInt(i8);
-        order.putInt(0);
-        order.putInt(i);
-        order.putInt(i2);
-        order.putInt(i3);
-        order.putInt(i4);
-        order.putInt(1);
-        order.putInt(1);
-        order.putInt(1);
-        order.putInt(1);
-        order.putInt(i9);
-        order.putInt(1);
-        order.putInt(1);
-        order.putInt(1);
-        order.putInt(1);
-        return order;
+    public static boolean d() {
+        try {
+            return c().containsAlias("tmessages_passcode");
+        } catch (KeyStoreException e) {
+            qe4.g(e, true);
+            return false;
+        }
     }
 }

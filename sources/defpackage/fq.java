@@ -1,26 +1,74 @@
 package defpackage;
 
-import android.content.res.Configuration;
-import android.os.LocaleList;
-public abstract class fq {
-    public static void a(Configuration configuration, Configuration configuration2, Configuration configuration3) {
-        LocaleList locales = configuration.getLocales();
-        LocaleList locales2 = configuration2.getLocales();
-        if (!locales.equals(locales2)) {
-            configuration3.setLocales(locales2);
-            configuration3.locale = configuration2.locale;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.PopupWindow;
+import java.util.WeakHashMap;
+public final class fq extends csf {
+    public final byte a;
+    public final Object b;
+
+    public fq(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final void b() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((eq) obj).b.H.setVisibility(0);
+                return;
+            case 1:
+                pq pqVar = (pq) obj;
+                pqVar.H.setVisibility(0);
+                if (pqVar.H.getParent() instanceof View) {
+                    WeakHashMap weakHashMap = fqf.a;
+                    vpf.c((View) pqVar.H.getParent());
+                    return;
+                }
+                return;
+            default:
+                return;
         }
     }
 
-    public static hj6 b(Configuration configuration) {
-        return hj6.b(configuration.getLocales().toLanguageTags());
-    }
-
-    public static void c(hj6 hj6Var) {
-        LocaleList.setDefault(LocaleList.forLanguageTags(hj6Var.a.a()));
-    }
-
-    public static void d(Configuration configuration, hj6 hj6Var) {
-        configuration.setLocales(LocaleList.forLanguageTags(hj6Var.a.a()));
+    @Override
+    public final void c() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                pq pqVar = ((eq) obj).b;
+                pqVar.H.setAlpha(1.0f);
+                pqVar.K.d(null);
+                pqVar.K = null;
+                return;
+            case 1:
+                pq pqVar2 = (pq) obj;
+                pqVar2.H.setAlpha(1.0f);
+                pqVar2.K.d(null);
+                pqVar2.K = null;
+                return;
+            default:
+                pq pqVar3 = (pq) ((e17) obj).c;
+                pqVar3.H.setVisibility(8);
+                PopupWindow popupWindow = pqVar3.I;
+                if (popupWindow != null) {
+                    popupWindow.dismiss();
+                } else if (pqVar3.H.getParent() instanceof View) {
+                    WeakHashMap weakHashMap = fqf.a;
+                    vpf.c((View) pqVar3.H.getParent());
+                }
+                pqVar3.H.e();
+                pqVar3.K.d(null);
+                pqVar3.K = null;
+                ViewGroup viewGroup = pqVar3.N;
+                WeakHashMap weakHashMap2 = fqf.a;
+                vpf.c(viewGroup);
+                return;
+        }
     }
 }

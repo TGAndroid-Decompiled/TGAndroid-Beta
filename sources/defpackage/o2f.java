@@ -1,13 +1,22 @@
 package defpackage;
+public enum o2f extends s3f {
+    public o2f() {
+        super("MarkupDeclarationOpen", 43);
+    }
 
-import android.graphics.Canvas;
-public final class o2f extends qza {
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        canvas.translate(getPaddingLeft(), getPaddingTop());
-        uza.a(canvas, getLayout());
-        canvas.restore();
+    public final void c(c1f c1fVar, fl1 fl1Var) {
+        if (fl1Var.k("--")) {
+            c1fVar.n.s();
+            c1fVar.c = s3f.l0;
+        } else if (fl1Var.l("DOCTYPE")) {
+            c1fVar.c = s3f.r0;
+        } else if (fl1Var.k("[CDATA[")) {
+            c1fVar.e();
+            c1fVar.c = s3f.H0;
+        } else {
+            c1fVar.m(this);
+            c1fVar.a(s3f.j0);
+        }
     }
 }

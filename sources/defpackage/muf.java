@@ -1,23 +1,33 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class muf extends c4 {
-    public static final Parcelable.Creator<muf> CREATOR = new w5i((byte) 9);
-    public String a;
-    public String b;
-    public rpe c;
-    public n9f d;
-    public n9f e;
+import java.util.HashSet;
+import org.telegram.messenger.voip.VoIPService;
+public final class muf implements Runnable {
+    public final byte a;
+    public final VoIPService b;
+    public final HashSet c;
+    public final String d;
+
+    public muf(VoIPService voIPService, HashSet hashSet, String str, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = hashSet;
+        this.d = str;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.l(parcel, 2, this.a);
-        n0i.l(parcel, 3, this.b);
-        n0i.k(parcel, 4, this.c, i);
-        n0i.k(parcel, 5, this.d, i);
-        n0i.k(parcel, 6, this.e, i);
-        n0i.s(parcel, r);
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        HashSet hashSet = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startConferenceGroupCall$45(hashSet, str);
+                return;
+            default:
+                voIPService.lambda$startConferenceGroupCall$53(hashSet, str);
+                return;
+        }
     }
 }

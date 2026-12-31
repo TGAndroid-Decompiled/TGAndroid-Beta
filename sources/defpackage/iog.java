@@ -1,17 +1,9 @@
 package defpackage;
-public final class iog implements s08 {
-    public static final iog a = new Object();
+public abstract class iog {
+    public static final bj5 a = new bj5((byte) 19);
 
-    static {
-        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static final void a(c06 c06Var, hca hcaVar) {
+        hcaVar.getClass();
+        lv5.a(hcaVar.e(), pgb.b);
     }
 }

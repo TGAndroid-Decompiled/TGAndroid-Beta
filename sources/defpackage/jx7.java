@@ -1,9 +1,8 @@
 package defpackage;
+public interface jx7 {
+    long f(ec3 ec3Var);
 
-import android.app.Notification;
-import android.graphics.drawable.Icon;
-public abstract class jx7 {
-    public static void a(Notification.BigPictureStyle bigPictureStyle, Icon icon) {
-        bigPictureStyle.bigLargeIcon(icon);
-    }
+    a3a h();
+
+    void v(long j);
 }

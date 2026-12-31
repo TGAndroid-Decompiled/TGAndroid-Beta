@@ -1,19 +1,21 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class ksc extends jsc {
+import org.telegram.tgnet.OutputSerializedData;
+public final class ksc extends urc {
+    @Override
+    public final String getName() {
+        return "textHashtag";
+    }
+
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.name = inputSerializedData.readString(z);
-        this.backdrop_id = inputSerializedData.readInt32(z);
-        this.center_color = inputSerializedData.readInt32(z);
-        this.edge_color = inputSerializedData.readInt32(z);
-        this.pattern_color = inputSerializedData.readInt32(z);
-        this.text_color = inputSerializedData.readInt32(z);
-        int readInt32 = inputSerializedData.readInt32(z);
-        ?? tLObject = new TLObject();
-        tLObject.permille = readInt32;
-        this.rarity = tLObject;
+        this.text = urc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1368728810);
+        this.text.serializeToStream(outputSerializedData);
     }
 }

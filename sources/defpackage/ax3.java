@@ -1,120 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-public class ax3 extends View {
-    public final mie a;
-    public final Drawable b;
-    public final ImageReceiver c;
-    public final Rect d;
-    public final RectF e;
-    public in0 f;
+import java.util.List;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class ax3 {
+    public static final ax3 c;
+    public final vr5 a;
+    public final vr5 b;
 
-    public ax3(Context context, String str) {
-        super(context);
-        this.d = new Rect();
-        this.e = new RectF();
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.c = imageReceiver;
-        imageReceiver.o0(nm.M(22.66f));
-        this.a = new mie(str, 14.0f, nm.o());
-        Drawable e = h50.e(context, 2131230876);
-        this.b = e;
-        e.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
+    static {
+        mp4 mp4Var = vr5.b;
+        wd9 wd9Var = wd9.e;
+        c = new ax3(wd9Var, wd9Var);
     }
 
-    public final void a(TLRPC.Photo photo, Object obj) {
-        TLRPC.PhotoSize y = pg4.y(photo.sizes, nm.M(48.0f), false, null, true);
-        TLRPC.PhotoSize y2 = pg4.y(photo.sizes, nm.M(24.0f), false, y, false);
-        this.c.X(au5.i(y, photo), "24_24", au5.i(y2, photo), "24_24", null, 0L, null, obj, 0);
+    public ax3(List list, List list2) {
+        this.a = vr5.q(list);
+        this.b = vr5.q(list2);
     }
 
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (!this.d.contains((int) motionEvent.getX(), (int) motionEvent.getY()) && motionEvent.getAction() == 0) {
-            return false;
+    public final JSONObject a() {
+        JSONObject jSONObject = new JSONObject();
+        vr5 vr5Var = this.a;
+        boolean isEmpty = vr5Var.isEmpty();
+        vr5 vr5Var2 = this.b;
+        if (isEmpty && vr5Var2.isEmpty()) {
+            return jSONObject;
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c.H();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c.J();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        int M;
-        ImageReceiver imageReceiver = this.c;
-        boolean A = imageReceiver.A();
-        if (A) {
-            f = 30.33f;
-        } else {
-            f = 11.33f;
+        JSONArray jSONArray = new JSONArray();
+        for (int i = 0; i < vr5Var.size(); i++) {
+            jSONArray.put(((l40) vr5Var.get(i)).getClass().getSimpleName());
         }
-        int M2 = nm.M(19.0f) + ((int) Math.ceil(this.a.c)) + nm.M(f);
-        int M3 = nm.M(24.0f);
-        int width = (getWidth() - M2) / 2;
-        int height = getHeight() / 2;
-        int i = height - (M3 / 2);
-        int i2 = M2 + width;
-        Rect rect = this.d;
-        rect.set(width, i, i2, M3 + i);
-        rect.inset(-nm.M(4.0f), -nm.M(4.0f));
-        in0 in0Var = this.f;
-        if (in0Var != null) {
-            in0Var.setBounds(rect);
-            this.f.draw(canvas);
-        }
-        if (A) {
-            float f2 = height;
-            float M4 = (nm.M(22.66f) / 2.0f) + f2;
-            RectF rectF = this.e;
-            rectF.set(nm.M(0.66f) + width, f2 - (nm.M(22.66f) / 2.0f), nm.M(23.32f) + width, M4);
-            imageReceiver.i0(rectF);
-            imageReceiver.g(canvas);
-        }
-        this.a.c(width + M, height, 1.0f, -1, canvas);
-        Drawable drawable = this.b;
-        drawable.setBounds(i2 - nm.M(17.0f), height - nm.M(6.0f), i2 - nm.M(5.0f), nm.M(6.0f) + height);
-        drawable.draw(canvas);
-    }
-
-    public void setBlurredBackgroundDrawable(in0 in0Var) {
-        in0Var.r(nm.M(4.0f));
-        in0Var.s(nm.M(11.0f));
-        this.f = in0Var;
-    }
-
-    public void setImage(String str) {
-        if (str == null) {
-            setImage((Bitmap) null);
-        } else {
-            Utilities.e.b(new ah3(this, str, (byte) 24));
+        try {
+            jSONObject.put("audio", jSONArray);
+            JSONArray jSONArray2 = new JSONArray();
+            for (int i2 = 0; i2 < vr5Var2.size(); i2++) {
+                jSONArray2.put(((zw3) vr5Var2.get(i2)).getClass().getSimpleName());
+            }
+            jSONObject.put("video", jSONArray2);
+            return jSONObject;
+        } catch (JSONException e) {
+            log.h("Effects", "JSON conversion failed.", e);
+            return new JSONObject();
         }
     }
 
-    public void setImage(Bitmap bitmap) {
-        this.c.d0(bitmap);
-        invalidate();
+    public final String toString() {
+        return a().toString();
     }
 }

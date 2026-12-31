@@ -1,43 +1,48 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-public final class p50 implements Runnable {
-    public final byte a;
-    public final long b;
-    public final long c;
-    public final Object d;
-    public final Object e;
+import j$.util.Objects;
+public final class p50 {
+    public final qq4 a;
+    public final sr5 b;
+    public final zye c;
+    public final k37 d;
 
-    public p50(Object obj, long j, long j2, Object obj2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = j;
-        this.c = j2;
-        this.e = obj2;
+    public p50(sca scaVar) {
+        this.a = (qq4) scaVar.b;
+        this.b = (sr5) scaVar.c;
+        this.c = (zye) scaVar.d;
+        this.d = (k37) scaVar.e;
     }
 
-    private final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p50.a():void");
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof p50) {
+                p50 p50Var = (p50) obj;
+                if (this.a.equals(p50Var.a) && Objects.equals(this.b, p50Var.b) && this.c.equals(p50Var.c) && Objects.equals(this.d, p50Var.d)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p50.run():void");
-    }
-
-    public p50(Object obj, long j, TLObject tLObject, long j2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = j;
-        this.e = tLObject;
-        this.c = j2;
-    }
-
-    public p50(Object obj, Object obj2, long j, long j2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.b = j;
-        this.c = j2;
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2 = this.a.hashCode() * 961;
+        int i = 0;
+        sr5 sr5Var = this.b;
+        if (sr5Var == null) {
+            hashCode = 0;
+        } else {
+            hashCode = sr5Var.hashCode();
+        }
+        int hashCode3 = (this.c.hashCode() + ((hashCode2 + hashCode) * 31)) * 31;
+        k37 k37Var = this.d;
+        if (k37Var != null) {
+            i = k37Var.hashCode();
+        }
+        return hashCode3 + i;
     }
 }

@@ -1,36 +1,23 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-public abstract class pcc extends TLObject {
-    public static pcc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        ucc uccVar;
-        switch (i) {
-            case -1715350371:
-                uccVar = new ucc();
-                break;
-            case -1222740358:
-                uccVar = new TLObject();
-                break;
-            case -952869270:
-                uccVar = new TLObject();
-                break;
-            case -146520221:
-                ?? tLObject = new TLObject();
-                tLObject.value = new ArrayList<>();
-                uccVar = tLObject;
-                break;
-            case 736157604:
-                uccVar = new TLObject();
-                break;
-            case 1064139624:
-                uccVar = new TLObject();
-                break;
-            default:
-                uccVar = null;
-                break;
+public final class pcc extends occ {
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z) & (-17);
+        this.flags = readInt32;
+        this.recurring_init = TLObject.hasFlag(readInt32, 4);
+        this.recurring_used = TLObject.hasFlag(this.flags, 8);
+        this.currency = inputSerializedData.readString(z);
+        this.total_amount = inputSerializedData.readInt64(z);
+        this.payload = inputSerializedData.readByteArray(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.info = zmc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        return (pcc) TLObject.TLdeserialize("JSONValue", uccVar, inputSerializedData, i, z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.shipping_option_id = inputSerializedData.readString(z);
+        }
+        this.charge = xmc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 }

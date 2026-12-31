@@ -1,44 +1,59 @@
 package defpackage;
 
-import android.view.DisplayCutout;
-import android.view.WindowInsets;
-import j$.util.Objects;
-public class u3g extends t3g {
-    public u3g(b4g b4gVar, WindowInsets windowInsets) {
-        super(b4gVar, windowInsets);
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class u3g extends Drawable {
+    public final Paint a = new Paint(1);
+    public final boolean b;
+    public final int c;
+
+    public u3g(int i, boolean z) {
+        this.b = z;
+        this.c = i;
     }
 
     @Override
-    public b4g a() {
-        return b4g.h(null, this.c.consumeDisplayCutout());
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        float exactCenterX = bounds.exactCenterX();
+        float exactCenterY = bounds.exactCenterY();
+        float min = Math.min(bounds.width(), bounds.height()) / 2.0f;
+        Paint paint = this.a;
+        paint.setColor(-1);
+        canvas.drawCircle(exactCenterX, exactCenterY, min, paint);
+        paint.setColor(this.c);
+        float f = 0.5927778f * min;
+        float f2 = min * 0.14833334f;
+        canvas.drawRoundRect(exactCenterX - f, exactCenterY - f2, exactCenterX + f, exactCenterY + f2, f2, f2, paint);
+        if (this.b) {
+            canvas.drawRoundRect(exactCenterX - f2, exactCenterY - f, exactCenterX + f2, exactCenterY + f, f2, f2, paint);
+        }
     }
 
     @Override
-    public ss3 e() {
-        DisplayCutout displayCutout = this.c.getDisplayCutout();
-        if (displayCutout == null) {
-            return null;
-        }
-        return new ss3(displayCutout);
+    public final int getIntrinsicHeight() {
+        return pm.M(18.0f);
     }
 
     @Override
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof u3g)) {
-            return false;
-        }
-        u3g u3gVar = (u3g) obj;
-        if (Objects.equals(this.c, u3gVar.c) && Objects.equals(this.g, u3gVar.g) && s3g.B(this.h, u3gVar.h)) {
-            return true;
-        }
-        return false;
+    public final int getIntrinsicWidth() {
+        return pm.M(18.0f);
     }
 
     @Override
-    public int hashCode() {
-        return this.c.hashCode();
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

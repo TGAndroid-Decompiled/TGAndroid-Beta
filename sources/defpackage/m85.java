@@ -1,10 +1,13 @@
 package defpackage;
-public final class m85 {
-    public final vn2 a;
-    public final pv2 b;
 
-    public m85(vn2 vn2Var, pv2 pv2Var) {
-        this.a = vn2Var;
-        this.b = pv2Var;
+import android.app.Person;
+import android.media.session.MediaSessionManager;
+public abstract class m85 {
+    public static Person.Builder a() {
+        return new Person.Builder();
+    }
+
+    public static void b(int i, int i2, String str) {
+        new MediaSessionManager.RemoteUserInfo(str, i, i2);
     }
 }

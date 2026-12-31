@@ -1,17 +1,39 @@
 package defpackage;
-public final class eyh implements s08 {
-    public static final eyh a = new Object();
+public final class eyh extends ofh {
+    private static final eyh zzb;
+    private int zzd;
+    private int zzf;
+    private owh zzi;
+    private boolean zzj;
+    private boolean zzk;
+    private String zze = "";
+    private igh zzg = tfh.e;
+    private mgh zzh = ynh.e;
 
     static {
-        zkg.l(zkg.h(gog.class, new bmg(1)));
+        eyh eyhVar = new eyh();
+        zzb = eyhVar;
+        ofh.k(eyh.class, eyhVar);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new qdh(zzb);
+                }
+                return new eyh();
+            }
+            return new eoh(zzb, "\u0004\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0002\u0000\u0001ဈ\u0000\u0002᠌\u0001\u0003ࠬ\u0004\u001b\u0005ဉ\u0002\u0006ဇ\u0003\u0007ဇ\u0004", new Object[]{"zzd", "zze", "zzf", k4h.f, "zzg", k4h.e, "zzh", t2i.class, "zzi", "zzj", "zzk"});
         }
-        throw new ClassCastException();
+        return (byte) 1;
     }
 }

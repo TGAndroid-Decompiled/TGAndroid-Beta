@@ -1,29 +1,57 @@
 package defpackage;
 
 import android.content.Context;
-import android.os.Vibrator;
-import android.text.Spanned;
-import org.telegram.ui.Components.NumberTextView;
-public final class hj extends tm2 {
-    public final Context b;
-    public final NumberTextView c;
+import android.widget.FrameLayout;
+public final class hj extends FrameLayout {
+    public final byte a;
+    public final bh2[] b;
 
-    public hj(int i, Context context, NumberTextView numberTextView) {
-        super(i);
-        this.b = context;
-        this.c = numberTextView;
+    public hj(Context context, bh2[] bh2VarArr, byte b) {
+        super(context);
+        this.a = b;
+        this.b = bh2VarArr;
     }
 
     @Override
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        CharSequence filter = super.filter(charSequence, i, i2, spanned, i3, i4);
-        if (filter != null && charSequence != null && filter.length() != charSequence.length()) {
-            Vibrator vibrator = (Vibrator) this.b.getSystemService("vibrator");
-            if (vibrator != null) {
-                vibrator.vibrate(200L);
-            }
-            nm.E3(this.c);
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        bh2[] bh2VarArr = this.b;
+        switch (b) {
+            case 0:
+                super.onMeasure(i, i2);
+                if (bh2VarArr[0] != null) {
+                    setMeasuredDimension(getMeasuredWidth(), pm.M(7.0f) + bh2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
+                    return;
+                }
+                return;
+            case 1:
+                super.onMeasure(i, i2);
+                if (bh2VarArr[0] != null) {
+                    setMeasuredDimension(getMeasuredWidth(), pm.M(7.0f) + bh2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
+                    return;
+                }
+                return;
+            case 2:
+                super.onMeasure(i, i2);
+                if (bh2VarArr[0] != null) {
+                    setMeasuredDimension(getMeasuredWidth(), bh2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
+                    return;
+                }
+                return;
+            case 3:
+                super.onMeasure(i, i2);
+                if (bh2VarArr[0] != null) {
+                    setMeasuredDimension(getMeasuredWidth(), pm.M(7.0f) + bh2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
+                    return;
+                }
+                return;
+            default:
+                super.onMeasure(i, i2);
+                if (bh2VarArr[0] != null) {
+                    setMeasuredDimension(getMeasuredWidth(), pm.M(7.0f) + bh2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
+                    return;
+                }
+                return;
         }
-        return filter;
     }
 }

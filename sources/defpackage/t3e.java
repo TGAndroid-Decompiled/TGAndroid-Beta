@@ -5,31 +5,23 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class t3e extends TLMethod {
-    public g6c file;
-    public int media_count;
-    public g8c peer;
+    public c0c channel;
+    public boolean enabled;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (375566091 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (bfd) TLObject.TLdeserialize("messages.historyImport", tLObject, inputSerializedData, i, z);
+        return g8d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.initHistoryImport";
+        return "channels.togglePreHistoryHidden";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(873008187);
-        this.peer.serializeToStream(outputSerializedData);
-        this.file.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.media_count);
+        outputSerializedData.writeInt32(-356796084);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.enabled);
     }
 }

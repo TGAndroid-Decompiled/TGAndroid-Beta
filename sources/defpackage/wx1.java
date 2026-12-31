@@ -1,138 +1,58 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.os.SystemClock;
-import android.view.MotionEvent;
-import android.widget.ImageView;
+import android.view.KeyEvent;
+import android.widget.TextView;
+import androidx.appcompat.widget.SearchView;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.a;
-public final class wx1 extends ImageView {
+public final class wx1 implements TextView.OnEditorActionListener {
     public final byte a;
-    public final ChatActivityEnterView b;
+    public final Object b;
 
-    public wx1(ChatActivityEnterView chatActivityEnterView, Context context, byte b) {
-        super(context);
+    public wx1(Object obj, byte b) {
         this.a = b;
-        this.b = chatActivityEnterView;
+        this.b = obj;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                if (getAlpha() >= 0.5f && this.b.B1 <= 0.0f) {
-                    return super.dispatchTouchEvent(motionEvent);
-                }
-                return false;
-            default:
-                return super.dispatchTouchEvent(motionEvent);
-        }
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                ChatActivityEnterView chatActivityEnterView = this.b;
-                if (chatActivityEnterView.B1 < 1.0f) {
-                    long uptimeMillis = SystemClock.uptimeMillis();
-                    long j = chatActivityEnterView.W8;
-                    if (uptimeMillis < j) {
-                        postInvalidateDelayed(Math.max(1L, j - SystemClock.uptimeMillis()));
-                        return;
-                    } else if (chatActivityEnterView.B1 > 0.0f) {
-                        int saveLayerAlpha = canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - chatActivityEnterView.B1) * 255.0f));
-                        super.draw(canvas);
-                        canvas.restoreToCount(saveLayerAlpha);
-                        return;
-                    } else {
-                        super.draw(canvas);
-                        return;
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
+                if (i == 4) {
+                    chatActivityEnterView.L1();
+                } else if (keyEvent == null || i != 0 || keyEvent.isShiftPressed()) {
+                    return false;
+                } else {
+                    if (chatActivityEnterView.t3) {
+                        if (keyEvent.isCtrlPressed()) {
+                            return false;
+                        }
+                    } else if (!keyEvent.isCtrlPressed()) {
+                        return false;
                     }
+                    if (keyEvent.getAction() != 0 || chatActivityEnterView.R2 != null) {
+                        return false;
+                    }
+                    chatActivityEnterView.L1();
                 }
-                return;
-            default:
-                super.draw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
+                return true;
             case 1:
-                super.onLayout(z, i, i2, i3, i4);
-                post(new hx1(this.b, (byte) 27));
-                return;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 3:
-                if (getAlpha() <= 0.0f) {
+                if (i != 6) {
                     return false;
                 }
-                return super.onTouchEvent(motionEvent);
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
-    }
-
-    @Override
-    public final void setAlpha(float f) {
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        switch (b) {
-            case 1:
-                super.setAlpha(f);
-                ey1 ey1Var = chatActivityEnterView.B2;
-                if (ey1Var != null) {
-                    ey1Var.setTranslationX(ey1Var.a);
-                    return;
-                }
-                return;
+                ((qb3) obj).run();
+                return true;
             case 2:
-                super.setAlpha(f);
-                ey1 ey1Var2 = chatActivityEnterView.B2;
-                if (ey1Var2 != null) {
-                    ey1Var2.setTranslationX(ey1Var2.a);
-                    return;
+                if (i != 6) {
+                    return false;
                 }
-                return;
-            case 3:
-                super.setAlpha(f);
-                a aVar = chatActivityEnterView.d1;
-                if (aVar != null) {
-                    aVar.invalidate();
-                    return;
-                }
-                return;
+                ((Runnable) obj).run();
+                return true;
             default:
-                super.setAlpha(f);
-                return;
-        }
-    }
-
-    @Override
-    public final void setVisibility(int i) {
-        switch (this.a) {
-            case 3:
-                super.setVisibility(i);
-                a aVar = this.b.d1;
-                if (aVar != null) {
-                    aVar.invalidate();
-                    return;
-                }
-                return;
-            default:
-                super.setVisibility(i);
-                return;
+                ((SearchView) obj).p();
+                return true;
         }
     }
 }

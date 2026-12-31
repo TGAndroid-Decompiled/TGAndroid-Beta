@@ -1,191 +1,131 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Shader;
+import android.graphics.RectF;
+import android.text.style.URLSpan;
 import android.util.SparseIntArray;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-public final class u12 extends ch9 {
-    public final fo0 i3;
-    public final fo0 j3;
-    public final Paint k3;
-    public final Paint l3;
-    public boolean m3;
-    public boolean n3;
-    public final w22 o3;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.ProfileActivity;
+public final class u12 implements zjf {
+    public final byte a;
+    public final Object b;
 
-    public u12(w22 w22Var, Context context) {
-        super(context, null);
-        this.o3 = w22Var;
-        i63 i63Var = i63.h;
-        this.i3 = new fo0(320L, this, i63Var);
-        this.j3 = new fo0(320L, this, i63Var);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, nm.M(8.0f), 0.0f, new int[]{0, -16777216}, (float[]) null, tileMode);
-        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, nm.M(8.0f), 0.0f, new int[]{-16777216, 0}, (float[]) null, tileMode);
-        Paint paint = new Paint(1);
-        this.k3 = paint;
-        Paint paint2 = new Paint(1);
-        this.l3 = paint2;
-        paint.setShader(linearGradient);
-        PorterDuff.Mode mode = PorterDuff.Mode.DST_IN;
-        paint.setXfermode(new PorterDuffXfermode(mode));
-        paint2.setShader(linearGradient2);
-        paint2.setXfermode(new PorterDuffXfermode(mode));
+    public u12(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        this.n3 = false;
-        this.m3 = false;
-        super.dispatchDraw(canvas);
-        this.i3.a(this.m3, true);
-        this.j3.a(this.n3, true);
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        boolean z;
-        boolean z2;
-        float x = view.getX();
-        float width = view.getWidth() + x;
-        boolean z3 = true;
-        if (x < nm.M(10.0f)) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (width > getMeasuredWidth() - nm.M(10.0f)) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (!z && !z2) {
-            z3 = false;
-        }
-        this.m3 |= z;
-        this.n3 |= z2;
-        canvas.save();
-        if (z3) {
-            canvas.clipRect(nm.M(19.0f), 0, getMeasuredWidth() - nm.M(19.0f), getMeasuredHeight());
-        }
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        if (z) {
-            float M = nm.M(11.0f);
-            canvas.saveLayer(M, getPaddingTop(), nm.M(19.0f), getMeasuredHeight() - getPaddingBottom(), null);
-            super.drawChild(canvas, view, j);
-            canvas.save();
-            canvas.translate(y69.d(1.0f, this.i3.e, nm.M(8.0f), M), 0.0f);
-            canvas.drawPaint(this.k3);
-            canvas.restore();
-            canvas.restore();
-        }
-        if (z2) {
-            float measuredWidth = getMeasuredWidth() - nm.M(19.0f);
-            canvas.saveLayer(measuredWidth, getPaddingTop(), getMeasuredWidth() - nm.M(11.0f), getMeasuredHeight() - getPaddingBottom(), null);
-            super.drawChild(canvas, view, j);
-            canvas.save();
-            canvas.translate(sh4.z(1.0f, this.j3.e, nm.M(8.0f), measuredWidth), 0.0f);
-            canvas.drawPaint(this.l3);
-            canvas.restore();
-            canvas.restore();
-        }
-        return drawChild;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
-        p22 p22Var = this.o3.H2;
-        if (p22Var != null) {
-            int b = p22Var.b();
-            int i3 = 0;
-            for (int i4 = 0; i4 < b; i4++) {
-                w22 w22Var = p22Var.T;
-                int i5 = w22Var.Q2;
-                SparseIntArray sparseIntArray = p22Var.O;
-                int i6 = sparseIntArray.get(i4, -1);
-                if (i6 < 0) {
-                    m22 m22Var = p22Var.P;
-                    if (m22Var == null) {
-                        m22Var = new m22(w22Var, p22Var.c);
-                        p22Var.P = m22Var;
-                    }
-                    h75 h75Var = m22Var.a;
-                    String str = "";
-                    k2d k2dVar = null;
-                    if (p22Var.d(i4) == 1) {
-                        int i7 = p22Var.e;
-                        if (i4 >= i7 && i4 < p22Var.f) {
-                            str = ((wrb) p22Var.h.get(i4 - i7)).short_name;
-                        } else {
-                            int i8 = i4 - p22Var.N;
-                            ArrayList arrayList = zz6.e0(i5).n1;
-                            if (i8 >= 0 && i8 < arrayList.size()) {
-                                k2dVar = mk7.w1(i5).b2(Long.valueOf(((mvc) arrayList.get(i8)).peer.user_id));
-                            }
-                            if (k2dVar != null) {
-                                str = jx2.m(0, k2dVar.first_name, k2dVar.last_name);
-                            }
-                        }
-                    } else if (i4 == p22Var.d) {
-                        str = fj6.M0(2131752162, null);
-                    } else if (i4 == p22Var.r) {
-                        str = fj6.M0(2131742603, null);
-                    } else if (i4 == p22Var.n) {
-                        str = fj6.M0(2131752164, null);
-                    } else if (i4 == p22Var.I) {
-                        str = fj6.M0(2131752144, null);
-                    } else if (i4 == p22Var.s) {
-                        str = fj6.M0(2131753905, null);
-                    } else if (i4 == p22Var.w) {
-                        str = fj6.M0(2131746716, null);
-                    } else if (i4 == p22Var.y) {
-                        str = fj6.M0(2131753932, null);
-                    } else if (i4 == p22Var.H) {
-                        str = fj6.M0(2131753895, null);
-                    } else if (i4 == p22Var.x) {
-                        str = fj6.M0(2131743522, null);
-                    } else if (i4 == p22Var.J) {
-                        str = fj6.M0(2131752132, null);
-                    } else if (i4 == p22Var.L) {
-                        str = fj6.M0(2131752150, null);
-                    } else if (i4 == p22Var.K) {
-                        str = fj6.M0(2131752163, null);
-                    } else if (i4 == p22Var.M) {
-                        str = fj6.M0(2131753936, null);
-                    }
-                    h75Var.setText(str);
-                    i6 = (int) p22Var.P.a.d();
-                    sparseIntArray.put(i4, i6);
+    public final Object a(Object obj) {
+        View view;
+        rb9 rb9Var;
+        hd1 hd1Var;
+        pgf pgfVar;
+        View view2;
+        byte b = this.a;
+        int i = 6;
+        boolean z = false;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                z77 z77Var = (z77) obj;
+                ((c22) obj2).g0 = z77Var;
+                return Boolean.valueOf(MediaController.x().m0(zo6.t(z77Var), z77Var, 0L, true, null, 0L));
+            case 1:
+                qm8 qm8Var = (qm8) obj2;
+                View view3 = (View) obj;
+                ImageReceiver imageReceiver = new ImageReceiver(view3);
+                int i2 = ave.Ac;
+                if (ave.I.o()) {
+                    i = 3;
                 }
-                i3 += i6;
-            }
-            p22Var.S = b;
-            if (b > 0 && i3 < size) {
-                int i9 = size - i3;
-                int i10 = i9 / b;
-                p22Var.Q = i10;
-                p22Var.R = i9 - (i10 * b);
-            } else {
-                p22Var.Q = 0;
-                p22Var.R = 0;
-            }
-            int childCount = getChildCount();
-            for (int i11 = 0; i11 < childCount; i11++) {
-                View childAt = getChildAt(i11);
-                if (childAt instanceof n22) {
-                    ((n22) childAt).a.setAdditionalWidth(p22Var.E(RecyclerView.U(childAt)));
+                ijb c = lr3.c(i * 0.12f, i2);
+                c.s = true;
+                c.l = ave.bf;
+                imageReceiver.Y(tq5.p(o6g.b(qm8Var.b.geo, 300, 168, 15, Math.min(2, (int) Math.ceil(pm.p)))), null, null, null, new qj2(c), null, 0);
+                view3.addOnAttachStateChangeListener(new pm8(imageReceiver, (byte) 0));
+                imageReceiver.o0(pm.M(14.0f));
+                return new ac1(imageReceiver, view3.getContext().getResources().getDrawable(2131231656).mutate(), false, (byte) 4);
+            case 2:
+                if (((View) obj).getParent() != ((e65) obj2).c) {
+                    return Boolean.FALSE;
                 }
-            }
+                return Boolean.valueOf(!kgf.K(rb9Var.W(view).f));
+            case 3:
+                Paint[] paintArr = ((wi5) obj2).h;
+                return paintArr[((Integer) obj).intValue() % paintArr.length];
+            case 4:
+                j26 j26Var = (j26) obj2;
+                Integer num = (Integer) obj;
+                if (num.intValue() == 2) {
+                    s12 s12Var = new s12(j26Var.getContext(), new hh1(j26Var), false, false, false, j26Var.v1);
+                    s12Var.Y0(rf6.M0(2131754421, null));
+                    s12Var.g3 = new nw3(j26Var, s12Var, false, (byte) 13);
+                    s12Var.setOnDismissListener(new j5((byte) 5));
+                    s12Var.X0(1, false);
+                    s12Var.u0();
+                    MediaController.Q1 = true;
+                    s12Var.s1.getClass();
+                    ChatAttachAlertPhotoLayout.C0();
+                    s12Var.show();
+                } else if (num.intValue() == 6 && (hd1Var = j26Var.E1) != null) {
+                    hd1Var.a();
+                }
+                return Boolean.TRUE;
+            case 5:
+                dl6 dl6Var = (dl6) obj2;
+                jxb jxbVar = (jxb) obj;
+                if (jxbVar != null && "PHONE_CODE_EXPIRED".equalsIgnoreCase(jxbVar.text)) {
+                    pm.h3(new zk6(dl6Var, (byte) 3));
+                    return Boolean.TRUE;
+                }
+                return Boolean.FALSE;
+            case 6:
+                wy7 wy7Var = (wy7) obj2;
+                if (!"STARGIFT_ONCHAIN_PRICE_CHANGED".equals((String) obj)) {
+                    return Boolean.FALSE;
+                }
+                wy7Var.run();
+                return Boolean.TRUE;
+            case 7:
+                ProfileActivity profileActivity = (ProfileActivity) obj2;
+                URLSpan uRLSpan = (URLSpan) obj;
+                RectF rectF = ProfileActivity.o7;
+                profileActivity.getClass();
+                if (uRLSpan != null) {
+                    profileActivity.C3(uRLSpan.getURL(), null);
+                    return Boolean.TRUE;
+                }
+                return Boolean.FALSE;
+            case 8:
+                int i3 = ((SparseIntArray) obj2).get(((Integer) obj).intValue(), -1);
+                if (i3 == -1) {
+                    return Boolean.TRUE;
+                }
+                if (i3 == 1) {
+                    z = true;
+                }
+                return Boolean.valueOf(z);
+            case 9:
+                z77 z77Var2 = (z77) obj;
+                ((u5a) obj2).j2 = z77Var2;
+                return Boolean.valueOf(MediaController.x().m0(zo6.t(z77Var2), z77Var2, 0L, true, null, 0L));
+            case 10:
+                t1b t1bVar = (t1b) obj2;
+                return t1bVar.r[((Integer) obj).intValue() % t1bVar.r.length];
+            case 11:
+                xoe xoeVar = (xoe) obj2;
+                return xoeVar.r[((Integer) obj).intValue() % xoeVar.r.length];
+            case 12:
+                if (((View) obj).getParent() != ((pgf) obj2)) {
+                    return Boolean.FALSE;
+                }
+                return Boolean.valueOf(!kgf.K(pgfVar.W(view2).f));
+            default:
+                return new d5g((gv) obj2, (Integer) obj, (byte) 4);
         }
-        super.onMeasure(i, i2);
     }
 }

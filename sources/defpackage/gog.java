@@ -1,6 +1,8 @@
 package defpackage;
-public @interface gog {
-    int zza();
+public final class gog {
+    public final jog a;
 
-    aog zzb() default aog.a;
+    public gog(jog jogVar) {
+        this.a = jogVar;
+    }
 }

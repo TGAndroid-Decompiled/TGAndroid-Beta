@@ -3,44 +3,38 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class l6d extends TLObject {
-    public String email;
+public final class l6d extends a2d {
+    public int filter_id;
     private int flags;
-    public wpc secure_settings;
+    public zxb max_position;
+    public int unread_count;
+    public int unread_muted_count;
 
     @Override
     public final String getName() {
-        return "account.passwordSettings";
+        return "updateReadFeed";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        TLObject tLObject;
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        if (TLObject.hasFlag(readInt32, 1)) {
-            this.email = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            int readInt322 = inputSerializedData.readInt32(z);
-            if (354925740 != readInt322) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-            this.secure_settings = (wpc) TLObject.TLdeserialize("secureSecretSettings", tLObject, inputSerializedData, readInt322, z);
+        this.flags = inputSerializedData.readInt32(z);
+        this.filter_id = inputSerializedData.readInt32(z);
+        this.max_position = zxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.unread_count = inputSerializedData.readInt32(z);
+            this.unread_muted_count = inputSerializedData.readInt32(z);
         }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1705233435);
+        outputSerializedData.writeInt32(1951948721);
         outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt32(this.filter_id);
+        this.max_position.serializeToStream(outputSerializedData);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.email);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.secure_settings.serializeToStream(outputSerializedData);
+            outputSerializedData.writeInt32(this.unread_count);
+            outputSerializedData.writeInt32(this.unread_muted_count);
         }
     }
 }

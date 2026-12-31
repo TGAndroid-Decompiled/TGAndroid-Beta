@@ -1,86 +1,45 @@
 package defpackage;
 
-import android.os.Build;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class e62 implements Runnable {
-    public final byte a;
-    public final ChatAttachAlertPhotoLayout b;
+import android.content.Context;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class e62 {
+    public float a;
+    public int b;
+    public int c;
+    public int d;
+    public final Object e;
+    public final Object f;
+    public Object g;
+    public final Object h;
 
-    public e62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, byte b) {
-        this.a = b;
-        this.b = chatAttachAlertPhotoLayout;
+    public e62(Context context, fx6 fx6Var) {
+        this.b = -1;
+        this.c = -1;
+        this.d = -1;
+        this.h = new int[]{Integer.MAX_VALUE, 0};
+        this.e = context;
+        this.f = fx6Var;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
-        switch (b) {
-            case 0:
-                boolean z = ChatAttachAlertPhotoLayout.T1;
-                chatAttachAlertPhotoLayout.Q.setVisibility(8);
-                return;
-            case 1:
-                boolean z2 = ChatAttachAlertPhotoLayout.T1;
-                chatAttachAlertPhotoLayout.S0(false);
-                chatAttachAlertPhotoLayout.C0 = null;
-                return;
-            case 2:
-                boolean z3 = ChatAttachAlertPhotoLayout.T1;
-                chatAttachAlertPhotoLayout.S0(false);
-                chatAttachAlertPhotoLayout.C0 = null;
-                return;
-            case 3:
-                boolean z4 = ChatAttachAlertPhotoLayout.T1;
-                chatAttachAlertPhotoLayout.V.f();
-                return;
-            case 4:
-                boolean z5 = ChatAttachAlertPhotoLayout.T1;
-                chatAttachAlertPhotoLayout.i0();
-                return;
-            case 5:
-                boolean z6 = ChatAttachAlertPhotoLayout.T1;
-                gva gvaVar = chatAttachAlertPhotoLayout.d.k2;
-                ActionBarPopupWindow$ActionBarPopupWindowLayout popupLayout = chatAttachAlertPhotoLayout.Q.getPopupLayout();
-                pva menuOverlay = gvaVar.getMenuOverlay();
-                if (menuOverlay != null && gvaVar.c.a[0] != null && gvaVar.getTitlesAlpha() > 0.0f) {
-                    if (menuOverlay.g(gvaVar) && menuOverlay.L) {
-                        menuOverlay.a(true);
-                        return;
-                    } else {
-                        menuOverlay.h(gvaVar, null, popupLayout);
-                        return;
-                    }
-                }
-                return;
-            case 6:
-                boolean z7 = ChatAttachAlertPhotoLayout.T1;
-                w22 w22Var = chatAttachAlertPhotoLayout.d;
-                if (pe.b(w22Var.n1.getParentActivity(), "android.permission.CAMERA") != 0) {
-                    try {
-                        w22Var.n1.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 18);
-                        return;
-                    } catch (Exception unused) {
-                        return;
-                    }
-                }
-                chatAttachAlertPhotoLayout.H0();
-                return;
-            default:
-                boolean z8 = ChatAttachAlertPhotoLayout.T1;
-                try {
-                    int i = Build.VERSION.SDK_INT;
-                    w22 w22Var2 = chatAttachAlertPhotoLayout.d;
-                    if (i >= 33) {
-                        w22Var2.n1.getParentActivity().requestPermissions(new String[]{"android.permission.READ_MEDIA_VIDEO", "android.permission.READ_MEDIA_IMAGES"}, 4);
-                    } else {
-                        w22Var2.n1.getParentActivity().requestPermissions(new String[]{"android.permission.READ_EXTERNAL_STORAGE"}, 4);
-                    }
-                    return;
-                } catch (Exception unused2) {
-                    return;
-                }
+    public static float b(int i, int i2, float[] fArr) {
+        float f = 0.0f;
+        while (i < i2) {
+            f += fArr[i];
+            i++;
         }
+        return 1000.0f / f;
+    }
+
+    public final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e62.a():void");
+    }
+
+    public e62(k62 k62Var, ArrayList arrayList) {
+        this.h = k62Var;
+        this.e = new ArrayList();
+        this.g = new HashMap();
+        this.f = arrayList;
+        a();
     }
 }

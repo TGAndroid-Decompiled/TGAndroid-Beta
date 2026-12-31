@@ -1,31 +1,29 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class jae extends TLMethod {
-    public byte[] g_a;
-    public long key_fingerprint;
-    public u8c peer;
-    public ulc protocol;
+    public ArrayList<Integer> msg_id;
+    public h4c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ojd.a(inputSerializedData, i, z);
+        return Vector.TLDeserialize(inputSerializedData, i, z, new ctd((byte) 17));
     }
 
     @Override
     public final String getName() {
-        return "phone.confirmCall";
+        return "messages.getFactCheck";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(788404002);
+        outputSerializedData.writeInt32(-1177696786);
         this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeByteArray(this.g_a);
-        outputSerializedData.writeInt64(this.key_fingerprint);
-        this.protocol.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.msg_id);
     }
 }

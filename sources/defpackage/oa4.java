@@ -1,12 +1,13 @@
 package defpackage;
-public final class oa4 {
-    public final dqe a;
-    public final int b;
-    public final long c;
 
-    public oa4(dqe dqeVar, int i, long j) {
-        this.a = dqeVar;
-        this.b = i;
-        this.c = j;
+import java.util.Random;
+public final class oa4 extends t3 {
+    public final na4 b = new na4((byte) 0);
+
+    @Override
+    public final Random a() {
+        Object obj = this.b.get();
+        obj.getClass();
+        return (Random) obj;
     }
 }

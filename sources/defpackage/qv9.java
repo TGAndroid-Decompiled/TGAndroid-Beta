@@ -1,709 +1,217 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.text.Editable;
-import android.text.Layout;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
-public final class qv9 extends ViewGroup {
-    public final RectF H;
-    public final RectF I;
-    private final Path J;
-    public final sn K;
-    public short L;
-    public boolean M;
-    public boolean N;
-    public int O;
-    public int P;
-    public int Q;
-    public int R;
-    public int S;
-    public int T;
-    public dhe a;
-    public final ule b;
-    public int[] c;
-    public int[] d;
-    public int[] e;
-    public int[] f;
-    public pv9 h;
-    public final Paint n;
-    public final Paint r;
-    public final Paint s;
-    public final Paint w;
-    public final Paint x;
-    public final Paint y;
+import android.net.Uri;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.os.SystemClock;
+import java.util.ArrayDeque;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+public final class qv9 implements t01 {
+    public final HandlerThread a;
+    public final Handler b;
+    public final q11 c;
+    public final kv9 d;
+    public final e11 e;
+    public e84 f;
+    public pv9 g;
+    public boolean h;
+    public boolean l;
+    public float i = 1.0f;
+    public final ArrayDeque j = new ArrayDeque();
+    public long k = -1;
+    public int m = -1;
+    public final mu9 n = new mu9(this, (byte) 2);
+    public boolean o = true;
+    public long p = -1;
+    public long q = -1;
 
-    public qv9(Context context, ule uleVar) {
-        super(context);
-        this.c = new int[0];
-        this.d = new int[0];
-        this.e = new int[0];
-        this.f = new int[0];
-        Paint paint = new Paint(1);
-        this.n = paint;
-        this.r = new Paint(1);
-        this.s = new Paint(1);
-        Paint paint2 = new Paint(1);
-        this.w = paint2;
-        this.x = new Paint(1);
-        this.y = new Paint(1);
-        this.H = new RectF();
-        this.I = new RectF();
-        this.J = new Path();
-        this.b = uleVar;
-        setClipChildren(false);
-        setClipToPadding(false);
-        setWillNotDraw(false);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setStrokeWidth(nm.O(0.66f));
-        paint2.setStyle(style);
-        paint2.setStrokeWidth(nm.M(2.0f));
-        paint2.setStrokeJoin(Paint.Join.ROUND);
-        paint2.setStrokeCap(Paint.Cap.ROUND);
-        this.K = new sn(this, 0L, 220L, i63.h);
-        b();
-    }
-
-    public final ikc a() {
-        ViewParent parent;
-        ikc ikcVar;
-        dhe dheVar = this.a;
-        ikc ikcVar2 = null;
-        if (dheVar != null && dheVar.b != 0 && dheVar.c != 0) {
-            View findFocus = findFocus();
-            if (findFocus == null) {
-                parent = null;
-            } else {
-                parent = findFocus.getParent();
-            }
-            while (parent != null && parent != this) {
-                if (parent instanceof rv9) {
-                    ikcVar = ((rv9) parent).b;
-                    break;
-                }
-                parent = parent.getParent();
-            }
-            ikcVar = null;
-            if (ikcVar != null) {
-                return ikcVar;
-            }
-            if (this.h != null) {
-                ArrayList arrayList = this.a.g;
-                int size = arrayList.size();
-                int i = Integer.MAX_VALUE;
-                int i2 = 0;
-                int i3 = Integer.MAX_VALUE;
-                while (i2 < size) {
-                    Object obj = arrayList.get(i2);
-                    i2++;
-                    ikc ikcVar3 = (ikc) obj;
-                    if (((LinkedHashSet) ((o79) this.h).b).contains(ikcVar3)) {
-                        int b = this.a.b(ikcVar3);
-                        int a = this.a.a(ikcVar3);
-                        if (b < i || (b == i && a < i3)) {
-                            ikcVar2 = ikcVar3;
-                            i = b;
-                            i3 = a;
-                        }
-                    }
-                }
-            }
-        }
-        return ikcVar2;
-    }
-
-    public final void b() {
-        int i = yle.Zh;
-        ule uleVar = this.b;
-        this.n.setColor(yle.u0(i, uleVar));
-        int u0 = yle.u0(yle.G6, uleVar);
-        int red = Color.red(u0);
-        int green = Color.green(u0);
-        int blue = Color.blue(u0);
-        this.r.setColor(yle.u0(yle.Yh, uleVar));
-        this.s.setColor(Color.argb(20, red, green, blue));
-        this.L = (short) 255;
-        int i2 = yle.xi;
-        this.w.setColor(yle.u0(i2, uleVar));
-        Paint.Style style = Paint.Style.FILL;
-        Paint paint = this.x;
-        paint.setStyle(style);
-        this.S = yle.u0(yle.y6, uleVar);
-        this.T = yle.u0(yle.Bi, uleVar);
-        paint.setColor(this.S);
-        Paint paint2 = this.y;
-        paint2.setStyle(style);
-        paint2.setColor(yle.u0(i2, uleVar));
-        invalidate();
-    }
-
-    public final boolean c(int i, int i2) {
-        if (i < 0 || i2 < i) {
-            return false;
-        }
-        while (i <= i2) {
-            if (!n(i)) {
-                return false;
-            }
-            i++;
-        }
-        return true;
-    }
-
-    public final boolean d(int i, int i2) {
-        if (i < 0 || i2 < i) {
-            return false;
-        }
-        while (i <= i2) {
-            if (!o(i)) {
-                return false;
-            }
-            i++;
-        }
-        return true;
+    public qv9(int i, c2c c2cVar, int i2, kv9 kv9Var) {
+        this.d = kv9Var;
+        HandlerThread handlerThread = new HandlerThread("RtmpStreamPlayer");
+        this.a = handlerThread;
+        handlerThread.start();
+        this.b = new Handler(handlerThread.getLooper());
+        this.c = new q11(i, c2cVar, i2, true, new xe2(this, (byte) 5), new s09(this, (byte) 24));
+        this.e = new e11(this, false);
     }
 
     @Override
-    public final void dispatchDraw(android.graphics.Canvas r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qv9.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    public final boolean e(int i) {
-        if (i >= 0 && i < this.a.c) {
-            for (int i2 = 0; i2 < this.a.b; i2++) {
-                if (p(i2, i)) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public final float f(int i, int i2) {
-        int i3;
-        dhe dheVar = this.a;
-        int i4 = dheVar.c;
-        int i5 = dheVar.b;
-        int[] iArr = this.e;
-        int i6 = 0;
-        if (i == iArr[0]) {
-            i3 = 0;
-        } else {
-            if (i == iArr[i4]) {
-                i3 = i4 - 1;
-            }
-            return 0.0f;
-        }
-        int[] iArr2 = this.f;
-        if (i2 != iArr2[0]) {
-            if (i2 == iArr2[i5]) {
-                i6 = i5 - 1;
-            }
-            return 0.0f;
-        }
-        if (i3 >= 0 && i6 >= 0 && p(i6, i3)) {
-            return Math.min(nm.O(10.0f), Math.min(this.c[i3], this.d[i6]) / 2.0f);
-        }
-        return 0.0f;
-    }
-
-    public final void g(Canvas canvas, int i, int i2) {
-        float O = i - nm.O(1.0f);
-        float O2 = nm.O(1.0f) + i2;
-        float f = this.f[this.a.b];
-        float M = nm.M(16.0f) + f;
-        float min = Math.min(nm.O(10.0f), (O2 - O) / 2.0f);
-        float f2 = f(i, this.f[this.a.b]);
-        float f3 = f(i2, this.f[this.a.b]);
-        this.J.rewind();
-        this.J.moveTo(O, f - f2);
-        this.J.lineTo(O, M - min);
-        float f4 = min * 2.0f;
-        float f5 = M - f4;
-        RectF rectF = this.I;
-        rectF.set(O, f5, O + f4, M);
-        this.J.arcTo(rectF, 180.0f, -90.0f);
-        this.J.lineTo(O2 - min, M);
-        rectF.set(O2 - f4, f5, O2, M);
-        this.J.arcTo(rectF, 90.0f, -90.0f);
-        this.J.lineTo(O2, f - f3);
-        if (f3 > 0.0f) {
-            float f6 = f3 * 2.0f;
-            rectF.set(O2 - f6, f - f6, O2, f);
-            this.J.arcTo(rectF, 0.0f, 90.0f);
-        } else {
-            this.J.lineTo(O2, f);
-        }
-        this.J.lineTo(O + f2, f);
-        if (f2 > 0.0f) {
-            float f7 = f2 * 2.0f;
-            rectF.set(O, f - f7, f7 + O, f);
-            this.J.arcTo(rectF, 90.0f, 90.0f);
-        } else {
-            this.J.lineTo(O, f);
-        }
-        this.J.close();
-        canvas.drawPath(this.J, this.y);
-    }
-
-    public dhe getModel() {
-        return this.a;
-    }
-
-    public final void h(Canvas canvas, int i, int i2) {
-        float O = i - nm.O(1.0f);
-        float O2 = nm.O(1.0f) + i2;
-        float M = this.e[0] - nm.M(16.0f);
-        float min = Math.min(nm.O(10.0f), (O2 - O) / 2.0f);
-        float f = f(this.e[0], i);
-        float f2 = f(this.e[0], i2);
-        this.J.rewind();
-        this.J.moveTo(this.e[0] + f, O);
-        this.J.lineTo(M + min, O);
-        float f3 = min * 2.0f;
-        float f4 = M + f3;
-        RectF rectF = this.I;
-        rectF.set(M, O, f4, O + f3);
-        this.J.arcTo(rectF, 270.0f, -90.0f);
-        this.J.lineTo(M, O2 - min);
-        rectF.set(M, O2 - f3, f4, O2);
-        this.J.arcTo(rectF, 180.0f, -90.0f);
-        this.J.lineTo(this.e[0] + f2, O2);
-        if (f2 > 0.0f) {
-            int i3 = this.e[0];
-            float f5 = f2 * 2.0f;
-            rectF.set(i3, O2 - f5, i3 + f5, O2);
-            this.J.arcTo(rectF, 90.0f, 90.0f);
-        } else {
-            this.J.lineTo(this.e[0], O2);
-        }
-        this.J.lineTo(this.e[0], O + f);
-        if (f > 0.0f) {
-            int i4 = this.e[0];
-            float f6 = f * 2.0f;
-            rectF.set(i4, O, i4 + f6, f6 + O);
-            this.J.arcTo(rectF, 180.0f, 90.0f);
-        } else {
-            this.J.lineTo(this.e[0], O);
-        }
-        this.J.close();
-        canvas.drawPath(this.J, this.y);
-    }
-
-    public final void i(float f, int i, int i2, Canvas canvas) {
-        float f2;
-        float f3;
-        float f4 = f(i, i2);
-        if (f4 <= 0.0f) {
-            return;
-        }
-        if (i == this.e[0]) {
-            f2 = i + f4;
-        } else {
-            f2 = i - f4;
-        }
-        if (i2 == this.f[0]) {
-            f3 = i2 + f4;
-        } else {
-            f3 = i2 - f4;
-        }
-        RectF rectF = this.I;
-        rectF.set(f2 - f4, f3 - f4, f2 + f4, f3 + f4);
-        canvas.drawArc(rectF, f, 90.0f, false, this.w);
-    }
-
-    public final int j() {
-        for (int i = 0; i < this.a.c; i++) {
-            if (e(i)) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    public final int k() {
-        for (int i = 0; i < this.a.b; i++) {
-            if (t(i)) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    public final boolean l() {
-        dhe dheVar = this.a;
-        if (dheVar != null && this.h != null) {
-            ArrayList arrayList = dheVar.g;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                if (((LinkedHashSet) ((o79) this.h).b).contains((ikc) obj)) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public final rv9 m(ikc ikcVar) {
-        for (int i = 0; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
-            if (childAt instanceof rv9) {
-                rv9 rv9Var = (rv9) childAt;
-                if (rv9Var.b == ikcVar) {
-                    return rv9Var;
-                }
-            }
-        }
-        return null;
-    }
-
-    public final boolean n(int i) {
-        if (i < 0 || i >= this.a.c) {
-            return false;
-        }
-        for (int i2 = 0; i2 < this.a.b; i2++) {
-            if (!p(i2, i)) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public final boolean o(int i) {
-        if (i < 0 || i >= this.a.b) {
-            return false;
-        }
-        for (int i2 = 0; i2 < this.a.c; i2++) {
-            if (!p(i, i2)) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        if (this.a != null) {
-            for (int i5 = 0; i5 < getChildCount(); i5++) {
-                View childAt = getChildAt(i5);
-                if (childAt instanceof rv9) {
-                    rv9 rv9Var = (rv9) childAt;
-                    int b = this.a.b(rv9Var.b);
-                    int a = this.a.a(rv9Var.b);
-                    if (b >= 0 && a >= 0) {
-                        int i6 = this.e[a];
-                        int i7 = this.f[b];
-                        rv9Var.layout(i6, i7, rv9Var.getMeasuredWidth() + i6, rv9Var.getMeasuredHeight() + i7);
-                    }
-                }
-            }
+    public final void a(float f) {
+        e84 e84Var = this.f;
+        if (e84Var != null) {
+            e84Var.b(new xk8(f));
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int round;
-        int i7;
-        int i8;
-        int i9;
-        int ceil;
-        float f = 20.0f;
-        int M = nm.M(20.0f);
-        int M2 = nm.M(4.0f);
-        int M3 = nm.M(4.0f);
-        int M4 = nm.M(10.0f);
-        dhe dheVar = this.a;
-        if (dheVar != null && dheVar.b != 0 && dheVar.c != 0) {
-            int size = (View.MeasureSpec.getSize(i) - M) - M3;
-            dhe dheVar2 = this.a;
-            int i10 = dheVar2.b;
-            int i11 = dheVar2.c;
-            this.c = new int[i11];
-            this.d = new int[i10];
-            if (!dheVar2.a.compact) {
-                f = 50.0f;
-            }
-            int M5 = nm.M(f);
-            if (this.a.a.compact) {
-                i3 = 5;
-            } else {
-                i3 = 12;
-            }
-            int M6 = nm.M(i3 << 1);
-            if (i11 > 1) {
-                i4 = Math.round(size * 0.8f);
-            } else {
-                i4 = size;
-            }
-            int max = Math.max(1, Math.max(M5, i4) - M6);
-            ArrayList arrayList = new ArrayList();
-            int i12 = 0;
-            while (i12 < getChildCount()) {
-                View childAt = getChildAt(i12);
-                if (childAt instanceof rv9) {
-                    rv9 rv9Var = (rv9) childAt;
-                    wp9 wp9Var = rv9Var.a;
-                    int a = this.a.a(rv9Var.b);
-                    if (a >= 0 && a < i11) {
-                        int i13 = i12;
-                        Editable text = wp9Var.getText();
-                        if (text == null) {
-                            i7 = M;
-                            i8 = M3;
-                            ceil = 0;
-                        } else {
-                            i7 = M;
-                            i8 = M3;
-                            ceil = (int) Math.ceil(Layout.getDesiredWidth(text, wp9Var.getPaint()));
-                        }
-                        i9 = i13;
-                        arrayList.add(i3i.b(text, wp9Var.getPaint(), a, dhe.n(rv9Var.b), M6, max, ceil));
-                        i12 = i9 + 1;
-                        M = i7;
-                        M3 = i8;
-                    }
+    public final void b(a11 a11Var) {
+        int i;
+        boolean z;
+        sb3 sb3Var;
+        boolean z2;
+        sw6 sw6Var;
+        sb3 sb3Var2;
+        pt3 pt3Var;
+        pw6 pw6Var;
+        ArrayDeque arrayDeque = this.j;
+        if (this.f != null) {
+            byte[] bArr = a11Var.c;
+            int i2 = a11Var.b;
+            long j = a11Var.a;
+            le0 a = le0.a(a11Var.d, bArr);
+            if (a != null && (i = a.c) > 0) {
+                byte[] bArr2 = a11Var.c;
+                int i3 = a.b;
+                m61 m61Var = new m61(Arrays.copyOfRange(bArr2, i3, i + i3));
+                s09 s09Var = new s09(new gp9((byte) 8), (byte) 1);
+                Object obj = new Object();
+                ?? obj2 = new Object();
+                Uri parse = Uri.parse("tgstream://part/" + j);
+                ww6 ww6Var = ww6.g;
+                lw6 lw6Var = new lw6();
+                ow6 ow6Var = new ow6();
+                List list = Collections.EMPTY_LIST;
+                mp4 mp4Var = vr5.b;
+                wd9 wd9Var = wd9.e;
+                qw6 qw6Var = new qw6();
+                tw6 tw6Var = tw6.d;
+                if (ow6Var.b != null && ow6Var.a == null) {
+                    z = false;
+                } else {
+                    z = true;
                 }
-                i7 = M;
-                i8 = M3;
-                i9 = i12;
-                i12 = i9 + 1;
-                M = i7;
-                M3 = i8;
-            }
-            int i14 = M;
-            int i15 = M3;
-            System.arraycopy(i3i.a(i11, size, M5, arrayList), 0, this.c, 0, i11);
-            int i16 = 0;
-            for (int i17 : this.c) {
-                i16 += i17;
-            }
-            if (i16 < size && i11 > 0) {
-                int i18 = size - i16;
-                for (int i19 = 0; i19 < i11; i19++) {
-                    if (i19 == i11 - 1) {
-                        round = i18;
+                a7i.q(z);
+                if (parse != null) {
+                    if (ow6Var.a != null) {
+                        pw6Var = new pw6(ow6Var);
                     } else {
-                        round = Math.round((this.c[i19] * i18) / i16);
+                        pw6Var = null;
                     }
-                    int[] iArr = this.c;
-                    int i20 = iArr[i19] + round;
-                    iArr[i19] = i20;
-                    i18 -= round;
-                    i16 -= i20 - round;
+                    z2 = false;
+                    pw6 pw6Var2 = pw6Var;
+                    sb3Var = null;
+                    sw6Var = new sw6(parse, null, pw6Var2, null, list, null, wd9Var, -9223372036854775807L);
+                } else {
+                    sb3Var = null;
+                    z2 = false;
+                    sw6Var = null;
                 }
-            }
-            for (int i21 = 0; i21 < getChildCount(); i21++) {
-                View childAt2 = getChildAt(i21);
-                if (childAt2 instanceof rv9) {
-                    rv9 rv9Var2 = (rv9) childAt2;
-                    int b = this.a.b(rv9Var2.b);
-                    int a2 = this.a.a(rv9Var2.b);
-                    int n = dhe.n(rv9Var2.b);
-                    int i22 = 0;
-                    for (int i23 = a2; i23 < a2 + n && i23 < i11; i23++) {
-                        i22 += this.c[i23];
-                    }
-                    rv9Var2.measure(View.MeasureSpec.makeMeasureSpec(i22, 1073741824), 0);
-                    if (dhe.o(rv9Var2.b) == 1) {
-                        int measuredHeight = rv9Var2.getMeasuredHeight();
-                        int[] iArr2 = this.d;
-                        if (measuredHeight > iArr2[b]) {
-                            iArr2[b] = rv9Var2.getMeasuredHeight();
+                ww6 ww6Var2 = new ww6("", new mw6(lw6Var), sw6Var, new rw6(qw6Var), ex6.M, tw6Var);
+                ww6Var2.b.getClass();
+                ww6Var2.b.getClass();
+                pw6 pw6Var3 = ww6Var2.b.c;
+                if (pw6Var3 == null) {
+                    pt3Var = pt3.u;
+                } else {
+                    synchronized (obj) {
+                        if (!pw6Var3.equals(sb3Var)) {
+                            sb3Var2 = oh2.j(pw6Var3);
+                        } else {
+                            sb3Var2 = sb3Var;
                         }
+                        sb3Var2.getClass();
                     }
+                    pt3Var = sb3Var2;
+                }
+                pt3 pt3Var2 = pt3Var;
+                boolean z3 = z2;
+                g19 g19Var = new g19(ww6Var2, m61Var, s09Var, pt3Var2, obj2, 1048576, null);
+                if (i2 != this.m) {
+                    StringBuilder sb = new StringBuilder("quality ");
+                    os2.w(sb, this.m, " -> ", i2, " at ");
+                    sb.append(j);
+                    d(sb.toString());
+                    this.m = i2;
+                }
+                boolean isEmpty = arrayDeque.isEmpty();
+                e84 e84Var = this.f;
+                e84Var.B1();
+                List singletonList = Collections.singletonList(g19Var);
+                e84Var.B1();
+                e84Var.Q0(e84Var.p.size(), singletonList);
+                arrayDeque.addLast(Long.valueOf(j));
+                long j2 = 0;
+                if (isEmpty) {
+                    long j3 = this.k;
+                    if (j3 >= 0) {
+                        j2 = Math.max(0L, j3 - j);
+                    }
+                    this.k = -1L;
+                    this.f.k1(z3 ? 1 : 0, j2, z3);
+                    this.f.a();
+                    return;
+                } else if (this.l) {
+                    this.l = z3;
+                    this.f.k1(arrayDeque.size() - 1, 0L, z3);
+                    return;
+                } else {
+                    return;
                 }
             }
-            for (int i24 = 0; i24 < getChildCount(); i24++) {
-                View childAt3 = getChildAt(i24);
-                if (childAt3 instanceof rv9) {
-                    rv9 rv9Var3 = (rv9) childAt3;
-                    int b2 = this.a.b(rv9Var3.b);
-                    int o = dhe.o(rv9Var3.b);
-                    if (o > 1) {
-                        int i25 = b2;
-                        int i26 = 0;
-                        while (true) {
-                            i5 = b2 + o;
-                            if (i25 >= i5 || i25 >= i10) {
-                                break;
-                            }
-                            i26 += this.d[i25];
-                            i25++;
-                        }
-                        int measuredHeight2 = rv9Var3.getMeasuredHeight();
-                        if (measuredHeight2 > i26) {
-                            int i27 = measuredHeight2 - i26;
-                            int max2 = i27 / Math.max(o, 1);
-                            int max3 = i27 % Math.max(o, 1);
-                            while (b2 < i5 && b2 < i10) {
-                                int[] iArr3 = this.d;
-                                int i28 = iArr3[b2];
-                                if (max3 > 0) {
-                                    i6 = 1;
-                                } else {
-                                    i6 = 0;
-                                }
-                                iArr3[b2] = i6 + max2 + i28;
-                                if (max3 > 0) {
-                                    max3--;
-                                }
-                                b2++;
-                            }
-                        }
-                    }
-                }
-            }
-            for (int i29 = 0; i29 < getChildCount(); i29++) {
-                View childAt4 = getChildAt(i29);
-                if (childAt4 instanceof rv9) {
-                    rv9 rv9Var4 = (rv9) childAt4;
-                    int b3 = this.a.b(rv9Var4.b);
-                    int a3 = this.a.a(rv9Var4.b);
-                    int n2 = dhe.n(rv9Var4.b);
-                    int o2 = dhe.o(rv9Var4.b);
-                    int i30 = 0;
-                    for (int i31 = a3; i31 < a3 + n2 && i31 < i11; i31++) {
-                        i30 += this.c[i31];
-                    }
-                    int i32 = 0;
-                    for (int i33 = b3; i33 < b3 + o2 && i33 < i10; i33++) {
-                        i32 += this.d[i33];
-                    }
-                    rv9Var4.measure(View.MeasureSpec.makeMeasureSpec(i30, 1073741824), View.MeasureSpec.makeMeasureSpec(i32, 1073741824));
-                }
-            }
-            int[] iArr4 = new int[i11 + 1];
-            this.e = iArr4;
-            iArr4[0] = i14;
-            int i34 = 0;
-            while (i34 < i11) {
-                int[] iArr5 = this.e;
-                int i35 = i34 + 1;
-                iArr5[i35] = iArr5[i34] + this.c[i34];
-                i34 = i35;
-            }
-            int[] iArr6 = new int[i10 + 1];
-            this.f = iArr6;
-            iArr6[0] = M2;
-            int i36 = 0;
-            while (i36 < i10) {
-                int[] iArr7 = this.f;
-                int i37 = i36 + 1;
-                iArr7[i37] = iArr7[i36] + this.d[i36];
-                i36 = i37;
-            }
-            setMeasuredDimension(Math.max(this.e[i11] + i15, size + i14 + i15), this.f[i10] + M4);
+            d("bad part " + j);
+        }
+    }
+
+    @Override
+    public final void c(long j) {
+        if (this.f == null) {
             return;
         }
-        setMeasuredDimension(View.MeasureSpec.getSize(i), M2 + M4);
-        this.c = new int[0];
-        this.d = new int[0];
-        this.e = new int[0];
-        this.f = new int[0];
+        this.j.clear();
+        this.f.t();
+        this.k = j;
     }
 
-    public final boolean p(int i, int i2) {
-        pv9 pv9Var;
-        dhe dheVar = this.a;
-        if (dheVar != null && (pv9Var = this.h) != null && i >= 0 && i < dheVar.b && i2 >= 0 && i2 < dheVar.c) {
-            return ((LinkedHashSet) ((o79) pv9Var).b).contains(dheVar.d[i][i2]);
-        }
-        return false;
-    }
-
-    public final int q() {
-        for (int i = this.a.c - 1; i >= 0; i--) {
-            if (e(i)) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    public final int r() {
-        for (int i = this.a.b - 1; i >= 0; i--) {
-            if (t(i)) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    public final void s() {
-        for (int childCount = getChildCount() - 1; childCount >= 0; childCount--) {
-            if (getChildAt(childCount) instanceof rv9) {
-                removeViewAt(childCount);
-            }
-        }
-        dhe dheVar = this.a;
-        if (dheVar != null) {
-            int size = dheVar.g.size();
-            for (int i = 0; i < size; i++) {
-                rv9 rv9Var = new rv9(getContext(), this.b);
-                rv9Var.setCompact(this.a.a.compact);
-                rv9Var.b((ikc) this.a.g.get(i));
-                addView(rv9Var);
-            }
+    @Override
+    public final void d(String str) {
+        if (n21.a) {
+            qe4.b("[RtmpStream] ".concat(str));
         }
     }
 
-    public void setModel(dhe dheVar) {
-        this.a = dheVar;
-        s();
+    @Override
+    public final void e(k01 k01Var) {
+        this.c.b(k01Var);
     }
 
-    public void setSelectionProvider(pv9 pv9Var) {
-        this.h = pv9Var;
-        invalidate();
+    @Override
+    public final void f() {
+        kv9 kv9Var = this.d;
+        if (kv9Var != null) {
+            kv9Var.onRejoinRequested();
+        }
     }
 
-    public final boolean t(int i) {
-        if (i >= 0 && i < this.a.b) {
-            for (int i2 = 0; i2 < this.a.c; i2++) {
-                if (p(i, i2)) {
-                    return true;
-                }
-            }
-        }
-        return false;
+    @Override
+    public final long h() {
+        return SystemClock.elapsedRealtime();
     }
 
-    public final boolean u() {
-        if (!l()) {
-            return false;
-        }
-        boolean d = d(k(), r());
-        boolean c = c(j(), q());
-        if (d && !c) {
-            return false;
-        }
-        return true;
+    @Override
+    public final qi i(x01 x01Var, w01 w01Var) {
+        return this.c.a(x01Var, w01Var);
     }
 
-    public final boolean v() {
-        if (!l()) {
-            return false;
+    @Override
+    public final s01 j(Runnable runnable, long j) {
+        jv9 jv9Var = new jv9(this, runnable, (byte) 0);
+        this.b.postDelayed(jv9Var, Math.max(0L, j));
+        return new zs9(this, jv9Var, (byte) 1);
+    }
+
+    public final void k(boolean z) {
+        this.b.post(new xw7(this, z, (byte) 10));
+    }
+
+    public final void l(pv9 pv9Var, Runnable runnable) {
+        if (!this.b.post(new yy8(this, pv9Var, runnable, (byte) 19)) && runnable != null) {
+            runnable.run();
         }
-        boolean d = d(k(), r());
-        if (c(j(), q()) && !d) {
-            return false;
-        }
-        return true;
+    }
+
+    @Override
+    public final void g(long j, int i, long j2) {
     }
 }

@@ -1,20 +1,85 @@
 package defpackage;
-public final class ea3 extends xy2 {
-    public pa3 a;
-    public tr7 b;
-    public Object c;
-    public final pa3 d;
-    public int e;
 
-    public ea3(pa3 pa3Var, xy2 xy2Var) {
-        super(xy2Var);
-        this.d = pa3Var;
-    }
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.logging.Logger;
+public final class ea3 extends lh0 {
+    public static final Logger m = Logger.getLogger(ea3.class.getName());
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public long h;
+    public long i;
+    public w50 j;
+    public ArrayList k;
+    public byte[] l;
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.e(this);
+    public final void b(ByteBuffer byteBuffer) {
+        lh0 a;
+        this.d = i1i.a(byteBuffer.get());
+        int a2 = i1i.a(byteBuffer.get());
+        this.e = a2 >>> 2;
+        this.f = (a2 >> 1) & 1;
+        this.g = i1i.a(byteBuffer.get()) + (i1i.f(byteBuffer) << 8);
+        this.h = i1i.g(byteBuffer);
+        this.i = i1i.g(byteBuffer);
+        int remaining = byteBuffer.remaining();
+        Logger logger = m;
+        if (remaining > 2) {
+            int position = byteBuffer.position();
+            lh0 a3 = kw7.a(this.d, byteBuffer);
+            int position2 = byteBuffer.position() - position;
+            logger.finer(a3 + " - DecoderConfigDescr1 read: " + position2 + ", size: " + Integer.valueOf(a3.a()));
+            int a4 = a3.a();
+            if (position2 < a4) {
+                byte[] bArr = new byte[a4 - position2];
+                this.l = bArr;
+                byteBuffer.get(bArr);
+            }
+            if (a3 instanceof w50) {
+                this.j = (w50) a3;
+            }
+        }
+        while (byteBuffer.remaining() > 2) {
+            long position3 = byteBuffer.position();
+            logger.finer(kw7.a(this.d, byteBuffer) + " - DecoderConfigDescr2 read: " + (byteBuffer.position() - position3) + ", size: " + Integer.valueOf(a.a()));
+        }
+    }
+
+    public final String toString() {
+        String obj;
+        StringBuilder sb = new StringBuilder("DecoderConfigDescriptor{objectTypeIndication=");
+        sb.append(this.d);
+        sb.append(", streamType=");
+        sb.append(this.e);
+        sb.append(", upStream=");
+        sb.append(this.f);
+        sb.append(", bufferSizeDB=");
+        sb.append(this.g);
+        sb.append(", maxBitRate=");
+        sb.append(this.h);
+        sb.append(", avgBitRate=");
+        sb.append(this.i);
+        sb.append(", decoderSpecificInfo=null, audioSpecificInfo=");
+        sb.append(this.j);
+        sb.append(", configDescriptorDeadBytes=");
+        byte[] bArr = this.l;
+        if (bArr == null) {
+            bArr = new byte[0];
+        }
+        sb.append(dog.a(0, bArr));
+        sb.append(", profileLevelIndicationDescriptors=");
+        ArrayList arrayList = this.k;
+        if (arrayList == null) {
+            obj = "null";
+        } else {
+            obj = Arrays.asList(arrayList).toString();
+        }
+        sb.append(obj);
+        sb.append('}');
+        return sb.toString();
     }
 }

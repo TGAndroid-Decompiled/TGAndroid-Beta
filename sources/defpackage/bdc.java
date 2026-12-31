@@ -1,28 +1,9 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_keyboard;
-public final class bdc extends TLObject {
-    public static final int a = 0;
-    public ArrayList<TL_keyboard.KeyboardButton> buttons;
-
-    @Override
-    public final String getName() {
-        return "keyboardButtonRow";
-    }
-
+public final class bdc extends adc {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.buttons = Vector.deserialize(inputSerializedData, new xrb((byte) 15), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2002815875);
-        Vector.serialize(outputSerializedData, this.buttons);
+        this.theme = jbi.a(inputSerializedData.readString(z));
     }
 }

@@ -1,22 +1,18 @@
 package defpackage;
 
-import android.content.res.ColorStateList;
-import android.content.res.Configuration;
-import android.content.res.Resources;
-public final class qn9 {
-    public final ColorStateList a;
-    public final Configuration b;
-    public final int c;
+import org.telegram.tgnet.TLRPC;
+public interface qn9 {
+    void a();
 
-    public qn9(ColorStateList colorStateList, Configuration configuration, Resources.Theme theme) {
-        int hashCode;
-        this.a = colorStateList;
-        this.b = configuration;
-        if (theme == null) {
-            hashCode = 0;
-        } else {
-            hashCode = theme.hashCode();
-        }
-        this.c = hashCode;
-    }
+    void b(int i, int i2);
+
+    void c(TLRPC.Photo photo);
+
+    void d(TLRPC.Document document);
+
+    void e(TLRPC.Document document);
+
+    void f(TLRPC.Document document);
+
+    void g(float f);
 }

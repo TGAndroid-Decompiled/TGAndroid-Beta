@@ -1,91 +1,103 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.SpannableString;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.TextView;
-public final class x8b extends u6f {
-    public static final int b = 0;
+import org.telegram.messenger.ImageReceiver;
+public final class x8b extends View {
+    public final vb8 a;
+    public boolean b;
+    public final un c;
+    public final ImageReceiver d;
+    public final ImageReceiver e;
+    public en f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
 
-    static {
-        u6f.h(new u6f());
-    }
-
-    public static v6f i(int i, int i2, mtc mtcVar) {
-        String e;
-        v6f M = v6f.M(x8b.class);
-        M.d = i;
-        M.A = i2;
-        long j = mtcVar.stars;
-        M.C = j;
-        M.m = fj6.H(' ', "StarsCount", (int) j);
-        if (mtcVar.loadingStorePrice) {
-            e = null;
-        } else {
-            e = ck0.h().e(mtcVar.amount, mtcVar.currency);
-        }
-        M.n = e;
-        M.H = mtcVar;
-        return M;
+    public x8b(Context context, vb8 vb8Var) {
+        super(context);
+        this.c = new un(this);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.d = imageReceiver;
+        this.e = new ImageReceiver(this);
+        this.h = true;
+        this.a = vb8Var;
+        imageReceiver.C1 = true;
+        imageReceiver.y = true;
     }
 
     @Override
-    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
-        float f;
-        y8b y8bVar = (y8b) view;
-        int i = v6fVar.A;
-        CharSequence charSequence = v6fVar.m;
-        CharSequence charSequence2 = v6fVar.n;
-        vo voVar = y8bVar.e;
-        TextView textView = y8bVar.d;
-        boolean equals = TextUtils.equals(textView.getText(), charSequence);
-        y8bVar.n = i;
-        if (!equals) {
-            y8bVar.r.f(true, i);
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.d.H();
+        this.e.H();
+        this.s = true;
+        en enVar = this.f;
+        if (enVar != null) {
+            enVar.b(this);
         }
-        textView.setText(charSequence);
-        if (charSequence2 == null) {
-            if (y8bVar.f == null) {
-                SpannableString spannableString = new SpannableString("x");
-                y8bVar.f = spannableString;
-                spannableString.setSpan(new xh6(nm.M(55.0f), voVar), 0, y8bVar.f.length(), 33);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.d.J();
+        this.e.J();
+        this.s = false;
+        en enVar = this.f;
+        if (enVar != null) {
+            enVar.o(this);
+        }
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.x8b.onDraw(android.graphics.Canvas):void");
+    }
+
+    public void setAllowDrawReaction(boolean z) {
+        if (this.h == z) {
+            return;
+        }
+        this.h = z;
+        invalidate();
+    }
+
+    public void setReaction(p99 p99Var) {
+        boolean z;
+        String str;
+        String str2;
+        if (p99Var != null && ((str2 = p99Var.f) == null || !str2.equals("❤"))) {
+            z = false;
+        } else {
+            z = true;
+        }
+        this.n = z;
+        if (p99Var != null && (str = p99Var.f) != null && str.equals("❤")) {
+            this.b = true;
+        } else {
+            this.b = false;
+        }
+        en enVar = this.f;
+        if (enVar != null) {
+            enVar.o(this);
+        }
+        this.f = null;
+        if (p99Var != null) {
+            if (p99Var.g != 0) {
+                en enVar2 = new en(3, zhf.w0, p99Var.g);
+                this.f = enVar2;
+                if (this.s) {
+                    enVar2.b(this);
+                }
+            } else {
+                blb blbVar = (blb) cw6.e0(zhf.w0).r.get(p99Var.f);
+                if (blbVar != null) {
+                    this.d.b0(tq5.c(blbVar.center_icon), "40_40_lastreactframe", lr3.f(blbVar.static_icon, ave.U6, 1.0f, null), "webp", blbVar, 1);
+                }
             }
-            charSequence2 = y8bVar.f;
         }
-        voVar.setText(charSequence2);
-        if (fj6.a0) {
-            f = -1.0f;
-        } else {
-            f = 1.0f;
-        }
-        if (equals) {
-            textView.animate().translationX(f * (i - 1) * nm.M(2.66f)).setDuration(320L).setInterpolator(i63.h).start();
-        } else {
-            textView.setTranslationX(f * (i - 1) * nm.M(2.66f));
-        }
-        y8bVar.h = z;
-        y8bVar.invalidate();
-    }
-
-    @Override
-    public final boolean c(v6f v6fVar, v6f v6fVar2) {
-        if (v6fVar.A == v6fVar2.A && v6fVar.d == v6fVar2.d && TextUtils.equals(v6fVar.n, v6fVar2.n)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
-        return new y8b(context, uleVar);
-    }
-
-    @Override
-    public final boolean e(v6f v6fVar, v6f v6fVar2) {
-        if (v6fVar.d == v6fVar2.d) {
-            return true;
-        }
-        return false;
+        invalidate();
     }
 }

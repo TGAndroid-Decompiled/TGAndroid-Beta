@@ -1,51 +1,89 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class sw5 extends AnimatorListenerAdapter {
-    public final zq8 a;
-    public final float b;
-    public final o21 c;
-    public final boolean d;
-    public final gk9 e;
-    public final tw5 f;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+public final class sw5 extends djf {
+    public float f;
+    public float h;
+    public final Paint n;
+    public float r;
+    public c27 s;
+    public final zw5 w;
 
-    public sw5(tw5 tw5Var, zq8 zq8Var, float f, o21 o21Var, boolean z, gk9 gk9Var) {
-        this.f = tw5Var;
-        this.a = zq8Var;
-        this.b = f;
-        this.c = o21Var;
-        this.d = z;
-        this.e = gk9Var;
+    public sw5(zw5 zw5Var, Context context) {
+        super(zw5Var, context);
+        this.w = zw5Var;
+        this.n = new Paint();
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        int currentColor;
-        lk9 lk9Var;
-        tw5 tw5Var = this.f;
-        tw5Var.x = null;
-        ub8 ub8Var = new ub8(new zq8[]{this.a});
-        mk9 mk9Var = tw5Var.a;
-        ub8Var.c = mk9Var.getCurrentColor();
-        ub8Var.d = this.b * 1.0f;
-        o21 o21Var = this.c;
-        ub8Var.e = o21Var;
-        o21Var.getClass();
-        if (o21Var instanceof k21) {
-            currentColor = -1;
+    public final void dispatchDraw(Canvas canvas) {
+        zw5 zw5Var = this.w;
+        zw5Var.O1.setTranslationY(pm.M(64.0f) + pm.M(6.0f) + (zw5Var.w1 - zw5Var.u0));
+        float f = zw5Var.h2 + zw5Var.n2;
+        r5b r5bVar = zw5Var.s1;
+        if (r5bVar.getVisibility() != 0) {
+            this.f = f;
+            this.h = f;
         } else {
-            currentColor = mk9Var.getCurrentColor();
+            float f2 = this.h;
+            if (f2 != f) {
+                this.h = f;
+                this.r = (f - this.f) * 0.10666667f;
+            } else {
+                f = f2;
+            }
         }
-        a88 painting = mk9Var.getPainting();
-        boolean z = this.d;
-        painting.c(ub8Var, currentColor, z, null);
-        if (z && (lk9Var = mk9Var.a) != null) {
-            lk9Var.q0();
+        float f3 = this.f;
+        if (f3 != f) {
+            float f4 = this.r;
+            float f5 = f3 + f4;
+            this.f = f5;
+            if (f4 > 0.0f && f5 > f) {
+                this.f = f;
+            } else if (f4 < 0.0f && f5 < f) {
+                this.f = f;
+            } else {
+                invalidate();
+            }
         }
-        gk9 gk9Var = this.e;
-        if (gk9Var != null) {
-            gk9Var.run();
+        r5bVar.setTranslationY(zw5Var.w1 + this.f);
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        zw5 zw5Var = this.w;
+        if (view == zw5Var.O1) {
+            canvas.save();
+            canvas.clipRect(0.0f, view.getY() - pm.M(4.0f), getMeasuredWidth(), view.getY() + zw5Var.d2 + 1.0f);
+            canvas.drawColor(en2.p(ave.v0(null, ave.X5, false), (int) (zw5Var.a2 * 255.0f)));
+            int p = en2.p(ave.v0(null, ave.X6, false), (int) (zw5Var.a2 * 255.0f));
+            Paint paint = this.n;
+            paint.setColor(p);
+            canvas.drawRect(0.0f, view.getY() + zw5Var.d2, getMeasuredWidth(), view.getY() + zw5Var.d2 + 1.0f, paint);
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restore();
+            return drawChild;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        c27 c27Var = this.s;
+        if (c27Var != null) {
+            ((mlf) c27Var.b).b = true;
+        }
+    }
+
+    @Override
+    public final void onViewAdded(View view) {
+        if (view == this.w.m2 && this.s == null) {
+            this.s = new c27(view);
         }
     }
 }

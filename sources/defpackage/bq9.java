@@ -1,31 +1,28 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class bq9 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final qq9 b;
+import android.content.Context;
+import android.view.View;
+public final class bq9 extends zef {
+    public static final int b = 0;
 
-    public bq9(qq9 qq9Var, byte b) {
-        this.a = b;
-        this.b = qq9Var;
+    static {
+        zef.h(new zef());
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        qq9 qq9Var = this.b;
-        switch (b) {
-            case 0:
-                qq9Var.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qq9Var.I0();
-                qq9Var.T.setTranslationX(nm.Y1(qq9Var.M, qq9Var.K[0] - qq9Var.L[0], 0));
-                qq9Var.T.setTranslationY(nm.Y1(qq9Var.M, qq9Var.K[1] - qq9Var.L[1], 0));
-                qq9Var.S.invalidate();
-                return;
-            default:
-                qq9Var.U0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qq9Var.k0();
-                return;
-        }
+    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+        ((cq9) view).d((hm0) affVar.H, (yl9) affVar.I, affVar.s);
+    }
+
+    @Override
+    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+        cq9 cq9Var = new cq9(context, wueVar);
+        cq9Var.setBackground(new wk9(ave.u0(ave.X5, wueVar)));
+        return cq9Var;
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

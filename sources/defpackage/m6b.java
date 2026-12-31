@@ -1,37 +1,20 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class m6b implements RequestDelegate {
-    public final byte a;
-    public final h7b b;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+public final class m6b extends CharacterStyle implements UpdateAppearance {
+    public final int a;
+    public final wue b;
 
-    public m6b(h7b h7bVar, byte b) {
-        this.a = b;
-        this.b = h7bVar;
+    public m6b(int i, wue wueVar) {
+        this.a = i;
+        this.b = wueVar;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        h7b h7bVar = this.b;
-        switch (b) {
-            case 0:
-                nm.h3(new m5b(h7bVar, tLObject, (byte) 1));
-                return;
-            case 1:
-                nm.h3(new m5b(h7bVar, tLObject, (byte) 2));
-                return;
-            case 2:
-                nm.h3(new m5b(h7bVar, tLObject, (byte) 3));
-                return;
-            case 3:
-                nm.h3(new m5b(h7bVar, tLObject, (byte) 4));
-                return;
-            default:
-                nm.h3(new m5b(h7bVar, tLObject, (byte) 0));
-                return;
-        }
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(ave.u0(this.a, this.b));
+        textPaint.setUnderlineText(true);
     }
 }

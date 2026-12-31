@@ -4,43 +4,64 @@ import android.text.TextPaint;
 import android.text.style.ClickableSpan;
 import android.view.View;
 public final class em extends ClickableSpan {
-    public final int a;
-    public final int b;
-    public final ule c;
-    public final Runnable d;
+    public final byte a;
+    public final Runnable b;
 
-    public em(int i, int i2, ule uleVar, Runnable runnable) {
-        this.a = i;
-        this.b = i2;
-        this.c = uleVar;
-        this.d = runnable;
+    public em(Runnable runnable, byte b) {
+        this.a = b;
+        this.b = runnable;
     }
 
     @Override
     public final void onClick(View view) {
-        Runnable runnable = this.d;
-        if (runnable != null) {
-            runnable.run();
+        byte b = this.a;
+        Runnable runnable = this.b;
+        switch (b) {
+            case 0:
+                runnable.run();
+                return;
+            case 1:
+                runnable.run();
+                return;
+            case 2:
+                runnable.run();
+                return;
+            case 3:
+                runnable.run();
+                return;
+            case 4:
+                runnable.run();
+                return;
+            default:
+                runnable.run();
+                return;
         }
     }
 
     @Override
     public final void updateDrawState(TextPaint textPaint) {
-        boolean z;
-        super.updateDrawState(textPaint);
-        int i = this.a;
-        if (i == 4) {
-            z = true;
-        } else {
-            z = false;
-        }
-        textPaint.setUnderlineText(z);
-        int i2 = this.b;
-        if (i2 >= 0) {
-            textPaint.setColor(yle.u0(i2, this.c));
-        }
-        if (i == 2) {
-            textPaint.setTypeface(nm.o());
+        switch (this.a) {
+            case 0:
+                textPaint.setUnderlineText(false);
+                textPaint.setColor(textPaint.linkColor);
+                return;
+            case 1:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                return;
+            case 2:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                return;
+            case 3:
+                textPaint.setUnderlineText(false);
+                return;
+            case 4:
+                textPaint.setUnderlineText(false);
+                return;
+            default:
+                textPaint.setUnderlineText(false);
+                return;
         }
     }
 }

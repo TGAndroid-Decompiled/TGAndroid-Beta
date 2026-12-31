@@ -1,21 +1,26 @@
 package defpackage;
-public final class yva extends np4 {
-    public final wva a;
-    public final xva b;
-    public float c = 1.0f;
 
-    public yva(wva wvaVar, xva xvaVar) {
-        this.a = wvaVar;
-        this.b = xvaVar;
+import android.content.DialogInterface;
+public final class yva implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final zxa b;
+
+    public yva(zxa zxaVar, byte b) {
+        this.a = b;
+        this.b = zxaVar;
     }
 
     @Override
-    public final float a(Object obj) {
-        return this.a.get(obj) * this.c;
-    }
-
-    @Override
-    public final void b(Object obj, float f) {
-        this.b.c(obj, f / this.c);
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        zxa zxaVar = this.b;
+        switch (b) {
+            case 0:
+                zxaVar.e2.setLoading(false);
+                return;
+            default:
+                zxaVar.e2.setLoading(false);
+                return;
+        }
     }
 }

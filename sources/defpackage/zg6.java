@@ -1,30 +1,41 @@
 package defpackage;
 
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
-public final class zg6 implements VideoSink {
-    public volatile VideoSink a;
-    public volatile int b;
-    public volatile int c;
-    public final yy5 d = new yy5(this, (byte) 14);
-    public final ah6 e;
+import android.location.Location;
+import org.telegram.messenger.Utilities;
+public final class zg6 implements au2 {
+    public final byte a;
+    public final ih6 b;
 
-    public zg6(ah6 ah6Var) {
-        this.e = ah6Var;
+    public zg6(ih6 ih6Var, byte b) {
+        this.a = b;
+        this.b = ih6Var;
     }
 
     @Override
-    public final void onFrame(VideoFrame videoFrame) {
-        int rotatedWidth = videoFrame.getRotatedWidth();
-        int rotatedHeight = videoFrame.getRotatedHeight();
-        if (rotatedWidth != this.b || rotatedHeight != this.c) {
-            this.b = rotatedWidth;
-            this.c = rotatedHeight;
-            nm.h3(this.d);
-        }
-        VideoSink videoSink = this.a;
-        if (videoSink != null) {
-            videoSink.onFrame(videoFrame);
+    public final void accept(Object obj) {
+        byte b = this.a;
+        ih6 ih6Var = this.b;
+        switch (b) {
+            case 0:
+                Integer num = (Integer) obj;
+                ih6Var.getClass();
+                int intValue = num.intValue();
+                if (intValue != 0) {
+                    if (intValue != 1) {
+                        if (intValue == 2) {
+                            Utilities.d.b(new ah6(ih6Var, (byte) 3));
+                            return;
+                        }
+                        return;
+                    }
+                    Utilities.d.b(new ch6(ih6Var, num, (byte) 0));
+                    return;
+                }
+                Utilities.d.b(new yhf(ih6Var, true, (byte) 26));
+                return;
+            default:
+                ih6Var.m((Location) obj);
+                return;
         }
     }
 }

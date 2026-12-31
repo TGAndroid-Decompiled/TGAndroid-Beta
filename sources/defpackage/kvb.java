@@ -1,27 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class kvb extends mub {
-    public TLRPC.ForumTopic new_topic;
-    public TLRPC.ForumTopic prev_topic;
-
+public final class kvb extends jvb {
     @Override
     public final String getName() {
-        return "channelAdminLogEventActionEditTopic";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.prev_topic = TLRPC.ForumTopic.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.new_topic = TLRPC.ForumTopic.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        return "documentAttributeAnimated";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-261103096);
-        this.prev_topic.serializeToStream(outputSerializedData);
-        this.new_topic.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(297109817);
     }
 }

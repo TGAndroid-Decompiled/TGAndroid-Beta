@@ -1,44 +1,80 @@
 package defpackage;
-public final class dd9 {
-    public final c05 a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
 
-    public dd9(c05 c05Var, String str, Object[] objArr) {
-        this.a = c05Var;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
-        }
-        int i = charAt & 8191;
-        int i2 = 13;
-        int i3 = 1;
-        while (true) {
-            int i4 = i3 + 1;
-            char charAt2 = str.charAt(i3);
-            if (charAt2 >= 55296) {
-                i |= (charAt2 & 8191) << i2;
-                i2 += 13;
-                i3 = i4;
-            } else {
-                this.d = i | (charAt2 << i2);
-                return;
-            }
-        }
+import java.lang.ref.Reference;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.concurrent.Semaphore;
+public final class dd9 implements Iterator {
+    public int a;
+    public Object b;
+    public final ed9 c;
+
+    public dd9(ed9 ed9Var) {
+        this.c = ed9Var;
+        this.a = ed9Var.b.size();
     }
 
-    public final int a() {
-        int i = this.d;
-        if ((i & 1) != 0) {
-            return 1;
+    @Override
+    public final boolean hasNext() {
+        Object obj;
+        int i;
+        synchronized (this.c.b) {
+            this.b = null;
+            while (true) {
+                obj = this.b;
+                if (obj != null || (i = this.a) <= 0) {
+                    break;
+                }
+                ArrayList arrayList = this.c.b;
+                int i2 = i - 1;
+                this.a = i2;
+                Reference reference = (Reference) arrayList.get(i2);
+                Object obj2 = reference.get();
+                if (obj2 != null && !this.c.c.contains(reference)) {
+                    this.b = obj2;
+                    obj = obj2;
+                    break;
+                }
+            }
+            if (obj == null) {
+                ed9 ed9Var = this.c;
+                if (ed9Var.a) {
+                    ArrayList arrayList2 = ed9Var.b;
+                    ArrayList arrayList3 = ed9Var.d;
+                    ArrayList arrayList4 = ed9Var.c;
+                    if (ed9Var.e) {
+                        ed9Var.e = false;
+                        if (!arrayList4.isEmpty()) {
+                            arrayList2.removeAll(arrayList4);
+                            arrayList4.clear();
+                        }
+                        if (!arrayList3.isEmpty()) {
+                            arrayList2.addAll(arrayList3);
+                            arrayList3.clear();
+                        }
+                    } else {
+                        throw new IllegalStateException();
+                    }
+                }
+            }
         }
-        if ((i & 4) == 4) {
-            return 3;
+        if (this.b == null) {
+            Semaphore semaphore = this.c.f;
+            if (semaphore != null) {
+                semaphore.release();
+            }
+            return false;
         }
-        return 2;
+        return true;
+    }
+
+    @Override
+    public final Object next() {
+        Object obj = this.b;
+        if (obj != null) {
+            return obj;
+        }
+        c85.o();
+        return null;
     }
 }

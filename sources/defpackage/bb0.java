@@ -1,39 +1,34 @@
 package defpackage;
-public final class bb0 extends j13 {
-    public final String a;
-    public final String b;
-    public final long c;
+public final class bb0 {
+    public Double a;
+    public int b;
+    public boolean c;
+    public int d;
+    public long e;
+    public long f;
+    public byte g;
 
-    public bb0(long j, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = j;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof j13) {
-            bb0 bb0Var = (bb0) ((j13) obj);
-            if (this.a.equals(bb0Var.a) && this.b.equals(bb0Var.b) && this.c == bb0Var.c) {
-                return true;
+    public final cb0 a() {
+        if (this.g != 31) {
+            StringBuilder sb = new StringBuilder();
+            if ((this.g & 1) == 0) {
+                sb.append(" batteryVelocity");
             }
+            if ((this.g & 2) == 0) {
+                sb.append(" proximityOn");
+            }
+            if ((this.g & 4) == 0) {
+                sb.append(" orientation");
+            }
+            if ((this.g & 8) == 0) {
+                sb.append(" ramUsed");
+            }
+            if ((this.g & 16) == 0) {
+                sb.append(" diskUsed");
+            }
+            une.b(os2.o("Missing required properties:", sb));
+            return null;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        long j = this.c;
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ ((int) ((j >>> 32) ^ j));
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Signal{name=");
-        sb.append(this.a);
-        sb.append(", code=");
-        sb.append(this.b);
-        sb.append(", address=");
-        return zt6.r(sb, this.c, "}");
+        return new cb0(this.a, this.b, this.c, this.d, this.e, this.f);
     }
 }

@@ -2,26 +2,29 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class fvb extends mub {
-    public TLRPC.TL_chatBannedRights new_banned_rights;
-    public TLRPC.TL_chatBannedRights prev_banned_rights;
-
+import org.telegram.tgnet.TLObject;
+public final class fvb extends qub {
     @Override
     public final String getName() {
-        return "channelAdminLogEventActionDefaultBannedRights";
+        return "dialogCommunity";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.prev_banned_rights = TLRPC.TL_chatBannedRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.new_banned_rights = TLRPC.TL_chatBannedRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.pinned = TLObject.hasFlag(readInt32, 4);
+        this.community_id = inputSerializedData.readInt64(z);
+        this.notify_settings = knc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(771095562);
-        this.prev_banned_rights.serializeToStream(outputSerializedData);
-        this.new_banned_rights.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-141948557);
+        int flag = TLObject.setFlag(this.flags, 4, this.pinned);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.community_id);
+        this.notify_settings.serializeToStream(outputSerializedData);
     }
 }

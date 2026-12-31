@@ -1,77 +1,34 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import org.telegram.tgnet.TLRPC;
-public final class bn1 implements nbf {
+import android.text.style.CharacterStyle;
+public final class bn1 implements rjf {
     public final byte a;
-    public final yv1 b;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public bn1(yv1 yv1Var, byte b) {
-        this.a = b;
-        this.b = yv1Var;
+    public bn1(wu1 wu1Var, tq1 tq1Var, hc2 hc2Var, String str, CharacterStyle characterStyle) {
+        this.a = (byte) 1;
+        this.b = wu1Var;
+        this.c = tq1Var;
+        this.d = hc2Var;
+        this.e = str;
+        this.f = characterStyle;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        v41 Y;
-        byte b = this.a;
-        yv1 yv1Var = this.b;
-        switch (b) {
-            case 0:
-                Bitmap bitmap = (Bitmap) obj;
-                z65 z65Var = yv1Var.Y8;
-                z65Var.b((Bitmap) obj2);
-                vm0.d(z65Var, yv1Var.fragmentView);
-                yv1Var.Z8.d();
-                return;
-            case 1:
-                yv1Var.a9 = (Bitmap) obj;
-                Paint paint = new Paint(1);
-                yv1Var.c9 = paint;
-                Bitmap bitmap2 = yv1Var.a9;
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                BitmapShader bitmapShader = new BitmapShader(bitmap2, tileMode, tileMode);
-                yv1Var.b9 = bitmapShader;
-                paint.setShader(bitmapShader);
-                yv1Var.d9 = new Matrix();
-                z65 z65Var2 = yv1Var.Y8;
-                z65Var2.b((Bitmap) obj2);
-                vm0.d(z65Var2, yv1Var.fragmentView);
-                yv1Var.Z8.d();
-                return;
-            case 2:
-                Boolean bool = (Boolean) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                boolean z = false;
-                yv1Var.ld = false;
-                if (!yv1Var.isFinished && v41.a(yv1Var)) {
-                    z = true;
-                }
-                if (z) {
-                    Y = v41.b0(yv1Var);
-                } else {
-                    Y = v41.Y();
-                }
-                if (bool.booleanValue()) {
-                    Y.I(2131623990, fj6.M0(2131747655, null), fj6.M0(2131747656, null)).j();
-                } else {
-                    Y.Z(tL_error).j();
-                }
-                if (z) {
-                    yv1Var.Ud(true);
-                    return;
-                }
-                return;
-            case 3:
-                yv1Var.K8((Integer) obj, (Boolean) obj2);
-                return;
-            default:
-                yv1Var.L8((Long) obj, (Boolean) obj2);
-                return;
-        }
+    public final void a(java.lang.Object r31, java.lang.Object r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bn1.a(java.lang.Object, java.lang.Object):void");
+    }
+
+    public bn1(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.d = obj2;
+        this.c = obj3;
+        this.e = obj4;
+        this.f = obj5;
     }
 }

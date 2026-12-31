@@ -6,23 +6,23 @@ import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class ezd extends TLMethod {
-    public g8c participant;
-    public g8c peer;
+    public u3c peer;
+    public i4c settings;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "messages.deleteParticipantReactions";
+        return "account.updateNotifySettings";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1598550792);
+        outputSerializedData.writeInt32(-2067899501);
         this.peer.serializeToStream(outputSerializedData);
-        this.participant.serializeToStream(outputSerializedData);
+        this.settings.serializeToStream(outputSerializedData);
     }
 }

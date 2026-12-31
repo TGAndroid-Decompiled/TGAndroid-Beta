@@ -1,42 +1,17 @@
 package defpackage;
-public final class dnb {
-    public static final dnb e;
-    public boolean a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
 
-    static {
-        ?? obj = new Object();
-        obj.a = true;
-        obj.b = true;
-        obj.c = false;
-        obj.d = false;
-        e = obj;
-        obj.a = true;
-        obj.b = true;
-        obj.c = false;
-        obj.d = false;
-    }
-
-    public static String a(String str, Class cls, boolean z) {
-        if (cls == null) {
-            return "ANONYMOUS";
-        }
-        if (cls.isArray()) {
-            Class<?> componentType = cls.getComponentType();
-            StringBuffer stringBuffer = new StringBuffer();
-            stringBuffer.append(a(componentType.getName(), componentType, z));
-            stringBuffer.append("[]");
-            return stringBuffer.toString();
-        } else if (z) {
-            int lastIndexOf = str.lastIndexOf(46);
-            if (lastIndexOf != -1) {
-                str = str.substring(lastIndexOf + 1);
-            }
-            return str.replace('$', '.');
-        } else {
-            return str.replace('$', '.');
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class dnb extends cnb {
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.can_modify_custom_description = TLObject.hasFlag(readInt32, 2);
+        this.icon = inputSerializedData.readInt64(z);
+        this.company = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.custom_description = toe.a(inputSerializedData.readString(z));
         }
     }
 }

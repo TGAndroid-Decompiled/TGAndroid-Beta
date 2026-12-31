@@ -1,14 +1,24 @@
 package defpackage;
 
-import android.view.View;
-public final class hca implements ubf {
-    public final boolean a;
+import java.util.List;
+public interface hca {
+    String a();
 
-    @Override
-    public final void a(Object obj) {
-        View view = (View) obj;
-        if (view instanceof bda) {
-            ((bda) view).g(this.a, true);
-        }
-    }
+    boolean c();
+
+    int d(String str);
+
+    z8i e();
+
+    int f();
+
+    String g(int i);
+
+    List getAnnotations();
+
+    List h(int i);
+
+    hca i(int i);
+
+    boolean isInline();
 }

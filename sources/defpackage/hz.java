@@ -1,48 +1,85 @@
 package defpackage;
-public final class hz implements w69 {
-    public final byte a;
 
-    public hz(int i) {
-        this.a = i;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class hz {
+    public final Drawable a;
+    public final int b;
+    public final Paint c = new Paint();
+    public final Paint d = new Paint(1);
+    public final RectF e = new RectF();
+    private final Path f = new Path();
+    public final float[] g = new float[8];
+    public float h = Float.NaN;
+    public float i;
+    public float j;
+    public float k;
+    public float l;
+
+    public hz(int i, Drawable drawable) {
+        this.a = drawable;
+        this.b = i;
     }
 
-    @Override
-    public final Class annotationType() {
-        return w69.class;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof w69) {
-                w69 w69Var = (w69) obj;
-                if (this.a == w69Var.tag() && v69.a.equals(w69Var.intEncoding())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final void a(Canvas canvas, uz uzVar) {
+        float M = pm.M(12.0f) * uzVar.v;
+        float M2 = pm.M(45.0f) + uzVar.e;
+        if (M < 1.0f) {
+            canvas.clipRect(uzVar.h, uzVar.u, uzVar.i, M2);
+            return;
         }
-        return true;
+        float f = this.h;
+        float f2 = uzVar.u;
+        if (f != f2 || this.i != M || this.j != uzVar.h || this.k != uzVar.i || this.l != M2) {
+            this.h = f2;
+            this.i = M;
+            this.j = uzVar.h;
+            this.k = uzVar.i;
+            this.l = M2;
+            this.f.rewind();
+            RectF rectF = this.e;
+            rectF.set(uzVar.h, uzVar.u, uzVar.i, M2);
+            float[] fArr = this.g;
+            fArr[3] = M;
+            fArr[2] = M;
+            fArr[1] = M;
+            fArr[0] = M;
+            this.f.addRoundRect(rectF, fArr, Path.Direction.CW);
+        }
+        canvas.clipPath(this.f);
     }
 
-    @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (v69.a.hashCode() ^ 2041407134);
+    public final void b(Canvas canvas, uz uzVar, int i, int i2) {
+        int i3;
+        int i4;
+        Drawable drawable = this.a;
+        drawable.setAlpha(255);
+        int i5 = this.b;
+        drawable.setBounds(0, i2 - i5, i, dd8.v(45.0f, uzVar.e, i5));
+        drawable.draw(canvas);
+        if (uzVar.v < 1.0f) {
+            int i6 = uzVar.w;
+            Paint paint = this.c;
+            paint.setColor(i6);
+            paint.setAlpha((int) ((1.0f - uzVar.v) * Color.alpha(uzVar.w)));
+            int M = pm.M(24.0f);
+            float f = i2;
+            float f2 = i2 + M;
+            canvas.drawRect(uzVar.h, f, i3 + M, f2, paint);
+            canvas.drawRect(i4 - M, f, uzVar.i, f2, paint);
+        }
     }
 
-    @Override
-    public final v69 intEncoding() {
-        return v69.a;
-    }
-
-    @Override
-    public final int tag() {
-        return this.a;
-    }
-
-    @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + v69.a + ')';
+    public final void c(Canvas canvas, uz uzVar, int i, int i2, float f, float f2, float f3, float f4) {
+        if (f3 > f && f4 > f2) {
+            canvas.save();
+            canvas.clipRect(f, f2, f3, f4);
+            b(canvas, uzVar, i, i2);
+            canvas.restore();
+        }
     }
 }

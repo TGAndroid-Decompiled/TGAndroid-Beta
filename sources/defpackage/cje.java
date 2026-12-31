@@ -1,19 +1,27 @@
 package defpackage;
 
-import java.util.regex.Pattern;
-public final class cje {
-    public static final Pattern d = Pattern.compile("\\s+");
-    public static final rv5 e = rv5.p(2, "auto", "none");
-    public static final rv5 f = rv5.p(3, "dot", "sesame", "circle");
-    public static final rv5 g = rv5.p(2, "filled", "open");
-    public static final rv5 h = rv5.p(3, "after", "before", "outside");
-    public final int a;
-    public final byte b;
-    public final int c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class cje extends TLMethod {
+    public long amount;
+    public String slug;
 
-    public cje(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return hrd.a(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "payments.updateStarGiftOnchainPrice";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1035934769);
+        outputSerializedData.writeString(this.slug);
+        outputSerializedData.writeInt64(this.amount);
     }
 }

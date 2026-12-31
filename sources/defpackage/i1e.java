@@ -1,29 +1,35 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class i1e extends TLMethod {
-    public ArrayList<Integer> msg_id;
-    public g8c peer;
+    public w7c bot;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new akd((byte) 16));
+        lud ludVar;
+        if (i != 828000628) {
+            if (i != 1658259128) {
+                ludVar = null;
+            } else {
+                ludVar = new lud();
+            }
+        } else {
+            ludVar = new lud();
+        }
+        return (lud) TLObject.TLdeserialize("users.Users", ludVar, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getFactCheck";
+        return "bots.getBotRecommendations";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1177696786);
-        this.peer.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.msg_id);
+        outputSerializedData.writeInt32(-1581840363);
+        this.bot.serializeToStream(outputSerializedData);
     }
 }

@@ -1,26 +1,26 @@
 package defpackage;
-
-import android.content.DialogInterface;
-import android.widget.EditText;
-public final class mg implements DialogInterface.OnDismissListener {
+public final class mg implements Runnable {
     public final byte a;
-    public final EditText b;
+    public final yjf b;
+    public final long c;
 
-    public mg(EditText editText, byte b) {
+    public mg(yjf yjfVar, long j, byte b) {
         this.a = b;
-        this.b = editText;
+        this.b = yjfVar;
+        this.c = j;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void run() {
         byte b = this.a;
-        EditText editText = this.b;
+        long j = this.c;
+        yjf yjfVar = this.b;
         switch (b) {
             case 0:
-                nm.x1(editText);
+                yjfVar.a(Long.valueOf(j));
                 return;
             default:
-                nm.x1(editText);
+                yjfVar.a(Long.valueOf(j));
                 return;
         }
     }

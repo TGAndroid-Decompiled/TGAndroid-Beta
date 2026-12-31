@@ -1,141 +1,104 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.ViewPropertyAnimator;
-import android.widget.ImageView;
-import java.util.HashSet;
-public final class mq9 extends ImageView implements rle {
-    public final int a;
-    public int b;
-    public boolean c;
-    public boolean d;
-    public byte e;
-    public int f;
-    public final ule h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.RandomAccess;
+public final class mq9 extends z2 implements RandomAccess {
+    public final Object[] a;
+    public final int b;
+    public int c;
+    public int d;
 
-    public mq9(int i, ule uleVar, Context context) {
-        super(context);
-        this.e = (byte) 20;
-        this.f = yle.X5;
-        this.n = true;
-        this.s = true;
-        this.b = i;
-        this.a = i;
-        this.h = uleVar;
-        if (i != 0) {
-            setImageResource(i);
-        }
-        setScaleType(ImageView.ScaleType.CENTER);
-        u0i.a(this);
-        updateColors();
-    }
-
-    public final void a() {
-        e(this.a);
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(yle.xi));
-        hashSet.add(Integer.valueOf(yle.A6));
-        hashSet.add(Integer.valueOf(yle.c6));
-        hashSet.add(Integer.valueOf(this.f));
-    }
-
-    public final void b() {
-        if (!this.s) {
-            return;
-        }
-        this.s = false;
-        updateColors();
-    }
-
-    public final void c(int i) {
-        if (this.f == i) {
-            return;
-        }
-        this.f = i;
-        updateColors();
-    }
-
-    public final void d() {
-        this.c = true;
-        oq9 oq9Var = new oq9(getContext(), this.b);
-        oq9Var.d = this.f;
-        oq9Var.a(this.d);
-        setImageDrawable(oq9Var);
-    }
-
-    public final void e(int i) {
-        if (this.b == i) {
-            return;
-        }
-        this.b = i;
-        if (this.c) {
-            oq9 oq9Var = new oq9(getContext(), i);
-            oq9Var.d = this.f;
-            oq9Var.a(this.d);
-            nm.R3(this, oq9Var);
-            return;
-        }
-        nm.Q3(this, i);
-    }
-
-    @Override
-    public void setEnabled(boolean z) {
-        float f;
-        if (this.n == z) {
-            return;
-        }
-        setClickable(z);
-        ViewPropertyAnimator animate = animate();
-        this.n = z;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.5f;
-        }
-        animate.alpha(f).setDuration(320L).setInterpolator(i63.h).start();
-    }
-
-    public void setPremiumLocked(boolean z) {
-        this.d = z;
-        if (getDrawable() instanceof oq9) {
-            ((oq9) getDrawable()).a(z);
-        }
-    }
-
-    @Override
-    public void setSelected(boolean z) {
-        if (this.r == z) {
-            return;
-        }
-        this.r = z;
-        updateColors();
-    }
-
-    @Override
-    public final void updateColors() {
-        int i;
-        boolean z = this.r;
-        ule uleVar = this.h;
-        if (z) {
-            if (this.s) {
-                i = yle.xi;
-            } else {
-                i = yle.A6;
+    public mq9(int i, Object[] objArr) {
+        this.a = objArr;
+        if (i >= 0) {
+            if (i <= objArr.length) {
+                this.b = objArr.length;
+                this.d = i;
+                return;
             }
-            int v0 = yle.v0(null, i, false);
-            setBackground(yle.X(yle.s(yle.u0(this.f, uleVar), yle.q1(0.1f, v0)), yle.q1(0.1f, v0), nm.M(this.e), nm.M(this.e)));
-            setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
+            StringBuilder n = loa.n(i, "ring buffer filled size: ", " cannot be larger than the buffer size: ");
+            n.append(objArr.length);
+            throw new IllegalArgumentException(n.toString().toString());
+        }
+        qba.n(loa.k(i, "ring buffer filled size should not be negative but it is "));
+        throw null;
+    }
+
+    @Override
+    public final int c() {
+        return this.d;
+    }
+
+    public final void g() {
+        if (20 <= this.d) {
+            int i = this.c;
+            int i2 = this.b;
+            int i3 = (i + 20) % i2;
+            Object[] objArr = this.a;
+            if (i > i3) {
+                Arrays.fill(objArr, i, i2, (Object) null);
+                Arrays.fill(objArr, 0, i3, (Object) null);
+            } else {
+                Arrays.fill(objArr, i, i3, (Object) null);
+            }
+            this.c = i3;
+            this.d -= 20;
             return;
         }
-        setBackground(yle.X(yle.u0(this.f, uleVar), yle.u0(yle.c6, uleVar), nm.M(this.e), nm.M(this.e)));
-        setColorFilter(new PorterDuffColorFilter(yle.u0(yle.A6, uleVar), PorterDuff.Mode.SRC_IN));
+        throw new IllegalArgumentException(("n shouldn't be greater than the buffer size: n = 20, size = " + this.d).toString());
+    }
+
+    @Override
+    public final Object get(int i) {
+        int i2 = this.d;
+        if (i >= 0 && i < i2) {
+            return this.a[(this.c + i) % this.b];
+        }
+        lq3.d(c50.h(i, i2, "index: ", ", size: "));
+        return null;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new lq9(this);
+    }
+
+    @Override
+    public final Object[] toArray(Object[] objArr) {
+        Object[] objArr2;
+        objArr.getClass();
+        int length = objArr.length;
+        int i = this.d;
+        if (length < i) {
+            objArr = Arrays.copyOf(objArr, i);
+        }
+        int i2 = this.d;
+        int i3 = this.c;
+        int i4 = 0;
+        int i5 = 0;
+        while (true) {
+            objArr2 = this.a;
+            if (i5 >= i2 || i3 >= this.b) {
+                break;
+            }
+            objArr[i5] = objArr2[i3];
+            i5++;
+            i3++;
+        }
+        while (i5 < i2) {
+            objArr[i5] = objArr2[i4];
+            i5++;
+            i4++;
+        }
+        if (i2 < objArr.length) {
+            objArr[i2] = null;
+        }
+        return objArr;
+    }
+
+    @Override
+    public final Object[] toArray() {
+        return toArray(new Object[c()]);
     }
 }

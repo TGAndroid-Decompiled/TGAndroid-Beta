@@ -1,24 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public abstract class w6c extends TLObject {
-    public double _long;
-    public int accuracy_radius;
-    public int flags;
-    public double lat;
+import org.telegram.tgnet.OutputSerializedData;
+public final class w6c extends q6c {
+    @Override
+    public final String getName() {
+        return "inputStickerSetEmojiDefaultStatuses";
+    }
 
-    public static w6c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        x6c x6cVar;
-        if (i != -457104426) {
-            if (i != 1210199983) {
-                x6cVar = null;
-            } else {
-                x6cVar = new x6c((byte) 0);
-            }
-        } else {
-            x6cVar = new x6c((byte) 1);
-        }
-        return (w6c) TLObject.TLdeserialize("InputGeoPoint", x6cVar, inputSerializedData, i, z);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(701560302);
     }
 }

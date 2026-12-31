@@ -1,53 +1,145 @@
 package defpackage;
 
-import java.util.Locale;
-public final class g79 implements yz7, a08 {
-    public final byte a;
-    public final i79 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.RadioButton;
+public final class g79 extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final RadioButton c;
+    public boolean d;
 
-    public g79(i79 i79Var, byte b) {
-        this.a = b;
-        this.b = i79Var;
+    public g79(Context context, boolean z) {
+        super(context);
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        RadioButton radioButton = new RadioButton(context);
+        this.c = radioButton;
+        radioButton.setSize(pm.M(20.0f));
+        if (z) {
+            bwe.O(radioButton, ave.x5, ave.y5, null);
+        } else {
+            bwe.O(radioButton, ave.a7, ave.b7, null);
+        }
+        boolean z2 = rf6.a0;
+        if (z2) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        int i8 = i | 48;
+        if (z2) {
+            i2 = 0;
+        } else {
+            i2 = 20;
+        }
+        addView(radioButton, g2i.d(22, 22.0f, i8, i2, 10.0f, z2 ? 20 : 0, 0.0f));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        if (z) {
+            bwe.X(textView, ave.d5, null);
+        } else {
+            bwe.X(textView, ave.A6, null);
+        }
+        qp8.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        if (rf6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        textView.setGravity(i3 | 16);
+        boolean z3 = rf6.a0;
+        if (z3) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        int i9 = i4 | 48;
+        if (z3) {
+            i5 = 23;
+        } else {
+            i5 = 61;
+        }
+        addView(textView, g2i.d(-2, -2.0f, i9, i5, 10.0f, z3 ? 61 : 23, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        if (z) {
+            bwe.X(textView2, ave.k5, null);
+        } else {
+            bwe.X(textView2, ave.t6, null);
+        }
+        textView2.setTextSize(1, 13.0f);
+        if (rf6.a0) {
+            i6 = 5;
+        } else {
+            i6 = 3;
+        }
+        textView2.setGravity(i6);
+        textView2.setLines(0);
+        textView2.setMaxLines(0);
+        textView2.setSingleLine(false);
+        textView2.setPadding(0, 0, 0, pm.M(12.0f));
+        boolean z4 = rf6.a0;
+        int i10 = (z4 ? 5 : 3) | 48;
+        if (z4) {
+            i7 = 17;
+        } else {
+            i7 = 61;
+        }
+        addView(textView2, g2i.d(-2, -2.0f, i10, i7, 35.0f, z4 ? 61 : 17, 0.0f));
+    }
+
+    public final void a(boolean z) {
+        this.c.a(z, true);
+    }
+
+    public final void b(String str, String str2, boolean z, boolean z2) {
+        this.a.setText(str);
+        this.b.setText(str2);
+        this.c.a(z2, false);
+        this.d = z;
     }
 
     @Override
-    public final String b(int i) {
-        byte b = this.a;
-        i79 i79Var = this.b;
-        switch (b) {
-            case 0:
-                if (i79Var.S) {
-                    return fj6.a0("MilesShort", null, 2131748028, Integer.valueOf(i));
-                }
-                return fj6.a0("KMetersShort", null, 2131748703, Integer.valueOf(i));
-            default:
-                if (i79Var.S) {
-                    if (i == 1) {
-                        return fj6.a0("FootsShort", null, 2131750519, 250);
-                    }
-                    if (i > 1) {
-                        i--;
-                    }
-                    Locale locale = Locale.US;
-                    return mob.j(i, ".");
-                } else if (i == 1) {
-                    return fj6.a0("MetersShort", null, 2131748043, 50);
-                } else {
-                    if (i > 1) {
-                        i--;
-                    }
-                    return fj6.a0("MetersShort", null, 2131748043, Integer.valueOf(i * 100));
-                }
+    public final void onDraw(Canvas canvas) {
+        float f;
+        if (this.d) {
+            float f2 = 60.0f;
+            if (rf6.a0) {
+                f = 0.0f;
+            } else {
+                f = 60.0f;
+            }
+            float M = pm.M(f);
+            float height = getHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (!rf6.a0) {
+                f2 = 0.0f;
+            }
+            canvas.drawLine(M, height, measuredWidth - pm.M(f2), getHeight() - 1, ave.h0);
         }
     }
 
     @Override
-    public final void f(c08 c08Var, int i) {
-        i79 i79Var = this.b;
-        try {
-            i79Var.performHapticFeedback(3, 2);
-        } catch (Exception unused) {
-        }
-        i79Var.c(true);
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.c.f);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), 0);
     }
 }

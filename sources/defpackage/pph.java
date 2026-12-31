@@ -1,17 +1,14 @@
 package defpackage;
-public final class pph implements s08 {
-    public static final pph a = new Object();
 
-    static {
-        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)));
-    }
+import java.util.concurrent.Executor;
+public final class pph {
+    public static final pph d = new pph(null, null);
+    public final Runnable a;
+    public final Executor b;
+    public pph c;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public pph(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
     }
 }

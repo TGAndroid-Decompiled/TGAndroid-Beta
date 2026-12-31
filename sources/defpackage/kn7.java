@@ -1,256 +1,153 @@
 package defpackage;
 
-import android.util.Log;
-import java.io.BufferedWriter;
-import java.io.Closeable;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.OutputStreamWriter;
-import java.nio.charset.Charset;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class kn7 {
-    public static final Charset b = Charset.forName("UTF-8");
-    public final bi4 a;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class kn7 extends FrameLayout {
+    public final FrameLayout a;
+    public final View b;
+    public final ImageView c;
+    public final vp0 d;
+    public boolean e;
+    public ValueAnimator f;
+    public boolean h;
+    public float n;
+    public ValueAnimator r;
 
-    public kn7(bi4 bi4Var) {
-        this.a = bi4Var;
+    public kn7(Context context, vm0 vm0Var) {
+        super(context);
+        u8i.a(this);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.a = frameLayout;
+        ogb ogbVar = new ogb();
+        ogbVar.a = vm0Var;
+        ogbVar.a();
+        ogbVar.g.setColor(-14670806);
+        ogbVar.invalidateSelf();
+        ogbVar.f = pm.M(1.0f);
+        frameLayout.setBackground(ogbVar);
+        addView(frameLayout, g2i.e(40, 40, 17));
+        View view = new View(context);
+        this.b = view;
+        view.setBackground(ave.I(pm.M(40.0f), -13522392));
+        frameLayout.addView(view, g2i.e(38, 38, 17));
+        view.setAlpha(0.0f);
+        view.setScaleX(0.0f);
+        view.setScaleY(0.0f);
+        vp0 vp0Var = new vp0(context);
+        this.d = vp0Var;
+        addView(vp0Var, g2i.e(42, 42, 17));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setScaleX(0.75f);
+        imageView.setScaleY(0.75f);
+        imageView.setColorFilter(new PorterDuffColorFilter(-2960428, PorterDuff.Mode.SRC_IN));
+        frameLayout.addView(imageView, g2i.e(40, 40, 17));
+        b(false, false);
     }
 
-    public static HashMap a(String str) {
-        JSONObject jSONObject = new JSONObject(str);
-        HashMap hashMap = new HashMap();
-        Iterator<String> keys = jSONObject.keys();
-        while (keys.hasNext()) {
-            String next = keys.next();
-            String str2 = null;
-            if (!jSONObject.isNull(next)) {
-                str2 = jSONObject.optString(next, null);
+    public final void a(boolean z, boolean z2) {
+        int i;
+        if (this.e == z && z2) {
+            return;
+        }
+        this.e = z;
+        ValueAnimator valueAnimator = this.f;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.f = null;
+        }
+        boolean z3 = true;
+        float f = 1.0f;
+        vp0 vp0Var = this.d;
+        if (!z2) {
+            if (z) {
+                f = 0.0f;
             }
-            hashMap.put(next, str2);
-        }
-        return hashMap;
-    }
-
-    public static ArrayList b(String str) {
-        JSONArray jSONArray = new JSONObject(str).getJSONArray("rolloutsState");
-        ArrayList arrayList = new ArrayList();
-        for (int i = 0; i < jSONArray.length(); i++) {
-            String string = jSONArray.getString(i);
-            try {
-                arrayList.add(rw9.a(string));
-            } catch (Exception e) {
-                Log.w("FirebaseCrashlytics", "Failed de-serializing rollouts state. " + string, e);
+            vp0Var.setAlpha(f);
+            if (z) {
+                i = 8;
+            } else {
+                i = 0;
             }
-        }
-        return arrayList;
-    }
-
-    public static String e(List list) {
-        HashMap hashMap = new HashMap();
-        JSONArray jSONArray = new JSONArray();
-        for (int i = 0; i < list.size(); i++) {
-            try {
-                jSONArray.put(new JSONObject(rw9.a.r0(list.get(i))));
-            } catch (JSONException e) {
-                Log.w("FirebaseCrashlytics", "Exception parsing rollout assignment!", e);
+            vp0Var.setVisibility(i);
+        } else {
+            vp0Var.setVisibility(0);
+            float alpha = vp0Var.getAlpha();
+            if (z) {
+                f = 0.0f;
             }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(alpha, f);
+            this.f = ofFloat;
+            ofFloat.addUpdateListener(new jn7(this, (byte) 0));
+            this.f.setDuration(320L);
+            this.f.setInterpolator(t43.h);
+            this.f.start();
         }
-        hashMap.put("rolloutsState", jSONArray);
-        return new JSONObject(hashMap).toString();
+        if (!this.h && z) {
+            z3 = false;
+        }
+        c(z3, z2);
     }
 
-    public static void f(File file) {
-        if (file.exists() && file.delete()) {
-            Log.i("FirebaseCrashlytics", "Deleted corrupt file: " + file.getAbsolutePath(), null);
+    public final void b(boolean z, boolean z2) {
+        boolean z3;
+        this.h = z;
+        int i = 2131232446;
+        ImageView imageView = this.c;
+        if (!z2) {
+            if (z) {
+                i = 2131232442;
+            }
+            pm.Q3(imageView, i);
+        } else {
+            if (z) {
+                i = 2131232442;
+            }
+            imageView.setImageResource(i);
         }
+        if (!z && this.e) {
+            z3 = false;
+        } else {
+            z3 = true;
+        }
+        c(z3, z2);
     }
 
-    public static void g(File file, String str) {
-        if (file.exists() && file.delete()) {
-            Log.i("FirebaseCrashlytics", zt6.p("Deleted corrupt file: ", file.getAbsolutePath(), "\nReason: ", str), null);
+    public final void c(boolean z, boolean z2) {
+        ValueAnimator valueAnimator = this.r;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.r = null;
         }
-    }
-
-    public final Map c(String str, boolean z) {
-        File b2;
-        FileInputStream fileInputStream;
-        Exception e;
-        bi4 bi4Var = this.a;
+        float f = 0.0f;
+        if (!z2) {
+            if (z) {
+                f = 1.0f;
+            }
+            this.n = f;
+            View view = this.b;
+            view.setAlpha(1.0f - f);
+            view.setScaleX(1.0f - this.n);
+            view.setScaleY(1.0f - this.n);
+            this.c.setColorFilter(new PorterDuffColorFilter(en2.f(this.n, -1, -2960428), PorterDuff.Mode.SRC_IN));
+            this.a.invalidate();
+            return;
+        }
+        float f2 = this.n;
         if (z) {
-            b2 = bi4Var.b(str, "internal-keys");
-        } else {
-            b2 = bi4Var.b(str, "keys");
+            f = 1.0f;
         }
-        if (b2.exists() && b2.length() != 0) {
-            FileInputStream fileInputStream2 = null;
-            try {
-                fileInputStream = new FileInputStream(b2);
-                try {
-                    try {
-                        HashMap a = a(fp2.l(fileInputStream));
-                        fp2.b(fileInputStream, "Failed to close user metadata file.");
-                        return a;
-                    } catch (Exception e2) {
-                        e = e2;
-                        Log.w("FirebaseCrashlytics", "Error deserializing user metadata.", e);
-                        f(b2);
-                        fp2.b(fileInputStream, "Failed to close user metadata file.");
-                        return Collections.EMPTY_MAP;
-                    }
-                } catch (Throwable th) {
-                    th = th;
-                    fileInputStream2 = fileInputStream;
-                    fp2.b(fileInputStream2, "Failed to close user metadata file.");
-                    throw th;
-                }
-            } catch (Exception e3) {
-                fileInputStream = null;
-                e = e3;
-            } catch (Throwable th2) {
-                th = th2;
-                fp2.b(fileInputStream2, "Failed to close user metadata file.");
-                throw th;
-            }
-        } else {
-            g(b2, "The file has a length of zero for session: " + str);
-            return Collections.EMPTY_MAP;
-        }
-    }
-
-    public final String d(String str) {
-        FileInputStream fileInputStream;
-        String str2;
-        File b2 = this.a.b(str, "user-data");
-        Closeable closeable = null;
-        if (b2.exists()) {
-            ?? r2 = (b2.length() > 0L ? 1 : (b2.length() == 0L ? 0 : -1));
-            try {
-                if (r2 != 0) {
-                    try {
-                        fileInputStream = new FileInputStream(b2);
-                        try {
-                            JSONObject jSONObject = new JSONObject(fp2.l(fileInputStream));
-                            if (!jSONObject.isNull("userId")) {
-                                str2 = jSONObject.optString("userId", null);
-                            } else {
-                                str2 = null;
-                            }
-                            String str3 = "Loaded userId " + str2 + " for session " + str;
-                            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                                Log.d("FirebaseCrashlytics", str3, null);
-                            }
-                            fp2.b(fileInputStream, "Failed to close user metadata file.");
-                            return str2;
-                        } catch (Exception e) {
-                            e = e;
-                            Log.w("FirebaseCrashlytics", "Error deserializing user metadata.", e);
-                            f(b2);
-                            fp2.b(fileInputStream, "Failed to close user metadata file.");
-                            return null;
-                        }
-                    } catch (Exception e2) {
-                        e = e2;
-                        fileInputStream = null;
-                    } catch (Throwable th) {
-                        th = th;
-                        fp2.b(closeable, "Failed to close user metadata file.");
-                        throw th;
-                    }
-                }
-            } catch (Throwable th2) {
-                th = th2;
-                closeable = r2;
-            }
-        }
-        String i = h50.i("No userId set for session ", str);
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", i, null);
-        }
-        f(b2);
-        return null;
-    }
-
-    public final void h(String str, Map map, boolean z) {
-        File b2;
-        BufferedWriter bufferedWriter;
-        Exception e;
-        bi4 bi4Var = this.a;
-        if (z) {
-            b2 = bi4Var.b(str, "internal-keys");
-        } else {
-            b2 = bi4Var.b(str, "keys");
-        }
-        BufferedWriter bufferedWriter2 = null;
-        try {
-            String jSONObject = new JSONObject(map).toString();
-            bufferedWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(b2), b));
-            try {
-                try {
-                    bufferedWriter.write(jSONObject);
-                    bufferedWriter.flush();
-                } catch (Exception e2) {
-                    e = e2;
-                    Log.w("FirebaseCrashlytics", "Error serializing key/value metadata.", e);
-                    f(b2);
-                    fp2.b(bufferedWriter, "Failed to close key/value metadata file.");
-                }
-            } catch (Throwable th) {
-                th = th;
-                bufferedWriter2 = bufferedWriter;
-                fp2.b(bufferedWriter2, "Failed to close key/value metadata file.");
-                throw th;
-            }
-        } catch (Exception e3) {
-            bufferedWriter = null;
-            e = e3;
-        } catch (Throwable th2) {
-            th = th2;
-            fp2.b(bufferedWriter2, "Failed to close key/value metadata file.");
-            throw th;
-        }
-        fp2.b(bufferedWriter, "Failed to close key/value metadata file.");
-    }
-
-    public final void i(String str, String str2) {
-        String obj;
-        BufferedWriter bufferedWriter;
-        File b2 = this.a.b(str, "user-data");
-        BufferedWriter bufferedWriter2 = null;
-        try {
-            try {
-                JSONObject jSONObject = new JSONObject();
-                jSONObject.put("userId", str2);
-                obj = jSONObject.toString();
-                bufferedWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(b2), b));
-            } catch (Throwable th) {
-                th = th;
-            }
-        } catch (Exception e) {
-            e = e;
-        }
-        try {
-            bufferedWriter.write(obj);
-            bufferedWriter.flush();
-            fp2.b(bufferedWriter, "Failed to close user metadata file.");
-        } catch (Exception e2) {
-            e = e2;
-            bufferedWriter2 = bufferedWriter;
-            Log.w("FirebaseCrashlytics", "Error serializing user metadata.", e);
-            fp2.b(bufferedWriter2, "Failed to close user metadata file.");
-        } catch (Throwable th2) {
-            th = th2;
-            bufferedWriter2 = bufferedWriter;
-            fp2.b(bufferedWriter2, "Failed to close user metadata file.");
-            throw th;
-        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        this.r = ofFloat;
+        ofFloat.addUpdateListener(new jn7(this, (byte) 1));
+        this.r.setInterpolator(t43.h);
+        this.r.setDuration(420L);
+        this.r.start();
     }
 }

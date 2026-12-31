@@ -1,57 +1,27 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-public final class pke extends MetricAffectingSpan {
-    public final int a;
-    public final oke b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class pke extends TLMethod {
+    public byte[] block;
+    public c2c call;
 
-    public pke(oke okeVar, int i) {
-        this.b = okeVar;
-        if (i > 0) {
-            this.a = i;
-        }
-    }
-
-    public final void a(TextPaint textPaint) {
-        oke okeVar = this.b;
-        if (uvg.a(okeVar.a, 49152)) {
-            float textSize = textPaint.getTextSize();
-            textPaint.setTextSize(0.75f * textSize);
-            if (uvg.a(okeVar.a, 32768)) {
-                textPaint.baselineShift -= (int) (textSize * 0.35f);
-            } else if (uvg.a(okeVar.a, 16384)) {
-                textPaint.baselineShift += (int) (textSize * 0.12f);
-            }
-        }
-    }
-
-    public final boolean b() {
-        if ((this.b.a & 256) > 0) {
-            return true;
-        }
-        return false;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return g8d.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        int i = this.a;
-        if (i != 0) {
-            textPaint.setTextSize(i);
-        }
-        a(textPaint);
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        this.b.a(textPaint);
+    public final String getName() {
+        return "phone.sendConferenceCallBroadcast";
     }
 
     @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        int i = this.a;
-        if (i != 0) {
-            textPaint.setTextSize(i);
-        }
-        a(textPaint);
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        this.b.a(textPaint);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-965732096);
+        this.call.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByteArray(this.block);
     }
 }

@@ -1,151 +1,261 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.view.WindowManager;
-import android.widget.ImageView;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.os.Bundle;
+import android.provider.MediaStore;
 import java.util.ArrayList;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.s;
-public final class bo1 implements ValueAnimator.AnimatorUpdateListener {
+import java.util.concurrent.Callable;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class bo1 implements qk, wf3, def, te, gr5, zab, p05, ujb {
     public final byte a;
-    public final float b;
+    public final long b;
     public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public bo1(Object obj, float f, byte b) {
+    public bo1(Object obj, long j, e eVar, Object obj2, byte b) {
         this.a = b;
         this.c = obj;
-        this.b = f;
+        this.b = j;
+        this.d = eVar;
+        this.e = obj2;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        int i;
+    public final boolean A() {
+        return false;
+    }
+
+    @Override
+    public final void B(int i, int i2, boolean z) {
         byte b = this.a;
-        boolean z = false;
-        float f = this.b;
-        Object obj = this.c;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        Object obj3 = this.c;
         switch (b) {
             case 0:
-                yv1 yv1Var = (yv1) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yv1Var.g9 = floatValue;
-                yv1Var.k9 = floatValue / f;
-                View view = yv1Var.fragmentView;
-                if (view != null) {
-                    view.invalidate();
+                ((wu1) obj3).c9((ArrayList) obj2, this.b, (ny9) obj, z, i);
+                return;
+            default:
+                sca scaVar = (sca) obj3;
+                ArrayList arrayList = (ArrayList) obj2;
+                ny9 ny9Var = (ny9) obj;
+                if (z) {
+                    hba B = hba.B(((e) scaVar.b).getCurrentAccount());
+                    long j = this.b;
+                    B.p0(arrayList, j, false, false, true, i, 0, null, -1, 0L, 0L, null);
+                    pm.i3(new br7(scaVar, j, (byte) 2), 400L);
+                    ny9Var.dismiss();
                     return;
                 }
                 return;
+        }
+    }
+
+    @Override
+    public final void D(k1c k1cVar, k1c k1cVar2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, dbd dbdVar) {
+        wu1 wu1Var = (wu1) this.c;
+        TLRPC.FileLocation[] fileLocationArr = (TLRPC.FileLocation[]) this.d;
+        TLRPC.FileLocation[] fileLocationArr2 = (TLRPC.FileLocation[]) this.e;
+        if (k1cVar == null && k1cVar2 == null && dbdVar == null) {
+            fileLocationArr[0] = photoSize2.location;
+            fileLocationArr2[0] = photoSize.location;
+            return;
+        }
+        ?? tLMethod = new TLMethod();
+        if (k1cVar != null) {
+            tLMethod.file = k1cVar;
+            tLMethod.flags |= 1;
+        }
+        if (k1cVar2 != null) {
+            tLMethod.video = k1cVar2;
+            int i = tLMethod.flags;
+            tLMethod.video_start_ts = d;
+            tLMethod.flags = i | 6;
+        }
+        if (dbdVar != null) {
+            tLMethod.video_emoji_markup = dbdVar;
+            tLMethod.flags |= 16;
+        }
+        wu1Var.getConnectionsManager().sendRequest(tLMethod, new ds2(wu1Var, fileLocationArr, str, fileLocationArr2, this.b));
+    }
+
+    @Override
+    public final ScheduledFuture a(b93 b93Var) {
+        byte b = this.a;
+        Object obj = this.e;
+        long j = this.b;
+        Object obj2 = this.d;
+        vf3 vf3Var = (vf3) this.c;
+        switch (b) {
             case 1:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
-                float f2 = ChatActivityEnterView.s9;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vy1 vy1Var = chatActivityEnterView.I0;
-                if (vy1Var != null) {
-                    vy1Var.setAlpha(1.0f - floatValue2);
-                }
-                sx1 sx1Var = chatActivityEnterView.Q4;
-                float V1 = nm.V1(1.0f, 0.6f, floatValue2);
-                sx1Var.getClass();
-                ChatActivityEnterView chatActivityEnterView2 = sx1Var.b;
-                chatActivityEnterView2.h = V1;
-                chatActivityEnterView2.E2();
-                sx1 sx1Var2 = chatActivityEnterView.S4;
-                sx1Var2.getClass();
-                ChatActivityEnterView chatActivityEnterView3 = sx1Var2.b;
-                chatActivityEnterView3.n = (1.0f - floatValue2) * f;
-                chatActivityEnterView3.E2();
-                return;
-            case 2:
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ChatActivityEnterView chatActivityEnterView4 = (ChatActivityEnterView) ((t7) obj).c;
-                sx1 sx1Var3 = chatActivityEnterView4.Q4;
-                float V12 = nm.V1(0.6f, 1.0f, floatValue3);
-                sx1Var3.getClass();
-                ChatActivityEnterView chatActivityEnterView5 = sx1Var3.b;
-                chatActivityEnterView5.h = V12;
-                chatActivityEnterView5.E2();
-                sx1 sx1Var4 = chatActivityEnterView4.S4;
-                sx1Var4.getClass();
-                ChatActivityEnterView chatActivityEnterView6 = sx1Var4.b;
-                chatActivityEnterView6.n = f * floatValue3;
-                chatActivityEnterView6.E2();
-                return;
-            case 3:
-                ((p82) obj).T.setTranslationY(nm.V1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
-                return;
-            case 4:
-                ArrayList arrayList = (ArrayList) obj;
-                float floatValue4 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    View view2 = (View) arrayList.get(i2);
-                    if (view2 != null) {
-                        view2.setTranslationY(f * floatValue4);
-                    }
-                }
-                return;
-            case 5:
-                pq4 pq4Var = (pq4) obj;
-                WindowManager.LayoutParams layoutParams = pq4Var.g;
-                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                pq4Var.F = floatValue5;
-                layoutParams.x = (int) floatValue5;
-                pq4Var.k.setAlpha((1.0f - valueAnimator.getAnimatedFraction()) * f);
-                pq4Var.v();
-                return;
-            case 6:
-                s sVar = (s) obj;
-                float exp = (float) Math.exp(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                sVar.e2 = exp;
-                float f3 = (exp - 1.0f) / (f - 1.0f);
-                sVar.E0 = f3;
-                sVar.W.G(f3);
-                return;
-            case 7:
-                ((as8) obj).V.setTranslationY(nm.V1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
-                return;
-            case 8:
-                p79 p79Var = (p79) obj;
-                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float V13 = nm.V1(0.0f, f, floatValue6);
-                p79Var.a.setTranslationX(V13);
-                p79Var.b.setTranslationX(V13);
-                ImageView imageView = p79Var.c;
-                imageView.setTranslationX(V13);
-                ki2 ki2Var = p79Var.f;
-                if (fj6.a0) {
-                    i = nm.M(32.0f);
-                } else {
-                    i = -nm.M(32.0f);
-                }
-                ki2Var.setTranslationX(i + V13);
-                float f4 = (floatValue6 * 0.5f) + 0.5f;
-                ki2Var.setScaleX(f4);
-                ki2Var.setScaleY(f4);
-                ki2Var.setAlpha(floatValue6);
-                float f5 = 1.0f - floatValue6;
-                float f6 = (f5 * 0.5f) + 0.5f;
-                imageView.setScaleX(f6);
-                imageView.setScaleY(f6);
-                imageView.setAlpha(f5);
-                return;
-            case 9:
-                aqf aqfVar = (aqf) obj;
-                aqfVar.getClass();
-                aqfVar.R = ((((Float) valueAnimator.getAnimatedValue()).floatValue() * 240.0f) + f) % 360.0f;
-                aqfVar.a.invalidate();
-                return;
+                return vf3Var.b.schedule(new tf3(vf3Var, (Runnable) obj2, b93Var, (byte) 1), j, (TimeUnit) obj);
             default:
-                nuf nufVar = (nuf) obj;
-                float floatValue7 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nufVar.c = nufVar.c();
-                nufVar.d = f * floatValue7;
-                if (floatValue7 > 0.0f) {
+                return vf3Var.b.schedule(new uf3(vf3Var, (Callable) obj2, b93Var, (byte) 0), j, (TimeUnit) obj);
+        }
+    }
+
+    @Override
+    public final void b(TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
+        zxa zxaVar = (zxa) this.c;
+        q05 q05Var = (q05) this.d;
+        nxc nxcVar = (nxc) this.e;
+        if (q05Var.F1) {
+            return;
+        }
+        zxaVar.a1(nxcVar, this.b, tL_textWithEntities, z, q05Var);
+    }
+
+    @Override
+    public final boolean e() {
+        return true;
+    }
+
+    @Override
+    public final void f(t0c t0cVar) {
+        e eVar = (e) this.c;
+        TwoStepVerificationActivity twoStepVerificationActivity = (TwoStepVerificationActivity) this.d;
+        xt0 xt0Var = (xt0) this.e;
+        int currentAccount = eVar.getCurrentAccount();
+        boolean[] zArr = q65.a;
+        if (zArr[currentAccount]) {
+            return;
+        }
+        zArr[currentAccount] = true;
+        q65.b(eVar, this.b, t0cVar, twoStepVerificationActivity, xt0Var, null);
+    }
+
+    @Override
+    public final li8 getCloseIntoObject() {
+        return null;
+    }
+
+    @Override
+    public final String getInitialSearchString() {
+        return null;
+    }
+
+    @Override
+    public final Bitmap i(BitmapFactory.Options options) {
+        ur8 ur8Var = (ur8) this.c;
+        bbb bbbVar = (bbb) this.d;
+        long j = this.b;
+        String str = (String) this.e;
+        if (bbbVar.K) {
+            String str2 = bbbVar.N;
+            if (str2 != null) {
+                return BitmapFactory.decodeFile(str2, options);
+            }
+            try {
+                return MediaStore.Video.Thumbnails.getThumbnail(ur8Var.getContext().getContentResolver(), j, 1, options);
+            } catch (Throwable unused) {
+                ur8Var.invalidate();
+                return null;
+            }
+        }
+        return BitmapFactory.decodeFile(str, options);
+    }
+
+    @Override
+    public final Object l() {
+        yb0 yb0Var = (yb0) this.c;
+        Iterable iterable = (Iterable) this.d;
+        qc0 qc0Var = (qc0) this.e;
+        cw9 cw9Var = (cw9) yb0Var.c;
+        cw9Var.getClass();
+        if (iterable.iterator().hasNext()) {
+            String concat = "UPDATE events SET num_attempts = num_attempts + 1 WHERE _id in ".concat(cw9.j(iterable));
+            SQLiteDatabase a = cw9Var.a();
+            a.beginTransaction();
+            try {
+                a.compileStatement(concat).execute();
+                Cursor rawQuery = a.rawQuery("SELECT COUNT(*), transport_name FROM events WHERE num_attempts >= 16 GROUP BY transport_name", null);
+                while (rawQuery.moveToNext()) {
+                    int i = rawQuery.getInt(0);
+                    cw9Var.f(i, ci6.MAX_RETRIES_REACHED, rawQuery.getString(1));
+                }
+                rawQuery.close();
+                a.compileStatement("DELETE FROM events WHERE num_attempts >= 16").execute();
+                a.setTransactionSuccessful();
+            } finally {
+                a.endTransaction();
+            }
+        }
+        cw9Var.d(new g02(((wj2) yb0Var.g).a() + this.b, qc0Var));
+        return null;
+    }
+
+    @Override
+    public final void q(bf bfVar, int i) {
+        byte b = this.a;
+        boolean z = false;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        long j = this.b;
+        Object obj3 = this.c;
+        switch (b) {
+            case 4:
+                ed2 ed2Var = (ed2) obj3;
+                Runnable runnable = (Runnable) obj;
+                bh2 bh2Var = ((bh2[]) obj2)[0];
+                if (bh2Var != null && bh2Var.b()) {
                     z = true;
                 }
-                nufVar.s = z;
+                rd5.m1(ed2Var, z, j, runnable);
+                return;
+            default:
+                s8d s8dVar = (s8d) obj;
+                ProfileActivity profileActivity = ((fw8) obj3).b;
+                profileActivity.Q1 = true;
+                Bundle m = os2.m("scrollToTopOnResume", true);
+                long j2 = -j;
+                m.putLong("chat_id", j2);
+                if (profileActivity.getMessagesController().C(m, (jl3) obj2, null, null)) {
+                    wu1 wu1Var = new wu1(m);
+                    profileActivity.getNotificationCenter().n(profileActivity, 4);
+                    profileActivity.getNotificationCenter().k(4, new Object[0]);
+                    profileActivity.getMessagesController().k(j2, s8dVar, null, wu1Var, true, null, null);
+                    profileActivity.presentFragment(wu1Var, true);
+                    return;
+                }
                 return;
         }
+    }
+
+    public bo1(Object obj, Object obj2, long j, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = j;
+        this.e = obj3;
+    }
+
+    public bo1(Object obj, Object obj2, Object obj3, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.b = j;
+    }
+
+    @Override
+    public final void b0() {
+    }
+
+    @Override
+    public final void M(float f) {
+    }
+
+    @Override
+    public final void V(boolean z, boolean z2) {
     }
 }

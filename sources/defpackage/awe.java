@@ -1,109 +1,136 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.Utilities;
-public final class awe extends FrameLayout {
-    public final byte a;
-    public float b;
+import android.graphics.drawable.Drawable;
+import android.util.SparseArray;
+import android.view.View;
+import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
+public final class awe implements au2 {
+    public final IdentityHashMap a = new IdentityHashMap();
+    public boolean b;
     public boolean c;
-    public Object d;
+    public HashSet d;
+    public boolean e;
 
-    public awe(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public final void a() {
+        this.a.clear();
+        this.d = null;
+        this.e = false;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f = 1.0f;
-        switch (this.a) {
-            case 0:
-                float f2 = ((1.0f - this.b) * 0.2f) + 0.8f;
-                canvas.save();
-                canvas.scale(f2, f2, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f);
-                super.dispatchDraw(canvas);
-                canvas.restore();
-                if (isPressed()) {
-                    float f3 = this.b;
-                    if (f3 != 1.0f) {
-                        this.b = Utilities.i(f3 + 0.16f, 1.0f, 0.0f);
-                        invalidate();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                boolean z = this.c;
-                float f4 = this.b;
-                int i = 1;
-                if (z) {
-                    float f5 = f4 + 0.013333334f;
-                    this.b = f5;
-                    if (f5 > 1.0f) {
-                        this.c = false;
-                        this.b = 1.0f;
-                    } else {
-                        f = f5;
-                    }
-                } else {
-                    f = f4 - 0.013333334f;
-                    this.b = f;
-                    if (f < 0.0f) {
-                        this.c = true;
-                        this.b = 0.0f;
-                        f = 0.0f;
-                    }
-                }
-                TextView textView = (TextView) this.d;
-                float interpolation = i63.f.getInterpolation(f) * nm.M(8.0f);
-                if (fj6.a0) {
-                    i = -1;
-                }
-                textView.setTranslationX(interpolation * i);
-                invalidate();
-                return;
-        }
+    public final void accept(Object obj) {
+        b((View) obj);
     }
 
-    @Override
-    public final void setPressed(boolean z) {
-        ValueAnimator valueAnimator;
-        switch (this.a) {
-            case 0:
-                super.setPressed(z);
-                if (this.c != z) {
-                    this.c = z;
-                    invalidate();
-                    if (z && (valueAnimator = (ValueAnimator) this.d) != null) {
-                        valueAnimator.removeAllListeners();
-                        ((ValueAnimator) this.d).cancel();
+    public final void b(View view) {
+        jc9 recycledViewPool;
+        if (view != null && this.a.put(view, Boolean.TRUE) == null) {
+            int i = 0;
+            if (!this.c) {
+                if (view instanceof tue) {
+                    try {
+                        ((tue) view).updateColors();
+                    } catch (Exception e) {
+                        qe4.g(e, true);
                     }
-                    if (!z) {
-                        float f = this.b;
-                        if (f != 0.0f) {
-                            ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
-                            this.d = ofFloat;
-                            ofFloat.addUpdateListener(new jib(this, (byte) 12));
-                            ((ValueAnimator) this.d).addListener(new eza(this, (byte) 18));
-                            h50.p(5.0f, (ValueAnimator) this.d);
-                            ((ValueAnimator) this.d).setDuration(350L);
-                            ((ValueAnimator) this.d).start();
-                            return;
+                }
+                try {
+                    bwe.a0(view);
+                } catch (Exception e2) {
+                    qe4.g(e2, true);
+                }
+                Drawable background = view.getBackground();
+                if (background instanceof tue) {
+                    try {
+                        ((tue) background).updateColors();
+                    } catch (Exception e3) {
+                        qe4.g(e3, true);
+                    }
+                    background.invalidateSelf();
+                }
+                Drawable foreground = view.getForeground();
+                if (foreground instanceof tue) {
+                    try {
+                        ((tue) foreground).updateColors();
+                    } catch (Exception e4) {
+                        qe4.g(e4, true);
+                    }
+                    foreground.invalidateSelf();
+                }
+                view.invalidate();
+            } else {
+                HashSet hashSet = this.d;
+                if (view instanceof tue) {
+                    ((tue) view).addColorKeys(hashSet);
+                }
+                wve o = bwe.o(view, false);
+                if (o != null) {
+                    for (int i2 = 0; i2 < 6; i2++) {
+                        vve vveVar = o.a[i2];
+                        if (vveVar != null) {
+                            bwe.f(vveVar, hashSet);
                         }
-                        return;
                     }
-                    return;
+                    if (o.b != null) {
+                        for (int i3 = 0; i3 < o.b.size(); i3++) {
+                            bwe.f((vve) o.b.get(i3), hashSet);
+                        }
+                    }
+                    if (o.c != null) {
+                        for (int i4 = 0; i4 < o.c.size(); i4++) {
+                            bwe.f((vve) o.c.get(i4), hashSet);
+                        }
+                    }
+                    vve vveVar2 = o.e;
+                    if (vveVar2 != null) {
+                        bwe.f(vveVar2, hashSet);
+                    }
+                    vve vveVar3 = o.f;
+                    if (vveVar3 != null) {
+                        bwe.f(vveVar3, hashSet);
+                    }
                 }
-                return;
-            default:
-                super.setPressed(z);
-                return;
+            }
+            if (view instanceof RecyclerView) {
+                RecyclerView recyclerView = (RecyclerView) view;
+                boolean z = this.b;
+                for (int i5 = 0; i5 < recyclerView.getChildCount(); i5++) {
+                    b(recyclerView.getChildAt(i5));
+                }
+                for (int i6 = 0; i6 < recyclerView.getHiddenChildCount(); i6++) {
+                    b(recyclerView.Z(i6));
+                }
+                for (int i7 = 0; i7 < recyclerView.getAttachedScrapChildCount(); i7++) {
+                    b(recyclerView.R(i7));
+                }
+                for (int i8 = 0; i8 < recyclerView.getCachedChildCount(); i8++) {
+                    b(recyclerView.S(i8));
+                }
+                if (z && (recycledViewPool = recyclerView.getRecycledViewPool()) != null) {
+                    ArrayList arrayList = new ArrayList();
+                    SparseArray sparseArray = recycledViewPool.a;
+                    for (int i9 = 0; i9 < sparseArray.size(); i9++) {
+                        ArrayList arrayList2 = ((ic9) sparseArray.valueAt(i9)).a;
+                        for (int i10 = 0; i10 < arrayList2.size(); i10++) {
+                            arrayList.add(((rc9) arrayList2.get(i10)).a);
+                        }
+                    }
+                    while (i < arrayList.size()) {
+                        b((View) arrayList.get(i));
+                        i++;
+                    }
+                }
+            } else if (view instanceof ViewGroup) {
+                ViewGroup viewGroup = (ViewGroup) view;
+                while (i < viewGroup.getChildCount()) {
+                    b(viewGroup.getChildAt(i));
+                    i++;
+                }
+            }
         }
     }
 }

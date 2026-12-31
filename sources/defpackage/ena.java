@@ -1,25 +1,24 @@
 package defpackage;
-public abstract class ena {
-    public final boolean a;
-    public boolean b;
-    public boolean c;
-    public float d;
-    public float e;
 
-    public ena(int i) {
-        this.b = true;
-        this.c = true;
-        this.a = true;
-        a();
-    }
+import android.media.MediaFormat;
+public final class ena implements jmf {
+    public final long[] a = new long[8];
+    public final long[] b = new long[8];
+    public int c;
+    public int d;
 
-    public abstract void a();
-
-    public abstract void b(float f, float f2);
-
-    public ena() {
-        this.b = true;
-        this.c = true;
-        a();
+    @Override
+    public final void a(long j, long j2, qq4 qq4Var, MediaFormat mediaFormat) {
+        if (j2 == -9223372036854775807L) {
+            return;
+        }
+        synchronized (this) {
+            long[] jArr = this.a;
+            int i = this.c;
+            jArr[i] = j2;
+            this.b[i] = j;
+            this.c = (i + 1) % 8;
+            this.d = Math.min(this.d + 1, 8);
+        }
     }
 }

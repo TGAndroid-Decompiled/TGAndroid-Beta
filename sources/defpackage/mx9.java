@@ -1,13 +1,15 @@
 package defpackage;
-public final class mx9 {
-    public final long a;
-    public long b = 0;
-    public final boolean c;
-    public final f4d d;
 
-    public mx9(long j, boolean z, f4d f4dVar) {
-        this.a = j;
-        this.c = z;
-        this.d = f4dVar;
+import java.util.Comparator;
+public final class mx9 implements Comparator {
+    public final byte a;
+
+    public mx9(byte b) {
+        this.a = b;
+    }
+
+    @Override
+    public final int compare(java.lang.Object r10, java.lang.Object r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mx9.compare(java.lang.Object, java.lang.Object):int");
     }
 }

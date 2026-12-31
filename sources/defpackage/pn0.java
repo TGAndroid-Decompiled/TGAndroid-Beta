@@ -1,157 +1,119 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.graphics.RenderNode;
+import android.graphics.Paint;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.scilab.forge.jlatexmath.ParseException;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.voip.CallAudioDevice;
-import org.webrtc.CallSessionFileRotatingLogSink;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.audio.JavaAudioDeviceModule;
-public final class pn0 implements mn0, yz7, re, tbf, wva, xva, d11, wwa, JavaAudioDeviceModule.SamplesReadyCallback, NativeLifecycleLock.NativeDisposer, bk9, dua, pg9, rjf, ok {
+import java.util.ArrayList;
+import java.util.WeakHashMap;
+public final class pn0 implements View.OnAttachStateChangeListener {
     public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public static RenderNode h(Object obj) {
-        return (RenderNode) obj;
-    }
-
-    public static void k(String str) {
-        throw new ParseException(str);
-    }
-
-    @Override
-    public final void C(int i, int i2, boolean z) {
-        MediaController.x().A0(1, i, z, false);
+    public pn0(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 
     @Override
-    public final void a(View view, RectF rectF) {
-        view.invalidate();
-    }
-
-    @Override
-    public final String b(int i) {
-        switch (this.a) {
-            case 1:
-                return String.valueOf(i);
-            default:
-                return String.format("%02d", Integer.valueOf(i * 5));
-        }
-    }
-
-    @Override
-    public final void c(Object obj, float f) {
-        ny0 ny0Var = (ny0) obj;
-        ny0Var.c = f;
-        ny0Var.f.invalidate();
-        ny0Var.b0.setAlpha(f);
-        ny0Var.J();
-        ny0Var.H();
-    }
-
-    @Override
-    public final void mo24call() {
-        throw null;
-    }
-
-    @Override
-    public final void dispose(long j) {
-        CallSessionFileRotatingLogSink.lambda$dispose$0(j);
-    }
-
-    @Override
-    public final int e(ule uleVar, boolean z) {
-        switch (this.a) {
-            case 0:
-                return yle.q1(0.7f, yle.u0(yle.X5, uleVar));
-            default:
-                return Integer.MIN_VALUE;
-        }
-    }
-
-    @Override
-    public final Boolean f(v6f v6fVar, View view, Integer num, Float f, Float f2) {
+    public final void onViewAttachedToWindow(View view) {
         byte b = this.a;
-        return Boolean.FALSE;
-    }
-
-    @Override
-    public final float g(RecyclerView recyclerView) {
-        return fua.j(recyclerView);
-    }
-
-    @Override
-    public final float get(Object obj) {
-        return ((ny0) obj).c;
-    }
-
-    @Override
-    public final RecyclerView i(View view) {
-        return ((tk1) view).a;
-    }
-
-    @Override
-    public final void m(int i) {
-        if (i == 0) {
-            apa.B(3);
-        } else if (i == 1) {
-            apa.B(0);
-        } else if (i == 2) {
-            apa.B(1);
-        } else if (i == 3) {
-            apa.B(2);
-        }
-    }
-
-    @Override
-    public final void onWebRtcAudioRecordSamplesReady(JavaAudioDeviceModule.AudioSamples audioSamples) {
-        CallAudioDevice.lambda$createJavaModule$0(audioSamples);
-    }
-
-    @Override
-    public final void t(RecyclerView recyclerView) {
-        y69.a(recyclerView);
-    }
-
-    @Override
-    public final void u(ze zeVar, int i) {
-        switch (this.a) {
-            case 3:
-                zeVar.dismiss();
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                nn0 nn0Var = (nn0) obj;
+                if (nn0Var != null) {
+                    nn0Var.d.add((rn0) obj2);
+                    return;
+                }
                 return;
-            case 4:
-                zeVar.dismiss();
-                return;
-            case 8:
-                zeVar.dismiss();
-                return;
-            case 9:
-                zeVar.dismiss();
-                return;
-            case 16:
-                zeVar.dismiss();
+            case 1:
+                ore oreVar = (ore) obj2;
+                oreVar.k = pn.update(oreVar.l, (View) obj, oreVar.k, oreVar.b);
                 return;
             default:
-                zeVar.dismiss();
+                dyf dyfVar = (dyf) obj2;
+                cyf cyfVar = dyfVar.m;
+                if (cyfVar != null) {
+                    cyfVar.setPaused(!dyfVar.n);
+                }
+                dyfVar.a.isAttachedToWindow();
+                int i = dyfVar.v0;
+                if (-1 != i) {
+                    if (i >= 0) {
+                        ws7.f(i).n(dyfVar.x0, 70);
+                    }
+                    dyfVar.v0 = -1;
+                    return;
+                }
                 return;
         }
     }
 
-    public pn0(byte b) {
-        this.a = b;
-    }
-
-    public pn0(Object obj, byte b) {
-        this.a = b;
-    }
-
     @Override
-    public final void cancel() {
-    }
-
-    @Override
-    public final void o() {
+    public final void onViewDetachedFromWindow(View view) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                rn0 rn0Var = (rn0) obj2;
+                nn0 nn0Var = (nn0) obj;
+                if (nn0Var != null) {
+                    ArrayList arrayList = nn0Var.d;
+                    arrayList.remove(rn0Var);
+                    if (nn0Var.e.isEmpty() && arrayList.isEmpty()) {
+                        nn0Var.n.a();
+                    }
+                }
+                rn0Var.n = null;
+                Paint paint = rn0Var.h;
+                rn0Var.o = null;
+                paint.setShader(null);
+                return;
+            case 1:
+                pn.release((View) obj, ((ore) obj2).k);
+                return;
+            default:
+                dyf dyfVar = (dyf) obj2;
+                kg2 kg2Var = dyfVar.a;
+                dyfVar.o();
+                dyfVar.M = false;
+                dyfVar.N = 0L;
+                dyfVar.s();
+                ata ataVar = dyfVar.Z;
+                if (ataVar != null) {
+                    ataVar.d();
+                    dyfVar.Z = null;
+                }
+                dyfVar.a0 = 1.0f;
+                kg2Var.invalidate();
+                if (kg2Var.getParent() instanceof View) {
+                    ((View) kg2Var.getParent()).invalidate();
+                }
+                dyfVar.t();
+                k0g k0gVar = dyfVar.k;
+                WeakHashMap weakHashMap = k0gVar.e;
+                weakHashMap.remove((kg2) obj);
+                if (weakHashMap.isEmpty()) {
+                    k0gVar.a();
+                }
+                kg2Var.isAttachedToWindow();
+                int i = dyfVar.v0;
+                if (-1 != i) {
+                    if (i >= 0) {
+                        ws7.f(i).n(dyfVar.x0, 70);
+                    }
+                    dyfVar.v0 = -1;
+                }
+                cyf cyfVar = dyfVar.m;
+                if (cyfVar != null) {
+                    cyfVar.setPaused(true);
+                }
+                dyfVar.l.stop();
+                dyfVar.H = false;
+                return;
+        }
     }
 }

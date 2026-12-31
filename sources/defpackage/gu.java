@@ -1,78 +1,31 @@
 package defpackage;
 
-import android.net.Uri;
-import android.text.TextUtils;
-import org.telegram.ui.k;
+import android.view.View;
+import android.view.WindowInsets;
 import org.telegram.ui.l;
-public final class gu implements ubf {
+public final class gu implements View.OnApplyWindowInsetsListener {
     public final byte a;
-    public final l b;
 
-    public gu(l lVar, byte b) {
-        this.a = b;
-        this.b = lVar;
+    public gu(f4a f4aVar) {
+        this.a = (byte) 3;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        l lVar = this.b;
-        switch (b) {
+    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+        switch (this.a) {
             case 0:
-                a6 a6Var = lVar.u0;
-                float f = -((Integer) obj).intValue();
-                lVar.t0 = f;
-                a6Var.setTranslationY(((1.0f - lVar.d1) * nm.M(51.0f)) + f);
-                return;
+                return l.J(windowInsets);
             case 1:
-                String str = (String) obj;
-                if (!TextUtils.isEmpty(str)) {
-                    lVar.l0.f0.setText(str);
-                    wc wcVar = lVar.l0.f0;
-                    wcVar.setSelection(wcVar.getText().length());
-                    nm.J3(lVar.l0.f0);
-                    return;
-                }
-                return;
+                return xy0.c(view, windowInsets);
             case 2:
-                String str2 = (String) obj;
-                if (lVar.P != null && str2 != null) {
-                    lVar.l0.k(false);
-                    if (f21.g(Uri.parse(str2), false, null)) {
-                        ay ayVar = lVar.O;
-                        if (ayVar != null) {
-                            ayVar.a(true);
-                        }
-                        f21.m(lVar.P, str2, false, false, null);
-                        return;
-                    } else if (!f21.n(lVar.P, str2, false)) {
-                        k kVar = lVar.y0[0];
-                        if (kVar != null && kVar.getWebView() != null) {
-                            lVar.y0[0].getWebView().loadUrl(str2);
-                            return;
-                        } else {
-                            f21.p(str2);
-                            return;
-                        }
-                    } else {
-                        return;
-                    }
-                }
-                return;
+                view.setPadding(0, 0, 0, windowInsets.getSystemWindowInsetBottom());
+                return windowInsets;
             default:
-                g21 g21Var = (g21) obj;
-                if (lVar.P != null && g21Var != null) {
-                    lVar.l0.k(false);
-                    k kVar2 = lVar.y0[0];
-                    if (kVar2 != null && kVar2.getWebView() != null) {
-                        lVar.y0[0].getWebView().d(g21Var.c, g21Var.d);
-                        return;
-                    } else {
-                        f21.p(g21Var.c);
-                        return;
-                    }
-                }
-                return;
+                return m5a.e(view, windowInsets);
         }
+    }
+
+    public gu(byte b) {
+        this.a = b;
     }
 }

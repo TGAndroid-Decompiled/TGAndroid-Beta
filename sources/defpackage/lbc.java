@@ -2,48 +2,28 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public class lbc extends dbc {
-    public long amount;
-    public String currency;
-    int flags;
-    public g8c spend_purpose_peer;
-    public long stars;
+public final class lbc extends gac {
+    public int distance;
+    public bnc from_id;
+    public bnc to_id;
 
     @Override
     public final String getName() {
-        return "inputStorePaymentStarsTopup";
+        return "messageActionGeoProximityReached";
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.stars = inputSerializedData.readInt64(z);
-        this.currency = inputSerializedData.readString(z);
-        this.amount = inputSerializedData.readInt64(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.spend_purpose_peer = g8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.from_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.to_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.distance = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-106780981);
-        int i = this.flags;
-        if (this.spend_purpose_peer != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.stars);
-        outputSerializedData.writeString(this.currency);
-        outputSerializedData.writeInt64(this.amount);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.spend_purpose_peer.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(-1730095465);
+        this.from_id.serializeToStream(outputSerializedData);
+        this.to_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.distance);
     }
 }

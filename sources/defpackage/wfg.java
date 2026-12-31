@@ -1,3 +1,8 @@
 package defpackage;
-public final class wfg extends i5g implements jgg {
+public abstract class wfg extends sgg {
+    public abstract sa4[] f(ofg ofgVar);
+
+    public abstract boolean g(ofg ofgVar);
+
+    public abstract int h(ofg ofgVar);
 }

@@ -14,8 +14,8 @@ public class VoIPPermissionActivity extends Activity {
         super.onCreate(bundle);
         VoIPService sharedInstance = VoIPService.getSharedInstance();
         if (sharedInstance != null) {
-            olc olcVar = sharedInstance.privateCall;
-            if (olcVar != null && olcVar.video) {
+            znc zncVar = sharedInstance.privateCall;
+            if (zncVar != null && zncVar.video) {
                 isVideo = true;
             } else {
                 isVideo = false;
@@ -40,7 +40,7 @@ public class VoIPPermissionActivity extends Activity {
                 }
                 requestPermissions(strArr, i);
             } catch (Exception e) {
-                ug4.g(e, true);
+                qe4.g(e, true);
             }
         }
     }
@@ -77,7 +77,7 @@ public class VoIPPermissionActivity extends Activity {
             } else {
                 VoIPPreNotificationService.decline(this, 1);
             }
-            ulf.h(this, new zff(this, (byte) 13), i);
+            pei.h(this, new tof(this, (byte) 10), i);
         } else {
             finish();
         }

@@ -1,23 +1,41 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class sif extends ViewOutlineProvider {
-    public final int a;
-    public final float b;
+import android.os.Parcel;
+import android.os.Parcelable;
+public enum sif implements Parcelable {
+    USER_VERIFICATION_REQUIRED("required"),
+    USER_VERIFICATION_PREFERRED("preferred"),
+    USER_VERIFICATION_DISCOURAGED("discouraged");
+    
+    public static final Parcelable.Creator<sif> CREATOR = new bng((byte) 21);
+    public final String a;
 
-    public sif(int i, float f) {
-        this.a = i;
-        this.b = f;
+    sif(String str) {
+        this.a = str;
+    }
+
+    public static sif a(String str) {
+        sif[] values;
+        for (sif sifVar : values()) {
+            if (str.equals(sifVar.a)) {
+                return sifVar;
+            }
+        }
+        throw new Exception(zo6.o("User verification requirement ", str, " not supported"));
     }
 
     @Override
-    public final void getOutline(View view, Outline outline) {
-        int width = view.getWidth();
-        int i = this.a;
-        float f = this.b;
-        int i2 = this.a;
-        outline.setRoundRect(i2, i2, width - i, view.getHeight() - i, f);
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public final String toString() {
+        return this.a;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

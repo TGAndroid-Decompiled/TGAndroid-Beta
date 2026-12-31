@@ -1,3 +1,10 @@
 package defpackage;
-public final class zc9 extends re1 {
+
+import java.io.Serializable;
+public final class zc9 implements Serializable {
+    public boolean a;
+
+    public final String toString() {
+        return String.valueOf(this.a);
+    }
 }

@@ -1,31 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-public final class oy8 implements d79 {
-    public final byte a = 1;
-    public final d79 b;
-    public final zd3 c;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+public final class oy8 implements View.OnClickListener {
+    public final byte a;
+    public final boolean b;
+    public final int c;
+    public final FrameLayout d;
 
-    public oy8(zd3 zd3Var, d79 d79Var) {
-        this.c = zd3Var;
-        this.b = d79Var;
+    public oy8(FrameLayout frameLayout, boolean z, int i, byte b) {
+        this.a = b;
+        this.d = frameLayout;
+        this.b = z;
+        this.c = i;
     }
 
     @Override
-    public final Object mo6get() {
+    public final void onClick(View view) {
         byte b = this.a;
-        zd3 zd3Var = this.c;
-        d79 d79Var = this.b;
+        boolean z = this.b;
+        FrameLayout frameLayout = this.d;
         switch (b) {
             case 0:
-                return new ny8((Context) zd3Var.b, (acf) d79Var.mo6get());
+                sja sjaVar = (sja) frameLayout;
+                if (sjaVar.e.h() && sjaVar.h.getCurrentPosition() != 0) {
+                    sjaVar.a();
+                    return;
+                }
+                int i = this.c;
+                if (z) {
+                    d25 d25Var = new d25(sjaVar.getContext(), i, sjaVar.c, null, null);
+                    d25Var.W0(gl0.a(i).c(sjaVar.c));
+                    d25Var.show();
+                    return;
+                }
+                i15.c1(false, gl0.a(i).b());
+                return;
             default:
-                return new zj9((dt) d79Var.mo6get(), (jz2) zd3Var.b);
+                tla tlaVar = (tla) frameLayout;
+                e eVar = tlaVar.k1;
+                if (z) {
+                    tlaVar.b1(this.c, tlaVar.c1, eVar);
+                    return;
+                }
+                eVar.getMessagesController().d4.edit().putBoolean("story_keep", true).apply();
+                neb.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
+                return;
         }
-    }
-
-    public oy8(d79 d79Var, zd3 zd3Var) {
-        this.b = d79Var;
-        this.c = zd3Var;
     }
 }

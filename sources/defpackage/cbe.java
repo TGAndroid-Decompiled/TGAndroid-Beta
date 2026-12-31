@@ -1,32 +1,36 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class cbe extends TLMethod {
-    public y6c call;
-    private int flags;
-    public sbc user_id;
-    public boolean video;
+    public int limit;
+    public long offset_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (-83926371 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.sets = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (xnd) TLObject.TLdeserialize("messages.myStickers", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "phone.inviteConferenceCallParticipant";
+        return "messages.getMyStickers";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1124981115);
-        int flag = TLObject.setFlag(this.flags, 1, this.video);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.call.serializeToStream(outputSerializedData);
-        this.user_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-793386500);
+        outputSerializedData.writeInt64(this.offset_id);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

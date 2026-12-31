@@ -1,21 +1,16 @@
 package defpackage;
+public final class yt3 {
+    public final String a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final long e;
 
-import org.telegram.tgnet.TLRPC;
-public final class yt3 implements Runnable {
-    public final byte a;
-    public final bu3 b;
-    public final TLRPC.Document c;
-    public final dc7 d;
-
-    public yt3(bu3 bu3Var, TLRPC.Document document, dc7 dc7Var, byte b) {
-        this.a = b;
-        this.b = bu3Var;
-        this.c = document;
-        this.d = dc7Var;
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yt3.run():void");
+    public yt3(String str, int i, int i2, int i3, long j) {
+        this.a = str;
+        this.c = i;
+        this.b = i2;
+        this.d = i3;
+        this.e = j;
     }
 }

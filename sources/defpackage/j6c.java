@@ -2,50 +2,63 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class j6c extends h6c {
-    public final byte a;
-
-    public j6c(byte b) {
-        this.a = b;
-    }
+import org.telegram.tgnet.TLObject;
+public final class j6c extends TLObject {
+    public boolean ambiguous;
+    public String carrier;
+    public int flags;
+    public String ios_token;
+    public int subscription_id;
 
     @Override
     public final String getName() {
-        switch (this.a) {
-            case 0:
-                return "inputEncryptedFileLocation";
-            default:
-                return "inputSecureFileLocation";
-        }
+        return "inputSimInfo";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        switch (this.a) {
-            case 0:
-                this.id = inputSerializedData.readInt64(z);
-                this.access_hash = inputSerializedData.readInt64(z);
-                return;
-            default:
-                this.id = inputSerializedData.readInt64(z);
-                this.access_hash = inputSerializedData.readInt64(z);
-                return;
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.ambiguous = TLObject.hasFlag(readInt32, 2);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.subscription_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.carrier = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.ios_token = inputSerializedData.readString(z);
         }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        switch (this.a) {
-            case 0:
-                outputSerializedData.writeInt32(-182231723);
-                outputSerializedData.writeInt64(this.id);
-                outputSerializedData.writeInt64(this.access_hash);
-                return;
-            default:
-                outputSerializedData.writeInt32(-876089816);
-                outputSerializedData.writeInt64(this.id);
-                outputSerializedData.writeInt64(this.access_hash);
-                return;
+        boolean z;
+        outputSerializedData.writeInt32(-1435250689);
+        int flag = TLObject.setFlag(this.flags, 2, this.ambiguous);
+        this.flags = flag;
+        boolean z2 = false;
+        if (this.carrier != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag2 = TLObject.setFlag(flag, 4, z);
+        this.flags = flag2;
+        if (this.ios_token != null) {
+            z2 = true;
+        }
+        int flag3 = TLObject.setFlag(flag2, 8, z2);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.subscription_id);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.carrier);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeString(this.ios_token);
         }
     }
 }

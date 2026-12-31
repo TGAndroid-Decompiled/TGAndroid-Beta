@@ -1,59 +1,66 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public abstract class k9c extends TLObject {
-    public int flags;
-    public g8c monoforum_peer_id;
-    public g8c peer;
-    public ArrayList<TLRPC.MessageEntity> quote_entities = new ArrayList<>();
-    public int quote_offset;
-    public ArrayList<TL_iv.RichText> quote_rich;
-    public String quote_text;
-    public int reply_to_msg_id;
-    public g8c reply_to_peer_id;
-    public int story_id;
+public final class k9c extends TLObject {
+    public static final int a = 0;
+    public String base_lang_code;
+    public boolean beta;
+    private int flags;
+    public String lang_code;
+    public String name;
+    public String native_name;
+    public boolean official;
+    public String plural_code;
+    public boolean rtl;
+    public int strings_count;
+    public int translated_count;
+    public String translations_url;
 
-    public static k9c TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject k9cVar;
-        switch (i) {
-            case -2036351472:
-                k9cVar = new k9c();
-                break;
-            case -1334822736:
-                k9cVar = new k9c();
-                break;
-            case 121554949:
-                k9cVar = new k9c();
-                break;
-            case 363917955:
-                k9cVar = new TLRPC.TL_inputReplyToStory_layer173();
-                break;
-            case 583071445:
-                k9cVar = new k9c();
-                break;
-            case 1003796418:
-                k9cVar = new k9c();
-                break;
-            case 1092204894:
-                k9cVar = new k9c();
-                break;
-            case 1484862010:
-                k9cVar = new k9c();
-                break;
-            case 1775660101:
-                k9cVar = new k9c();
-                break;
-            case 1975627120:
-                k9cVar = new k9c();
-                break;
-            default:
-                k9cVar = null;
-                break;
+    @Override
+    public final String getName() {
+        return "langPackLanguage";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.official = TLObject.hasFlag(readInt32, 1);
+        this.rtl = TLObject.hasFlag(this.flags, 4);
+        this.beta = TLObject.hasFlag(this.flags, 8);
+        this.name = inputSerializedData.readString(z);
+        this.native_name = inputSerializedData.readString(z);
+        this.lang_code = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.base_lang_code = inputSerializedData.readString(z);
         }
-        return (k9c) TLObject.TLdeserialize("InputReplyTo", k9cVar, inputSerializedData, i, z);
+        this.plural_code = inputSerializedData.readString(z);
+        this.strings_count = inputSerializedData.readInt32(z);
+        this.translated_count = inputSerializedData.readInt32(z);
+        this.translations_url = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-288727837);
+        int flag = TLObject.setFlag(this.flags, 1, this.official);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 4, this.rtl);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 8, this.beta);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        outputSerializedData.writeString(this.name);
+        outputSerializedData.writeString(this.native_name);
+        outputSerializedData.writeString(this.lang_code);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.base_lang_code);
+        }
+        outputSerializedData.writeString(this.plural_code);
+        outputSerializedData.writeInt32(this.strings_count);
+        outputSerializedData.writeInt32(this.translated_count);
+        outputSerializedData.writeString(this.translations_url);
     }
 }

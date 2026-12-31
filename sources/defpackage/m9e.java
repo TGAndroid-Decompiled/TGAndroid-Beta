@@ -1,35 +1,33 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class m9e extends TLMethod {
-    public String slug;
+    public rzb app;
+    public long hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
         TLObject tLObject;
-        if (1097619176 != i) {
+        if (-347034123 != i) {
             tLObject = null;
         } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.chats = new ArrayList<>();
-            tLObject2.users = new ArrayList<>();
-            tLObject = tLObject2;
+            tLObject = new TLObject();
         }
-        return (djd) TLObject.TLdeserialize("payments.uniqueStarGift", tLObject, inputSerializedData, i, z);
+        return (ild) TLObject.TLdeserialize("messages.botApp", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "payments.getUniqueStarGift";
+        return "messages.getBotApp";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1583919758);
-        outputSerializedData.writeString(this.slug);
+        outputSerializedData.writeInt32(889046467);
+        this.app.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

@@ -1,89 +1,192 @@
 package defpackage;
 
-import android.net.Uri;
-import j$.util.Objects;
-public class t07 {
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public final Uri a;
-    public final String b;
-    public final String c;
-    public final int d;
-    public final int e;
-    public final String f;
-    public final String g;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.SystemClock;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.List;
+public final class t07 extends Binder implements wn5 {
+    public static final int b = 0;
+    public final WeakReference a;
 
-    static {
-        String str = lbf.a;
-        h = "0";
-        i = "1";
-        j = "2";
-        k = "3";
-        l = "4";
-        m = "5";
-        n = "6";
+    public t07(u07 u07Var) {
+        attachInterface(this, "android.support.v4.media.session.IMediaSession");
+        this.a = new WeakReference(u07Var);
     }
 
-    public t07(s07 s07Var) {
-        this.a = s07Var.a;
-        this.b = s07Var.b;
-        this.c = s07Var.c;
-        this.d = s07Var.d;
-        this.e = s07Var.e;
-        this.f = s07Var.f;
-        this.g = s07Var.g;
+    public final void a(sn5 sn5Var) {
+        u07 u07Var = (u07) this.a.get();
+        if (u07Var != null && sn5Var != null) {
+            u07Var.f.register(sn5Var, new h27("android.media.session.MediaController", Binder.getCallingPid(), Binder.getCallingUid()));
+            synchronized (u07Var.d) {
+            }
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
+    @Override
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        long j;
+        Bundle bundle;
+        sn5 sn5Var = null;
+        r5 = null;
+        Bundle bundle2 = null;
+        bl8 bl8Var = null;
+        sn5 sn5Var2 = null;
+        if (i != 3) {
+            if (i != 4) {
+                if (i != 28) {
+                    int i3 = -1;
+                    if (i != 37) {
+                        if (i != 45) {
+                            if (i != 47) {
+                                if (i != 50) {
+                                    if (i != 1598968902) {
+                                        return super.onTransact(i, parcel, parcel2, i2);
+                                    }
+                                    parcel2.getClass();
+                                    parcel2.writeString("android.support.v4.media.session.IMediaSession");
+                                    return true;
+                                }
+                                parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
+                                u07 u07Var = (u07) this.a.get();
+                                if (u07Var != null && (bundle = u07Var.e) != null) {
+                                    bundle2 = new Bundle(bundle);
+                                }
+                                parcel2.getClass();
+                                parcel2.writeNoException();
+                                if (bundle2 != null) {
+                                    parcel2.writeInt(1);
+                                    bundle2.writeToParcel(parcel2, 1);
+                                    return true;
+                                }
+                                parcel2.writeInt(0);
+                                return true;
+                            }
+                            parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
+                            u07 u07Var2 = (u07) this.a.get();
+                            if (u07Var2 != null) {
+                                i3 = u07Var2.k;
+                            }
+                            parcel2.getClass();
+                            parcel2.writeNoException();
+                            parcel2.writeInt(i3);
+                            return true;
+                        }
+                        parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
+                        u07 u07Var3 = (u07) this.a.get();
+                        parcel2.getClass();
+                        parcel2.writeNoException();
+                        parcel2.writeInt(0);
+                        return true;
+                    }
+                    parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
+                    u07 u07Var4 = (u07) this.a.get();
+                    if (u07Var4 != null) {
+                        i3 = u07Var4.j;
+                    }
+                    parcel2.getClass();
+                    parcel2.writeNoException();
+                    parcel2.writeInt(i3);
+                    return true;
+                }
+                parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
+                u07 u07Var5 = (u07) this.a.get();
+                if (u07Var5 != null) {
+                    bl8Var = u07Var5.g;
+                    hx6 hx6Var = u07Var5.i;
+                    if (bl8Var != null) {
+                        float f = bl8Var.d;
+                        long j2 = bl8Var.n;
+                        int i4 = bl8Var.a;
+                        long j3 = bl8Var.b;
+                        long j4 = -1;
+                        if (j3 != -1 && ((i4 == 3 || i4 == 4 || i4 == 5) && j2 > 0)) {
+                            long elapsedRealtime = SystemClock.elapsedRealtime();
+                            long j5 = (f * ((float) (elapsedRealtime - j2))) + j3;
+                            if (hx6Var != null) {
+                                Bundle bundle3 = hx6Var.a;
+                                if (bundle3.containsKey("android.media.metadata.DURATION")) {
+                                    j4 = bundle3.getLong("android.media.metadata.DURATION", 0L);
+                                }
+                            }
+                            if (j4 >= 0 && j5 > j4) {
+                                j = j4;
+                            } else if (j5 < 0) {
+                                j = 0;
+                            } else {
+                                j = j5;
+                            }
+                            ArrayList arrayList = new ArrayList();
+                            long j6 = bl8Var.c;
+                            long j7 = bl8Var.e;
+                            int i5 = bl8Var.f;
+                            CharSequence charSequence = bl8Var.h;
+                            List list = bl8Var.r;
+                            if (list != null) {
+                                arrayList.addAll(list);
+                            }
+                            bl8Var = new bl8(bl8Var.a, j, j6, bl8Var.d, j7, i5, charSequence, elapsedRealtime, arrayList, bl8Var.s, bl8Var.w);
+                        }
+                    }
+                }
+                parcel2.getClass();
+                parcel2.writeNoException();
+                if (bl8Var != null) {
+                    parcel2.writeInt(1);
+                    bl8Var.writeToParcel(parcel2, 1);
+                    return true;
+                }
+                parcel2.writeInt(0);
+                return true;
+            }
+            parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
+            IBinder readStrongBinder = parcel.readStrongBinder();
+            if (readStrongBinder != null) {
+                IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("android.support.v4.media.session.IMediaControllerCallback");
+                if (queryLocalInterface != null && (queryLocalInterface instanceof sn5)) {
+                    sn5Var2 = (sn5) queryLocalInterface;
+                } else {
+                    ?? obj = new Object();
+                    obj.a = readStrongBinder;
+                    sn5Var2 = obj;
+                }
+            }
+            u07 u07Var6 = (u07) this.a.get();
+            if (u07Var6 != null && sn5Var2 != null) {
+                u07Var6.f.unregister(sn5Var2);
+                Binder.getCallingPid();
+                Binder.getCallingUid();
+                synchronized (u07Var6.d) {
+                }
+            }
+            parcel2.getClass();
+            parcel2.writeNoException();
             return true;
         }
-        if (!(obj instanceof t07)) {
-            return false;
+        parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
+        IBinder readStrongBinder2 = parcel.readStrongBinder();
+        if (readStrongBinder2 != null) {
+            IInterface queryLocalInterface2 = readStrongBinder2.queryLocalInterface("android.support.v4.media.session.IMediaControllerCallback");
+            if (queryLocalInterface2 != null && (queryLocalInterface2 instanceof sn5)) {
+                sn5Var = (sn5) queryLocalInterface2;
+            } else {
+                ?? obj2 = new Object();
+                obj2.a = readStrongBinder2;
+                sn5Var = obj2;
+            }
         }
-        t07 t07Var = (t07) obj;
-        if (this.a.equals(t07Var.a) && Objects.equals(this.b, t07Var.b) && Objects.equals(this.c, t07Var.c) && this.d == t07Var.d && this.e == t07Var.e && Objects.equals(this.f, t07Var.f) && Objects.equals(this.g, t07Var.g)) {
-            return true;
-        }
-        return false;
+        a(sn5Var);
+        parcel2.getClass();
+        parcel2.writeNoException();
+        return true;
     }
 
-    public final int hashCode() {
-        int hashCode;
-        int hashCode2;
-        int hashCode3;
-        int hashCode4 = this.a.hashCode() * 31;
-        int i2 = 0;
-        String str = this.b;
-        if (str == null) {
-            hashCode = 0;
-        } else {
-            hashCode = str.hashCode();
-        }
-        int i3 = (hashCode4 + hashCode) * 31;
-        String str2 = this.c;
-        if (str2 == null) {
-            hashCode2 = 0;
-        } else {
-            hashCode2 = str2.hashCode();
-        }
-        int i4 = (((((i3 + hashCode2) * 31) + this.d) * 31) + this.e) * 31;
-        String str3 = this.f;
-        if (str3 == null) {
-            hashCode3 = 0;
-        } else {
-            hashCode3 = str3.hashCode();
-        }
-        int i5 = (i4 + hashCode3) * 31;
-        String str4 = this.g;
-        if (str4 != null) {
-            i2 = str4.hashCode();
-        }
-        return i5 + i2;
+    @Override
+    public final IBinder asBinder() {
+        return this;
     }
 }

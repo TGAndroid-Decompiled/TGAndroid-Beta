@@ -1,11 +1,12 @@
 package defpackage;
 public final class ve3 {
-    public int a;
-    public boolean b;
-    public int c;
-    public int d;
+    public final u25 a;
+    public final uye b;
+    public final ulf c;
 
-    public final synchronized void a() {
-        this.d++;
+    public ve3(u25 u25Var, uye uyeVar, ulf ulfVar) {
+        this.a = u25Var;
+        this.b = uyeVar;
+        this.c = ulfVar;
     }
 }

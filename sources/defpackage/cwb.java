@@ -2,22 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class cwb extends mub {
-    public y6c call;
+public final class cwb extends awb {
+    public String token;
 
     @Override
     public final String getName() {
-        return "channelAdminLogEventActionStartGroupCall";
+        return "emailVerificationGoogle";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.call = y6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.token = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(589338437);
-        this.call.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-611279166);
+        outputSerializedData.writeString(this.token);
     }
 }

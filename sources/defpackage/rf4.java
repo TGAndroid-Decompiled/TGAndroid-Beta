@@ -1,49 +1,46 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class rf4 implements Runnable {
-    public final byte a;
-    public final ag4 b;
-    public final bg4 c;
+import java.io.File;
+public final class rf4 extends n26 implements fu4 {
+    public final byte b;
+    public final Object c;
 
-    public rf4(ag4 ag4Var, bg4 bg4Var, byte b) {
-        this.a = b;
-        this.b = ag4Var;
-        this.c = bg4Var;
+    public rf4(Object obj, byte b) {
+        super(0);
+        this.b = b;
+        this.c = obj;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
+    public final Object invoke() {
+        switch (this.b) {
             case 0:
-                ag4 ag4Var = this.b;
-                bg4 bg4Var = this.c;
-                ArrayList arrayList = ag4Var.n;
-                if (arrayList == null) {
-                    arrayList = new ArrayList();
-                    ag4Var.n = arrayList;
+                Object obj = sf4.e;
+                File file = (File) this.c;
+                synchronized (obj) {
+                    sf4.d.remove(file.getAbsolutePath());
                 }
-                if (bg4Var != null && !arrayList.contains(bg4Var)) {
-                    ag4Var.n.add(bg4Var);
+                return fgf.a;
+            case 1:
+                ((yh5) this.c).dispose();
+                return fgf.a;
+            case 2:
+                File file2 = (File) ((gp8) this.c).invoke();
+                String name = file2.getName();
+                name.getClass();
+                String str = "";
+                int lastIndexOf = name.lastIndexOf(46, name.length() - 1);
+                if (lastIndexOf != -1) {
+                    str = name.substring(lastIndexOf + 1, name.length());
                 }
-                if (!ag4Var.n.isEmpty()) {
-                    Utilities.d.a(ag4Var.c1);
+                if (str.equals("preferences_pb")) {
+                    File absoluteFile = file2.getAbsoluteFile();
+                    absoluteFile.getClass();
+                    return absoluteFile;
                 }
-                if (bg4Var != null && ag4Var.X != 1 && ag4Var.X != 0) {
-                    bg4Var.a();
-                    return;
-                }
-                return;
+                throw new IllegalStateException(("File extension for file: " + file2 + " does not match required extension for Preferences file: preferences_pb").toString());
             default:
-                ag4 ag4Var2 = this.b;
-                bg4 bg4Var2 = this.c;
-                if (ag4Var2.n != null) {
-                    ug4.d("FileLoadOperation " + ag4Var2.r + " removing stream listener " + bg4Var2);
-                    ag4Var2.n.remove(bg4Var2);
-                    return;
-                }
-                return;
+                return pqg.c((sqf) this.c);
         }
     }
 }

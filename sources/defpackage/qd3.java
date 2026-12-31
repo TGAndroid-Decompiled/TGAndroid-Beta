@@ -1,178 +1,49 @@
 package defpackage;
 
-import java.util.concurrent.RejectedExecutionException;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.locks.LockSupport;
-import sun.misc.Unsafe;
-public final class qd3 extends l84 implements Runnable {
-    private static volatile Thread _thread;
-    private static volatile int debugStatus;
-    public static final qd3 w;
-    public static final long x;
+import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.ArrayList;
+public class qd3 implements ff9 {
+    public final Context a;
+    public final f63 b;
+    public boolean c = false;
 
-    static {
-        Long l;
-        ?? l84Var = new l84();
-        w = l84Var;
-        l84Var.j(false);
-        try {
-            l = Long.getLong("kotlinx.coroutines.DefaultExecutor.keepAlive", 1000L);
-        } catch (SecurityException unused) {
-            l = 1000L;
-        }
-        x = TimeUnit.MILLISECONDS.toNanos(l.longValue());
+    public qd3(Context context) {
+        this.a = context;
+        this.b = new f63(context);
     }
 
     @Override
-    public final us3 a(long j, uqe uqeVar, jz2 jz2Var) {
-        long j2 = 0;
-        if (j > 0) {
-            if (j >= 9223372036854L) {
-                j2 = Long.MAX_VALUE;
-            } else {
-                j2 = 1000000 * j;
-            }
-        }
-        if (j2 < 4611686018427387903L) {
-            long nanoTime = System.nanoTime();
-            i84 i84Var = new i84(j2 + nanoTime, uqeVar);
-            t(nanoTime, i84Var);
-            return i84Var;
-        }
-        return lw7.a;
+    public final void a(oi0 oi0Var) {
+        byte b = oi0Var.b;
     }
 
     @Override
-    public final void n(Runnable runnable) {
-        if (debugStatus != 4) {
-            super.n(runnable);
-            return;
+    public final oi0[] b(Handler handler, y74 y74Var, y74 y74Var2, y74 y74Var3, y74 y74Var4) {
+        ArrayList arrayList = new ArrayList();
+        e(this.a, this.c ? 1 : 0, handler, y74Var, arrayList);
+        Context context = this.a;
+        c(this.a, this.c ? 1 : 0, d(context), handler, y74Var2, arrayList);
+        arrayList.add(new vse(y74Var3, handler.getLooper()));
+        Looper looper = handler.getLooper();
+        for (int i = 0; i < 4; i++) {
+            arrayList.add(new nj7(y74Var4, looper));
         }
-        throw new RejectedExecutionException("DefaultExecutor was shut down. This error indicates that Dispatchers.shutdown() was invoked prior to completion of exiting coroutines, leaving coroutines in incomplete state. Please refer to Dispatchers.shutdown documentation for more details");
+        arrayList.add(new eb1());
+        arrayList.add(new cr5(new ml0(context)));
+        return (oi0[]) arrayList.toArray(new oi0[0]);
     }
 
-    @Override
-    public final Thread q() {
-        Thread thread;
-        Thread thread2 = _thread;
-        if (thread2 == null) {
-            synchronized (this) {
-                thread = _thread;
-                if (thread == null) {
-                    thread = new Thread(this, "kotlinx.coroutines.DefaultExecutor");
-                    _thread = thread;
-                    thread.setContextClassLoader(w.getClass().getClassLoader());
-                    thread.setDaemon(true);
-                    thread.start();
-                }
-            }
-            return thread;
-        }
-        return thread2;
+    public void c(android.content.Context r14, int r15, defpackage.v50 r16, android.os.Handler r17, defpackage.y74 r18, java.util.ArrayList r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qd3.c(android.content.Context, int, v50, android.os.Handler, y74, java.util.ArrayList):void");
     }
 
-    @Override
-    public final void run() {
-        boolean z;
-        boolean z2;
-        boolean r;
-        cpe.a.set(this);
-        try {
-            synchronized (this) {
-                int i = debugStatus;
-                if (i != 2 && i != 3) {
-                    z = false;
-                } else {
-                    z = true;
-                }
-                if (z) {
-                    _thread = null;
-                    u();
-                    if (r()) {
-                    }
-                } else {
-                    debugStatus = 1;
-                    notifyAll();
-                    long j = Long.MAX_VALUE;
-                    while (true) {
-                        Thread.interrupted();
-                        long l = l();
-                        if (l == Long.MAX_VALUE) {
-                            long nanoTime = System.nanoTime();
-                            if (j == Long.MAX_VALUE) {
-                                j = x + nanoTime;
-                            }
-                            long j2 = j - nanoTime;
-                            if (j2 <= 0) {
-                                _thread = null;
-                                u();
-                                if (r()) {
-                                    return;
-                                }
-                            } else if (l > j2) {
-                                l = j2;
-                            }
-                        } else {
-                            j = Long.MAX_VALUE;
-                        }
-                        if (l > 0) {
-                            int i2 = debugStatus;
-                            if (i2 != 2 && i2 != 3) {
-                                z2 = false;
-                            } else {
-                                z2 = true;
-                            }
-                            if (z2) {
-                                if (r) {
-                                    return;
-                                }
-                            } else {
-                                LockSupport.parkNanos(this, l);
-                            }
-                        }
-                    }
-                }
-            }
-        } finally {
-            _thread = null;
-            u();
-            if (!r()) {
-                q();
-            }
-        }
+    public db3 d(Context context) {
+        return new y40(context, (byte) 2).b();
     }
 
-    @Override
-    public final void s(long j, j84 j84Var) {
-        throw new RejectedExecutionException("DefaultExecutor was shut down. This error indicates that Dispatchers.shutdown() was invoked prior to completion of exiting coroutines, leaving coroutines in incomplete state. Please refer to Dispatchers.shutdown documentation for more details");
-    }
-
-    @Override
-    public final void shutdown() {
-        debugStatus = 4;
-        super.shutdown();
-    }
-
-    @Override
-    public final String toString() {
-        return "DefaultExecutor";
-    }
-
-    public final synchronized void u() {
-        boolean z;
-        int i = debugStatus;
-        if (i != 2 && i != 3) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (!z) {
-            return;
-        }
-        debugStatus = 3;
-        Unsafe unsafe = ny.a;
-        unsafe.putObjectVolatile(this, l84.r, (Object) null);
-        unsafe.putObjectVolatile(this, l84.h, (Object) null);
-        notifyAll();
+    public void e(android.content.Context r18, int r19, android.os.Handler r20, defpackage.y74 r21, java.util.ArrayList r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qd3.e(android.content.Context, int, android.os.Handler, y74, java.util.ArrayList):void");
     }
 }

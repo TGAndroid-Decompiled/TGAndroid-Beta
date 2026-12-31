@@ -1,85 +1,102 @@
 package defpackage;
 
-import android.view.View;
-import android.view.animation.Interpolator;
-public final class fo0 implements lc4 {
-    public final int a;
-    public final lc4 b;
-    public Interpolator c;
-    public long d;
-    public float e;
-    public boolean f;
-    public mc4 h;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
+import android.util.Pair;
+public final class fo0 extends ReplacementSpan {
+    public final Drawable a;
+    public final Drawable b;
+    public boolean c;
+    public boolean d;
+    public final wo e;
+    public final TextPaint f;
+    public final int h;
 
-    public fo0(int i, lc4 lc4Var, Interpolator interpolator, long j, boolean z) {
-        float f;
-        this.a = i;
-        this.b = lc4Var;
-        this.c = interpolator;
-        this.d = j;
-        this.f = z;
-        if (z) {
-            f = 1.0f;
+    public fo0(hc2 hc2Var, TextPaint textPaint, int i) {
+        this.f = textPaint;
+        wo woVar = new wo(false, false, true);
+        this.e = woVar;
+        woVar.n(0.3f, 250L, t43.h);
+        woVar.setCallback(hc2Var);
+        woVar.w(pm.M(11.5f));
+        woVar.x(pm.o());
+        woVar.t("", true, true);
+        woVar.b = 17;
+        Drawable mutate = hc2Var.getContext().getDrawable(2131231943).mutate();
+        this.a = mutate;
+        Drawable mutate2 = hc2Var.getContext().getDrawable(2131231944).mutate();
+        this.b = mutate2;
+        mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
+        mutate2.setBounds(0, 0, mutate2.getIntrinsicWidth(), mutate2.getIntrinsicHeight());
+        this.h = i;
+        woVar.t(i > 1 ? String.valueOf(i) : "", false, true);
+    }
+
+    public static Pair a(hc2 hc2Var, TextPaint textPaint, int i) {
+        SpannableString spannableString = new SpannableString("d");
+        fo0 fo0Var = new fo0(hc2Var, textPaint, i);
+        spannableString.setSpan(fo0Var, 0, 1, 33);
+        return new Pair(spannableString, fo0Var);
+    }
+
+    public final int b() {
+        int i;
+        if (this.d) {
+            i = 8;
         } else {
-            f = 0.0f;
+            i = 0;
         }
-        this.e = f;
+        return (int) (this.e.e() + pm.M(i + 16));
     }
 
     @Override
-    public final void G(int i, float f, float f2, mc4 mc4Var) {
-        if (this.e != f) {
-            this.e = f;
-            this.b.G(this.a, f, -1.0f, null);
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int i6;
+        TextPaint textPaint = this.f;
+        int color = textPaint.getColor();
+        wo woVar = this.e;
+        TextPaint textPaint2 = woVar.a;
+        TextPaint textPaint3 = woVar.a;
+        int color2 = textPaint2.getColor();
+        Drawable drawable = this.b;
+        Drawable drawable2 = this.a;
+        if (color != color2) {
+            woVar.u(textPaint.getColor());
+            int color3 = textPaint3.getColor();
+            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+            drawable2.setColorFilter(new PorterDuffColorFilter(color3, mode));
+            drawable.setColorFilter(new PorterDuffColorFilter(textPaint3.getColor(), mode));
         }
+        canvas.save();
+        if (this.d && !this.c) {
+            i6 = pm.M(8.0f);
+        } else {
+            i6 = 0;
+        }
+        canvas.translate(f + i6, -pm.M(0.2f));
+        if (this.h == 1) {
+            canvas.translate(pm.M(1.5f), 0.0f);
+            drawable2.draw(canvas);
+        } else {
+            drawable.draw(canvas);
+        }
+        canvas.translate(pm.M(16.0f), 0.0f);
+        Rect rect = pm.Q;
+        rect.set(0, 0, (int) woVar.c(), (int) woVar.e);
+        woVar.setBounds(rect);
+        woVar.draw(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final void V(float f, int i) {
-        this.b.V(f, this.a);
-    }
-
-    public final void a(boolean z, boolean z2) {
-        float f;
-        if (this.f != z || !z2) {
-            this.f = z;
-            if (z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            mc4 mc4Var = this.h;
-            if (z2) {
-                if (mc4Var == null) {
-                    mc4 mc4Var2 = new mc4(0, this, this.c, this.d, this.e);
-                    this.h = mc4Var2;
-                    mc4Var = mc4Var2;
-                }
-                mc4Var.a(f);
-                return;
-            }
-            if (mc4Var != null) {
-                mc4Var.c(f);
-            }
-            float f2 = this.e;
-            if (f2 != f) {
-                int i = (f2 > f ? 1 : (f2 == f ? 0 : -1));
-                int i2 = this.a;
-                lc4 lc4Var = this.b;
-                if (i != 0) {
-                    this.e = f;
-                    lc4Var.G(i2, f, -1.0f, null);
-                }
-                lc4Var.V(f, i2);
-            }
-        }
-    }
-
-    public fo0(int i, lc4 lc4Var, i63 i63Var, long j) {
-        this(i, lc4Var, i63Var, j, false);
-    }
-
-    public fo0(long j, View view, Interpolator interpolator) {
-        this(0, new eo0(view), interpolator, j, false);
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return b();
     }
 }

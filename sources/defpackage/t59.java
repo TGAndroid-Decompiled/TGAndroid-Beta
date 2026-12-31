@@ -1,73 +1,28 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.io.DataInputStream;
-import java.io.DataOutputStream;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-public final class t59 {
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
+import android.view.View;
+import java.io.Serializable;
+public final class t59 implements wjf, xjf {
+    public final y59 a;
 
-    public t59(int i, int i2, long j, long j2) {
-        this.a = i;
-        this.b = i2;
-        this.c = j;
-        this.d = j2;
-    }
-
-    public static t59 a(File file) {
-        DataInputStream dataInputStream = new DataInputStream(new FileInputStream(file));
-        try {
-            t59 t59Var = new t59(dataInputStream.readInt(), dataInputStream.readInt(), dataInputStream.readLong(), dataInputStream.readLong());
-            dataInputStream.close();
-            return t59Var;
-        } catch (Throwable th) {
-            try {
-                dataInputStream.close();
-            } catch (Throwable th2) {
-                th.addSuppressed(th2);
-            }
-            throw th;
-        }
-    }
-
-    public final void b(File file) {
-        file.delete();
-        DataOutputStream dataOutputStream = new DataOutputStream(new FileOutputStream(file));
-        try {
-            dataOutputStream.writeInt(this.a);
-            dataOutputStream.writeInt(this.b);
-            dataOutputStream.writeLong(this.c);
-            dataOutputStream.writeLong(this.d);
-            dataOutputStream.close();
-        } catch (Throwable th) {
-            try {
-                dataOutputStream.close();
-            } catch (Throwable th2) {
-                th.addSuppressed(th2);
-            }
-            throw th;
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && (obj instanceof t59)) {
-            t59 t59Var = (t59) obj;
-            if (this.b == t59Var.b && this.c == t59Var.c && this.a == t59Var.a && this.d == t59Var.d) {
-                return true;
+    @Override
+    public final Boolean f(aff affVar, View view, Integer num, Float f, Float f2) {
+        boolean z = false;
+        if (affVar.a == 16) {
+            Object obj = affVar.H;
+            if (!(obj instanceof b69) || !((b69) obj).g) {
+                this.a.p0(affVar, view);
+                z = true;
             }
         }
-        return false;
+        return Boolean.valueOf(z);
     }
 
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.b), Long.valueOf(this.c), Integer.valueOf(this.a), Long.valueOf(this.d));
+    @Override
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.n0((aff) obj, (View) obj2);
     }
 }

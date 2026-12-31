@@ -1,19 +1,14 @@
 package defpackage;
-public final class y3 implements Runnable {
-    public final mn9 a;
-    public final we6 b;
 
-    public y3(mn9 mn9Var, we6 we6Var) {
-        this.a = mn9Var;
-        this.b = we6Var;
-    }
+import java.util.concurrent.Executor;
+public final class y3 {
+    public static final y3 d = new y3(null, null);
+    public final Runnable a;
+    public final Executor b;
+    public y3 c;
 
-    @Override
-    public final void run() {
-        if (this.a.a == this) {
-            if (b4.f.b(this.a, this, b4.h(this.b))) {
-                b4.e(this.a);
-            }
-        }
+    public y3(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
     }
 }

@@ -1,30 +1,19 @@
 package defpackage;
 public final class z3f implements Runnable {
     public final byte a;
-    public final a4f b;
+    public final mba b;
     public final String c;
+    public final int d;
 
-    public z3f(a4f a4fVar, String str, byte b) {
+    public z3f(mba mbaVar, String str, int i, byte b) {
         this.a = b;
-        this.b = a4fVar;
+        this.b = mbaVar;
         this.c = str;
+        this.d = i;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        a4f a4fVar = this.b;
-        switch (b) {
-            case 0:
-                a4fVar.l0(str);
-                return;
-            default:
-                if (str.equals(a4fVar.f) && !a4fVar.isFinishing()) {
-                    a4fVar.finishFragment();
-                    return;
-                }
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.z3f.run():void");
     }
 }

@@ -1,52 +1,59 @@
 package defpackage;
-
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.ClickableSpan;
-import android.text.style.URLSpan;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-public final class f2f extends ClickableSpan {
-    public static final int c = 0;
-    public final CharacterStyle a;
-    public final h2f b;
-
-    public f2f(h2f h2fVar, CharacterStyle characterStyle) {
-        this.b = h2fVar;
-        this.a = characterStyle;
+public enum f2f extends s3f {
+    public f2f() {
+        super("AfterAttributeName", 35);
     }
 
     @Override
-    public final void onClick(View view) {
-        String url;
-        CharacterStyle characterStyle = this.a;
-        boolean z = characterStyle instanceof y6f;
-        h2f h2fVar = this.b;
-        if (z) {
-            h2fVar.C0((y6f) characterStyle);
-        } else if (h2fVar.L1 != null && ((characterStyle instanceof ht4) || ((url = ((URLSpan) characterStyle).getURL()) != null && (url.startsWith("tel:") || url.startsWith("card:") || url.startsWith("tonaddress:"))))) {
-            v1f v1fVar = h2fVar.V1;
-            if (v1fVar == null) {
-                e eVar = h2fVar.L1;
-                v1fVar = new v1f(h2fVar, eVar, eVar.getResourceProvider(), new tlb(h2fVar, (byte) 15));
-                h2fVar.V1 = v1fVar;
+    public final void c(c1f c1fVar, fl1 fl1Var) {
+        char d = fl1Var.d();
+        e2f e2fVar = s3f.b0;
+        if (d != 0) {
+            if (d != ' ') {
+                if (d != '\"' && d != '\'') {
+                    if (d != '/') {
+                        n1f n1fVar = s3f.a;
+                        if (d != 65535) {
+                            if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                                switch (d) {
+                                    case '<':
+                                        break;
+                                    case '=':
+                                        c1fVar.c = s3f.d0;
+                                        return;
+                                    case '>':
+                                        c1fVar.k();
+                                        c1fVar.c = n1fVar;
+                                        return;
+                                    default:
+                                        c1fVar.i.A();
+                                        fl1Var.q();
+                                        c1fVar.c = e2fVar;
+                                        return;
+                                }
+                            } else {
+                                return;
+                            }
+                        } else {
+                            c1fVar.l(this);
+                            c1fVar.c = n1fVar;
+                            return;
+                        }
+                    } else {
+                        c1fVar.c = s3f.i0;
+                        return;
+                    }
+                }
+                c1fVar.m(this);
+                c1fVar.i.A();
+                c1fVar.i.u(d);
+                c1fVar.c = e2fVar;
+                return;
             }
-            v1fVar.i(h2fVar.y1, h2fVar.X1, h2fVar.Y1, characterStyle);
-        } else {
-            h2fVar.K0((URLSpan) characterStyle, view);
-        }
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        CharacterStyle characterStyle = this.a;
-        if (characterStyle instanceof y6f) {
             return;
         }
-        int min = Math.min(textPaint.getAlpha(), (textPaint.getColor() >> 24) & 255);
-        characterStyle.updateDrawState(textPaint);
-        textPaint.setUnderlineText(false);
-        textPaint.setColor(yle.u0(yle.Rc, this.b.K0));
-        textPaint.setAlpha(min);
+        c1fVar.m(this);
+        c1fVar.i.u((char) 65533);
+        c1fVar.c = e2fVar;
     }
 }

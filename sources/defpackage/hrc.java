@@ -1,27 +1,33 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public abstract class hrc extends TLObject {
-    public static hrc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        switch (i) {
-            case -1783830449:
-                tLObject = new TLObject();
-                break;
-            case -336796051:
-                tLObject = new TLObject();
-                break;
-            case 1069099867:
-                tLObject = new TLObject();
-                break;
-            case 1689466081:
-                tLObject = new orc();
-                break;
-            default:
-                tLObject = null;
-                break;
-        }
-        return (hrc) TLObject.TLdeserialize("ShareTheme", tLObject, inputSerializedData, i, z);
+public final class hrc extends TLObject {
+    public int h;
+    public int w;
+    public int x;
+    public int y;
+
+    @Override
+    public final String getName() {
+        return "rect";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.x = inputSerializedData.readInt32(z);
+        this.y = inputSerializedData.readInt32(z);
+        this.w = inputSerializedData.readInt32(z);
+        this.h = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(767576119);
+        outputSerializedData.writeInt32(this.x);
+        outputSerializedData.writeInt32(this.y);
+        outputSerializedData.writeInt32(this.w);
+        outputSerializedData.writeInt32(this.h);
     }
 }

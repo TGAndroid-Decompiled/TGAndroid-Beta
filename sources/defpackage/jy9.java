@@ -1,193 +1,639 @@
 package defpackage;
 
-import android.opengl.GLES20;
-import android.opengl.Matrix;
-import android.util.Size;
-import java.nio.Buffer;
-import java.nio.ByteBuffer;
-import java.nio.FloatBuffer;
-public final class jy9 {
-    public static final float[] s = {-1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, 1.0f};
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final int j;
-    public final int k;
-    public final FloatBuffer l = h50.m(ByteBuffer.allocateDirect(32));
-    public final FloatBuffer m;
-    public final float[] n;
-    public final float[] o;
-    public final FloatBuffer[] p;
-    public final int[] q;
-    public int r;
+import java.util.Arrays;
+import java.util.List;
+public abstract class jy9 {
+    public static final Class a;
+    public static final sgf b;
+    public static final sgf c;
 
-    public jy9() {
-        FloatBuffer m = h50.m(ByteBuffer.allocateDirect(32));
-        this.m = m;
-        float[] fArr = new float[16];
-        this.n = fArr;
-        this.o = new float[8];
-        this.p = new FloatBuffer[4];
-        this.q = new int[4];
-        int d = d("#extension GL_OES_EGL_image_external : require\n#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 vTextureCoord;\nvarying vec2 vLocal;\nuniform samplerExternalOES sTexture;\nuniform float uEdge;\nuniform float uAlpha;\nuniform float uMorph;\nuniform float uRim;\nuniform sampler2D uRadii;\nfloat shapeSample(sampler2D t, float k) {\n    vec2 rg = texture2D(t, vec2((k + 0.5) / 512.0, 0.5)).rg;\n    return (rg.r * 65280.0 + rg.g * 255.0) / 65535.0;\n}\nfloat shapeRadius(sampler2D t, vec2 p) {\n    float u = fract(atan(p.y, p.x) / 6.28318531 + 1.0);\n    float x = u * 512.0 - 0.5;\n    float i = floor(x);\n    float f = x - i;\n    float r0 = shapeSample(t, i - 1.0), r1 = shapeSample(t, i), r2 = shapeSample(t, i + 1.0), r3 = shapeSample(t, i + 2.0);\n    return 0.5 * (2.0 * r1 + (r2 - r0) * f + (2.0 * r0 - 5.0 * r1 + 4.0 * r2 - r3) * f * f + (3.0 * r1 - r0 - 3.0 * r2 + r3) * f * f * f);\n}\nvoid main() {\n    vec3 c = texture2D(sTexture, vTextureCoord).rgb;\n    float a = 1.0;\n    if (uEdge > 0.0) {\n        float r = uMorph > 0.0 ? mix(1.0, shapeRadius(uRadii, vec2(vLocal.x, -vLocal.y)), uMorph) : 1.0;\n        float d = length(vLocal) / r;\n        a = 1.0 - smoothstep(1.0 - uEdge, 1.0, d);\n        float rim = smoothstep(1.0 - uEdge * 3.5, 1.0 - uEdge, d) * (1.0 - smoothstep(1.0 - uEdge, 1.0, d));\n        c = mix(c, vec3(1.0), rim * 0.17 * uRim);\n    }\n    a *= uAlpha;\n    gl_FragColor = vec4(c * a, a);\n}\n");
-        this.a = d;
-        this.c = GLES20.glGetUniformLocation(d, "uTextureMatrix");
-        this.d = GLES20.glGetUniformLocation(d, "uEdge");
-        this.e = GLES20.glGetUniformLocation(d, "uAlpha");
-        this.f = GLES20.glGetUniformLocation(d, "sTexture");
-        this.g = GLES20.glGetUniformLocation(d, "uMorph");
-        this.i = GLES20.glGetUniformLocation(d, "uRim");
-        this.h = GLES20.glGetUniformLocation(d, "uRadii");
-        int d2 = d("precision mediump float;\nvarying vec2 vTextureCoord;\nvarying vec2 vLocal;\nuniform float uAlpha;\nvoid main() {\n    float d = length(vLocal);\n    float f = 1.0 - smoothstep(0.55, 1.0, d);\n    float a = f * f * uAlpha;\n    gl_FragColor = vec4(0.0, 0.0, 0.0, a);\n}\n");
-        this.b = d2;
-        this.j = GLES20.glGetUniformLocation(d2, "uAlpha");
-        this.k = GLES20.glGetUniformLocation(d2, "uTextureMatrix");
-        Matrix.setIdentityM(fArr, 0);
-        m.put(s).position(0);
+    static {
+        Class<?> cls;
+        Class<?> cls2;
+        q19 q19Var = q19.c;
+        sgf sgfVar = null;
+        try {
+            cls = Class.forName("androidx.datastore.preferences.protobuf.GeneratedMessage");
+        } catch (Throwable unused) {
+            cls = null;
+        }
+        a = cls;
+        try {
+            q19 q19Var2 = q19.c;
+            try {
+                cls2 = Class.forName("androidx.datastore.preferences.protobuf.UnknownFieldSetSchema");
+            } catch (Throwable unused2) {
+                cls2 = null;
+            }
+            if (cls2 != null) {
+                sgfVar = (sgf) cls2.getConstructor(null).newInstance(null);
+            }
+        } catch (Throwable unused3) {
+        }
+        b = sgfVar;
+        c = new Object();
     }
 
-    public static int d(String str) {
-        int n = hy9.n(35633, "uniform mat4 uTextureMatrix;\nattribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nattribute vec2 aLocal;\nvarying vec2 vTextureCoord;\nvarying vec2 vLocal;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = (uTextureMatrix * vec4(aTextureCoord.xy, 0.0, 1.0)).xy;\n    vLocal = aLocal;\n}\n");
-        int n2 = hy9.n(35632, str);
-        int glCreateProgram = GLES20.glCreateProgram();
-        GLES20.glAttachShader(glCreateProgram, n);
-        GLES20.glAttachShader(glCreateProgram, n2);
-        GLES20.glBindAttribLocation(glCreateProgram, 0, "aPosition");
-        GLES20.glBindAttribLocation(glCreateProgram, 1, "aTextureCoord");
-        GLES20.glBindAttribLocation(glCreateProgram, 2, "aLocal");
-        GLES20.glLinkProgram(glCreateProgram);
-        int[] iArr = new int[1];
-        GLES20.glGetProgramiv(glCreateProgram, 35714, iArr, 0);
-        if (iArr[0] != 0) {
-            return glCreateProgram;
+    public static int a(List list) {
+        int size = list.size();
+        if (size == 0) {
+            return 0;
         }
-        String glGetProgramInfoLog = GLES20.glGetProgramInfoLog(glCreateProgram);
-        GLES20.glDeleteProgram(glCreateProgram);
-        rfe.b(h50.i("Unable to link PiP program: ", glGetProgramInfoLog));
+        if (list instanceof wu5) {
+            wu5 wu5Var = (wu5) list;
+            if (size <= 0) {
+                return 0;
+            }
+            throw null;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < size; i2++) {
+            i += fl2.i(((Integer) list.get(i2)).intValue());
+        }
+        return i;
+    }
+
+    public static int b(int i, List list) {
+        int size = list.size();
+        if (size == 0) {
+            return 0;
+        }
+        return (fl2.g(i) + 4) * size;
+    }
+
+    public static int c(int i, List list) {
+        int size = list.size();
+        if (size == 0) {
+            return 0;
+        }
+        return (fl2.g(i) + 8) * size;
+    }
+
+    public static int d(List list) {
+        int size = list.size();
+        if (size == 0) {
+            return 0;
+        }
+        if (list instanceof wu5) {
+            wu5 wu5Var = (wu5) list;
+            if (size <= 0) {
+                return 0;
+            }
+            throw null;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < size; i2++) {
+            i += fl2.i(((Integer) list.get(i2)).intValue());
+        }
+        return i;
+    }
+
+    public static int e(List list) {
+        int size = list.size();
+        if (size == 0) {
+            return 0;
+        }
+        if (list instanceof xl6) {
+            xl6 xl6Var = (xl6) list;
+            if (size <= 0) {
+                return 0;
+            }
+            throw null;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < size; i2++) {
+            i += fl2.i(((Long) list.get(i2)).longValue());
+        }
+        return i;
+    }
+
+    public static int f(List list) {
+        int size = list.size();
+        if (size != 0) {
+            if (list instanceof wu5) {
+                os2.u(list);
+                if (size > 0) {
+                    throw null;
+                }
+            } else {
+                int i = 0;
+                for (int i2 = 0; i2 < size; i2++) {
+                    int intValue = ((Integer) list.get(i2)).intValue();
+                    i += fl2.h((intValue << 1) ^ (intValue >> 31));
+                }
+                return i;
+            }
+        }
         return 0;
     }
 
-    public final void a(FloatBuffer floatBuffer) {
-        GLES20.glEnableVertexAttribArray(0);
-        GLES20.glVertexAttribPointer(0, 2, 5126, false, 8, (Buffer) this.l);
-        floatBuffer.position(0);
-        GLES20.glEnableVertexAttribArray(1);
-        GLES20.glVertexAttribPointer(1, 2, 5126, false, 8, (Buffer) floatBuffer);
-        GLES20.glEnableVertexAttribArray(2);
-        GLES20.glVertexAttribPointer(2, 2, 5126, false, 8, (Buffer) this.m);
-    }
-
-    public final FloatBuffer b(Size size, int i, boolean z, int i2) {
-        int height = ((((size.getHeight() + (size.getWidth() * 31)) * 31) + i) * 31) + (i2 << 1) + (z ? 1 : 0);
-        int i3 = 0;
-        while (true) {
-            FloatBuffer[] floatBufferArr = this.p;
-            int length = floatBufferArr.length;
-            int[] iArr = this.q;
-            if (i3 < length) {
-                FloatBuffer floatBuffer = floatBufferArr[i3];
-                if (floatBuffer != null && iArr[i3] == height) {
-                    return floatBuffer;
+    public static int g(List list) {
+        int size = list.size();
+        if (size != 0) {
+            if (list instanceof xl6) {
+                os2.u(list);
+                if (size > 0) {
+                    throw null;
                 }
-                i3++;
             } else {
-                int i4 = this.r;
-                this.r = (i4 + 1) % floatBufferArr.length;
-                FloatBuffer j = hy9.j(size, i, z, i2);
-                floatBufferArr[i4] = j;
-                iArr[i4] = height;
-                return j;
+                int i = 0;
+                for (int i2 = 0; i2 < size; i2++) {
+                    long longValue = ((Long) list.get(i2)).longValue();
+                    i += fl2.i((longValue << 1) ^ (longValue >> 63));
+                }
+                return i;
             }
         }
+        return 0;
     }
 
-    public final void c(int i, float[] fArr, Size size, int i2, int i3, float f, float f2, float f3, float f4, boolean z, int i4, int i5, int i6, float f5) {
-        float f6;
-        float f7;
-        float max;
-        float f8;
-        float f9;
-        if (f4 <= 0.001f || f3 <= 0.001f) {
-            return;
+    public static int h(List list) {
+        int size = list.size();
+        if (size == 0) {
+            return 0;
         }
-        GLES20.glBindFramebuffer(36160, 0);
-        GLES20.glViewport(0, 0, i4, i5);
-        GLES20.glEnable(3042);
-        GLES20.glBlendFunc(1, 771);
-        boolean z2 = f3 >= 1.0f;
-        float f10 = (f * 2.0f) - 1.0f;
-        float f11 = 1.0f - (f2 * 2.0f);
-        float f12 = 2.0f * f3;
-        if (!z || z2) {
-            f6 = 1.0f;
-        } else {
-            GLES20.glUseProgram(this.b);
-            e(f10, f11 - (0.06f * f12), f12 * 1.1f);
-            a(b(size, i2, false, i3));
-            GLES20.glUniformMatrix4fv(this.k, 1, false, this.n, 0);
-            f6 = 1.0f;
-            GLES20.glUniform1f(this.j, (1.0f - Math.max(0.0f, Math.min(1.0f, f5))) * 0.24f * f4);
-            GLES20.glDrawArrays(5, 0, 4);
+        if (list instanceof wu5) {
+            wu5 wu5Var = (wu5) list;
+            if (size <= 0) {
+                return 0;
+            }
+            throw null;
         }
-        GLES20.glUseProgram(this.a);
-        if (z2) {
-            e(0.0f, 0.0f, f6);
-        } else {
-            e(f10, f11, f12);
+        int i = 0;
+        for (int i2 = 0; i2 < size; i2++) {
+            i += fl2.h(((Integer) list.get(i2)).intValue());
         }
-        a(b(size, i2, hy9.B(fArr), i3));
-        GLES20.glUniformMatrix4fv(this.c, 1, false, fArr, 0);
-        if (z2) {
-            f7 = 1.0f;
-            max = 0.0f;
-        } else {
-            f7 = 1.0f;
-            max = Math.max(0.004f, 1.5f / Math.max(1.0f, i4 * f3));
-        }
-        GLES20.glUniform1f(this.d, max);
-        GLES20.glUniform1f(this.e, f4);
-        if (i6 != 0) {
-            f8 = 0.0f;
-            f9 = Math.max(0.0f, Math.min(f7, f5));
-        } else {
-            f8 = 0.0f;
-            f9 = 0.0f;
-        }
-        GLES20.glUniform1f(this.g, f9);
-        GLES20.glUniform1f(this.i, f7 - Math.max(f8, Math.min(f7, f5)));
-        GLES20.glActiveTexture(33985);
-        GLES20.glBindTexture(3553, i6);
-        GLES20.glUniform1i(this.h, 1);
-        GLES20.glActiveTexture(33984);
-        GLES20.glBindTexture(36197, i);
-        GLES20.glUniform1i(this.f, 0);
-        GLES20.glDrawArrays(5, 0, 4);
-        GLES20.glDisable(3042);
-        GLES20.glDisableVertexAttribArray(2);
+        return i;
     }
 
-    public final void e(float f, float f2, float f3) {
-        float f4 = f - f3;
-        float[] fArr = this.o;
-        fArr[0] = f4;
-        float f5 = f2 - f3;
-        fArr[1] = f5;
-        float f6 = f + f3;
-        fArr[2] = f6;
-        fArr[3] = f5;
-        fArr[4] = f4;
-        float f7 = f2 + f3;
-        fArr[5] = f7;
-        fArr[6] = f6;
-        fArr[7] = f7;
-        FloatBuffer floatBuffer = this.l;
-        floatBuffer.position(0);
-        floatBuffer.put(fArr).position(0);
+    public static int i(List list) {
+        int size = list.size();
+        if (size == 0) {
+            return 0;
+        }
+        if (list instanceof xl6) {
+            xl6 xl6Var = (xl6) list;
+            if (size <= 0) {
+                return 0;
+            }
+            throw null;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < size; i2++) {
+            i += fl2.i(((Long) list.get(i2)).longValue());
+        }
+        return i;
+    }
+
+    public static void k(sgf sgfVar, Object obj, Object obj2) {
+        sgfVar.getClass();
+        mx4 mx4Var = (mx4) obj;
+        rgf rgfVar = mx4Var.unknownFields;
+        rgf rgfVar2 = ((mx4) obj2).unknownFields;
+        rgf rgfVar3 = rgf.f;
+        if (!rgfVar3.equals(rgfVar2)) {
+            if (rgfVar3.equals(rgfVar)) {
+                int i = rgfVar.a + rgfVar2.a;
+                int[] copyOf = Arrays.copyOf(rgfVar.b, i);
+                System.arraycopy(rgfVar2.b, 0, copyOf, rgfVar.a, rgfVar2.a);
+                Object[] copyOf2 = Arrays.copyOf(rgfVar.c, i);
+                System.arraycopy(rgfVar2.c, 0, copyOf2, rgfVar.a, rgfVar2.a);
+                rgfVar = new rgf(i, copyOf, copyOf2, true);
+            } else {
+                rgfVar.getClass();
+                if (!rgfVar2.equals(rgfVar3)) {
+                    if (rgfVar.e) {
+                        int i2 = rgfVar.a + rgfVar2.a;
+                        rgfVar.a(i2);
+                        System.arraycopy(rgfVar2.b, 0, rgfVar.b, rgfVar.a, rgfVar2.a);
+                        System.arraycopy(rgfVar2.c, 0, rgfVar.c, rgfVar.a, rgfVar2.a);
+                        rgfVar.a = i2;
+                    } else {
+                        scg.a();
+                        return;
+                    }
+                }
+            }
+        }
+        mx4Var.unknownFields = rgfVar;
+    }
+
+    public static boolean l(Object obj, Object obj2) {
+        if (obj != obj2) {
+            if (obj == null || !obj.equals(obj2)) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    public static void m(int i, List list, tm6 tm6Var, boolean z) {
+        if (list != null && !list.isEmpty()) {
+            fl2 fl2Var = (fl2) tm6Var.b;
+            if (!(list instanceof ao0)) {
+                int i2 = 0;
+                if (z) {
+                    fl2Var.A(i, 2);
+                    int i3 = 0;
+                    for (int i4 = 0; i4 < list.size(); i4++) {
+                        ((Boolean) list.get(i4)).getClass();
+                        i3++;
+                    }
+                    fl2Var.C(i3);
+                    while (i2 < list.size()) {
+                        fl2Var.l(((Boolean) list.get(i2)).booleanValue() ? (byte) 1 : (byte) 0);
+                        i2++;
+                    }
+                    return;
+                }
+                while (i2 < list.size()) {
+                    fl2Var.n(i, ((Boolean) list.get(i2)).booleanValue());
+                    i2++;
+                }
+                return;
+            }
+            v8f.e();
+        }
+    }
+
+    public static void n(int i, List list, tm6 tm6Var, boolean z) {
+        if (list != null && !list.isEmpty()) {
+            fl2 fl2Var = (fl2) tm6Var.b;
+            if (!(list instanceof or3)) {
+                int i2 = 0;
+                if (z) {
+                    fl2Var.A(i, 2);
+                    int i3 = 0;
+                    for (int i4 = 0; i4 < list.size(); i4++) {
+                        ((Double) list.get(i4)).getClass();
+                        i3 += 8;
+                    }
+                    fl2Var.C(i3);
+                    while (i2 < list.size()) {
+                        fl2Var.t(Double.doubleToRawLongBits(((Double) list.get(i2)).doubleValue()));
+                        i2++;
+                    }
+                    return;
+                }
+                while (i2 < list.size()) {
+                    fl2Var.s(i, Double.doubleToRawLongBits(((Double) list.get(i2)).doubleValue()));
+                    i2++;
+                }
+                return;
+            }
+            v8f.e();
+        }
+    }
+
+    public static void o(int i, List list, tm6 tm6Var, boolean z) {
+        if (list != null && !list.isEmpty()) {
+            fl2 fl2Var = (fl2) tm6Var.b;
+            if (!(list instanceof wu5)) {
+                int i2 = 0;
+                if (z) {
+                    fl2Var.A(i, 2);
+                    int i3 = 0;
+                    for (int i4 = 0; i4 < list.size(); i4++) {
+                        i3 += fl2.i(((Integer) list.get(i4)).intValue());
+                    }
+                    fl2Var.C(i3);
+                    while (i2 < list.size()) {
+                        fl2Var.v(((Integer) list.get(i2)).intValue());
+                        i2++;
+                    }
+                    return;
+                }
+                while (i2 < list.size()) {
+                    fl2Var.u(i, ((Integer) list.get(i2)).intValue());
+                    i2++;
+                }
+                return;
+            }
+            v8f.e();
+        }
+    }
+
+    public static void p(int i, List list, tm6 tm6Var, boolean z) {
+        if (list != null && !list.isEmpty()) {
+            fl2 fl2Var = (fl2) tm6Var.b;
+            if (!(list instanceof wu5)) {
+                int i2 = 0;
+                if (z) {
+                    fl2Var.A(i, 2);
+                    int i3 = 0;
+                    for (int i4 = 0; i4 < list.size(); i4++) {
+                        ((Integer) list.get(i4)).getClass();
+                        i3 += 4;
+                    }
+                    fl2Var.C(i3);
+                    while (i2 < list.size()) {
+                        fl2Var.r(((Integer) list.get(i2)).intValue());
+                        i2++;
+                    }
+                    return;
+                }
+                while (i2 < list.size()) {
+                    fl2Var.q(i, ((Integer) list.get(i2)).intValue());
+                    i2++;
+                }
+                return;
+            }
+            v8f.e();
+        }
+    }
+
+    public static void q(int i, List list, tm6 tm6Var, boolean z) {
+        if (list != null && !list.isEmpty()) {
+            fl2 fl2Var = (fl2) tm6Var.b;
+            if (!(list instanceof xl6)) {
+                int i2 = 0;
+                if (z) {
+                    fl2Var.A(i, 2);
+                    int i3 = 0;
+                    for (int i4 = 0; i4 < list.size(); i4++) {
+                        ((Long) list.get(i4)).getClass();
+                        i3 += 8;
+                    }
+                    fl2Var.C(i3);
+                    while (i2 < list.size()) {
+                        fl2Var.t(((Long) list.get(i2)).longValue());
+                        i2++;
+                    }
+                    return;
+                }
+                while (i2 < list.size()) {
+                    fl2Var.s(i, ((Long) list.get(i2)).longValue());
+                    i2++;
+                }
+                return;
+            }
+            v8f.e();
+        }
+    }
+
+    public static void r(int i, List list, tm6 tm6Var, boolean z) {
+        if (list != null && !list.isEmpty()) {
+            fl2 fl2Var = (fl2) tm6Var.b;
+            if (!(list instanceof an4)) {
+                int i2 = 0;
+                if (z) {
+                    fl2Var.A(i, 2);
+                    int i3 = 0;
+                    for (int i4 = 0; i4 < list.size(); i4++) {
+                        ((Float) list.get(i4)).getClass();
+                        i3 += 4;
+                    }
+                    fl2Var.C(i3);
+                    while (i2 < list.size()) {
+                        fl2Var.r(Float.floatToRawIntBits(((Float) list.get(i2)).floatValue()));
+                        i2++;
+                    }
+                    return;
+                }
+                while (i2 < list.size()) {
+                    fl2Var.q(i, Float.floatToRawIntBits(((Float) list.get(i2)).floatValue()));
+                    i2++;
+                }
+                return;
+            }
+            v8f.e();
+        }
+    }
+
+    public static void s(int i, List list, tm6 tm6Var, boolean z) {
+        if (list != null && !list.isEmpty()) {
+            fl2 fl2Var = (fl2) tm6Var.b;
+            if (!(list instanceof wu5)) {
+                int i2 = 0;
+                if (z) {
+                    fl2Var.A(i, 2);
+                    int i3 = 0;
+                    for (int i4 = 0; i4 < list.size(); i4++) {
+                        i3 += fl2.i(((Integer) list.get(i4)).intValue());
+                    }
+                    fl2Var.C(i3);
+                    while (i2 < list.size()) {
+                        fl2Var.v(((Integer) list.get(i2)).intValue());
+                        i2++;
+                    }
+                    return;
+                }
+                while (i2 < list.size()) {
+                    fl2Var.u(i, ((Integer) list.get(i2)).intValue());
+                    i2++;
+                }
+                return;
+            }
+            v8f.e();
+        }
+    }
+
+    public static void t(int i, List list, tm6 tm6Var, boolean z) {
+        if (list != null && !list.isEmpty()) {
+            fl2 fl2Var = (fl2) tm6Var.b;
+            if (!(list instanceof xl6)) {
+                int i2 = 0;
+                if (z) {
+                    fl2Var.A(i, 2);
+                    int i3 = 0;
+                    for (int i4 = 0; i4 < list.size(); i4++) {
+                        i3 += fl2.i(((Long) list.get(i4)).longValue());
+                    }
+                    fl2Var.C(i3);
+                    while (i2 < list.size()) {
+                        fl2Var.E(((Long) list.get(i2)).longValue());
+                        i2++;
+                    }
+                    return;
+                }
+                while (i2 < list.size()) {
+                    fl2Var.D(i, ((Long) list.get(i2)).longValue());
+                    i2++;
+                }
+                return;
+            }
+            v8f.e();
+        }
+    }
+
+    public static void u(int i, List list, tm6 tm6Var, boolean z) {
+        if (list != null && !list.isEmpty()) {
+            fl2 fl2Var = (fl2) tm6Var.b;
+            if (!(list instanceof wu5)) {
+                int i2 = 0;
+                if (z) {
+                    fl2Var.A(i, 2);
+                    int i3 = 0;
+                    for (int i4 = 0; i4 < list.size(); i4++) {
+                        ((Integer) list.get(i4)).getClass();
+                        i3 += 4;
+                    }
+                    fl2Var.C(i3);
+                    while (i2 < list.size()) {
+                        fl2Var.r(((Integer) list.get(i2)).intValue());
+                        i2++;
+                    }
+                    return;
+                }
+                while (i2 < list.size()) {
+                    fl2Var.q(i, ((Integer) list.get(i2)).intValue());
+                    i2++;
+                }
+                return;
+            }
+            v8f.e();
+        }
+    }
+
+    public static void v(int i, List list, tm6 tm6Var, boolean z) {
+        if (list != null && !list.isEmpty()) {
+            fl2 fl2Var = (fl2) tm6Var.b;
+            if (!(list instanceof xl6)) {
+                int i2 = 0;
+                if (z) {
+                    fl2Var.A(i, 2);
+                    int i3 = 0;
+                    for (int i4 = 0; i4 < list.size(); i4++) {
+                        ((Long) list.get(i4)).getClass();
+                        i3 += 8;
+                    }
+                    fl2Var.C(i3);
+                    while (i2 < list.size()) {
+                        fl2Var.t(((Long) list.get(i2)).longValue());
+                        i2++;
+                    }
+                    return;
+                }
+                while (i2 < list.size()) {
+                    fl2Var.s(i, ((Long) list.get(i2)).longValue());
+                    i2++;
+                }
+                return;
+            }
+            v8f.e();
+        }
+    }
+
+    public static void w(int i, List list, tm6 tm6Var, boolean z) {
+        if (list != null && !list.isEmpty()) {
+            fl2 fl2Var = (fl2) tm6Var.b;
+            if (!(list instanceof wu5)) {
+                int i2 = 0;
+                if (z) {
+                    fl2Var.A(i, 2);
+                    int i3 = 0;
+                    for (int i4 = 0; i4 < list.size(); i4++) {
+                        int intValue = ((Integer) list.get(i4)).intValue();
+                        i3 += fl2.h((intValue << 1) ^ (intValue >> 31));
+                    }
+                    fl2Var.C(i3);
+                    while (i2 < list.size()) {
+                        int intValue2 = ((Integer) list.get(i2)).intValue();
+                        fl2Var.C((intValue2 << 1) ^ (intValue2 >> 31));
+                        i2++;
+                    }
+                    return;
+                }
+                while (i2 < list.size()) {
+                    int intValue3 = ((Integer) list.get(i2)).intValue();
+                    fl2Var.B(i, (intValue3 << 1) ^ (intValue3 >> 31));
+                    i2++;
+                }
+                return;
+            }
+            v8f.e();
+        }
+    }
+
+    public static void x(int i, List list, tm6 tm6Var, boolean z) {
+        if (list != null && !list.isEmpty()) {
+            fl2 fl2Var = (fl2) tm6Var.b;
+            if (!(list instanceof xl6)) {
+                int i2 = 0;
+                if (z) {
+                    fl2Var.A(i, 2);
+                    int i3 = 0;
+                    for (int i4 = 0; i4 < list.size(); i4++) {
+                        long longValue = ((Long) list.get(i4)).longValue();
+                        i3 += fl2.i((longValue << 1) ^ (longValue >> 63));
+                    }
+                    fl2Var.C(i3);
+                    while (i2 < list.size()) {
+                        long longValue2 = ((Long) list.get(i2)).longValue();
+                        fl2Var.E((longValue2 << 1) ^ (longValue2 >> 63));
+                        i2++;
+                    }
+                    return;
+                }
+                while (i2 < list.size()) {
+                    long longValue3 = ((Long) list.get(i2)).longValue();
+                    fl2Var.D(i, (longValue3 << 1) ^ (longValue3 >> 63));
+                    i2++;
+                }
+                return;
+            }
+            v8f.e();
+        }
+    }
+
+    public static void y(int i, List list, tm6 tm6Var, boolean z) {
+        if (list != null && !list.isEmpty()) {
+            fl2 fl2Var = (fl2) tm6Var.b;
+            if (!(list instanceof wu5)) {
+                int i2 = 0;
+                if (z) {
+                    fl2Var.A(i, 2);
+                    int i3 = 0;
+                    for (int i4 = 0; i4 < list.size(); i4++) {
+                        i3 += fl2.h(((Integer) list.get(i4)).intValue());
+                    }
+                    fl2Var.C(i3);
+                    while (i2 < list.size()) {
+                        fl2Var.C(((Integer) list.get(i2)).intValue());
+                        i2++;
+                    }
+                    return;
+                }
+                while (i2 < list.size()) {
+                    fl2Var.B(i, ((Integer) list.get(i2)).intValue());
+                    i2++;
+                }
+                return;
+            }
+            v8f.e();
+        }
+    }
+
+    public static void z(int i, List list, tm6 tm6Var, boolean z) {
+        if (list != null && !list.isEmpty()) {
+            fl2 fl2Var = (fl2) tm6Var.b;
+            if (!(list instanceof xl6)) {
+                int i2 = 0;
+                if (z) {
+                    fl2Var.A(i, 2);
+                    int i3 = 0;
+                    for (int i4 = 0; i4 < list.size(); i4++) {
+                        i3 += fl2.i(((Long) list.get(i4)).longValue());
+                    }
+                    fl2Var.C(i3);
+                    while (i2 < list.size()) {
+                        fl2Var.E(((Long) list.get(i2)).longValue());
+                        i2++;
+                    }
+                    return;
+                }
+                while (i2 < list.size()) {
+                    fl2Var.D(i, ((Long) list.get(i2)).longValue());
+                    i2++;
+                }
+                return;
+            }
+            v8f.e();
+        }
+    }
+
+    public static Object j(Object obj, int i, fv5 fv5Var, Object obj2, sgf sgfVar) {
+        return obj2;
     }
 }

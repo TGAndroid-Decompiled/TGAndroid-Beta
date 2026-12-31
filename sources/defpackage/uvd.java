@@ -2,46 +2,27 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 public final class uvd extends TLMethod {
-    public boolean add_phone_privacy_exception;
-    public String first_name;
-    private int flags;
-    public sbc id;
-    public String last_name;
-    public TLRPC.TL_textWithEntities note;
-    public String phone;
+    public String phone_code;
+    public String phone_code_hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "contacts.addContact";
+        return "account.confirmPhone";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-642109868);
-        boolean z = true;
-        int flag = TLObject.setFlag(this.flags, 1, this.add_phone_privacy_exception);
-        this.flags = flag;
-        if (this.note == null) {
-            z = false;
-        }
-        int flag2 = TLObject.setFlag(flag, 2, z);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        this.id.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.first_name);
-        outputSerializedData.writeString(this.last_name);
-        outputSerializedData.writeString(this.phone);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.note.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(1596029123);
+        outputSerializedData.writeString(this.phone_code_hash);
+        outputSerializedData.writeString(this.phone_code);
     }
 }

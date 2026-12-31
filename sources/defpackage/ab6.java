@@ -1,19 +1,13 @@
 package defpackage;
 
-import android.content.Context;
-public final class ab6 extends uu8 {
-    public final kb6 a0;
-
-    public ab6(kb6 kb6Var, Context context, ule uleVar) {
-        super(uleVar, context, true);
-        this.a0 = kb6Var;
+import android.graphics.Rect;
+import android.widget.PopupWindow;
+public abstract class ab6 {
+    public static void a(PopupWindow popupWindow, Rect rect) {
+        popupWindow.setEpicenterBounds(rect);
     }
 
-    @Override
-    public final void invalidate() {
-        if (this.a0.Z1) {
-            return;
-        }
-        super.invalidate();
+    public static void b(PopupWindow popupWindow, boolean z) {
+        popupWindow.setIsClippedToScreen(z);
     }
 }

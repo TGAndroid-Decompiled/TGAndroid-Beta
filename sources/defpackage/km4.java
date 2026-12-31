@@ -1,121 +1,78 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.ShapeDrawable;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-public final class km4 extends FrameLayout implements rle {
-    public final ule a;
-    public final cg0 b;
-    public final TextView c;
-    public wo2 d;
-    public lm4 e;
+import java.util.List;
+public final class km4 implements w94 {
+    public y94 f;
+    public m8f g;
+    public ij7 i;
+    public mm4 j;
+    public int k;
+    public int l;
+    public jm4 m;
+    public int n;
+    public long o;
+    public final byte[] a = new byte[42];
+    public final h48 b = new h48(0, new byte[32768]);
+    public final boolean c = false;
+    public final boolean d = false;
+    public final d31 e = new Object();
+    public byte h = 0;
 
-    public km4(Context context, ule uleVar) {
-        super(context);
-        this.a = uleVar;
-        cg0 cg0Var = new cg0(context);
-        this.b = cg0Var;
-        addView(cg0Var, euh.c(30.0f, 30));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 14.0f);
-        addView(textView, euh.d(-2, -2.0f, 16, 36.0f, 0.0f, 14.0f, 0.0f));
-        updateColors();
-    }
-
-    public void setData(lm4 lm4Var) {
-        this.e = lm4Var;
-        cg0 cg0Var = this.b;
-        cg0Var.getImageReceiver().f();
-        byte b = lm4Var.d;
-        String str = lm4Var.c;
-        TextView textView = this.c;
-        ule uleVar = this.a;
-        float f = 16.0f;
-        if (b == 7) {
-            wo2 K = yle.K(nm.M(32.0f), 2131230999);
-            this.d = K;
-            int M = nm.M(16.0f);
-            int M2 = nm.M(16.0f);
-            K.e = M;
-            K.f = M2;
-            yle.A1(this.d, yle.u0(yle.xi, uleVar), false);
-            yle.A1(this.d, yle.u0(yle.Bi, uleVar), true);
-            cg0Var.setImageDrawable(this.d);
-            textView.setText(str);
-            return;
-        }
-        wo2 K2 = yle.K(nm.M(32.0f), lm4Var.a);
-        this.d = K2;
-        int i = yle.xi;
-        yle.A1(K2, yle.u0(i, uleVar), false);
-        wo2 wo2Var = this.d;
-        int i2 = yle.Bi;
-        yle.A1(wo2Var, yle.u0(i2, uleVar), true);
-        if (lm4Var.d == 4) {
-            TLObject tLObject = lm4Var.f;
-            if (tLObject instanceof k2d) {
-                k2d k2dVar = (k2d) tLObject;
-                if (t9f.h(t9f.w0).f().id == k2dVar.id) {
-                    wo2 K3 = yle.K(nm.M(32.0f), 2131231006);
-                    int M3 = nm.M(16.0f);
-                    int M4 = nm.M(16.0f);
-                    K3.e = M3;
-                    K3.f = M4;
-                    yle.A1(K3, yle.u0(i, uleVar), false);
-                    yle.A1(K3, yle.u0(i2, uleVar), true);
-                    cg0Var.setImageDrawable(K3);
-                } else {
-                    cg0Var.getImageReceiver().o0(nm.M(16.0f));
-                    cg0Var.getImageReceiver().S(k2dVar, this.d, null);
-                }
-            } else if (tLObject instanceof bxb) {
-                bxb bxbVar = (bxb) tLObject;
-                ImageReceiver imageReceiver = cg0Var.getImageReceiver();
-                if (qe2.Y(bxbVar)) {
-                    f = 10.0f;
-                }
-                imageReceiver.o0(nm.M(f));
-                cg0Var.getImageReceiver().S(bxbVar, this.d, null);
-            }
-        } else {
-            cg0Var.setImageDrawable(this.d);
-        }
-        textView.setText(str);
+    @Override
+    public final int b(defpackage.x94 r32, defpackage.d31 r33) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.km4.b(x94, d31):int");
     }
 
     @Override
-    public final void updateColors() {
-        lm4 lm4Var;
-        boolean z = getBackground() instanceof ShapeDrawable;
-        ule uleVar = this.a;
-        if (z) {
-            yle.B1(yle.u0(yle.Li, uleVar), getBackground());
-            invalidate();
-        } else {
-            setBackground(yle.Z(nm.M(28.0f), yle.u0(yle.Li, uleVar)));
+    public final boolean c(x94 x94Var) {
+        ec3 ec3Var = (ec3) x94Var;
+        fxh.a(ec3Var, false, false);
+        h48 h48Var = new h48(4);
+        ec3Var.f(h48Var.a, 0, 4, false);
+        if (h48Var.C() != 1716281667) {
+            return false;
         }
-        TextView textView = this.c;
-        if (textView != null) {
-            textView.setTextColor(yle.u0(yle.A6, uleVar));
-        }
-        wo2 wo2Var = this.d;
-        if (wo2Var != null && (lm4Var = this.e) != null) {
-            if (lm4Var.d == 7) {
-                yle.A1(wo2Var, yle.u0(yle.xi, uleVar), false);
-                yle.A1(this.d, yle.u0(yle.Bi, uleVar), true);
-                return;
-            }
-            yle.A1(wo2Var, yle.u0(yle.xi, uleVar), false);
-            yle.A1(this.d, yle.u0(yle.Bi, uleVar), true);
-        }
+        return true;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void d(long j, long j2) {
+        long j3 = 0;
+        if (j == 0) {
+            this.h = (byte) 0;
+        } else {
+            jm4 jm4Var = this.m;
+            if (jm4Var != null) {
+                jm4Var.d(j2);
+            }
+        }
+        if (j2 != 0) {
+            j3 = -1;
+        }
+        this.o = j3;
+        this.n = 0;
+        this.b.K(0);
+    }
+
+    @Override
+    public final List e() {
+        mp4 mp4Var = vr5.b;
+        return wd9.e;
+    }
+
+    @Override
+    public final void f(y94 y94Var) {
+        this.f = y94Var;
+        this.g = y94Var.D1(0, 1);
+        y94Var.O0();
+    }
+
+    @Override
+    public final w94 a() {
+        return this;
+    }
+
+    @Override
+    public final void release() {
     }
 }

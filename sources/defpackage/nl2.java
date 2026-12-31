@@ -1,4 +1,3 @@
 package defpackage;
-public interface nl2 {
-    void close();
+public final class nl2 extends o0f {
 }

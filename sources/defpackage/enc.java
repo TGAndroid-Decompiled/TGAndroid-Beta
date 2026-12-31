@@ -1,14 +1,21 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class enc extends cnc {
+public final class enc extends dnc {
     @Override
     public final String getName() {
-        return "privacyValueAllowBots";
+        return "inputPeerColorCollectible";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.collectible_id = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(558242653);
+        outputSerializedData.writeInt32(-1192589655);
+        outputSerializedData.writeInt64(this.collectible_id);
     }
 }

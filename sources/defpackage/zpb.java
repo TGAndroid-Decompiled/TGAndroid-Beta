@@ -1,41 +1,14 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class zpb implements ypb, Serializable {
-    public final transient Object a = new Object();
-    public final ypb b;
-    public volatile transient boolean c;
-    public transient Object d;
-
-    public zpb(ypb ypbVar) {
-        this.b = ypbVar;
+import org.telegram.tgnet.OutputSerializedData;
+public final class zpb extends xpb {
+    @Override
+    public final String getName() {
+        return "channelLocationEmpty";
     }
 
     @Override
-    public final Object get() {
-        if (!this.c) {
-            synchronized (this.a) {
-                if (!this.c) {
-                    Object obj = this.b.get();
-                    this.d = obj;
-                    this.c = true;
-                    return obj;
-                }
-            }
-        }
-        return this.d;
-    }
-
-    public final String toString() {
-        Object obj;
-        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
-        if (this.c) {
-            obj = "<supplier that returned " + this.d + ">";
-        } else {
-            obj = this.b;
-        }
-        sb.append(obj);
-        sb.append(")");
-        return sb.toString();
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1078612597);
     }
 }

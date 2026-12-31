@@ -1,11 +1,7 @@
 package defpackage;
-public final class blg {
-    public static final int a = 0;
 
-    static {
-        try {
-            Class.forName("com.google.protobuf.Extension");
-        } catch (ClassNotFoundException unused) {
-        }
-    }
+import java.io.Serializable;
+public final class blg extends zkg implements Serializable, gsg {
+    public transient sp2 c;
+    public transient int d;
 }

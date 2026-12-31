@@ -1,17 +1,11 @@
 package defpackage;
-public final class c04 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public c04(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-    }
+import java.util.ArrayList;
+public final class c04 extends j04 {
+    public final l04 h;
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c04.run():void");
+    public c04(l04 l04Var, int i, ArrayList arrayList) {
+        super(l04Var, i, arrayList);
+        this.h = l04Var;
     }
 }

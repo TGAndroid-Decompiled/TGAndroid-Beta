@@ -1,34 +1,70 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.LinkedHashSet;
-import java.util.Set;
-public final class vsa {
-    public final x93 a;
-    public final wsa b;
-    public final Context c;
-    public final String d;
-    public final grb e;
-    public final LinkedHashSet f;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.ArrayList;
+public final class vsa extends GestureDetector.SimpleOnGestureListener {
+    public final View a;
+    public final ArrayList b;
+    public final wsa c;
+    public final im0 d;
 
-    public vsa(Context context, String str, Set set, x93 x93Var, wsa wsaVar) {
-        LinkedHashSet linkedHashSet;
-        set.getClass();
-        du8 du8Var = new du8((byte) 1, context, str);
-        this.a = x93Var;
-        this.b = wsaVar;
-        this.c = context;
-        this.d = str;
-        this.e = new grb(du8Var);
-        if (set == ysa.a) {
-            linkedHashSet = null;
-        } else {
-            linkedHashSet = new LinkedHashSet(set);
-        }
-        this.f = linkedHashSet;
+    public vsa(im0 im0Var, View view, ArrayList arrayList, wsa wsaVar) {
+        this.d = im0Var;
+        this.a = view;
+        this.b = arrayList;
+        this.c = wsaVar;
     }
 
-    public final java.lang.Object a(java.lang.Object r5, defpackage.xy2 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vsa.a(java.lang.Object, xy2):java.lang.Object");
+    @Override
+    public final boolean onDown(MotionEvent motionEvent) {
+        View view = this.a;
+        int scrollY = view.getScrollY() + ((int) motionEvent.getY());
+        int x = ((int) motionEvent.getX()) - view.getPaddingLeft();
+        int paddingTop = scrollY - view.getPaddingTop();
+        im0 im0Var = this.d;
+        int i = x - im0Var.b;
+        int i2 = paddingTop - im0Var.c;
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            if (((ssa) obj).getBounds().contains(i, i2)) {
+                im0Var.a = true;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        im0 im0Var = this.d;
+        if (im0Var.a) {
+            View view = this.a;
+            view.playSoundEffect(0);
+            im0Var.a = false;
+            int scrollY = view.getScrollY() + ((int) motionEvent.getY());
+            int x = ((int) motionEvent.getX()) - view.getPaddingLeft();
+            int paddingTop = scrollY - view.getPaddingTop();
+            int i = x - im0Var.b;
+            int i2 = paddingTop - im0Var.c;
+            ArrayList arrayList = this.b;
+            int size = arrayList.size();
+            int i3 = 0;
+            while (i3 < size) {
+                Object obj = arrayList.get(i3);
+                i3++;
+                ssa ssaVar = (ssa) obj;
+                if (ssaVar.getBounds().contains(i, i2)) {
+                    this.c.k(ssaVar, i, i2);
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 }

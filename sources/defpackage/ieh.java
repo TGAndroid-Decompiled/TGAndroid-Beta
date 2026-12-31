@@ -1,36 +1,42 @@
 package defpackage;
+public final class ieh {
+    public final byte a;
 
-import java.util.Comparator;
-public final class ieh implements Comparator {
-    public static final ieh a;
-    public static final ieh[] b;
-
-    static {
-        ?? r0 = new Enum("INSTANCE", 0);
-        a = r0;
-        b = new ieh[]{r0};
-    }
-
-    public static ieh[] values() {
-        return (ieh[]) b.clone();
-    }
-
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        byte[] bArr = (byte[]) obj;
-        byte[] bArr2 = (byte[]) obj2;
-        int min = Math.min(bArr.length, bArr2.length);
-        for (int i = 0; i < min; i++) {
-            int i2 = (bArr[i] & 255) - (bArr2[i] & 255);
-            if (i2 != 0) {
-                return i2;
+    public static int a(long j, byte[] bArr, int i, int i2) {
+        int i3;
+        if (i2 != 0) {
+            if (i2 != 1) {
+                if (i2 == 2) {
+                    byte a = gdh.a(j, bArr);
+                    byte a2 = gdh.a(j + 1, bArr);
+                    ieh iehVar = xdh.a;
+                    if (i > -12 || a > -65 || a2 > -65) {
+                        return -1;
+                    }
+                    i ^= a << 8;
+                    i3 = a2 << 16;
+                } else {
+                    c85.i();
+                    return 0;
+                }
+            } else {
+                byte a3 = gdh.a(j, bArr);
+                ieh iehVar2 = xdh.a;
+                if (i > -12 || a3 > -65) {
+                    return -1;
+                }
+                i3 = a3 << 8;
             }
+            return i ^ i3;
         }
-        return bArr.length - bArr2.length;
+        ieh iehVar3 = xdh.a;
+        if (i > -12) {
+            return -1;
+        }
+        return i;
     }
 
-    @Override
-    public final String toString() {
-        return "UnsignedBytes.lexicographicalComparator() (pure Java version)";
+    public final boolean b(byte[] r22, int r23, int r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ieh.b(byte[], int, int):boolean");
     }
 }

@@ -1,60 +1,37 @@
 package defpackage;
+public final class fe1 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-import androidx.car.app.g;
-import androidx.car.app.media.OpenMicrophoneResponse;
-public abstract class fe1 {
-    public static final int AUDIO_CONTENT_BUFFER_SIZE = 512;
-    public static final String AUDIO_CONTENT_MIME = "audio/l16";
-    public static final int AUDIO_CONTENT_SAMPLING_RATE = 16000;
-    private static final int RECORDSTATE_RECORDING = 1;
-    private static final int RECORDSTATE_REMOTE_CLOSED = 2;
-    private static final int RECORDSTATE_STOPPED = 0;
-    private final g mCarContext;
-    private OpenMicrophoneResponse mOpenMicrophoneResponse;
-    private int mRecordingState = 0;
-    private final Object mRecordingStateLock = new Object();
-
-    public static fe1 create(g gVar) {
-        throw null;
+    public fe1(tm6 tm6Var, ge1 ge1Var, t57 t57Var, p57 p57Var) {
+        this.a = (byte) 0;
+        this.e = tm6Var;
+        this.b = ge1Var;
+        this.c = t57Var;
+        this.d = p57Var;
     }
 
-    public int read(byte[] bArr, int i, int i2) {
-        synchronized (this.mRecordingStateLock) {
-            int i3 = this.mRecordingState;
-            if (i3 != 0) {
-                if (i3 != 2) {
-                    return readInternal(bArr, i, i2);
-                }
-                return -1;
-            }
-            throw new IllegalStateException("Called read before calling startRecording or after calling stopRecording");
-        }
+    private final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fe1.a():void");
     }
 
-    public abstract int readInternal(byte[] bArr, int i, int i2);
-
-    public void startRecording() {
-        synchronized (this.mRecordingStateLock) {
-            if (this.mRecordingState != 0) {
-                throw new IllegalStateException("Cannot start recording if it has started and not been stopped");
-            }
-            throw null;
-        }
+    private final void b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fe1.b():void");
     }
 
-    public void stopRecording() {
-        synchronized (this.mRecordingStateLock) {
-            OpenMicrophoneResponse openMicrophoneResponse = this.mOpenMicrophoneResponse;
-            if (openMicrophoneResponse != null) {
-                if (this.mRecordingState != 2) {
-                    openMicrophoneResponse.getCarAudioCallback().onStopRecording();
-                }
-                this.mOpenMicrophoneResponse = null;
-            }
-            stopRecordingInternal();
-            this.mRecordingState = 0;
-        }
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fe1.run():void");
     }
 
-    public abstract void stopRecordingInternal();
+    public fe1(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+    }
 }

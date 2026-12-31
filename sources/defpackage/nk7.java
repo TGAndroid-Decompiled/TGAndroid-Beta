@@ -1,39 +1,86 @@
 package defpackage;
-public final class nk7 implements ui3 {
-    public final qk7 a;
 
-    public nk7(qk7 qk7Var) {
-        this.a = qk7Var;
+import java.util.List;
+import java.util.concurrent.AbstractExecutorService;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.RunnableFuture;
+import java.util.concurrent.TimeUnit;
+public class nk7 extends AbstractExecutorService implements AutoCloseable, ExecutorService {
+    public final ExecutorService a;
+
+    public nk7(ExecutorService executorService) {
+        executorService.getClass();
+        this.a = executorService;
+    }
+
+    public final ib6 a(Callable callable) {
+        return (ib6) super.submit(callable);
     }
 
     @Override
-    public final void k(yi3 yi3Var) {
-        qk7 qk7Var = this.a;
-        yv1 yv1Var = qk7Var.f;
-        if (mk7.w1(qk7Var.r).S1().J(yi3Var.getDialogId())) {
-            yv1Var.getOrCreateStoryViewer().getClass();
-            yv1Var.getOrCreateStoryViewer().H(qk7Var.c, yi3Var.getDialogId(), fgb.a((ch9) yi3Var.getParent()));
-        }
+    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
+        return this.a.awaitTermination(j, timeUnit);
     }
 
     @Override
-    public final boolean l() {
-        return false;
+    public void close() {
+        b3.f(this);
     }
 
     @Override
-    public final void r() {
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
     }
 
     @Override
-    public final void o(yi3 yi3Var) {
+    public final boolean isShutdown() {
+        return this.a.isShutdown();
     }
 
     @Override
-    public final void u(yi3 yi3Var) {
+    public final boolean isTerminated() {
+        return this.a.isTerminated();
     }
 
     @Override
-    public final void v(yi3 yi3Var) {
+    public final RunnableFuture newTaskFor(Runnable runnable, Object obj) {
+        return new jdf(Executors.callable(runnable, obj));
+    }
+
+    @Override
+    public final void shutdown() {
+        this.a.shutdown();
+    }
+
+    @Override
+    public final List shutdownNow() {
+        return this.a.shutdownNow();
+    }
+
+    @Override
+    public final Future submit(Runnable runnable) {
+        return (ib6) super.submit(runnable);
+    }
+
+    public final String toString() {
+        return super.toString() + "[" + this.a + "]";
+    }
+
+    @Override
+    public final Future submit(Runnable runnable, Object obj) {
+        return (ib6) super.submit(runnable, obj);
+    }
+
+    @Override
+    public final Future submit(Callable callable) {
+        return (ib6) super.submit(callable);
+    }
+
+    @Override
+    public final RunnableFuture newTaskFor(Callable callable) {
+        return new jdf(callable);
     }
 }

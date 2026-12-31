@@ -6,26 +6,34 @@ import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class ovd extends TLMethod {
-    public y4c community;
-    private int flags;
-    public boolean reject;
+    public boolean call_requests_disabled;
+    public boolean confirmed;
+    public boolean encrypted_requests_disabled;
+    public int flags;
+    public long hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "communities.toggleAllPeerLinkRequestApproval";
+        return "account.changeAuthorizationSettings";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1075585731);
-        int flag = TLObject.setFlag(this.flags, 1, this.reject);
+        outputSerializedData.writeInt32(1089766498);
+        int flag = TLObject.setFlag(this.flags, 8, this.confirmed);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        this.community.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.hash);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeBool(this.encrypted_requests_disabled);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeBool(this.call_requests_disabled);
+        }
     }
 }

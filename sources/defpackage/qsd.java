@@ -1,99 +1,101 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class qsd extends TLMethod {
-    public String about;
-    public sbc bot;
-    public String description;
-    public y5c description_document;
-    public v8c description_photo;
-    private int flags;
-    public String lang_code;
-    public String name;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
-    }
+import org.telegram.tgnet.Vector;
+public final class qsd extends TLObject {
+    public nzc enabled_notifications;
+    public ezc followers;
+    public gzc followers_graph;
+    public gzc growth_graph;
+    public gzc interactions_graph;
+    public gzc iv_interactions_graph;
+    public gzc languages_graph;
+    public gzc mute_graph;
+    public gzc new_followers_by_source_graph;
+    public fzc period;
+    public gzc reactions_by_emotion_graph;
+    public ezc reactions_per_post;
+    public ezc reactions_per_story;
+    public ArrayList<npc> recent_posts_interactions;
+    public ezc shares_per_post;
+    public ezc shares_per_story;
+    public gzc story_interactions_graph;
+    public gzc story_reactions_by_emotion_graph;
+    public gzc top_hours_graph;
+    public gzc views_by_source_graph;
+    public ezc views_per_post;
+    public ezc views_per_story;
 
     @Override
     public final String getName() {
-        return "bots.setBotInfo";
+        return "stats.broadcastStats";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        TLObject tLObject;
+        int readInt32 = inputSerializedData.readInt32(z);
+        TLObject tLObject2 = null;
+        if (-1237848657 != readInt32) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        this.period = (fzc) TLObject.TLdeserialize("statsDateRangeDays", tLObject, inputSerializedData, readInt32, z);
+        this.followers = ezc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.views_per_post = ezc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.shares_per_post = ezc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.reactions_per_post = ezc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.views_per_story = ezc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.shares_per_story = ezc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.reactions_per_story = ezc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        int readInt322 = inputSerializedData.readInt32(z);
+        if (-875679776 == readInt322) {
+            tLObject2 = new TLObject();
+        }
+        this.enabled_notifications = (nzc) TLObject.TLdeserialize("statsPercentValue", tLObject2, inputSerializedData, readInt322, z);
+        this.growth_graph = gzc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.followers_graph = gzc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.mute_graph = gzc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.top_hours_graph = gzc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.interactions_graph = gzc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.iv_interactions_graph = gzc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.views_by_source_graph = gzc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.new_followers_by_source_graph = gzc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.languages_graph = gzc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.reactions_by_emotion_graph = gzc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.story_interactions_graph = gzc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.story_reactions_by_emotion_graph = gzc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.recent_posts_interactions = Vector.deserialize(inputSerializedData, new ppd((byte) 24), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        outputSerializedData.writeInt32(-1193502914);
-        int i = this.flags;
-        boolean z6 = false;
-        if (this.bot != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 4, z);
-        this.flags = flag;
-        if (this.name != null) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        int flag2 = TLObject.setFlag(flag, 8, z2);
-        this.flags = flag2;
-        if (this.about != null) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        int flag3 = TLObject.setFlag(flag2, 1, z3);
-        this.flags = flag3;
-        if (this.description != null) {
-            z4 = true;
-        } else {
-            z4 = false;
-        }
-        int flag4 = TLObject.setFlag(flag3, 2, z4);
-        this.flags = flag4;
-        if (this.description_photo != null) {
-            z5 = true;
-        } else {
-            z5 = false;
-        }
-        int flag5 = TLObject.setFlag(flag4, 16, z5);
-        this.flags = flag5;
-        if (this.description_document != null) {
-            z6 = true;
-        }
-        int flag6 = TLObject.setFlag(flag5, 32, z6);
-        this.flags = flag6;
-        outputSerializedData.writeInt32(flag6);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.bot.serializeToStream(outputSerializedData);
-        }
-        outputSerializedData.writeString(this.lang_code);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeString(this.name);
-        }
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.about);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.description);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.description_photo.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.description_document.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(963421692);
+        this.period.serializeToStream(outputSerializedData);
+        this.followers.serializeToStream(outputSerializedData);
+        this.views_per_post.serializeToStream(outputSerializedData);
+        this.shares_per_post.serializeToStream(outputSerializedData);
+        this.reactions_per_post.serializeToStream(outputSerializedData);
+        this.views_per_story.serializeToStream(outputSerializedData);
+        this.shares_per_story.serializeToStream(outputSerializedData);
+        this.reactions_per_story.serializeToStream(outputSerializedData);
+        this.enabled_notifications.serializeToStream(outputSerializedData);
+        this.growth_graph.serializeToStream(outputSerializedData);
+        this.followers_graph.serializeToStream(outputSerializedData);
+        this.mute_graph.serializeToStream(outputSerializedData);
+        this.top_hours_graph.serializeToStream(outputSerializedData);
+        this.interactions_graph.serializeToStream(outputSerializedData);
+        this.iv_interactions_graph.serializeToStream(outputSerializedData);
+        this.views_by_source_graph.serializeToStream(outputSerializedData);
+        this.new_followers_by_source_graph.serializeToStream(outputSerializedData);
+        this.languages_graph.serializeToStream(outputSerializedData);
+        this.reactions_by_emotion_graph.serializeToStream(outputSerializedData);
+        this.story_interactions_graph.serializeToStream(outputSerializedData);
+        this.story_reactions_by_emotion_graph.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.recent_posts_interactions);
     }
 }

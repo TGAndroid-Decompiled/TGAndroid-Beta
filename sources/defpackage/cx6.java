@@ -1,32 +1,70 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class cx6 implements RequestDelegate {
-    public final byte a;
-    public final boolean b;
-    public final long c;
-    public final ph0 d;
+import android.net.Uri;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class cx6 {
+    public CharSequence A;
+    public CharSequence B;
+    public CharSequence C;
+    public Integer D;
+    public Integer E;
+    public CharSequence F;
+    public CharSequence G;
+    public CharSequence H;
+    public Integer I;
+    public Bundle J;
+    public vr5 K;
+    public CharSequence a;
+    public CharSequence b;
+    public CharSequence c;
+    public CharSequence d;
+    public CharSequence e;
+    public CharSequence f;
+    public CharSequence g;
+    public Long h;
+    public s79 i;
+    public s79 j;
+    public byte[] k;
+    public r41 l;
+    public Integer m;
+    public Uri n;
+    public Integer o;
+    public Integer p;
+    public Integer q;
+    public Boolean r;
+    public Boolean s;
+    public Integer t;
+    public Integer u;
+    public Integer v;
+    public Integer w;
+    public Integer x;
+    public Integer y;
+    public CharSequence z;
 
-    public cx6(ph0 ph0Var, boolean z, long j, byte b) {
-        this.a = b;
-        this.d = ph0Var;
-        this.b = z;
-        this.c = j;
+    public cx6() {
+        mp4 mp4Var = vr5.b;
+        this.K = wd9.e;
     }
 
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        ph0 ph0Var = this.d;
-        switch (b) {
-            case 0:
-                nm.h3(new c81((zz6) ph0Var, tLObject, this.b, this.c, (byte) 4));
-                return;
-            default:
-                nm.h3(new c81((mk7) ph0Var, tLObject, this.b, this.c, (byte) 6));
-                return;
+    public final void a(int i, byte[] bArr) {
+        if (this.k != null && i != 3 && Objects.equals(this.m, 3)) {
+            return;
         }
+        this.k = (byte[]) bArr.clone();
+        this.l = null;
+        this.m = Integer.valueOf(i);
+    }
+
+    public final void b(byte[] bArr, Integer num) {
+        byte[] bArr2;
+        if (bArr == null) {
+            bArr2 = null;
+        } else {
+            bArr2 = (byte[]) bArr.clone();
+        }
+        this.k = bArr2;
+        this.l = null;
+        this.m = num;
     }
 }

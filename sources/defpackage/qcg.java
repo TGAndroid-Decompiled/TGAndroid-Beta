@@ -1,46 +1,121 @@
 package defpackage;
+public final class qcg implements f3a {
+    public final long a;
+    public final int b;
+    public final long c;
+    public final int d;
+    public final long e;
+    public final long f;
+    public final long[] g;
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-public final class qcg extends q75 {
-    public final Context F;
-
-    public qcg(bi4 bi4Var, x75 x75Var, y75 y75Var, Context context, Looper looper) {
-        super(45, bi4Var, x75Var, y75Var, context, looper);
-        this.F = context;
+    public qcg(long j, int i, long j2, long j3, long[] jArr) {
+        this.a = j;
+        this.b = i;
+        this.c = j2;
+        this.d = o4i.a(j3 - i, j2);
+        this.e = j3;
+        this.g = jArr;
+        this.f = j3 != -1 ? j + j3 : -1L;
     }
 
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final long a(long j) {
+        long j2;
+        double d;
+        long j3 = j - this.a;
+        if (d() && j3 > this.b) {
+            long[] jArr = this.g;
+            jArr.getClass();
+            double d2 = (j3 * 256.0d) / this.e;
+            int f = pjf.f(jArr, (long) d2, true);
+            long j4 = this.c;
+            long j5 = (f * j4) / 100;
+            long j6 = jArr[f];
+            int i = f + 1;
+            long j7 = (j4 * i) / 100;
+            if (f == 99) {
+                j2 = 256;
+            } else {
+                j2 = jArr[i];
+            }
+            if (j6 == j2) {
+                d = 0.0d;
+            } else {
+                d = (d2 - j6) / (j2 - j6);
+            }
+            return Math.round(d * (j7 - j5)) + j5;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.safetynet.internal.ISafetyNetService");
-        if (queryLocalInterface instanceof cih) {
-            return (cih) queryLocalInterface;
+        return 0L;
+    }
+
+    @Override
+    public final long b() {
+        return this.f;
+    }
+
+    @Override
+    public final long c() {
+        return this.a + this.b;
+    }
+
+    @Override
+    public final boolean d() {
+        if (this.g != null) {
+            return true;
         }
-        return new cih(iBinder);
+        return false;
     }
 
     @Override
-    public final int i() {
-        return 12200000;
+    public final boolean e() {
+        return false;
     }
 
     @Override
-    public final String l() {
-        return "com.google.android.gms.safetynet.internal.ISafetyNetService";
+    public final z2a f(long j) {
+        double d;
+        double d2;
+        boolean d3 = d();
+        int i = this.b;
+        long j2 = this.a;
+        if (!d3) {
+            c3a c3aVar = new c3a(0L, j2 + i);
+            return new z2a(c3aVar, c3aVar);
+        }
+        long k = pjf.k(j, 0L, this.c);
+        double d4 = (k * 100.0d) / this.c;
+        double d5 = 0.0d;
+        if (d4 <= 0.0d) {
+            d = 256.0d;
+        } else if (d4 >= 100.0d) {
+            d = 256.0d;
+            d5 = 256.0d;
+        } else {
+            int i2 = (int) d4;
+            long[] jArr = this.g;
+            jArr.getClass();
+            double d6 = jArr[i2];
+            if (i2 == 99) {
+                d = 256.0d;
+                d2 = 256.0d;
+            } else {
+                d = 256.0d;
+                d2 = jArr[i2 + 1];
+            }
+            d5 = ((d2 - d6) * (d4 - i2)) + d6;
+        }
+        long j3 = this.e;
+        c3a c3aVar2 = new c3a(k, j2 + pjf.k(Math.round((d5 / d) * j3), i, j3 - 1));
+        return new z2a(c3aVar2, c3aVar2);
     }
 
     @Override
-    public final String n() {
-        return "com.google.android.gms.safetynet.service.START";
+    public final int g() {
+        return this.d;
     }
 
     @Override
-    public final boolean x() {
-        return true;
+    public final long h() {
+        return this.c;
     }
 }

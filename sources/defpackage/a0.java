@@ -21,20 +21,20 @@ public final class a0 implements View.OnClickListener {
                 e0Var.dismiss();
                 return;
             default:
-                srb srbVar = e0Var.R1;
-                if (srbVar instanceof urb) {
+                ikb ikbVar = e0Var.R1;
+                if (ikbVar instanceof kkb) {
                     int i = e0Var.b2 + 1;
                     e0Var.b2 = i;
-                    trb[] trbVarArr = e0Var.c2;
-                    if (i >= trbVarArr.length) {
+                    jkb[] jkbVarArr = e0Var.c2;
+                    if (i >= jkbVarArr.length) {
                         e0Var.b2 = 0;
                         i = 0;
                     }
-                    if (trbVarArr[i] == null) {
+                    if (jkbVarArr[i] == null) {
                         ?? tLMethod = new TLMethod();
-                        tLMethod.tone = e3i.b(srbVar);
+                        tLMethod.tone = kbi.b(ikbVar);
                         tLMethod.num = i;
-                        ConnectionsManager.getInstance(e0Var.a).sendRequestTyped(tLMethod, new lc((byte) 0), new c0(e0Var, i, (byte) 0));
+                        ConnectionsManager.getInstance(e0Var.a).sendRequestTyped(tLMethod, new mc((byte) 0), new c0(e0Var, i, (byte) 0));
                     }
                     e0Var.a2.O(true);
                     return;

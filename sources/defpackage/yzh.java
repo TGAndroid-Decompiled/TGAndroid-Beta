@@ -1,6 +1,10 @@
 package defpackage;
-public interface yzh {
-    boolean zza(Class cls);
 
-    n2i zzb(Class cls);
+import java.util.logging.Logger;
+public abstract class yzh {
+    public static final int a = 0;
+
+    static {
+        Logger.getLogger(yzh.class.getName());
+    }
 }

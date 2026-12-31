@@ -1,53 +1,19 @@
 package defpackage;
+public final class zgf extends k48 {
+    public final vr5 c;
 
-import android.view.Surface;
-import java.util.List;
-public interface zgf {
-    Surface a();
+    public zgf(String str, wd9 wd9Var) {
+        super(str, null, false, 1);
+        this.c = vr5.q(wd9Var);
+    }
 
-    void b();
-
-    boolean c();
-
-    void d();
-
-    void e(float f);
-
-    void f(Surface surface, pwa pwaVar);
-
-    boolean g(long j, xgf xgfVar);
-
-    void h();
-
-    void i(nk4 nk4Var);
-
-    void j();
-
-    void k(long j);
-
-    void l(int i);
-
-    void m();
-
-    boolean n(et4 et4Var);
-
-    void o(boolean z);
-
-    void p(List list);
-
-    void q(long j, long j2);
-
-    void r(boolean z);
-
-    void release();
-
-    boolean s(boolean z);
-
-    void t(gef gefVar);
-
-    boolean u();
-
-    void v(int i, long j, et4 et4Var, List list);
-
-    void w();
+    @Override
+    public final String getMessage() {
+        String message = super.getMessage();
+        vr5 vr5Var = this.c;
+        if (vr5Var.isEmpty()) {
+            return message;
+        }
+        return message + "\nsniff failures: " + vr5Var;
+    }
 }

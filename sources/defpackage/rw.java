@@ -1,290 +1,102 @@
 package defpackage;
 
 import android.app.Activity;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
+import android.graphics.Paint;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.HashSet;
 import org.telegram.ui.l;
-public final class rw extends View implements xje {
-    public final mp5 a;
-    public final my b;
-    public kx c;
-    public kx d;
-    public boolean e;
-    public boolean f;
-    public final ImageReceiver h;
-    public iy n;
-    public TLObject r;
-    public final int s;
-    public final int w;
-    public int x;
+public final class rw extends View implements tue {
+    public final byte a = 0;
+    public Object b;
+    public Drawable c;
 
-    public rw(Activity activity, mp5 mp5Var, my myVar) {
+    public rw(Activity activity, gm5 gm5Var) {
         super(activity);
-        this.s = nm.M(18.0f);
-        this.w = nm.M(10.0f);
-        this.a = mp5Var;
-        this.b = myVar;
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.h = imageReceiver;
-        imageReceiver.o0(nm.M(6.0f));
+        this.b = gm5Var;
+        in2 in2Var = new in2(new ColorDrawable(ave.v0(null, ave.zl, false)), ave.X0(activity, 2131231239, -16777216));
+        this.c = in2Var;
+        in2Var.x = true;
+        setBackgroundDrawable(in2Var);
+        setImportantForAccessibility(2);
     }
 
     @Override
-    public final void h(ArrayList arrayList) {
-        kx kxVar = this.c;
-        if (kxVar != null) {
-            arrayList.add(kxVar);
-        }
-        kx kxVar2 = this.d;
-        if (kxVar2 != null) {
-            arrayList.add(kxVar2);
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        kx kxVar = this.c;
-        if (kxVar != null) {
-            kxVar.k(this);
-        }
-        kx kxVar2 = this.d;
-        if (kxVar2 != null) {
-            kxVar2.k(this);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        kx kxVar = this.c;
-        if (kxVar != null) {
-            kxVar.h(this);
-        }
-        kx kxVar2 = this.d;
-        if (kxVar2 != null) {
-            kxVar2.h(this);
+    public final void addColorKeys(HashSet hashSet) {
+        switch (this.a) {
+            case 0:
+                hashSet.add(Integer.valueOf(ave.zl));
+                return;
+            default:
+                return;
         }
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        int i;
-        if (this.n != null) {
-            if (this.f) {
-                this.h.g(canvas);
-            }
-            canvas.save();
-            canvas.translate(this.s, nm.M(10.0f));
-            kx kxVar = this.c;
-            mp5 mp5Var = this.a;
-            int i2 = 0;
-            if (kxVar != null) {
-                l.s(mp5Var, canvas, this, 0);
-                this.c.d(canvas, this);
-                i = 1;
-            } else {
-                i = 0;
-            }
-            float f = 0.0f;
-            if (this.d != null) {
-                canvas.translate(0.0f, this.x);
-                l.s(mp5Var, canvas, this, i);
-                this.d.d(canvas, this);
-            }
-            canvas.restore();
-            if (this.e) {
-                my myVar = this.b;
-                if (myVar == null || !myVar.K) {
-                    f = nm.M(17.0f);
-                }
-                float f2 = f;
-                float measuredHeight = getMeasuredHeight() - 1;
-                int measuredWidth = getMeasuredWidth();
-                if (myVar != null && myVar.K) {
-                    i2 = nm.M(17.0f);
-                }
-                canvas.drawLine(f2, measuredHeight, measuredWidth - i2, getMeasuredHeight() - 1, l.w1);
-            }
+        switch (this.a) {
+            case 1:
+                float measuredWidth = getMeasuredWidth() / 2.0f;
+                float measuredHeight = getMeasuredHeight() / 2.0f;
+                canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, (Paint) this.b);
+                kq8.d().f(-pm.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - pm.M(2.0f), kq8.d().e());
+                float M = pm.M(18.0f) / 2.0f;
+                Drawable drawable = this.c;
+                drawable.setBounds((int) (measuredWidth - M), (int) (measuredHeight - M), (int) (measuredWidth + M), (int) (measuredHeight + M));
+                drawable.draw(canvas);
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
         }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        CharSequence g;
-        CharSequence g2;
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.TextView");
-        accessibilityNodeInfo.setEnabled(true);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        kx kxVar = this.c;
-        my myVar = this.b;
-        mp5 mp5Var = this.a;
-        if (kxVar != null && (g2 = l.g(mp5Var, myVar, kxVar)) != null) {
-            spannableStringBuilder.append(g2);
-        }
-        kx kxVar2 = this.d;
-        if (kxVar2 != null && (g = l.g(mp5Var, myVar, kxVar2)) != null) {
-            if (spannableStringBuilder.length() > 0) {
-                spannableStringBuilder.append((CharSequence) ", ");
-            }
-            spannableStringBuilder.append(g);
-        }
-        if (spannableStringBuilder.length() == 0) {
-            return;
-        }
-        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) fj6.M0(2131754853, null));
-        accessibilityNodeInfo.setText(spannableStringBuilder);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        boolean z;
-        TLRPC.Photo photo;
-        ImageReceiver imageReceiver;
-        int i3;
-        int i4;
-        int i5;
-        float f;
-        int i6;
-        int i7;
-        String str;
-        Layout.Alignment alignment;
-        int M;
-        int size = View.MeasureSpec.getSize(i);
-        iy iyVar = this.n;
-        if (iyVar.b != iyVar.a.articles.size() - 1) {
-            z = true;
-        } else {
-            z = false;
+        switch (this.a) {
+            case 0:
+                setMeasuredDimension(View.MeasureSpec.getSize(i), pm.M(12.0f));
+                int i3 = ave.zl;
+                ((l) ((gm5) this.b)).getClass();
+                ave.A1((in2) this.c, ave.t0(i3), false);
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
         }
-        this.e = z;
-        iy iyVar2 = this.n;
-        hkc hkcVar = iyVar2.a.articles.get(iyVar2.b);
-        int M2 = nm.M(apa.V0 - 16);
-        long j = hkcVar.photo_id;
-        int i8 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        my myVar = this.b;
-        if (i8 != 0) {
-            if (myVar != null) {
-                photo = ly.f(myVar.I, j);
-            } else {
-                photo = ly.d(j, this.r);
-            }
-        } else {
-            photo = null;
-        }
-        ImageReceiver imageReceiver2 = this.h;
-        if (photo != null) {
-            this.f = true;
-            TLRPC.PhotoSize y = pg4.y(photo.sizes, nm.b1(false), false, null, false);
-            TLRPC.PhotoSize y2 = pg4.y(photo.sizes, 80, true, null, false);
-            if (y == y2) {
-                y2 = null;
-            }
-            imageReceiver2.X(au5.i(y, photo), "64_64", au5.i(y2, photo), "64_64_b", null, y.size, null, this.r, 1);
-            imageReceiver = imageReceiver2;
-        } else {
-            imageReceiver = imageReceiver2;
-            this.f = false;
-        }
-        int M3 = nm.M(60.0f);
-        int M4 = size - nm.M(36.0f);
-        if (this.f) {
-            float M5 = nm.M(44.0f);
-            imageReceiver.g0((size - M) - nm.M(8.0f), nm.M(8.0f), M5, M5);
-            M4 = (int) (M4 - (imageReceiver.Q0 + nm.M(6.0f)));
-        }
-        int M6 = nm.M(18.0f);
-        String str2 = hkcVar.title;
-        if (str2 != null) {
-            i4 = M4;
-            i5 = 1;
-            i3 = M3;
-            f = 6.0f;
-            this.c = l.n(this.a, this, str2, null, i4, this.w, this.n, Layout.Alignment.ALIGN_NORMAL, 3, this.b);
-        } else {
-            i3 = M3;
-            i4 = M4;
-            i5 = 1;
-            f = 6.0f;
-        }
-        kx kxVar = this.c;
-        int i9 = this.s;
-        int i10 = this.w;
-        if (kxVar != null) {
-            int lineCount = kxVar.d.getLineCount();
-            i6 = 4 - lineCount;
-            this.x = y69.v(f, this.c.d.getHeight(), M2);
-            M6 = this.c.d.getHeight() + M6;
-            int i11 = 0;
-            while (true) {
-                if (i11 < lineCount) {
-                    if (this.c.d.getLineLeft(i11) != 0.0f) {
-                        i7 = i5;
-                        break;
+    }
+
+    @Override
+    public final void updateColors() {
+        switch (this.a) {
+            case 0:
+                try {
+                    in2 in2Var = (in2) this.c;
+                    if (in2Var != null && ((gm5) this.b) != null) {
+                        ave.A1(in2Var, ave.v0(null, ave.zl, false), false);
+                        invalidate();
+                        return;
                     }
-                    i11++;
-                } else {
-                    i7 = 0;
-                    break;
+                    return;
+                } catch (Exception e) {
+                    qe4.g(e, true);
+                    return;
                 }
-            }
-            kx kxVar2 = this.c;
-            kxVar2.s = i9;
-            kxVar2.w = i10;
-        } else {
-            this.x = 0;
-            i6 = 4;
-            i7 = 0;
+            default:
+                ((Paint) this.b).setColor(ave.v0(null, ave.b5, false));
+                invalidate();
+                return;
         }
-        int i12 = i6;
-        if (hkcVar.published_date != 0 && !TextUtils.isEmpty(hkcVar.author)) {
-            String format = fj6.D0().h0().format(hkcVar.published_date * 1000);
-            String str3 = hkcVar.author;
-            Object[] objArr = new Object[2];
-            objArr[0] = format;
-            objArr[i5] = str3;
-            str = fj6.a0(null, null, 2131753993, objArr);
-        } else if (!TextUtils.isEmpty(hkcVar.author)) {
-            Object[] objArr2 = new Object[i5];
-            objArr2[0] = hkcVar.author;
-            str = fj6.a0(null, null, 2131754009, objArr2);
-        } else if (hkcVar.published_date != 0) {
-            str = fj6.D0().h0().format(hkcVar.published_date * 1000);
-        } else if (!TextUtils.isEmpty(hkcVar.description)) {
-            str = hkcVar.description;
-        } else {
-            str = hkcVar.url;
-        }
-        int i13 = this.x + i10;
-        String str4 = str;
-        iy iyVar3 = this.n;
-        if ((myVar != null && myVar.K) || i7 != 0) {
-            alignment = mab.a();
-        } else {
-            alignment = Layout.Alignment.ALIGN_NORMAL;
-        }
-        kx n = l.n(this.a, this, str4, null, i4, i13, iyVar3, alignment, i12, this.b);
-        this.d = n;
-        if (n != null) {
-            int height = n.d.getHeight() + M6;
-            if (this.c != null) {
-                height = y69.v(f, M2, height);
-            }
-            M6 = height;
-            kx kxVar3 = this.d;
-            kxVar3.s = i9;
-            kxVar3.w = i10 + this.x;
-        }
-        setMeasuredDimension(size, Math.max(i3, M6) + (this.e ? 1 : 0));
+    }
+
+    private final void a(HashSet hashSet) {
+    }
+
+    public rw(Context context) {
+        super(context);
     }
 }

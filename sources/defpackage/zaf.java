@@ -1,112 +1,150 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.os.SystemClock;
-import java.lang.ref.WeakReference;
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.regex.Pattern;
-import org.telegram.messenger.a;
+import android.animation.ValueAnimator;
+import android.graphics.drawable.GradientDrawable;
+import android.text.SpannableStringBuilder;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-public abstract class zaf {
-    public static final HashMap a = new HashMap();
-    public static final HashMap b = new HashMap();
-    public static WeakReference c;
+import org.telegram.tgnet.TLRPC;
+public final class zaf extends sz0 {
+    public ImageView R1;
+    public FrameLayout S1;
+    public k61 T1;
+    public CharSequence U1;
+    public boolean V1;
+    public CharSequence W1;
+    public rv3 X1;
+    public String Y1;
+    public String Z1;
+    public int a2;
+    public String[] b2;
+    public String[] c2;
+    public kgf d2;
+    public boolean e2;
+    public int f2;
+    public int g2;
+    public int h2;
 
-    public static void a(int i, String str) {
-        String d = d(i, str);
-        g().edit().remove(d.concat("_date")).remove(d.concat("_bot")).remove(d.concat("_accepted")).apply();
-        Runnable runnable = (Runnable) a.remove(d);
-        if (runnable != null) {
-            nm.r(runnable);
+    @Override
+    public final qb9 B0(rb9 rb9Var) {
+        kgf kgfVar = new kgf(rb9Var, getContext(), this.a, 0, true, new saf(this, (byte) 0), this.K0);
+        this.d2 = kgfVar;
+        kgfVar.r = false;
+        return kgfVar;
+    }
+
+    @Override
+    public final CharSequence E0() {
+        return "Translate";
+    }
+
+    @Override
+    public final void H0(float f) {
+        ImageView imageView = this.R1;
+        float f2 = 1.0f - f;
+        imageView.setAlpha(f2);
+        imageView.setScaleX(pm.V1(0.6f, 1.0f, f2));
+        imageView.setScaleY(pm.V1(0.6f, 1.0f, f2));
+    }
+
+    public final void U0(wx5 wx5Var, LinearLayout linearLayout, boolean z, String str, Runnable runnable) {
+        int i = ave.y8;
+        int i2 = ave.z8;
+        c8 c8Var = new c8(1, this.K0, getContext(), false, false);
+        c8Var.setPadding(pm.M(18.0f), 0, pm.M(18.0f), 0);
+        c8Var.setText(str);
+        c8Var.setChecked(z);
+        c8Var.d(ave.u0(i, this.K0), ave.u0(i2, this.K0));
+        c8Var.setSelectorColor(ave.q1(0.12f, ave.u0(i, this.K0)));
+        c8Var.setOnClickListener(new o(wx5Var, z, runnable, (byte) 1));
+        linearLayout.addView(c8Var, g2i.o(-1, -2));
+    }
+
+    public final void V0() {
+        if (this.f2 >= 0) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.f2, true);
+            this.f2 = -1;
         }
     }
 
-    public static void b(int i, String str, long j) {
-        String d = d(i, str);
-        HashMap hashMap = b;
-        Long l = (Long) hashMap.get(d);
-        if (l != null && SystemClock.elapsedRealtime() < l.longValue()) {
-            return;
-        }
-        mk7 w1 = mk7.w1(i);
-        k2d b2 = w1.b2(Long.valueOf(j));
-        if (b2 == null) {
-            b2 = cn7.c0(i).l0(j);
-            w1.n4(b2, true, false);
-        }
-        k2d k2dVar = b2;
-        if (k2dVar == null) {
-            a(i, str);
-            return;
-        }
-        String r = faf.r(k2dVar);
-        hashMap.put(d, Long.MAX_VALUE);
-        fi fiVar = new fi(d, i, str, r, j);
-        Pattern pattern = yaf.a;
-        ?? tLMethod = new TLMethod();
-        tLMethod.username = str;
-        tLMethod.peer = mk7.r1(k2dVar);
-        ConnectionsManager.getInstance(i).sendRequest(tLMethod, new c95(fiVar, (byte) 1), 1024);
-    }
-
-    public static boolean c(int i, String str) {
-        int i2;
-        String d = d(i, str);
-        int i3 = g().getInt(d.concat("_date"), 0);
-        if (g().getBoolean(d.concat("_accepted"), false)) {
-            i2 = 86400;
+    public final void W0() {
+        String charSequence;
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        CharSequence[] charSequenceArr = {this.U1};
+        tL_textWithEntities.entities = cw6.e0(this.a).Z(charSequenceArr, true, true);
+        CharSequence charSequence2 = charSequenceArr[0];
+        if (charSequence2 == null) {
+            charSequence = "";
         } else {
-            i2 = 900;
+            charSequence = charSequence2.toString();
         }
-        if (i3 == 0 || ConnectionsManager.getInstance(i).getCurrentTime() - i3 >= i2) {
-            return false;
+        tL_textWithEntities.text = charSequence;
+        if (this.X1 != null) {
+            this.T1.setLoading(true);
         }
-        return true;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) rf6.M0(2131748415, null));
+        spannableStringBuilder.setSpan(new je6(null, pm.M(120.0f), 0, null), 0, spannableStringBuilder.length(), 33);
+        this.W1 = spannableStringBuilder;
+        this.V1 = true;
+        age ageVar = new age();
+        ageVar.to_lang = this.Z1;
+        ageVar.flags |= 2;
+        ageVar.text.add(tL_textWithEntities);
+        int i = this.a2;
+        if (i != 1) {
+            ageVar.tone = this.b2[i];
+        }
+        this.f2 = ConnectionsManager.getInstance(this.a).sendRequestTyped(ageVar, new mc((byte) 0), new saf(this, (byte) 1));
+        this.d2.O(true);
     }
 
-    public static String d(int i, String str) {
-        return t9f.h(i).e() + "_" + str.toLowerCase(Locale.ROOT);
+    @Override
+    public final void b0() {
+        super.b0();
+        ValueAnimator valueAnimator = this.Q0;
+        FrameLayout frameLayout = this.S1;
+        if (valueAnimator != null) {
+            frameLayout.setTranslationY(-((Float) valueAnimator.getAnimatedValue()).floatValue());
+        } else {
+            frameLayout.setTranslationY(0.0f);
+        }
     }
 
-    public static long e(int i, String str) {
-        if (!c(i, str)) {
-            return 0L;
+    @Override
+    public final void l0() {
+        FrameLayout frameLayout = this.S1;
+        try {
+            super.l0();
+            int u0 = ave.u0(ave.U6, this.K0);
+            if (u0 != this.h2) {
+                this.h2 = u0;
+                o0(u0);
+            }
+            if (frameLayout != null && (frameLayout.getBackground() instanceof GradientDrawable) && u0 != this.g2) {
+                this.g2 = u0;
+                ((GradientDrawable) frameLayout.getBackground()).setColors(new int[]{ave.q1(0.0f, u0), u0, u0});
+            }
+        } catch (Exception e) {
+            qe4.g(e, true);
         }
-        return g().getLong(d(i, str).concat("_bot"), 0L);
     }
 
-    public static void f(int i, long j, String str, int i2) {
-        String d = d(i, str);
-        HashMap hashMap = a;
-        Runnable runnable = (Runnable) hashMap.remove(d);
-        if (runnable != null) {
-            nm.r(runnable);
+    @Override
+    public final void show() {
+        k61 k61Var = this.T1;
+        super.show();
+        pz0 pz0Var = this.n1;
+        if (pz0Var != null) {
+            pz0Var.setTitle("Translate");
         }
-        if (i2 >= 48) {
-            return;
-        }
-        z01 z01Var = new z01(d, i, str, r4, i2, (byte) 11);
-        Runnable[] runnableArr = {z01Var};
-        hashMap.put(d, z01Var);
-        nm.i3(runnableArr[0], j);
-    }
-
-    public static SharedPreferences g() {
-        return a.b.getSharedPreferences("username_bot_payments", 0);
-    }
-
-    public static void h(int i, String str, long j) {
-        String d = d(i, str);
-        g().edit().putLong(d.concat("_bot"), j).apply();
-        if (j != 0) {
-            f(i, 5000L, str, 0);
-            return;
-        }
-        Runnable runnable = (Runnable) a.remove(d);
-        if (runnable != null) {
-            nm.r(runnable);
+        this.d2.O(false);
+        W0();
+        if (this.X1 != null) {
+            k61Var.setText("Use This Translation");
+            k61Var.setOnClickListener(new raf(this, (byte) 3));
         }
     }
 }

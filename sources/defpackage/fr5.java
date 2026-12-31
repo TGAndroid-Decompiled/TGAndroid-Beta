@@ -1,17 +1,22 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-public final class fr5 extends ActionBarLayout {
-    public final ag0 C1;
+import org.telegram.tgnet.TLObject;
+public final class fr5 {
+    public final TLObject a;
+    public s8d b;
+    public final byte c;
+    public final boolean d;
+    public boolean e;
 
-    public fr5(Activity activity, ag0 ag0Var) {
-        super(activity, false);
-        this.C1 = ag0Var;
-    }
-
-    @Override
-    public final dz0 getBottomSheet() {
-        return ((dz0[]) this.C1.b)[0];
+    public fr5(int i, TLObject tLObject) {
+        boolean z;
+        this.a = tLObject;
+        this.c = i;
+        if ((tLObject instanceof s8d) && ((s8d) tLObject).self) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.d = z;
     }
 }

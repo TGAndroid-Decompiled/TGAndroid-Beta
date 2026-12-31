@@ -1,118 +1,57 @@
 package defpackage;
 
-import android.database.Observable;
-import android.os.Trace;
-import android.view.ViewGroup;
-import java.util.List;
-public abstract class gh9 {
-    public final hh9 a = new Observable();
-    public boolean b = false;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+public final class gh9 extends zef {
+    public static final int b = 0;
 
-    public void B(ih9 ih9Var) {
-        this.a.registerObserver(ih9Var);
+    static {
+        zef.h(new zef());
     }
 
-    public final void C(boolean z) {
-        if (!this.a.a()) {
-            this.b = z;
-        } else {
-            rfe.b("Cannot change whether this adapter has stable IDs while the adapter has registered observers.");
-        }
-    }
-
-    public final ci9 a(ViewGroup viewGroup, int i) {
-        try {
-            int i2 = tze.a;
-            Trace.beginSection("RV CreateView");
-            ci9 x = x(viewGroup, i);
-            if (x.a.getParent() == null) {
-                x.f = i;
-                Trace.endSection();
-                return x;
+    @Override
+    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+        hh9 hh9Var = (hh9) view;
+        zwc zwcVar = (zwc) affVar.H;
+        int i = affVar.A;
+        String str = (String) affVar.m;
+        boolean z2 = affVar.e;
+        wue wueVar = hh9Var.S;
+        d79 d79Var = hh9Var.c;
+        fh9 fh9Var = hh9Var.g0;
+        if (fh9Var == null || hh9Var.f0 != zwcVar.document.id) {
+            hh9Var.f0 = zwcVar.document.id;
+            if (fh9Var != null) {
+                fh9Var.o(d79Var);
             }
-            throw new IllegalStateException("ViewHolder views must not be attached when created. Ensure that you are not passing 'true' to the attachToRoot parameter of LayoutInflater.inflate(..., boolean attachToRoot)");
-        } catch (Throwable th) {
-            int i3 = tze.a;
-            Trace.endSection();
-            throw th;
+            ?? enVar = new en(3, hh9Var.e0, zwcVar.document);
+            hh9Var.g0 = enVar;
+            bwe.x(hh9Var, enVar, ave.y8, wueVar, PorterDuff.Mode.SRC_IN);
         }
+        if (d79Var.isAttachedToWindow()) {
+            hh9Var.g0.b(d79Var);
+        }
+        SpannableStringBuilder spannableStringBuilder = zwcVar.name;
+        if (!TextUtils.isEmpty(str)) {
+            spannableStringBuilder = pm.y1(spannableStringBuilder, str, wueVar);
+        }
+        if (i > 0) {
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder);
+            spannableStringBuilder2.append((CharSequence) "  ");
+            int length = spannableStringBuilder2.length();
+            spannableStringBuilder2.append((CharSequence) Integer.toString(i));
+            spannableStringBuilder2.setSpan(new xef(pm.o()), length, spannableStringBuilder2.length(), 33);
+            spannableStringBuilder = spannableStringBuilder2;
+        }
+        hh9Var.k(spannableStringBuilder, 0, hh9Var.g0);
+        hh9Var.setChecked(z2);
     }
 
-    public int b() {
-        return 5;
-    }
-
-    public long c(int i) {
-        return -1L;
-    }
-
-    public int d(int i) {
-        return 0;
-    }
-
-    public int e() {
-        return b();
-    }
-
-    public void f() {
-        this.a.b();
-    }
-
-    public void g(int i) {
-        this.a.d(i, 1, null);
-    }
-
-    public final void h(int i, Object obj) {
-        this.a.d(i, 1, obj);
-    }
-
-    public void i(int i) {
-        this.a.e(i, 1);
-    }
-
-    public void j(int i, int i2) {
-        this.a.c(i, i2);
-    }
-
-    public void m(int i, int i2) {
-        this.a.d(i, i2, null);
-    }
-
-    public void n(int i, int i2, Object obj) {
-        this.a.d(i, i2, obj);
-    }
-
-    public void p(int i, int i2) {
-        this.a.e(i, i2);
-    }
-
-    public void q(int i, int i2) {
-        this.a.f(i, i2);
-    }
-
-    public void s(int i) {
-        this.a.f(i, 1);
-    }
-
-    public void w(ci9 ci9Var, int i, List list) {
-        t(ci9Var, i);
-    }
-
-    public ci9 x(ViewGroup viewGroup, int i) {
-        y58 y58Var = new y58(viewGroup.getContext());
-        y58Var.setLayoutParams(new oh9(-1, -2));
-        return new ci9(y58Var);
-    }
-
-    public void A(ci9 ci9Var) {
-    }
-
-    public void y(ci9 ci9Var) {
-    }
-
-    public void z(ci9 ci9Var) {
-    }
-
-    public void t(ci9 ci9Var, int i) {
+    @Override
+    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+        return new hh9(i, wueVar, context);
     }
 }

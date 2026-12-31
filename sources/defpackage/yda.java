@@ -1,83 +1,67 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class yda extends ajf {
-    public boolean A0;
-    public final dea B0;
-    public final dea C0;
+import android.os.Bundle;
+import android.os.SystemClock;
+public final class yda {
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public final int a;
+    public final Bundle b;
+    public final long c;
+    public final lda d;
 
-    public yda(dea deaVar, Context context) {
-        super(context);
-        this.C0 = deaVar;
-        this.B0 = deaVar;
+    static {
+        String str = pjf.a;
+        e = "0";
+        f = "1";
+        g = "2";
+        h = "3";
     }
 
-    public final boolean A(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            this.A0 = true;
+    public yda(int i, Bundle bundle, long j, lda ldaVar) {
+        boolean z = true;
+        if (ldaVar != null && i >= 0 && i != 1) {
+            z = false;
         }
-        if (this.A0 && this.B0.y <= 0) {
-            try {
-                return super.onInterceptTouchEvent(motionEvent);
-            } catch (Exception unused) {
+        a7i.f(z);
+        this.a = i;
+        this.b = new Bundle(bundle);
+        this.c = j;
+        if (ldaVar == null && i < 0) {
+            ldaVar = new lda(i);
+        }
+        this.d = ldaVar;
+    }
+
+    public static yda a(Bundle bundle) {
+        lda ldaVar;
+        int i = bundle.getInt(e, -1);
+        Bundle p = pjf.p(bundle.getBundle(f));
+        long j = bundle.getLong(g, SystemClock.elapsedRealtime());
+        Bundle bundle2 = bundle.getBundle(h);
+        if (bundle2 != null) {
+            int i2 = bundle2.getInt(lda.d, 1000);
+            String string = bundle2.getString(lda.e, "");
+            Bundle p2 = pjf.p(bundle2.getBundle(lda.f));
+            if (p2 == null) {
+                p2 = Bundle.EMPTY;
             }
+            ldaVar = new lda(string, i2, p2);
+        } else if (i != 0) {
+            ldaVar = new lda(i);
+        } else {
+            ldaVar = null;
         }
-        return false;
+        lda ldaVar2 = ldaVar;
+        if (p == null) {
+            p = Bundle.EMPTY;
+        }
+        return new yda(i, p, j, ldaVar2);
     }
 
-    public final boolean B(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            this.A0 = true;
-        }
-        if (this.A0 && this.B0.y <= 0) {
-            return super.onTouchEvent(motionEvent);
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        float currentTopOffset;
-        float y = motionEvent.getY();
-        currentTopOffset = this.C0.getCurrentTopOffset();
-        if (y < currentTopOffset && motionEvent.getAction() == 0) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        float currentTopOffset;
-        float currentTopOffset2;
-        float y = motionEvent.getY();
-        dea deaVar = this.C0;
-        currentTopOffset = deaVar.getCurrentTopOffset();
-        if (y >= currentTopOffset) {
-            currentTopOffset2 = deaVar.getCurrentTopOffset();
-            if (Math.abs(currentTopOffset2 - deaVar.d) > nm.M(1.0f)) {
-                return false;
-            }
-            return A(motionEvent);
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        float currentTopOffset;
-        float currentTopOffset2;
-        float y = motionEvent.getY();
-        dea deaVar = this.C0;
-        currentTopOffset = deaVar.getCurrentTopOffset();
-        if (y >= currentTopOffset) {
-            currentTopOffset2 = deaVar.getCurrentTopOffset();
-            if (Math.abs(currentTopOffset2 - deaVar.d) > nm.M(1.0f)) {
-                return false;
-            }
-            return B(motionEvent);
-        }
-        return false;
+    public yda(int i) {
+        this(i, Bundle.EMPTY, SystemClock.elapsedRealtime(), null);
     }
 }

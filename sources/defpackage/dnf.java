@@ -1,22 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-public final class dnf extends ble {
-    public final enf P;
+import android.graphics.Bitmap;
+import android.view.Surface;
+import java.util.List;
+public interface dnf {
+    void e();
 
-    public dnf(enf enfVar, Context context) {
-        super(context);
-        this.P = enfVar;
-    }
+    void f();
 
-    @Override
-    public final void onFirstFrameRendered() {
-        super.onFirstFrameRendered();
-        this.P.b();
-    }
+    void flush();
 
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-    }
+    boolean g(int i);
+
+    int h(int i);
+
+    void i(List list);
+
+    void j(int i);
+
+    Surface k(int i);
+
+    void l(long j);
+
+    void m(int i, int i2, qq4 qq4Var, List list, long j);
+
+    void n(rfi rfiVar);
+
+    boolean o(int i, Bitmap bitmap, vt2 vt2Var);
+
+    boolean p();
+
+    void q(xib xibVar);
+
+    void r(int i);
+
+    void release();
 }

@@ -5,28 +5,27 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class pae extends TLMethod {
-    public y6c call;
-    private int flags;
-    public g8c participant;
-    public boolean report_spam;
+    public long chat_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        qld qldVar;
+        if (-438840932 != i) {
+            qldVar = null;
+        } else {
+            qldVar = new qld();
+        }
+        return (qld) TLObject.TLdeserialize("messages.chatFull", qldVar, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "phone.deleteGroupCallParticipantMessages";
+        return "messages.getFullChat";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(499117216);
-        int flag = TLObject.setFlag(this.flags, 1, this.report_spam);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.call.serializeToStream(outputSerializedData);
-        this.participant.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1364194508);
+        outputSerializedData.writeInt64(this.chat_id);
     }
 }

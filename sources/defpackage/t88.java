@@ -1,3 +1,19 @@
 package defpackage;
-public interface t88 {
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class t88 extends e4 {
+    public static final Parcelable.Creator<t88> CREATOR = new pig((byte) 13);
+    public int a;
+    public String b;
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        int i2 = this.a;
+        o8i.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        o8i.l(parcel, 3, this.b);
+        o8i.s(parcel, r);
+    }
 }

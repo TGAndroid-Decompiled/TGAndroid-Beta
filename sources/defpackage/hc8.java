@@ -1,64 +1,55 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.m;
-public final class hc8 implements RequestDelegate {
+import android.app.Activity;
+public final class hc8 implements yjf {
     public final byte a;
-    public final m b;
+    public final String[] b;
+    public final Activity c;
+    public final yjf d;
 
-    public hc8(m mVar, byte b) {
+    public hc8(String[] strArr, Activity activity, yjf yjfVar, byte b) {
         this.a = b;
-        this.b = mVar;
+        this.b = strArr;
+        this.c = activity;
+        this.d = yjfVar;
     }
 
     @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void a(Object obj) {
         byte b = this.a;
-        final m mVar = this.b;
+        boolean z = false;
+        yjf yjfVar = this.d;
+        Activity activity = this.c;
+        String[] strArr = this.b;
+        int[] iArr = (int[]) obj;
         switch (b) {
             case 0:
-                nm.h3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLObject tLObject2 = tLObject;
-                        m mVar2 = mVar;
-                        switch (b2) {
-                            case 0:
-                                mVar2.y0(tLObject2);
-                                return;
-                            default:
-                                mVar2.A0(tLObject2);
-                                return;
+                int length = strArr.length;
+                int i = 0;
+                while (true) {
+                    if (i < length) {
+                        if (activity.checkSelfPermission(strArr[i]) == 0) {
+                            z = true;
+                        } else {
+                            i++;
                         }
                     }
-                });
-                return;
-            case 1:
-                nm.h3(new nc8(mVar, tL_error, tLObject, (byte) 0));
-                return;
-            case 2:
-                nm.h3(new oc8(mVar, tL_error, (byte) 0));
+                }
+                yjfVar.a(Boolean.valueOf(z));
                 return;
             default:
-                nm.h3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLObject tLObject2 = tLObject;
-                        m mVar2 = mVar;
-                        switch (b2) {
-                            case 0:
-                                mVar2.y0(tLObject2);
-                                return;
-                            default:
-                                mVar2.A0(tLObject2);
-                                return;
+                int length2 = strArr.length;
+                int i2 = 0;
+                while (true) {
+                    if (i2 < length2) {
+                        if (activity.checkSelfPermission(strArr[i2]) == 0) {
+                            i2++;
                         }
+                    } else {
+                        z = true;
                     }
-                });
+                }
+                yjfVar.a(Boolean.valueOf(z));
                 return;
         }
     }

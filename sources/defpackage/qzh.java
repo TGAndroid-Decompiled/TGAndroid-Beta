@@ -1,10 +1,17 @@
 package defpackage;
-public abstract class qzh {
-    public static jy5 a(int i, int i2) {
-        if (i2 <= Integer.MIN_VALUE) {
-            jy5 jy5Var = jy5.d;
-            return jy5.d;
+public final class qzh implements lw7 {
+    public static final qzh a = new Object();
+
+    static {
+        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
         }
-        return new jy5(i, i2 - 1, 1);
+        throw new ClassCastException();
     }
 }

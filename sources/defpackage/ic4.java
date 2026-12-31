@@ -1,15 +1,13 @@
 package defpackage;
 public final class ic4 {
-    public final int a;
-    public final long b;
+    public final String a;
+    public final CharSequence b;
+    public final String c;
+    public long d;
 
-    public ic4(long j, int i, long j2) {
-        this.a = i;
-        this.b = j2;
-    }
-
-    public final int hashCode() {
-        long j = this.b;
-        return (int) (j ^ (j >>> 32));
+    public ic4(CharSequence charSequence, String str, String str2) {
+        this.a = str;
+        this.b = charSequence;
+        this.c = str2;
     }
 }

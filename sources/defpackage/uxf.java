@@ -1,16 +1,37 @@
 package defpackage;
-public final class uxf {
-    public final int a;
-    public final long b;
 
-    public uxf(int i, long j) {
-        this.a = i;
-        this.b = j;
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.SuccessContinuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.Arrays;
+public final class uxf implements wj2, SuccessContinuation, xuh, OnFailureListener {
+    public static final uxf a = new Object();
+
+    @Override
+    public final long a() {
+        return System.currentTimeMillis();
     }
 
-    public static uxf a(td3 td3Var, r88 r88Var) {
-        td3Var.i(r88Var.a, 0, 8, false);
-        r88Var.N(0);
-        return new uxf(r88Var.m(), r88Var.r());
+    @Override
+    public final byte[] b(int i, int i2, byte[] bArr) {
+        return Arrays.copyOfRange(bArr, i, i2 + i);
+    }
+
+    @Override
+    public final void onFailure(Exception exc) {
+        Log.e("OptionalModuleUtils", "Failed to check feature availability", exc);
+    }
+
+    @Override
+    public final Task then(Object obj) {
+        Bundle bundle = (Bundle) obj;
+        int i = bu9.h;
+        if (bundle != null && bundle.containsKey("google.messenger")) {
+            return Tasks.forResult(null);
+        }
+        return Tasks.forResult(bundle);
     }
 }

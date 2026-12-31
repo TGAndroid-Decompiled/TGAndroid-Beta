@@ -1,39 +1,9 @@
 package defpackage;
-
-import org.telegram.messenger.video.AudioConversions;
-public final class gm0 extends i20 {
-    public final long b;
-    public int c;
-
-    public gm0(long j) {
-        this.b = j;
-    }
+public final class gm0 extends x1 {
+    public final em0 a = new an6();
 
     @Override
-    public final short a() {
-        if (c()) {
-            this.c--;
-            return (short) 0;
-        }
-        gn4.h("Audio input has no remaining value.");
-        return (short) 0;
-    }
-
-    @Override
-    public final boolean c() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void d() {
-        this.c = 0;
-    }
-
-    @Override
-    public final void e(int i, int i2) {
-        this.c = AudioConversions.usToShorts(this.b, i, i2);
+    public final cm0 e() {
+        return this.a;
     }
 }

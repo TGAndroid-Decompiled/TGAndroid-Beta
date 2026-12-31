@@ -1,29 +1,53 @@
 package defpackage;
 
-import org.telegram.messenger.voip.Instance;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.messenger.voip.VoIPService;
-public final class xmf implements NativeInstance.AudioLevelsCallback, NativeInstance.VideoSourcesCallback, Instance.OnStateUpdatedListener {
-    public final VoIPService a;
-    public final int b;
-
-    public xmf(VoIPService voIPService, int i) {
-        this.a = voIPService;
-        this.b = i;
+import android.view.Choreographer;
+import android.view.Display;
+public final class xmf extends wmf implements Choreographer.FrameCallback {
+    @Override
+    public final void a() {
+        long j;
+        this.b.registerDisplayListener(this, pjf.r(null));
+        this.a.removeFrameCallback(this);
+        this.a.postFrameCallback(this);
+        Display display = this.b.getDisplay(0);
+        if (display != null) {
+            j = (long) (1.0E9d / display.getRefreshRate());
+        } else {
+            log.g("VideoFrameReleaseHelper", "Unable to query display refresh rate");
+            j = -9223372036854775807L;
+        }
+        this.d = j;
     }
 
     @Override
-    public final void onStateUpdated(int i, boolean z) {
-        this.a.lambda$createGroupInstance$75(this.b, i, z);
+    public final void b() {
+        this.b.unregisterDisplayListener(this);
+        this.a.removeFrameCallback(this);
+        this.c = -9223372036854775807L;
+        this.d = -9223372036854775807L;
     }
 
     @Override
-    public final void run(long j, int[] iArr) {
-        this.a.lambda$createGroupInstance$74(this.b, j, iArr);
+    public final void doFrame(long j) {
+        this.c = j;
+        this.a.removeFrameCallback(this);
+        this.a.postFrameCallbackDelayed(this, 500L);
     }
 
     @Override
-    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
-        this.a.lambda$createGroupInstance$72(this.b, iArr, fArr, zArr);
+    public final void onDisplayChanged(int i) {
+        long j;
+        if (i == 0) {
+            this.a.removeFrameCallback(this);
+            this.a.postFrameCallback(this);
+            Display display = this.b.getDisplay(0);
+            if (display != null) {
+                j = (long) (1.0E9d / display.getRefreshRate());
+            } else {
+                log.g("VideoFrameReleaseHelper", "Unable to query display refresh rate");
+                j = -9223372036854775807L;
+            }
+            this.d = j;
+        }
     }
 }

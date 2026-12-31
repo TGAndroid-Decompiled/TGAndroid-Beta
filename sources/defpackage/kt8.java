@@ -1,4 +1,6 @@
 package defpackage;
-public interface kt8 {
-    void a(float f, float f2);
+public final class kt8 {
+    public final t06 serializer() {
+        return jt8.a;
+    }
 }

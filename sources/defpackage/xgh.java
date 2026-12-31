@@ -1,10 +1,17 @@
 package defpackage;
-public abstract class xgh {
-    public static final fk2 a(oia oiaVar) {
-        oiaVar.getClass();
-        if (oiaVar instanceof pia) {
-            return a(((pia) oiaVar).a);
+public final class xgh implements lw7 {
+    public static final xgh a = new Object();
+
+    static {
+        emg.o(emg.j(yxg.class, emg.n(emg.j(yxg.class, new rwg(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
         }
-        return null;
+        throw new ClassCastException();
     }
 }

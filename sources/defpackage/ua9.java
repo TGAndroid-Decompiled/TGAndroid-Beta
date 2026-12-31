@@ -1,53 +1,84 @@
 package defpackage;
-public class ua9 {
-    public static final ua9 d = new ua9(0, 0, (byte) 0);
-    public final byte a;
-    public int b;
-    public int c;
 
-    public ua9(int i, int i2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
-    }
+import java.util.ArrayList;
+public abstract class ua9 extends qb9 {
+    public boolean c;
+    public boolean d;
+    public ArrayList e;
+    public ArrayList f;
 
-    public final int a() {
-        int i = this.c;
-        if (i != 2) {
-            if (i != 5) {
-                if (i != 29) {
-                    if (i != 42) {
-                        if (i != 22) {
-                            if (i != 23) {
-                                return 0;
-                            }
-                            return 15;
-                        }
-                        return 1073741824;
-                    }
-                    return 16;
-                }
-                return 12;
-            }
-            return 11;
+    public final void E() {
+        this.c = false;
+        if (!this.d && this.e.isEmpty() && this.f.isEmpty()) {
+            return;
         }
-        return 10;
+        ((nt1) this).J(false);
     }
 
-    public final int b() {
-        return this.b | this.c;
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                StringBuilder sb = new StringBuilder(ua9.class.getSimpleName());
-                sb.append("[position = ");
-                sb.append(this.b);
-                sb.append(", length = ");
-                return mob.k(sb, this.c, "]");
-            default:
-                return super.toString();
+    @Override
+    public void f() {
+        if (!this.c) {
+            super.f();
+        } else {
+            this.d = true;
         }
+    }
+
+    @Override
+    public void g(int i) {
+        if (!this.c) {
+            super.g(i);
+        }
+    }
+
+    @Override
+    public void i(int i) {
+        ArrayList arrayList = this.e;
+        if (!this.c) {
+            super.i(i);
+            return;
+        }
+        arrayList.add(Integer.valueOf(i));
+        arrayList.add(1);
+    }
+
+    @Override
+    public void m(int i, int i2) {
+        if (!this.c) {
+            super.m(i, i2);
+        }
+    }
+
+    @Override
+    public void p(int i, int i2) {
+        ArrayList arrayList = this.e;
+        if (!this.c) {
+            super.p(i, i2);
+            return;
+        }
+        arrayList.add(Integer.valueOf(i));
+        arrayList.add(Integer.valueOf(i2));
+    }
+
+    @Override
+    public void q(int i, int i2) {
+        ArrayList arrayList = this.f;
+        if (!this.c) {
+            super.q(i, i2);
+            return;
+        }
+        arrayList.add(Integer.valueOf(i));
+        arrayList.add(Integer.valueOf(i2));
+    }
+
+    @Override
+    public void s(int i) {
+        ArrayList arrayList = this.f;
+        if (!this.c) {
+            super.s(i);
+            return;
+        }
+        arrayList.add(Integer.valueOf(i));
+        arrayList.add(1);
     }
 }

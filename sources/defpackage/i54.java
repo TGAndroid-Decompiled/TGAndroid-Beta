@@ -1,51 +1,110 @@
 package defpackage;
 
 import android.content.Context;
-public final class i54 extends mcb {
-    public final byte K3;
-    public final i34 L3;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+public abstract class i54 extends FrameLayout {
+    public boolean a;
+    public final bn3 b;
+    public boolean c;
+    public float d;
+    public float e;
+    public boolean f;
 
-    public i54(i34 i34Var, Context context, int i, ule uleVar, int i2) {
-        super(i, uleVar, context);
-        this.L3 = i34Var;
-        this.K3 = i2;
+    public i54(Context context, bn3 bn3Var) {
+        super(context);
+        this.b = bn3Var;
     }
 
     @Override
-    public final boolean K1() {
-        return tuh.e(8200);
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (this.a && (view instanceof o89)) {
+            return true;
+        }
+        return super.drawChild(canvas, view, j);
     }
 
     @Override
-    public final void Q1(int i) {
-        boolean z;
-        p34 p34Var;
-        b44 b44Var;
-        super.Q1(i);
-        i34 i34Var = this.L3;
-        u54 u54Var = i34Var.K;
-        i54 i54Var = i34Var.r;
-        boolean z2 = true;
-        if (i54Var.getSelectedCategory() == null) {
-            z = true;
-        } else {
-            z = false;
+    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
+        if (view instanceof rse) {
+            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
+            view.measure(ViewGroup.getChildMeasureSpec(i, getPaddingRight() + getPaddingLeft() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin + i2, marginLayoutParams.width), 0);
+            return;
         }
-        int i2 = u54.W2;
-        u54Var.L(z);
-        byte b = this.K3;
-        if (b == 1 && (b44Var = u54Var.M) != null) {
-            if (i54Var.getSelectedCategory() != null) {
-                z2 = false;
-            }
-            b44Var.n(z2);
-        } else if (b == 0 && (p34Var = u54Var.F0) != null) {
-            if (i54Var.getSelectedCategory() != null) {
-                z2 = false;
-            }
-            p34Var.s0 = z2;
-            p34Var.invalidate();
+        super.measureChildWithMargins(view, i, i2, i3, i4);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        p54 p54Var;
+        bn3 bn3Var = this.b;
+        switch (bn3Var.a) {
+            case 15:
+                p54Var = ((oh8) bn3Var.b).w0;
+                break;
+            default:
+                p54Var = ((sdb) bn3Var.b).n0;
+                break;
         }
-        i34Var.g(false);
+        if (p54Var == null) {
+            return false;
+        }
+        if (motionEvent.getPointerCount() == 1) {
+            int actionMasked = motionEvent.getActionMasked();
+            if (actionMasked == 0) {
+                this.c = false;
+                p54Var.n = false;
+                p54Var.r = false;
+                this.d = motionEvent.getX();
+                this.e = motionEvent.getY();
+                this.f = false;
+                return true;
+            }
+            if (!this.f && actionMasked == 2) {
+                float x = motionEvent.getX();
+                float y = motionEvent.getY();
+                if (this.c || n3i.a(x, y, this.d, this.e) > pm.e) {
+                    this.c = true;
+                    p54Var.n = true;
+                    p54Var.e(x - this.d, y - this.e);
+                    this.d = x;
+                    this.e = y;
+                    return true;
+                }
+            } else if (actionMasked == 1 || actionMasked == 3) {
+                p54Var.n = false;
+                p54Var.r = true;
+                if (!this.c) {
+                    switch (bn3Var.a) {
+                        case 15:
+                            ((oh8) bn3Var.b).n0(null, true);
+                            break;
+                        default:
+                            sdb sdbVar = (sdb) bn3Var.b;
+                            sdbVar.x0(null, true);
+                            if (sdbVar.q0) {
+                                neb nebVar = sdbVar.k2;
+                                nebVar.g1.f.l();
+                                nebVar.l0(-1, false, true);
+                                sdbVar.q0 = false;
+                            }
+                            sdbVar.I0(false);
+                            break;
+                    }
+                }
+                invalidate();
+                return false;
+            }
+            return true;
+        }
+        p54Var.n = false;
+        p54Var.r = true;
+        this.c = false;
+        this.f = true;
+        invalidate();
+        return true;
     }
 }

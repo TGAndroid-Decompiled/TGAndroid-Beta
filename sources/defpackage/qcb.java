@@ -2,271 +2,185 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.drawable.ShapeDrawable;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.Shader;
+import android.os.Build;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.view.animation.AccelerateInterpolator;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public class qcb extends FrameLayout implements ax7, dh9 {
-    public static final AccelerateInterpolator R = new AccelerateInterpolator(0.5f);
-    public boolean H;
-    public final int I;
-    public final boolean J;
-    public boolean K;
-    public final float L;
-    public boolean M;
-    public final ImageView N;
+import android.widget.ScrollView;
+import java.util.ArrayList;
+import java.util.HashSet;
+public abstract class qcb extends ScrollView implements tue {
+    public final un H;
+    public final LinearGradient I;
+    public final Paint J;
+    public final Matrix K;
+    public boolean L;
+    public int M;
+    public float N;
     public int O;
     public boolean P;
-    public final ule Q;
-    public final pcb a;
-    public final iv8 b;
-    public TLRPC.Document c;
-    public hha d;
-    public Object e;
-    public String f;
-    public final TextView h;
-    public float n;
-    public boolean r;
-    public long s;
-    public boolean w;
-    public float x;
-    public long y;
+    public final wue a;
+    public final n7 b;
+    public final int c;
+    public final x6a d;
+    public final ArrayList e;
+    public sg5 f;
+    public final ecb h;
+    public boolean n;
+    public yjf r;
+    public final un s;
+    public final LinearGradient w;
+    public final Paint x;
+    public final Matrix y;
 
-    public qcb(ule uleVar, Context context, boolean z) {
+    public qcb(Context context, wue wueVar, ecb ecbVar) {
         super(context);
-        this.n = 1.0f;
-        this.I = t9f.w0;
-        this.L = 1.0f;
-        this.Q = uleVar;
-        this.J = z;
-        pcb pcbVar = new pcb(this, uleVar);
-        this.a = pcbVar;
-        pcbVar.V0 = true;
-        pcbVar.C1 = true;
-        pcbVar.k0(1);
-        TextView textView = new TextView(context);
-        this.h = textView;
-        textView.setTextSize(1, 16.0f);
-        new Paint(1).setColor(yle.v0(null, yle.xi, false));
-        iv8 iv8Var = new iv8(1, null, context);
-        this.b = iv8Var;
-        iv8Var.setImageReceiver(pcbVar);
-        iv8Var.setPadding(nm.M(4.0f), nm.M(4.0f), nm.M(4.0f), nm.M(4.0f));
-        iv8Var.setImageReceiver(pcbVar);
-        addView(iv8Var, euh.d(24, 24.0f, 81, 0.0f, 0.0f, 0.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.N = imageView;
-        imageView.setImageResource(2131231979);
-        imageView.setPadding(nm.M(2.0f), nm.M(2.0f), nm.M(2.0f), nm.M(2.0f));
-        int M = nm.M(12.0f);
-        int i = yle.k5;
-        ShapeDrawable Z = yle.Z(M, yle.u0(i, uleVar));
-        wme M2 = ane.M(i);
-        imageView.setBackground(Z);
-        ane.j(imageView, Z, M2, null, uleVar);
-        imageView.setAlpha(0.0f);
-        addView(imageView, euh.e(-2, -2, 5));
-        setFocusable(true);
-    }
-
-    public final void a(boolean z) {
-        ImageView imageView = this.N;
-        if (z) {
-            imageView.animate().alpha(0.0f).scaleX(0.4f).scaleY(0.4f).setDuration(200L).setInterpolator(i63.f).start();
+        int i;
+        this.e = new ArrayList();
+        t43 t43Var = t43.h;
+        this.s = new un(this, 0L, 300L, t43Var);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, pm.M(8.0f), new int[]{-16777216, 0}, new float[]{0.0f, 1.0f}, tileMode);
+        this.w = linearGradient;
+        Paint paint = new Paint(1);
+        this.x = paint;
+        this.y = new Matrix();
+        this.H = new un(this, 0L, 300L, t43Var);
+        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, pm.M(8.0f), new int[]{0, -16777216}, new float[]{0.0f, 1.0f}, tileMode);
+        this.I = linearGradient2;
+        Paint paint2 = new Paint(1);
+        this.J = paint2;
+        this.K = new Matrix();
+        paint.setShader(linearGradient);
+        PorterDuff.Mode mode = PorterDuff.Mode.DST_OUT;
+        paint.setXfermode(new PorterDuffXfermode(mode));
+        paint2.setShader(linearGradient2);
+        paint2.setXfermode(new PorterDuffXfermode(mode));
+        this.a = wueVar;
+        this.h = ecbVar;
+        setVerticalScrollBarEnabled(false);
+        pm.z3(this, ave.v0(null, ave.X5, false));
+        x6a x6aVar = new x6a(this, context);
+        this.d = x6aVar;
+        addView(x6aVar, g2i.c(-2.0f, -1));
+        n7 n7Var = new n7((byte) 8, context, this);
+        this.b = n7Var;
+        if (Build.VERSION.SDK_INT >= 25) {
+            n7Var.setRevealOnFocusHint(false);
+        }
+        n7Var.setTextSize(1, 16.0f);
+        bwe.l(n7Var, 34, ave.Gi, wueVar);
+        bwe.X(n7Var, ave.A6, wueVar);
+        int i2 = ave.Hi;
+        bwe.l(n7Var, 30, i2, wueVar);
+        bwe.l(n7Var, 36, i2, wueVar);
+        n7Var.setCursorWidth(1.5f);
+        n7Var.setInputType(n7Var.getInputType() | 176);
+        n7Var.setSingleLine(true);
+        n7Var.setBackgroundDrawable(null);
+        n7Var.setVerticalScrollBarEnabled(false);
+        n7Var.setHorizontalScrollBarEnabled(false);
+        n7Var.setTextIsSelectable(false);
+        n7Var.setPadding(0, 0, 0, 0);
+        n7Var.setImeOptions(268435462);
+        if (rf6.a0) {
+            i = 5;
         } else {
-            imageView.setAlpha(0.0f);
+            i = 3;
         }
-    }
-
-    public final void b(android.graphics.Canvas r10, android.view.ViewGroup r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qcb.b(android.graphics.Canvas, android.view.ViewGroup):void");
-    }
-
-    public final void c(boolean z) {
-        ImageView imageView = this.N;
-        if (z) {
-            imageView.setAlpha(0.0f);
-            imageView.setScaleX(0.4f);
-            imageView.setScaleY(0.4f);
-            imageView.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(200L).setInterpolator(i63.f).start();
-            return;
-        }
-        imageView.setAlpha(1.0f);
-        imageView.setScaleX(1.0f);
-        imageView.setScaleY(1.0f);
-    }
-
-    public final void d(org.telegram.tgnet.TLRPC.Document r29, defpackage.hha r30, java.lang.Object r31, java.lang.String r32, boolean r33, boolean r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qcb.d(org.telegram.tgnet.TLRPC$Document, hha, java.lang.Object, java.lang.String, boolean, boolean):void");
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ex7.o5) {
-            e(true);
-        }
+        n7Var.setGravity(i | 16);
+        x6aVar.addView(n7Var);
+        n7Var.setHintText(rf6.M0(2131745365, null));
+        this.c = (int) n7Var.getPaint().measureText(rf6.M0(2131745365, null));
+        n7Var.addTextChangedListener(new ez4(this, (byte) 29));
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        if (!this.P) {
-            b(canvas, this);
-        }
+        int scrollY;
+        float scrollY2 = getScrollY();
+        canvas.saveLayerAlpha(0.0f, scrollY2, getWidth(), getHeight() + scrollY, 255, 31);
         super.dispatchDraw(canvas);
-    }
-
-    public final void e(boolean z) {
-        if (this.K) {
-            this.M = true;
-        } else {
-            this.M = false;
-        }
-        iv8 iv8Var = this.b;
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) iv8Var.getLayoutParams();
-        int i = this.I;
-        if (!t9f.h(i).p()) {
-            int M = nm.M(24.0f);
-            layoutParams.width = M;
-            layoutParams.height = M;
-            layoutParams.gravity = 81;
-            layoutParams.rightMargin = 0;
-            layoutParams.bottomMargin = nm.M(8.0f);
-            iv8Var.setPadding(nm.M(4.0f), nm.M(4.0f), nm.M(4.0f), nm.M(4.0f));
-        } else {
-            int M2 = nm.M(16.0f);
-            layoutParams.width = M2;
-            layoutParams.height = M2;
-            layoutParams.gravity = 85;
-            layoutParams.bottomMargin = nm.M(8.0f);
-            layoutParams.rightMargin = nm.M(8.0f);
-            iv8Var.setPadding(nm.M(1.0f), nm.M(1.0f), nm.M(1.0f), nm.M(1.0f));
-        }
-        iv8Var.setLocked(!t9f.h(i).p());
-        nm.Y3(iv8Var, this.M, 0.9f, true, z);
-        invalidate();
-    }
-
-    public String getEmoji() {
-        return this.f;
-    }
-
-    public ImageReceiver getImageView() {
-        return this.a;
-    }
-
-    public Object getParentObject() {
-        return this.e;
-    }
-
-    public yb7 getSendAnimationData() {
-        pcb pcbVar = this.a;
-        if (!pcbVar.D()) {
-            return null;
-        }
-        ?? obj = new Object();
-        int[] iArr = new int[2];
-        getLocationInWindow(iArr);
-        obj.a = pcbVar.q() + iArr[0];
-        obj.b = pcbVar.r() + iArr[1];
-        obj.c = pcbVar.Q0;
-        return obj;
-    }
-
-    public TLRPC.Document getSticker() {
-        return this.c;
-    }
-
-    public hha getStickerPath() {
-        hha hhaVar = this.d;
-        if (hhaVar != null && hhaVar.c) {
-            return hhaVar;
-        }
-        return null;
+        canvas.save();
+        float e = this.s.e(canScrollVertically(-1));
+        Matrix matrix = this.y;
+        matrix.reset();
+        matrix.postTranslate(0.0f, scrollY2);
+        this.w.setLocalMatrix(matrix);
+        Paint paint = this.x;
+        paint.setAlpha((int) (e * 255.0f));
+        canvas.drawRect(0.0f, scrollY2, getWidth(), pm.M(8.0f) + scrollY, paint);
+        float e2 = this.H.e(canScrollVertically(1));
+        Matrix matrix2 = this.K;
+        matrix2.reset();
+        matrix2.postTranslate(0.0f, (getHeight() + scrollY) - pm.M(8.0f));
+        this.I.setLocalMatrix(matrix2);
+        Paint paint2 = this.J;
+        paint2.setAlpha((int) (e2 * 255.0f));
+        canvas.drawRect(0.0f, (getHeight() + scrollY) - pm.M(8.0f), getWidth(), getHeight() + scrollY, paint2);
+        canvas.restore();
+        canvas.restore();
     }
 
     @Override
-    public final void invalidate() {
-        if (this.P && getParent() != null) {
-            ((View) getParent()).invalidate();
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pm.M(150.0f), Integer.MIN_VALUE));
+    }
+
+    @Override
+    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
+        if (this.L) {
+            this.L = false;
+            return false;
         }
-        this.h.invalidate();
-        super.invalidate();
+        rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
+        rect.top = dd8.v(20.0f, this.M, rect.top);
+        rect.bottom = dd8.v(50.0f, this.M, rect.bottom);
+        return super.requestChildRectangleOnScreen(view, rect, z);
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        boolean z = this.P;
-        pcb pcbVar = this.a;
-        if (z) {
-            pcbVar.N0 = true;
-            pcbVar.n0((View) getParent());
-        } else {
-            pcbVar.n0(this);
+    public void setContainerHeight(float f) {
+        this.N = f;
+        x6a x6aVar = this.d;
+        if (x6aVar != null) {
+            x6aVar.requestLayout();
         }
-        pcbVar.H();
-        ex7.f(this.I).b(this, ex7.o5);
+    }
+
+    public void setOnSearchTextChange(yjf yjfVar) {
+        this.r = yjfVar;
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.n = true;
+        this.b.setText(charSequence);
+        this.n = false;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.J();
-        ex7.f(this.I).n(this, ex7.o5);
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        String M0 = fj6.M0(2131753889, null);
-        if (this.c != null) {
-            int i = 0;
-            while (true) {
-                if (i >= this.c.attributes.size()) {
-                    break;
-                }
-                u0c u0cVar = this.c.attributes.get(i);
-                if (u0cVar instanceof a1c) {
-                    String str = u0cVar.alt;
-                    if (str != null && str.length() > 0) {
-                        String str2 = u0cVar.alt;
-                        TextView textView = this.h;
-                        textView.setText(oz3.m(str2, textView.getPaint().getFontMetricsInt(), false, null, 0));
-                        M0 = zt6.q(u0cVar.alt, " ", M0, new StringBuilder());
-                    }
-                } else {
-                    i++;
-                }
+    public final void updateColors() {
+        wue wueVar = this.a;
+        n7 n7Var = this.b;
+        if (n7Var != null) {
+            try {
+                n7Var.setHintColor(ave.u0(ave.Gi, wueVar));
+                int i = ave.Hi;
+                n7Var.setCursorColor(ave.u0(i, wueVar));
+                n7Var.setHandlesColor(ave.u0(i, wueVar));
+            } catch (Exception e) {
+                qe4.g(e, true);
+                return;
             }
         }
-        accessibilityNodeInfo.setContentDescription(M0);
-        accessibilityNodeInfo.setEnabled(true);
+        pm.z3(this, ave.v0(null, ave.X5, false));
     }
 
-    public void setRecent(boolean z) {
-        this.H = z;
-    }
-
-    public void setScaled(boolean z) {
-        this.w = z;
-        this.s = System.currentTimeMillis();
-        invalidate();
-    }
-
-    public void setSticker(hha hhaVar) {
-        boolean z;
-        String str = hhaVar.b;
-        if (str != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        d(null, hhaVar, null, str, z, false);
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

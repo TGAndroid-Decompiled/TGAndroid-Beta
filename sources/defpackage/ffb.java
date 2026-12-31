@@ -1,42 +1,68 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
+import org.telegram.messenger.a;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class ffb implements RequestDelegate {
-    public final byte a = 1;
-    public final boolean b;
-    public final boolean c;
-    public final Object d;
-    public final Object e;
+public final class ffb {
+    public final byte a = 0;
+    public final hfb b;
+    public final Object c;
+    public final r9c d;
+    public Object e;
 
-    public ffb(xfb xfbVar, boolean z, fde fdeVar, boolean z2) {
-        this.d = xfbVar;
-        this.b = z;
-        this.e = fdeVar;
-        this.c = z2;
+    public ffb(hfb hfbVar, eac eacVar) {
+        this.b = hfbVar;
+        this.d = eacVar;
+        ?? tLObject = new TLObject();
+        tLObject.c = eacVar.emoji;
+        tLObject.d = (float) eacVar.temperature_c;
+        gfb gfbVar = new gfb(this, a.b, pm.p);
+        this.c = gfbVar;
+        gfbVar.setMaxWidth(pm.q.x);
+        gfbVar.setIsVideo(false);
+        gfbVar.d(zhf.w0, tLObject.c);
+        gfbVar.setText(tLObject.a());
+        gfbVar.e(3, eacVar.color);
+        gfbVar.f();
     }
 
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.d;
-        switch (b) {
+    public final void a(boolean z) {
+        switch (this.a) {
             case 0:
-                nm.h3(new a67((xfb) obj2, this.b, (fde) obj, tLObject, this.c));
+                ((l89) this.e).b(z);
                 return;
             default:
-                nm.h3(new ai7((TwoStepVerificationActivity) obj2, tL_error, tLObject, this.b, this.c, (Runnable) obj, (byte) 3));
+                gfb gfbVar = (gfb) this.c;
+                if (z) {
+                    gfbVar.O = true;
+                    if (gfbVar.P) {
+                        gfbVar.s.H();
+                        return;
+                    } else {
+                        gfbVar.r.H();
+                        return;
+                    }
+                }
+                gfbVar.O = false;
+                gfbVar.r.J();
+                gfbVar.s.J();
                 return;
         }
     }
 
-    public ffb(TwoStepVerificationActivity twoStepVerificationActivity, boolean z, boolean z2, Runnable runnable) {
-        this.d = twoStepVerificationActivity;
-        this.b = z;
-        this.c = z2;
-        this.e = runnable;
+    public ffb(hfb hfbVar, bac bacVar) {
+        this.b = hfbVar;
+        vcb vcbVar = new vcb(null);
+        this.c = vcbVar;
+        l89 l89Var = new l89(null);
+        this.e = l89Var;
+        this.d = bacVar;
+        if (bacVar.flipped) {
+            vcbVar.b(true, false);
+        }
+        if (bacVar.dark) {
+            vcbVar.a();
+        }
+        l89Var.i = true;
+        l89Var.e(p99.e(bacVar.reaction));
     }
 }

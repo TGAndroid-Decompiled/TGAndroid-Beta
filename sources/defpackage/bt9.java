@@ -1,44 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class bt9 extends u6f {
-    public static final int b = 0;
+import org.telegram.ui.Components.s;
+public final class bt9 implements Runnable {
+    public final byte a;
+    public final lh3 b;
 
-    static {
-        u6f.h(new u6f());
+    public bt9(lh3 lh3Var, byte b) {
+        this.a = b;
+        this.b = lh3Var;
     }
 
     @Override
-    public final void b(android.view.View r1, defpackage.v6f r2, boolean r3, defpackage.f8f r4, defpackage.l8f r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bt9.b(android.view.View, v6f, boolean, f8f, l8f):void");
-    }
-
-    @Override
-    public final boolean c(v6f v6fVar, v6f v6fVar2) {
-        if (v6fVar.d == v6fVar2.d) {
-            return true;
+    public final void run() {
+        long cameraFlipElapsedMs;
+        byte b = this.a;
+        lh3 lh3Var = this.b;
+        switch (b) {
+            case 0:
+                s sVar = (s) lh3Var.b;
+                sVar.v0 = true;
+                StringBuilder sb = new StringBuilder("RoundVideo camera flip first frame: elapsedMs=");
+                cameraFlipElapsedMs = sVar.getCameraFlipElapsedMs();
+                sb.append(cameraFlipElapsedMs);
+                qe4.b(sb.toString());
+                sVar.B();
+                return;
+            default:
+                s sVar2 = (s) lh3Var.b;
+                sVar2.w();
+                sVar2.x(true);
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
-        ct9 ct9Var = new ct9(context, uleVar);
-        ct9Var.setBackground(new nq9(yle.u0(yle.X5, uleVar)));
-        return ct9Var;
-    }
-
-    @Override
-    public final boolean e(v6f v6fVar, v6f v6fVar2) {
-        if (v6fVar.d == v6fVar2.d) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
     }
 }

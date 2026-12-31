@@ -1,47 +1,17 @@
 package defpackage;
-public final class rxg extends lxg {
-    public static final rxg e = new rxg(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+public final class rxg implements lw7 {
+    public static final rxg a = new Object();
 
-    public rxg(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+    static {
+        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final int c(Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i = this.d;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int g() {
-        return this.d;
-    }
-
-    @Override
-    public final Object get(int i) {
-        m8i.a(i, this.d);
-        Object obj = this.c[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final Object[] l() {
-        return this.c;
-    }
-
-    @Override
-    public final int size() {
-        return this.d;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

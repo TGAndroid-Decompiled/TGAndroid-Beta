@@ -1,33 +1,13 @@
 package defpackage;
+public final class ml extends c2 implements sx2 {
+    private volatile Object _preHandler;
 
-import android.app.Notification;
-import android.app.PictureInPictureParams;
-import android.content.Context;
-import android.graphics.SurfaceTexture;
-import org.telegram.messenger.FilesMigrationService;
-public abstract class ml {
-    public static Notification.Builder a(Context context, String str) {
-        return new Notification.Builder(context, str);
+    public ml() {
+        super(fk7.b);
+        this._preHandler = this;
     }
 
-    public static Notification.Builder b(FilesMigrationService filesMigrationService, String str) {
-        return new Notification.Builder(filesMigrationService, str);
-    }
-
-    public static PictureInPictureParams.Builder c() {
-        return new PictureInPictureParams.Builder();
-    }
-
-    public static SurfaceTexture d() {
-        return new SurfaceTexture(false);
-    }
-
-    public static void e() {
-    }
-
-    public static void f() {
-    }
-
-    public static void g() {
+    public final void d(java.lang.Throwable r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ml.d(java.lang.Throwable):void");
     }
 }

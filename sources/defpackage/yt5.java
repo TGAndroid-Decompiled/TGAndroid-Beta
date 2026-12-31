@@ -1,118 +1,104 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.graphics.drawable.BitmapDrawable;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.util.ArrayList;
-public final class yt5 implements Runnable {
-    public final File a;
-    public final byte b;
-    public final xt5 c;
-    public final zt5 d;
+import android.app.Notification;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.pm.PackageInfo;
+import android.hardware.display.DisplayManager;
+import android.view.Display;
+import android.view.ViewConfiguration;
+import android.webkit.WebView;
+public abstract class yt5 {
+    public static Context a;
+    public static Boolean b;
 
-    public yt5(zt5 zt5Var, int i, File file, xt5 xt5Var) {
-        this.d = zt5Var;
-        this.b = i;
-        this.a = file;
-        this.c = xt5Var;
+    public static Notification.Builder a(Context context, String str) {
+        return new Notification.Builder(context, str);
     }
 
-    public final void a() {
-        this.d.s.b(new va5(this, pg4.t(null, this.c.a), (byte) 21));
-    }
-
-    @Override
-    public final void run() {
-        int min;
-        int i;
-        Bitmap createScaledBitmap;
-        File file = this.a;
-        xt5 xt5Var = this.c;
-        try {
-            String str = "q_" + xt5Var.a.dc_id + "_" + xt5Var.a.id;
-            File file2 = new File(pg4.B(4), str.concat(".jpg"));
-            try {
-                if (!file2.exists() && file.exists()) {
-                    if (xt5Var.e) {
-                        Point point = nm.q;
-                        min = Math.max(point.x, point.y);
-                    } else {
-                        Point point2 = nm.q;
-                        min = Math.min(180, Math.min(point2.x, point2.y) / 4);
-                    }
-                    byte b = this.b;
-                    Bitmap bitmap = null;
-                    if (b == 0) {
-                        float f = min;
-                        bitmap = zt5.H(file.toString(), null, f, f, false);
-                    } else {
-                        int i2 = 2;
-                        if (b == 2) {
-                            String file3 = file.toString();
-                            if (!xt5Var.e) {
-                                i2 = 1;
-                            }
-                            bitmap = oha.q(i2, file3);
-                        } else if (b == 3) {
-                            String lowerCase = file.toString().toLowerCase();
-                            if (lowerCase.endsWith("mp4")) {
-                                String file4 = file.toString();
-                                if (!xt5Var.e) {
-                                    i2 = 1;
-                                }
-                                bitmap = oha.q(i2, file4);
-                            } else if (lowerCase.endsWith(".jpg") || lowerCase.endsWith(".jpeg") || lowerCase.endsWith(".png") || lowerCase.endsWith(".gif")) {
-                                float f2 = min;
-                                bitmap = zt5.H(lowerCase, null, f2, f2, false);
-                            }
-                        }
-                    }
-                    if (bitmap == null) {
-                        a();
-                        return;
-                    }
-                    int width = bitmap.getWidth();
-                    int height = bitmap.getHeight();
-                    if (width != 0 && height != 0) {
-                        float f3 = width;
-                        float f4 = min;
-                        float f5 = height;
-                        float min2 = Math.min(f3 / f4, f5 / f4);
-                        if (min2 > 1.0f && (createScaledBitmap = Bitmap.createScaledBitmap(bitmap, (int) (f3 / min2), (int) (f5 / min2), true)) != bitmap) {
-                            bitmap.recycle();
-                            bitmap = createScaledBitmap;
-                        }
-                        FileOutputStream fileOutputStream = new FileOutputStream(file2);
-                        Bitmap.CompressFormat compressFormat = Bitmap.CompressFormat.JPEG;
-                        if (xt5Var.e) {
-                            i = 83;
-                        } else {
-                            i = 60;
-                        }
-                        bitmap.compress(compressFormat, i, fileOutputStream);
-                        try {
-                            fileOutputStream.close();
-                        } catch (Exception e) {
-                            ug4.g(e, true);
-                        }
-                        nm.h3(new j35(this, str, new ArrayList(xt5Var.c), new BitmapDrawable(bitmap), new ArrayList(xt5Var.d), (byte) 10));
-                        return;
-                    }
-                    a();
-                    return;
-                }
-                a();
-            } catch (Throwable th) {
-                th = th;
-                ug4.g(th, true);
-                a();
-            }
-        } catch (Throwable th2) {
-            th = th2;
-            ug4.g(th, true);
-            a();
+    public static boolean b(Context context) {
+        Display display;
+        Display.HdrCapabilities hdrCapabilities;
+        DisplayManager displayManager = (DisplayManager) context.getSystemService("display");
+        if (displayManager != null) {
+            display = displayManager.getDisplay(0);
+        } else {
+            display = null;
         }
+        if (display == null || !display.isHdr() || (hdrCapabilities = display.getHdrCapabilities()) == null) {
+            return false;
+        }
+        for (int i : hdrCapabilities.getSupportedHdrTypes()) {
+            if (i == 1) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static PackageInfo c() {
+        return WebView.getCurrentWebViewPackage();
+    }
+
+    public static float d(ViewConfiguration viewConfiguration) {
+        return viewConfiguration.getScaledHorizontalScrollFactor();
+    }
+
+    public static float e(ViewConfiguration viewConfiguration) {
+        return viewConfiguration.getScaledVerticalScrollFactor();
+    }
+
+    public static synchronized boolean f(Context context) {
+        Boolean bool;
+        Boolean bool2;
+        synchronized (yt5.class) {
+            Context applicationContext = context.getApplicationContext();
+            Context context2 = a;
+            if (context2 != null && (bool2 = b) != null && context2 == applicationContext) {
+                return bool2.booleanValue();
+            }
+            b = null;
+            if (s6i.a()) {
+                bool = Boolean.valueOf(applicationContext.getPackageManager().isInstantApp());
+                b = bool;
+            } else {
+                try {
+                    context.getClassLoader().loadClass("com.google.android.instantapps.supervisor.InstantAppsRuntime");
+                    bool = Boolean.TRUE;
+                    b = bool;
+                } catch (ClassNotFoundException unused) {
+                    bool = Boolean.FALSE;
+                    b = bool;
+                }
+            }
+            a = applicationContext;
+            return bool.booleanValue();
+        }
+    }
+
+    public static Intent g(Context context, BroadcastReceiver broadcastReceiver, IntentFilter intentFilter, int i) {
+        return context.registerReceiver(broadcastReceiver, intentFilter, null, null, i);
+    }
+
+    public static void h(Notification.Builder builder) {
+        builder.setBadgeIconType(0);
+    }
+
+    public static void i(Notification.Builder builder, int i) {
+        builder.setGroupAlertBehavior(i);
+    }
+
+    public static void j(Notification.Builder builder) {
+        builder.setSettingsText(null);
+    }
+
+    public static void k(Notification.Builder builder, String str) {
+        builder.setShortcutId(str);
+    }
+
+    public static void l(Notification.Builder builder, long j) {
+        builder.setTimeoutAfter(j);
     }
 }

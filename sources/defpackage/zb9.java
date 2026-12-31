@@ -1,6 +1,9 @@
 package defpackage;
-public abstract class zb9 {
-    public static final int[] a = {16843036, 16843156, 16843157, 16843158, 16843532, 16843533};
-    public static final int[] b = {16842960, 16843161};
-    public static final int[] c = {16843161, 16843849, 16843850, 16843851};
+
+import android.widget.EdgeEffect;
+import androidx.recyclerview.widget.RecyclerView;
+public class zb9 {
+    public EdgeEffect a(RecyclerView recyclerView, int i) {
+        return new EdgeEffect(recyclerView.getContext());
+    }
 }

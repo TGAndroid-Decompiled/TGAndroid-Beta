@@ -1,88 +1,128 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class u1a {
-    public static final Pattern c = Pattern.compile("[0-9]+");
-    public int a;
-    public ArrayList b;
+import android.view.WindowManager;
+import java.util.Arrays;
+import java.util.Locale;
+import org.telegram.ui.SecretMediaViewer;
+public final class u1a implements Runnable {
+    public final byte a;
+    public final SecretMediaViewer b;
 
-    public final String a(String str, String str2, String str3, boolean z) {
-        int i;
-        int length = str.length();
-        int i2 = this.a;
-        if (length >= i2) {
-            int i3 = 0;
-            Matcher matcher = c.matcher(str.substring(0, i2));
-            if (matcher.find()) {
-                i = Integer.parseInt(matcher.group(0));
-            } else {
-                i = 0;
-            }
-            ArrayList arrayList = this.b;
-            int size = arrayList.size();
-            int i4 = 0;
-            while (i4 < size) {
-                Object obj = arrayList.get(i4);
-                i4++;
-                lh8 lh8Var = (lh8) obj;
-                if (i >= lh8Var.a && i <= lh8Var.b && str.length() <= lh8Var.c) {
-                    if (z) {
-                        int i5 = lh8Var.d;
-                        if (((i5 & 3) == 0 && str3 == null && str2 == null) || ((str3 != null && (i5 & 1) != 0) || (str2 != null && (i5 & 2) != 0))) {
-                            return lh8Var.a(str, str2, str3);
+    public u1a(SecretMediaViewer secretMediaViewer, byte b) {
+        this.a = b;
+        this.b = secretMediaViewer;
+    }
+
+    @Override
+    public final void run() {
+        Locale locale;
+        String format;
+        String format2;
+        byte b = this.a;
+        SecretMediaViewer secretMediaViewer = this.b;
+        switch (b) {
+            case 0:
+                secretMediaViewer.M0 = null;
+                secretMediaViewer.o0 = (byte) 0;
+                secretMediaViewer.e.setLayerType(0, null);
+                secretMediaViewer.e.setVisibility(4);
+                secretMediaViewer.s = false;
+                secretMediaViewer.P = null;
+                secretMediaViewer.O = false;
+                secretMediaViewer.j();
+                pm.i3(new u1a(secretMediaViewer, (byte) 4), 50L);
+                return;
+            case 1:
+                o2a o2aVar = secretMediaViewer.e;
+                if (o2aVar != null) {
+                    o2aVar.setLayerType(0, null);
+                    secretMediaViewer.e.setVisibility(4);
+                    secretMediaViewer.o0 = (byte) 0;
+                    secretMediaViewer.s = false;
+                    secretMediaViewer.P = null;
+                    secretMediaViewer.O = false;
+                    secretMediaViewer.j();
+                    pm.i3(new u1a(secretMediaViewer, (byte) 4), 50L);
+                    secretMediaViewer.e.setScaleX(1.0f);
+                    secretMediaViewer.e.setScaleY(1.0f);
+                    return;
+                }
+                return;
+            case 2:
+                hh8 hh8Var = secretMediaViewer.H;
+                if (hh8Var != null) {
+                    long S = hh8Var.S();
+                    long U = secretMediaViewer.H.U();
+                    if (U == -9223372036854775807L) {
+                        S = 0;
+                        U = 0;
+                    }
+                    if (U > 0) {
+                        kof kofVar = secretMediaViewer.S;
+                        if (!kofVar.f) {
+                            kofVar.h(false, ((float) S) / ((float) U));
+                            secretMediaViewer.T.invalidate();
                         }
-                    } else if (str3 == null) {
-                        if (str2 == null) {
-                            return lh8Var.a(str, str2, str3);
-                        }
-                        if (str2 == null && (lh8Var.d & 2) != 0) {
-                            return lh8Var.a(str, str2, str3);
-                        }
+                    }
+                    int[] iArr = secretMediaViewer.l1;
+                    Arrays.fill(iArr, 0);
+                    int[] iArr2 = secretMediaViewer.m1;
+                    Arrays.fill(iArr2, 0);
+                    hh8 hh8Var2 = secretMediaViewer.H;
+                    if (hh8Var2 != null) {
+                        long max = Math.max(0L, hh8Var2.S()) / 1000;
+                        long max2 = Math.max(0L, secretMediaViewer.H.U()) / 1000;
+                        iArr[0] = (int) (max / 60);
+                        iArr[1] = (int) (max % 60);
+                        iArr2[0] = (int) (max2 / 60);
+                        iArr2[1] = (int) (max2 % 60);
+                    }
+                    int i = iArr[0];
+                    if (i >= 60) {
+                        locale = Locale.ROOT;
+                        format = String.format(locale, "%02d:%02d:%02d", Integer.valueOf(i / 60), Integer.valueOf(iArr[0] % 60), Integer.valueOf(iArr[1]));
                     } else {
-                        if ((lh8Var.d & 1) != 0) {
-                            return lh8Var.a(str, str2, str3);
-                        }
-                        if (str2 == null) {
-                            continue;
-                        } else {
-                            return lh8Var.a(str, str2, str3);
-                        }
+                        locale = Locale.ROOT;
+                        format = String.format(locale, "%02d:%02d", Integer.valueOf(i), Integer.valueOf(iArr[1]));
                     }
+                    int i2 = iArr2[0];
+                    if (i2 >= 60) {
+                        format2 = String.format(locale, "%02d:%02d:%02d", Integer.valueOf(i2 / 60), Integer.valueOf(iArr2[0] % 60), Integer.valueOf(iArr2[1]));
+                    } else {
+                        format2 = String.format(locale, "%02d:%02d", Integer.valueOf(i2), Integer.valueOf(iArr2[1]));
+                    }
+                    secretMediaViewer.U.l(format + " / " + format2, false);
+                    if (secretMediaViewer.H.c0()) {
+                        pm.i3(secretMediaViewer.k1, 17L);
+                        return;
+                    }
+                    return;
                 }
-            }
-            if (!z) {
-                if (str2 != null) {
-                    ArrayList arrayList2 = this.b;
-                    int size2 = arrayList2.size();
-                    while (i3 < size2) {
-                        Object obj2 = arrayList2.get(i3);
-                        i3++;
-                        lh8 lh8Var2 = (lh8) obj2;
-                        if (i >= lh8Var2.a && i <= lh8Var2.b && str.length() <= lh8Var2.c && (str3 == null || (lh8Var2.d & 1) != 0)) {
-                            return lh8Var2.a(str, str2, str3);
-                        }
-                    }
-                    return null;
-                } else if (str3 != null) {
-                    ArrayList arrayList3 = this.b;
-                    int size3 = arrayList3.size();
-                    while (i3 < size3) {
-                        Object obj3 = arrayList3.get(i3);
-                        i3++;
-                        lh8 lh8Var3 = (lh8) obj3;
-                        if (i >= lh8Var3.a && i <= lh8Var3.b && str.length() <= lh8Var3.c && (str2 == null || (lh8Var3.d & 2) != 0)) {
-                            return lh8Var3.a(str, str2, str3);
-                        }
-                    }
-                    return null;
-                } else {
-                    return null;
+                return;
+            case 3:
+                secretMediaViewer.n(false, true);
+                return;
+            default:
+                vq5 vq5Var = secretMediaViewer.k0;
+                if (vq5Var != null) {
+                    vq5Var.a();
+                    secretMediaViewer.k0 = null;
                 }
-            }
-            return null;
+                secretMediaViewer.h.e0(null);
+                try {
+                    if (secretMediaViewer.d.getParent() != null) {
+                        ((WindowManager) secretMediaViewer.b.getSystemService("window")).removeView(secretMediaViewer.d);
+                    }
+                } catch (Exception e) {
+                    qe4.g(e, true);
+                }
+                secretMediaViewer.l0 = false;
+                return;
         }
-        return null;
+    }
+
+    public u1a(SecretMediaViewer secretMediaViewer, li8 li8Var, byte b) {
+        this.a = b;
+        this.b = secretMediaViewer;
     }
 }

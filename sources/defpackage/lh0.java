@@ -1,3 +1,14 @@
 package defpackage;
-public interface lh0 {
+
+import java.nio.ByteBuffer;
+public abstract class lh0 {
+    public int a;
+    public int b;
+    public int c;
+
+    public final int a() {
+        return this.b + 1 + this.c;
+    }
+
+    public abstract void b(ByteBuffer byteBuffer);
 }

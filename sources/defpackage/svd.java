@@ -6,28 +6,21 @@ import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class svd extends TLMethod {
-    public y4c community;
-    private int flags;
-    public g8c peer;
-    public boolean reject;
+    public w7c bot_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "communities.togglePeerLinkRequestApproval";
+        return "account.confirmBotConnection";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1937630808);
-        int flag = TLObject.setFlag(this.flags, 1, this.reject);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.community.serializeToStream(outputSerializedData);
-        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1743593320);
+        this.bot_id.serializeToStream(outputSerializedData);
     }
 }

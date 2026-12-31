@@ -1,174 +1,88 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class tk9 extends Drawable {
-    public final qm3 e;
-    public final qm3 f;
-    public float h;
-    public float i;
-    public final Rect a = new Rect();
-    public final i63 b = tw3.b;
-    public final int c = nm.M(24.0f);
-    public final int d = nm.M(24.0f);
-    public long g = -1;
+import android.graphics.RectF;
+import android.view.KeyEvent;
+public final class tk9 extends cqa {
+    public boolean a0;
+    public final Paint b0;
+    private final Path c0;
+    public final RectF d0;
+    public final zk9 e0;
 
-    public tk9() {
-        qm3 qm3Var = new qm3((byte) 2);
-        this.e = qm3Var;
-        qm3Var.b.setColor(-2130706433);
-        qm3 qm3Var2 = new qm3((byte) 2);
-        this.f = qm3Var2;
-        qm3Var2.b.setColor(-2130706433);
-    }
-
-    public final void a(Canvas canvas, float f) {
-        Rect bounds = getBounds();
-        float interpolation = this.b.getInterpolation(f);
-        Rect rect = this.a;
-        rect.left = (int) (nm.M(2.0f) * this.h);
-        int M = bounds.bottom - ((int) (nm.M(6.0f) * this.i));
-        rect.bottom = M;
-        rect.right = bounds.right - rect.left;
-        rect.top = M - ((int) (nm.M(4.0f) * this.i));
-        qm3 qm3Var = this.f;
-        qm3Var.setBounds(rect);
-        qm3Var.draw(canvas);
-        int M2 = nm.M(12.0f);
-        rect.right = M2;
-        rect.left = M2;
-        int M3 = nm.M(8.0f);
-        rect.bottom = M3;
-        rect.top = M3;
-        rect.inset(-nm.M(nm.Y1(interpolation, 10, 11)), -nm.M(nm.Y1(interpolation, 2, 3)));
-        qm3 qm3Var2 = this.e;
-        qm3Var2.setBounds(rect);
-        qm3Var2.setAlpha(nm.Y1(interpolation, 128, 255));
-        qm3Var2.draw(canvas);
-    }
-
-    public final void b(Canvas canvas, float f) {
-        Rect bounds = getBounds();
-        float interpolation = this.b.getInterpolation(f);
-        Rect rect = this.a;
-        rect.left = (int) (nm.M(2.0f) * this.h);
-        int M = bounds.bottom - ((int) (nm.M(6.0f) * this.i));
-        rect.bottom = M;
-        rect.right = bounds.right - rect.left;
-        rect.top = M - ((int) (nm.M(4.0f) * this.i));
-        rect.offset(0, nm.M(nm.Y1(interpolation, 0, -8)));
-        qm3 qm3Var = this.f;
-        qm3Var.setBounds(rect);
-        qm3Var.draw(canvas);
-        rect.left = (int) (nm.O(nm.Y1(interpolation, 1, 2)) * this.h);
-        int O = (int) (nm.O(nm.Y1(interpolation, 5, 6)) * this.i);
-        rect.top = O;
-        rect.right = bounds.right - rect.left;
-        rect.bottom = O + ((int) (nm.O(nm.Y1(interpolation, 6, 4)) * this.i));
-        rect.offset(0, nm.M(nm.Y1(interpolation, 0, 8)));
-        qm3 qm3Var2 = this.e;
-        qm3Var2.setBounds(rect);
-        qm3Var2.setAlpha(255);
-        qm3Var2.draw(canvas);
-    }
-
-    public final void c(Canvas canvas, float f) {
-        Rect bounds = getBounds();
-        float interpolation = this.b.getInterpolation(f);
-        Rect rect = this.a;
-        rect.left = (int) (nm.M(2.0f) * this.h);
-        int M = bounds.bottom - ((int) (nm.M(6.0f) * this.i));
-        rect.bottom = M;
-        rect.right = bounds.right - rect.left;
-        rect.top = M - ((int) (nm.M(4.0f) * this.i));
-        rect.offset(0, nm.M(-8.0f));
-        qm3 qm3Var = this.f;
-        qm3Var.setBounds(rect);
-        qm3Var.draw(canvas);
-        rect.left = (int) (nm.O(2.0f) * this.h);
-        int O = (int) (nm.O(6.0f) * this.i);
-        rect.top = O;
-        rect.right = bounds.right - rect.left;
-        rect.bottom = O + ((int) (nm.O(4.0f) * this.i));
-        rect.offset(0, nm.M(8.0f));
-        qm3 qm3Var2 = this.e;
-        qm3Var2.setBounds(rect);
-        qm3Var2.setAlpha(nm.Y1(interpolation, 255, 128));
-        qm3Var2.draw(canvas);
+    public tk9(zk9 zk9Var, Context context) {
+        super(context, null);
+        this.e0 = zk9Var;
+        this.b0 = new Paint(1);
+        this.c0 = new Path();
+        this.d0 = new RectF();
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        if (this.g > 0) {
-            int currentTimeMillis = (int) (System.currentTimeMillis() - this.g);
-            int i = currentTimeMillis - 300;
-            if (i >= 0) {
-                if (i < 150) {
-                    a(canvas, i / 150.0f);
-                } else {
-                    int i2 = currentTimeMillis - 750;
-                    if (i2 >= 0) {
-                        if (i2 < 200) {
-                            b(canvas, i2 / 200.0f);
-                        } else {
-                            int i3 = currentTimeMillis - 1250;
-                            if (i3 >= 0) {
-                                if (i3 < 150) {
-                                    c(canvas, i3 / 150.0f);
-                                } else {
-                                    c(canvas, 1.0f);
-                                    if (currentTimeMillis - 1400 >= 100) {
-                                        this.g = System.currentTimeMillis();
-                                    }
-                                }
-                            } else {
-                                b(canvas, 1.0f);
-                            }
-                        }
-                    } else {
-                        a(canvas, 1.0f);
-                    }
-                }
-            } else {
-                a(canvas, 0.0f);
+    public final void dispatchDraw(Canvas canvas) {
+        zk9 zk9Var = this.e0;
+        Rect rect = zk9Var.x;
+        int q1 = ave.q1(zk9Var.M, zk9Var.getThemedColor(ave.X5));
+        Paint paint = this.b0;
+        paint.setColor(q1);
+        if (zk9Var.I && zk9Var.y != null) {
+            RectF rectF = this.d0;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            rectF.inset(-pm.M(7.0f), -pm.M(7.0f));
+            float V1 = pm.V1(pm.O(22.0f), 0.0f, zk9Var.M);
+            pm.Z1(zk9Var.M, zk9Var.H, rectF, rectF);
+            rect.set(zk9Var.y.getBounds());
+            zk9Var.y.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+            zk9Var.y.s(V1);
+            zk9Var.y.setAlpha((int) ((1.0f - zk9Var.M) * 255.0f));
+            zk9Var.y.draw(canvas);
+            zk9Var.y.setBounds(rect);
+            rectF.inset(pm.M(7.0f), pm.M(7.0f));
+            canvas.drawRoundRect(rectF, V1, V1, paint);
+            if (zk9Var.w != null) {
+                canvas.save();
+                canvas.translate(pm.Y1(zk9Var.M, zk9Var.K[0], zk9Var.L[0]), pm.Y1(zk9Var.M, zk9Var.K[1], zk9Var.L[1]));
+                canvas.saveLayerAlpha(0.0f, 0.0f, zk9Var.w.getWidth(), zk9Var.w.getHeight(), (int) ((1.0f - zk9Var.M) * 255.0f), 31);
+                zk9Var.w.draw(canvas);
+                canvas.restore();
+                canvas.restore();
+                canvas.save();
+                canvas.translate(pm.V1(rectF.right, (zk9Var.C0.getX() + (zk9Var.e0.getX() + (zk9Var.d0.getX() + zk9Var.c0.getX()))) + zk9Var.C0.getWidth(), zk9Var.M) - zk9Var.w.s2.getWidth(), pm.V1(rectF.bottom, (zk9Var.C0.getY() + (zk9Var.e0.getY() + (zk9Var.d0.getY() + zk9Var.c0.getY()))) + zk9Var.C0.getHeight(), zk9Var.M) - zk9Var.w.s2.getHeight());
+                canvas.saveLayerAlpha(-pm.M(6.0f), -pm.M(6.0f), zk9Var.w.s2.getWidth(), zk9Var.w.s2.getHeight(), (int) ((1.0f - zk9Var.M) * 255.0f), 31);
+                zk9Var.w.s2.draw(canvas);
+                canvas.restore();
+                canvas.restore();
             }
-            invalidateSelf();
+            canvas.save();
+            super.dispatchDraw(canvas);
+            canvas.restore();
             return;
         }
-        a(canvas, 0.0f);
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+        super.dispatchDraw(canvas);
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return this.d;
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        int action = keyEvent.getAction();
+        zk9 zk9Var = this.e0;
+        if (action == 0 && keyEvent.getKeyCode() == 47 && keyEvent.isCtrlPressed()) {
+            if (zk9Var.z0()) {
+                os2.v(null, 2131745531, new j41(zk9Var.b0, zk9Var.getResourceProvider()), 2131623990, 36);
+                return true;
+            }
+        } else if (!zk9Var.T.m3(keyEvent)) {
+            return super.dispatchKeyEvent(keyEvent);
+        }
+        return true;
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        return this.c;
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        this.h = rect.width() / this.c;
-        this.i = rect.height() / this.d;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.e.setColorFilter(colorFilter);
-        this.f.setColorFilter(colorFilter);
-        invalidateSelf();
-    }
-
-    @Override
-    public final void setAlpha(int i) {
+    public final boolean dispatchTouchEvent(android.view.MotionEvent r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tk9.dispatchTouchEvent(android.view.MotionEvent):boolean");
     }
 }

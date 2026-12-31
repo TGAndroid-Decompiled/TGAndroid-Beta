@@ -1,28 +1,17 @@
 package defpackage;
-public final class tah extends s8f {
-    public boolean b;
-    public final Object c;
+public final class tah implements lw7 {
+    public static final tah a = new Object();
 
-    public tah(Object obj) {
-        super((byte) 12);
-        this.c = obj;
+    static {
+        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)));
     }
 
     @Override
-    public final boolean hasNext() {
-        if (!this.b) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (!this.b) {
-            this.b = true;
-            return this.c;
-        }
-        wa5.o();
-        return null;
+        throw new ClassCastException();
     }
 }

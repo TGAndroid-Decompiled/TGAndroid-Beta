@@ -2,24 +2,28 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class muc extends juc {
+public final class muc extends huc {
+    public byte[] file_hash;
+    public String text;
+    public suc type;
+
     @Override
     public final String getName() {
-        return "stickerSetMultiCovered";
+        return "secureValueErrorFrontSide";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.set = TLRPC.StickerSet.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.covers = Vector.deserialize(inputSerializedData, new nfe((byte) 10), z);
+        this.type = suc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.file_hash = inputSerializedData.readByteArray(z);
+        this.text = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(872932635);
-        this.set.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.covers);
+        outputSerializedData.writeInt32(12467706);
+        this.type.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByteArray(this.file_hash);
+        outputSerializedData.writeString(this.text);
     }
 }

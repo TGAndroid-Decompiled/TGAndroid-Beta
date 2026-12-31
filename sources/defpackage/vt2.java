@@ -1,35 +1,41 @@
 package defpackage;
+public final class vt2 {
+    public final float a;
+    public final double b;
+    public final int c;
+    public final long d;
+    public int e;
 
-import org.telegram.messenger.voip.ConferenceCall;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class vt2 implements RequestDelegate {
-    public final byte a;
-    public final ConferenceCall b;
-    public final long c;
-
-    public vt2(ConferenceCall conferenceCall, long j, byte b) {
-        this.a = b;
-        this.b = conferenceCall;
-        this.c = j;
+    public vt2(float f, int i, long j) {
+        boolean z;
+        boolean z2;
+        if (j > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        a7i.f(z);
+        if (f > 0.0f) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        a7i.f(z2);
+        a7i.f(0 < j);
+        this.d = j;
+        this.a = f;
+        this.c = Math.max(Math.round((((float) j) / 1000000.0f) * f), 1);
+        this.b = 1000000.0f / f;
     }
 
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        long j = this.c;
-        ConferenceCall conferenceCall = this.b;
-        switch (b) {
-            case 0:
-                conferenceCall.lambda$updateParticipants$11(j, tLObject, tL_error);
-                return;
-            case 1:
-                conferenceCall.lambda$pull_outbound$6(j, tLObject, tL_error);
-                return;
-            default:
-                conferenceCall.lambda$kick$13(j, tLObject, tL_error);
-                return;
+    public final vt2 a() {
+        return new vt2(this.a, 0, this.d);
+    }
+
+    public final boolean b() {
+        if (this.e < this.c) {
+            return true;
         }
+        return false;
     }
 }

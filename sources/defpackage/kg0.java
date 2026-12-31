@@ -1,43 +1,41 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import java.util.ArrayList;
-public final class kg0 extends nh0 {
-    @Override
-    public float getMinDistance() {
-        return 0.1f;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class kg0 extends e4 {
+    public static final Parcelable.Creator<kg0> CREATOR = new cch((byte) 24);
+    public String H;
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public String h;
+    public String n;
+    public String r;
+    public String s;
+    public String w;
+    public String x;
+    public String y;
 
     @Override
-    public final void k(android.graphics.Canvas r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kg0.k(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        F();
-        k(canvas);
-        i(canvas);
-        ArrayList arrayList = this.b;
-        this.q0 = arrayList.size();
-        int i = 0;
-        while (true) {
-            this.r0 = i;
-            int i2 = this.r0;
-            if (i2 < this.q0) {
-                l(canvas, (hm1) arrayList.get(i2));
-                p(canvas, (hm1) arrayList.get(this.r0));
-                i = this.r0 + 1;
-            } else {
-                j(canvas);
-                m(canvas);
-                super.onDraw(canvas);
-                return;
-            }
-        }
-    }
-
-    @Override
-    public final void o(Canvas canvas) {
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.l(parcel, 2, this.a);
+        o8i.l(parcel, 3, this.b);
+        o8i.l(parcel, 4, this.c);
+        o8i.l(parcel, 5, this.d);
+        o8i.l(parcel, 6, this.e);
+        o8i.l(parcel, 7, this.f);
+        o8i.l(parcel, 8, this.h);
+        o8i.l(parcel, 9, this.n);
+        o8i.l(parcel, 10, this.r);
+        o8i.l(parcel, 11, this.s);
+        o8i.l(parcel, 12, this.w);
+        o8i.l(parcel, 13, this.x);
+        o8i.l(parcel, 14, this.y);
+        o8i.l(parcel, 15, this.H);
+        o8i.s(parcel, r);
     }
 }

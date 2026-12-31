@@ -1,3 +1,5 @@
 package defpackage;
-public final class ss6 extends e1f {
+
+import android.support.v4.media.session.c;
+public class ss6 extends c {
 }

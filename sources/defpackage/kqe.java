@@ -1,44 +1,108 @@
 package defpackage;
-public interface kqe {
-    void F(float f);
 
-    void H(boolean z);
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class kqe extends FrameLayout {
+    public final mqe a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
 
-    void K(float f, int i);
+    public kqe(mqe mqeVar, View view, boolean z) {
+        super(mqeVar.getContext());
+        this.a = mqeVar;
+        setWillNotDraw(false);
+        if (!z) {
+            setPadding(pm.M(12.66f), pm.M(9.33f), pm.M(12.66f), pm.M(9.33f));
+        }
+        addView(view, g2i.c(-1.0f, -1));
+    }
 
-    void O(float f);
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float f;
+        float f2;
+        float f3;
+        Path path;
+        float f4;
+        Path path2;
+        Path path3;
+        Path path4;
+        boolean z = this.c;
+        mqe mqeVar = this.a;
+        if (!z && !this.d) {
+            if (this.b) {
+                float f5 = mqeVar.h;
+                float f6 = mqeVar.h;
+                canvas2 = canvas;
+                canvas2.drawRect(f5, f5, getWidth() + f6, getHeight() + f6, mqeVar.d);
+            } else {
+                canvas2 = canvas;
+            }
+            float f7 = mqeVar.h;
+            float f8 = mqeVar.h;
+            canvas2.drawRect(f7, f7, getWidth() - f8, getHeight() + f8, mqeVar.e);
+        } else {
+            canvas2 = canvas;
+            float M = pm.M(10.0f);
+            float[] fArr = mqeVar.c;
+            float f9 = mqeVar.h;
+            boolean z2 = this.c;
+            if (z2) {
+                f = M;
+            } else {
+                f = 0.0f;
+            }
+            fArr[1] = f;
+            fArr[0] = f;
+            if (z2) {
+                f2 = M;
+            } else {
+                f2 = 0.0f;
+            }
+            fArr[3] = f2;
+            fArr[2] = f2;
+            boolean z3 = this.d;
+            if (z3) {
+                f3 = M;
+            } else {
+                f3 = 0.0f;
+            }
+            fArr[5] = f3;
+            fArr[4] = f3;
+            if (!z3) {
+                M = 0.0f;
+            }
+            fArr[7] = M;
+            fArr[6] = M;
+            path = mqeVar.b;
+            path.rewind();
+            RectF rectF = pm.P;
+            float width = getWidth() - f9;
+            float height = getHeight();
+            if (this.d) {
+                f4 = -1.0f;
+            } else {
+                f4 = 1.0f;
+            }
+            rectF.set(f9, f9, width, (f4 * f9) + height);
+            path2 = mqeVar.b;
+            path2.addRoundRect(rectF, mqeVar.c, Path.Direction.CW);
+            if (this.b) {
+                path4 = mqeVar.b;
+                canvas2.drawPath(path4, mqeVar.d);
+            }
+            path3 = mqeVar.b;
+            canvas2.drawPath(path3, mqeVar.e);
+        }
+        super.onDraw(canvas2);
+    }
 
-    void S(long j);
-
-    void W(boolean z);
-
-    void X(float f, int i);
-
-    void Y(float f);
-
-    void Z(float f);
-
-    void d(int i);
-
-    void d0(float f, int i);
-
-    void e0(float f);
-
-    void g(float f);
-
-    void g0();
-
-    void j0(float f);
-
-    void l0(int i, long j);
-
-    void n(float f);
-
-    void r(long j, boolean z);
-
-    void r0(long j);
-
-    void u();
-
-    void z(boolean z, float f);
+    public void setFilled(boolean z) {
+        this.b = z;
+    }
 }

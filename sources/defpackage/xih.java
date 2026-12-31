@@ -1,15 +1,17 @@
 package defpackage;
-public final class xih implements s08 {
+public final class xih implements lw7 {
     public static final xih a = new Object();
-    public static final lf4 b = new lf4("maxLabels", h50.o(zkg.i(kqg.class, new cpg(1))));
-    public static final lf4 c = new lf4("confidenceThreshold", h50.o(zkg.i(kqg.class, new cpg(2))));
-    public static final lf4 d = new lf4("customLocalModelOptions", h50.o(zkg.i(kqg.class, new cpg(3))));
+
+    static {
+        emg.o(loa.q(ykg.class, emg.k(loa.q(ykg.class, new xjg(1)), 2)));
+    }
 
     @Override
     public final void a(Object obj, Object obj2) {
-        t08 t08Var = (t08) obj2;
-        t08Var.a(b, null);
-        t08Var.a(c, ((f3i) obj).a);
-        t08Var.a(d, null);
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

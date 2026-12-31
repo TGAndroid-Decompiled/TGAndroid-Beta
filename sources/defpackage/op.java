@@ -1,7 +1,12 @@
 package defpackage;
+public final class op {
+    public final iv5 a;
+    public final mp b;
+    public final String c;
 
-import java.util.Arrays;
-import java.util.HashSet;
-public abstract class op {
-    public static final HashSet a = new HashSet(Arrays.asList(q0g.a.U()));
+    public op(String str, iv5 iv5Var, mp mpVar) {
+        this.c = str;
+        this.a = iv5Var;
+        this.b = mpVar;
+    }
 }

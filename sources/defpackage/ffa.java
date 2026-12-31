@@ -1,46 +1,82 @@
 package defpackage;
 
-import java.util.HashMap;
-import org.telegram.tgnet.TLMethod;
-public final class ffa implements Runnable {
-    public final byte a;
-    public final oha b;
-    public final TLMethod c;
-    public final dc7 d;
-    public final String e;
-    public final aha f;
-    public final boolean h;
-    public final aha n;
-    public final Object r;
-    public final HashMap s;
-    public final boolean w;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class ffa extends zef {
+    static {
+        zef.h(new zef());
+    }
 
-    public ffa(oha ohaVar, TLMethod tLMethod, dc7 dc7Var, String str, aha ahaVar, boolean z, aha ahaVar2, Object obj, HashMap hashMap, boolean z2, byte b) {
-        this.a = b;
-        this.b = ohaVar;
-        this.c = tLMethod;
-        this.d = dc7Var;
-        this.e = str;
-        this.f = ahaVar;
-        this.h = z;
-        this.n = ahaVar2;
-        this.r = obj;
-        this.s = hashMap;
-        this.w = z2;
+    public static aff i(int i, int i2, int i3, int i4, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3) {
+        aff M = aff.M(ffa.class);
+        M.d = i;
+        M.k = i4;
+        M.m = charSequence;
+        M.n = charSequence2;
+        M.o = charSequence3;
+        M.C = (i3 << 32) | (i2 & 4294967295L);
+        return M;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
-                return;
-            case 1:
-                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
-                return;
-            default:
-                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
-                return;
+    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+        boolean z2;
+        int i;
+        float f;
+        long j = affVar.C;
+        int i2 = (int) j;
+        int i3 = (int) (j >>> 32);
+        gfa gfaVar = (gfa) view;
+        int i4 = affVar.k;
+        CharSequence charSequence = affVar.m;
+        CharSequence charSequence2 = affVar.n;
+        CharSequence charSequence3 = affVar.o;
+        TextView textView = gfaVar.e;
+        TextView textView2 = gfaVar.f;
+        int i5 = 0;
+        if (i2 == 0 && i3 == 0) {
+            z2 = false;
+        } else {
+            z2 = true;
         }
+        gfaVar.n = z2;
+        FrameLayout frameLayout = gfaVar.c;
+        if (i4 != 0) {
+            i = 0;
+        } else {
+            i = 8;
+        }
+        frameLayout.setVisibility(i);
+        float f2 = 0.0f;
+        if (i4 == 0) {
+            f = pm.M(2.0f);
+        } else {
+            f = 0.0f;
+        }
+        textView.setTranslationX(f);
+        if (i4 == 0) {
+            f2 = pm.M(2.0f);
+        }
+        textView2.setTranslationX(f2);
+        gfaVar.b.b(i2, i3);
+        gfaVar.d.setImageResource(i4);
+        textView.setText(charSequence);
+        boolean isEmpty = TextUtils.isEmpty(charSequence2);
+        gfaVar.r = !isEmpty;
+        if (isEmpty) {
+            i5 = 8;
+        }
+        textView2.setVisibility(i5);
+        textView2.setText(charSequence2);
+        gfaVar.setValue(charSequence3);
+        gfaVar.updateColors();
+    }
+
+    @Override
+    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+        return new gfa(context, wueVar);
     }
 }

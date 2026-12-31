@@ -1,134 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Locale;
-public final class ij6 implements jj6 {
-    public static final Locale[] c = new Locale[0];
-    public final Locale[] a;
-    public final String b;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+public final class ij6 implements RequestDelegate {
+    public final byte a;
+    public final jj6 b;
+    public final String c;
+    public final String d;
 
-    static {
-        new Locale("en", "XA");
-        new Locale("ar", "XB");
-        hj6 hj6Var = hj6.b;
-        String[] split = "en-Latn".split("-", -1);
-        if (split.length > 2) {
-            new Locale(split[0], split[1], split[2]);
-        } else if (split.length > 1) {
-            new Locale(split[0], split[1]);
-        } else if (split.length == 1) {
-            new Locale(split[0]);
-        } else {
-            ej6.j("Can not parse language tag: [en-Latn]");
-        }
-    }
-
-    public ij6(Locale... localeArr) {
-        if (localeArr.length == 0) {
-            this.a = c;
-            this.b = "";
-            return;
-        }
-        ArrayList arrayList = new ArrayList();
-        HashSet hashSet = new HashSet();
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < localeArr.length; i++) {
-            Locale locale = localeArr[i];
-            if (locale != null) {
-                if (!hashSet.contains(locale)) {
-                    Locale locale2 = (Locale) locale.clone();
-                    arrayList.add(locale2);
-                    sb.append(locale2.getLanguage());
-                    String country = locale2.getCountry();
-                    if (country != null && !country.isEmpty()) {
-                        sb.append('-');
-                        sb.append(locale2.getCountry());
-                    }
-                    if (i < localeArr.length - 1) {
-                        sb.append(',');
-                    }
-                    hashSet.add(locale2);
-                }
-            } else {
-                i3g.j(sh4.p(i, "list[", "] is null"));
-                throw null;
-            }
-        }
-        this.a = (Locale[]) arrayList.toArray(new Locale[0]);
-        this.b = sb.toString();
+    public ij6(jj6 jj6Var, String str, String str2, byte b) {
+        this.a = b;
+        this.b = jj6Var;
+        this.c = str;
+        this.d = str2;
     }
 
     @Override
-    public final String a() {
-        return this.b;
-    }
-
-    @Override
-    public final Object b() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof ij6)) {
-            return false;
-        }
-        Locale[] localeArr = ((ij6) obj).a;
-        Locale[] localeArr2 = this.a;
-        if (localeArr2.length != localeArr.length) {
-            return false;
-        }
-        for (int i = 0; i < localeArr2.length; i++) {
-            if (!localeArr2[i].equals(localeArr[i])) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override
-    public final Locale get(int i) {
-        if (i >= 0) {
-            Locale[] localeArr = this.a;
-            if (i < localeArr.length) {
-                return localeArr[i];
-            }
-            return null;
-        }
-        return null;
-    }
-
-    public final int hashCode() {
-        int i = 1;
-        for (Locale locale : this.a) {
-            i = (i * 31) + locale.hashCode();
-        }
-        return i;
-    }
-
-    @Override
-    public final int size() {
-        return this.a.length;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[");
-        int i = 0;
-        while (true) {
-            Locale[] localeArr = this.a;
-            if (i < localeArr.length) {
-                sb.append(localeArr[i]);
-                if (i < localeArr.length - 1) {
-                    sb.append(',');
-                }
-                i++;
-            } else {
-                sb.append("]");
-                return sb.toString();
-            }
+    public final void run(TLObject tLObject, jxb jxbVar) {
+        switch (this.a) {
+            case 0:
+                pm.h3(new fj6(this.b, jxbVar, this.c, this.d, tLObject));
+                return;
+            default:
+                pm.h3(new fj6(this.b, jxbVar, tLObject, this.c, this.d));
+                return;
         }
     }
 }

@@ -1,40 +1,29 @@
 package defpackage;
 
-import android.graphics.Paint;
-import org.telegram.tgnet.TLRPC;
-public final class qf8 implements j97 {
-    public final tg8 a;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
+public final class qf8 implements wlf {
+    public final byte a;
+    public final fs6 b;
 
-    public qf8(tg8 tg8Var) {
-        this.a = tg8Var;
+    public qf8(fs6 fs6Var, byte b) {
+        this.a = b;
+        this.b = fs6Var;
     }
 
     @Override
-    public final void H0(String str) {
-        nf8 nf8Var = this.a.F1;
-        nf8Var.c0();
-        nf8Var.Y0.d(str);
-    }
-
-    @Override
-    public final Paint.FontMetricsInt S() {
-        return this.a.F1.getEditField().getPaint().getFontMetricsInt();
-    }
-
-    @Override
-    public final void g0(TLRPC.TL_document tL_document, String str, Object obj) {
-        tg8 tg8Var = this.a;
-        qk.X(tg8Var.g2, tg8Var.f1, 1, new bw0(this, tL_document, str, obj, (byte) 14));
-    }
-
-    @Override
-    public final void t0(ntb ntbVar, boolean z, int i) {
-        tg8 tg8Var = this.a;
-        qk.X(tg8Var.g2, tg8Var.f1, 1, new o42(this, ntbVar, z, i, (byte) 1));
-    }
-
-    @Override
-    public final void x0(int i, int i2, CharSequence charSequence, boolean z) {
-        this.a.F1.E1(i, i2, charSequence, z);
+    public final void a(ci4 ci4Var) {
+        byte b = this.a;
+        fs6 fs6Var = this.b;
+        switch (b) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.m9;
+                ci4Var.c(new bn3(fs6Var, (byte) 3));
+                return;
+            default:
+                Drawable[] drawableArr2 = PhotoViewer.m9;
+                ci4Var.c(new bn3(fs6Var, (byte) 3));
+                return;
+        }
     }
 }

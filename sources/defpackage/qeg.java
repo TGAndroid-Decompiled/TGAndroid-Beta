@@ -1,36 +1,29 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class qeg extends udg {
-    public final transient xeg r;
-    public final transient ueg s;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class qeg extends meg {
+    public final TaskCompletionSource h;
+    public final meg n;
+    public final bdg r;
 
-    public qeg(xeg xegVar, ueg uegVar) {
-        super((byte) 2);
-        this.r = xegVar;
-        this.s = uegVar;
+    public qeg(bdg bdgVar, TaskCompletionSource taskCompletionSource, TaskCompletionSource taskCompletionSource2, meg megVar) {
+        super(taskCompletionSource);
+        this.h = taskCompletionSource2;
+        this.n = megVar;
+        this.r = bdgVar;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.r.get(obj) != null) {
-            return true;
+    public final void b() {
+        synchronized (this.r.f) {
+            bdg bdgVar = this.r;
+            TaskCompletionSource taskCompletionSource = this.h;
+            bdgVar.e.add(taskCompletionSource);
+            taskCompletionSource.getTask().addOnCompleteListener(new xc9(bdgVar, taskCompletionSource, (byte) 23));
+            if (this.r.l.getAndIncrement() > 0) {
+                this.r.b.b("Already connected to the service.", new Object[0]);
+            }
+            bdg.b(this.r, this.n);
         }
-        return false;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.s.listIterator(0);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        return this.s.p(objArr);
-    }
-
-    @Override
-    public final int size() {
-        return this.r.h;
     }
 }

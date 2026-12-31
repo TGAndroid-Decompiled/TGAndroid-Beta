@@ -1,16 +1,17 @@
 package defpackage;
-public final class gxh {
-    public final Long a;
-    public final syh b;
-    public final Boolean c;
-    public final Boolean d;
-    public final Boolean e;
+public final class gxh implements lw7 {
+    public static final gxh a = new Object();
 
-    public gxh(vn2 vn2Var) {
-        this.a = (Long) vn2Var.b;
-        this.b = (syh) vn2Var.c;
-        this.c = (Boolean) vn2Var.d;
-        this.d = (Boolean) vn2Var.e;
-        this.e = (Boolean) vn2Var.f;
+    static {
+        emg.o(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, new rwg(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -2,31 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class szb extends bxb {
+public final class szb extends rzb {
+    public long access_hash;
+    public long id;
+
     @Override
     public final String getName() {
-        return "communityForbidden";
+        return "inputBotAppID";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
         this.id = inputSerializedData.readInt64(z);
-        if (TLObject.hasFlag(this.flags, 8192)) {
-            this.access_hash = inputSerializedData.readInt64(z);
-        }
-        this.title = inputSerializedData.readString(z);
+        this.access_hash = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-46343496);
-        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt32(-1457472134);
         outputSerializedData.writeInt64(this.id);
-        if (TLObject.hasFlag(this.flags, 8192)) {
-            outputSerializedData.writeInt64(this.access_hash);
-        }
-        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeInt64(this.access_hash);
     }
 }

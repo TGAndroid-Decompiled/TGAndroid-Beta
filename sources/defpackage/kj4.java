@@ -1,23 +1,33 @@
 package defpackage;
+
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.FiltersSetupActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 public final class kj4 implements Runnable {
     public final byte a;
-    public final ik4 b;
+    public final FiltersSetupActivity b;
 
-    public kj4(ik4 ik4Var, byte b) {
+    public kj4(FiltersSetupActivity filtersSetupActivity, byte b) {
         this.a = b;
-        this.b = ik4Var;
+        this.b = filtersSetupActivity;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        ik4 ik4Var = this.b;
+        FiltersSetupActivity filtersSetupActivity = this.b;
         switch (b) {
             case 0:
-                ik4Var.x0();
+                filtersSetupActivity.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                return;
+            case 1:
+                filtersSetupActivity.a.k1(new et3(filtersSetupActivity, (byte) 23));
+                return;
+            case 2:
+                filtersSetupActivity.showDialog(new gq8((e) filtersSetupActivity, 9, true));
                 return;
             default:
-                ik4Var.w0();
+                filtersSetupActivity.getMessagesController().n3(true, null);
                 return;
         }
     }

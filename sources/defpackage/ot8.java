@@ -1,24 +1,31 @@
 package defpackage;
-public final class ot8 implements Runnable {
-    public final byte a;
-    public final rt8 b;
 
-    public ot8(rt8 rt8Var, byte b) {
-        this.a = b;
-        this.b = rt8Var;
+import android.content.Context;
+public final class ot8 implements v19 {
+    public final byte a = 1;
+    public final v19 b;
+    public final v9 c;
+
+    public ot8(v9 v9Var, v19 v19Var) {
+        this.c = v9Var;
+        this.b = v19Var;
     }
 
     @Override
-    public final void run() {
+    public final Object mo4get() {
         byte b = this.a;
-        rt8 rt8Var = this.b;
+        v9 v9Var = this.c;
+        v19 v19Var = this.b;
         switch (b) {
             case 0:
-                rt8Var.a(true);
-                return;
+                return new nt8((Context) v9Var.a, (ekf) v19Var.mo4get());
             default:
-                rt8Var.d();
-                return;
+                return new pe9((ft) v19Var.mo4get(), (ux2) v9Var.a);
         }
+    }
+
+    public ot8(v19 v19Var, v9 v9Var) {
+        this.b = v19Var;
+        this.c = v9Var;
     }
 }

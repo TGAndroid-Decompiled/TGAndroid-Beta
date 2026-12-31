@@ -5,26 +5,25 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class r9e extends TLMethod {
-    public boolean decline;
-    private int flags;
-    public int offer_msg_id;
+    public int limit;
+    public long max_id;
+    public w7c user_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        return vld.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "payments.resolveStarGiftOffer";
+        return "messages.getCommonChats";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-372344804);
-        int flag = TLObject.setFlag(this.flags, 1, this.decline);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt32(this.offer_msg_id);
+        outputSerializedData.writeInt32(-468934396);
+        this.user_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.max_id);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

@@ -1,17 +1,8 @@
 package defpackage;
-public final class mlh implements s08 {
-    public static final mlh a = new Object();
+public abstract class mlh {
+    public static final int a = 0;
 
     static {
-        zkg.l(zkg.h(gog.class, new bmg(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        tnh tnhVar = tnh.c;
     }
 }

@@ -1,17 +1,58 @@
 package defpackage;
-public final class gjh implements s08 {
-    public static final gjh a = new Object();
 
-    static {
-        zkg.l(zkg.h(gog.class, new bmg(1)));
+import java.util.Iterator;
+import java.util.Map;
+public final class gjh extends cih {
+    public final transient xkg s;
+    public final transient Object[] w;
+    public final transient int x;
+
+    public gjh(xkg xkgVar, Object[] objArr, int i) {
+        super((byte) 5);
+        this.s = xkgVar;
+        this.w = objArr;
+        this.x = i;
+    }
+
+    public final ghh A() {
+        return new ajh(this);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.s.get(key))) {
+                return true;
+            }
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        ghh ghhVar = this.n;
+        if (ghhVar == null) {
+            ghhVar = A();
+            this.n = ghhVar;
+        }
+        return ghhVar.listIterator(0);
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        ghh ghhVar = this.n;
+        if (ghhVar == null) {
+            ghhVar = A();
+            this.n = ghhVar;
+        }
+        return ghhVar.p(objArr);
+    }
+
+    @Override
+    public final int size() {
+        return this.x;
     }
 }

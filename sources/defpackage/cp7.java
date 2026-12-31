@@ -1,14 +1,26 @@
 package defpackage;
-public final class cp7 {
-    public final String a;
-    public final String b;
-    public final long c;
-    public final long d;
 
-    public cp7(String str, String str2, long j, long j2) {
-        this.a = str;
-        this.b = str2;
-        this.c = j;
-        this.d = j2;
+import android.telephony.TelephonyCallback;
+import android.telephony.TelephonyDisplayInfo;
+public final class cp7 extends TelephonyCallback implements TelephonyCallback.DisplayInfoListener {
+    public final hw2 a;
+
+    public cp7(hw2 hw2Var) {
+        this.a = hw2Var;
+    }
+
+    public final void onDisplayInfoChanged(TelephonyDisplayInfo telephonyDisplayInfo) {
+        boolean z;
+        int overrideNetworkType = telephonyDisplayInfo.getOverrideNetworkType();
+        int i = 5;
+        if (overrideNetworkType != 3 && overrideNetworkType != 4 && overrideNetworkType != 5) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (z) {
+            i = 10;
+        }
+        this.a.i(i);
     }
 }

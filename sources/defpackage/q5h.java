@@ -1,119 +1,123 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public final class q5h extends z8f {
-    public final byte b;
+import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.messenger.a;
+import org.telegram.messenger.voip.VoIPService;
+public abstract class q5h {
+    public static boolean a;
 
-    public q5h(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
-    }
-
-    @Override
-    public final double A(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-        }
-    }
-
-    @Override
-    public final byte B(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (s5h.h) {
-                    return s5h.m(j, obj);
-                }
-                return s5h.n(j, obj);
-            default:
-                if (s5h.h) {
-                    return s5h.m(j, obj);
-                }
-                return s5h.n(j, obj);
-        }
-    }
-
-    @Override
-    public final void m(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-        }
-    }
-
-    @Override
-    public final void n(Object obj, long j, float f) {
-        byte b = this.b;
-        int floatToIntBits = Float.floatToIntBits(f);
-        switch (b) {
-            case 0:
-                this.a.putInt(obj, j, floatToIntBits);
-                return;
-            default:
-                this.a.putInt(obj, j, floatToIntBits);
-                return;
-        }
-    }
-
-    @Override
-    public final void o(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (s5h.h) {
-                    s5h.b(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
+    public static void a(int i, ArrayList arrayList, boolean z) {
+        boolean z2;
+        ed2 ed2Var;
+        int i2;
+        xyb xybVar;
+        boolean z3;
+        int i3;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null && i > 0) {
+            ArrayList arrayList2 = new ArrayList(3);
+            int i4 = 0;
+            if (z && sharedInstance.mutedByAdmin()) {
+                ed2 ed2Var2 = sharedInstance.groupCall;
+                if (ed2Var2 != null) {
+                    xybVar = (xyb) ed2Var2.d.f(sharedInstance.getSelfId());
                 } else {
-                    s5h.e(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
+                    xybVar = null;
                 }
-            default:
-                if (s5h.h) {
-                    s5h.b(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
+                if (xybVar != null && xybVar.raise_hand_rating != 0) {
+                    z3 = true;
                 } else {
-                    s5h.e(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
+                    z3 = false;
                 }
+                if (z3) {
+                    i3 = 2131742802;
+                } else {
+                    i3 = 2131742698;
+                }
+                arrayList2.add(new ma1(new rj8(1, 2131232442, rf6.M0(i3, null), !z3), 100, 0));
+            } else if (sharedInstance.isMicMute()) {
+                arrayList2.add(new ma1(new rj8(1, 2131232442, rf6.M0(2131742638, null), true), 100, 0));
+            } else {
+                arrayList2.add(new ma1(new rj8(1, 2131232446, rf6.M0(2131742701, null), true), 100, 0));
+            }
+            int videoState = sharedInstance.getVideoState(false);
+            if (videoState == 2) {
+                arrayList2.add(new ma1(new rj8(2, 2131232572, rf6.M0(2131742645, null), true), 90, 1));
+            } else if (a || videoState == 1) {
+                String M0 = rf6.M0(2131742646, null);
+                if (a.b.checkSelfPermission("android.permission.CAMERA") != 0 || (z && ((ed2Var = sharedInstance.groupCall) == null || !ed2Var.c()))) {
+                    z2 = false;
+                } else {
+                    z2 = true;
+                }
+                arrayList2.add(new ma1(new rj8(2, 2131232571, M0, z2), 60, 1));
+            }
+            if (z) {
+                i2 = 2131742772;
+            } else {
+                i2 = 2131742820;
+            }
+            arrayList2.add(new ma1(new rj8(3, 2131232144, rf6.M0(i2, null), true), 80, 2));
+            Collections.sort(arrayList2, new wa((byte) 15));
+            while (arrayList2.size() > i) {
+                of4.w(1, arrayList2);
+            }
+            Collections.sort(arrayList2, new wa((byte) 16));
+            int size = arrayList2.size();
+            while (i4 < size) {
+                Object obj = arrayList2.get(i4);
+                i4++;
+                arrayList.add(((ma1) obj).a);
+            }
         }
     }
 
-    @Override
-    public final boolean y(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (s5h.h) {
-                    if (s5h.m(j, obj) == 0) {
-                        return false;
-                    }
-                } else if (s5h.n(j, obj) == 0) {
-                    return false;
+    public static void b(int i, boolean z) {
+        ed2 ed2Var;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null) {
+            if (n21.a) {
+                StringBuilder n = loa.n(i, "call pip: action ", ", camera ");
+                n.append(sharedInstance.getVideoState(false));
+                n.append(", mic muted ");
+                n.append(sharedInstance.isMicMute());
+                qe4.b(n.toString());
+            }
+            if (i == 1) {
+                if (z && sharedInstance.mutedByAdmin()) {
+                    sharedInstance.editCallMember(zhf.h(sharedInstance.getAccount()).f(), null, null, null, Boolean.TRUE, null);
+                } else {
+                    sharedInstance.setMicMute(!sharedInstance.isMicMute(), false, true);
                 }
-                return true;
-            default:
-                if (s5h.h) {
-                    if (s5h.m(j, obj) == 0) {
-                        return false;
+            } else if (i == 2) {
+                int videoState = sharedInstance.getVideoState(false);
+                if (videoState == 2) {
+                    sharedInstance.setVideoState(false, 0);
+                } else if (a.b.checkSelfPermission("android.permission.CAMERA") == 0) {
+                    if (!z || ((ed2Var = sharedInstance.groupCall) != null && ed2Var.c())) {
+                        if (videoState == 0) {
+                            sharedInstance.createCaptureDevice(false);
+                            sharedInstance.requestVideoCall(false);
+                        }
+                        sharedInstance.setVideoState(false, 2);
                     }
-                } else if (s5h.n(j, obj) == 0) {
-                    return false;
                 }
-                return true;
+            } else if (i == 3) {
+                if (z) {
+                    rd5.h1(a.b, null, false, true);
+                } else {
+                    sharedInstance.hangUp();
+                }
+            }
         }
     }
 
-    @Override
-    public final float z(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
+    public static long c() {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance == null) {
+            return 0L;
         }
+        return (((sharedInstance.getVideoState(false) << 1) + (sharedInstance.isMicMute() ? 1L : 0L)) << 1) + (sharedInstance.mutedByAdmin() ? 1L : 0L);
     }
 }

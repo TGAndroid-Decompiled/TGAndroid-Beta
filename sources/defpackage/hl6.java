@@ -1,40 +1,63 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class hl6 extends c4 {
-    public static final Parcelable.Creator<hl6> CREATOR = new zag((byte) 8);
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-    public final boolean f;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.drawable.BitmapDrawable;
+import android.view.ViewGroup;
+import org.telegram.messenger.Utilities;
+public final class hl6 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final il6 b;
 
-    public hl6(boolean z, boolean z2, boolean z3, boolean z4, boolean z5, boolean z6) {
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
-        this.d = z4;
-        this.e = z5;
-        this.f = z6;
+    public hl6(il6 il6Var, byte b) {
+        this.a = b;
+        this.b = il6Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        n0i.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        n0i.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        n0i.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        n0i.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        n0i.q(parcel, 6, 4);
-        parcel.writeInt(this.f ? 1 : 0);
-        n0i.s(parcel, r);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        il6 il6Var = this.b;
+        switch (b) {
+            case 0:
+                if (pm.E1()) {
+                    il6Var.h.requestFocus();
+                    return;
+                }
+                return;
+            default:
+                if (il6Var.getParent() instanceof ViewGroup) {
+                    ((ViewGroup) il6Var.getParent()).removeView(il6Var);
+                }
+                il6Var.c.setVisibility(0);
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                il6 il6Var = this.b;
+                il6Var.c.setVisibility(8);
+                int measuredWidth = (int) (il6Var.b.getMeasuredWidth() / 10.0f);
+                int measuredHeight = (int) (il6Var.b.getMeasuredHeight() / 10.0f);
+                Bitmap createBitmap = Bitmap.createBitmap(measuredWidth, measuredHeight, Bitmap.Config.ARGB_8888);
+                Canvas canvas = new Canvas(createBitmap);
+                canvas.scale(0.1f, 0.1f);
+                canvas.drawColor(ave.v0(null, ave.X5, false));
+                il6Var.b.draw(canvas);
+                Utilities.stackBlurBitmap(createBitmap, Math.max(8, Math.max(measuredWidth, measuredHeight) / 150));
+                il6Var.d.setBackground(new BitmapDrawable(il6Var.getContext().getResources(), createBitmap));
+                il6Var.d.setAlpha(0.0f);
+                il6Var.d.setVisibility(0);
+                il6Var.b.addView(il6Var);
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
+        }
     }
 }

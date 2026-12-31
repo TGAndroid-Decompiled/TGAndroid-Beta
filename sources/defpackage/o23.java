@@ -1,27 +1,29 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-public final class o23 implements TextWatcher {
-    public final zw2 a;
-    public final m23 b;
+import android.os.CancellationSignal;
+public final class o23 implements hu4 {
+    public final byte a;
+    public final Object b;
 
-    public o23(zw2 zw2Var, m23 m23Var) {
-        this.a = zw2Var;
-        this.b = m23Var;
+    public o23(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        this.a.run();
-        this.b.run();
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final Object invoke(Object obj) {
+        byte b = this.a;
+        fgf fgfVar = fgf.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                Throwable th = (Throwable) obj;
+                ((CancellationSignal) obj2).cancel();
+                return fgfVar;
+            default:
+                Throwable th2 = (Throwable) obj;
+                ((xb1) obj2).resumeWith(fgfVar);
+                return fgfVar;
+        }
     }
 }

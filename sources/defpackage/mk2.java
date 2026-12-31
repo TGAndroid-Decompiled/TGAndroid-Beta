@@ -1,10 +1,76 @@
 package defpackage;
-public final class mk2 extends Exception {
-    public mk2(java.lang.String r1, java.lang.String r2) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mk2.<init>(java.lang.String, java.lang.String):void");
+
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import java.util.HashMap;
+public final class mk2 extends CharacterStyle {
+    public final int a;
+
+    public mk2(int i) {
+        this.a = i;
     }
 
-    public mk2(String str) {
-        this("android.credentials.ClearCredentialStateException.TYPE_UNKNOWN", str);
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        int i;
+        HashMap hashMap = gs8.b;
+        int i2 = this.a & 255;
+        switch (i2) {
+            case 8:
+            case 18:
+                i2 = 1;
+                break;
+            case 9:
+            case 10:
+            case 14:
+            case 15:
+                i2 = 3;
+                break;
+            case 11:
+            case 13:
+                i2 = 7;
+                break;
+            case 12:
+            case 16:
+            case 17:
+            case 19:
+                i2 = 4;
+                break;
+            case 20:
+                i2 = 6;
+                break;
+            case 21:
+                i2 = 2;
+                break;
+        }
+        switch (i2) {
+            case 1:
+                i = ave.rl;
+                break;
+            case 2:
+                i = ave.sl;
+                break;
+            case 3:
+                i = ave.tl;
+                break;
+            case 4:
+                i = ave.ul;
+                break;
+            case 5:
+                i = ave.vl;
+                break;
+            case 6:
+                i = ave.wl;
+                break;
+            case 7:
+                i = ave.xl;
+                break;
+            default:
+                i = -1;
+                break;
+        }
+        if (i >= 0) {
+            textPaint.setColor(ave.v0(null, i, false));
+        }
     }
 }

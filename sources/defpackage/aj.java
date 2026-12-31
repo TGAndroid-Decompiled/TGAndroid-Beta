@@ -1,38 +1,50 @@
 package defpackage;
 
-import android.view.View;
-public final class aj implements View.OnClickListener {
+import android.view.KeyEvent;
+import android.widget.TextView;
+public final class aj implements TextView.OnEditorActionListener {
     public final byte a;
-    public final oi2 b;
 
-    public aj(oi2 oi2Var, byte b) {
+    public aj(byte b) {
         this.a = b;
-        this.b = oi2Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        oi2 oi2Var = this.b;
-        switch (b) {
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        switch (this.a) {
             case 0:
-                oi2Var.c(!oi2Var.b(), true);
-                return;
+                pm.x1(textView);
+                return false;
             case 1:
-                oi2Var.c(!oi2Var.b(), true);
-                return;
+                if (i != 6) {
+                    return false;
+                }
+                pm.x1(textView);
+                return true;
             case 2:
-                oi2Var.c(!oi2Var.b(), true);
-                return;
+                if (i == 6) {
+                    textView.clearFocus();
+                    pm.x1(textView);
+                }
+                return false;
             case 3:
-                oi2Var.c(!oi2Var.b(), true);
-                return;
+                if (i == 6) {
+                    textView.clearFocus();
+                    pm.x1(textView);
+                }
+                return false;
             case 4:
-                oi2Var.c(!oi2Var.b(), true);
-                return;
+                if (i != 6) {
+                    return false;
+                }
+                pm.x1(textView);
+                return true;
             default:
-                oi2Var.c(!oi2Var.b(), true);
-                return;
+                if (i != 6) {
+                    return false;
+                }
+                pm.x1(textView);
+                return true;
         }
     }
 }

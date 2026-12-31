@@ -1,20 +1,36 @@
 package defpackage;
 
-import java.util.concurrent.TimeUnit;
-import java.util.function.LongSupplier;
-public final class ou2 extends tp6 {
-    public final TimeUnit j;
+import org.telegram.ui.ContactsActivity;
+public final class ou2 implements pi7 {
+    public final byte a;
+    public final ContactsActivity b;
 
-    public ou2(String str, LongSupplier longSupplier, TimeUnit timeUnit, int i) {
-        super(str, longSupplier, 0L, Long.MAX_VALUE, i);
-        this.j = timeUnit;
+    public ou2(ContactsActivity contactsActivity, byte b) {
+        this.a = b;
+        this.b = contactsActivity;
     }
 
-    public final long g(TimeUnit timeUnit) {
-        return timeUnit.convert(f(), this.j);
-    }
-
-    public final String toString() {
-        return this.a + "=" + f() + " " + this.j;
+    @Override
+    public final void a(int i) {
+        boolean z;
+        byte b = this.a;
+        ContactsActivity contactsActivity = this.b;
+        switch (b) {
+            case 0:
+                if (i != 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                contactsActivity.b0 = z;
+                if (i != 0) {
+                    contactsActivity.i0(false);
+                    return;
+                }
+                return;
+            default:
+                contactsActivity.p0(i);
+                return;
+        }
     }
 }

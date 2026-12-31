@@ -1,9 +1,9 @@
 package defpackage;
+public final class r50 extends Exception {
+    public final boolean a;
+    public final qq4 b;
 
-import java.nio.ShortBuffer;
-public interface r50 {
-    public static final jbi m = new jbi((byte) 19);
-    public static final jbi o = new jbi((byte) 29);
-
-    void e(ShortBuffer shortBuffer, int i, ShortBuffer shortBuffer2, int i2, int i3);
+    public r50(int r3, int r4, int r5, int r6, defpackage.qq4 r7, boolean r8, defpackage.m20 r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.r50.<init>(int, int, int, int, qq4, boolean, m20):void");
+    }
 }

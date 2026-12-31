@@ -1,183 +1,71 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import java.util.ArrayList;
-import org.telegram.messenger.PushListenerController;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.ProfileActivity;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-import org.webrtc.PeerConnectionFactory;
-public final class s98 implements t18, NativeLifecycleLock.NativeDisposer, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativePointerRunnable, re, qz4, obf, wwa, OnCompleteListener, ch3, tbf, g05 {
+import android.text.style.ReplacementSpan;
+public final class s98 extends ReplacementSpan {
     public final byte a;
+    public int b;
+    public final Object c;
 
-    public s98(byte b) {
-        this.a = b;
+    public s98(int i) {
+        this.a = (byte) 1;
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.b = i;
+        paint.setColor(ave.q1(0.3f, ave.v0(null, ave.Yd, false)));
     }
 
-    public static void d() {
-        throw new IllegalArgumentException();
-    }
-
-    public static void e(Object obj, Object obj2, String str) {
-        throw new RuntimeException(str + obj + obj2);
-    }
-
-    @Override
-    public final void b(Object obj, oz4 oz4Var, int[] iArr) {
-        ArrayList arrayList;
-        wh8 wh8Var = (wh8) obj;
-        qq qqVar = wh8Var.e;
-        if (!qqVar.s(oz4Var, new sh8(wh8Var, (byte) 1)) && wh8Var.d != null) {
-            return;
+    public final void a(int i) {
+        p98 p98Var = (p98) this.c;
+        if (p98Var != null) {
+            p98Var.a = i / 2.0f;
+            p98Var.d();
+            this.b = i;
         }
-        byte b = wh8Var.H;
-        if (b != 1 && b != 2 && b != 10 && wh8Var.I) {
-            arrayList = (ArrayList) qqVar.d;
-        } else {
-            arrayList = (ArrayList) qqVar.e;
-        }
-        wh8Var.d = arrayList;
-        FrameLayout frameLayout = wh8Var.w;
-        if (frameLayout != null) {
-            frameLayout.setVisibility(8);
-        }
-        ch9 ch9Var = wh8Var.r;
-        if (ch9Var != null && ch9Var.getEmptyView() == null) {
-            wh8Var.r.setEmptyView(wh8Var.x);
-        }
-        n82 n82Var = wh8Var.s;
-        if (n82Var != null) {
-            n82Var.f();
-        }
-        wh8Var.h = false;
     }
 
     @Override
-    public final Object call(long j) {
-        Long lambda$getNativePeerConnectionFactory$13;
-        lambda$getNativePeerConnectionFactory$13 = PeerConnectionFactory.lambda$getNativePeerConnectionFactory$13(j);
-        return lambda$getNativePeerConnectionFactory$13;
-    }
-
-    @Override
-    public final void dispose(long j) {
-        switch (this.a) {
-            case 2:
-                PeerConnection.lambda$dispose$48(j);
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                p98 p98Var = (p98) obj;
+                if (p98Var != null) {
+                    int i6 = (i3 + i5) / 2;
+                    int i7 = this.b;
+                    p98Var.setBounds((int) (pm.M(3.0f) + f), i6 - this.b, (int) (f + pm.M(5.0f) + i7), i6 + i7);
+                    p98Var.draw(canvas);
+                    return;
+                }
                 return;
             default:
-                PeerConnectionFactory.lambda$dispose$12(j);
+                float M = ((i3 + i5) / 2.0f) + pm.M(1.33f);
+                RectF rectF = pm.P;
+                float M2 = pm.M(6.66f) / 2.0f;
+                rectF.set(f, M - M2, this.b + f, M + M2);
+                Paint paint2 = (Paint) obj;
+                paint2.setColor(ave.q1(0.3f, ave.v0(null, ave.Yd, false)));
+                canvas.drawRoundRect(rectF, M2, M2, paint2);
                 return;
         }
     }
 
     @Override
-    public final Boolean f(v6f v6fVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.FALSE;
-    }
-
-    @Override
-    public final void g(f79 f79Var) {
-        f79Var.get().getClass();
-        throw new ClassCastException();
-    }
-
-    @Override
-    public final Object h(Integer num, Object obj) {
-        Integer num2 = (Integer) obj;
-        if (num.intValue() == 0) {
-            return l9b.j1(false, fj6.H(',', "Stars", num2.intValue()), 0.66f, null);
-        }
-        return fj6.E(num2.intValue(), ',');
-    }
-
-    @Override
-    public final Object k(Object obj) {
-        Integer num = (Integer) obj;
-        int i = gn9.i2;
-        return 0;
-    }
-
-    @Override
-    public final void m(int i) {
-        apa.X0 = i;
-        apa.z();
-    }
-
-    @Override
-    public final void onComplete(Task task) {
-        apa.i = SystemClock.elapsedRealtime();
-        if (!task.isSuccessful()) {
-            if (z21.a) {
-                ug4.b("Failed to get regid");
-            }
-            apa.g = "__FIREBASE_FAILED__";
-            PushListenerController.sendRegistrationToServer(2, null);
-            return;
-        }
-        String str = (String) task.getResult();
-        if (!TextUtils.isEmpty(str)) {
-            PushListenerController.sendRegistrationToServer(2, str);
-        }
-    }
-
-    @Override
-    public final void run(long j) {
-        PeerConnectionFactory.lambda$stopAecDump$11(j);
-    }
-
-    @Override
-    public final void u(ze zeVar, int i) {
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
         switch (this.a) {
-            case 6:
-                zeVar.dismiss();
-                return;
-            case 7:
-                zeVar.dismiss();
-                return;
-            case 8:
-            case 12:
-            case 13:
+            case 0:
+                return pm.M(3.0f) + pm.M(3.0f) + this.b;
             default:
-                zeVar.dismiss();
-                return;
-            case 9:
-                Drawable[] drawableArr = PhotoViewer.m9;
-                return;
-            case 10:
-                zeVar.dismiss();
-                return;
-            case 11:
-                zeVar.dismiss();
-                return;
-            case 14:
-                RectF rectF = ProfileActivity.o7;
-                zeVar.dismiss();
-                return;
-            case 15:
-                zeVar.dismiss();
-                return;
+                return this.b;
         }
     }
 
-    @Override
-    public final b4g w1(View view, b4g b4gVar) {
-        return b4g.b;
-    }
-
-    public s98(Object obj, byte b) {
-        this.a = b;
-    }
-
-    @Override
-    public final void o() {
+    public s98(boolean z, int i, int i2) {
+        this.a = (byte) 0;
+        this.b = pm.M(21.0f);
+        this.c = z ? p98.c(i, i2) : p98.a(i, i2);
     }
 }

@@ -6,42 +6,33 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class l9e extends TLMethod {
-    private int flags;
-    public int limit;
-    public String offset;
-    public boolean order_by_date;
-    public boolean order_by_revenue;
-    public g8c peer;
+    public int hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
         TLObject tLObject;
-        if (-1261053863 != i) {
-            tLObject = null;
+        if (i != -1626924713) {
+            if (i != 1989032621) {
+                tLObject = null;
+            } else {
+                ?? tLObject2 = new TLObject();
+                tLObject2.reactions = new ArrayList<>();
+                tLObject = tLObject2;
+            }
         } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.suggested_bots = new ArrayList<>();
-            tLObject2.users = new ArrayList<>();
-            tLObject = tLObject2;
+            tLObject = new TLObject();
         }
-        return (cjd) TLObject.TLdeserialize("payments.suggestedStarRefBots", tLObject, inputSerializedData, i, z);
+        return (fld) TLObject.TLdeserialize("messages.AvailableReactions", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "payments.getSuggestedStarRefBots";
+        return "messages.getAvailableReactions";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(225134839);
-        int flag = TLObject.setFlag(this.flags, 1, this.order_by_revenue);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.order_by_date);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(417243308);
+        outputSerializedData.writeInt32(this.hash);
     }
 }

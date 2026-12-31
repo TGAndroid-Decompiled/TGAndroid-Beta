@@ -2,20 +2,44 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public class t3d extends k2d {
+import org.telegram.tgnet.TLObject;
+public final class t3d extends a2d {
+    private int flags;
+    public avb peer;
+    public bnc saved_peer_id;
+    public boolean unread;
+
     @Override
     public final String getName() {
-        return "userEmpty";
+        return "updateDialogUnreadMark";
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.id = inputSerializedData.readInt64(z);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.unread = TLObject.hasFlag(readInt32, 1);
+        this.peer = avb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.saved_peer_id = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-742634630);
-        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeInt32(-1235684802);
+        boolean z = true;
+        int flag = TLObject.setFlag(this.flags, 1, this.unread);
+        this.flags = flag;
+        if (this.saved_peer_id == null) {
+            z = false;
+        }
+        int flag2 = TLObject.setFlag(flag, 2, z);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.saved_peer_id.serializeToStream(outputSerializedData);
+        }
     }
 }

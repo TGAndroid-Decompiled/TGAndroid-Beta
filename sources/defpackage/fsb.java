@@ -1,14 +1,23 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class fsb extends csb {
+public final class fsb extends bsb {
     @Override
     public final String getName() {
-        return "attachMenuBotsNotModified";
+        return "chatInvitePeek";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.chat = iqb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.expires = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-237467044);
+        outputSerializedData.writeInt32(1634294960);
+        this.chat.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.expires);
     }
 }

@@ -1,8 +1,43 @@
 package defpackage;
-public abstract class g8g extends b9g {
-    public abstract tc4[] f(y7g y7gVar);
 
-    public abstract boolean g(y7g y7gVar);
+import android.content.pm.PackageInfo;
+import android.os.Build;
+import java.lang.reflect.InvocationTargetException;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class g8g extends sp {
+    public final Pattern d;
 
-    public abstract int h(y7g y7gVar);
+    public g8g() {
+        super("ALGORITHMIC_DARKENING", "ALGORITHMIC_DARKENING");
+        this.d = Pattern.compile("\\A\\d+");
+    }
+
+    @Override
+    public final boolean b() {
+        int i;
+        PackageInfo packageInfo;
+        boolean b = super.b();
+        if (b && (i = Build.VERSION.SDK_INT) < 29) {
+            boolean z = f8g.a;
+            if (i >= 26) {
+                packageInfo = yt5.c();
+            } else {
+                try {
+                    packageInfo = f8g.b();
+                } catch (ClassNotFoundException | IllegalAccessException | NoSuchMethodException | InvocationTargetException unused) {
+                    packageInfo = null;
+                }
+            }
+            if (packageInfo == null) {
+                return false;
+            }
+            Matcher matcher = this.d.matcher(packageInfo.versionName);
+            if (!matcher.find() || Integer.parseInt(packageInfo.versionName.substring(matcher.start(), matcher.end())) < 105) {
+                return false;
+            }
+            return true;
+        }
+        return b;
+    }
 }

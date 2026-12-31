@@ -4,25 +4,35 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class x1e extends TLMethod {
-    public int msg_id;
-    public g8c peer;
+    private int flags;
+    public String query;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new akd((byte) 17));
+        return mtc.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getMessageReadParticipants";
+        return "channels.checkSearchPostsFlood";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(834782287);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
+        boolean z;
+        outputSerializedData.writeInt32(576090389);
+        int i = this.flags;
+        if (this.query != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.query);
+        }
     }
 }

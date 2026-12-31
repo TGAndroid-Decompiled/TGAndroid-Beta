@@ -1,27 +1,25 @@
 package defpackage;
-public final class op2 implements Runnable {
-    public final byte a;
-    public final up2 b;
-    public final long c;
+public final class op2 extends qp2 {
+    public final byte f;
+    public final sp2 h;
 
-    public op2(up2 up2Var, long j, byte b) {
-        this.a = b;
-        this.b = up2Var;
-        this.c = j;
+    public op2(sp2 sp2Var, byte b) {
+        super(sp2Var);
+        this.f = b;
+        this.h = sp2Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        up2 up2Var = this.b;
+    public final Object a(int i) {
+        byte b = this.f;
+        sp2 sp2Var = this.h;
         switch (b) {
             case 0:
-                up2Var.i0(j);
-                return;
+                return sp2Var.g(i);
+            case 1:
+                return new rp2(sp2Var, i);
             default:
-                up2Var.presentFragment(yv1.ra(j));
-                return;
+                return sp2Var.l(i);
         }
     }
 }

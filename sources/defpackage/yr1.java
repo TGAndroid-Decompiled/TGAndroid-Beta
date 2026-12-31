@@ -1,88 +1,50 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
 import android.view.View;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class yr1 implements View.OnTouchListener {
-    public View a;
-    public m8 b;
-    public final Rect c = new Rect();
-    public boolean d;
-    public boolean e;
-    public final k05 f;
-    public final int[] h;
-    public View n;
-    public float r;
-    public float s;
-    public final ImageView w;
-    public final yv1 x;
+import android.widget.FrameLayout;
+public final class yr1 extends iv1 {
+    public final wu1 d;
 
-    public yr1(yv1 yv1Var, ImageView imageView) {
-        this.x = yv1Var;
-        this.w = imageView;
-        k05 k05Var = new k05((Context) null, new nk4(this));
-        this.f = k05Var;
-        this.h = new int[2];
-        k05Var.v = true;
+    public yr1(wu1 wu1Var, Context context) {
+        super(context);
+        this.d = wu1Var;
     }
 
     @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        View view2;
-        this.a = view;
-        if (motionEvent.getAction() == 0) {
-            this.r = motionEvent.getX();
-            this.s = motionEvent.getY();
-            this.e = false;
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        wu1 wu1Var = this.d;
+        xr1 xr1Var = wu1Var.e0;
+        if (xr1Var != null) {
+            xr1Var.invalidate();
         }
-        this.f.a(motionEvent);
-        if (this.b != null && !this.d && motionEvent.getAction() == 2) {
-            View view3 = this.a;
-            int[] iArr = this.h;
-            view3.getLocationOnScreen(iArr);
-            float x = motionEvent.getX() + iArr[0];
-            float y = motionEvent.getY() + iArr[1];
-            this.b.getContentView().getLocationOnScreen(iArr);
-            float f = x - iArr[0];
-            float f2 = y - iArr[1];
-            this.n = null;
-            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) this.b.getContentView();
-            for (int i = 0; i < actionBarPopupWindow$ActionBarPopupWindowLayout.getItemsCount(); i++) {
-                View childAt = actionBarPopupWindow$ActionBarPopupWindowLayout.P.getChildAt(i);
-                Rect rect = this.c;
-                childAt.getHitRect(rect);
-                childAt.getTag();
-                if (childAt.getVisibility() == 0 && childAt.isClickable()) {
-                    if (!rect.contains((int) f, (int) f2)) {
-                        childAt.setPressed(false);
-                        childAt.setSelected(false);
-                    } else {
-                        childAt.setPressed(true);
-                        childAt.setSelected(true);
-                        childAt.drawableHotspotChanged(f, f2 - childAt.getTop());
-                        this.n = childAt;
-                    }
-                }
+        if (getVisibility() != 8) {
+            wu1Var.P7(true);
+            FrameLayout frameLayout = wu1Var.V;
+            if (frameLayout != null) {
+                frameLayout.setTranslationY(f);
+            }
+            wu1Var.W7();
+            wu1Var.Y7();
+            View view = wu1Var.fragmentView;
+            if (view != null) {
+                view.invalidate();
             }
         }
-        if ((motionEvent.getAction() == 2 && Math.abs(motionEvent.getX() - this.r) > nm.e * 2.0f) || Math.abs(motionEvent.getY() - this.s) > nm.e * 2.0f) {
-            this.e = true;
-            this.a.setPressed(false);
-            this.a.setSelected(false);
+    }
+
+    @Override
+    public final void setVisibility(int i) {
+        FrameLayout frameLayout;
+        super.setVisibility(i);
+        if (i == 8 && (frameLayout = this.d.V) != null) {
+            frameLayout.setTranslationY(0.0f);
         }
-        if (motionEvent.getAction() == 1 && !this.d && !this.e) {
-            View view4 = this.n;
-            if (view4 != null) {
-                view4.callOnClick();
-                this.d = true;
-                return true;
-            } else if (this.b == null && (view2 = this.a) != null) {
-                view2.callOnClick();
-            }
-        }
-        return true;
     }
 }

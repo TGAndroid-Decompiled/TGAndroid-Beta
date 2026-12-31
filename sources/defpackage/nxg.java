@@ -1,17 +1,14 @@
 package defpackage;
-public final class nxg implements s08 {
-    public static final nxg a = new Object();
+public abstract class nxg {
+    public static final sa4 a;
+    public static final sa4 b;
+    public static final sa4[] c;
 
     static {
-        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        sa4 sa4Var = new sa4("EXECUTE", 1L);
+        a = sa4Var;
+        sa4 sa4Var2 = new sa4("INIT", 1L);
+        b = sa4Var2;
+        c = new sa4[]{sa4Var, sa4Var2};
     }
 }

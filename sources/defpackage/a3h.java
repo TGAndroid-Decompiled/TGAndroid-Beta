@@ -1,17 +1,12 @@
 package defpackage;
-public final class a3h implements s08 {
-    public static final a3h a = new Object();
+public final class a3h {
+    public final o2h a;
+    public final Integer b;
+    public final d3i c;
 
-    static {
-        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public a3h(qqf qqfVar) {
+        this.a = (o2h) qqfVar.b;
+        this.b = (Integer) qqfVar.c;
+        this.c = (d3i) qqfVar.d;
     }
 }

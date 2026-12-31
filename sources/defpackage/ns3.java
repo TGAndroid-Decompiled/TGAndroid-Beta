@@ -1,15 +1,36 @@
 package defpackage;
-public final class ns3 implements Runnable {
-    public final boolean a;
-    public final ot5 b;
+public final class ns3 implements js3 {
+    public long a;
+    public long b;
+    public final String c;
+    public final os3 d;
 
-    public ns3(int i, ot5 ot5Var) {
-        this.a = i;
-        this.b = ot5Var;
+    public ns3(os3 os3Var, String str) {
+        this.d = os3Var;
+        this.c = str;
     }
 
     @Override
-    public final void run() {
-        this.b.run();
+    public final int getObserverTag() {
+        return 0;
+    }
+
+    @Override
+    public final void i(long j, long j2) {
+        this.b = j;
+        this.a = j2;
+        this.d.b();
+    }
+
+    @Override
+    public final void G(boolean z) {
+    }
+
+    @Override
+    public final void S(String str) {
+    }
+
+    @Override
+    public final void m(long j, long j2) {
     }
 }

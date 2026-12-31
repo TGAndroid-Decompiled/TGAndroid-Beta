@@ -1,155 +1,125 @@
 package defpackage;
 
-import android.view.MotionEvent;
-import android.view.ViewConfiguration;
-import android.view.ViewParent;
-import androidx.recyclerview.widget.RecyclerView;
-public final class wd5 implements rh9 {
-    public final ch9 a;
-    public final vd5 b;
-    public final float c;
-    public float h;
-    public float i;
-    public int l;
-    public int m;
-    public byte e = 0;
-    public int f = -1;
-    public int g = -1;
-    public final long[] j = new long[6];
-    public final float[] k = new float[6];
-    public final float d = nm.M(48.0f);
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public final class wd5 extends qb9 {
+    public ed2 c;
+    public final int d;
+    public ArrayList h;
+    public dc5 n;
+    public final rd5 r;
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public boolean s = false;
 
-    public wd5(ch9 ch9Var, vd5 vd5Var) {
-        this.a = ch9Var;
-        this.b = vd5Var;
-        this.c = ViewConfiguration.get(ch9Var.getContext()).getScaledTouchSlop();
+    public wd5(ed2 ed2Var, int i, rd5 rd5Var) {
+        this.c = ed2Var;
+        this.d = i;
+        this.r = rd5Var;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, MotionEvent motionEvent) {
-        ViewParent parent;
-        vd5 vd5Var = this.b;
-        ud5 ud5Var = vd5Var.b;
-        byte b = this.e;
-        if ((b == 1 || b == 2) && (parent = this.a.getParent()) != null) {
-            parent.requestDisallowInterceptTouchEvent(true);
-        }
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked != 1) {
-            if (actionMasked != 2) {
-                if (actionMasked != 3) {
-                    if (actionMasked == 6) {
-                        int pointerId = motionEvent.getPointerId(motionEvent.getActionIndex());
-                        if (pointerId == this.f || pointerId == this.g) {
-                            e();
-                            return;
-                        }
-                        return;
-                    }
-                    return;
+    public final boolean D(rc9 rc9Var) {
+        return false;
+    }
+
+    public final void E(ArrayList arrayList, dc5 dc5Var) {
+        this.h = arrayList;
+        this.n = dc5Var;
+    }
+
+    public final void F(pv pvVar, boolean z) {
+        this.s = z;
+        for (int i = 0; i < pvVar.getChildCount(); i++) {
+            View childAt = pvVar.getChildAt(i);
+            if (childAt instanceof vd5) {
+                vd5 vd5Var = (vd5) childAt;
+                if (vd5Var.getVideoParticipant() != null) {
+                    vd5Var.b(z);
                 }
+            }
+        }
+    }
+
+    public final void G(rb9 rb9Var, boolean z) {
+        if (this.c == null) {
+            return;
+        }
+        ArrayList arrayList = this.e;
+        ArrayList arrayList2 = this.f;
+        if (z) {
+            ArrayList arrayList3 = new ArrayList(arrayList2);
+            ArrayList arrayList4 = new ArrayList(arrayList);
+            arrayList2.clear();
+            ed2 ed2Var = this.c;
+            if (!ed2Var.b.rtmp_stream) {
+                arrayList2.addAll(ed2Var.g);
+            }
+            arrayList.clear();
+            ed2 ed2Var2 = this.c;
+            if (!ed2Var2.b.rtmp_stream) {
+                arrayList.addAll(ed2Var2.f);
+            }
+            f48.a(new td5(this, arrayList4, arrayList3), true).c(this);
+            pm.a4(rb9Var);
+            return;
+        }
+        arrayList2.clear();
+        ed2 ed2Var3 = this.c;
+        if (!ed2Var3.b.rtmp_stream) {
+            arrayList2.addAll(ed2Var3.g);
+        }
+        arrayList.clear();
+        ed2 ed2Var4 = this.c;
+        if (!ed2Var4.b.rtmp_stream) {
+            arrayList.addAll(ed2Var4.f);
+        }
+        f();
+    }
+
+    @Override
+    public final int b() {
+        return this.f.size() + this.e.size();
+    }
+
+    @Override
+    public final void t(rc9 rc9Var, int i) {
+        xyb xybVar;
+        fd2 fd2Var;
+        vd5 vd5Var = (vd5) rc9Var.a;
+        fd2 fd2Var2 = vd5Var.f;
+        ArrayList arrayList = this.e;
+        if (i < arrayList.size()) {
+            fd2Var = (fd2) arrayList.get(i);
+            xybVar = ((fd2) arrayList.get(i)).a;
+        } else {
+            int size = i - arrayList.size();
+            ArrayList arrayList2 = this.f;
+            if (size < arrayList2.size()) {
+                xybVar = (xyb) arrayList2.get(i - arrayList.size());
+                fd2Var = null;
             } else {
-                byte b2 = this.e;
-                if (b2 == 1 || b2 == 2) {
-                    int findPointerIndex = motionEvent.findPointerIndex(this.f);
-                    int findPointerIndex2 = motionEvent.findPointerIndex(this.g);
-                    if (findPointerIndex >= 0 && findPointerIndex2 >= 0) {
-                        float hypot = (float) Math.hypot(motionEvent.getX(findPointerIndex) - motionEvent.getX(findPointerIndex2), motionEvent.getY(findPointerIndex) - motionEvent.getY(findPointerIndex2));
-                        float x = (motionEvent.getX(findPointerIndex2) + motionEvent.getX(findPointerIndex)) / 2.0f;
-                        float y = (motionEvent.getY(findPointerIndex2) + motionEvent.getY(findPointerIndex)) / 2.0f;
-                        byte b3 = this.e;
-                        float f = this.d;
-                        if (b3 == 1) {
-                            if (Math.abs(hypot - this.h) > Math.max(this.c, this.h * 0.04f)) {
-                                if (vd5Var.e == 0 && ud5Var.K(y) && vd5Var.b(x, y)) {
-                                    this.e = (byte) 2;
-                                    this.i = Math.max(hypot, f);
-                                    this.l = 0;
-                                    this.m = 0;
-                                    d(0.0f);
-                                    return;
-                                }
-                                this.e = (byte) 3;
-                                return;
-                            }
-                            return;
-                        }
-                        float max = Math.max(hypot, f) / this.i;
-                        d((float) Math.log(max));
-                        if (vd5Var.e == 1) {
-                            xd5 xd5Var = vd5Var.c;
-                            xd5Var.r = x;
-                            xd5Var.s = y;
-                            vd5Var.o(true, vd5Var.i * max);
-                            return;
-                        }
-                        return;
-                    }
-                    e();
-                    return;
-                }
                 return;
             }
         }
-        e();
-        if (vd5Var.e == 0) {
-            ud5Var.E();
+        vd5Var.e(fd2Var, xybVar);
+        if (fd2Var2 != null && !fd2Var2.equals(fd2Var) && vd5Var.O && vd5Var.getRenderer() != null) {
+            vd5Var.b(false);
+            if (fd2Var != null) {
+                vd5Var.b(true);
+            }
+        } else if (vd5Var.O) {
+            if (vd5Var.getRenderer() == null && fd2Var != null && this.s) {
+                vd5Var.b(true);
+            } else if (vd5Var.getRenderer() != null && fd2Var == null) {
+                vd5Var.b(false);
+            }
         }
     }
 
     @Override
-    public final boolean b(androidx.recyclerview.widget.RecyclerView r7, android.view.MotionEvent r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wd5.b(androidx.recyclerview.widget.RecyclerView, android.view.MotionEvent):boolean");
-    }
-
-    public final void d(float f) {
-        this.j[this.m] = System.nanoTime();
-        int i = this.m;
-        this.k[i] = f;
-        this.m = (i + 1) % 6;
-        this.l = Math.min(6, this.l + 1);
-    }
-
-    public final void e() {
-        xd5 xd5Var;
-        byte b = this.e;
-        if (b == 1) {
-            this.e = (byte) 3;
-        } else if (b == 2) {
-            this.e = (byte) 3;
-            this.g = -1;
-            this.f = -1;
-            float f = 0.0f;
-            if (this.l >= 2) {
-                int i = (this.m + 5) % 6;
-                long[] jArr = this.j;
-                long j = jArr[i];
-                int i2 = i;
-                int i3 = 1;
-                while (i3 < this.l) {
-                    int i4 = ((i - i3) + 6) % 6;
-                    if (j - jArr[i4] > 100000000) {
-                        break;
-                    }
-                    i3++;
-                    i2 = i4;
-                }
-                long j2 = j - jArr[i2];
-                if (j2 >= 8000000 && System.nanoTime() - j <= 100000000) {
-                    float[] fArr = this.k;
-                    f = (fArr[i] - fArr[i2]) / (((float) j2) / 1.0E9f);
-                }
-            }
-            vd5 vd5Var = this.b;
-            if (vd5Var.e != 1) {
-                return;
-            }
-            float max = Math.max(-0.4f, Math.min(0.4f, f * 0.12f));
-            vd5Var.l(vd5Var.c.j((float) (Math.exp(max) * xd5Var.B)));
-        }
-    }
-
-    @Override
-    public final void c(boolean z) {
+    public final rc9 x(ViewGroup viewGroup, int i) {
+        return new rc9(new vd5(this, viewGroup.getContext()));
     }
 }

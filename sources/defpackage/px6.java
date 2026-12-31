@@ -1,17 +1,22 @@
 package defpackage;
-public final class px6 implements Runnable {
-    public final byte a;
-    public final zz6 b;
-    public final String c;
+public interface px6 extends bca {
+    long b(long j);
 
-    public px6(zz6 zz6Var, String str, byte b) {
-        this.a = b;
-        this.b = zz6Var;
-        this.c = str;
-    }
+    long f(r84[] r84VarArr, boolean[] zArr, ax9[] ax9VarArr, boolean[] zArr2, long j);
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.px6.run():void");
-    }
+    void g();
+
+    long i(long j, b3a b3aVar);
+
+    void k();
+
+    long l(long j);
+
+    void m(long j);
+
+    long o();
+
+    void q(ox6 ox6Var, long j);
+
+    j8f s();
 }

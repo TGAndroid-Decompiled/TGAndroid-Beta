@@ -1,51 +1,65 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class ou0 extends w48 {
-    public final byte P;
-    public final Object Q;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+public final class ou0 {
+    public final int a;
+    public final long b;
+    public int c;
+    public boolean d;
+    public long f;
+    public boolean h;
+    public boolean i;
+    public String j;
+    public final ArrayList e = new ArrayList();
+    public int g = 1;
 
-    public ou0(byte b, Context context, Object obj) {
-        super(context, null);
-        this.P = b;
-        this.Q = obj;
+    public ou0(int i, long j) {
+        this.h = false;
+        this.i = false;
+        this.j = null;
+        this.a = i;
+        this.b = j;
+        if (System.currentTimeMillis() - this.f > 900000) {
+            this.c = 0;
+            this.d = false;
+            this.i = false;
+            this.f = 0L;
+            this.j = null;
+            this.h = false;
+            a();
+        }
     }
 
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        byte b = this.P;
-        Object obj = this.Q;
-        switch (b) {
-            case 0:
-                ru0 ru0Var = (ru0) obj;
-                wc wcVar = ru0Var.d0;
-                if (wcVar != null && !wcVar.isFocusable()) {
-                    ru0Var.d0.setFocusable(true);
-                    ru0Var.d0.setFocusableInTouchMode(true);
-                    int J1 = ru0Var.e.J1(1);
-                    if (J1 >= 0 && J1 < ru0Var.e.j3.H.size()) {
-                        ru0Var.e.I0();
-                        ru0Var.e.E0(J1);
-                    }
-                    ru0Var.d0.requestFocus();
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            default:
-                zk1 zk1Var = (zk1) obj;
-                l8f l8fVar = zk1Var.a1;
-                wc wcVar2 = zk1Var.R0;
-                if (wcVar2 != null && !wcVar2.isFocusable()) {
-                    wcVar2.setFocusable(true);
-                    wcVar2.setFocusableInTouchMode(true);
-                    int J12 = l8fVar.J1(3);
-                    if (J12 >= 0 && J12 < l8fVar.j3.H.size()) {
-                        l8fVar.I0();
-                        l8fVar.E0(J12);
-                    }
-                    wcVar2.requestFocus();
-                }
-                return super.dispatchTouchEvent(motionEvent);
+    public final void a() {
+        boolean z;
+        if (!this.h && !this.i && !this.d) {
+            this.f = System.currentTimeMillis();
+            boolean z2 = true;
+            this.h = true;
+            ?? tLMethod = new TLMethod();
+            int i = this.a;
+            tLMethod.peer = gg7.w1(i).n1(this.b);
+            tLMethod.limit = 20;
+            int i2 = this.g;
+            if (i2 == 3) {
+                z = true;
+            } else {
+                z = false;
+            }
+            tLMethod.order_by_date = z;
+            if (i2 != 2) {
+                z2 = false;
+            }
+            tLMethod.order_by_revenue = z2;
+            if (!TextUtils.isEmpty(this.j)) {
+                tLMethod.offset = this.j;
+            } else {
+                tLMethod.offset = "";
+            }
+            ConnectionsManager.getInstance(i).sendRequest(tLMethod, new hg(this, (byte) 7));
         }
     }
 }

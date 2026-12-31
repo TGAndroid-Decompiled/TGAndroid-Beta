@@ -3,29 +3,36 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public class yfc extends aec {
-    public boolean broadcast_messages_allowed;
-    public long stars;
-
+public class yfc extends mfc {
     @Override
     public final String getName() {
-        return "messageActionPaidMessagesPrice";
+        return "messageMediaGeoLive";
     }
 
     @Override
     public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.broadcast_messages_allowed = TLObject.hasFlag(readInt32, 1);
-        this.stars = inputSerializedData.readInt64(z);
+        this.flags = inputSerializedData.readInt32(z);
+        this.geo = lyb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.heading = inputSerializedData.readInt32(z);
+        }
+        this.period = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.proximity_notification_radius = inputSerializedData.readInt32(z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2068281992);
-        int flag = TLObject.setFlag(this.flags, 1, this.broadcast_messages_allowed);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.stars);
+        outputSerializedData.writeInt32(-1186937242);
+        outputSerializedData.writeInt32(this.flags);
+        this.geo.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.heading);
+        }
+        outputSerializedData.writeInt32(this.period);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.proximity_notification_radius);
+        }
     }
 }

@@ -1,101 +1,74 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class gwf extends FrameLayout {
-    public final TextView a;
-    public final ImageView b;
-    public btf c;
-    public float d;
-    public float e;
-    public boolean f;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.zip.Inflater;
+public final class gwf implements uhb {
+    public static final y43 e;
+    public final h48 a = new h48();
+    public final h48 b = new h48();
+    public final fwf c;
+    public Inflater d;
 
-    public gwf(Context context) {
-        super(context);
-        setClipChildren(false);
-        setClipToPadding(false);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setSingleLine(true);
-        textView.setIncludeFontPadding(false);
-        textView.setGravity(21);
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(nm.r1("fonts/rmedium.ttf"));
-        addView(textView);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        imageView.setImportantForAccessibility(2);
-        addView(imageView, euh.c(16.0f, 16));
+    static {
+        mp4 mp4Var = vr5.b;
+        e = new y43(-9223372036854775807L, -9223372036854775807L, wd9.e);
     }
 
-    public final void a() {
-        float f;
-        float height = (((getHeight() * 0.5f) - nm.M(19.0f)) * this.d) + nm.M(19.0f);
-        float width = getWidth() - (c() * 0.5f);
-        TextView textView = this.a;
-        textView.setPivotX(textView.getWidth());
-        textView.setPivotY(textView.getHeight() * 0.5f);
-        textView.setScaleX((this.d * 0.42857146f) + 1.0f);
-        textView.setScaleY((this.d * 0.42857146f) + 1.0f);
-        textView.setTranslationX(((getWidth() - c()) - b()) - textView.getWidth());
-        textView.setTranslationY(height - (textView.getHeight() * 0.5f));
-        ImageView imageView = this.b;
-        imageView.setTranslationX(width - nm.M(8.0f));
-        imageView.setTranslationY(height - nm.M(8.0f));
-        imageView.setAlpha(1.0f - this.d);
-        btf btfVar = this.c;
-        if (btfVar != null) {
-            btfVar.setTranslationX(width - nm.M(20.0f));
-            this.c.setTranslationY(height - nm.M(20.0f));
-            this.c.setPivotX(nm.M(20.0f));
-            this.c.setPivotY(nm.M(20.0f));
-            this.c.setScaleX(((this.d * 0.4f) + 0.6f) * ((this.e * 0.12f) + 1.0f));
-            this.c.setScaleY(((this.d * 0.4f) + 0.6f) * (1.0f - (this.e * 0.18f)));
-            btf btfVar2 = this.c;
-            if (this.f) {
-                f = 0.0f;
-            } else {
-                f = this.d;
+    public gwf(List list) {
+        String[] split;
+        int i;
+        fwf fwfVar = new fwf();
+        this.c = fwfVar;
+        String trim = new String((byte[]) list.get(0), StandardCharsets.UTF_8).trim();
+        String str = pjf.a;
+        for (String str2 : trim.split("\\r?\\n", -1)) {
+            if (str2.startsWith("palette: ")) {
+                String[] split2 = str2.substring(9).split(",", -1);
+                fwfVar.f = new int[split2.length];
+                for (int i2 = 0; i2 < split2.length; i2++) {
+                    int[] iArr = fwfVar.f;
+                    try {
+                        i = Integer.parseInt(split2[i2].trim(), 16);
+                    } catch (RuntimeException e2) {
+                        log.h("VobsubParser", "Parsing color failed", e2);
+                        i = 0;
+                    }
+                    iArr[i2] = i;
+                }
+            } else if (str2.startsWith("size: ")) {
+                String[] split3 = str2.substring(6).trim().split("x", -1);
+                if (split3.length != 2) {
+                    log.g("VobsubParser", "Ignoring malformed IDX size line: '" + str2 + "'");
+                } else {
+                    try {
+                        fwfVar.g = Integer.parseInt(split3[0]);
+                        fwfVar.h = Integer.parseInt(split3[1]);
+                        fwfVar.d = true;
+                    } catch (RuntimeException e3) {
+                        log.h("VobsubParser", "Parsing IDX failed", e3);
+                    }
+                }
             }
-            btfVar2.setAlpha(f);
         }
-    }
-
-    public final float b() {
-        return ((nm.M(7.0f) - nm.M(2.0f)) * this.d) + nm.M(2.0f);
-    }
-
-    public final float c() {
-        return ((nm.M(23.0f) - nm.M(16.0f)) * this.d) + nm.M(16.0f);
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        TextView textView = this.a;
-        textView.layout(0, 0, textView.getMeasuredWidth(), textView.getMeasuredHeight());
-        this.b.layout(0, 0, nm.M(16.0f), nm.M(16.0f));
-        btf btfVar = this.c;
-        if (btfVar != null) {
-            btfVar.layout(0, 0, nm.M(40.0f), nm.M(40.0f));
-        }
-        a();
+    public final void O0(byte[] r26, int r27, int r28, defpackage.thb r29, defpackage.zt2 r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gwf.O0(byte[], int, int, thb, zt2):void");
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((int) (Math.max(0, View.MeasureSpec.getSize(i) - Math.round(b() + c())) / ((this.d * 0.42857146f) + 1.0f)), Integer.MIN_VALUE);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(nm.M(16.0f), 1073741824);
-        TextView textView = this.a;
-        textView.measure(makeMeasureSpec, makeMeasureSpec2);
-        this.b.measure(View.MeasureSpec.makeMeasureSpec(nm.M(16.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(16.0f), 1073741824));
-        btf btfVar = this.c;
-        if (btfVar != null) {
-            btfVar.measure(View.MeasureSpec.makeMeasureSpec(nm.M(40.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(40.0f), 1073741824));
-        }
-        setMeasuredDimension(View.resolveSize((int) Math.ceil(c() + b() + mob.A(this.d, 0.42857146f, 1.0f, textView.getMeasuredWidth())), i), View.resolveSize(nm.M(40.0f), i2));
+    public final int b1() {
+        return 2;
+    }
+
+    @Override
+    public final khb g0(int i, int i2, byte[] bArr) {
+        return loa.e(this, bArr, i2);
+    }
+
+    @Override
+    public final void reset() {
     }
 }

@@ -1,61 +1,72 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.DataSettingsActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ThemeActivity;
-public final class h29 implements Runnable {
-    public final byte a;
-    public final e b;
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
+public final class h29 implements ss7 {
+    public static final h29 c;
+    public static final List d;
+    public boolean a;
+    public nv8 b;
 
-    public h29(e eVar, byte b) {
-        this.a = b;
-        this.b = eVar;
+    static {
+        ?? obj = new Object();
+        obj.b = new nv8(obj, (byte) 11);
+        c = obj;
+        d = Arrays.asList(5, 10, 15, 30, 60);
+    }
+
+    public final void a() {
+        this.a = false;
+        if (oia.W0) {
+            ArrayList arrayList = new ArrayList(oia.v1);
+            Collections.sort(arrayList, new eh7((byte) 21));
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                nia niaVar = (nia) obj;
+                if (niaVar != oia.x1 && !niaVar.c && niaVar.d) {
+                    SharedPreferences.Editor edit = gg7.g1().edit();
+                    edit.putBoolean("proxy_enabled", true);
+                    niaVar.a.i(edit);
+                    edit.apply();
+                    oia.x1 = niaVar;
+                    ws7.e().k(ws7.J4, new Object[0]);
+                    ws7.e().k(ws7.L4, new Object[0]);
+                    ConnectionsManager.setProxySettings(true, oia.x1.a);
+                    return;
+                }
+            }
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                eVar.presentFragment(new DataSettingsActivity());
-                return;
-            case 1:
-                eVar.presentFragment(new DataSettingsActivity());
-                return;
-            case 2:
-                eVar.presentFragment(new re9());
-                return;
-            case 3:
-                eVar.presentFragment(new wrf());
-                return;
-            case 4:
-                wrf.X0(eVar.getContext(), eVar.getResourceProvider());
-                return;
-            case 5:
-                qk.q0(7, null, eVar);
-                return;
-            case 6:
-                qk.q0(8, null, eVar);
-                return;
-            case 7:
-                ThemeActivity themeActivity = new ThemeActivity(0);
-                themeActivity.b1 = true;
-                eVar.presentFragment(themeActivity);
-                return;
-            case 8:
-                mob.t(1, eVar);
-                return;
-            case 9:
-                eVar.presentFragment(new PremiumPreviewFragment(0, "summarize_limit"));
-                return;
-            default:
-                if (v41.a(eVar)) {
-                    v41.b0(eVar).I(2131623990, fj6.M0(2131742558, null), fj6.M0(2131742557, null)).j();
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        nv8 nv8Var = this.b;
+        if (i == ws7.K4) {
+            boolean z = oia.a;
+            if (gg7.g1().getBoolean("proxy_enabled", false) && oia.x1 != null && oia.W0 && oia.v1.size() > 1 && this.a) {
+                a();
+            }
+        } else if (i == ws7.J4) {
+            pm.r(nv8Var);
+        } else if (i == ws7.V1 && i2 == zhf.w0) {
+            boolean z2 = oia.a;
+            if (((gg7.g1().getBoolean("proxy_enabled", false) && oia.x1 != null) || oia.W0) && oia.v1.size() > 1) {
+                if (ConnectionsManager.getInstance(i2).getConnectionState() == 4) {
+                    if (!this.a) {
+                        pm.i3(nv8Var, ((Integer) d.get(oia.X0)).intValue() * 1000);
+                        return;
+                    }
                     return;
                 }
-                return;
+                pm.r(nv8Var);
+            }
         }
     }
 }

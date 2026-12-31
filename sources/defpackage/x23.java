@@ -1,40 +1,72 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.os.ResultReceiver;
-public final class x23 extends c4 {
-    public static final Parcelable.Creator<x23> CREATOR = new y41((byte) 11);
-    public final String a;
-    public final Bundle b;
-    public final Bundle c;
-    public final String d;
-    public final String e;
-    public final ResultReceiver f;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+public final class x23 implements fu4 {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public x23(String str, Bundle bundle, Bundle bundle2, String str2, String str3, ResultReceiver resultReceiver) {
-        str.getClass();
-        bundle.getClass();
-        bundle2.getClass();
-        this.a = str;
-        this.b = bundle;
-        this.c = bundle2;
-        this.d = str2;
-        this.e = str3;
-        this.f = resultReceiver;
+    public x23(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = n0i.r(parcel, 20293);
-        n0i.l(parcel, 1, this.a);
-        n0i.b(parcel, 2, this.b);
-        n0i.b(parcel, 3, this.c);
-        n0i.l(parcel, 4, this.d);
-        n0i.l(parcel, 5, this.e);
-        n0i.k(parcel, 6, this.f, i);
-        n0i.s(parcel, r);
+    public final Object invoke() {
+        Object obj;
+        String[] names;
+        String str;
+        byte b = this.a;
+        fgf fgfVar = fgf.a;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
+        switch (b) {
+            case 0:
+                ((hu4) obj3).invoke(((cd9) obj2).a);
+                return fgfVar;
+            case 1:
+                ((hu4) obj3).invoke(((cd9) obj2).a);
+                return fgfVar;
+            default:
+                hca hcaVar = (hca) obj3;
+                LinkedHashMap linkedHashMap = new LinkedHashMap();
+                iog.a((c06) obj2, hcaVar);
+                int f = hcaVar.f();
+                for (int i = 0; i < f; i++) {
+                    ArrayList arrayList = new ArrayList();
+                    for (Object obj4 : hcaVar.h(i)) {
+                        if (obj4 instanceof l06) {
+                            arrayList.add(obj4);
+                        }
+                    }
+                    if (arrayList.size() == 1) {
+                        obj = arrayList.get(0);
+                    } else {
+                        obj = null;
+                    }
+                    l06 l06Var = (l06) obj;
+                    if (l06Var != null && (names = l06Var.names()) != null) {
+                        for (String str2 : names) {
+                            if (lv5.a(hcaVar.e(), jca.c)) {
+                                str = "enum value";
+                            } else {
+                                str = "property";
+                            }
+                            if (!linkedHashMap.containsKey(str2)) {
+                                linkedHashMap.put(str2, Integer.valueOf(i));
+                            } else {
+                                throw new IllegalArgumentException("The suggested name '" + str2 + "' for " + str + ' ' + hcaVar.g(i) + " is already one of the names for " + str + ' ' + hcaVar.g(((Number) bp6.a(linkedHashMap, str2)).intValue()) + " in " + hcaVar);
+                            }
+                        }
+                        continue;
+                    }
+                }
+                if (linkedHashMap.isEmpty()) {
+                    return g44.a;
+                }
+                return linkedHashMap;
+        }
     }
 }

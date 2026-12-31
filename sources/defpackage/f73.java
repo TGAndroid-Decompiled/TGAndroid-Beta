@@ -1,54 +1,36 @@
 package defpackage;
+public final class f73 {
+    public final e73 a;
+    public final e73 b;
+    public final double c;
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.EditText;
-public final class f73 implements Runnable {
-    public final byte a;
-    public final i73 b;
-
-    public f73(i73 i73Var, byte b) {
-        this.a = b;
-        this.b = i73Var;
+    public f73(e73 e73Var, e73 e73Var2, double d) {
+        this.a = e73Var;
+        this.b = e73Var2;
+        this.c = d;
     }
 
-    @Override
-    public final void run() {
-        View view;
-        byte b = this.a;
-        i73 i73Var = this.b;
-        switch (b) {
-            case 0:
-                if (i73Var.b == null && (view = i73Var.d) != null) {
-                    View findFocus = view.findFocus();
-                    if (findFocus instanceof EditText) {
-                        i73Var.b = (EditText) findFocus;
-                    }
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof f73) {
+                f73 f73Var = (f73) obj;
+                if (this.a != f73Var.a || this.b != f73Var.b || Double.compare(this.c, f73Var.c) != 0) {
+                    return false;
                 }
-                EditText editText = i73Var.b;
-                if (editText != null) {
-                    if (editText.length() != 0 || i73Var.e) {
-                        try {
-                            i73Var.performHapticFeedback(3, 2);
-                            i73Var.playSoundEffect(0);
-                        } catch (Exception unused) {
-                        }
-                        i73Var.b.dispatchKeyEvent(new KeyEvent(0, 67));
-                        i73Var.b.dispatchKeyEvent(new KeyEvent(1, 67));
-                        if (i73Var.f) {
-                            i73Var.postDelayed(i73Var.h, 50L);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                i73Var.n = false;
-                i73Var.f = true;
-                i73Var.h.run();
-                return;
+                return true;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode = this.b.hashCode();
+        long doubleToLongBits = Double.doubleToLongBits(this.c);
+        return ((hashCode + (this.a.hashCode() * 31)) * 31) + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
+    }
+
+    public final String toString() {
+        return "DataCollectionStatus(performance=" + this.a + ", crashlytics=" + this.b + ", sessionSamplingRate=" + this.c + ')';
     }
 }

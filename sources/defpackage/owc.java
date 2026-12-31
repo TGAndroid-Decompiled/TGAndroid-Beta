@@ -2,29 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class owc extends rvc {
-    public TLRPC.TL_chatBannedRights default_banned_rights;
-    public ukc peer;
-    public int version;
+public final class owc extends nwc {
+    public int permille;
 
     @Override
     public final String getName() {
-        return "updateChatDefaultBannedRights";
+        return "starGiftAttributeRarity";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.default_banned_rights = TLRPC.TL_chatBannedRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.version = inputSerializedData.readInt32(z);
+        this.permille = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1421875280);
-        this.peer.serializeToStream(outputSerializedData);
-        this.default_banned_rights.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.version);
+        outputSerializedData.writeInt32(910391095);
+        outputSerializedData.writeInt32(this.permille);
     }
 }

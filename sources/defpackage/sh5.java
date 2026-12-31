@@ -1,28 +1,36 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-public final class sh5 extends AnimatorListenerAdapter {
-    public final rh5 a;
-    public final ie b;
-    public final WindowManager c;
-    public final FrameLayout d;
-    public final t91 e;
-    public final th5 f;
+import android.util.SparseArray;
+public final class sh5 {
+    public final m8f a;
+    public final boolean b;
+    public final boolean c;
+    public final xv4 f;
+    public byte[] g;
+    public int h;
+    public int i;
+    public long j;
+    public long l;
+    public long p;
+    public long q;
+    public boolean r;
+    public boolean s;
+    public final SparseArray d = new SparseArray();
+    public final SparseArray e = new SparseArray();
+    public rh5 m = new Object();
+    public rh5 n = new Object();
+    public boolean k = false;
+    public boolean o = false;
 
-    public sh5(th5 th5Var, rh5 rh5Var, ie ieVar, WindowManager windowManager, FrameLayout frameLayout, t91 t91Var) {
-        this.f = th5Var;
-        this.a = rh5Var;
-        this.b = ieVar;
-        this.c = windowManager;
-        this.d = frameLayout;
-        this.e = t91Var;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        ex7.f(this.f.h).d(new j35(this.a, this.b, this.c, this.d, this.e, (byte) 8));
+    public sh5(m8f m8fVar, boolean z, boolean z2) {
+        this.a = m8fVar;
+        this.b = z;
+        this.c = z2;
+        byte[] bArr = new byte[128];
+        this.g = bArr;
+        this.f = new xv4(bArr, 0, 0);
+        rh5 rh5Var = this.n;
+        rh5Var.b = false;
+        rh5Var.a = false;
     }
 }

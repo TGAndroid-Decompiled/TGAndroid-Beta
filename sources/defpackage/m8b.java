@@ -1,30 +1,18 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class m8b extends ClickableSpan {
-    public final dz0[] a;
-    public final long b;
+import org.telegram.tgnet.TLRPC;
+public final class m8b {
+    public int a;
+    public String b;
+    public TLRPC.Photo c;
+    public TLRPC.Document d;
 
-    public m8b(dz0[] dz0VarArr, long j) {
-        this.a = dz0VarArr;
-        this.b = j;
-    }
-
-    @Override
-    public final void onClick(View view) {
-        this.a[0].dismiss();
-        e T = LaunchActivity.T();
-        if (T != null) {
-            T.presentFragment(yv1.ra(this.b));
-        }
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
+    public static m8b a(c0d c0dVar) {
+        ?? obj = new Object();
+        obj.a = c0dVar.album_id;
+        obj.b = c0dVar.title;
+        obj.c = c0dVar.icon_photo;
+        obj.d = c0dVar.icon_video;
+        return obj;
     }
 }

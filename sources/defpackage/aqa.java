@@ -1,29 +1,51 @@
 package defpackage;
-public final class aqa implements ubf {
-    public final byte a;
-    public final nsa b;
 
-    public aqa(nsa nsaVar, byte b) {
-        this.a = b;
-        this.b = nsaVar;
+import android.content.Context;
+import android.widget.FrameLayout;
+public final class aqa extends FrameLayout {
+    public final zpa a;
+    public float b;
+    public float c;
+    public boolean d;
+    public final cqa e;
+
+    public aqa(cqa cqaVar, Context context) {
+        super(context);
+        this.e = cqaVar;
+        setVisibility(4);
+        zpa zpaVar = new zpa(cqaVar, context, (byte) 1);
+        this.a = zpaVar;
+        addView(zpaVar, new FrameLayout.LayoutParams(0, 0, 51));
+    }
+
+    public final void a() {
+        cqa cqaVar = this.e;
+        zpa zpaVar = cqaVar.P;
+        if (zpaVar == null) {
+            return;
+        }
+        setTranslationX((zpaVar.getLeft() + this.b) - ((getWidth() / 2.0f) + getLeft()));
+        setTranslationY((cqaVar.P.getTop() + this.c) - ((getHeight() / 2.0f) + getTop()));
+    }
+
+    public final void b() {
+        int i;
+        zpa zpaVar;
+        int i2 = 4;
+        if (this.d && (zpaVar = this.e.P) != null) {
+            i = zpaVar.getVisibility();
+        } else {
+            i = 4;
+        }
+        if (i == 0) {
+            i2 = 0;
+        }
+        setVisibility(i2);
     }
 
     @Override
-    public final void a(Object obj) {
-        t8a t8aVar;
-        byte b = this.a;
-        nsa nsaVar = this.b;
-        qfb qfbVar = (qfb) obj;
-        switch (b) {
-            case 0:
-                nsaVar.getClass();
-                t8aVar = new t8a(nsaVar, qfbVar, (byte) 17);
-                break;
-            default:
-                int[] iArr = nsa.i2;
-                t8aVar = new t8a(nsaVar, qfbVar, (byte) 17);
-                break;
-        }
-        nm.i3(t8aVar, 100L);
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        a();
     }
 }

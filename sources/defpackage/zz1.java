@@ -1,97 +1,38 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stories;
-public interface zz1 {
-    void A0();
+import android.animation.ValueAnimator;
+public final class zz1 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final s12 b;
 
-    void B();
+    public zz1(s12 s12Var, byte b) {
+        this.a = b;
+        this.b = s12Var;
+    }
 
-    void B0();
-
-    pv1 D();
-
-    void D0();
-
-    void E0(View view, CharSequence charSequence, boolean z);
-
-    void G();
-
-    void I0(CharSequence charSequence);
-
-    boolean J0();
-
-    void K0();
-
-    void L0();
-
-    boolean M();
-
-    void O0();
-
-    void Q0(int i);
-
-    void R0();
-
-    void T();
-
-    void U();
-
-    void V();
-
-    void X0(boolean z);
-
-    void a();
-
-    void b();
-
-    boolean d();
-
-    int f();
-
-    void f0(int i);
-
-    ukc g();
-
-    void h();
-
-    void i(float f);
-
-    int i0();
-
-    void i1(int i, int i2, int i3, long j, long j2, boolean z);
-
-    void k(boolean z);
-
-    TL_stories.StoryItem k0();
-
-    void l();
-
-    void m();
-
-    boolean m0(long j);
-
-    boolean n0();
-
-    void o(CharSequence charSequence, boolean z, int i, int i2, long j);
-
-    void o0(CharSequence charSequence, boolean z, boolean z2);
-
-    void p0();
-
-    i9d q();
-
-    void q1();
-
-    boolean t0();
-
-    void u1();
-
-    void v(float f, int i);
-
-    void v1();
-
-    void x();
-
-    void y(boolean z);
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        s12 s12Var = this.b;
+        switch (b) {
+            case 0:
+                s12Var.P1.invalidate();
+                return;
+            case 1:
+                ((Float) valueAnimator.getAnimatedValue()).getClass();
+                s12Var.F();
+                s12Var.b.invalidate();
+                return;
+            case 2:
+                s12Var.C3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                s12Var.E(s12Var.r3.a);
+                return;
+            case 3:
+                s12Var.w1();
+                return;
+            default:
+                s12Var.w1();
+                return;
+        }
+    }
 }

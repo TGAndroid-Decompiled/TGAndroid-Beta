@@ -1,121 +1,195 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.widget.TextView;
-public final class m9f extends ReplacementSpan {
-    public View a;
-    public float d;
-    public boolean e;
-    public long f;
-    public boolean n;
-    public boolean r;
-    public int b = 1;
-    public int c = 2;
-    public final i63 h = new i63(0.0f, 0.5f, 0.5f, 1.0f);
+import java.util.HashSet;
+public final class m9f extends View implements tue {
+    public int a;
+    public float b;
+    public final Paint c;
+    public final Paint d;
+    public Drawable e;
+    public boolean f;
+    public int h;
+    public final RectF n;
 
-    public static CharSequence a(TextView textView, String str) {
-        int i;
-        int i2;
-        SpannableStringBuilder spannableStringBuilder = null;
-        int i3 = 0;
-        while (i3 < str.length()) {
-            if (str.charAt(i3) == 8230) {
-                i2 = 1;
-            } else {
-                i2 = (str.charAt(i3) == '.' && (i = i3 + 2) < str.length() && str.charAt(i3 + 1) == '.' && str.charAt(i) == '.') ? 3 : 3;
-                i3++;
-            }
-            if (spannableStringBuilder == null) {
-                spannableStringBuilder = new SpannableStringBuilder(str);
-            }
-            m9f m9fVar = new m9f();
-            m9fVar.a = textView;
-            m9fVar.n = false;
-            spannableStringBuilder.setSpan(m9fVar, i3, i3 + i2, 33);
-            i3 += i2 - 1;
-            i3++;
-        }
-        if (spannableStringBuilder == null) {
-            return str;
-        }
-        return spannableStringBuilder;
+    public m9f(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        this.f = true;
+        this.h = 0;
+        this.n = new RectF();
+        int v0 = ave.v0(null, ave.J9, false);
+        this.a = v0;
+        paint.setColor(v0);
+        paint2.setStrokeWidth(pm.M(2.0f));
+        paint2.setStyle(Paint.Style.STROKE);
+        paint2.setStrokeCap(Paint.Cap.ROUND);
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float f2;
-        float f3;
-        float f4;
-        float y;
-        TextPaint textPaint = (TextPaint) paint;
-        float measureText = paint.measureText("…") / 3.0f;
-        if (this.r) {
-            f2 = textPaint.getFontMetrics().ascent;
-        } else {
-            f2 = textPaint.getFontMetrics().top;
-        }
-        float f5 = -f2;
-        float f6 = textPaint.getFontMetrics().bottom - textPaint.getFontMetrics().top;
-        if (this.n) {
-            f3 = 0.05f;
-        } else {
-            f3 = 0.0365f;
-        }
-        float f7 = f6 * f3;
-        float f8 = f5 - f7;
-        if (this.e) {
-            if (System.currentTimeMillis() - this.f > 1000) {
-                this.e = false;
-            }
-        } else {
-            float f9 = this.d + 0.053333335f;
-            this.d = f9;
-            if (f9 > 1.0f) {
-                this.d = 0.0f;
-                int i6 = this.b - 1;
-                this.b = i6;
-                this.c--;
-                if (i6 < 0) {
-                    this.b = 1;
-                    this.c = 2;
-                    this.e = true;
-                    this.f = System.currentTimeMillis();
-                }
-            }
-        }
-        for (int i7 = 0; i7 < 3; i7++) {
-            float f10 = measureText / 2.0f;
-            float f11 = (i7 * measureText) + f + f10;
-            if (i7 == this.b) {
-                f11 = nm.V1(f11, eu2.i(measureText, i7 + 1, f, f10), this.d);
-                float f12 = this.d;
-                if (f12 < 0.5f) {
-                    y = f12 / 0.5f;
-                } else {
-                    y = sh4.y(f12, 0.5f, 0.5f, 1.0f);
-                }
-                f4 = nm.V1(f8, f8 - f10, this.h.getInterpolation(y));
-            } else {
-                if (i7 == this.c) {
-                    f11 = nm.V1(f11, eu2.i(measureText, i7 - 1, f, f10), this.d);
-                }
-                f4 = f8;
-            }
-            canvas.drawCircle(f11, f4, f7, paint);
-        }
-        View view = this.a;
-        if (view != null) {
-            view.invalidate();
+    public final void drawableHotspotChanged(float f, float f2) {
+        super.drawableHotspotChanged(f, f2);
+        Drawable drawable = this.e;
+        if (drawable != null) {
+            drawable.setHotspot(f, f2);
         }
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) paint.measureText("…");
+    public final void drawableStateChanged() {
+        super.drawableStateChanged();
+        Drawable drawable = this.e;
+        if (drawable != null) {
+            drawable.setState(getDrawableState());
+            invalidate();
+        }
+    }
+
+    @Override
+    public final void jumpDrawablesToCurrentState() {
+        super.jumpDrawablesToCurrentState();
+        Drawable drawable = this.e;
+        if (drawable != null) {
+            drawable.jumpToCurrentState();
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        boolean z;
+        float f;
+        Canvas canvas2 = canvas;
+        if (this.f) {
+            if (this.h == 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (z) {
+                f = this.b;
+            } else {
+                f = 1.0f;
+            }
+            float M = pm.M((f * 26.0f) + 6.0f);
+            RectF rectF = this.n;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            canvas2.drawRoundRect(rectF, M, M, this.c);
+        }
+        int i = this.h;
+        Paint paint = this.d;
+        if (i != 0) {
+            if (i == 1) {
+                float M2 = pm.M(21.0f);
+                float width = getWidth() - pm.M(21.0f);
+                float height = getHeight() / 2.0f;
+                canvas2.save();
+                canvas2.translate((-pm.M(2.0f)) * this.b, 0.0f);
+                canvas2.rotate(this.b * 90.0f, getWidth() / 2.0f, getHeight() / 2.0f);
+                canvas2.drawLine(M2 + ((width - M2) * this.b), height, width, height, paint);
+                int M3 = pm.M((this.b * (-1.0f)) + 9.0f);
+                int M4 = pm.M((this.b * 7.0f) + 9.0f);
+                double d = width;
+                double d2 = M3;
+                double d3 = height;
+                canvas.drawLine(width, height, (float) (d - (d2 * 0.7071067811865476d)), (float) ((d2 * 0.7071067811865475d) + d3), paint);
+                double d4 = M4;
+                canvas2 = canvas;
+                canvas2.drawLine(width, height, (float) (d - (0.7071067811865476d * d4)), (float) (d3 - (d4 * 0.7071067811865475d)), paint);
+                canvas.restore();
+            }
+        } else {
+            float max = (Math.max(0.4f, this.b) - 0.4f) / 0.6f;
+            if (max != 0.0f) {
+                float width2 = ((getWidth() - (pm.M(21.0f) << 1)) * max) + pm.M(21.0f);
+                float height2 = getHeight() / 2.0f;
+                canvas.drawLine(pm.M(21.0f), height2, width2, height2, paint);
+                double M5 = pm.M(9.0f) * max;
+                float f2 = (float) (width2 - (0.7071067811865476d * M5));
+                float f3 = (float) (M5 * 0.7071067811865475d);
+                canvas2 = canvas;
+                canvas2.drawLine(width2, height2, f2, height2 - f3, paint);
+                canvas2.drawLine(width2, height2, f2, height2 + f3, paint);
+            } else {
+                canvas2 = canvas;
+            }
+        }
+        Drawable drawable = this.e;
+        if (drawable != null) {
+            drawable.setBounds(0, 0, getWidth(), getHeight());
+            this.e.setHotspotBounds(0, 0, getWidth(), getHeight());
+            this.e.draw(canvas2);
+        }
+    }
+
+    @Override
+    public void setBackgroundColor(int i) {
+        this.c.setColor(i);
+        invalidate();
+    }
+
+    public void setColor(int i) {
+        this.d.setColor(i);
+        invalidate();
+    }
+
+    public void setDrawBackground(boolean z) {
+        this.f = z;
+    }
+
+    public void setProgress(float f) {
+        this.b = f;
+        invalidate();
+    }
+
+    public void setRippleDrawable(Drawable drawable) {
+        this.e = drawable;
+        invalidate();
+    }
+
+    public void setTransformType(int i) {
+        this.h = i;
+        invalidate();
+    }
+
+    @Override
+    public final void updateColors() {
+        Paint paint = this.c;
+        try {
+            if (paint.getColor() == this.a) {
+                this.a = ave.v0(null, ave.J9, false);
+                int color = paint.getColor();
+                int i = this.a;
+                if (color != i) {
+                    paint.setColor(i);
+                    invalidate();
+                }
+            }
+        } catch (Exception e) {
+            qe4.g(e, true);
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (!super.verifyDrawable(drawable)) {
+            Drawable drawable2 = this.e;
+            if (drawable2 == null || drawable != drawable2) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

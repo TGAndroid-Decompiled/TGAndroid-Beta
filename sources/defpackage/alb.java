@@ -1,32 +1,53 @@
 package defpackage;
-public final class alb implements ip4 {
-    public final rlb a;
 
-    public alb(rlb rlbVar) {
-        this.a = rlbVar;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class alb extends TLObject {
+    public static final int a = 0;
+    public long effect_animation_id;
+    public long effect_sticker_id;
+    public String emoticon;
+    public int flags;
+    public long id;
+    public boolean premium_required;
+    public long static_icon_id;
+
+    @Override
+    public final String getName() {
+        return "availableEffect";
     }
 
     @Override
-    public final void setInvert(float f) {
-        boolean z;
-        rlb rlbVar = this.a;
-        qlb qlbVar = rlbVar.n;
-        int i = (f > 0.5f ? 1 : (f == 0.5f ? 0 : -1));
-        boolean z2 = false;
-        if (i > 0) {
-            z = true;
-        } else {
-            z = false;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.premium_required = TLObject.hasFlag(readInt32, 4);
+        this.id = inputSerializedData.readInt64(z);
+        this.emoticon = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.static_icon_id = inputSerializedData.readInt64(z);
         }
-        nm.o3(qlbVar, z);
-        qlb qlbVar2 = rlbVar.n;
-        if (i > 0) {
-            z2 = true;
+        this.effect_sticker_id = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.effect_animation_id = inputSerializedData.readInt64(z);
         }
-        nm.r3(qlbVar2, z2);
     }
 
     @Override
-    public final void invalidate() {
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1815879042);
+        int flag = TLObject.setFlag(this.flags, 4, this.premium_required);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeString(this.emoticon);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt64(this.static_icon_id);
+        }
+        outputSerializedData.writeInt64(this.effect_sticker_id);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt64(this.effect_animation_id);
+        }
     }
 }

@@ -1,55 +1,42 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.content.Context;
+import org.telegram.tgnet.TLObject;
 public final class we7 implements Runnable {
-    public final byte a;
-    public final mk7 b;
-    public final ArrayList c;
+    public final byte a = 0;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final boolean f;
+    public final Object h;
+    public final Object n;
+    public final Object r;
 
-    public we7(mk7 mk7Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = mk7Var;
-        this.c = arrayList;
+    public we7(gg7 gg7Var, long j, int i, int i2, long j2, wkd wkdVar, boolean z, zn1 zn1Var) {
+        this.h = gg7Var;
+        this.c = j;
+        this.b = i;
+        this.e = i2;
+        this.d = j2;
+        this.n = wkdVar;
+        this.f = z;
+        this.r = zn1Var;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        mk7 mk7Var = this.b;
-        switch (b) {
-            case 0:
-                nm.h3(new we7(mk7Var, arrayList, (byte) 2));
-                return;
-            case 1:
-                nm.h3(new we7(mk7Var, arrayList, (byte) 4));
-                return;
-            case 2:
-                mk7Var.getNotificationsController().K(arrayList, true, false, null);
-                return;
-            case 3:
-                int size = arrayList.size();
-                for (int i = 0; i < size; i++) {
-                    mk7Var.getNotificationCenter().k(82, arrayList.get(i));
-                }
-                return;
-            case 4:
-                mk7Var.getNotificationsController().K(arrayList, true, false, null);
-                return;
-            case 5:
-                break;
-            case 6:
-                mk7Var.getNotificationsController().K(arrayList, true, false, null);
-                return;
-            case 7:
-                nm.h3(new we7(mk7Var, arrayList, (byte) 8));
-                return;
-            default:
-                mk7Var.getNotificationsController().K(arrayList, true, false, null);
-                return;
-        }
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            mk7Var.s4(mk7Var.n1(-((Long) arrayList.get(i2)).longValue()), 0L);
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.we7.run():void");
+    }
+
+    public we7(TLObject tLObject, int i, long j, long j2, int i2, boolean z, Context context, String str) {
+        this.h = tLObject;
+        this.b = i;
+        this.c = j;
+        this.d = j2;
+        this.e = i2;
+        this.f = z;
+        this.n = context;
+        this.r = str;
     }
 }

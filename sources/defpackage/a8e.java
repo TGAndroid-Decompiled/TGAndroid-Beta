@@ -2,24 +2,27 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class a8e extends TLMethod {
-    public int offer_msg_id;
+    public String link;
+    public h4c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "payments.declineStarGiftOnchainOffer";
+        return "messages.deleteExportedChatInvite";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1511098022);
-        outputSerializedData.writeInt32(this.offer_msg_id);
+        outputSerializedData.writeInt32(-731601877);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.link);
     }
 }

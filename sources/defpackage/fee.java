@@ -1,50 +1,56 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class fee extends TLMethod {
-    public boolean cdn_supported;
-    private int flags;
-    public int limit;
-    public h6c location;
-    public long offset;
-    public boolean precise;
+    public int button_id;
+    public int flags;
+    public String in_app_origin;
+    public int msg_id;
+    public h4c peer;
+    public String url;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -242427324) {
-            if (i != 157948117) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.file_hashes = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (ild) TLObject.TLdeserialize("upload.File", tLObject, inputSerializedData, i, z);
+        return o8d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "upload.getFile";
+        return "messages.requestUrlAuth";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1101843010);
-        int flag = TLObject.setFlag(this.flags, 1, this.precise);
+        boolean z;
+        outputSerializedData.writeInt32(-1991456356);
+        int i = this.flags;
+        boolean z2 = false;
+        if (this.url != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 4, z);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.cdn_supported);
+        if (this.in_app_origin != null) {
+            z2 = true;
+        }
+        int flag2 = TLObject.setFlag(flag, 8, z2);
         this.flags = flag2;
         outputSerializedData.writeInt32(flag2);
-        this.location.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.peer.serializeToStream(outputSerializedData);
+            outputSerializedData.writeInt32(this.msg_id);
+            outputSerializedData.writeInt32(this.button_id);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.url);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeString(this.in_app_origin);
+        }
     }
 }

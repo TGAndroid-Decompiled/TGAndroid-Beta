@@ -1,140 +1,108 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
-public final class ky6 implements Runnable {
-    public final byte a = 1;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final int e;
-    public final int f;
-    public final boolean h;
-    public final ph0 n;
-    public final Object r;
+import android.graphics.Rect;
+import android.graphics.drawable.BitmapDrawable;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.view.animation.AlphaAnimation;
+import android.view.animation.AnimationSet;
+import android.view.animation.TranslateAnimation;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+public final class ky6 implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final HashMap a;
+    public final HashMap b;
+    public final qy6 c;
 
-    public ky6(zz6 zz6Var, int i, ArrayList arrayList, boolean z, long j, int i2, int i3, long j2) {
-        this.n = zz6Var;
-        this.b = i;
-        this.r = arrayList;
-        this.h = z;
-        this.c = j;
-        this.e = i2;
-        this.f = i3;
-        this.d = j2;
+    public ky6(qy6 qy6Var, HashMap hashMap, HashMap hashMap2) {
+        this.c = qy6Var;
+        this.a = hashMap;
+        this.b = hashMap2;
     }
 
     @Override
-    public final void run() {
-        SQLitePreparedStatement executeFast;
+    public final void onGlobalLayout() {
+        HashMap hashMap;
+        HashMap hashMap2;
+        o08 o08Var;
         int i;
-        int i2;
-        int i3;
-        byte b = this.a;
-        Object obj = this.r;
-        ph0 ph0Var = this.n;
-        switch (b) {
-            case 0:
-                zz6 zz6Var = (zz6) ph0Var;
-                ArrayList arrayList = (ArrayList) obj;
-                int i4 = this.b;
-                boolean z = this.h;
-                long j = this.c;
-                int i5 = this.e;
-                int i6 = this.f;
-                long j2 = this.d;
-                if (i4 == 0) {
-                    try {
-                        if (arrayList.isEmpty() || z) {
-                            zz6Var.getMessagesStorage().I(i5, i6, j, j2);
-                            j2 = j2;
-                            i6 = i6;
-                            i5 = i5;
-                            j = j;
-                            if (arrayList.isEmpty()) {
-                                return;
-                            }
-                        }
-                    } catch (Exception e) {
-                        ug4.g(e, true);
-                        return;
-                    }
+        xz6 xz6Var;
+        qy6 qy6Var = this.c;
+        qy6Var.Y.getViewTreeObserver().removeGlobalOnLayoutListener(this);
+        HashSet hashSet = qy6Var.b0;
+        if (hashSet != null && qy6Var.c0 != null) {
+            int size = hashSet.size() - qy6Var.c0.size();
+            boolean z = true;
+            hy6 hy6Var = new hy6(qy6Var, (byte) 1);
+            int firstVisiblePosition = qy6Var.Y.getFirstVisiblePosition();
+            int i2 = 0;
+            boolean z2 = false;
+            while (true) {
+                int childCount = qy6Var.Y.getChildCount();
+                hashMap = this.a;
+                hashMap2 = this.b;
+                if (i2 >= childCount) {
+                    break;
                 }
-                zz6Var.getMessagesStorage().b.beginTransaction();
-                int i7 = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
-                if (i7 != 0) {
-                    executeFast = zz6Var.getMessagesStorage().b.executeFast("REPLACE INTO media_topics VALUES(?, ?, ?, ?, ?, ?)");
+                View childAt = qy6Var.Y.getChildAt(i2);
+                xz6 xz6Var2 = (xz6) qy6Var.Z.getItem(firstVisiblePosition + i2);
+                Rect rect = (Rect) hashMap.get(xz6Var2);
+                int top = childAt.getTop();
+                if (rect != null) {
+                    i = rect.top;
                 } else {
-                    executeFast = zz6Var.getMessagesStorage().b.executeFast("REPLACE INTO media_v4 VALUES(?, ?, ?, ?, ?)");
+                    i = (qy6Var.i0 * size) + top;
                 }
-                int size = arrayList.size();
-                int i8 = 0;
-                while (i8 < size) {
-                    Object obj2 = arrayList.get(i8);
-                    i8++;
-                    TLRPC.Message message = (TLRPC.Message) obj2;
-                    if (zz6.u(message)) {
-                        executeFast.requery();
-                        dc7.G5(message);
-                        i2 = i7;
-                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(message.getObjectSize());
-                        message.serializeToStream(nativeByteBuffer);
-                        i3 = i4;
-                        executeFast.bindInteger(1, message.id);
-                        executeFast.bindLong(2, j);
-                        int i9 = 3;
-                        if (i2 != 0) {
-                            executeFast.bindLong(3, j2);
-                            i9 = 4;
-                        }
-                        executeFast.bindInteger(i9, message.date);
-                        executeFast.bindInteger(i9 + 1, i6);
-                        executeFast.bindByteBuffer(i9 + 2, nativeByteBuffer);
-                        executeFast.step();
-                        nativeByteBuffer.reuse();
-                    } else {
-                        i2 = i7;
-                        i3 = i4;
-                    }
-                    i7 = i2;
-                    i4 = i3;
+                AnimationSet animationSet = new AnimationSet(z);
+                HashSet hashSet2 = qy6Var.b0;
+                if (hashSet2 != null && hashSet2.contains(xz6Var2)) {
+                    AlphaAnimation alphaAnimation = new AlphaAnimation(0.0f, 0.0f);
+                    xz6Var = xz6Var2;
+                    alphaAnimation.setDuration(qy6Var.C0);
+                    animationSet.addAnimation(alphaAnimation);
+                    i = top;
+                } else {
+                    xz6Var = xz6Var2;
                 }
-                int i10 = i4;
-                executeFast.dispose();
-                if (!z || i5 != 0 || i10 != 0) {
-                    if (z && i10 == 0) {
-                        i = 1;
-                    } else {
-                        i = ((TLRPC.Message) arrayList.get(arrayList.size() - 1)).id;
-                    }
-                    if (i10 != 0) {
-                        zz6Var.getMessagesStorage().v(j, i, ((TLRPC.Message) arrayList.get(0)).id, i6, j2);
-                    } else if (i5 != 0) {
-                        zz6Var.getMessagesStorage().v(j, i, i5, i6, j2);
-                    } else {
-                        zz6Var.getMessagesStorage().v(j, i, Integer.MAX_VALUE, i6, j2);
-                    }
+                TranslateAnimation translateAnimation = new TranslateAnimation(0.0f, 0.0f, i - top, 0.0f);
+                translateAnimation.setDuration(qy6Var.B0);
+                animationSet.addAnimation(translateAnimation);
+                z = true;
+                animationSet.setFillAfter(true);
+                animationSet.setFillEnabled(true);
+                animationSet.setInterpolator(qy6Var.E0);
+                if (!z2) {
+                    animationSet.setAnimationListener(hy6Var);
+                    z2 = true;
                 }
-                zz6Var.getMessagesStorage().b.commitTransaction();
-                return;
-            default:
-                int i11 = this.f;
-                boolean z2 = this.h;
-                ((cn7) ph0Var).I0(this.b, this.e, i11, this.c, this.d, (ifd) obj, z2);
-                return;
+                childAt.clearAnimation();
+                childAt.startAnimation(animationSet);
+                xz6 xz6Var3 = xz6Var;
+                hashMap.remove(xz6Var3);
+                hashMap2.remove(xz6Var3);
+                i2++;
+            }
+            for (Map.Entry entry : hashMap2.entrySet()) {
+                xz6 xz6Var4 = (xz6) entry.getKey();
+                BitmapDrawable bitmapDrawable = (BitmapDrawable) entry.getValue();
+                Rect rect2 = (Rect) hashMap.get(xz6Var4);
+                if (qy6Var.c0.contains(xz6Var4)) {
+                    o08Var = new o08(bitmapDrawable, rect2);
+                    o08Var.h = 0.0f;
+                    o08Var.e = qy6Var.D0;
+                    o08Var.d = qy6Var.E0;
+                } else {
+                    o08 o08Var2 = new o08(bitmapDrawable, rect2);
+                    o08Var2.g = qy6Var.i0 * size;
+                    o08Var2.e = qy6Var.B0;
+                    o08Var2.d = qy6Var.E0;
+                    o08Var2.l = new nw3(qy6Var, xz6Var4, false, (byte) 17);
+                    qy6Var.d0.add(xz6Var4);
+                    o08Var = o08Var2;
+                }
+                qy6Var.Y.a.add(o08Var);
+            }
         }
-    }
-
-    public ky6(cn7 cn7Var, int i, ifd ifdVar, long j, long j2, int i2, int i3, boolean z) {
-        this.n = cn7Var;
-        this.b = i;
-        this.r = ifdVar;
-        this.c = j;
-        this.d = j2;
-        this.e = i2;
-        this.f = i3;
-        this.h = z;
     }
 }

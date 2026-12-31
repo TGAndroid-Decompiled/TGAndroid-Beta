@@ -1,5 +1,25 @@
 package defpackage;
-public final class mge extends e73 {
-    public boolean g;
-    public kge h;
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class mge extends TLMethod {
+    public String slug;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return g8d.a(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "payments.applyGiftCode";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-152934316);
+        outputSerializedData.writeString(this.slug);
+    }
 }

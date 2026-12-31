@@ -1,24 +1,19 @@
 package defpackage;
-
-import java.util.ArrayList;
-public final class t77 implements m77 {
-    public final nt6 a;
+public final class t77 {
+    public int a;
+    public int b;
+    public int c;
     public int d;
-    public boolean e;
-    public final ArrayList c = new ArrayList();
-    public final Object b = new Object();
-
-    public t77(ri0 ri0Var, boolean z) {
-        this.a = new nt6(ri0Var, z);
-    }
-
-    @Override
-    public final Object a() {
-        return this.b;
-    }
-
-    @Override
-    public final dqe b() {
-        return this.a.o;
-    }
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public hc2 m;
+    public float n;
+    public boolean o;
+    public boolean p;
 }

@@ -1,191 +1,65 @@
 package defpackage;
 
-import android.animation.ObjectAnimator;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
-import android.widget.FrameLayout;
-public abstract class wq0 extends FrameLayout {
-    public ObjectAnimator a;
-    public ua9 b;
-    public ov c;
-    public Paint d;
-    public float e;
-    public boolean f;
-    public float h;
-    public boolean n;
-    public in0 r;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class wq0 extends Drawable {
+    public final Paint a = new Paint(1);
+    public final RectF b = new RectF();
+    public final int c;
+    private final Path d;
+    public boolean e;
+    public int f;
+    public final un g;
+    public final un h;
 
-    public final void a() {
-        ObjectAnimator objectAnimator = this.a;
-        if (objectAnimator != null) {
-            objectAnimator.removeAllListeners();
-            this.a.cancel();
-            this.a = null;
-        }
-    }
-
-    public final void b() {
-        ov ovVar = this.c;
-        in0 in0Var = this.r;
-        if (in0Var != null) {
-            in0Var.setBounds(0, ((int) this.h) - nm.M(25.0f), getMeasuredWidth(), nm.M(5.0f) + getMeasuredHeight());
-            ovVar.invalidateOutline();
-            ovVar.invalidate();
-        }
-    }
-
-    public final void c() {
-        if (!this.f) {
-            this.f = true;
-            a();
-            ov ovVar = this.c;
-            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(ovVar, FrameLayout.TRANSLATION_Y, ovVar.getTranslationY(), (getMeasuredHeight() - this.h) + nm.M(40.0f));
-            this.a = ofFloat;
-            ofFloat.addListener(new g0(this, (byte) 26));
-            this.a.setDuration(150L);
-            this.a.setInterpolator(i63.f);
-            this.a.start();
-            ar0 ar0Var = ((ty1) this).w.p0;
-            if (ar0Var != null) {
-                ar0Var.setOpened(false);
-            }
-        }
-    }
-
-    public final void d(boolean z) {
-        if (this.f) {
-            return;
-        }
-        ov ovVar = this.c;
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(ovVar, FrameLayout.TRANSLATION_Y, ovVar.getTranslationY(), 0.0f);
-        this.a = ofFloat;
-        if (z) {
-            ofFloat.setDuration(320L);
-            this.a.setInterpolator(new OvershootInterpolator(0.8f));
-        } else {
-            ofFloat.setDuration(150L);
-            this.a.setInterpolator(i63.f);
-        }
-        this.a.start();
+    public wq0(int i) {
+        Path path = new Path();
+        this.d = path;
+        mz mzVar = new mz(this, (byte) 22);
+        t43 t43Var = t43.h;
+        this.g = new un(mzVar, 320L, t43Var, 0);
+        this.h = new un(new mz(this, (byte) 22), 320L, t43Var, 0);
+        this.c = i;
+        path.moveTo(-pm.M(6.5f), 0.0f);
+        path.lineTo(pm.M(6.5f), 0.0f);
+        path.lineTo(0.0f, -pm.M(6.16f));
+        path.close();
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() < this.h - nm.M(24.0f)) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    public ch9 getListView() {
-        return this.c;
-    }
-
-    @Override
-    public int getNestedScrollAxes() {
-        return this.b.b();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        ov ovVar = this.c;
-        super.onMeasure(i, i2);
-        if (this.n && !this.f) {
-            ovVar.setTranslationY(nm.M(16.0f) + (ovVar.getMeasuredHeight() - ovVar.getPaddingTop()));
-            d(true);
-            this.n = false;
-        }
-        b();
-    }
-
-    @Override
-    public final boolean onNestedFling(View view, float f, float f2, boolean z) {
-        return false;
-    }
-
-    @Override
-    public final boolean onNestedPreFling(View view, float f, float f2) {
-        return false;
-    }
-
-    @Override
-    public final void onNestedPreScroll(View view, int i, int i2, int[] iArr) {
-        ov ovVar = this.c;
-        if (!this.f) {
-            a();
-            float translationY = ovVar.getTranslationY();
-            float f = 0.0f;
-            if (translationY > 0.0f && i2 > 0) {
-                float f2 = translationY - i2;
-                iArr[1] = i2;
-                if (f2 >= 0.0f) {
-                    f = f2;
-                }
-                ovVar.setTranslationY(f);
-                invalidate();
-            }
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.b;
+        rectF.set(bounds);
+        rectF.inset(pm.M(8.0f), pm.M(8.0f));
+        float f = this.c;
+        Paint paint = this.a;
+        canvas.drawRoundRect(rectF, f, f, paint);
+        float e = this.g.e(this.e);
+        float M = (rectF.right + pm.M(8.0f)) - this.h.f(false, this.f);
+        if (e > 0.0f) {
+            canvas.save();
+            canvas.translate(M, of4.A(1.0f, e, pm.M(6.16f), pm.M(8.0f)));
+            canvas.drawPath(this.d, paint);
+            canvas.restore();
         }
     }
 
     @Override
-    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
-        ov ovVar = this.c;
-        if (!this.f) {
-            a();
-            if (i4 != 0) {
-                float translationY = ovVar.getTranslationY() - i4;
-                if (translationY < 0.0f) {
-                    translationY = 0.0f;
-                }
-                ovVar.setTranslationY(translationY);
-                invalidate();
-            }
-        }
+    public final int getOpacity() {
+        return -2;
     }
 
     @Override
-    public final void onNestedScrollAccepted(View view, View view2, int i) {
-        this.b.b = i;
-        if (this.f) {
-            return;
-        }
-        a();
+    public final void setAlpha(int i) {
     }
 
     @Override
-    public final boolean onStartNestedScroll(View view, View view2, int i) {
-        if (!this.f && i == 2) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void onStopNestedScroll(View view) {
-        this.b.b = 0;
-        boolean z = this.f;
-        if (z || z) {
-            return;
-        }
-        if (this.c.getTranslationY() > nm.M(16.0f)) {
-            c();
-        } else {
-            d(false);
-        }
-    }
-
-    public void setBackgroundDrawable(in0 in0Var) {
-        this.r = in0Var;
-        in0Var.s(nm.M(22.0f));
-        this.r.r(nm.M(5.0f));
-        ov ovVar = this.c;
-        cn0 cn0Var = in0Var.W;
-        if (cn0Var == null) {
-            cn0Var = new cn0(in0Var, (byte) 0);
-            in0Var.W = cn0Var;
-        }
-        ovVar.setOutlineProvider(cn0Var);
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

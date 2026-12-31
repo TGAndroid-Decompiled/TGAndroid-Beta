@@ -1,36 +1,38 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public abstract class sbc extends TLObject {
-    public long access_hash;
-    public long user_id;
+public final class sbc extends gac {
+    public String transaction_id;
 
-    public static sbc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        switch (i) {
-            case -1182234929:
-                tLObject = new TLObject();
-                break;
-            case -668391402:
-                tLObject = new TLObject();
-                break;
-            case -233744186:
-                tLObject = new TLObject();
-                break;
-            case -138301121:
-                tLObject = new TLObject();
-                break;
-            case 497305826:
-                tLObject = new TLObject();
-                break;
-            case 756118935:
-                tLObject = new TLObject();
-                break;
-            default:
-                tLObject = null;
-                break;
+    @Override
+    public final String getName() {
+        return "messageActionGiftTon";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.currency = inputSerializedData.readString(z);
+        this.amount = inputSerializedData.readInt64(z);
+        this.cryptoCurrency = inputSerializedData.readString(z);
+        this.cryptoAmount = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.transaction_id = inputSerializedData.readString(z);
         }
-        return (sbc) TLObject.TLdeserialize("InputUser", tLObject, inputSerializedData, i, z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1465661799);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeString(this.currency);
+        outputSerializedData.writeInt64(this.amount);
+        outputSerializedData.writeString(this.cryptoCurrency);
+        outputSerializedData.writeInt64(this.cryptoAmount);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.transaction_id);
+        }
     }
 }

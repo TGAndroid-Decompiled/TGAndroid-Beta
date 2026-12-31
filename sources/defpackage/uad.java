@@ -4,25 +4,28 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 public final class uad extends TLObject {
-    public static final int a = 0;
-    public int hidden_at;
-    public ukc peer;
+    public hrc rect;
 
     @Override
     public final String getName() {
-        return "feed.hiddenChannel";
+        return "videoMessageMappedTrack";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.hidden_at = inputSerializedData.readInt32(z);
+        TLObject tLObject;
+        int readInt32 = inputSerializedData.readInt32(z);
+        if (767576119 != readInt32) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        this.rect = (hrc) TLObject.TLdeserialize("rect", tLObject, inputSerializedData, readInt32, z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1310347068);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.hidden_at);
+        outputSerializedData.writeInt32(-973837270);
+        this.rect.serializeToStream(outputSerializedData);
     }
 }

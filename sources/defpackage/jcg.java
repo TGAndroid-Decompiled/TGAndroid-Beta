@@ -1,98 +1,121 @@
 package defpackage;
 
 import android.content.Context;
-import android.net.Uri;
-import android.os.Binder;
 import android.os.Build;
 import android.os.Process;
+import android.os.WorkSource;
+import android.util.Log;
+import java.lang.reflect.Method;
 public abstract class jcg {
-    public static final Object f = new Object();
-    public static Context g;
-    public static volatile Boolean h;
-    public final sbg a;
-    public final String b;
-    public final String c;
-    public final Object d;
-    public volatile vbg e = null;
+    public static final Method a;
+    public static final Method b;
+    public static final Method c;
+    public static final Method d;
+    public static Boolean e;
 
-    public jcg(sbg sbgVar, String str, Object obj) {
-        String str2;
-        String str3;
-        if (((Uri) sbgVar.b) != null) {
-            this.a = sbgVar;
-            String valueOf = String.valueOf((String) sbgVar.c);
-            if (str.length() != 0) {
-                str2 = valueOf.concat(str);
-            } else {
-                str2 = new String(valueOf);
-            }
-            this.c = str2;
-            String valueOf2 = String.valueOf((String) sbgVar.d);
-            if (str.length() != 0) {
-                str3 = valueOf2.concat(str);
-            } else {
-                str3 = new String(valueOf2);
-            }
-            this.b = str3;
-            this.d = obj;
-            return;
-        }
-        ej6.j("Must pass a valid SharedPreferences file name or ContentProvider URI");
-        throw null;
-    }
-
-    public static void b(Context context) {
-        Context applicationContext;
-        if (g == null) {
-            synchronized (f) {
-                if ((Build.VERSION.SDK_INT < 24 || !context.isDeviceProtectedStorage()) && (applicationContext = context.getApplicationContext()) != null) {
-                    context = applicationContext;
-                }
-                if (g != context) {
-                    h = null;
-                }
-                g = context;
-            }
-        }
-    }
-
-    public static Object c(jeg jegVar) {
+    static {
+        Method method;
+        Method method2;
+        Method method3;
+        Method method4;
+        Class<?> cls = Integer.TYPE;
+        Process.myUid();
         try {
-            return jegVar.zzp();
-        } catch (SecurityException unused) {
-            long clearCallingIdentity = Binder.clearCallingIdentity();
+            method = WorkSource.class.getMethod("add", cls);
+        } catch (Exception unused) {
+            method = null;
+        }
+        a = method;
+        try {
+            method2 = WorkSource.class.getMethod("add", cls, String.class);
+        } catch (Exception unused2) {
+            method2 = null;
+        }
+        b = method2;
+        try {
+            method3 = WorkSource.class.getMethod("size", null);
+        } catch (Exception unused3) {
+            method3 = null;
+        }
+        c = method3;
+        try {
+            WorkSource.class.getMethod("get", cls);
+        } catch (Exception unused4) {
+        }
+        try {
+            WorkSource.class.getMethod("getName", cls);
+        } catch (Exception unused5) {
+        }
+        if (Build.VERSION.SDK_INT >= 28) {
             try {
-                return jegVar.zzp();
-            } finally {
-                Binder.restoreCallingIdentity(clearCallingIdentity);
+                WorkSource.class.getMethod("createWorkChain", null);
+            } catch (Exception e2) {
+                Log.w("WorkSourceUtil", "Missing WorkChain API createWorkChain", e2);
+            }
+        }
+        if (Build.VERSION.SDK_INT >= 28) {
+            try {
+                Class.forName("android.os.WorkSource$WorkChain").getMethod("addNode", cls, String.class);
+            } catch (Exception e3) {
+                Log.w("WorkSourceUtil", "Missing WorkChain class", e3);
+            }
+        }
+        if (Build.VERSION.SDK_INT >= 28) {
+            try {
+                method4 = WorkSource.class.getMethod("isEmpty", null);
+                try {
+                    method4.setAccessible(true);
+                } catch (Exception unused6) {
+                }
+            } catch (Exception unused7) {
+            }
+            d = method4;
+            e = null;
+        }
+        method4 = null;
+        d = method4;
+        e = null;
+    }
+
+    public static void a(WorkSource workSource, int i, String str) {
+        Method method = b;
+        if (method != null) {
+            if (str == null) {
+                str = "";
+            }
+            try {
+                method.invoke(workSource, Integer.valueOf(i), str);
+                return;
+            } catch (Exception e2) {
+                Log.wtf("WorkSourceUtil", "Unable to assign blame through WorkSource", e2);
+                return;
+            }
+        }
+        Method method2 = a;
+        if (method2 != null) {
+            try {
+                method2.invoke(workSource, Integer.valueOf(i));
+            } catch (Exception e3) {
+                Log.wtf("WorkSourceUtil", "Unable to assign blame through WorkSource", e3);
             }
         }
     }
 
-    public static boolean e() {
-        String str;
-        if (h == null) {
-            Context context = g;
+    public static synchronized boolean b(Context context) {
+        synchronized (jcg.class) {
+            Boolean bool = e;
+            if (bool != null) {
+                return bool.booleanValue();
+            }
             boolean z = false;
             if (context == null) {
                 return false;
             }
-            if (Binder.getCallingPid() == Process.myPid()) {
-                str = context.getPackageName();
-            } else {
-                str = null;
-            }
-            if (fyh.a(context, "com.google.android.providers.gsf.permission.READ_GSERVICES", Binder.getCallingPid(), Binder.getCallingUid(), str) == 0) {
+            if (re.b(context, "android.permission.UPDATE_DEVICE_STATS") == 0) {
                 z = true;
             }
-            h = Boolean.valueOf(z);
+            e = Boolean.valueOf(z);
+            return z;
         }
-        return h.booleanValue();
     }
-
-    public final java.lang.Object a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jcg.a():java.lang.Object");
-    }
-
-    public abstract Object d(String str);
 }

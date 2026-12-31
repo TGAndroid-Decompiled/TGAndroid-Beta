@@ -1,29 +1,19 @@
 package defpackage;
+public final class dy2 {
+    public static final dy2 a;
+    public static final dy2[] b;
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class dy2 implements Runnable {
-    public final byte a;
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout b;
-
-    public dy2(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, byte b) {
-        this.a = b;
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
+    static {
+        ?? r0 = new Enum("COROUTINE_SUSPENDED", 0);
+        a = r0;
+        b = new dy2[]{r0, new Enum("UNDECIDED", 1), new Enum("RESUMED", 2)};
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
-        switch (b) {
-            case 0:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
-                return;
-            default:
-                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
-                    return;
-                }
-                return;
-        }
+    public static dy2 valueOf(String str) {
+        return (dy2) Enum.valueOf(dy2.class, str);
+    }
+
+    public static dy2[] values() {
+        return (dy2[]) b.clone();
     }
 }

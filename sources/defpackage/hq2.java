@@ -1,22 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class hq2 extends u6f {
-    public static final int b = 0;
+import android.util.SparseArray;
+public final class hq2 {
+    public static final hq2 a;
+    public static final hq2[] b;
+    hq2 EF0;
 
     static {
-        u6f.h(new u6f());
+        Enum r0 = new Enum("NOT_SET", 0);
+        ?? r1 = new Enum("EVENT_OVERRIDE", 1);
+        a = r1;
+        b = new hq2[]{r0, r1};
+        SparseArray sparseArray = new SparseArray();
+        sparseArray.put(0, r0);
+        sparseArray.put(5, r1);
     }
 
-    @Override
-    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
-        long j = v6fVar.C;
-        ((iq2) view).a((int) j, (int) (j >>> 32), v6fVar.k, v6fVar.m, v6fVar.o, v6fVar.r);
+    public static hq2 valueOf(String str) {
+        return (hq2) Enum.valueOf(hq2.class, str);
     }
 
-    @Override
-    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
-        return new iq2(uleVar, context, false);
+    public static hq2[] values() {
+        return (hq2[]) b.clone();
     }
 }

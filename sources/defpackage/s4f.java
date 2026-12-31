@@ -1,25 +1,27 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class s4f implements jeb {
-    public final y4f a;
+import org.telegram.ui.ActionBar.e;
+public final class s4f implements Runnable {
+    public final byte a;
+    public final y4f b;
 
-    public s4f(y4f y4fVar) {
-        this.a = y4fVar;
+    public s4f(y4f y4fVar, byte b) {
+        this.a = b;
+        this.b = y4fVar;
     }
 
     @Override
-    public final boolean b() {
-        return this.a.b.a();
-    }
-
-    @Override
-    public final void d(TLRPC.Document document, String str, Object obj, yb7 yb7Var, boolean z, boolean z2, int i, int i2) {
-        this.a.b.f(i, obj, document, z2);
-    }
-
-    @Override
-    public final boolean e() {
-        return this.a.b.c();
+    public final void run() {
+        byte b = this.a;
+        y4f y4fVar = this.b;
+        switch (b) {
+            case 0:
+                new gq8((e) y4fVar, 11, false).show();
+                return;
+            default:
+                y4fVar.e.requestFocus();
+                pm.J3(y4fVar.e);
+                return;
+        }
     }
 }

@@ -1,32 +1,31 @@
 package defpackage;
 
-import org.telegram.ui.LaunchActivity;
-public final class f76 implements gd8 {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class f76 extends AnimatorListenerAdapter {
     public final byte a;
-    public final oea b;
+    public final g76 b;
+    public final h76 c;
 
-    public f76(oea oeaVar, byte b) {
+    public f76(h76 h76Var, g76 g76Var, byte b) {
         this.a = b;
-        this.b = oeaVar;
+        this.c = h76Var;
+        this.b = g76Var;
     }
 
     @Override
-    public final void d(int i) {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        oea oeaVar = this.b;
+        h76 h76Var = this.c;
+        g76 g76Var = this.b;
         switch (b) {
             case 0:
-                String str = LaunchActivity.I1;
-                if (i == 1) {
-                    oeaVar.run();
-                    return;
-                }
+                g76Var.f = null;
+                h76Var.a();
                 return;
             default:
-                if (i == 1) {
-                    oeaVar.run();
-                    return;
-                }
+                g76Var.f = null;
+                h76Var.a();
                 return;
         }
     }

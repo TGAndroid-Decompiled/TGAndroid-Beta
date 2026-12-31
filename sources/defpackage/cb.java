@@ -1,38 +1,40 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-public final class cb extends u6f {
-    public static final int b = 0;
+import android.view.ViewGroup;
+public final class cb extends xg2 {
+    public final byte d;
+    public final ViewGroup e;
 
-    static {
-        u6f.h(new u6f());
+    public cb(jw4 jw4Var, Context context, j63 j63Var) {
+        super(24, j63Var, context);
+        this.d = (byte) 2;
+        this.e = jw4Var;
     }
 
     @Override
-    public final void b(android.view.View r27, defpackage.v6f r28, boolean r29, defpackage.f8f r30, defpackage.l8f r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cb.b(android.view.View, v6f, boolean, f8f, l8f):void");
-    }
-
-    @Override
-    public final boolean c(v6f v6fVar, v6f v6fVar2) {
-        if (v6fVar.I == v6fVar2.I && TextUtils.equals(v6fVar.n, v6fVar2.n)) {
-            return true;
+    public final void invalidate() {
+        byte b = this.d;
+        ViewGroup viewGroup = this.e;
+        switch (b) {
+            case 0:
+                super.invalidate();
+                ((fb) viewGroup).invalidate();
+                return;
+            case 1:
+                super.invalidate();
+                ((hh3) viewGroup).invalidate();
+                return;
+            default:
+                super.invalidate();
+                ((jw4) viewGroup).invalidate();
+                return;
         }
-        return false;
     }
 
-    @Override
-    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
-        return new db(context, uleVar);
-    }
-
-    @Override
-    public final boolean e(v6f v6fVar, v6f v6fVar2) {
-        if (v6fVar.I == v6fVar2.I && TextUtils.isEmpty(v6fVar.n) == TextUtils.isEmpty(v6fVar2.n)) {
-            return true;
-        }
-        return false;
+    public cb(ViewGroup viewGroup, Context context, wue wueVar, byte b) {
+        super(21, wueVar, context);
+        this.d = b;
+        this.e = viewGroup;
     }
 }

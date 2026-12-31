@@ -1,261 +1,139 @@
 package defpackage;
 
+import android.app.DownloadManager;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.content.SharedPreferences;
 import android.text.TextUtils;
-import android.view.View;
+import android.util.Pair;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
-public final class ar0 extends View implements rle {
-    public final qw9 H;
-    public boolean I;
-    public int J;
-    public ic9 K;
-    public int L;
-    public int M;
-    public final RectF a;
-    public final Paint b;
-    public final TextPaint c;
-    public final xq0 d;
-    public final ic9 e;
-    public boolean f;
-    public float h;
-    public String n;
-    public StaticLayout r;
-    public float s;
-    public boolean w;
-    public boolean x;
-    public boolean y;
+import java.util.Set;
+import org.json.JSONObject;
+import org.telegram.messenger.a;
+public final class ar0 {
+    public static final HashMap g = new HashMap();
+    public static final HashMap h = new HashMap();
+    public final Context a;
+    public final int b;
+    public final long c;
+    public final DownloadManager d;
+    public final ArrayList e = new ArrayList();
+    public zq0 f;
 
-    public ar0(Context context) {
-        super(context);
-        this.a = new RectF();
-        this.b = new Paint(1);
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        xq0 xq0Var = new xq0(this);
-        this.d = xq0Var;
-        ic9 ic9Var = new ic9(2131623945, nm.M(20.0f), nm.M(20.0f));
-        this.e = ic9Var;
-        this.n = fj6.M0(2131752834, null);
-        this.I = true;
-        updateColors();
-        xq0Var.n = true;
-        xq0Var.h = false;
-        xq0Var.a(false, 0.0f);
-        xq0Var.setCallback(this);
-        textPaint.setTypeface(nm.o());
-        xq0Var.a.setStrokeCap(Paint.Cap.ROUND);
-        xq0Var.l = true;
-        int M = nm.M(16.0f);
-        int v0 = yle.v0(null, yle.zi, false);
-        this.J = v0;
-        qw9 h0 = yle.h0(M, M, M, M, 0, v0, v0);
-        this.H = h0;
-        h0.setCallback(this);
-        ic9Var.setCallback(this);
-        ic9Var.N(this);
-        setContentDescription(fj6.M0(2131754913, "AccDescrBotMenu"));
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(yle.Of));
-        hashSet.add(Integer.valueOf(yle.Qf));
-        hashSet.add(Integer.valueOf(yle.zi));
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        boolean z;
-        if (this.r != null) {
-            boolean z2 = this.f;
-            float f = this.h;
-            if (z2) {
-                if (f != 1.0f) {
-                    float f2 = f + 0.10666667f;
-                    this.h = f2;
-                    if (f2 > 1.0f) {
-                        this.h = 1.0f;
-                    } else {
-                        invalidate();
+    public ar0(Context context, int i, long j) {
+        this.a = context;
+        this.b = i;
+        this.c = j;
+        this.d = (DownloadManager) context.getSystemService("download");
+        Set<String> stringSet = context.getSharedPreferences("botdownloads_" + i, 0).getStringSet(String.valueOf(j), null);
+        if (stringSet != null) {
+            for (String str : stringSet) {
+                try {
+                    zq0 zq0Var = new zq0(this, new JSONObject(str));
+                    File file = zq0Var.d;
+                    if (file != null && file.exists()) {
+                        this.e.add(zq0Var);
                     }
-                    z = true;
+                } catch (Exception e) {
+                    qe4.g(e, true);
                 }
-                z = false;
-            } else {
-                if (f != 0.0f) {
-                    float f3 = f - 0.10666667f;
-                    this.h = f3;
-                    if (f3 < 0.0f) {
-                        this.h = 0.0f;
-                    } else {
-                        invalidate();
-                    }
-                    z = true;
-                }
-                z = false;
-            }
-            float interpolation = i63.f.getInterpolation(this.h);
-            if (z && interpolation > 0.0f) {
-                this.c.setAlpha((int) (255.0f * interpolation));
-            }
-            if (this.I) {
-                this.a.set(0.0f, 0.0f, mob.g(this.s, nm.M(4.0f), interpolation, nm.M(40.0f)), getMeasuredHeight());
-                canvas.drawRoundRect(this.a, nm.M(16.0f), nm.M(16.0f), this.b);
-                int v0 = yle.v0(null, yle.zi, false);
-                if (v0 != this.J) {
-                    qw9 qw9Var = this.H;
-                    this.J = v0;
-                    yle.G1(qw9Var, v0, true);
-                }
-                qw9 qw9Var2 = this.H;
-                RectF rectF = this.a;
-                qw9Var2.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-                this.H.draw(canvas);
-            }
-            if (this.x) {
-                canvas.save();
-                canvas.translate(nm.M(9.5f), nm.M(6.0f));
-                ic9 ic9Var = this.e;
-                ic9Var.setBounds(0, 0, ic9Var.b, ic9Var.c);
-                ic9Var.draw(canvas);
-                canvas.restore();
-                if (ic9Var.m0) {
-                    invalidate();
-                }
-            } else {
-                canvas.save();
-                canvas.translate(nm.M(8.0f), nm.M(4.0f));
-                this.d.draw(canvas);
-                canvas.restore();
-            }
-            if (interpolation > 0.0f) {
-                canvas.save();
-                canvas.translate(nm.M(34.0f), (getMeasuredHeight() - this.r.getHeight()) / 2.0f);
-                this.r.draw(canvas);
-                canvas.restore();
             }
         }
-        super.dispatchDraw(canvas);
     }
 
-    @Override
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        this.H.setState(getDrawableState());
-    }
-
-    @Override
-    public final void jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState();
-        this.H.jumpToCurrentState();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int size = (View.MeasureSpec.getSize(i2) + View.MeasureSpec.getSize(i)) << 16;
-        if (this.M != size || this.r == null) {
-            this.d.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            TextPaint textPaint = this.c;
-            textPaint.setTextSize(nm.M(15.0f));
-            this.M = size;
-            CharSequence m = oz3.m(this.n, textPaint.getFontMetricsInt(), false, null, 0);
-            int i3 = (int) (nm.q.x * 0.6f);
-            StaticLayout c = mab.c(m, textPaint, i3, Layout.Alignment.ALIGN_NORMAL, 0.0f, TextUtils.TruncateAt.END, i3, 1, true);
-            this.r = c;
-            if (c.getLineCount() > 0) {
-                f = this.r.getLineWidth(0);
-            } else {
-                f = 0.0f;
-            }
-            this.s = f;
-        }
-        int M = nm.M(40.0f);
-        if (this.f) {
-            M = y69.v(4.0f, (int) this.s, M);
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(M, 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(32.0f), 1073741824));
-    }
-
-    public void setDrawBackgroundDrawable(boolean z) {
-        this.I = z;
-        invalidate();
-    }
-
-    public void setOpened(boolean z) {
-        float f;
-        if (this.w != z) {
-            this.w = z;
-        }
-        int i = 1;
-        if (this.x) {
-            if (this.y != z) {
-                ic9 ic9Var = this.e;
-                ic9Var.stop();
-                ic9Var.h = true;
-                if (z) {
-                    i = ic9Var.e[0];
-                }
-                ic9Var.L(i);
-                ic9Var.start();
-                this.y = z;
-                return;
-            }
+    public static void a() {
+        Context context = a.b;
+        if (context == null) {
             return;
         }
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
+        for (int i = 0; i < 4; i++) {
+            context.getSharedPreferences("botdownloads_" + i, 0).edit().clear().apply();
         }
-        this.d.a(true, f);
+        g.clear();
     }
 
-    public void setWebView(boolean z) {
-        this.x = z;
-        invalidate();
+    public static ar0 c(Context context, int i, long j) {
+        Pair pair = new Pair(Integer.valueOf(i), Long.valueOf(j));
+        HashMap hashMap = g;
+        ar0 ar0Var = (ar0) hashMap.get(pair);
+        if (ar0Var == null) {
+            ar0 ar0Var2 = new ar0(context, i, j);
+            hashMap.put(pair, ar0Var2);
+            return ar0Var2;
+        }
+        return ar0Var;
     }
 
-    @Override
-    public final void updateColors() {
-        TextPaint textPaint = this.c;
-        try {
-            this.b.setColor(yle.v0(null, yle.Of, false));
-            int v0 = yle.v0(null, yle.Qf, false);
-            xq0 xq0Var = this.d;
-            xq0Var.k = v0;
-            xq0Var.j = v0;
-            ic9 ic9Var = this.e;
-            if (ic9Var != null && (ic9Var != this.K || v0 != this.L)) {
-                this.K = ic9Var;
-                this.L = v0;
-                ic9Var.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
+    public final void b(String str, String str2) {
+        zq0 d = d(str);
+        if (d != null) {
+            this.f = d;
+            d.k = true;
+            e();
+            return;
+        }
+        zq0 zq0Var = new zq0(this, str, str2);
+        this.f = zq0Var;
+        zq0Var.l = false;
+        this.e.add(zq0Var);
+        f();
+        e();
+    }
+
+    public final zq0 d(String str) {
+        ArrayList arrayList = this.e;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            zq0 zq0Var = (zq0) obj;
+            if (TextUtils.equals(zq0Var.b, str) && zq0Var.h) {
+                return zq0Var;
             }
-            int alpha = textPaint.getAlpha();
-            textPaint.setColor(v0);
-            if (alpha != 255) {
-                textPaint.setAlpha(alpha);
-            }
-            invalidate();
-        } catch (Exception e) {
-            ug4.g(e, true);
         }
+        return null;
     }
 
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (!super.verifyDrawable(drawable) && this.H != drawable) {
-            return false;
+    public final void e() {
+        ws7.f(this.b).k(ws7.Q3, new Object[0]);
+    }
+
+    public final void f() {
+        String absolutePath;
+        int i = 0;
+        SharedPreferences.Editor edit = this.a.getSharedPreferences("botdownloads_" + this.b, 0).edit();
+        edit.clear();
+        HashSet hashSet = new HashSet();
+        ArrayList arrayList = this.e;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            zq0 zq0Var = (zq0) obj;
+            zq0Var.getClass();
+            JSONObject jSONObject = new JSONObject();
+            try {
+                jSONObject.put("url", zq0Var.b);
+                jSONObject.put("file_name", zq0Var.c);
+                jSONObject.put("size", zq0Var.g);
+                File file = zq0Var.d;
+                if (file == null) {
+                    absolutePath = null;
+                } else {
+                    absolutePath = file.getAbsolutePath();
+                }
+                jSONObject.put("path", absolutePath);
+                jSONObject.put("done", zq0Var.h);
+                jSONObject.put("mime", zq0Var.e);
+            } catch (Exception e) {
+                qe4.g(e, true);
+            }
+            hashSet.add(jSONObject.toString());
         }
-        return true;
+        edit.putStringSet(String.valueOf(this.c), hashSet);
+        edit.apply();
     }
 }

@@ -1,66 +1,45 @@
 package defpackage;
 
-import org.telegram.messenger.voip.OpusDred;
-import org.telegram.messenger.voip.VoIPGroupNotification;
-import org.telegram.messenger.voip.VoIPPreNotificationService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class vx0 implements RequestDelegate {
+import org.telegram.ui.ProfileActivity;
+public final class vx0 implements Runnable {
     public final byte a;
-    public final int b;
+    public final xx0 b;
 
-    public vx0(int i, byte b) {
+    public vx0(xx0 xx0Var, byte b) {
         this.a = b;
-        this.b = i;
+        this.b = xx0Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        int i = this.b;
+        xx0 xx0Var = this.b;
         switch (b) {
             case 0:
-                nm.h3(new wx0(i, (byte) 0));
+                ?? tLMethod = new TLMethod();
+                cy0 cy0Var = xx0Var.d;
+                tLMethod.bot = gg7.w1(cy0Var.L).s1(cy0Var.M);
+                tLMethod.enabled = false;
+                ConnectionsManager.getInstance(cy0Var.L).sendRequest(tLMethod, new wx0(xx0Var, (byte) 1));
                 return;
             case 1:
-                String str = LaunchActivity.I1;
-                nm.h3(new a86(tLObject, i, (byte) 1));
-                return;
-            case 2:
-                String str2 = LaunchActivity.I1;
-                nm.h3(new a86(tLObject, i, (byte) 0));
-                return;
-            case 3:
-                if (tLObject instanceof d3c) {
-                    rv7.a(i, (d3c) tLObject);
-                    return;
-                }
-                return;
-            case 4:
-                if (tLObject instanceof d3c) {
-                    rv7.a(i, (d3c) tLObject);
-                    return;
-                }
-                return;
-            case 5:
-                OpusDred.lambda$download$8(i, tLObject, tL_error);
-                return;
-            case 6:
-                nm.h3(new a86(i, tLObject));
-                return;
-            case 7:
-                VoIPGroupNotification.lambda$decline$3(i, tLObject, tL_error);
-                return;
-            case 8:
-                if (tLObject instanceof d2d) {
-                    mk7.w1(i).d4((d2d) tLObject, false);
-                    return;
-                }
+                cy0 cy0Var2 = xx0Var.d;
+                gs0.d(cy0Var2.getContext(), cy0Var2.L, cy0Var2.M).k(false, null);
                 return;
             default:
-                VoIPPreNotificationService.lambda$decline$4(i, tLObject, tL_error);
+                cy0 cy0Var3 = xx0Var.d;
+                e T = LaunchActivity.T();
+                if (T != null && T.getParentLayout() != null) {
+                    fo5 parentLayout = T.getParentLayout();
+                    T.presentFragment(ProfileActivity.m3(cy0Var3.M));
+                    pm.k3(parentLayout, "botPermissionLocation");
+                    cy0Var3.m(true);
+                    return;
+                }
                 return;
         }
     }

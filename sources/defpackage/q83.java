@@ -1,52 +1,43 @@
 package defpackage;
+public final class q83 extends ajb implements vu4 {
+    public final byte a;
+    public byte b;
+    public final a93 c;
 
-import android.content.SharedPreferences;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class q83 {
-    public final SharedPreferences a;
-    public final en4 b;
-    public final Object c;
-    public TaskCompletionSource d;
-    public boolean e;
-    public boolean f;
-    public Boolean g;
-    public final TaskCompletionSource h;
-
-    public q83(defpackage.en4 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q83.<init>(en4):void");
+    public q83(a93 a93Var, hx2 hx2Var, byte b) {
+        super(2, hx2Var);
+        this.a = b;
+        this.c = a93Var;
     }
 
-    public final synchronized boolean a() {
-        boolean z;
-        String str;
-        String str2;
-        Boolean bool = this.g;
-        if (bool != null) {
-            z = bool.booleanValue();
-        } else {
-            try {
-                z = this.b.h();
-            } catch (IllegalStateException unused) {
-                z = false;
-            }
+    @Override
+    public final hx2 create(Object obj, hx2 hx2Var) {
+        byte b = this.a;
+        a93 a93Var = this.c;
+        switch (b) {
+            case 0:
+                return new q83(a93Var, hx2Var, (byte) 0);
+            default:
+                return new q83(a93Var, hx2Var, (byte) 1);
         }
-        if (z) {
-            str = "ENABLED";
-        } else {
-            str = "DISABLED";
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        fgf fgfVar = fgf.a;
+        cy2 cy2Var = (cy2) obj;
+        hx2 hx2Var = (hx2) obj2;
+        switch (b) {
+            case 0:
+                return ((q83) create(cy2Var, hx2Var)).invokeSuspend(fgfVar);
+            default:
+                return ((q83) create(cy2Var, hx2Var)).invokeSuspend(fgfVar);
         }
-        if (this.g == null) {
-            str2 = "global Firebase setting";
-        } else if (this.f) {
-            str2 = "firebase_crashlytics_collection_enabled manifest flag";
-        } else {
-            str2 = "API";
-        }
-        String j = h50.j("Crashlytics automatic data collection ", str, " by ", str2, ".");
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", j, null);
-        }
-        return z;
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.q83.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

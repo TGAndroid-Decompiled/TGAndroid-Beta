@@ -1,49 +1,37 @@
 package defpackage;
-public final class nff {
-    public float a;
-    public float b;
-    public long c;
-    public long d;
-    public short e;
-    public i63 f;
 
-    public final boolean a(long j) {
-        long j2 = this.e;
-        if (j2 > 0 && j - this.c < this.d + j2) {
-            return true;
-        }
-        return false;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
+public final class nff extends OutputStream {
+    public final FileOutputStream a;
+
+    public nff(FileOutputStream fileOutputStream) {
+        this.a = fileOutputStream;
     }
 
-    public final void b(float f) {
-        this.b = f;
-        this.a = f;
-        this.e = (short) 0;
+    @Override
+    public final void flush() {
+        this.a.flush();
     }
 
-    public final void c(long j, float f, long j2, long j3, i63 i63Var) {
-        this.a = d(j);
-        this.b = f;
-        this.c = j;
-        this.d = j2;
-        this.e = (int) j3;
-        this.f = i63Var;
+    @Override
+    public final void write(byte[] bArr) {
+        bArr.getClass();
+        this.a.write(bArr);
     }
 
-    public final float d(long j) {
-        long j2 = this.e;
-        if (j2 <= 0) {
-            return this.b;
-        }
-        long j3 = (j - this.c) - this.d;
-        if (j3 <= 0) {
-            return this.a;
-        }
-        if (j3 >= j2) {
-            this.e = (short) 0;
-            return this.b;
-        }
-        float f = this.a;
-        return (this.f.getInterpolation(((float) j3) / ((float) j2)) * (this.b - f)) + f;
+    @Override
+    public final void write(int i) {
+        this.a.write(i);
+    }
+
+    @Override
+    public final void write(byte[] bArr, int i, int i2) {
+        bArr.getClass();
+        this.a.write(bArr, i, i2);
+    }
+
+    @Override
+    public final void close() {
     }
 }

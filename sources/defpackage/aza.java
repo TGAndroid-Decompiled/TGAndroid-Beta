@@ -1,23 +1,30 @@
 package defpackage;
+public final class aza implements Runnable {
+    public final byte a;
+    public final ly4 b;
 
-import j$.util.DesugarCollections;
-import java.util.List;
-public final class aza extends yya {
-    public final long a;
-    public final long b;
-    public final List c;
-
-    public aza(long j, long j2, List list) {
-        this.a = j;
-        this.b = j2;
-        this.c = DesugarCollections.unmodifiableList(list);
+    public aza(ly4 ly4Var, byte b) {
+        this.a = b;
+        this.b = ly4Var;
     }
 
     @Override
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("SCTE-35 SpliceInsertCommand { programSplicePts=");
-        sb.append(this.a);
-        sb.append(", programSplicePlaybackPositionUs= ");
-        return zt6.r(sb, this.b, " }");
+    public final void run() {
+        byte b = this.a;
+        ly4 ly4Var = this.b;
+        switch (b) {
+            case 0:
+                ly4Var.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
+                return;
+            case 1:
+                ly4Var.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
+                return;
+            case 2:
+                ly4Var.a(Boolean.FALSE, null);
+                return;
+            default:
+                pm.h3(new aza(ly4Var, (byte) 2));
+                return;
+        }
     }
 }

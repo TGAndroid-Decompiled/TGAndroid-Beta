@@ -1,51 +1,60 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class cjd extends TLObject {
-    public int count;
+    public static final int a = 0;
+    public String emoji;
+    public long emoji_document_id;
     private int flags;
-    public String next_offset;
-    public ArrayList<ctc> suggested_bots;
-    public ArrayList<k2d> users;
+    public int id;
+    public String title;
 
     @Override
     public final String getName() {
-        return "payments.suggestedStarRefBots";
+        return "feed.interestCategory";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
         this.flags = inputSerializedData.readInt32(z);
-        this.count = inputSerializedData.readInt32(z);
-        this.suggested_bots = Vector.deserialize(inputSerializedData, new bgd((byte) 19), z);
-        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
+        this.id = inputSerializedData.readInt32(z);
+        this.title = inputSerializedData.readString(z);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.next_offset = inputSerializedData.readString(z);
+            this.emoji = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.emoji_document_id = inputSerializedData.readInt64(z);
         }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
         boolean z;
-        outputSerializedData.writeInt32(-1261053863);
+        outputSerializedData.writeInt32(1816553187);
         int i = this.flags;
-        if (this.next_offset != null) {
+        boolean z2 = false;
+        if (this.emoji != null) {
             z = true;
         } else {
             z = false;
         }
         int flag = TLObject.setFlag(i, 1, z);
         this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt32(this.count);
-        Vector.serialize(outputSerializedData, this.suggested_bots);
-        Vector.serialize(outputSerializedData, this.users);
+        if (this.emoji_document_id != 0) {
+            z2 = true;
+        }
+        int flag2 = TLObject.setFlag(flag, 2, z2);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt32(this.id);
+        outputSerializedData.writeString(this.title);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.next_offset);
+            outputSerializedData.writeString(this.emoji);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt64(this.emoji_document_id);
         }
     }
 }

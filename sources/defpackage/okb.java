@@ -1,30 +1,52 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-public final class okb extends ir7 {
-    private final Path R;
-    public final rlb S;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class okb extends TLObject {
+    public ArrayList<pkb> colors;
+    private int flags;
+    public TLRPC.Document icon;
+    public String name;
 
-    public okb(rlb rlbVar, Activity activity, y73 y73Var, tn0 tn0Var) {
-        super(activity, y73Var, tn0Var);
-        this.S = rlbVar;
-        this.R = new Path();
+    public static okb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-1297663893 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.colors = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (okb) TLObject.TLdeserialize("attachMenuBotIcon", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void a(xn0 xn0Var, Canvas canvas, RectF rectF, float f) {
-        if (!canvas.isHardwareAccelerated()) {
-            return;
+    public final String getName() {
+        return "attachMenuBotIcon";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.name = inputSerializedData.readString(z);
+        this.icon = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.colors = Vector.deserialize(inputSerializedData, new nkb((byte) 0), z);
         }
-        canvas.save();
-        this.R.rewind();
-        this.R.addRoundRect(rectF, f, f, Path.Direction.CW);
-        canvas.clipPath(this.R);
-        canvas.translate(0.0f, 0.0f);
-        xn0Var.b(canvas, true);
-        canvas.restore();
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1297663893);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeString(this.name);
+        this.icon.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            Vector.serialize(outputSerializedData, this.colors);
+        }
     }
 }

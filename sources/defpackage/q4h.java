@@ -1,37 +1,35 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class q4h extends c4 {
-    public static final Parcelable.Creator<q4h> CREATOR = new pvg((byte) 17);
-    public int a;
-    public int b;
-    public int c;
-    public boolean d;
-    public boolean e;
-    public float f;
+import android.graphics.Path;
+import android.graphics.RectF;
+public abstract class q4h {
+    public static RectF a;
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        int i2 = this.a;
-        n0i.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        int i3 = this.b;
-        n0i.q(parcel, 3, 4);
-        parcel.writeInt(i3);
-        int i4 = this.c;
-        n0i.q(parcel, 4, 4);
-        parcel.writeInt(i4);
-        boolean z = this.d;
-        n0i.q(parcel, 5, 4);
-        parcel.writeInt(z ? 1 : 0);
-        boolean z2 = this.e;
-        n0i.q(parcel, 6, 4);
-        parcel.writeInt(z2 ? 1 : 0);
-        float f = this.f;
-        n0i.q(parcel, 7, 4);
-        parcel.writeFloat(f);
-        n0i.s(parcel, r);
+    public static void a(Path path, RectF rectF, float f) {
+        if (path == null) {
+            return;
+        }
+        if (a == null) {
+            a = new RectF();
+        }
+        float f2 = 2.0f * f;
+        path.rewind();
+        a.set(0.0f, -rectF.height(), f2, (-rectF.height()) + f2);
+        path.arcTo(a, 180.0f, 90.0f);
+        a.set(rectF.width() - f2, -rectF.height(), rectF.width(), (-rectF.height()) + f2);
+        path.arcTo(a, 270.0f, 90.0f);
+        a.set(rectF.width() - f2, -f2, rectF.width(), 0.0f);
+        path.arcTo(a, 0.0f, 90.0f);
+        path.quadTo(f, 0.0f, f, 0.0f);
+        path.cubicTo(pm.M(7.62f), pm.M(-0.5f), pm.M(5.807f), pm.M(-1.502f), pm.M(6.02f), pm.M(-1.386f));
+        path.cubicTo(pm.M(4.814f), pm.M(-0.81f), pm.M(2.706f), pm.M(-0.133f), pm.M(3.6f), pm.M(-0.44f));
+        path.cubicTo(pm.M(1.004f), pm.M(-0.206f), pm.M(-0.047f), pm.M(-0.32f), pm.M(0.247f), pm.M(-0.29f));
+        path.cubicTo(pm.M(-0.334f), pm.M(-1.571f), 0.0f, pm.M(-1.155f), pm.M(-0.06f), pm.M(-1.154f));
+        path.cubicTo(pm.M(1.083f), pm.M(-2.123f), pm.M(1.667f), pm.M(-3.667f), pm.M(1.453f), pm.M(-3.12f));
+        path.cubicTo(pm.M(2.1f), pm.M(-4.793f), pm.M(1.24f), pm.M(-6.267f), pm.M(1.67f), pm.M(-5.53f));
+        float f3 = -f;
+        path.quadTo(0.0f, pm.M(2.187f) + f3, 0.0f, f3);
+        path.close();
+        path.offset(rectF.left, rectF.bottom);
     }
 }

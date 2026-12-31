@@ -1,3 +1,4 @@
 package defpackage;
-public interface v5g extends y5g {
+public abstract class v5g {
+    public static final op a = new op("Wearable.API", new iv5((byte) 18), new Object());
 }

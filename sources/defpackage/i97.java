@@ -1,23 +1,48 @@
 package defpackage;
-public final class i97 extends zm8 {
-    public final l97 a;
 
-    public i97(l97 l97Var) {
-        this.a = l97Var;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.EditText;
+public final class i97 implements Runnable {
+    public final byte a;
+    public final w97 b;
+    public final EditText c;
+
+    public i97(w97 w97Var, EditText editText, byte b) {
+        this.a = b;
+        this.b = w97Var;
+        this.c = editText;
     }
 
     @Override
-    public final void L(int i, ydf ydfVar, boolean z, int i2, int i3, boolean z2) {
-        if (i >= 0) {
-            l97 l97Var = this.a;
-            if (i < l97Var.U.size()) {
-                l97Var.y.t0((ntb) l97Var.U.get(i), z, i2);
-            }
+    public final void run() {
+        byte b = this.a;
+        EditText editText = this.c;
+        w97 w97Var = this.b;
+        switch (b) {
+            case 0:
+                if (!w97Var.w0) {
+                    try {
+                        Window window = w97Var.getWindow();
+                        WindowManager.LayoutParams attributes = window.getAttributes();
+                        attributes.flags &= -131073;
+                        window.setAttributes(attributes);
+                        w97Var.w0 = true;
+                    } catch (Exception e) {
+                        qe4.g(e, true);
+                    }
+                }
+                pm.i3(new i97(w97Var, editText, (byte) 1), 100L);
+                return;
+            default:
+                pm.J3(editText);
+                if (w97Var.Z != null) {
+                    w97Var.b(w97Var.u0);
+                    w97Var.a0.setScaleX(w97Var.Z.getScaleX());
+                    w97Var.a0.setScaleY(w97Var.Z.getScaleY());
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final defpackage.gn8 M(defpackage.dc7 r4, org.telegram.tgnet.TLRPC.FileLocation r5, int r6, boolean r7, boolean r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i97.M(dc7, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):gn8");
     }
 }

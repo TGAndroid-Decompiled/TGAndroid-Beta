@@ -1,174 +1,327 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.view.View;
-import android.view.ViewGroup;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import android.util.Log;
+import java.io.File;
 import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.Utilities;
-public final class i40 extends bh9 {
-    public final Activity c;
-    public ArrayList d = new ArrayList();
-    public String e;
-    public g40 f;
-    public boolean h;
-    public final j40 n;
+import java.util.Collections;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.telegram.tgnet.TLObject;
+public final class i40 implements vri {
+    public long a;
+    public Object b;
+    public Object c;
 
-    public i40(j40 j40Var, Activity activity) {
-        this.n = j40Var;
-        this.c = activity;
+    public i40(byte b) {
+        switch (b) {
+            case 3:
+                this.b = new ArrayList();
+                this.c = new ArrayList();
+                this.a = -1L;
+                return;
+            default:
+                this.a = 0L;
+                this.b = zye.a;
+                this.c = null;
+                return;
+        }
     }
 
-    @Override
-    public final boolean D(ci9 ci9Var) {
-        if (this.n.n2 && ci9Var.b() == 0) {
+    public static String c(long j, String str, String str2) {
+        try {
+            JSONObject jSONObject = new JSONObject();
+            jSONObject.put("token", str);
+            jSONObject.put("appVersion", str2);
+            jSONObject.put("timestamp", j);
+            return jSONObject.toString();
+        } catch (JSONException e) {
+            Log.w("FirebaseMessaging", "Failed to encode token: " + e);
+            return null;
+        }
+    }
+
+    public static i40 f(String str) {
+        if (TextUtils.isEmpty(str)) {
+            return null;
+        }
+        if (str.startsWith("{")) {
+            try {
+                JSONObject jSONObject = new JSONObject(str);
+                return new i40(jSONObject.getLong("timestamp"), jSONObject.getString("token"), jSONObject.getString("appVersion"));
+            } catch (JSONException e) {
+                Log.w("FirebaseMessaging", "Failed to parse token: " + e);
+                return null;
+            }
+        }
+        return new i40(0L, str, (Object) null);
+    }
+
+    public static boolean g(uad uadVar, uad uadVar2) {
+        hrc hrcVar;
+        if (uadVar != null && uadVar2 != null) {
+            hrc hrcVar2 = uadVar.rect;
+            if (hrcVar2 == null || (hrcVar = uadVar2.rect) == null || hrcVar2.x != hrcVar.x || hrcVar2.y != hrcVar.y || hrcVar2.w != hrcVar.w || hrcVar2.h != hrcVar.h) {
+                return false;
+            }
+            return true;
+        } else if (uadVar != uadVar2) {
+            return false;
+        } else {
+            return true;
+        }
+    }
+
+    public static boolean h(xad xadVar, xad xadVar2) {
+        if ((xadVar instanceof cbd) && (xadVar2 instanceof cbd)) {
+            cbd cbdVar = (cbd) xadVar;
+            cbd cbdVar2 = (cbd) xadVar2;
+            if (g(cbdVar.primary, cbdVar2.primary) && g(cbdVar.secondary, cbdVar2.secondary)) {
+                return true;
+            }
+            return false;
+        } else if ((xadVar instanceof yad) && (xadVar2 instanceof yad)) {
+            yad yadVar = (yad) xadVar;
+            yad yadVar2 = (yad) xadVar2;
+            if (yadVar.swapped == yadVar2.swapped && yadVar.pip == yadVar2.pip) {
+                return true;
+            }
+            return false;
+        } else if ((xadVar instanceof bbd) && (xadVar2 instanceof bbd)) {
+            vad vadVar = ((bbd) xadVar).shape;
+            vad vadVar2 = ((bbd) xadVar2).shape;
+            if (vadVar != null && vadVar == vadVar2) {
+                return true;
+            }
+            return false;
+        } else if ((xadVar instanceof zad) && (xadVar2 instanceof zad)) {
+            zad zadVar = (zad) xadVar;
+            zad zadVar2 = (zad) xadVar2;
+            if (zadVar.left == zadVar2.left && zadVar.bottom == zadVar2.bottom) {
+                return true;
+            }
+            return false;
+        } else if ((xadVar instanceof abd) && (xadVar2 instanceof abd)) {
+            abd abdVar = (abd) xadVar;
+            abd abdVar2 = (abd) xadVar2;
+            if (abdVar.x == abdVar2.x && abdVar.y == abdVar2.y) {
+                return true;
+            }
+            return false;
+        } else {
             return false;
         }
-        return true;
     }
 
-    public final void E(String str) {
-        if (this.f != null) {
-            Utilities.g.a(this.f);
-            this.f = null;
-        }
-        if (str == null) {
-            this.e = null;
-            this.d.clear();
-            f();
-            return;
-        }
-        js3 js3Var = Utilities.g;
-        g40 g40Var = new g40(this, str, (byte) 0);
-        this.f = g40Var;
-        js3Var.c(g40Var, 300L);
-    }
-
-    @Override
-    public final int b() {
-        int size;
-        j40 j40Var = this.n;
-        boolean z = j40Var.n2;
-        if (j40Var.o1) {
-            size = this.d.size();
-        } else if (j40Var.p2.size() > 1) {
-            size = j40Var.p2.size();
-        } else {
-            return 0;
-        }
-        return size + (z ? 1 : 0);
-    }
-
-    @Override
-    public final int d(int i) {
-        if (this.n.n2 && i == 0) {
-            return 1;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void f() {
+    public final j40 a() {
+        Object obj;
         boolean z;
-        boolean z2;
-        super.f();
-        j40 j40Var = this.n;
-        View view = j40Var.n1;
-        r30 r30Var = j40Var.q1;
+        if (!((zye) this.b).p() && (obj = this.c) != null) {
+            if (((zye) this.b).b(obj) != -1) {
+                z = true;
+            } else {
+                z = false;
+            }
+            a7i.f(z);
+        }
+        return new j40(this);
+    }
+
+    public final synchronized tad b(int i, int i2) {
+        char c;
+        ArrayList arrayList = new ArrayList((ArrayList) this.c);
+        Collections.sort(arrayList, new eh7((byte) 27));
+        xad[] xadVarArr = new xad[4];
+        boolean[] zArr = new boolean[4];
+        ArrayList arrayList2 = new ArrayList();
+        int i3 = 0;
+        boolean z = true;
+        while (true) {
+            hrc hrcVar = null;
+            if (i3 >= arrayList.size()) {
+                break;
+            }
+            nr9 nr9Var = (nr9) arrayList.get(i3);
+            xad xadVar = nr9Var.d;
+            if (xadVar instanceof cbd) {
+                c = 0;
+            } else if (xadVar instanceof yad) {
+                c = 1;
+            } else if (xadVar instanceof bbd) {
+                c = 2;
+            } else {
+                c = 3;
+            }
+            xad xadVar2 = xadVarArr[c];
+            xad xadVar3 = xadVar2;
+            if (xadVar2 == null) {
+                if (c != 1) {
+                    if (c != 2) {
+                        if (c != 3) {
+                            xadVar3 = null;
+                        } else {
+                            xadVar3 = new TLObject();
+                        }
+                    } else {
+                        ?? tLObject = new TLObject();
+                        tLObject.shape = vad.videoMessageShapeCircle;
+                        xadVar3 = tLObject;
+                    }
+                } else {
+                    xadVar3 = new TLObject();
+                }
+            }
+            if (xadVar3 == null || !h(xadVar3, nr9Var.d) || (nr9Var.c && xadVarArr[c] != null && !zArr[c])) {
+                xadVarArr[c] = nr9Var.d;
+                zArr[c] = nr9Var.c;
+                arrayList2.add(nr9Var);
+                if (c == 0) {
+                    cbd cbdVar = (cbd) nr9Var.d;
+                    uad uadVar = cbdVar.primary;
+                    if (uadVar != null) {
+                        hrcVar = uadVar.rect;
+                    }
+                    if (cbdVar.secondary == null && hrcVar != null && hrcVar.x == 0 && hrcVar.y == 0 && hrcVar.w == i * 10 && hrcVar.h == i2 * 10) {
+                    }
+                }
+                z = false;
+            }
+            i3++;
+        }
+        if (z) {
+            return null;
+        }
+        while (arrayList2.size() > 1024) {
+            int i4 = 0;
+            boolean z2 = false;
+            boolean z3 = false;
+            while (i4 < arrayList2.size() && arrayList2.size() > 1024) {
+                if (((nr9) arrayList2.get(i4)).d instanceof abd) {
+                    if (z3) {
+                        arrayList2.remove(i4);
+                        i4--;
+                        z2 = true;
+                    }
+                    z3 = !z3;
+                }
+                i4++;
+            }
+            if (!z2) {
+                break;
+            }
+        }
+        tad tadVar = new tad();
+        for (int i5 = 0; i5 < arrayList2.size() && i5 < 1024; i5++) {
+            nr9 nr9Var2 = (nr9) arrayList2.get(i5);
+            ?? tLObject2 = new TLObject();
+            tLObject2.pts = (nr9Var2.b * 90000) / 1000000;
+            tLObject2.instant = nr9Var2.c;
+            tLObject2.data = nr9Var2.d;
+            tadVar.events.add(tLObject2);
+        }
+        return tadVar;
+    }
+
+    public final synchronized void d(long j, long j2) {
+        ArrayList arrayList;
+        ((ArrayList) this.b).clear();
+        Collections.sort((ArrayList) this.c, new eh7((byte) 27));
+        nr9[] nr9VarArr = new nr9[4];
+        ArrayList arrayList2 = new ArrayList();
         int i = 0;
-        if (j40Var.p2.size() > 1) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z != this.h) {
-            if (j40Var.p2.size() > 1) {
-                z2 = true;
-            } else {
-                z2 = false;
+        while (true) {
+            int size = ((ArrayList) this.c).size();
+            arrayList = (ArrayList) this.c;
+            char c = 1;
+            if (i >= size) {
+                break;
             }
-            this.h = z2;
-            if (z2) {
-                r30Var.setVisibility(0);
-                r30Var.setTranslationY(nm.q.y);
-                r30Var.animate().translationY(0.0f).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
-                    public final i40 b;
-
-                    {
-                        this.b = this;
+            nr9 nr9Var = (nr9) arrayList.get(i);
+            long j3 = nr9Var.b;
+            if (j3 <= j) {
+                xad xadVar = nr9Var.d;
+                if (xadVar instanceof cbd) {
+                    c = 0;
+                } else if (!(xadVar instanceof yad)) {
+                    if (xadVar instanceof bbd) {
+                        c = 2;
+                    } else {
+                        c = 3;
                     }
-
-                    @Override
-                    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                        byte b = r2;
-                        i40 i40Var = this.b;
-                        switch (b) {
-                            case 0:
-                                i40Var.n.b.invalidate();
-                                return;
-                            default:
-                                i40Var.n.b.invalidate();
-                                return;
-                        }
-                    }
-                }).setDuration(420L).setInterpolator(i63.h).start();
-            } else {
-                r30Var.animate().translationY(nm.q.y).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
-                    public final i40 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                        byte b = r2;
-                        i40 i40Var = this.b;
-                        switch (b) {
-                            case 0:
-                                i40Var.n.b.invalidate();
-                                return;
-                            default:
-                                i40Var.n.b.invalidate();
-                                return;
-                        }
-                    }
-                }).setDuration(420L).setInterpolator(i63.h).withEndAction(new qz(this, (byte) 7)).start();
+                }
+                nr9VarArr[c] = nr9Var;
+            } else if (j3 < j2) {
+                nr9Var.b = j3 - j;
+                arrayList2.add(nr9Var);
+            }
+            i++;
+        }
+        arrayList.clear();
+        for (int i2 = 0; i2 < 4; i2++) {
+            nr9 nr9Var2 = nr9VarArr[i2];
+            if (nr9Var2 != null) {
+                ((ArrayList) this.c).add(new nr9(0L, true, nr9Var2.d));
             }
         }
-        int size = j40Var.p2.size();
-        m30 m30Var = j40Var.w1;
-        if (size > 1) {
-            ane.h(yle.Aj, j40Var.K0, m30Var);
-            view.setVisibility(0);
-            r30Var.setPadding(0, r30Var.getPaddingTop(), 0, nm.M(231.0f));
-        } else {
-            ane.h(yle.Aj, j40Var.K0, m30Var);
-            view.setVisibility(0);
-            r30Var.setPadding(0, r30Var.getPaddingTop(), 0, 0);
+        ((ArrayList) this.c).addAll(arrayList2);
+    }
+
+    public final synchronized void e(long j, long j2) {
+        long j3;
+        if (!((ArrayList) this.b).isEmpty()) {
+            long j4 = this.a;
+            if (j4 >= 0 && j2 > j4) {
+                j3 = j2 - Math.min((j2 - j4) / 2, 8000L);
+            } else {
+                j3 = j2;
+            }
+            int i = 0;
+            while (i < ((ArrayList) this.b).size()) {
+                nr9 nr9Var = (nr9) ((ArrayList) this.b).get(i);
+                if (nr9Var.a <= j) {
+                    nr9Var.b = j3;
+                    ((ArrayList) this.c).add(nr9Var);
+                    ((ArrayList) this.b).remove(i);
+                    i--;
+                }
+                i++;
+            }
         }
-        j40Var.t1.setVisibility((j40Var.p1 && j40Var.s1.b() == 0) ? 8 : 8);
-        j40Var.P0();
+        this.a = j2;
+    }
+
+    public final synchronized void i() {
+        ((ArrayList) this.b).clear();
+        this.a = -1L;
+    }
+
+    public final synchronized void j() {
+        ((ArrayList) this.b).clear();
     }
 
     @Override
-    public final void t(defpackage.ci9 r10, int r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i40.t(ci9, int):void");
+    public final yy zza() {
+        long j = this.a;
+        o4f o4fVar = new o4f((byte) 4);
+        o4fVar.d = dii.TYPE_THIN;
+        qqf qqfVar = new qqf((byte) 26);
+        qqfVar.d = ((e0i) this.b).e.a();
+        qqfVar.b = (uii) this.c;
+        qqfVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
+        o4fVar.f = new roi(qqfVar);
+        return new yy(o4fVar, 0);
     }
 
-    @Override
-    public final ci9 x(ViewGroup viewGroup, int i) {
-        Activity activity = this.c;
-        int i2 = 1;
-        if (i == 1) {
-            h82 h82Var = new h82(activity, (byte) 3);
-            h82Var.setTag(-33024);
-            return new ci9(h82Var);
-        }
-        if (MediaController.x().G0 == null) {
-            i2 = 0;
-        }
-        return new ci9(new k40(i2, this.n.K0, activity));
+    public i40(long j, Object obj, Object obj2) {
+        this.b = obj;
+        this.c = obj2;
+        this.a = j;
+    }
+
+    public i40(File file, long j, byte[] bArr) {
+        this.b = file;
+        this.a = j;
+        this.c = bArr == null ? null : (byte[]) bArr.clone();
     }
 }

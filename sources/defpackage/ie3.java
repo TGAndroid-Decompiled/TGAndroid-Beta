@@ -1,31 +1,21 @@
 package defpackage;
+public final class ie3 extends oe3 implements Comparable {
+    public final int e;
+    public final int f;
 
-import java.util.concurrent.Executor;
-public final class ie3 extends v84 implements Executor {
-    public static final ie3 c = new mz2();
-    public static final mz2 d;
-
-    static {
-        p8f p8fVar = p8f.c;
-        int i = prb.a;
-        if (64 >= i) {
-            i = 64;
-        }
-        d = p8fVar.f(y2i.b(i, 12, "kotlinx.coroutines.io.parallelism"));
+    public ie3(int i, i8f i8fVar, int i2, le3 le3Var, int i3) {
+        super(i, i8fVar, i2);
+        this.e = dd8.c(i3, le3Var.B0) ? 1 : 0;
+        this.f = this.d.b();
     }
 
     @Override
-    public final void close() {
-        throw new IllegalStateException("Cannot be invoked on Dispatchers.IO");
+    public final int a() {
+        return this.e;
     }
 
     @Override
-    public final void execute(Runnable runnable) {
-        d(a64.a, runnable);
-    }
-
-    @Override
-    public final String toString() {
-        return "Dispatchers.IO";
+    public final int compareTo(Object obj) {
+        return Integer.compare(this.f, ((ie3) obj).f);
     }
 }

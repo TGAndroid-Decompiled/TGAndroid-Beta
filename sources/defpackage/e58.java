@@ -1,8 +1,4 @@
 package defpackage;
-
-import android.content.pm.PackageManager;
-public abstract class e58 {
-    public static boolean a(PackageManager packageManager) {
-        return packageManager.hasSystemFeature("android.hardware.fingerprint");
-    }
+public interface e58 {
+    void c(g58 g58Var);
 }

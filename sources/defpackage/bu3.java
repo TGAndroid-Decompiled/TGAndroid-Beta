@@ -1,773 +1,264 @@
 package defpackage;
+public final class bu3 implements Comparable {
+    public static final long b;
+    public static final long c;
+    public static final int d = 0;
+    public final long a;
 
-import android.util.Pair;
-import android.util.SparseArray;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class bu3 extends ph0 implements ax7 {
-    public static volatile bu3[] X = new bu3[4];
-    public int H;
-    public boolean I;
-    public final sp6 J;
-    public final ArrayList K;
-    public final ArrayList L;
-    public final SparseArray M;
-    public final au3 N;
-    public final au3 O;
-    public final au3 P;
-    public final au3 Q;
-    public final au3 R;
-    public final au3 S;
-    public int T;
-    public int U;
-    public int V;
-    public final o1 W;
-    public int a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public final ArrayList e;
-    public final HashMap f;
-    public final HashMap h;
-    public final HashMap n;
-    public final HashMap r;
-    public final SparseArray s;
-    public boolean w;
-    public final HashMap x;
-    public final ArrayList y;
-
-    public bu3(int r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bu3.<init>(int):void");
+    static {
+        int i = du3.a;
+        b = lvh.a(4611686018427387903L);
+        c = lvh.a(-4611686018427387903L);
     }
 
-    public static bu3 q(int i) {
-        bu3 bu3Var;
-        bu3 bu3Var2 = X[i];
-        if (bu3Var2 == null) {
-            synchronized (bu3.class) {
-                bu3Var = X[i];
-                if (bu3Var == null) {
-                    bu3[] bu3VarArr = X;
-                    bu3 bu3Var3 = new bu3(i);
-                    bu3VarArr[i] = bu3Var3;
-                    bu3Var = bu3Var3;
-                }
-            }
-            return bu3Var;
-        }
-        return bu3Var2;
-    }
-
-    public static float r(long[] jArr) {
-        if (jArr.length >= 2) {
-            long j = jArr[1];
-            if (j != 0) {
-                return Math.min(1.0f, ((float) jArr[0]) / ((float) j));
-            }
-            return 0.0f;
-        }
-        return 0.0f;
-    }
-
-    public static int x(int i) {
-        if (i == 1) {
-            return 0;
-        }
-        if (i == 2) {
-            return 2;
-        }
-        if (i == 4) {
-            return 1;
-        }
-        if (i != 8) {
-            return 0;
-        }
-        return 2;
-    }
-
-    public final void a(String str, dc7 dc7Var, zt3 zt3Var) {
-        if (this.w) {
-            this.x.put(str, zt3Var);
-            return;
-        }
-        v(zt3Var);
-        HashMap hashMap = this.n;
-        ArrayList arrayList = (ArrayList) hashMap.get(str);
-        if (arrayList == null) {
-            arrayList = new ArrayList();
-            hashMap.put(str, arrayList);
-        }
-        arrayList.add(new WeakReference(zt3Var));
-        if (dc7Var != null) {
-            HashMap hashMap2 = this.r;
-            ArrayList arrayList2 = (ArrayList) hashMap2.get(str);
-            if (arrayList2 == null) {
-                arrayList2 = new ArrayList();
-                hashMap2.put(str, arrayList2);
-            }
-            arrayList2.add(dc7Var);
-        }
-        this.s.put(zt3Var.getObserverTag(), str);
-    }
-
-    public final int b(org.telegram.tgnet.TLRPC.Message r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bu3.b(org.telegram.tgnet.TLRPC$Message):int");
-    }
-
-    public final boolean c(int i, long j) {
-        au3 n;
-        int e = a.e();
-        if (e == 1) {
-            if (this.R.g) {
-                n = p();
-            } else {
-                return false;
-            }
-        } else if (e == 2) {
-            if (this.S.g) {
-                n = o();
-            } else {
-                return false;
-            }
-        } else if (this.Q.g) {
-            n = n();
-        } else {
-            return false;
-        }
-        int i2 = n.a[1];
-        long j2 = n.b[x(i)];
-        if (i == 1 || (j != 0 && j <= j2)) {
-            if (i == 2 || (i2 & i) != 0) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final boolean d(dc7 dc7Var) {
-        TL_stories.StoryItem storyItem;
-        TLRPC.MessageMedia messageMedia;
-        if (dc7Var.D == 23) {
-            boolean z = apa.a;
-            if (tuh.e(1024) && (storyItem = ((TLRPC.TL_messageMediaStory) dc7.r1(dc7Var)).storyItem) != null && (messageMedia = storyItem.media) != null && messageMedia.document != null && storyItem.isPublic) {
-                return true;
-            }
-            return false;
-        } else if (dc7Var.a1 != null) {
-            return true;
-        } else {
-            if (!dc7Var.L3() && e(dc7Var) == 1) {
-                return true;
-            }
-            return false;
-        }
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        boolean z;
-        sp6 sp6Var = this.J;
-        int i3 = ex7.b2;
-        SparseArray sparseArray = this.s;
-        HashMap hashMap = this.n;
-        if (i != i3 && i != ex7.U1) {
-            if (i != ex7.a2 && i != ex7.T1) {
-                if (i == ex7.Z1) {
-                    this.w = true;
-                    ArrayList arrayList = (ArrayList) hashMap.get((String) objArr[0]);
-                    if (arrayList != null) {
-                        Long l = (Long) objArr[1];
-                        Long l2 = (Long) objArr[2];
-                        int size = arrayList.size();
-                        for (int i4 = 0; i4 < size; i4++) {
-                            WeakReference weakReference = (WeakReference) arrayList.get(i4);
-                            if (weakReference.get() != null) {
-                                ((zt3) weakReference.get()).j(l.longValue(), l2.longValue());
-                            }
-                        }
-                    }
-                    this.w = false;
-                    u();
-                    return;
-                } else if (i == ex7.Y1) {
-                    this.w = true;
-                    String str = (String) objArr[0];
-                    ArrayList arrayList2 = (ArrayList) hashMap.get(str);
-                    if (arrayList2 != null) {
-                        Long l3 = (Long) objArr[1];
-                        Long l4 = (Long) objArr[2];
-                        Boolean bool = (Boolean) objArr[3];
-                        int size2 = arrayList2.size();
-                        for (int i5 = 0; i5 < size2; i5++) {
-                            WeakReference weakReference2 = (WeakReference) arrayList2.get(i5);
-                            if (weakReference2.get() != null) {
-                                long longValue = l3.longValue();
-                                long longValue2 = l4.longValue();
-                                bool.getClass();
-                                ((zt3) weakReference2.get()).n(longValue, longValue2);
-                            }
-                        }
-                    }
-                    this.w = false;
-                    u();
-                    try {
-                        ArrayList arrayList3 = (ArrayList) getSendMessagesHelper().a.get(str);
-                        if (arrayList3 != null) {
-                            for (int i6 = 0; i6 < arrayList3.size(); i6++) {
-                                aha ahaVar = (aha) arrayList3.get(i6);
-                                if (ahaVar.n == null) {
-                                    long j = ahaVar.a;
-                                    Long l5 = (Long) sp6Var.f(j);
-                                    if (ahaVar.e == 4) {
-                                        if (l5 == null || l5.longValue() + 4000 < System.currentTimeMillis()) {
-                                            dc7 dc7Var = (dc7) ahaVar.E.get(str + "_i");
-                                            if (dc7Var != null) {
-                                                if (dc7.Z4(dc7Var.k)) {
-                                                    getMessagesController().U4(5, 0, j, 0L, null);
-                                                } else if (dc7Var.I0() != null) {
-                                                    getMessagesController().U4(3, 0, j, 0L, null);
-                                                }
-                                                sp6Var.k(j, Long.valueOf(System.currentTimeMillis()));
-                                            }
-                                            getMessagesController().U4(4, 0, j, 0L, null);
-                                            sp6Var.k(j, Long.valueOf(System.currentTimeMillis()));
-                                        }
-                                    } else {
-                                        ahaVar.m.I0();
-                                        if (l5 == null || l5.longValue() + 4000 < System.currentTimeMillis()) {
-                                            if (ahaVar.m.u4()) {
-                                                getMessagesController().U4(8, 0, j, 0L, null);
-                                            } else if (dc7.Z4(ahaVar.m.k)) {
-                                                getMessagesController().U4(5, 0, j, 0L, null);
-                                            } else if (dc7.f5(ahaVar.m.k)) {
-                                                getMessagesController().U4(9, 0, j, 0L, null);
-                                            } else if (ahaVar.m.I0() != null) {
-                                                getMessagesController().U4(3, 0, j, 0L, null);
-                                            } else if (ahaVar.g != null) {
-                                                getMessagesController().U4(4, 0, j, 0L, null);
-                                            }
-                                            sp6Var.k(j, Long.valueOf(System.currentTimeMillis()));
-                                        }
-                                    }
-                                }
-                            }
-                            return;
-                        }
-                        return;
-                    } catch (Exception e) {
-                        ug4.g(e, true);
-                        return;
-                    }
+    public static final void a(StringBuilder sb, int i, int i2, int i3, String str, boolean z) {
+        CharSequence charSequence;
+        sb.append(i);
+        if (i2 != 0) {
+            sb.append('.');
+            String valueOf = String.valueOf(i2);
+            valueOf.getClass();
+            if (i3 >= 0) {
+                if (i3 <= valueOf.length()) {
+                    charSequence = valueOf.subSequence(0, valueOf.length());
                 } else {
-                    return;
+                    StringBuilder sb2 = new StringBuilder(i3);
+                    int length = i3 - valueOf.length();
+                    int i4 = 1;
+                    if (1 <= length) {
+                        while (true) {
+                            sb2.append('0');
+                            if (i4 == length) {
+                                break;
+                            }
+                            i4++;
+                        }
+                    }
+                    sb2.append((CharSequence) valueOf);
+                    charSequence = sb2;
                 }
-            }
-            this.w = true;
-            String str2 = (String) objArr[0];
-            HashMap hashMap2 = this.r;
-            ArrayList arrayList4 = (ArrayList) hashMap2.get(str2);
-            if (arrayList4 != null) {
-                int size3 = arrayList4.size();
-                for (int i7 = 0; i7 < size3; i7++) {
-                    ((dc7) arrayList4.get(i7)).z0 = true;
-                }
-                hashMap2.remove(str2);
-            }
-            ArrayList arrayList5 = (ArrayList) hashMap.get(str2);
-            if (arrayList5 != null) {
-                int size4 = arrayList5.size();
-                for (int i8 = 0; i8 < size4; i8++) {
-                    WeakReference weakReference3 = (WeakReference) arrayList5.get(i8);
-                    if (weakReference3.get() != null) {
-                        ((zt3) weakReference3.get()).T(str2);
-                        sparseArray.remove(((zt3) weakReference3.get()).getObserverTag());
+                String obj = charSequence.toString();
+                int i5 = -1;
+                int length2 = obj.length() - 1;
+                if (length2 >= 0) {
+                    while (true) {
+                        int i6 = length2 - 1;
+                        if (obj.charAt(length2) != '0') {
+                            i5 = length2;
+                            break;
+                        } else if (i6 < 0) {
+                            break;
+                        } else {
+                            length2 = i6;
+                        }
                     }
                 }
-                hashMap.remove(str2);
-            }
-            this.w = false;
-            u();
-            h(0, str2);
-            return;
-        }
-        String str3 = (String) objArr[0];
-        Integer num = (Integer) objArr[1];
-        this.w = true;
-        ArrayList arrayList6 = (ArrayList) hashMap.get(str3);
-        if (arrayList6 != null) {
-            int size5 = arrayList6.size();
-            for (int i9 = 0; i9 < size5; i9++) {
-                WeakReference weakReference4 = (WeakReference) arrayList6.get(i9);
-                if (weakReference4.get() != null) {
-                    zt3 zt3Var = (zt3) weakReference4.get();
-                    if (num.intValue() == 1) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    zt3Var.H(z);
-                    if (num.intValue() != 1) {
-                        sparseArray.remove(((zt3) weakReference4.get()).getObserverTag());
-                    }
-                }
-            }
-            if (num.intValue() != 1) {
-                hashMap.remove(str3);
-            }
-        }
-        this.w = false;
-        u();
-        h(num.intValue(), str3);
-    }
-
-    public final int e(defpackage.dc7 r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bu3.e(dc7):int");
-    }
-
-    public final boolean f() {
-        au3 n;
-        int e = a.e();
-        if (e == 1) {
-            if (!this.R.g) {
-                return false;
-            }
-            n = p();
-        } else if (e == 2) {
-            if (!this.S.g) {
-                return false;
-            }
-            n = o();
-        } else if (!this.Q.g) {
-            return false;
-        } else {
-            n = n();
-        }
-        return n.e;
-    }
-
-    public final void g() {
-        boolean z;
-        int m = m();
-        if (m != this.a) {
-            this.a = m;
-            int i = m & 1;
-            ArrayList arrayList = this.b;
-            if (i != 0) {
-                if (arrayList.isEmpty()) {
-                    t(1);
+                int i7 = i5 + 1;
+                if (!z && i7 < 3) {
+                    sb.append((CharSequence) obj, 0, i7);
+                } else {
+                    sb.append((CharSequence) obj, 0, ((i5 + 3) / 3) * 3);
                 }
             } else {
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    cu3 cu3Var = (cu3) arrayList.get(i2);
-                    TLObject tLObject = cu3Var.a;
-                    if (tLObject instanceof TLRPC.Photo) {
-                        getFileLoader().f(pg4.y(((TLRPC.Photo) tLObject).sizes, nm.b1(false), false, null, false));
-                    } else if (tLObject instanceof TLRPC.Document) {
-                        getFileLoader().g((TLRPC.Document) cu3Var.a);
-                    }
-                }
-                arrayList.clear();
-            }
-            int i3 = m & 2;
-            ArrayList arrayList2 = this.c;
-            if (i3 != 0) {
-                if (arrayList2.isEmpty()) {
-                    t(2);
-                }
-            } else {
-                for (int i4 = 0; i4 < arrayList2.size(); i4++) {
-                    getFileLoader().g((TLRPC.Document) ((cu3) arrayList2.get(i4)).a);
-                }
-                arrayList2.clear();
-            }
-            int i5 = m & 8;
-            ArrayList arrayList3 = this.d;
-            if (i5 != 0) {
-                if (arrayList3.isEmpty()) {
-                    t(8);
-                }
-            } else {
-                for (int i6 = 0; i6 < arrayList3.size(); i6++) {
-                    getFileLoader().g((TLRPC.Document) ((cu3) arrayList3.get(i6)).a);
-                }
-                arrayList3.clear();
-            }
-            int i7 = m & 4;
-            ArrayList arrayList4 = this.e;
-            if (i7 != 0) {
-                if (arrayList4.isEmpty()) {
-                    t(4);
-                }
-            } else {
-                for (int i8 = 0; i8 < arrayList4.size(); i8++) {
-                    getFileLoader().g((TLRPC.Document) ((cu3) arrayList4.get(i8)).a);
-                }
-                arrayList4.clear();
-            }
-            if (!this.Q.g && !this.S.g && !this.R.g) {
-                z = false;
-            } else {
-                z = false;
-                for (int i9 = 0; i9 < 4; i9++) {
-                    if ((n().a[i9] & 1) != 0 || (p().a[i9] & 1) != 0 || (o().a[i9] & 1) != 0) {
-                        z |= true;
-                    }
-                    if ((n().a[i9] & 2) != 0 || (p().a[i9] & 2) != 0 || (o().a[i9] & 2) != 0) {
-                        z |= true;
-                    }
-                    if ((n().a[i9] & 4) != 0 || (p().a[i9] & 4) != 0 || (o().a[i9] & 4) != 0) {
-                        z |= true;
-                    }
-                    if ((n().a[i9] & 8) != 0 || (p().a[i9] & 8) != 0 || (o().a[i9] & 8) != 0) {
-                        z |= true;
-                    }
-                }
-            }
-            if (!z) {
-                getMessagesStorage().s(0);
+                qf6.j(of4.q(i3, "Desired length ", " is less than zero."));
                 return;
             }
-            if (!(z & true)) {
-                getMessagesStorage().s(1);
-            }
-            if (!(z & true)) {
-                getMessagesStorage().s(2);
-            }
-            if (!(z & true)) {
-                getMessagesStorage().s(4);
-            }
-            if (!(z & true)) {
-                getMessagesStorage().s(8);
-            }
         }
+        sb.append(str);
     }
 
-    public final void h(int i, String str) {
-        HashMap hashMap = this.f;
-        cu3 cu3Var = (cu3) hashMap.get(str);
-        if (cu3Var != null) {
-            hashMap.remove(str);
-            this.h.remove(new Pair(Long.valueOf(cu3Var.c), Integer.valueOf(cu3Var.b)));
-            if (i == 0 || i == 2) {
-                cn7 messagesStorage = getMessagesStorage();
-                long j = cu3Var.c;
-                messagesStorage.a.b(new cl7(messagesStorage, cu3Var.b, j, (byte) 6));
+    public static int b(long j, long j2) {
+        long j3 = j ^ j2;
+        if (j3 >= 0 && (((int) j3) & 1) != 0) {
+            int i = (((int) j) & 1) - (((int) j2) & 1);
+            if (j < 0) {
+                return -i;
             }
-            int i2 = cu3Var.b;
-            if (i2 == 1) {
-                ArrayList arrayList = this.b;
-                arrayList.remove(cu3Var);
-                if (arrayList.isEmpty()) {
-                    t(1);
-                }
-            } else if (i2 == 2) {
-                ArrayList arrayList2 = this.c;
-                arrayList2.remove(cu3Var);
-                if (arrayList2.isEmpty()) {
-                    t(2);
-                }
-            } else if (i2 == 4) {
-                ArrayList arrayList3 = this.e;
-                arrayList3.remove(cu3Var);
-                if (arrayList3.isEmpty()) {
-                    t(4);
-                }
-            } else if (i2 == 8) {
-                ArrayList arrayList4 = this.d;
-                arrayList4.remove(cu3Var);
-                if (arrayList4.isEmpty()) {
-                    t(8);
-                }
-            }
+            return i;
         }
-    }
-
-    public final void i(int i, long j) {
-        SparseArray sparseArray = this.M;
-        dc7 dc7Var = (dc7) sparseArray.get(i);
-        if (dc7Var != null && dc7.E0(dc7Var.k) == j) {
-            sparseArray.remove(i);
-            if (sparseArray.size() == 0) {
-                getNotificationCenter().k(ex7.k5, new Object[0]);
-            }
+        int i2 = (j > j2 ? 1 : (j == j2 ? 0 : -1));
+        if (i2 < 0) {
+            return -1;
         }
-    }
-
-    public final void j(ArrayList arrayList) {
-        for (int i = 0; i < arrayList.size(); i++) {
-            int i2 = 0;
-            while (true) {
-                ArrayList arrayList2 = this.L;
-                if (i2 < arrayList2.size()) {
-                    if (((dc7) arrayList.get(i)).j1() == ((dc7) arrayList2.get(i2)).j1() && dc7.E0(((dc7) arrayList2.get(i2)).k) == dc7.E0(((dc7) arrayList.get(i)).k)) {
-                        arrayList2.remove(i2);
-                        break;
-                    }
-                    i2++;
-                } else {
-                    int i3 = 0;
-                    while (true) {
-                        ArrayList arrayList3 = this.K;
-                        if (i3 >= arrayList3.size()) {
-                            break;
-                        }
-                        if (((dc7) arrayList.get(i)).j1() == ((dc7) arrayList3.get(i3)).j1() && dc7.E0(((dc7) arrayList3.get(i3)).k) == dc7.E0(((dc7) arrayList.get(i)).k)) {
-                            arrayList3.remove(i3);
-                            break;
-                        }
-                        i3++;
-                    }
-                }
-            }
-            ((dc7) arrayList.get(i)).P = false;
-            pg4.I(this.currentAccount).a0(((dc7) arrayList.get(i)).I0(), arrayList.get(i), 0, 0);
-            pg4.I(this.currentAccount).g(((dc7) arrayList.get(i)).I0());
-        }
-        getNotificationCenter().k(ex7.k5, new Object[0]);
-        getMessagesStorage().a.b(new pg2(this, arrayList, (byte) 3));
-    }
-
-    public final int k() {
-        int i = this.H;
-        this.H = i + 1;
-        return i;
-    }
-
-    public final int l() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bu3.l():int");
-    }
-
-    public final int m() {
-        int e = a.e();
-        int i = 0;
-        if (e == 1) {
-            if (this.R.g) {
-                int i2 = 0;
-                while (i < 4) {
-                    i2 |= p().a[i];
-                    i++;
-                }
-                return i2;
-            }
-        } else if (e == 2) {
-            if (this.S.g) {
-                int i3 = 0;
-                while (i < 4) {
-                    i3 |= o().a[i];
-                    i++;
-                }
-                return i3;
-            }
-        } else if (this.Q.g) {
-            int i4 = 0;
-            while (i < 4) {
-                i4 |= n().a[i];
-                i++;
-            }
-            return i4;
+        if (i2 != 0) {
+            return 1;
         }
         return 0;
     }
 
-    public final au3 n() {
-        int i = this.T;
-        if (i == 0) {
-            return this.N;
+    public static final boolean c(long j) {
+        if (j != b && j != c) {
+            return false;
         }
-        if (i == 1) {
-            return this.O;
-        }
-        if (i == 2) {
-            return this.P;
-        }
-        return this.Q;
+        return true;
     }
 
-    public final au3 o() {
-        int i = this.V;
-        if (i == 0) {
-            return this.N;
+    public static final long d(long j, fu3 fu3Var) {
+        fu3 fu3Var2;
+        if (j == b) {
+            return Long.MAX_VALUE;
         }
-        if (i == 1) {
-            return this.O;
+        if (j == c) {
+            return Long.MIN_VALUE;
         }
-        if (i == 2) {
-            return this.P;
+        long j2 = j >> 1;
+        if ((((int) j) & 1) == 0) {
+            fu3Var2 = fu3.NANOSECONDS;
+        } else {
+            fu3Var2 = fu3.MILLISECONDS;
         }
-        return this.S;
+        return fu3Var.a.convert(j2, fu3Var2.a);
     }
 
-    public final au3 p() {
-        int i = this.U;
-        if (i == 0) {
-            return this.N;
-        }
-        if (i == 1) {
-            return this.O;
-        }
-        if (i == 2) {
-            return this.P;
-        }
-        return this.R;
+    @Override
+    public final int compareTo(Object obj) {
+        return b(this.a, ((bu3) obj).a);
     }
 
-    public final void s(boolean z) {
-        if (!this.I) {
-            if (z || Math.abs(System.currentTimeMillis() - getUserConfig().e0) >= 86400000) {
-                this.I = true;
-                getConnectionsManager().sendRequest(new cnd((byte) 3), new fg(this, (byte) 21));
+    public final boolean equals(Object obj) {
+        if (obj instanceof bu3) {
+            if (this.a != ((bu3) obj).a) {
+                return false;
             }
+            return true;
         }
+        return false;
     }
 
-    public final void t(int i) {
-        int m = m();
-        if ((m & 1) != 0 && (i & 1) != 0 && this.b.isEmpty()) {
-            cn7 messagesStorage = getMessagesStorage();
-            messagesStorage.a.b(new nm7(messagesStorage, 1, (byte) 1));
-        }
-        if ((m & 2) != 0 && (i & 2) != 0 && this.c.isEmpty()) {
-            cn7 messagesStorage2 = getMessagesStorage();
-            messagesStorage2.a.b(new nm7(messagesStorage2, 2, (byte) 1));
-        }
-        if ((m & 4) != 0 && (i & 4) != 0 && this.e.isEmpty()) {
-            cn7 messagesStorage3 = getMessagesStorage();
-            messagesStorage3.a.b(new nm7(messagesStorage3, 4, (byte) 1));
-        }
-        if ((m & 8) != 0 && (i & 8) != 0 && this.d.isEmpty()) {
-            cn7 messagesStorage4 = getMessagesStorage();
-            messagesStorage4.a.b(new nm7(messagesStorage4, 8, (byte) 1));
-        }
+    public final int hashCode() {
+        long j = this.a;
+        return (int) (j ^ (j >>> 32));
     }
 
-    public final void u() {
-        HashMap hashMap = this.x;
-        for (Map.Entry entry : hashMap.entrySet()) {
-            a((String) entry.getKey(), null, (zt3) entry.getValue());
-        }
-        hashMap.clear();
-        ArrayList arrayList = this.y;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            v((zt3) obj);
-        }
-        arrayList.clear();
-    }
-
-    public final void v(zt3 zt3Var) {
-        if (this.w) {
-            this.y.add(zt3Var);
-            return;
-        }
-        int observerTag = zt3Var.getObserverTag();
-        SparseArray sparseArray = this.s;
-        String str = (String) sparseArray.get(observerTag);
-        if (str != null) {
-            HashMap hashMap = this.n;
-            ArrayList arrayList = (ArrayList) hashMap.get(str);
-            if (arrayList != null) {
-                int i = 0;
-                while (i < arrayList.size()) {
-                    WeakReference weakReference = (WeakReference) arrayList.get(i);
-                    if (weakReference.get() == null || weakReference.get() == zt3Var) {
-                        arrayList.remove(i);
-                        i--;
-                    }
-                    i++;
-                }
-                if (arrayList.isEmpty()) {
-                    hashMap.remove(str);
-                }
-            }
-            sparseArray.remove(zt3Var.getObserverTag());
-        }
-    }
-
-    public final void w(int i) {
-        au3 o;
+    public final String toString() {
         boolean z;
+        int d2;
+        int d3;
+        int d4;
         long j;
-        ?? tLMethod = new TLMethod();
-        if (i == 0) {
-            o = n();
-            z = this.Q.g;
-        } else if (i == 1) {
-            o = p();
-            z = this.R.g;
-        } else {
-            o = o();
-            z = this.S.g;
+        int i;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        boolean z5;
+        long j2 = this.a;
+        int i2 = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
+        if (i2 == 0) {
+            return "0s";
         }
-        ?? tLObject = new TLObject();
-        tLMethod.settings = tLObject;
-        boolean z2 = o.d;
-        long[] jArr = o.b;
-        tLObject.audio_preload_next = z2;
-        tLObject.video_preload_large = o.c;
-        tLObject.phonecalls_less_data = o.f;
-        tLObject.video_upload_maxbitrate = o.h;
-        tLObject.disabled = !z;
-        int i2 = 0;
+        if (j2 == b) {
+            return "Infinity";
+        }
+        if (j2 == c) {
+            return "-Infinity";
+        }
         int i3 = 0;
-        boolean z3 = false;
-        boolean z4 = false;
-        boolean z5 = false;
-        while (true) {
-            int[] iArr = o.a;
-            if (i3 >= iArr.length) {
-                break;
-            }
-            int i4 = iArr[i3];
-            if ((i4 & 1) != 0) {
-                z3 = true;
-            }
-            if ((i4 & 4) != 0) {
-                z4 = true;
-            }
-            if ((i4 & 8) != 0) {
-                z5 = true;
-            }
-            if (z3 && z4 && z5) {
-                break;
-            }
-            i3++;
-        }
-        jsb jsbVar = tLMethod.settings;
-        if (z3) {
-            i2 = (int) jArr[0];
-        }
-        jsbVar.photo_size_max = i2;
-        long j2 = 0;
-        if (z4) {
-            j = jArr[1];
+        if (i2 < 0) {
+            z = true;
         } else {
-            j = 0;
+            z = false;
         }
-        jsbVar.video_size_max = j;
-        if (z5) {
-            j2 = jArr[2];
+        StringBuilder sb = new StringBuilder();
+        if (z) {
+            sb.append('-');
         }
-        jsbVar.file_size_max = j2;
-        getConnectionsManager().sendRequest(tLMethod, new bg1((byte) 2));
-    }
-
-    public final void y() {
-        ArrayList arrayList = this.K;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (getFileLoader().V(((dc7) arrayList.get(size)).W0())) {
-                getFileLoader().a0(((dc7) arrayList.get(size)).I0(), arrayList.get(size), 2, 0);
+        if (i2 < 0) {
+            j2 = (((int) j2) & 1) + ((-(j2 >> 1)) << 1);
+            int i4 = du3.a;
+        }
+        long d5 = d(j2, fu3.DAYS);
+        if (c(j2)) {
+            d2 = 0;
+        } else {
+            d2 = (int) (d(j2, fu3.HOURS) % 24);
+        }
+        if (c(j2)) {
+            d3 = 0;
+        } else {
+            d3 = (int) (d(j2, fu3.MINUTES) % 60);
+        }
+        if (c(j2)) {
+            d4 = 0;
+        } else {
+            d4 = (int) (d(j2, fu3.SECONDS) % 60);
+        }
+        if (c(j2)) {
+            i = 0;
+        } else {
+            int i5 = ((int) j2) & 1;
+            long j3 = j2 >> 1;
+            if (i5 == 1) {
+                j = (j3 % 1000) * 1000000;
+            } else {
+                j = j3 % 1000000000;
             }
+            i = (int) j;
         }
+        if (d5 != 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (d2 != 0) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        if (d3 != 0) {
+            z4 = true;
+        } else {
+            z4 = false;
+        }
+        if (d4 == 0 && i == 0) {
+            z5 = false;
+        } else {
+            z5 = true;
+        }
+        if (z2) {
+            sb.append(d5);
+            sb.append('d');
+            i3 = 1;
+        }
+        if (z3 || (z2 && (z4 || z5))) {
+            int i6 = i3 + 1;
+            if (i3 > 0) {
+                sb.append(' ');
+            }
+            sb.append(d2);
+            sb.append('h');
+            i3 = i6;
+        }
+        if (z4 || (z5 && (z3 || z2))) {
+            int i7 = i3 + 1;
+            if (i3 > 0) {
+                sb.append(' ');
+            }
+            sb.append(d3);
+            sb.append('m');
+            i3 = i7;
+        }
+        if (z5) {
+            int i8 = i3 + 1;
+            if (i3 > 0) {
+                sb.append(' ');
+            }
+            if (d4 == 0 && !z2 && !z3 && !z4) {
+                if (i >= 1000000) {
+                    a(sb, i / 1000000, i % 1000000, 6, "ms", false);
+                } else if (i >= 1000) {
+                    a(sb, i / 1000, i % 1000, 3, "us", false);
+                } else {
+                    sb.append(i);
+                    sb.append("ns");
+                }
+            } else {
+                a(sb, d4, i, 9, "s", false);
+            }
+            i3 = i8;
+        }
+        if (z && i3 > 1) {
+            sb.insert(1, '(').append(')');
+        }
+        return sb.toString();
     }
 }

@@ -1,19 +1,10 @@
 package defpackage;
 public final class eib {
-    public int a;
-    public int b;
+    public final ore a;
+    public final ore b;
 
-    public final int a() {
-        if (this.a == 6) {
-            int i = this.b;
-            if (i == 7) {
-                return 1;
-            }
-            if (i == 6) {
-                return 2;
-            }
-            return 0;
-        }
-        return 0;
+    public eib(ore oreVar, ore oreVar2) {
+        this.a = oreVar;
+        this.b = oreVar2;
     }
 }

@@ -1,12 +1,31 @@
 package defpackage;
 
-import android.app.AlertDialog;
-public final class i9g extends t6i {
-    public final AlertDialog a;
-    public final oca b;
+import android.graphics.Canvas;
+public abstract class i9g {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    public i9g(oca ocaVar, AlertDialog alertDialog) {
-        this.a = alertDialog;
-        this.b = ocaVar;
+    public i9g(int i, int i2, int i3, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+    }
+
+    public abstract Canvas a();
+
+    public abstract void b();
+
+    public abstract void c(Canvas canvas, float f);
+
+    public abstract void d();
+
+    public boolean e() {
+        return true;
+    }
+
+    public void f() {
     }
 }

@@ -1,12 +1,17 @@
 package defpackage;
-public final class elh {
-    public final Long a;
-    public final wmh b;
-    public final Boolean c;
+public final class elh implements lw7 {
+    public static final elh a = new Object();
 
-    public elh(sbg sbgVar) {
-        this.a = (Long) sbgVar.b;
-        this.b = (wmh) sbgVar.c;
-        this.c = (Boolean) sbgVar.d;
+    static {
+        emg.o(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, new tkg(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

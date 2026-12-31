@@ -1,98 +1,92 @@
 package defpackage;
 
-import android.util.SparseIntArray;
+import j$.util.concurrent.ConcurrentHashMap;
 import java.util.ArrayList;
-public final class mr6 extends klh {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public final SparseIntArray h = new SparseIntArray();
-    public final SparseIntArray i = new SparseIntArray();
-    public final ArrayList j = new ArrayList();
-    public final ArrayList k = new ArrayList();
-    public final sr6 l;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+public final class mr6 implements RequestDelegate {
+    public final byte a;
+    public final int b;
+    public final int c;
+    public final ss7 d;
 
-    public mr6(sr6 sr6Var) {
-        this.l = sr6Var;
-    }
-
-    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
-        if (i2 >= 0) {
-            sparseIntArray.put(i2, i);
-        }
+    public mr6(ss7 ss7Var, int i, int i2, byte b) {
+        this.a = b;
+        this.d = ss7Var;
+        this.b = i;
+        this.c = i2;
     }
 
     @Override
-    public final boolean a(int i, int i2) {
-        return b(i, i2);
-    }
-
-    @Override
-    public final boolean b(int i, int i2) {
-        int i3;
-        int i4;
-        o2c o2cVar;
-        o2c o2cVar2;
-        int i5 = this.b;
-        sr6 sr6Var = this.l;
-        if (((i >= i5 && i < this.c) || (i >= this.d && i < this.e)) && ((i2 >= (i4 = sr6Var.H) && i2 < sr6Var.I) || (i2 >= sr6Var.L && i2 < sr6Var.M))) {
-            if (i2 >= i4 && i2 < sr6Var.I) {
-                o2cVar = (o2c) sr6Var.m0.get(i2 - i4);
-            } else {
-                o2cVar = (o2c) sr6Var.n0.get(i2 - sr6Var.L);
-            }
-            int i6 = this.b;
-            if (i >= i6 && i < this.c) {
-                o2cVar2 = (o2c) this.j.get(i - i6);
-            } else {
-                o2cVar2 = (o2c) this.k.get(i - this.d);
-            }
-            return o2cVar2.link.equals(o2cVar.link);
+    public final void run(TLObject tLObject, jxb jxbVar) {
+        byte b = this.a;
+        ss7 ss7Var = this.d;
+        switch (b) {
+            case 0:
+                ConcurrentHashMap concurrentHashMap = MediaController.N1;
+                pm.h3(new o01((MediaController) ss7Var, this.b, jxbVar, tLObject, this.c, (byte) 2));
+                return;
+            case 1:
+                gg7 gg7Var = (gg7) ss7Var;
+                LongSparseIntArray longSparseIntArray = gg7Var.U0;
+                int i = 0;
+                if (jxbVar == null) {
+                    utd utdVar = (utd) tLObject;
+                    if (utdVar instanceof ytd) {
+                        pm.h3(new rq1(gg7Var, utdVar, this.b, this.c, (byte) 7));
+                        return;
+                    }
+                    if (utdVar instanceof xtd) {
+                        ztd ztdVar = utdVar.intermediate_state;
+                        gg7Var.a1(ztdVar.pts, ztdVar.date, ztdVar.qts, true);
+                    }
+                    bm6 bm6Var = new bm6();
+                    bm6 bm6Var2 = new bm6();
+                    for (int i2 = 0; i2 < utdVar.users.size(); i2++) {
+                        s8d s8dVar = utdVar.users.get(i2);
+                        bm6Var.k(s8dVar.id, s8dVar);
+                    }
+                    for (int i3 = 0; i3 < utdVar.chats.size(); i3++) {
+                        iqb iqbVar = utdVar.chats.get(i3);
+                        bm6Var2.k(iqbVar.id, iqbVar);
+                    }
+                    ArrayList arrayList = new ArrayList();
+                    if (!utdVar.other_updates.isEmpty()) {
+                        while (i < utdVar.other_updates.size()) {
+                            a2d a2dVar = utdVar.other_updates.get(i);
+                            if (a2dVar instanceof v4d) {
+                                arrayList.add((v4d) a2dVar);
+                                utdVar.other_updates.remove(i);
+                            } else {
+                                if (gg7.Z1(a2dVar) == 2) {
+                                    long W1 = gg7.W1(a2dVar);
+                                    int i4 = longSparseIntArray.get(W1);
+                                    if (i4 == 0 && (i4 = gg7Var.getMessagesStorage().Q(W1)) != 0) {
+                                        longSparseIntArray.put(W1, i4);
+                                    }
+                                    if (i4 != 0 && gg7.X1(a2dVar) <= i4) {
+                                        utdVar.other_updates.remove(i);
+                                    }
+                                }
+                                i++;
+                            }
+                            i--;
+                            i++;
+                        }
+                    }
+                    pm.h3(new a27(gg7Var, utdVar, (byte) 6));
+                    gg7Var.getMessagesStorage().a.b(new t05(gg7Var, utdVar, arrayList, bm6Var, bm6Var2, (byte) 23));
+                    return;
+                }
+                gg7Var.d2 = false;
+                gg7Var.getConnectionsManager().setIsUpdating(false);
+                qe4.b("received: isUpdating = false");
+                return;
+            default:
+                pm.h3(new aja((tla) ss7Var, jxbVar, this.b, this.c, tLObject, (byte) 0));
+                return;
         }
-        int i7 = this.f;
-        if (i >= i7 && i < this.g && i2 >= (i3 = sr6Var.Y) && i2 < sr6Var.Z) {
-            if (i - i7 == i2 - i3) {
-                return true;
-            }
-            return false;
-        }
-        int i8 = this.h.get(i, -1);
-        int i9 = this.i.get(i2, -1);
-        if (i8 >= 0 && i8 == i9) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int c() {
-        return this.l.b0;
-    }
-
-    @Override
-    public final int d() {
-        return this.a;
-    }
-
-    public final void e(SparseIntArray sparseIntArray) {
-        sparseIntArray.clear();
-        sr6 sr6Var = this.l;
-        f(1, sr6Var.r, sparseIntArray);
-        f(2, sr6Var.s, sparseIntArray);
-        f(3, sr6Var.w, sparseIntArray);
-        f(4, sr6Var.x, sparseIntArray);
-        f(5, sr6Var.y, sparseIntArray);
-        f(6, sr6Var.P, sparseIntArray);
-        f(7, sr6Var.R, sparseIntArray);
-        f(8, sr6Var.S, sparseIntArray);
-        f(9, sr6Var.U, sparseIntArray);
-        f(10, sr6Var.V, sparseIntArray);
-        f(11, sr6Var.W, sparseIntArray);
-        f(12, sr6Var.T, sparseIntArray);
-        f(13, sr6Var.J, sparseIntArray);
     }
 }

@@ -1,103 +1,89 @@
 package defpackage;
+public final class wm6 {
+    public static final int[][] h = {new int[]{11025, -1, 22050, 44100}, new int[]{12000, -1, 24000, 48000}, new int[]{8000, -1, 16000, 32000}, new int[]{-1, -1, -1, -1}};
+    public static final int[][] i = {new int[]{0, 0, 0, 0, 0}, new int[]{32000, 32000, 32000, 32000, 8000}, new int[]{64000, 48000, 40000, 48000, 16000}, new int[]{96000, 56000, 48000, 56000, 24000}, new int[]{128000, 64000, 56000, 64000, 32000}, new int[]{160000, 80000, 64000, 80000, 40000}, new int[]{192000, 96000, 80000, 96000, 48000}, new int[]{224000, 112000, 96000, 112000, 56000}, new int[]{256000, 128000, 112000, 128000, 64000}, new int[]{288000, 160000, 128000, 144000, 80000}, new int[]{320000, 192000, 160000, 160000, 96000}, new int[]{352000, 224000, 192000, 176000, 112000}, new int[]{384000, 256000, 224000, 192000, 128000}, new int[]{416000, 320000, 256000, 224000, 144000}, new int[]{448000, 384000, 320000, 256000, 160000}, new int[]{-1, -1, -1, -1, -1}};
+    public static final int[][] j = {new int[]{-1, 4, 4, 3}, new int[]{-1, -1, -1, -1}, new int[]{-1, 4, 4, 3}, new int[]{-1, 2, 1, 0}};
+    public static final int[][] k = {new int[]{-1, 72, 144, 12}, new int[]{-1, -1, -1, -1}, new int[]{-1, 72, 144, 12}, new int[]{-1, 144, 144, 12}};
+    public static final int[] l = {-1, 1, 1, 4};
+    public static final int[][] m = {new int[]{17, -1, 17, 32}, new int[]{17, -1, 17, 32}, new int[]{17, -1, 17, 32}, new int[]{9, -1, 9, 17}};
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
 
-import android.app.Dialog;
-import android.text.TextUtils;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class wm6 implements Runnable {
-    public final byte a = 1;
-    public final an6 b;
-    public final TLRPC.TL_error c;
-    public final String d;
-    public final String e;
-    public final TLObject f;
-
-    public wm6(an6 an6Var, TLRPC.TL_error tL_error, String str, String str2, TLObject tLObject) {
-        this.b = an6Var;
-        this.c = tL_error;
-        this.d = str;
-        this.e = str2;
-        this.f = tLObject;
-    }
-
-    @Override
-    public final void run() {
-        String G;
-        int i;
-        byte b = this.a;
-        TLObject tLObject = this.f;
-        String str = this.e;
-        String str2 = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        an6 an6Var = this.b;
-        switch (b) {
-            case 0:
-                if (tL_error == null) {
-                    j6d j6dVar = (j6d) tLObject;
-                    an6Var.s = j6dVar;
-                    TwoStepVerificationActivity.n0(j6dVar);
-                    an6Var.n(str2, str);
-                    return;
-                }
-                return;
-            default:
-                kp6 kp6Var = an6Var.K;
-                if (tL_error != null && ("SRP_ID_INVALID".equals(tL_error.text) || "NEW_SALT_INVALID".equals(tL_error.text))) {
-                    TLMethod<?> tLMethod = new TLMethod<>();
-                    i = ((e) kp6Var).currentAccount;
-                    ConnectionsManager.getInstance(i).sendRequest(tLMethod, new zm6(an6Var, str2, str, (byte) 1), 8);
-                    return;
-                }
-                kp6Var.O1(false, true);
-                if (tLObject instanceof c8d) {
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(kp6Var.getParentActivity());
-                    alertDialog$Builder.j(fj6.M0(2131751694, null), new jx3(an6Var, tLObject, (byte) 28));
-                    boolean isEmpty = TextUtils.isEmpty(str2);
-                    ze zeVar = alertDialog$Builder.a;
-                    if (isEmpty) {
-                        zeVar.X = fj6.M0(2131742110, null);
-                    } else {
-                        zeVar.X = fj6.M0(2131742115, null);
-                    }
-                    zeVar.V = fj6.M0(2131743346, null);
-                    Dialog showDialog = kp6Var.showDialog(zeVar);
-                    if (showDialog != null) {
-                        showDialog.setCanceledOnTouchOutside(false);
-                        showDialog.setCancelable(false);
-                        return;
-                    }
-                    return;
-                } else if (tL_error != null) {
-                    an6Var.x = false;
-                    if (tL_error.text.startsWith("FLOOD_WAIT")) {
-                        int intValue = Utilities.A(tL_error.text).intValue();
-                        if (intValue < 60) {
-                            G = fj6.G(intValue, "Seconds", new Object[0]);
-                        } else {
-                            G = fj6.G(intValue / 60, "Minutes", new Object[0]);
+    public wm6(int i2, int i3, int i4) {
+        int i5 = (i2 >> 3) & 3;
+        this.a = i5;
+        if (i5 != 1) {
+            int i6 = (i2 >> 1) & 3;
+            this.b = i6;
+            if (i6 != 0) {
+                int i7 = (i3 >> 4) & 15;
+                this.d = i7;
+                if (i7 != 15) {
+                    if (i7 != 0) {
+                        int i8 = (i3 >> 2) & 3;
+                        this.c = i8;
+                        if (i8 != 3) {
+                            int i9 = (i4 >> 6) & 3;
+                            this.e = i9;
+                            this.f = (i3 >> 1) & 1;
+                            int i10 = i2 & 1;
+                            this.g = i10;
+                            int i11 = i10 != 0 ? 4 : 6;
+                            i11 = i6 == 1 ? i11 + m[i9][i5] : i11;
+                            if (b() >= i11) {
+                                return;
+                            }
+                            throw new Exception(loa.k(i11, "Frame size must be at least "));
                         }
-                        kp6Var.P1(fj6.M0(2131745599, null), fj6.a0("FloodWaitTime", null, 2131750604, G));
-                        return;
+                        throw new Exception("Reserved frequency");
                     }
-                    kp6Var.P1(fj6.M0(2131745599, null), tL_error.text);
-                    return;
-                } else {
-                    return;
+                    throw new Exception("Free bitrate");
                 }
+                throw new Exception("Reserved bitrate");
+            }
+            throw new Exception("Reserved layer");
         }
+        throw new Exception("Reserved version");
     }
 
-    public wm6(an6 an6Var, TLRPC.TL_error tL_error, TLObject tLObject, String str, String str2) {
-        this.b = an6Var;
-        this.c = tL_error;
-        this.f = tLObject;
-        this.d = str;
-        this.e = str2;
+    public final int a() {
+        return i[this.d][j[this.a][this.b]];
+    }
+
+    public final int b() {
+        int[][] iArr = k;
+        int i2 = this.a;
+        int[] iArr2 = iArr[i2];
+        int i3 = this.b;
+        return (((a() * iArr2[i3]) / h[this.c][i2]) + this.f) * l[i3];
+    }
+
+    public final long c(long j2) {
+        int i2;
+        if (this.b == 3) {
+            i2 = 384;
+        } else {
+            i2 = 1152;
+        }
+        int b = b();
+        int[] iArr = h[this.c];
+        int i3 = this.a;
+        long j3 = ((i2 * j2) * 1000) / (iArr[i3] * b);
+        if (i3 != 3 && this.e == 3) {
+            return j3 / 2;
+        }
+        return j3;
+    }
+
+    public final boolean d(wm6 wm6Var) {
+        if (this.b == wm6Var.b && this.a == wm6Var.a && this.c == wm6Var.c && this.e == wm6Var.e) {
+            return true;
+        }
+        return false;
     }
 }

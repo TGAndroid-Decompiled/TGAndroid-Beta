@@ -1,20 +1,20 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
-public final class y43 extends n43 {
-    public final Context e;
-    public d43 f;
-    public Executor g;
-    public CancellationSignal h;
-    public final m33 i;
+import java.util.List;
+public final class y43 {
+    public final vr5 a;
+    public final long b;
+    public final long c;
+    public final long d;
 
-    public y43(Context context) {
-        context.getClass();
-        this.e = context;
-        this.i = new m33(this, new Handler(Looper.getMainLooper()), (byte) 3);
+    public y43(long j, long j2, List list) {
+        this.a = vr5.q(list);
+        this.b = j;
+        this.c = j2;
+        long j3 = -9223372036854775807L;
+        if (j != -9223372036854775807L && j2 != -9223372036854775807L) {
+            j3 = j + j2;
+        }
+        this.d = j3;
     }
 }

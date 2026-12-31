@@ -1,33 +1,49 @@
 package defpackage;
-public enum rue extends wue {
-    public rue() {
-        super("CdataSection", 66);
+
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class rue extends Drawable {
+    public final RectF a = new RectF();
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final float f;
+
+    public rue(int i, int i2, int i3, int i4, float f) {
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = f;
     }
 
     @Override
-    public final void c(gse gseVar, yl1 yl1Var) {
-        String c;
-        StringBuilder sb = gseVar.h;
-        String[] strArr = yl1Var.h;
-        char[] cArr = yl1Var.a;
-        int p = yl1Var.p("]]>");
-        if (p != -1) {
-            c = yl1.c(cArr, strArr, yl1Var.e, p);
-            yl1Var.e += p;
-        } else {
-            yl1Var.b();
-            int i = yl1Var.e;
-            c = yl1.c(cArr, strArr, i, yl1Var.c - i);
-            yl1Var.e = yl1Var.c;
-        }
-        sb.append(c);
-        if (!yl1Var.k("]]>") && !yl1Var.j()) {
-            return;
-        }
-        String sb2 = sb.toString();
-        ?? k16Var = new k16(5, (byte) 2);
-        k16Var.e = sb2;
-        gseVar.g(k16Var);
-        gseVar.c = wue.a;
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.a;
+        rectF.set(bounds);
+        rectF.left += this.b;
+        rectF.top += this.c;
+        rectF.right -= this.d;
+        rectF.bottom -= this.e;
+        float f = this.f;
+        canvas.drawRoundRect(rectF, f, f, ave.z);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

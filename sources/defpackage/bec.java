@@ -1,23 +1,20 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 public final class bec extends aec {
-    public int boosts;
-
-    @Override
-    public final String getName() {
-        return "messageActionBoostApply";
-    }
-
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.boosts = inputSerializedData.readInt32(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-872240531);
-        outputSerializedData.writeInt32(this.boosts);
+        int readInt32 = inputSerializedData.readInt32(z) & (-9);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.title = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.icon_emoji_id = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.closed = inputSerializedData.readBool(z);
+        }
     }
 }

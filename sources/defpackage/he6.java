@@ -1,16 +1,6 @@
 package defpackage;
-public abstract class he6 {
-    public static final ge6 a;
-    public static final ge6 b;
-
-    static {
-        x69 x69Var = x69.c;
-        ge6 ge6Var = null;
-        try {
-            ge6Var = (ge6) Class.forName("androidx.datastore.preferences.protobuf.ListFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        a = ge6Var;
-        b = new Object();
-    }
+public final class he6 {
+    public long a = -9223372036854775807L;
+    public float b = -3.4028235E38f;
+    public long c = -9223372036854775807L;
 }

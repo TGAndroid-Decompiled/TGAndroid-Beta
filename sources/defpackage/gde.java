@@ -7,21 +7,21 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 public final class gde extends TLMethod {
-    public ArrayList<g8c> id;
+    public ArrayList<Integer> id = new ArrayList<>();
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new akd((byte) 27));
+        return xkd.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "stories.getPeerMaxIDs";
+        return "messages.readMessageContents";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2018087280);
-        Vector.serialize(outputSerializedData, this.id);
+        outputSerializedData.writeInt32(916930423);
+        Vector.serializeInt(outputSerializedData, this.id);
     }
 }

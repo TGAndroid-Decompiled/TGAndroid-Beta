@@ -1,10 +1,28 @@
 package defpackage;
+public final class nba implements c31 {
+    public final c41 a;
+    public final pba b;
 
-import org.telegram.tgnet.TLRPC;
-public final class nba extends TLRPC.Document {
-    public final CharSequence a;
+    public nba(pba pbaVar, c41 c41Var) {
+        this.b = pbaVar;
+        this.a = c41Var;
+    }
 
-    public nba(CharSequence charSequence) {
-        this.a = charSequence;
+    @Override
+    public final void a() {
+        this.b.H.add(this.a);
+    }
+
+    @Override
+    public final void b() {
+        this.b.H.remove(this.a);
+    }
+
+    @Override
+    public final void c() {
+    }
+
+    @Override
+    public final void d(c41 c41Var) {
     }
 }

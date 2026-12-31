@@ -6,17 +6,21 @@ import org.telegram.tgnet.TLObject;
 public abstract class jrc extends TLObject {
     public static jrc a(InputSerializedData inputSerializedData, int i, boolean z) {
         TLObject tLObject;
-        if (i != -1427448608) {
-            if (i != 2050977279) {
-                tLObject = null;
+        if (i != -1917633461) {
+            if (i != -253435722) {
+                if (i != 1862904881) {
+                    tLObject = null;
+                } else {
+                    tLObject = new TLObject();
+                }
             } else {
-                tLObject = new TLObject();
+                ?? tLObject2 = new TLObject();
+                tLObject2.options = new ArrayList<>();
+                tLObject = tLObject2;
             }
         } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.backdrops = new ArrayList<>();
-            tLObject = tLObject2;
+            tLObject = new TLObject();
         }
-        return (jrc) TLObject.TLdeserialize("ShareThemeBackdrops", tLObject, inputSerializedData, i, z);
+        return (jrc) TLObject.TLdeserialize("ReportResult", tLObject, inputSerializedData, i, z);
     }
 }

@@ -1,30 +1,102 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class gr7 extends u6f {
-    public static final int b = 0;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+public final class gr7 implements RequestDelegate {
+    public final byte a;
+    public final int b;
+    public final yjf c;
 
-    static {
-        u6f.h(new u6f());
+    public gr7(int i, yjf yjfVar, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = yjfVar;
     }
 
     @Override
-    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
-        hr7 hr7Var = (hr7) view;
-        hr7Var.a(v6fVar.d, v6fVar.A, (fib) v6fVar.H);
-        hr7Var.b(v6fVar.e, false);
-        boolean z2 = v6fVar.f;
-        if (hr7Var.h != z2) {
-            hr7Var.h = z2;
-            hr7Var.J.a(z2);
-            hr7Var.invalidate();
+    public final void run(final TLObject tLObject, jxb jxbVar) {
+        byte b = this.a;
+        final yjf yjfVar = this.c;
+        final int i = this.b;
+        switch (b) {
+            case 0:
+                pm.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        ayb aybVar;
+                        boolean z;
+                        byte b2 = r4;
+                        yjf yjfVar2 = yjfVar;
+                        int i2 = i;
+                        TLObject tLObject2 = tLObject;
+                        switch (b2) {
+                            case 0:
+                                if (tLObject2 instanceof tid) {
+                                    aybVar = ir7.p((tid) tLObject2);
+                                } else {
+                                    aybVar = null;
+                                }
+                                ir7.a(i2, aybVar);
+                                if (aybVar != null) {
+                                    z = true;
+                                } else {
+                                    z = false;
+                                }
+                                yjfVar2.a(Boolean.valueOf(z));
+                                return;
+                            default:
+                                boolean z2 = tLObject2 instanceof ayb;
+                                if (z2) {
+                                    ir7.a(i2, (ayb) tLObject2);
+                                }
+                                if (yjfVar2 != null) {
+                                    yjfVar2.a(Boolean.valueOf(z2));
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
+            default:
+                pm.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        ayb aybVar;
+                        boolean z;
+                        byte b2 = r4;
+                        yjf yjfVar2 = yjfVar;
+                        int i2 = i;
+                        TLObject tLObject2 = tLObject;
+                        switch (b2) {
+                            case 0:
+                                if (tLObject2 instanceof tid) {
+                                    aybVar = ir7.p((tid) tLObject2);
+                                } else {
+                                    aybVar = null;
+                                }
+                                ir7.a(i2, aybVar);
+                                if (aybVar != null) {
+                                    z = true;
+                                } else {
+                                    z = false;
+                                }
+                                yjfVar2.a(Boolean.valueOf(z));
+                                return;
+                            default:
+                                boolean z2 = tLObject2 instanceof ayb;
+                                if (z2) {
+                                    ir7.a(i2, (ayb) tLObject2);
+                                }
+                                if (yjfVar2 != null) {
+                                    yjfVar2.a(Boolean.valueOf(z2));
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
         }
-        hr7Var.setOnCheckboxClick(v6fVar.E);
-    }
-
-    @Override
-    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
-        return new hr7(context, uleVar);
     }
 }

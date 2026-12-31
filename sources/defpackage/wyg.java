@@ -1,17 +1,4 @@
 package defpackage;
-public final class wyg implements s08 {
-    public static final wyg a = new Object();
-
-    static {
-        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public abstract class wyg {
+    public static final sa4[] a = {new sa4("name_ulr_private", 1), new sa4("name_sleep_segment_request", 1), new sa4("get_last_activity_feature_id", 1), new sa4("support_context_feature_id", 1), new sa4("get_current_location", 2), new sa4("get_last_location_with_request", 1), new sa4("set_mock_mode_with_callback", 1), new sa4("set_mock_location_with_callback", 1), new sa4("inject_location_with_callback", 1), new sa4("location_updates_with_callback", 1), new sa4("use_safe_parcelable_in_intents", 1)};
 }

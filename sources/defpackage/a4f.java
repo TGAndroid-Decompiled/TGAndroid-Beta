@@ -1,192 +1,234 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.text.TextUtils;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.ui.LocalTranslate.LocalTranslate;
-public final class a4f extends i8f {
-    public String e;
-    public String f;
-    public ArrayList r;
-    public String[] h = new String[0];
-    public y3f[] n = new y3f[0];
-    public final axe s = new axe(this, (byte) 11);
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.RadialProgressView;
+public final class a4f extends e {
+    public ValueAnimator H;
+    public float I;
+    public RadialProgressView J;
+    public int K;
+    public final int L;
+    public final o6a M;
+    public final t39 N;
+    public final i9b O;
+    public PorterDuffColorFilter P;
+    public int Q;
+    public int R;
+    public boolean S;
+    public rb9 a;
+    public rb9 b;
+    public TextView c;
+    public y3f d;
+    public mba e;
+    public final ArrayList f;
+    public final ArrayList h;
+    public yi8 n;
+    public j44 r;
+    public FrameLayout s;
+    public int w;
+    public final HashSet x;
+    public b4f y;
 
-    public a4f(String str) {
-        this.e = str;
+    public a4f(int i) {
+        super(null);
+        this.f = new ArrayList();
+        this.h = new ArrayList();
+        this.x = new HashSet();
+        this.L = pm.M(64.0f);
+        this.M = new o6a(this, (byte) 14);
+        this.N = new t39(this, (byte) 25);
+        this.O = new i9b(this, (byte) 12);
+        this.arguments = dd8.h(i, "type");
+    }
+
+    @Override
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(ave.j7));
+        hashSet.add(Integer.valueOf(ave.zi));
+        hashSet.add(Integer.valueOf(ave.O7));
+        hashSet.add(Integer.valueOf(ave.N7));
+        hashSet.add(Integer.valueOf(ave.M7));
+        hashSet.add(Integer.valueOf(ave.L7));
+        hashSet.add(Integer.valueOf(ave.K7));
+        hashSet.add(Integer.valueOf(ave.J7));
+        hashSet.add(Integer.valueOf(ave.I7));
+        hashSet.add(Integer.valueOf(ave.D7));
+        hashSet.add(Integer.valueOf(ave.s6));
+        hashSet.add(Integer.valueOf(ave.A6));
+        hashSet.add(Integer.valueOf(ave.F6));
+        hashSet.add(Integer.valueOf(ave.U6));
+        hashSet.add(Integer.valueOf(ave.V6));
+        hashSet.add(Integer.valueOf(ave.a9));
+        hashSet.add(Integer.valueOf(ave.g9));
+        hashSet.add(Integer.valueOf(ave.u8));
+        hashSet.add(Integer.valueOf(ave.p8));
+        hashSet.add(Integer.valueOf(ave.n8));
+        hashSet.add(Integer.valueOf(ave.m8));
     }
 
     @Override
     public final View createView(Context context) {
-        Context context2;
-        boolean z;
-        setHasOwnBackground(true);
-        if (LocalTranslate.g()) {
-            String[] m0 = ske.m0(context, this.currentAccount);
-            this.h = m0;
-            this.n = new y3f[m0.length];
-            String i = LocalTranslate.i(h2f.E0());
-            int i2 = 0;
-            while (true) {
-                String[] strArr = this.h;
-                if (i2 >= strArr.length) {
-                    break;
-                }
-                String str = strArr[i2];
-                y3f[] y3fVarArr = this.n;
-                String[] u = qi6.u(str);
-                if (i2 < this.h.length - 1) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                Context context3 = context;
-                y3f y3fVar = new y3f(context3, str, u, z, true);
-                y3fVarArr[i2] = y3fVar;
-                y3fVar.setChecked(str.equals(i));
-                y3fVar.f0 = new z3f(this, str, (byte) 0);
-                y3fVar.h0 = new lne(this, y3fVar, (byte) 19);
-                y3fVar.setOnClickListener(new hge(this, str, (byte) 8));
-                i2++;
-                context = context3;
-            }
-            context2 = context;
-            qi6.a(this.s);
-            qi6.q();
-        } else {
-            context2 = context;
-            this.r = x3f.p();
-        }
-        this.fragmentView = super.createView(context2);
-        this.a.z1();
-        this.a.setSectionsDrawBackground(true);
+        this.K = this.arguments.getInt("type", 0);
+        this.actionBar.setBackButtonImage(2131231249);
+        this.actionBar.setAllowOverlayTitle(true);
+        this.actionBar.setTitle(rf6.M0(2131748614, null));
+        this.actionBar.setActionBarMenuOnItemClick(new po8(this, (byte) 29));
+        t7 a = this.actionBar.y().a(0, 2131232517);
+        a.O();
+        a.L = new w3f(this);
+        a.setContentDescription(rf6.M0(2131745365, null));
+        a.setSearchFieldHint(rf6.M0(2131745365, null));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        rb9 rb9Var = new rb9(context, null);
+        this.a = rb9Var;
+        rb9Var.setLayoutManager(new l86());
+        rb9 rb9Var2 = this.a;
+        y3f y3fVar = new y3f(this);
+        this.d = y3fVar;
+        rb9Var2.setAdapter(y3fVar);
+        this.a.setClipToPadding(false);
+        rb9 rb9Var3 = this.a;
+        t39 t39Var = this.N;
+        rb9Var3.setOnItemClickListener(t39Var);
+        rb9 rb9Var4 = this.a;
+        i9b i9bVar = this.O;
+        rb9Var4.setOnItemLongClickListener(i9bVar);
+        rb9 rb9Var5 = new rb9(context, null);
+        this.b = rb9Var5;
+        rb9Var5.setLayoutManager(new l86());
+        rb9 rb9Var6 = this.b;
+        mba mbaVar = new mba(this);
+        this.e = mbaVar;
+        rb9Var6.setAdapter(mbaVar);
+        this.b.setOnItemClickListener(t39Var);
+        this.b.setOnItemLongClickListener(i9bVar);
+        this.b.setOnScrollListener(new pma(this, (byte) 13));
+        j44 j44Var = new j44(context, null);
+        this.r = j44Var;
+        j44Var.setShowAtCenter(true);
+        this.r.setText(rf6.M0(2131747703, null));
+        this.r.c();
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        this.J = radialProgressView;
+        frameLayout.addView(radialProgressView, g2i.c(-2.0f, -2));
+        this.d.E();
+        this.J.setVisibility(8);
+        frameLayout.addView(this.a);
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        this.s = frameLayout2;
+        frameLayout2.addView(this.b);
+        this.s.addView(this.r);
+        this.s.setVisibility(8);
+        frameLayout.addView(this.s);
+        this.d.f();
+        this.I = 0.0f;
+        pm.i3(this.M, 500L);
+        getConnectionsManager().sendRequest(new ewd((byte) 19), new oka(this, (byte) 12));
+        View view = this.fragmentView;
+        int i = ave.X5;
+        bwe.h(i, null, view);
+        yi8 yi8Var = new yi8(context, (byte) 22);
+        this.n = yi8Var;
+        yi8Var.setWillNotDraw(false);
+        TextView textView = new TextView(context);
+        this.c = textView;
+        bwe.X(textView, ave.Bi, null);
+        this.c.setGravity(17);
+        this.c.setTextSize(1, 14.0f);
+        this.c.setTypeface(pm.o());
+        this.c.setBackground(sue.f(ave.xi, 4.0f));
+        frameLayout.addView(this.n, g2i.e(-1, 64, 80));
+        bwe.h(i, null, this.n);
+        this.n.addView(this.c, g2i.d(-1, -1.0f, 0, 16.0f, 12.0f, 16.0f, 12.0f));
+        this.n.setVisibility(8);
+        this.c.setOnClickListener(new nea(this, (byte) 29));
         return this.fragmentView;
     }
 
-    @Override
-    public final ch9 getListViewForSimpleGlass() {
-        return this.a;
+    public final void e0() {
+        int v0;
+        if (this.c != null && ((v0 = ave.v0(null, ave.xi, false)) != this.R || this.S != ave.I.o())) {
+            this.S = ave.I.o();
+            this.R = v0;
+            ave.G1(this.c.getBackground(), v0, false);
+            ave.G1(this.c.getBackground(), sue.b(v0), true);
+        }
+        RadialProgressView radialProgressView = this.J;
+        if (radialProgressView != null) {
+            radialProgressView.setProgressColor(ave.v0(null, ave.b6, false));
+        }
     }
 
-    @Override
-    public final void h0(ArrayList arrayList, f8f f8fVar) {
-        f8fVar.V();
-        int i = 0;
-        if (this.n.length > 0) {
-            while (true) {
-                y3f[] y3fVarArr = this.n;
-                if (i >= y3fVarArr.length) {
-                    break;
+    public final void f0() {
+        try {
+            if (this.a != null) {
+                int v0 = ave.v0(null, ave.V6, false);
+                if (this.P == null || this.Q != v0) {
+                    this.Q = v0;
+                    this.P = new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY);
                 }
-                arrayList.add(v6f.j(i + 100, y3fVarArr[i]));
-                i++;
-            }
-        } else if (this.r != null) {
-            String E0 = h2f.E0();
-            while (i < this.r.size()) {
-                p3f p3fVar = (p3f) this.r.get(i);
-                String str = p3fVar.b;
-                String str2 = p3fVar.c;
-                v6f v6fVar = new v6f(10);
-                v6fVar.d = i + 100;
-                v6fVar.m = str;
-                v6fVar.o = str2;
-                v6fVar.N(TextUtils.equals(p3fVar.a, E0));
-                arrayList.add(v6fVar);
-                i++;
-            }
-        }
-        f8fVar.U();
-        if (this.n.length > 0) {
-            arrayList.add(v6f.E(fj6.M0(2131748368, null)));
-        } else {
-            arrayList.add(v6f.E(null));
-        }
-    }
-
-    @Override
-    public final CharSequence i0() {
-        return fj6.M0(2131743368, null);
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public final void j0(v6f v6fVar, View view) {
-        int i;
-        ArrayList arrayList = this.r;
-        if (arrayList != null && (i = v6fVar.d) >= 100 && i - 100 < arrayList.size()) {
-            h2f.P0(((p3f) this.r.get(v6fVar.d - 100)).a);
-            this.a.j3.O(true);
-            finishFragment();
-        }
-    }
-
-    @Override
-    public final boolean k0(v6f v6fVar, View view) {
-        return false;
-    }
-
-    public final void l0(String str) {
-        y3f[] y3fVarArr;
-        h2f.P0(str);
-        String i = LocalTranslate.i(h2f.E0());
-        for (y3f y3fVar : this.n) {
-            y3fVar.setChecked(y3fVar.a.equals(i));
-        }
-        String[] u = qi6.u(str);
-        if (qi6.b(u)) {
-            this.f = null;
-            finishFragment();
-            return;
-        }
-        this.f = str;
-        qi6.g(u, new yn9(this, str, (byte) 27));
-        for (y3f y3fVar2 : this.n) {
-            y3fVar2.e();
-        }
-    }
-
-    @Override
-    public final void onFragmentDestroy() {
-        qi6.m.remove(this.s);
-        super.onFragmentDestroy();
-    }
-
-    @Override
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        int i;
-        int J1;
-        super.onTransitionAnimationEnd(z, z2);
-        if (z && !z2 && this.e != null && this.a != null) {
-            int i2 = -1;
-            int i3 = 0;
-            while (true) {
-                String[] strArr = this.h;
-                if (i3 >= strArr.length) {
-                    break;
+                for (int i = 0; i < this.a.getChildCount(); i++) {
+                    View childAt = this.a.getChildAt(i);
+                    if ((childAt instanceof iga) && (childAt.getBackground() instanceof in2)) {
+                        ave.A1(childAt.getBackground(), ave.v0(null, ave.U6, false), false);
+                        Drawable drawable = ((in2) childAt.getBackground()).b;
+                        if (drawable != null) {
+                            drawable.setColorFilter(this.P);
+                        }
+                        childAt.invalidate();
+                    }
                 }
-                if (strArr[i3].equals(this.e)) {
-                    i2 = i3;
-                }
-                i3++;
             }
-            this.e = null;
-            if (i2 >= 0 && (J1 = this.a.J1((i = i2 + 100))) >= 0) {
-                if (this.a.getLayoutManager() instanceof xb6) {
-                    ((xb6) this.a.getLayoutManager()).g1(J1, nm.M(120.0f));
-                }
-                nm.i3(new o1f(this, i, (byte) 2), 200L);
-            }
+        } catch (Exception e) {
+            qe4.g(e, true);
         }
     }
 
     @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+    public final ArrayList getThemeDescriptions() {
+        ArrayList arrayList = new ArrayList();
+        q20 q20Var = new q20(this, (byte) 23);
+        arrayList.add(new dwe(this.actionBar, 134217728, (Class[]) null, (Paint) null, (Drawable[]) null, (cwe) null, ave.w8));
+        arrayList.add(new dwe(this.actionBar, 67108864, (Class[]) null, (Paint) null, (Drawable[]) null, (cwe) null, ave.x8));
+        int i = ave.Ji;
+        arrayList.add(new dwe(this.a, 4, new Class[]{tg5.class}, new String[]{"textView"}, (Drawable[]) null, (cwe) null, i));
+        int i2 = ave.c7;
+        arrayList.add(new dwe(this.a, 4, new Class[]{tg5.class}, new String[]{"checkBox"}, (Drawable[]) null, (cwe) null, i2));
+        int i3 = ave.d7;
+        arrayList.add(new dwe(this.a, 4, new Class[]{tg5.class}, new String[]{"checkBox"}, (Drawable[]) null, (cwe) null, i3));
+        int i4 = ave.e7;
+        arrayList.add(new dwe(this.a, 4, new Class[]{tg5.class}, new String[]{"checkBox"}, (Drawable[]) null, (cwe) null, i4));
+        arrayList.add(new dwe(this.b, 4, new Class[]{tg5.class}, new String[]{"textView"}, (Drawable[]) null, (cwe) null, i));
+        arrayList.add(new dwe(this.b, 4, new Class[]{tg5.class}, new String[]{"checkBox"}, (Drawable[]) null, (cwe) null, i2));
+        arrayList.add(new dwe(this.b, 4, new Class[]{tg5.class}, new String[]{"checkBox"}, (Drawable[]) null, (cwe) null, i3));
+        arrayList.add(new dwe(this.b, 4, new Class[]{tg5.class}, new String[]{"checkBox"}, (Drawable[]) null, (cwe) null, i4));
+        arrayList.add(new dwe(this.r, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (cwe) null, ave.W6));
+        arrayList.add(new dwe(this.c, 0, (Class[]) null, (Paint) null, (Drawable[]) null, q20Var, ave.xi));
+        arrayList.add(new dwe(this.c, 0, (Class[]) null, (Paint) null, (Drawable[]) null, q20Var, ave.zi));
+        return arrayList;
+    }
+
+    @Override
+    public final void onThemeColorsChanged() {
+        try {
+            super.onThemeColorsChanged();
+            e0();
+            f0();
+        } catch (Exception e) {
+            qe4.g(e, true);
+        }
     }
 }

@@ -1,71 +1,68 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.net.Uri;
-import android.os.AsyncTask;
-import android.os.Parcel;
-import android.os.RemoteException;
-public final class w4h extends AsyncTask {
-    public static final zl6 c = new zl6("FetchBitmapTask", null);
-    public final snh a;
-    public final vn2 b;
-
-    public w4h(Context context, int i, int i2, vn2 vn2Var) {
-        snh snhVar;
-        this.b = vn2Var;
-        Context applicationContext = context.getApplicationContext();
-        xbg xbgVar = new xbg(this);
-        zl6 zl6Var = wcg.a;
-        try {
-            rdg b = wcg.b(applicationContext.getApplicationContext());
-            u08 u08Var = new u08(applicationContext.getApplicationContext());
-            Parcel T = b.T(b.R(), 8);
-            int readInt = T.readInt();
-            T.recycle();
-            if (readInt >= 233700000) {
-                snhVar = b.d0(u08Var, new u08(this), xbgVar, i, i2);
-            } else {
-                snhVar = b.c0(new u08(this), xbgVar, i, i2);
-            }
-        } catch (RemoteException | so7 e) {
-            wcg.a.a(e, "Unable to call %s on %s.", "newFetchBitmapTaskImpl", rdg.class.getSimpleName());
-            snhVar = null;
-        }
-        this.a = snhVar;
+import sun.misc.Unsafe;
+public abstract class w4h {
+    public static nf3 a(cy2 cy2Var, vu4 vu4Var) {
+        ?? b2Var = new b2(sqh.b(cy2Var, c44.a), true);
+        b2Var.R(fy2.a, b2Var, vu4Var);
+        return b2Var;
     }
 
-    @Override
-    public final Object doInBackground(Object[] objArr) {
-        Uri uri;
-        snh snhVar;
-        Uri[] uriArr = (Uri[]) objArr;
-        if (uriArr.length == 1 && (uri = uriArr[0]) != null && (snhVar = this.a) != null) {
+    public static xta b(cy2 cy2Var, vu4 vu4Var) {
+        ?? b2Var = new b2(sqh.b(cy2Var, c44.a), true);
+        b2Var.R(fy2.a, b2Var, vu4Var);
+        return b2Var;
+    }
+
+    public static final Object c(ux2 ux2Var, vu4 vu4Var, hx2 hx2Var) {
+        ux2 a;
+        Unsafe unsafe;
+        long j;
+        ux2 context = hx2Var.getContext();
+        if (!((Boolean) ux2Var.fold(Boolean.FALSE, new gn2((byte) 2))).booleanValue()) {
+            a = context.plus(ux2Var);
+        } else {
+            a = sqh.a(context, ux2Var, false);
+        }
+        s1i.a(a);
+        if (a == context) {
+            ky9 ky9Var = new ky9(hx2Var, a);
+            return bei.a(ky9Var, ky9Var, vu4Var);
+        }
+        bj5 bj5Var = bj5.b;
+        if (lv5.a(a.get(bj5Var), context.get(bj5Var))) {
+            wff wffVar = new wff(hx2Var, a);
+            ux2 ux2Var2 = wffVar.d;
+            Object c = hrg.c(ux2Var2, null);
             try {
-                zbh zbhVar = (zbh) snhVar;
-                Parcel R = zbhVar.R();
-                jmg.c(R, uri);
-                Parcel T = zbhVar.T(R, 1);
-                Bitmap bitmap = (Bitmap) jmg.a(T, Bitmap.CREATOR);
-                T.recycle();
-                return bitmap;
-            } catch (RemoteException e) {
-                c.a(e, "Unable to call %s on %s.", "doFetch", snh.class.getSimpleName());
+                return bei.a(wffVar, wffVar, vu4Var);
+            } finally {
+                hrg.a(ux2Var2, c);
             }
         }
-        return null;
-    }
-
-    @Override
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        vn2 vn2Var = this.b;
-        if (vn2Var != null) {
-            dbg dbgVar = (dbg) vn2Var.f;
-            if (dbgVar != null) {
-                dbgVar.a(bitmap);
-            }
-            vn2Var.e = null;
+        ky9 ky9Var2 = new ky9(hx2Var, a);
+        try {
+            pef.c(c1i.a(((ih0) vu4Var).create(ky9Var2, ky9Var2)), fgf.a);
+            do {
+                unsafe = jy.a;
+                j = zq3.f;
+                int intVolatile = unsafe.getIntVolatile(ky9Var2, j);
+                if (intVolatile != 0) {
+                    if (intVolatile == 2) {
+                        Object a2 = hog.a(ky9Var2.v());
+                        if (a2 instanceof fq2) {
+                            throw ((fq2) a2).a;
+                        }
+                        return a2;
+                    }
+                    une.b("Already suspended");
+                    return null;
+                }
+            } while (!unsafe.compareAndSwapInt(ky9Var2, j, 0, 1));
+            return dy2.a;
+        } catch (Throwable th) {
+            ky9Var2.resumeWith(new oi9(th));
+            throw th;
         }
     }
 }

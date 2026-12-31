@@ -1,28 +1,17 @@
 package defpackage;
-public final class y6i {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final hlg e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
+public final class y6i implements lw7 {
+    public static final y6i a = new Object();
 
-    public y6i(odf odfVar) {
-        this.a = odfVar.a;
-        this.b = (String) odfVar.b;
-        this.c = (String) odfVar.c;
-        this.d = (String) odfVar.d;
-        this.e = (hlg) odfVar.e;
-        this.f = (String) odfVar.f;
-        this.g = (Boolean) odfVar.g;
-        this.h = (Boolean) odfVar.h;
-        this.i = (Boolean) odfVar.i;
-        this.j = (Integer) odfVar.j;
-        this.k = (Integer) odfVar.k;
+    static {
+        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

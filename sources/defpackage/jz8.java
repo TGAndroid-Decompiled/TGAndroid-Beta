@@ -1,125 +1,139 @@
 package defpackage;
 
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
 import android.graphics.RectF;
-import android.os.Bundle;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class jz8 implements View.OnClickListener {
-    public final byte a;
-    public final ProfileActivity b;
+import org.telegram.messenger.Utilities;
+public final class jz8 implements lz8 {
+    public Bitmap a;
+    public Canvas b;
+    public final Paint c;
+    public final Paint d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public final mz8 i;
 
-    public jz8(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
+    public jz8(mz8 mz8Var) {
+        this.i = mz8Var;
+        Paint paint = new Paint();
+        this.c = paint;
+        Paint paint2 = new Paint();
+        this.d = paint2;
+        paint.setFlags(7);
+        paint.setFilterBitmap(true);
+        paint2.setFlags(7);
+        paint2.setFilterBitmap(true);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP));
+        paint.setColorFilter(new ColorMatrixColorFilter(new float[]{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 60.0f, -7500.0f}));
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = ProfileActivity.o7;
-                if (profileActivity.s.getTag() == null) {
-                    profileActivity.u3();
-                    return;
-                }
-                return;
-            case 1:
-                RectF rectF2 = ProfileActivity.o7;
-                profileActivity.finishPreviewFragment();
-                return;
-            case 2:
-                RectF rectF3 = ProfileActivity.o7;
-                profileActivity.c4();
-                return;
-            case 3:
-                RectF rectF4 = ProfileActivity.o7;
-                l2d l2dVar = profileActivity.z2;
-                if (l2dVar != null && l2dVar.wallet_card != null && profileActivity.getParentActivity() != null) {
-                    profileActivity.showDialog(new b69(profileActivity, profileActivity.g0, profileActivity.getMessagesController().b2(Long.valueOf(profileActivity.h1)), profileActivity.z2.wallet_card));
-                    return;
-                }
-                return;
-            case 4:
-                RectF rectF5 = ProfileActivity.o7;
-                profileActivity.P2();
-                return;
-            case 5:
-                RectF rectF6 = ProfileActivity.o7;
-                Bundle bundle = new Bundle();
-                bundle.putLong("chat_id", profileActivity.i1);
-                bundle.putLong("user_id", profileActivity.h1);
-                profileActivity.presentFragment(new ba9(bundle));
-                return;
-            case 6:
-                RectF rectF7 = ProfileActivity.o7;
-                profileActivity.f3();
-                return;
-            case 7:
-                RectF rectF8 = ProfileActivity.o7;
-                profileActivity.b4();
-                return;
-            case 8:
-                RectF rectF9 = ProfileActivity.o7;
-                profileActivity.b4();
-                return;
-            case 9:
-                RectF rectF10 = ProfileActivity.o7;
-                if (profileActivity.getParentLayout() != null && profileActivity.getParentLayout().getFragmentStack() != null) {
-                    int i = 0;
-                    while (i < profileActivity.getParentLayout().getFragmentStack().size()) {
-                        e eVar = (e) profileActivity.getParentLayout().getFragmentStack().get(i);
-                        if (eVar instanceof an3) {
-                            an3 an3Var = (an3) eVar;
-                            ul3 ul3Var = an3Var.K3;
-                            if (ul3Var != null) {
-                                e fragment = ul3Var.getFragment();
-                                if ((fragment instanceof xxe) && (-((xxe) fragment).a) == profileActivity.a()) {
-                                    an3Var.K3.a();
-                                }
-                            }
-                        } else if (eVar instanceof yv1) {
-                            if (((yv1) eVar).a() == profileActivity.a()) {
-                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
-                                i--;
-                            }
-                        } else if (eVar instanceof xxe) {
-                            if ((-((xxe) eVar).a) == profileActivity.a()) {
-                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
-                                i--;
-                            }
-                        } else if ((eVar instanceof ProfileActivity) && eVar != profileActivity) {
-                            ProfileActivity profileActivity2 = (ProfileActivity) eVar;
-                            if (profileActivity2.a() == profileActivity.a() && profileActivity2.t1) {
-                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
-                                i--;
-                            }
-                        }
-                        i++;
+    public final void c(kv7 kv7Var, Canvas canvas) {
+        Canvas canvas2;
+        int i;
+        int i2;
+        mz8 mz8Var = (mz8) kv7Var.b;
+        mz8 mz8Var2 = this.i;
+        Paint paint = mz8Var2.a;
+        Bitmap bitmap = this.a;
+        if (bitmap != null && !bitmap.isRecycled()) {
+            int a = (int) ((1.0f - ((o3i.a(mz8Var2.f, 0.2f, 0.3f) - 0.2f) / 0.10000001f)) * 255.0f);
+            float width = (mz8Var2.getWidth() - this.f) / 2.0f;
+            canvas.save();
+            canvas.translate(0.0f, -pm.M(32.0f));
+            if (a != 255) {
+                this.a.eraseColor(0);
+                this.b.save();
+                this.b.scale(this.a.getWidth() / this.g, this.a.getHeight() / this.h);
+                float f = -width;
+                this.b.translate(f, 0.0f);
+                mz8Var.b(this.b);
+                this.b.restore();
+                this.b.save();
+                this.b.scale(this.a.getWidth() / this.g, this.a.getHeight() / this.h);
+                gs7 gs7Var = mz8Var2.n;
+                Canvas canvas3 = this.b;
+                if (gs7Var != null) {
+                    canvas3.save();
+                    this.b.translate(f, pm.M(32.0f));
+                    gs7 gs7Var2 = mz8Var2.n;
+                    if (gs7Var2.c) {
+                        Canvas canvas4 = this.b;
+                        float centerX = mz8Var2.n.e.centerX();
+                        RectF rectF = mz8Var2.n.e;
+                        canvas4.drawCircle(centerX, rectF.bottom - (rectF.width() / 2.0f), Math.min(gs7Var2.e.width(), mz8Var2.n.e.height()) / 2.0f, paint);
+                    } else if (gs7Var2.b) {
+                        this.b.drawPath(gs7Var2.d, paint);
+                    } else {
+                        float max = Math.max(gs7Var2.e.width(), mz8Var2.n.e.height()) / 2.0f;
+                        this.b.drawRoundRect(mz8Var2.n.e, max, max, paint);
                     }
+                    this.b.restore();
+                } else {
+                    canvas3.drawRect(0.0f, 0.0f, this.f, pm.M(32.0f), paint);
                 }
-                profileActivity.M1 = (byte) 0;
-                Bundle bundle2 = new Bundle();
-                bundle2.putLong("chat_id", profileActivity.i1);
-                HashSet hashSet = xxe.v1;
-                profileActivity.presentFragment(xxe.N0(profileActivity.getMessagesController(), profileActivity.getMessagesStorage(), bundle2));
-                return;
-            case 10:
-                RectF rectF11 = ProfileActivity.o7;
-                profileActivity.W2();
-                return;
-            case 11:
-                RectF rectF12 = ProfileActivity.o7;
-                profileActivity.a4();
-                return;
-            default:
-                RectF rectF13 = ProfileActivity.o7;
-                profileActivity.t3(view);
-                return;
+                this.b.restore();
+                Utilities.stackBlurBitmap(this.a, (int) ((mz8Var2.d * 2.0f) / 6.0f));
+                canvas.save();
+                canvas.translate(width, 0.0f);
+                i = 255;
+                canvas2 = canvas;
+                canvas2.saveLayer(0.0f, 0.0f, this.g, this.h, null);
+                canvas2.scale(this.g / this.a.getWidth(), this.h / this.a.getHeight());
+                canvas2.drawBitmap(this.a, 0.0f, 0.0f, this.c);
+                canvas2.drawBitmap(this.a, 0.0f, 0.0f, this.d);
+                canvas2.restore();
+                canvas2.restore();
+            } else {
+                canvas2 = canvas;
+                i = 255;
+            }
+            if (a != 0) {
+                if (a != i) {
+                    Canvas canvas5 = canvas2;
+                    i2 = a;
+                    canvas5.saveLayerAlpha(width, 0.0f, width + this.f, this.e, i2);
+                    canvas2 = canvas5;
+                } else {
+                    i2 = a;
+                }
+                mz8Var.b(canvas2);
+                if (i2 != i) {
+                    canvas2.restore();
+                }
+            }
+            canvas2.restore();
         }
+    }
+
+    @Override
+    public final void d(int i, int i2) {
+        Bitmap bitmap = this.a;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.a = null;
+        }
+        this.f = Math.min(pm.M(120.0f), i);
+        int min = Math.min(pm.M(220.0f), i2);
+        this.e = min;
+        this.g = this.f;
+        int M = pm.M(32.0f) + min;
+        this.h = M;
+        this.a = Bitmap.createBitmap((int) (this.g / 6.0f), (int) (M / 6.0f), Bitmap.Config.ARGB_8888);
+        this.b = new Canvas(this.a);
+    }
+
+    @Override
+    public final void a(float f) {
+    }
+
+    @Override
+    public final void b(float f) {
     }
 }

@@ -1,3 +1,8 @@
 package defpackage;
-public final class rag extends i5g {
+
+import android.view.Window;
+public abstract class rag {
+    public static void a(Window.Callback callback, boolean z) {
+        callback.onPointerCaptureChanged(z);
+    }
 }

@@ -1,176 +1,162 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.text.SpannableStringBuilder;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public abstract class pma {
-    public static void a(int i, long j, pv0 pv0Var) {
-        k2d b2 = mk7.w1(i).b2(Long.valueOf(j));
-        l2d c2 = mk7.w1(i).c2(j);
-        if (c2 == null) {
-            mk7.w1(i).i3(b2, 0, true, new b81(pv0Var, i, b2, (byte) 5));
-        } else {
-            b(i, b2, c2, pv0Var);
-        }
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.UsersSelectActivity;
+import org.telegram.ui.WallpapersListActivity;
+public final class pma extends hc9 {
+    public final byte a;
+    public final Object b;
+
+    public pma(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static void b(final int i, final k2d k2dVar, final l2d l2dVar, final pv0 pv0Var) {
-        if (l2dVar.bot_can_manage_emoji_status) {
-            pv0Var.a(Boolean.FALSE, "allowed");
-            return;
-        }
-        Context X = nm.X(LaunchActivity.N1);
-        if (X == null) {
-            X = a.b;
-        }
-        final Context context = X;
-        k2d f = t9f.h(i).f();
-        final boolean[] zArr = new boolean[1];
-        final boolean[] zArr2 = new boolean[1];
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, context);
-        oma omaVar = new oma(f);
-        int i2 = yle.F5;
-        int v0 = yle.v0(null, i2, false);
-        ze zeVar = alertDialog$Builder.a;
-        zeVar.f0 = omaVar;
-        zeVar.g0 = v0;
-        zeVar.h0 = -1;
-        alertDialog$Builder.m(i2, null);
-        alertDialog$Builder.a.X = nm.X2(fj6.a0(null, null, 2131753043, faf.r(k2dVar), faf.r(k2dVar)));
-        alertDialog$Builder.j(fj6.M0(2131753045, null), new re() {
-            @Override
-            public final void u(ze zeVar2, int i3) {
-                int i4 = i;
-                boolean p = t9f.h(i4).p();
-                boolean[] zArr3 = zArr2;
-                boolean[] zArr4 = zArr;
-                pv0 pv0Var2 = pv0Var;
-                if (!p) {
-                    new dv8(new e(null), 12, false).show();
-                    if (!zArr3[0] && !zArr4[0]) {
-                        zArr4[0] = true;
-                        pv0Var2.a(Boolean.TRUE, "cancelled");
+    @Override
+    public final void a(RecyclerView recyclerView, int i) {
+        int top;
+        bb9 bb9Var;
+        o2g o2gVar;
+        byte b = this.a;
+        boolean z = false;
+        Object obj = this.b;
+        switch (b) {
+            case 11:
+                if (i == 0) {
+                    ((kxe) obj).w0 = false;
+                    return;
+                }
+                return;
+            case 12:
+                if (i == 1) {
+                    pm.x1(((xz7) obj).getParentActivity().getCurrentFocus());
+                    return;
+                }
+                return;
+            case 13:
+                if (i == 1) {
+                    pm.x1(((a4f) obj).getParentActivity().getCurrentFocus());
+                    return;
+                }
+                return;
+            case 14:
+            case 17:
+            case 22:
+            case 24:
+            case 25:
+            default:
+                return;
+            case 15:
+                paf pafVar = (paf) obj;
+                u98 u98Var = pafVar.F1;
+                if (i == 0) {
+                    pafVar.E1 = false;
+                } else if (i != 2) {
+                    return;
+                }
+                if (pafVar.C0(false) > 0.0f && pafVar.C0(false) < pm.M(96.0f) && u98Var.canScrollVertically(1) && pafVar.F0()) {
+                    if (u98Var.getChildCount() <= 0) {
+                        top = 0;
+                    } else {
+                        top = u98Var.getChildAt(u98Var.getChildCount() - 1).getTop() - u98Var.getPaddingTop();
+                    }
+                    if (top > 0) {
+                        pafVar.E1 = true;
+                        u98Var.C0(0, top, null);
                         return;
                     }
                     return;
                 }
-                zArr3[0] = true;
-                k2d k2dVar2 = k2dVar;
-                pma.e(context, i4, k2dVar2.id);
-                ?? tLMethod = new TLMethod();
-                tLMethod.bot = mk7.w1(i4).u1(k2dVar2);
-                tLMethod.enabled = true;
-                ConnectionsManager.getInstance(i4).sendRequest(tLMethod, new pc8(zArr4, pv0Var2, l2dVar, (byte) 17));
-            }
-        });
-        alertDialog$Builder.g(fj6.M0(2131753044, null), null);
-        ze zeVar2 = alertDialog$Builder.a;
-        zeVar2.show();
-        zeVar2.setOnDismissListener(new k23(zArr2, zArr, context, i, k2dVar, pv0Var));
-    }
-
-    public static void c() {
-        Context context = a.b;
-        if (context != null) {
-            for (int i = 0; i < 4; i++) {
-                context.getSharedPreferences("botemojistatus_" + i, 0).edit().clear().apply();
-            }
-        }
-    }
-
-    public static boolean d(Activity activity, int i, long j) {
-        if (activity == null) {
-            return false;
-        }
-        return zt6.y("requested_", j, activity.getSharedPreferences("botemojistatus_" + i, 0), false);
-    }
-
-    public static void e(Context context, int i, long j) {
-        if (context == null) {
-            return;
-        }
-        SharedPreferences.Editor edit = context.getSharedPreferences("botemojistatus_" + i, 0).edit();
-        edit.putBoolean("requested_" + j, true).apply();
-    }
-
-    public static void f(final int i, final k2d k2dVar, long j, final int i2, final pv0 pv0Var) {
-        TLRPC.Document e = cn.e(i, j);
-        if (e != null) {
-            g(i, k2dVar, e, i2, new ima(pv0Var, e, (byte) 0));
-        } else {
-            cn.g(i).b(j, new zm() {
-                @Override
-                public final void a(TLRPC.Document document) {
-                    nm.h3(new z01(i, k2dVar, document, i2, pv0Var));
+                return;
+            case 16:
+                hc9 hc9Var = ((edf) obj).H;
+                if (hc9Var != null) {
+                    hc9Var.a(recyclerView, i);
+                    return;
                 }
-            });
+                return;
+            case 18:
+                if (i == 1) {
+                    pm.x1(((qif) obj).T1.getEditText());
+                    return;
+                }
+                return;
+            case 19:
+                ajf ajfVar = (ajf) obj;
+                if (i == 1) {
+                    ajfVar.V1 = false;
+                    return;
+                } else if (i == 0) {
+                    if (ajfVar.V1) {
+                        ajfVar.V1 = false;
+                        return;
+                    }
+                    rb9 rb9Var = ajfVar.m1;
+                    rc9 N = rb9Var.N(0);
+                    rc9 N2 = rb9Var.N(1);
+                    if (N != null && N2 != null && !ajfVar.L) {
+                        int top2 = N.a.getTop() - rb9Var.getPaddingTop();
+                        int top3 = (N2.a.getTop() + ((int) rb9Var.getY())) - pm.m;
+                        if (top2 < 0 && top3 > 0) {
+                            if (top3 <= (-top2)) {
+                                top2 = top3;
+                            }
+                            if (rb9Var.canScrollVertically(top2)) {
+                                ajfVar.V1 = true;
+                                rb9Var.C0(0, top2, t43.h);
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                } else {
+                    return;
+                }
+            case 20:
+                fjf fjfVar = (fjf) obj;
+                u98 u98Var2 = fjfVar.m1;
+                if (i == 0 && fjfVar.z1) {
+                    if (pm.M(13.0f) + fjfVar.w1 + fjfVar.u0 < (pm.m << 1) && u98Var2.canScrollVertically(1) && (bb9Var = (bb9) u98Var2.N(0)) != null) {
+                        View view = bb9Var.a;
+                        if (view.getTop() > 0) {
+                            u98Var2.C0(0, view.getTop(), null);
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 21:
+                if (i == 1) {
+                    pm.x1(((UsersSelectActivity) obj).c);
+                    return;
+                }
+                return;
+            case 23:
+                if (i == 1 && (o2gVar = ((wzf) obj).r0) != null) {
+                    o2gVar.a();
+                    return;
+                }
+                return;
+            case 26:
+                WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) obj;
+                if (i == 1) {
+                    pm.x1(wallpapersListActivity.getParentActivity().getCurrentFocus());
+                }
+                if (i != 0) {
+                    z = true;
+                }
+                wallpapersListActivity.j0 = z;
+                return;
         }
     }
 
-    public static void g(int i, k2d k2dVar, TLRPC.Document document, int i2, ubf ubfVar) {
-        SpannableStringBuilder X2;
-        if (document instanceof TLRPC.TL_documentEmpty) {
-            ubfVar.a("SUGGESTED_EMOJI_INVALID");
-            return;
-        }
-        Context X = nm.X(LaunchActivity.N1);
-        if (X == null) {
-            X = a.b;
-        }
-        ConnectionsManager.getInstance(i).getCurrentTime();
-        k2d f = t9f.h(i).f();
-        boolean[] zArr = new boolean[1];
-        boolean[] zArr2 = new boolean[1];
-        if (i2 > 0) {
-            int i3 = i2 / 86400;
-            int i4 = i2 - (86400 * i3);
-            int i5 = i4 / 3600;
-            int round = Math.round((i4 - (i5 * 3600)) / 60.0f);
-            StringBuilder sb = new StringBuilder();
-            if (i3 > 0) {
-                if (sb.length() > 0) {
-                    sb.append(" ");
-                }
-                sb.append(fj6.G(i3, "BotEmojiStatusSetRequestForDay", new Object[0]));
-            }
-            if (i5 > 0) {
-                if (sb.length() > 0) {
-                    sb.append(" ");
-                }
-                sb.append(fj6.G(i5, "BotEmojiStatusSetRequestForHour", new Object[0]));
-            }
-            if (round > 0) {
-                if (sb.length() > 0) {
-                    sb.append(" ");
-                }
-                sb.append(fj6.G(round, "BotEmojiStatusSetRequestForMinute", new Object[0]));
-            }
-            X2 = nm.X2(fj6.a0(null, null, 2131753040, faf.r(k2dVar), sb));
-        } else {
-            X2 = nm.X2(fj6.a0(null, null, 2131753041, faf.r(k2dVar)));
-        }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, X);
-        oma omaVar = new oma(f, document);
-        int i6 = yle.F5;
-        int v0 = yle.v0(null, i6, false);
-        ze zeVar = alertDialog$Builder.a;
-        zeVar.f0 = omaVar;
-        zeVar.g0 = v0;
-        zeVar.h0 = -1;
-        alertDialog$Builder.m(i6, null);
-        alertDialog$Builder.a.X = X2;
-        alertDialog$Builder.j(fj6.M0(2131753046, null), new qo0(i, zArr2, document, i2, zArr, ubfVar));
-        alertDialog$Builder.g(fj6.M0(2131752532, null), null);
-        ze zeVar2 = alertDialog$Builder.a;
-        zeVar2.show();
-        zeVar2.setOnDismissListener(new ug(zArr2, zArr, ubfVar, (byte) 7));
+    @Override
+    public final void b(androidx.recyclerview.widget.RecyclerView r9, int r10, int r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pma.b(androidx.recyclerview.widget.RecyclerView, int, int):void");
     }
 }

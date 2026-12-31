@@ -1,91 +1,121 @@
 package defpackage;
 
-import android.util.SparseArray;
-import j$.util.Objects;
-import java.util.List;
-public final class q10 {
-    public static final gj9 e;
-    public static final q10 f;
-    public static final gj9 g;
-    public static final jv5 h;
-    public final SparseArray a = new SparseArray();
-    public final int b;
-    public final fv5 c;
-    public final fv5 d;
+import android.util.JsonReader;
+import android.util.Log;
+import j$.util.DesugarArrays;
+import j$.util.Optional;
+import j$.util.function.Function$CC;
+import java.io.File;
+import java.io.IOException;
+import java.io.StringReader;
+import java.util.function.Function;
+import java.util.regex.Pattern;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.tgnet.TLRPC;
+public final class q10 implements Function {
+    public final byte a;
 
-    static {
-        gj9 u = fv5.u(12);
-        e = u;
-        f = new q10(fv5.u(p10.d), u, gj9.e);
-        Object[] objArr = {2, 5, 6};
-        fxh.a(3, objArr);
-        g = fv5.o(3, objArr);
-        wq wqVar = new wq(4);
-        wqVar.x(5, 6);
-        wqVar.x(17, 6);
-        wqVar.x(7, 6);
-        wqVar.x(30, 10);
-        wqVar.x(18, 6);
-        wqVar.x(6, 8);
-        wqVar.x(8, 8);
-        wqVar.x(14, 8);
-        h = wqVar.d(true);
+    public q10(byte b) {
+        this.a = b;
     }
 
-    public q10(gj9 gj9Var, fv5 fv5Var, List list) {
-        for (int i = 0; i < gj9Var.d; i++) {
-            p10 p10Var = (p10) gj9Var.get(i);
-            this.a.put(p10Var.a, p10Var);
-        }
-        int i2 = 0;
-        for (int i3 = 0; i3 < this.a.size(); i3++) {
-            i2 = Math.max(i2, ((p10) this.a.valueAt(i3)).b);
-        }
-        this.b = i2;
-        this.c = fv5.q(fv5Var);
-        this.d = fv5.q(list);
+    public final Function andThen(Function function) {
+        byte b = this.a;
+        return Function$CC.$default$andThen(this, function);
     }
 
-    public static gj9 a(int[] iArr, int i) {
-        dv5 p = fv5.p();
-        if (iArr == null) {
-            iArr = new int[0];
-        }
-        for (int i2 : iArr) {
-            p.c(new p10(i2, i));
-        }
-        return p.g();
-    }
-
-    public static defpackage.q10 b(android.content.Context r8, android.content.Intent r9, defpackage.n10 r10, android.media.AudioDeviceInfo r11, java.util.List r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q10.b(android.content.Context, android.content.Intent, n10, android.media.AudioDeviceInfo, java.util.List):q10");
-    }
-
-    public final android.util.Pair c(defpackage.n10 r14, defpackage.et4 r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q10.c(n10, et4):android.util.Pair");
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof q10) {
-                q10 q10Var = (q10) obj;
-                if (lbf.n(this.a, q10Var.a) && this.b == q10Var.b && Objects.equals(this.c, q10Var.c) && Objects.equals(this.d, q10Var.d)) {
-                    return true;
+    @Override
+    public final Object apply(Object obj) {
+        String lambda$poll$9;
+        int[] array;
+        long j;
+        switch (this.a) {
+            case 0:
+                return Integer.valueOf(Integer.bitCount(((Integer) obj).intValue()));
+            case 1:
+                return Long.valueOf(nth.n((bnc) obj));
+            case 2:
+                return Long.valueOf(((z77) obj).d1());
+            case 3:
+                lambda$poll$9 = ConferenceCall.lambda$poll$9((ConferenceCall.CallParticipant) obj);
+                return lambda$poll$9;
+            case 4:
+                String name = ((File) obj).getName();
+                name.getClass();
+                if (!name.equals("trigger-type-anomaly")) {
+                    if (!name.equals("trigger-type-oom")) {
+                        return 0;
+                    }
+                    return 7;
                 }
-                return false;
-            }
-            return false;
+                return 8;
+            case 5:
+                File file = (File) obj;
+                try {
+                    l03 l03Var = n03.g;
+                    String f = n03.f(file);
+                    l03Var.getClass();
+                    try {
+                        JsonReader jsonReader = new JsonReader(new StringReader(f));
+                        try {
+                            ha0 h = l03.h(jsonReader);
+                            jsonReader.close();
+                            return Optional.of(h);
+                        } catch (Throwable th) {
+                            try {
+                                jsonReader.close();
+                            } catch (Throwable th2) {
+                                th.addSuppressed(th2);
+                            }
+                            throw th;
+                        }
+                    } catch (IllegalStateException e) {
+                        throw new IOException(e);
+                    }
+                } catch (IOException e2) {
+                    Log.w("FirebaseCrashlytics", "Unable to read the Profiling Manager file ", e2);
+                    return Optional.empty();
+                }
+            case 6:
+                return Integer.valueOf(((z77) obj).j1());
+            case 7:
+                TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) obj;
+                if (channelParticipant == null) {
+                    return null;
+                }
+                return channelParticipant.banned_rights;
+            case 8:
+                return Long.valueOf(nth.n(((xyb) obj).peer));
+            case 9:
+                return Long.valueOf(nth.n(((xyb) obj).peer));
+            case 10:
+                return ((oy2) obj).a;
+            case 11:
+                array = DesugarArrays.stream(((String) obj).split(",")).mapToInt(new vn((byte) 8)).toArray();
+                return array;
+            case 12:
+                return String.valueOf((Long) obj);
+            case 13:
+                return gg7.X2((int[]) obj);
+            case 14:
+                String str = (String) obj;
+                Pattern pattern = Utilities.a;
+                try {
+                    j = Long.parseLong(str);
+                } catch (Exception unused) {
+                    j = 0;
+                }
+                return Long.valueOf(j);
+            case 15:
+                return ((oy2) obj).a;
+            default:
+                return ((xbf) obj).b;
         }
-        return true;
     }
 
-    public final int hashCode() {
-        int o = lbf.o(this.a);
-        int hashCode = Objects.hashCode(this.c);
-        return Objects.hashCode(this.d) + ((hashCode + ((o + (this.b * 31)) * 31)) * 31);
-    }
-
-    public final String toString() {
-        return "AudioCapabilities[maxChannelCount=" + this.b + ", audioProfiles=" + this.a + ", speakerLayoutChannelMasks=" + this.c + ", spatializerChannelMasks=" + this.d + "]";
+    public final Function compose(Function function) {
+        byte b = this.a;
+        return Function$CC.$default$compose(this, function);
     }
 }

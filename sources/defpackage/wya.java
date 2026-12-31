@@ -1,39 +1,41 @@
 package defpackage;
 
-import android.graphics.RectF;
-import org.telegram.messenger.Utilities;
-public final class wya {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public long e;
-    public float f;
-    public final xya g;
+import android.content.DialogInterface;
+public final class wya implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final rjf b;
+    public final boolean[] c;
 
-    public wya(xya xyaVar) {
-        this.g = xyaVar;
+    public wya(byte b, rjf rjfVar, boolean[] zArr) {
+        this.a = b;
+        this.b = rjfVar;
+        this.c = zArr;
     }
 
-    public final void a(long j, boolean z) {
-        RectF rectF;
-        xya xyaVar = this.g;
-        RectF rectF2 = xyaVar.a;
-        c5g c5gVar = Utilities.c;
-        this.e = j + 2000 + c5gVar.nextInt(1000);
-        if (z) {
-            rectF = xyaVar.b;
-        } else {
-            rectF = rectF2;
+    @Override
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        boolean[] zArr = this.c;
+        rjf rjfVar = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    rjfVar.a(Boolean.FALSE, null);
+                    return;
+                }
+                return;
+            case 1:
+                if (!zArr[0]) {
+                    rjfVar.a(0L, Boolean.FALSE);
+                    return;
+                }
+                return;
+            default:
+                if (!zArr[0]) {
+                    rjfVar.a(Boolean.FALSE, null);
+                    return;
+                }
+                return;
         }
-        float abs = Math.abs(((int) c5gVar.nextLong()) % rectF.width()) + rectF.left;
-        float f = rectF.top;
-        this.a = abs;
-        this.b = Math.abs(((int) c5gVar.nextLong()) % rectF.height()) + f;
-        double atan2 = Math.atan2(abs - rectF2.centerX(), this.b - rectF2.centerY());
-        this.c = (float) Math.sin(atan2);
-        this.d = (float) Math.cos(atan2);
-        c5gVar.nextInt(50);
-        this.f = 0.0f;
     }
 }

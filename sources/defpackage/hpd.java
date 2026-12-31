@@ -2,25 +2,27 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class hpd extends TLMethod {
-    public boolean silent;
-
+import org.telegram.tgnet.Vector;
+public class hpd extends dpd {
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+    public final String getName() {
+        return "messages.stickerSet";
     }
 
     @Override
-    public final String getName() {
-        return "account.setContactSignUpNotification";
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.set = rzc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.packs = Vector.deserialize(inputSerializedData, new zgc((byte) 16), z);
+        this.keywords = Vector.deserialize(inputSerializedData, new zgc((byte) 17), z);
+        this.documents = Vector.deserialize(inputSerializedData, new une((byte) 9), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-806076575);
-        outputSerializedData.writeBool(this.silent);
+        outputSerializedData.writeInt32(1846886166);
+        this.set.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.packs);
+        Vector.serialize(outputSerializedData, this.keywords);
+        Vector.serialize(outputSerializedData, this.documents);
     }
 }

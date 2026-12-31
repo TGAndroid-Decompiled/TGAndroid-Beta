@@ -1,20 +1,17 @@
 package defpackage;
+public final class muh implements lw7 {
+    public static final muh a = new Object();
 
-import android.content.Context;
-public abstract class muh {
-    public static cs2 a(String str, String str2) {
-        cc0 cc0Var = new cc0(str, str2);
-        bs2 b = cs2.b(cc0.class);
-        b.e = true;
-        b.f = new as2(cc0Var, (byte) 1);
-        return b.b();
+    static {
+        emg.o(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, new rwg(3)), 4)), 5)));
     }
 
-    public static cs2 b(String str, gn4 gn4Var) {
-        bs2 b = cs2.b(cc0.class);
-        b.e = true;
-        b.a(ci3.b(Context.class));
-        b.f = new jx3(str, gn4Var, (byte) 20);
-        return b.b();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

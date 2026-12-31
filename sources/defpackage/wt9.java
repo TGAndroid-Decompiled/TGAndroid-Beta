@@ -1,139 +1,199 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.Spanned;
-import android.text.style.ReplacementSpan;
+import android.graphics.Path;
+import android.graphics.PointF;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.view.TextureView;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_iv;
-public final class wt9 extends ReplacementSpan {
-    public final ut9 a;
-    public final TL_iv.textButton b;
-    public final RectF c = new RectF();
-    public float d;
-    public boolean e;
-    public int f;
-    public View h;
+import android.view.ViewGroup;
+public final class wt9 extends p54 {
+    public final Bitmap A0;
+    public final Rect B0;
+    public final Rect C0;
+    public float D0;
+    private final Path E0;
+    public boolean F0;
+    public boolean G0;
+    public final un H0;
+    public final int v0;
+    public boolean w0;
+    public final un x0;
+    public final xpa y0;
+    public final TextureView z0;
 
-    public wt9(defpackage.xu9 r21, int r22, org.telegram.tgnet.tl.TL_iv.textButton r23, java.lang.Boolean r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wt9.<init>(xu9, int, org.telegram.tgnet.tl.TL_iv$textButton, java.lang.Boolean):void");
-    }
-
-    public final void a(View view) {
-        this.h = view;
-        this.a.a.k(view);
+    public wt9(Context context, PointF pointF, xpa xpaVar, String str) {
+        super(context, pointF);
+        this.v0 = -1;
+        this.w0 = false;
+        Rect rect = new Rect();
+        this.B0 = rect;
+        this.C0 = new Rect();
+        this.D0 = 1.0f;
+        this.E0 = new Path();
+        this.F0 = true;
+        this.G0 = true;
+        t43 t43Var = t43.h;
+        this.H0 = new un(this, 0L, 350L, t43Var);
+        new Paint(1).setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        setRotation(0.0f);
+        setScale(1.0f);
+        this.y0 = xpaVar;
+        Bitmap decodeFile = BitmapFactory.decodeFile(str);
+        this.A0 = decodeFile;
+        if (decodeFile != null) {
+            this.D0 = decodeFile.getWidth() / decodeFile.getHeight();
+            rect.set(0, 0, decodeFile.getWidth(), decodeFile.getHeight());
+        }
+        TextureView textureView = new TextureView(context);
+        this.z0 = textureView;
+        addView(textureView, g2i.c(-1.0f, -1));
+        this.x0 = new un(this, 0L, 500L, t43Var);
+        k();
+        setWillNotDraw(false);
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int i6;
-        float f2;
-        ut9 ut9Var = this.a;
-        int i7 = ut9Var.a.s;
-        int i8 = 0;
-        if (i7 > 0 && this.f > 0) {
-            i6 = 1;
-        } else {
-            i6 = 0;
+    public final o54 a() {
+        return new n89(this, getContext());
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        Rect rect;
+        Bitmap bitmap;
+        boolean drawChild;
+        if (!this.F0) {
+            return false;
         }
-        if (i6 == 0 && i7 > 0 && (charSequence instanceof Spanned)) {
-            uu9[] uu9VarArr = (uu9[]) ((Spanned) charSequence).getSpans(i, i2, uu9.class);
-            int length = uu9VarArr.length;
-            int i9 = 0;
-            while (true) {
-                if (i9 >= length) {
-                    break;
-                } else if ((uu9VarArr[i9].b & 15) == 14) {
-                    i6 = 1;
-                    break;
-                } else {
-                    i9++;
+        if (view == this.z0) {
+            canvas.save();
+            float e = this.x0.e(this.w0);
+            canvas.scale(1.0f - (e * 2.0f), 1.0f, getMeasuredWidth() / 2.0f, 0.0f);
+            canvas.skew(0.0f, of4.g(1.0f, e, 4.0f * e, 0.25f));
+            float e2 = this.H0.e(this.G0);
+            float width = (view.getWidth() / 2.0f) + view.getX();
+            float height = (view.getHeight() / 2.0f) + view.getY();
+            float min = Math.min(view.getWidth() / 2.0f, view.getHeight() / 2.0f);
+            int i = (e2 > 1.0f ? 1 : (e2 == 1.0f ? 0 : -1));
+            Rect rect2 = this.B0;
+            Rect rect3 = this.C0;
+            Bitmap bitmap2 = this.A0;
+            if (i < 0) {
+                bitmap = bitmap2;
+                rect = rect3;
+                canvas.saveLayerAlpha(view.getX(), view.getY(), view.getX() + view.getWidth(), view.getY() + view.getHeight(), 128, 31);
+                this.E0.rewind();
+                this.E0.addCircle(width, height, min, Path.Direction.CW);
+                canvas.clipPath(this.E0);
+                if (bitmap != null) {
+                    rect.set(0, 0, view.getWidth(), view.getHeight());
+                    canvas.drawBitmap(bitmap, rect2, rect, (Paint) null);
                 }
+                super.drawChild(canvas, view, j);
+                canvas.restore();
+            } else {
+                rect = rect3;
+                bitmap = bitmap2;
             }
+            canvas.save();
+            this.E0.rewind();
+            this.E0.addCircle(width, height, min * e2, Path.Direction.CW);
+            canvas.clipPath(this.E0);
+            if (bitmap != null) {
+                rect.set(0, 0, view.getWidth(), view.getHeight());
+                canvas.drawBitmap(bitmap, rect2, rect, (Paint) null);
+            }
+            if ((getParent() instanceof i54) && ((i54) getParent()).a) {
+                drawChild = true;
+            } else {
+                drawChild = super.drawChild(canvas, view, j);
+            }
+            canvas.restore();
+            canvas.restore();
+            return drawChild;
         }
-        if (i6 != 0) {
-            f2 = (i3 + i5) / 2.0f;
-        } else {
-            Paint.FontMetricsInt fontMetricsInt = paint.getFontMetricsInt();
-            f2 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2.0f) + i4;
-        }
-        canvas.save();
-        if (!ut9Var.s) {
-            i8 = nm.M(1.0f);
-        }
-        int round = Math.round(f + i8);
-        int ceil = (int) Math.ceil((f2 - (ut9Var.c() / 2.0f)) + (i6 ^ 1));
-        float f3 = round;
-        float f4 = ceil;
-        this.c.set(f3, f4, round + ut9Var.e, ut9Var.c() + ceil);
-        canvas.translate(f3, f4);
-        ut9Var.a(canvas);
-        canvas.restore();
+        return super.drawChild(canvas, view, j);
+    }
+
+    public int getAnchor() {
+        return this.v0;
+    }
+
+    public xpa getBaseSize() {
+        return this.y0;
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        boolean z;
+    public pa9 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new Object();
+        }
+        float scaleX = viewGroup.getScaleX();
+        float scale = getScale();
+        float M = (pm.M(64.0f) / scaleX) + (scale * getMeasuredWidth());
+        float scale2 = getScale();
+        float M2 = (pm.M(64.0f) / scaleX) + (scale2 * getMeasuredHeight());
+        float g = loa.g(M, 2.0f, getPositionX(), scaleX);
+        return new pa9(g, loa.g(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + g) - g, M2 * scaleX);
+    }
+
+    @Override
+    public final void k() {
+        xpa xpaVar = this.y0;
+        setX(getPositionX() - (xpaVar.a / 2.0f));
+        setY(getPositionY() - (xpaVar.b / 2.0f));
+        m();
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        TextureView textureView = this.z0;
+        if (textureView != null) {
+            int measuredHeight = ((i4 - i2) - textureView.getMeasuredHeight()) / 2;
+            int measuredWidth = ((i3 - i) - textureView.getMeasuredWidth()) / 2;
+            textureView.layout(measuredWidth, measuredHeight, textureView.getMeasuredWidth() + measuredWidth, textureView.getMeasuredHeight() + measuredHeight);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
         int i3;
         int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8 = 0;
-        if (this.e && fontMetricsInt != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z) {
-            i3 = fontMetricsInt.top;
-            i4 = fontMetricsInt.ascent;
-            i5 = fontMetricsInt.descent;
-            i6 = fontMetricsInt.bottom;
-            i7 = fontMetricsInt.leading;
-        } else {
-            i3 = 0;
-            i4 = 0;
-            i5 = 0;
-            i6 = 0;
-            i7 = 0;
-        }
-        int M = nm.M(8.0f);
-        int M2 = nm.M(10.0f);
-        ut9 ut9Var = this.a;
-        if (fontMetricsInt != null && ut9Var.s) {
-            float f = this.d;
-            int i9 = (int) (((-M2) - M) * f);
-            fontMetricsInt.top = i9;
-            int i10 = (int) ((M2 - M) * f);
-            fontMetricsInt.bottom = i10;
-            fontMetricsInt.ascent = i9;
-            fontMetricsInt.descent = i10;
-            fontMetricsInt.leading = 0;
-        }
-        if (z) {
-            fontMetricsInt.top = i3;
-            fontMetricsInt.ascent = i4;
-            fontMetricsInt.descent = i5;
-            fontMetricsInt.bottom = i6;
-            fontMetricsInt.leading = i7;
-            int i11 = this.f;
-            int i12 = i5 - i4;
-            if (i11 > i12) {
-                int i13 = i11 - i12;
-                int i14 = (i13 + 1) / 2;
-                int i15 = i4 - i14;
-                fontMetricsInt.ascent = i15;
-                fontMetricsInt.descent = i5 + (i13 - i14);
-                fontMetricsInt.top = Math.min(i3, i15);
-                fontMetricsInt.bottom = Math.max(fontMetricsInt.bottom, fontMetricsInt.descent);
+        xpa xpaVar = this.y0;
+        int i5 = (int) xpaVar.a;
+        int i6 = (int) xpaVar.b;
+        TextureView textureView = this.z0;
+        if (textureView != null) {
+            float f = this.D0;
+            if (f >= 1.0f) {
+                i3 = (int) (f * i6);
+            } else {
+                i3 = i5;
             }
+            int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(i3, 1073741824);
+            float f2 = this.D0;
+            if (f2 >= 1.0f) {
+                i4 = i6;
+            } else {
+                i4 = (int) (i5 / f2);
+            }
+            textureView.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(i4, 1073741824));
         }
-        int i16 = ut9Var.e;
-        if (!ut9Var.s) {
-            i8 = nm.M(1.0f) << 1;
+        setMeasuredDimension(i5, i6);
+    }
+
+    public void setDraw(boolean z) {
+        if (this.F0 != z) {
+            this.F0 = z;
+            invalidate();
         }
-        return i16 + i8;
     }
 }

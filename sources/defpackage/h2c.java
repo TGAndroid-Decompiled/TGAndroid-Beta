@@ -1,24 +1,23 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public abstract class h2c extends TLObject {
-    public byte[] bytes;
-    public int chat_id;
-    public int date;
-    public d2c file;
+import org.telegram.tgnet.OutputSerializedData;
+public final class h2c extends g2c {
+    public String hash;
 
-    public static h2c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -317144808) {
-            if (i != 594758406) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            tLObject = new TLObject();
-        }
-        return (h2c) TLObject.TLdeserialize("EncryptedMessage", tLObject, inputSerializedData, i, z);
+    @Override
+    public final String getName() {
+        return "inputInvoiceChatInviteSubscription";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(887591921);
+        outputSerializedData.writeString(this.hash);
     }
 }

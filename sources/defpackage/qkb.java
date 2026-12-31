@@ -1,41 +1,56 @@
 package defpackage;
 
-import org.telegram.messenger.camera.CameraController;
-public final class qkb implements Runnable {
-    public final byte a;
-    public final skb b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public class qkb extends mkb {
+    public static final int constructor = -653423106;
 
-    public qkb(skb skbVar, byte b) {
-        this.a = b;
-        this.b = skbVar;
+    @Override
+    public String getName() {
+        return "attachMenuBot";
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        skb skbVar = this.b;
-        switch (b) {
-            case 0:
-                rlb rlbVar = skbVar.a;
-                w89 w89Var = rlbVar.G0;
-                if (w89Var != null) {
-                    w89Var.f(false);
-                }
-                if (rlbVar.U1 && rlbVar.V1 && rlbVar.F0 != null) {
-                    rlbVar.j0(false);
-                    CameraController.getInstance().stopVideoRecording(rlbVar.F0.getCameraSessionRecording(), false, false);
-                    return;
-                }
-                return;
-            case 1:
-                skbVar.a.J(1, true);
-                return;
-            case 2:
-                skbVar.a.J(1, true);
-                return;
-            default:
-                skbVar.a.J(1, true);
-                return;
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.inactive = TLObject.hasFlag(readInt32, 1);
+        this.has_settings = TLObject.hasFlag(this.flags, 2);
+        this.request_write_access = TLObject.hasFlag(this.flags, 4);
+        this.show_in_attach_menu = TLObject.hasFlag(this.flags, 8);
+        this.show_in_side_menu = TLObject.hasFlag(this.flags, 16);
+        this.side_menu_disclaimer_needed = TLObject.hasFlag(this.flags, 32);
+        this.bot_id = inputSerializedData.readInt64(z);
+        this.short_name = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.peer_types = Vector.deserializeEnum(inputSerializedData, new une((byte) 1), z);
         }
+        this.icons = Vector.deserialize(inputSerializedData, new une((byte) 2), z);
+    }
+
+    @Override
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-653423106);
+        int flag = TLObject.setFlag(this.flags, 1, this.inactive);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.has_settings);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.request_write_access);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 8, this.show_in_attach_menu);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 16, this.show_in_side_menu);
+        this.flags = flag5;
+        int flag6 = TLObject.setFlag(flag5, 32, this.side_menu_disclaimer_needed);
+        this.flags = flag6;
+        outputSerializedData.writeInt32(flag6);
+        outputSerializedData.writeInt64(this.bot_id);
+        outputSerializedData.writeString(this.short_name);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            Vector.serializeEnum(outputSerializedData, this.peer_types);
+        }
+        Vector.serialize(outputSerializedData, this.icons);
     }
 }

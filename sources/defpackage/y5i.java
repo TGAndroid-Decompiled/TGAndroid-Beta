@@ -1,92 +1,116 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.util.Log;
-import java.math.BigInteger;
-import java.util.Map;
-public final class y5i {
-    public static final zl6 d = new zl6("ApplicationAnalyticsUtils", null);
-    public static final String e = "21.4.0";
-    public final String a;
-    public final Map b;
-    public final Map c;
-
-    public y5i(String str, Bundle bundle) {
-        this.a = str;
-        this.b = b7i.a("com.google.android.gms.cast.DICTIONARY_CAST_STATUS_CODES_TO_APP_SESSION_ERROR", bundle);
-        this.c = b7i.a("com.google.android.gms.cast.DICTIONARY_CAST_STATUS_CODES_TO_APP_SESSION_CHANGE_REASON", bundle);
-    }
-
-    public final defpackage.u9i a(defpackage.h2i r5, int r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y5i.a(h2i, int):u9i");
-    }
-
-    public final s9i b(h2i h2iVar) {
-        long j;
-        s9i m = u9i.m();
-        long j2 = h2iVar.d;
-        m.c();
-        u9i.t((u9i) m.b, j2);
-        int i = h2iVar.e;
-        h2iVar.e = i + 1;
-        m.c();
-        u9i.o((u9i) m.b, i);
-        String str = h2iVar.c;
-        if (str != null) {
-            m.c();
-            u9i.y((u9i) m.b, str);
-        }
-        String str2 = h2iVar.h;
-        if (str2 != null) {
-            m.c();
-            u9i.u((u9i) m.b, str2);
-        }
-        b9i l = e9i.l();
-        l.c();
-        e9i.n((e9i) l.b, e);
-        l.c();
-        e9i.m((e9i) l.b, this.a);
-        m.c();
-        u9i.r((u9i) m.b, (e9i) l.a());
-        g9i l2 = h9i.l();
-        if (h2iVar.b != null) {
-            aci l3 = cci.l();
-            String str3 = h2iVar.b;
-            l3.c();
-            cci.m((cci) l3.b, str3);
-            l2.c();
-            h9i.o((h9i) l2.b, (cci) l3.a());
-        }
-        l2.c();
-        boolean z = false;
-        h9i.p((h9i) l2.b, false);
-        String str4 = h2iVar.f;
-        if (str4 != null) {
-            try {
-                String replace = str4.replace("-", "");
-                j = new BigInteger(replace.substring(0, Math.min(16, replace.length())), 16).longValue();
-            } catch (NumberFormatException e2) {
-                Object[] objArr = {str4};
-                zl6 zl6Var = d;
-                Log.w(zl6Var.a, zl6Var.d("receiverSessionId %s is not valid for hash", objArr), e2);
-                j = 0;
+import android.graphics.Bitmap;
+import java.io.BufferedInputStream;
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.zip.GZIPInputStream;
+import java.util.zip.GZIPOutputStream;
+public abstract class y5i {
+    public static String a(BufferedInputStream bufferedInputStream, ArrayList arrayList) {
+        String b;
+        do {
+            b = b(bufferedInputStream, arrayList);
+            if (b == null) {
+                qf6.o("Unexpected EOF in header");
+                return null;
             }
-            l2.c();
-            h9i.q((h9i) l2.b, j);
+        } while (b.startsWith("#"));
+        return b;
+    }
+
+    public static java.lang.String b(java.io.BufferedInputStream r5, java.util.ArrayList r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y5i.b(java.io.BufferedInputStream, java.util.ArrayList):java.lang.String");
+    }
+
+    public static int c(String str, String str2) {
+        try {
+            int parseInt = Integer.parseInt(str);
+            if (parseInt > 0) {
+                return parseInt;
+            }
+            throw new IOException("Invalid " + str2 + ": " + parseInt);
+        } catch (NumberFormatException e) {
+            throw new IOException(zo6.p("Invalid ", str2, ": ", str), e);
         }
-        int i2 = h2iVar.g;
-        l2.c();
-        h9i.t((h9i) l2.b, i2);
-        if (h2iVar.a.c == 2) {
-            z = true;
+    }
+
+    public static Bitmap d(GZIPInputStream gZIPInputStream, ArrayList arrayList) {
+        BufferedInputStream bufferedInputStream = new BufferedInputStream(gZIPInputStream);
+        String b = b(bufferedInputStream, arrayList);
+        if ("P5".equals(b)) {
+            int c = c(a(bufferedInputStream, arrayList), "width");
+            int c2 = c(a(bufferedInputStream, arrayList), "height");
+            int c3 = c(a(bufferedInputStream, arrayList), "maxval");
+            if (c3 == 255) {
+                Bitmap createBitmap = Bitmap.createBitmap(c, c2, Bitmap.Config.ALPHA_8);
+                int rowBytes = createBitmap.getRowBytes();
+                byte[] bArr = new byte[rowBytes * c2];
+                ByteBuffer wrap = ByteBuffer.wrap(bArr);
+                byte[] bArr2 = new byte[c];
+                int i = 0;
+                for (int i2 = 0; i2 < c2; i2++) {
+                    int i3 = 0;
+                    while (i3 < c) {
+                        int read = bufferedInputStream.read(bArr2, i3, c - i3);
+                        if (read >= 0) {
+                            i3 += read;
+                        } else {
+                            qf6.o("Unexpected EOF");
+                            return null;
+                        }
+                    }
+                    System.arraycopy(bArr2, 0, bArr, i, c);
+                    i += rowBytes;
+                }
+                createBitmap.copyPixelsFromBuffer(wrap);
+                return createBitmap;
+            }
+            qf6.o(loa.k(c3, "Only 8-bit PGM supported (maxval=255), got: "));
+            return null;
         }
-        l2.c();
-        h9i.u((h9i) l2.b, z);
-        boolean z2 = h2iVar.i;
-        l2.c();
-        h9i.x((h9i) l2.b, z2);
-        m.c();
-        u9i.p((u9i) m.b, (h9i) l2.a());
-        return m;
+        qf6.o(c50.i("Not a binary PGM (P5), got: ", b));
+        return null;
+    }
+
+    public static void e(Bitmap bitmap, GZIPOutputStream gZIPOutputStream, List list) {
+        String replace;
+        if (bitmap.getConfig() == Bitmap.Config.ALPHA_8) {
+            int width = bitmap.getWidth();
+            int height = bitmap.getHeight();
+            gZIPOutputStream.write("P5\n".getBytes(StandardCharsets.US_ASCII));
+            if (list != null && !list.isEmpty()) {
+                Iterator it = list.iterator();
+                while (it.hasNext()) {
+                    String str = (String) it.next();
+                    if (str == null) {
+                        replace = "";
+                    } else {
+                        replace = str.replace('\r', ' ').replace('\n', ' ');
+                    }
+                    gZIPOutputStream.write(zo6.o("#", replace, "\n").getBytes(StandardCharsets.US_ASCII));
+                }
+            }
+            Charset charset = StandardCharsets.US_ASCII;
+            gZIPOutputStream.write((width + " " + height + "\n").getBytes(charset));
+            gZIPOutputStream.write("255\n".getBytes(charset));
+            int rowBytes = bitmap.getRowBytes();
+            byte[] bArr = new byte[rowBytes * height];
+            bitmap.copyPixelsToBuffer(ByteBuffer.wrap(bArr));
+            int i = 0;
+            int i2 = 0;
+            while (i < height) {
+                gZIPOutputStream.write(bArr, i2, width);
+                i++;
+                i2 += rowBytes;
+            }
+            return;
+        }
+        qf6.j("Only Bitmap.Config.ALPHA_8 is supported");
     }
 }

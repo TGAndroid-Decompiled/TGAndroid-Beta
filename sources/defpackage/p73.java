@@ -1,128 +1,47 @@
 package defpackage;
-public final class p73 extends r73 {
-    public static final p73 c = new p73("", (byte) 0);
-    public static final p73 d = new p73("", (byte) 1);
-    public final byte b;
 
-    public p73(Comparable comparable, byte b) {
-        super(comparable);
-        this.b = b;
+import android.content.DialogInterface;
+import android.content.SharedPreferences;
+import org.telegram.ui.DataSettingsActivity;
+public final class p73 implements DialogInterface.OnClickListener {
+    public final DataSettingsActivity a;
+    public final SharedPreferences b;
+    public final int c;
+
+    public p73(DataSettingsActivity dataSettingsActivity, SharedPreferences sharedPreferences, int i) {
+        this.a = dataSettingsActivity;
+        this.b = sharedPreferences;
+        this.c = i;
     }
 
     @Override
-    public final int a(r73 r73Var) {
-        switch (this.b) {
-            case 0:
-                if (r73Var == this) {
-                    return 0;
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        int i2;
+        DataSettingsActivity dataSettingsActivity = this.a;
+        dataSettingsActivity.getClass();
+        if (i != 0) {
+            i2 = 3;
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        i2 = -1;
+                    } else {
+                        i2 = 2;
+                    }
+                } else {
+                    i2 = 1;
                 }
-                return 1;
-            case 1:
-                if (r73Var == this) {
-                    return 0;
-                }
-                return -1;
-            default:
-                return super.compareTo(r73Var);
+            }
+        } else {
+            i2 = 0;
         }
-    }
-
-    @Override
-    public final void b(StringBuilder sb) {
-        switch (this.b) {
-            case 0:
-                throw new AssertionError();
-            case 1:
-                sb.append("(-∞");
-                return;
-            default:
-                sb.append('[');
-                sb.append(this.a);
-                return;
+        if (i2 != -1) {
+            this.b.edit().putInt("VoipDataSaving", i2).commit();
+            dataSettingsActivity.Y = true;
         }
-    }
-
-    @Override
-    public final void c(StringBuilder sb) {
-        switch (this.b) {
-            case 0:
-                sb.append("+∞)");
-                return;
-            case 1:
-                throw new AssertionError();
-            default:
-                sb.append(this.a);
-                sb.append(')');
-                return;
-        }
-    }
-
-    @Override
-    public final int compareTo(Object obj) {
-        switch (this.b) {
-            case 0:
-                if (((r73) obj) == this) {
-                    return 0;
-                }
-                return 1;
-            case 1:
-                if (((r73) obj) == this) {
-                    return 0;
-                }
-                return -1;
-            default:
-                return super.compareTo(obj);
-        }
-    }
-
-    @Override
-    public final Comparable d() {
-        switch (this.b) {
-            case 0:
-                throw new IllegalStateException("range unbounded on this side");
-            case 1:
-                throw new IllegalStateException("range unbounded on this side");
-            default:
-                return super.d();
-        }
-    }
-
-    @Override
-    public final boolean e(Comparable comparable) {
-        switch (this.b) {
-            case 0:
-                return false;
-            case 1:
-                return true;
-            default:
-                int i = tc9.c;
-                if (this.a.compareTo(comparable) > 0) {
-                    return false;
-                }
-                return true;
-        }
-    }
-
-    @Override
-    public final int hashCode() {
-        switch (this.b) {
-            case 0:
-                return System.identityHashCode(this);
-            case 1:
-                return System.identityHashCode(this);
-            default:
-                return this.a.hashCode();
-        }
-    }
-
-    public final String toString() {
-        switch (this.b) {
-            case 0:
-                return "+∞";
-            case 1:
-                return "-∞";
-            default:
-                return "\\" + this.a + "/";
+        st stVar = dataSettingsActivity.a;
+        if (stVar != null) {
+            stVar.g(this.c);
         }
     }
 }

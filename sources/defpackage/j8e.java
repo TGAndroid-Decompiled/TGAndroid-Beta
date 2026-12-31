@@ -2,34 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class j8e extends TLMethod {
-    public int flags;
-    public int limit;
-    public int offset_date;
-    public String offset_link;
-    public g8c peer;
+    public int shortcut_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return nhd.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "payments.getConnectedStarRefBots";
+        return "messages.deleteQuickReplyShortcut";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1483318611);
-        outputSerializedData.writeInt32(this.flags);
-        this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeInt32(this.offset_date);
-            outputSerializedData.writeString(this.offset_link);
-        }
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(1019234112);
+        outputSerializedData.writeInt32(this.shortcut_id);
     }
 }

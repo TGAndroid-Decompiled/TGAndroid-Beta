@@ -3,32 +3,32 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class p5d extends n5d {
-    public String msg_hash;
-    public r3d wallet;
+public final class p5d extends a2d {
+    private int flags;
+    public bnc peer;
+    public int ttl_period;
 
     @Override
     public final String getName() {
-        return "widgetQueryTypeSentTransaction";
+        return "updatePeerHistoryTTL";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        TLObject tLObject;
-        int readInt32 = inputSerializedData.readInt32(z);
-        if (1162684215 != readInt32) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
+        this.flags = inputSerializedData.readInt32(z);
+        this.peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.ttl_period = inputSerializedData.readInt32(z);
         }
-        this.wallet = (r3d) TLObject.TLdeserialize("userWallet", tLObject, inputSerializedData, readInt32, z);
-        this.msg_hash = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-12897356);
-        this.wallet.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.msg_hash);
+        outputSerializedData.writeInt32(-1147422299);
+        outputSerializedData.writeInt32(this.flags);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.ttl_period);
+        }
     }
 }

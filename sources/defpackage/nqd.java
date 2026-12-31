@@ -2,36 +2,57 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class nqd extends TLMethod {
-    public o1c purpose;
-    public l1c verification;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -507835039) {
-            if (i != 731303195) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            tLObject = new TLObject();
-        }
-        return (a6d) TLObject.TLdeserialize("account.EmailVerified", tLObject, inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class nqd extends lqd {
+    private int flags;
 
     @Override
     public final String getName() {
-        return "account.verifyEmail";
+        return "payments.paymentReceiptStars";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.date = inputSerializedData.readInt32(z);
+        this.bot_id = inputSerializedData.readInt64(z);
+        this.title = inputSerializedData.readString(z);
+        this.description = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.photo = ocd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.invoice = p8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.currency = inputSerializedData.readString(z);
+        this.total_amount = inputSerializedData.readInt64(z);
+        this.transaction_id = inputSerializedData.readString(z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(53322959);
-        this.purpose.serializeToStream(outputSerializedData);
-        this.verification.serializeToStream(outputSerializedData);
+        boolean z;
+        outputSerializedData.writeInt32(-625215430);
+        int i = this.flags;
+        if (this.photo != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 4, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.date);
+        outputSerializedData.writeInt64(this.bot_id);
+        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeString(this.description);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.photo.serializeToStream(outputSerializedData);
+        }
+        this.invoice.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.currency);
+        outputSerializedData.writeInt64(this.total_amount);
+        outputSerializedData.writeString(this.transaction_id);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

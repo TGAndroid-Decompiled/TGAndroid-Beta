@@ -1,41 +1,27 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.AsyncTask;
-import java.net.HttpURLConnection;
-public final class mt5 extends AsyncTask {
-    public final nt5 a;
-    public boolean b = true;
-    public HttpURLConnection c;
-    public final boolean d;
-    public final zt5 e;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.inputmethod.InputConnection;
+import android.view.inputmethod.InputConnectionWrapper;
+import android.view.inputmethod.InputContentInfo;
+public final class mt5 extends InputConnectionWrapper {
+    public final ot5 a;
 
-    public mt5(zt5 zt5Var, nt5 nt5Var) {
-        this.e = zt5Var;
-        this.a = nt5Var;
-        this.d = Uri.parse(nt5Var.i.g).getQueryParameter("s") != null;
+    public mt5(InputConnection inputConnection, ot5 ot5Var) {
+        super(inputConnection, false);
+        this.a = ot5Var;
     }
 
     @Override
-    public final java.lang.Object doInBackground(java.lang.Object[] r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mt5.doInBackground(java.lang.Object[]):java.lang.Object");
-    }
-
-    @Override
-    public final void onCancelled() {
-        this.e.s.b(new lt5(this, (byte) 0));
-    }
-
-    @Override
-    public final void onPostExecute(Object obj) {
-        String str = (String) obj;
-        zt5 zt5Var = this.e;
-        js3 js3Var = zt5Var.s;
-        if (str != null) {
-            js3Var.b(new va5(this, str, (byte) 19));
-        } else if (this.b) {
-            js3Var.b(new et5(zt5Var, this.a.e, (byte) 1));
+    public final boolean commitContent(InputContentInfo inputContentInfo, int i, Bundle bundle) {
+        lh3 lh3Var = null;
+        if (inputContentInfo != null && Build.VERSION.SDK_INT >= 25) {
+            lh3Var = new lh3(new pt5(inputContentInfo), (byte) 13);
         }
-        js3Var.b(new lt5(this, (byte) 1));
+        if (this.a.b(lh3Var, i, bundle)) {
+            return true;
+        }
+        return super.commitContent(inputContentInfo, i, bundle);
     }
 }

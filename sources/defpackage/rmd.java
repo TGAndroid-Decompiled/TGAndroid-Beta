@@ -1,26 +1,24 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class rmd extends TLMethod {
-    public String code;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
-    }
-
-    @Override
-    public final String getName() {
-        return "account.confirmPasswordEmail";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1881204448);
-        outputSerializedData.writeString(this.code);
+public abstract class rmd extends TLObject {
+    public static rmd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != 410107472) {
+            if (i != 572915951) {
+                tLObject = null;
+            } else {
+                ?? tLObject2 = new TLObject();
+                tLObject2.users = new ArrayList<>();
+                tLObject = tLObject2;
+            }
+        } else {
+            ?? tLObject3 = new TLObject();
+            tLObject3.users = new ArrayList<>();
+            tLObject = tLObject3;
+        }
+        return (rmd) TLObject.TLdeserialize("messages.ExportedChatInvite", tLObject, inputSerializedData, i, z);
     }
 }

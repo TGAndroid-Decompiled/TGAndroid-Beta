@@ -1,23 +1,17 @@
 package defpackage;
+public final class fx2 implements cy2 {
+    public final ux2 a;
 
-import java.text.CollationKey;
-import java.text.Collator;
-public final class fx2 extends Collator {
-    @Override
-    public final int compare(String str, String str2) {
-        if (str != null && str2 != null) {
-            return str.compareTo(str2);
-        }
-        return 0;
+    public fx2(ux2 ux2Var) {
+        this.a = ux2Var;
     }
 
     @Override
-    public final CollationKey getCollationKey(String str) {
-        return null;
+    public final ux2 c() {
+        return this.a;
     }
 
-    @Override
-    public final int hashCode() {
-        return 0;
+    public final String toString() {
+        return "CoroutineScope(coroutineContext=" + this.a + ')';
     }
 }

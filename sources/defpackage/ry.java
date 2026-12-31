@@ -1,62 +1,12 @@
 package defpackage;
+public interface ry {
+    void a(b94 b94Var);
 
-import android.content.Context;
-import android.graphics.Matrix;
-import android.widget.FrameLayout;
-public class ry extends FrameLayout {
-    public final qy a;
-    public float b;
-    public int c;
-    public boolean d;
-    public int e;
-    public final Matrix f;
+    void c(int i);
 
-    public ry(Context context) {
-        super(context);
-        this.f = new Matrix();
-        this.c = 0;
-        this.a = new qy(this, (byte) 0);
-    }
+    sw9 d(qq4 qq4Var);
 
-    public final void a(float f, int i) {
-        if (this.b != f) {
-            this.b = f;
-            this.e = i;
-            requestLayout();
-        }
-    }
+    void f(long j);
 
-    public float getAspectRatio() {
-        return this.b;
-    }
-
-    public int getResizeMode() {
-        return this.c;
-    }
-
-    public int getVideoRotation() {
-        return this.e;
-    }
-
-    @Override
-    public void onMeasure(int r11, int r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ry.onMeasure(int, int):void");
-    }
-
-    public void setDrawingReady(boolean z) {
-        if (this.d == z) {
-            return;
-        }
-        this.d = z;
-    }
-
-    public void setResizeMode(int i) {
-        if (this.c != i) {
-            this.c = i;
-            requestLayout();
-        }
-    }
-
-    public void setAspectRatioListener(py pyVar) {
-    }
+    boolean g(int i, qq4 qq4Var);
 }

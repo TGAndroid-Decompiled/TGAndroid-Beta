@@ -1,21 +1,30 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
 public abstract class brh {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
-        }
-        return null;
-    }
+    public static lma a;
 
-    public static void b(Parcel parcel, Parcelable parcelable, int i) {
-        if (parcelable != null) {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, i);
-            return;
+    public static final void a() {
+        try {
+            lma lmaVar = a;
+            if (lmaVar == null) {
+                lmaVar = (lma) ((e63) ((rl4) rk4.c().b(rl4.class))).o.mo4get();
+                lmaVar.getClass();
+                a = lmaVar;
+            }
+            if (lmaVar != null) {
+                if (lmaVar.i) {
+                    if (lmaVar != null) {
+                        lmaVar.a();
+                        return;
+                    } else {
+                        lv5.f("sharedSessionRepository");
+                        throw null;
+                    }
+                }
+                return;
+            }
+            lv5.f("sharedSessionRepository");
+            throw null;
+        } catch (Exception unused) {
         }
-        parcel.writeInt(0);
     }
 }

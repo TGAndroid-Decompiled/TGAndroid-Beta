@@ -1,28 +1,20 @@
 package defpackage;
-public final class ep4 implements Runnable {
-    public final byte a;
-    public final jp4 b;
-    public final fq9 c;
+public final class ep4 extends ix2 {
+    public fp4 a;
+    public Object b;
+    public Object c;
+    public final fp4 d;
+    public int e;
 
-    public ep4(jp4 jp4Var, fq9 fq9Var, byte b) {
-        this.a = b;
-        this.b = jp4Var;
-        this.c = fq9Var;
+    public ep4(fp4 fp4Var, hx2 hx2Var) {
+        super(hx2Var);
+        this.d = fp4Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        fq9 fq9Var = this.c;
-        jp4 jp4Var = this.b;
-        jp4Var.getClass();
-        switch (b) {
-            case 0:
-                nm.i3(new ep4(jp4Var, fq9Var, (byte) 1), 320L);
-                return;
-            default:
-                fq9Var.a(new fn3(jp4Var, (byte) 9));
-                return;
-        }
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.c(null, this);
     }
 }

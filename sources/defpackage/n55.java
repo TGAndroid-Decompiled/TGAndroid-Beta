@@ -1,30 +1,22 @@
 package defpackage;
 
-import android.opengl.GLES20;
-public final class n55 {
-    public static final n55 e = new n55(-1, -1, -1, -1);
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
+import com.google.android.gms.maps.model.LatLng;
+import com.google.android.gms.maps.model.LatLngBounds;
+public final class n55 implements dn5 {
+    public LatLngBounds a;
 
-    public n55(int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-    }
-
-    public final void a() {
-        int i = this.a;
-        if (i != -1) {
-            GLES20.glDeleteTextures(1, new int[]{i}, 0);
-            agg.d();
+    public final jn5 a() {
+        LatLngBounds latLngBounds = this.a;
+        LatLng latLng = latLngBounds.a;
+        double d = latLng.a;
+        LatLng latLng2 = latLngBounds.b;
+        double d2 = (d + latLng2.a) / 2.0d;
+        double d3 = latLng2.b;
+        double d4 = latLng.b;
+        if (d4 > d3) {
+            d3 += 360.0d;
         }
-        int i2 = this.b;
-        if (i2 != -1) {
-            GLES20.glDeleteFramebuffers(1, new int[]{i2}, 0);
-            agg.d();
-        }
+        LatLng latLng3 = new LatLng(d2, (d3 + d4) / 2.0d);
+        return new jn5(latLng3.a, latLng3.b);
     }
 }

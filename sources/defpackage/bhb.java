@@ -1,171 +1,247 @@
 package defpackage;
 
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.HashMap;
-public final class bhb implements xp3 {
-    public final uhb a;
-    public final int b;
-    public final long[] c;
-    public final khb d;
-    public final long[] e;
-    public final long f;
-    public final long g;
-    public final int h;
+import org.json.JSONArray;
+import org.json.JSONObject;
+public abstract class bhb {
+    public static final HashMap a = new HashMap();
+    public static final HashMap b;
 
-    public bhb(uhb uhbVar, int i, long[] jArr, khb khbVar, long[] jArr2, long j, long j2, int i2) {
-        this.a = uhbVar;
-        this.b = i;
-        this.c = jArr;
-        this.d = khbVar;
-        this.e = jArr2;
-        this.f = j;
-        this.g = j2;
-        this.h = i2;
+    static {
+        String[] strArr = {"get", "has", "literal", "match", "case", "coalesce", "interpolate", "step", "zoom", "geometry-type", "in", "boolean", "number", "string", "to-string", "to-number", "to-boolean", "!", "==", "!=", "<", "<=", ">", ">=", "all", "any", "+", "-", "*", "/", "%", "min", "max", "upcase", "downcase", "concat", "to-color", "id"};
+        for (int i = 0; i < 38; i++) {
+            a.put(strArr[i], 0);
+        }
+        b = new HashMap();
     }
 
-    @Override
-    public final void a(String str, int[] iArr, boolean z) {
+    public static bhb a(Object obj) {
+        vgb d;
         int length;
-        String str2;
-        long j;
-        long j2;
-        int i;
-        String str3;
-        int i2;
-        int i3;
-        int[] iArr2 = iArr;
-        uhb uhbVar = this.a;
-        HashMap hashMap = uhbVar.u;
-        if (!uhbVar.i) {
-            if (this.b == uhbVar.h) {
-                uhbVar.B();
-                long j3 = this.c[0];
-                if (j3 != Long.MAX_VALUE) {
-                    uhbVar.v = Math.min(uhbVar.v, Math.max(j3, 1L));
-                }
-                khb khbVar = this.d;
-                if (str == null) {
-                    uhbVar.I = null;
-                    uhbVar.o = null;
-                    uhbVar.A = false;
-                    if (!uhbVar.B) {
-                        uhbVar.z = false;
-                        ohb ohbVar = uhbVar.E;
-                        if (ohbVar != null) {
-                            ohbVar.t();
-                            return;
+        double d2 = 1.0d;
+        int i = 0;
+        if (obj instanceof JSONArray) {
+            JSONArray jSONArray = (JSONArray) obj;
+            if (jSONArray.length() > 0 && (jSONArray.opt(0) instanceof String) && a.containsKey(jSONArray.optString(0))) {
+                String optString = jSONArray.optString(0);
+                optString.getClass();
+                char c = 65535;
+                switch (optString.hashCode()) {
+                    case -2010588927:
+                        if (optString.equals("interpolate")) {
+                            c = 0;
+                            break;
                         }
-                        return;
-                    }
-                    khbVar.c = true;
-                    uhbVar.q();
-                    return;
-                }
-                uhbVar.B = true;
-                long[] jArr = this.e;
-                long j4 = jArr[0];
-                if (j4 >= uhbVar.v) {
-                    j4 = Long.MAX_VALUE;
-                }
-                StringBuilder sb = new StringBuilder();
-                if (iArr2 == null) {
-                    length = 0;
-                } else {
-                    length = iArr2.length;
-                }
-                int[] iArr3 = new int[length];
-                int i4 = 0;
-                int i5 = 0;
-                int i6 = -1;
-                while (iArr2 != null) {
-                    if (i5 + 3 >= iArr2.length) {
                         break;
-                    }
-                    int i7 = i5 + 2;
-                    long j5 = this.f;
-                    long j6 = j5 + ((iArr2[i7] + iArr2[i]) / 2);
-                    if (j6 >= this.g && j6 < j4 && iArr[i5] >= 0) {
-                        int i8 = i5 + 1;
-                        if (iArr[i8] <= str.length() && iArr[i5] < iArr[i8]) {
-                            if (sb.length() > 0) {
-                                if (i6 == i5 - 4 && (i2 = iArr[i5 - 3]) <= (i3 = iArr[i5])) {
-                                    str3 = str.substring(i2, i3);
-                                } else {
-                                    str3 = " ";
+                    case 3540684:
+                        if (optString.equals("step")) {
+                            c = 1;
+                            break;
+                        }
+                        break;
+                    case 3744723:
+                        if (optString.equals("zoom")) {
+                            c = 2;
+                            break;
+                        }
+                        break;
+                    case 103668165:
+                        if (optString.equals("match")) {
+                            c = 3;
+                            break;
+                        }
+                        break;
+                    case 182460591:
+                        if (optString.equals("literal")) {
+                            c = 4;
+                            break;
+                        }
+                        break;
+                }
+                switch (c) {
+                    case 0:
+                        JSONArray optJSONArray = jSONArray.optJSONArray(1);
+                        if (optJSONArray != null && "exponential".equals(optJSONArray.optString(0))) {
+                            d2 = optJSONArray.optDouble(1, 1.0d);
+                        }
+                        double d3 = d2;
+                        bhb a2 = a(jSONArray.opt(2));
+                        int length2 = (jSONArray.length() - 3) / 2;
+                        double[] dArr = new double[length2];
+                        bhb[] bhbVarArr = new bhb[length2];
+                        while (i < length2) {
+                            int i2 = i << 1;
+                            dArr[i] = jSONArray.optDouble(i2 + 3);
+                            bhbVarArr[i] = a(jSONArray.opt(i2 + 4));
+                            i++;
+                        }
+                        return new wgb(a2, d3, dArr, bhbVarArr);
+                    case 1:
+                        bhb a3 = a(jSONArray.opt(1));
+                        bhb a4 = a(jSONArray.opt(2));
+                        int length3 = (jSONArray.length() - 3) / 2;
+                        double[] dArr2 = new double[length3];
+                        bhb[] bhbVarArr2 = new bhb[length3];
+                        while (i < length3) {
+                            int i3 = i << 1;
+                            dArr2[i] = jSONArray.optDouble(i3 + 3);
+                            bhbVarArr2[i] = a(jSONArray.opt(i3 + 4));
+                            i++;
+                        }
+                        return new zgb(a3, a4, dArr2, bhbVarArr2);
+                    case 2:
+                        return new Object();
+                    case 3:
+                        bhb a5 = a(jSONArray.opt(1));
+                        int length4 = (jSONArray.length() - 3) / 2;
+                        Object[][] objArr = new Object[length4];
+                        bhb[] bhbVarArr3 = new bhb[length4];
+                        for (int i4 = 0; i4 < length4; i4++) {
+                            int i5 = i4 << 1;
+                            Object opt = jSONArray.opt(i5 + 2);
+                            if (opt instanceof JSONArray) {
+                                JSONArray jSONArray2 = (JSONArray) opt;
+                                objArr[i4] = new Object[jSONArray2.length()];
+                                for (int i6 = 0; i6 < jSONArray2.length(); i6++) {
+                                    objArr[i4][i6] = e(jSONArray2.opt(i6));
                                 }
-                                sb.append(str3);
+                            } else {
+                                Object[] objArr2 = new Object[1];
+                                objArr2[0] = e(opt);
+                                objArr[i4] = objArr2;
                             }
-                            iArr3[i4] = sb.length();
-                            sb.append((CharSequence) str, iArr[i5], iArr[i8]);
-                            iArr3[i4 + 1] = sb.length();
-                            int i9 = i4 + 3;
-                            iArr3[i4 + 2] = (int) (j5 + iArr[i7]);
-                            i4 += 4;
-                            iArr3[i9] = (int) (j5 + iArr[i]);
-                            i6 = i5;
+                            bhbVarArr3[i4] = a(jSONArray.opt(i5 + 3));
                         }
-                    }
-                    i5 += 4;
-                    iArr2 = iArr;
-                }
-                khbVar.a = sb.toString();
-                khbVar.b = Arrays.copyOf(iArr3, i4);
-                int i10 = this.h;
-                if (z) {
-                    if (jArr[0] < uhbVar.v) {
-                        hashMap.put(Integer.valueOf(i10 + 1), Long.valueOf(jArr[0]));
-                    }
-                    khbVar.c = true;
-                    uhbVar.I = null;
-                    uhbVar.o = null;
-                    uhbVar.A = false;
-                    uhbVar.m = -1;
-                    if (uhbVar.q != null) {
-                        nhb nhbVar = new nhb();
-                        nhbVar.a = i10;
-                        nhbVar.b = uhbVar.p();
-                        Long l = (Long) hashMap.get(Integer.valueOf(i10));
-                        Long l2 = (Long) hashMap.get(Integer.valueOf(i10 + 1));
-                        long j7 = -1;
-                        if (l != null) {
-                            j = l.longValue();
-                        } else {
-                            j = -1;
+                        return new ygb(a5, objArr, bhbVarArr3, a(jSONArray.opt(jSONArray.length() - 1)));
+                    case 4:
+                        return new xgb(e(jSONArray.opt(1)));
+                    default:
+                        bhb[] bhbVarArr4 = new bhb[jSONArray.length() - 1];
+                        for (int i7 = 1; i7 < jSONArray.length(); i7++) {
+                            bhbVarArr4[i7 - 1] = a(jSONArray.opt(i7));
                         }
-                        nhbVar.c = j;
-                        if (l2 != null) {
-                            j2 = l2.longValue();
-                        } else {
-                            j2 = -1;
-                        }
-                        nhbVar.d = j2;
-                        long j8 = uhbVar.v;
-                        if (j8 != Long.MAX_VALUE) {
-                            j7 = j8;
-                        }
-                        nhbVar.e = j7;
-                        nhbVar.f = khbVar.a;
-                        nhbVar.g = khbVar.b;
-                        nhbVar.h = true;
-                        nhbVar.i = uhbVar.f.o();
-                        agf agfVar = uhbVar.q;
-                        cn7 cn7Var = agfVar.a;
-                        cn7Var.a.b(new de2(cn7Var, agfVar.b, agfVar.c, nhbVar, agfVar.d));
-                    }
-                }
-                if (z && (str2 = uhbVar.L) != null) {
-                    thb thbVar = (thb) uhbVar.D(str2).get(Integer.valueOf(i10));
-                    khb khbVar2 = (khb) uhbVar.t.get(Integer.valueOf(i10));
-                    if (thbVar != null && khbVar2 != null) {
-                        uhbVar.b(i10, khbVar2, thbVar);
-                    }
-                    uhbVar.r();
-                }
-                uhbVar.t();
-                if (z) {
-                    uhbVar.q();
+                        return new ugb(optString, bhbVarArr4);
                 }
             }
+            return new xgb(e(jSONArray));
         }
+        if (obj instanceof JSONObject) {
+            JSONObject jSONObject = (JSONObject) obj;
+            if (jSONObject.has("stops")) {
+                JSONArray optJSONArray2 = jSONObject.optJSONArray("stops");
+                if (optJSONArray2 == null) {
+                    length = 0;
+                } else {
+                    length = optJSONArray2.length();
+                }
+                double[] dArr3 = new double[length];
+                bhb[] bhbVarArr5 = new bhb[length];
+                for (int i8 = 0; i8 < length; i8++) {
+                    JSONArray optJSONArray3 = optJSONArray2.optJSONArray(i8);
+                    dArr3[i8] = optJSONArray3.optDouble(0);
+                    bhbVarArr5[i8] = a(optJSONArray3.opt(1));
+                }
+                return new wgb(new Object(), jSONObject.optDouble("base", 1.0d), dArr3, bhbVarArr5);
+            }
+        }
+        if (obj instanceof String) {
+            String str = (String) obj;
+            if (!str.startsWith("#") && !str.startsWith("rgb") && !str.startsWith("hsl")) {
+                d = null;
+            } else {
+                d = d(str);
+            }
+            if (d != null) {
+                obj = d;
+            }
+            return new xgb(obj);
+        }
+        return new xgb(e(obj));
+    }
+
+    public static boolean b(Object obj, Object obj2) {
+        if (obj != null && obj2 != null) {
+            if ((obj instanceof Double) && (obj2 instanceof Double)) {
+                if (((Double) obj).doubleValue() != ((Double) obj2).doubleValue()) {
+                    return false;
+                }
+                return true;
+            }
+            return obj.equals(obj2);
+        } else if (obj != obj2) {
+            return false;
+        } else {
+            return true;
+        }
+    }
+
+    public static defpackage.vgb d(java.lang.String r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bhb.d(java.lang.String):vgb");
+    }
+
+    public static Object e(Object obj) {
+        if (obj != null && obj != JSONObject.NULL) {
+            if (obj instanceof Number) {
+                return Double.valueOf(((Number) obj).doubleValue());
+            }
+            if (obj instanceof JSONArray) {
+                JSONArray jSONArray = (JSONArray) obj;
+                ArrayList arrayList = new ArrayList(jSONArray.length());
+                for (int i = 0; i < jSONArray.length(); i++) {
+                    arrayList.add(e(jSONArray.opt(i)));
+                }
+                return arrayList;
+            }
+            return obj;
+        }
+        return null;
+    }
+
+    public static float f(Object obj, float f) {
+        if (obj instanceof Double) {
+            return ((Double) obj).floatValue();
+        }
+        if (obj instanceof Boolean) {
+            if (((Boolean) obj).booleanValue()) {
+                return 1.0f;
+            }
+            return 0.0f;
+        }
+        return f;
+    }
+
+    public static String g(Object obj) {
+        if (obj instanceof Double) {
+            double doubleValue = ((Double) obj).doubleValue();
+            if (doubleValue == Math.rint(doubleValue) && Math.abs(doubleValue) < 1.0E15d) {
+                return Long.toString((long) doubleValue);
+            }
+            return Double.toString(doubleValue);
+        }
+        return String.valueOf(obj);
+    }
+
+    public static boolean h(Object obj) {
+        if (obj instanceof Boolean) {
+            return ((Boolean) obj).booleanValue();
+        }
+        if (obj instanceof Double) {
+            if (((Double) obj).doubleValue() == 0.0d) {
+                return false;
+            }
+            return true;
+        } else if (obj instanceof String) {
+            return !((String) obj).isEmpty();
+        } else {
+            if (obj == null) {
+                return false;
+            }
+            return true;
+        }
+    }
+
+    public Object c(wz4 wz4Var) {
+        return Double.valueOf(wz4Var.a);
     }
 }

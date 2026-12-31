@@ -1,46 +1,34 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLParseException;
-public final class j4d extends f4d {
-    public d4d shape;
+import org.telegram.tgnet.Vector;
+public final class j4d extends a2d {
+    public ArrayList<byte[]> blocks;
+    public c2c call;
+    public int next_offset;
+    public int sub_chain_id;
 
     @Override
     public final String getName() {
-        return "videoMessageTrackEventDataShape";
+        return "updateGroupCallChainBlocks";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        d4d d4dVar;
-        int readInt32 = inputSerializedData.readInt32(z);
-        switch (readInt32) {
-            case -613324265:
-                d4dVar = d4d.videoMessageShapeHeart;
-                break;
-            case -405400550:
-                d4dVar = d4d.videoMessageShapeSquircle;
-                break;
-            case -350921608:
-                d4dVar = d4d.videoMessageShapeCircle;
-                break;
-            case 1065266307:
-                d4dVar = d4d.videoMessageShapeHexagon;
-                break;
-            default:
-                d4dVar = null;
-                break;
-        }
-        if (d4dVar == null) {
-            TLParseException.doThrowOrLog(inputSerializedData, "VideoMessageShape", readInt32, z);
-        }
-        this.shape = d4dVar;
+        this.call = c2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.sub_chain_id = inputSerializedData.readInt32(z);
+        this.blocks = Vector.deserializeByteArray(inputSerializedData, z);
+        this.next_offset = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(395493234);
-        this.shape.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1535694705);
+        this.call.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.sub_chain_id);
+        Vector.serializeByteArray(outputSerializedData, this.blocks);
+        outputSerializedData.writeInt32(this.next_offset);
     }
 }

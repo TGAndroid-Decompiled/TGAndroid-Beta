@@ -1,49 +1,50 @@
 package defpackage;
+public final class t85 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
 
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.Signature;
-import android.util.Log;
-public final class t85 {
-    public static t85 b;
-    public final Context a;
-
-    public t85(Context context) {
-        this.a = context.getApplicationContext();
+    public t85(int i, int[] iArr, b36 b36Var) {
+        this.a = (byte) 5;
+        this.b = i;
+        this.c = iArr;
+        this.d = b36Var;
     }
 
-    public static t85 a(Context context) {
-        t85 t85Var;
-        ryh.h(context);
-        synchronized (t85.class) {
-            t85Var = b;
-            if (t85Var == null) {
-                bbi.a(context);
-                t85Var = new t85(context);
-                b = t85Var;
-            }
+    private final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t85.a():void");
+    }
+
+    private final void b() {
+        sn8 sn8Var = (sn8) this.c;
+        wu1 wu1Var = ((zl1) this.d).b;
+        int i = wu1.Yd;
+        int i2 = this.b;
+        wu1Var.eb(i2);
+        boolean z = true;
+        if (i2 != 1 && i2 != 13) {
+            z = false;
         }
-        return t85Var;
+        sn8Var.b(z);
     }
 
-    public static final boolean b(android.content.pm.PackageInfo r12, boolean r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t85.b(android.content.pm.PackageInfo, boolean):boolean");
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t85.run():void");
     }
 
-    public static rsh c(PackageInfo packageInfo, rsh... rshVarArr) {
-        Signature[] signatureArr = packageInfo.signatures;
-        if (signatureArr != null) {
-            if (signatureArr.length != 1) {
-                Log.w("GoogleSignatureVerifier", "Package has more than one signature.");
-                return null;
-            }
-            yxh yxhVar = new yxh(packageInfo.signatures[0].toByteArray());
-            for (int i = 0; i < rshVarArr.length; i++) {
-                if (rshVarArr[i].equals(yxhVar)) {
-                    return rshVarArr[i];
-                }
-            }
-        }
-        return null;
+    public t85(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
+    }
+
+    public t85(Object obj, Object obj2, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = i;
     }
 }

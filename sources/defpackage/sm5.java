@@ -1,16 +1,11 @@
 package defpackage;
+public final class sm5 {
+    public int a;
+    public int b;
+    public byte c;
+    public boolean d;
 
-import android.content.Context;
-public final class sm5 extends z9b {
-    public final ubf[] q0;
-
-    public sm5(Context context, y73 y73Var, ubf[] ubfVarArr) {
-        super(context, y73Var);
-        this.q0 = ubfVarArr;
-    }
-
-    @Override
-    public final void e(int i) {
-        this.q0[0].a(Integer.valueOf(i));
+    public final String toString() {
+        return String.format("%s[version=%s, totalTagSize=%d]", sm5.class.getSimpleName(), Integer.valueOf(this.a), Integer.valueOf(this.b));
     }
 }

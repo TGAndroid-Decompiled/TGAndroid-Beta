@@ -1,8 +1,24 @@
 package defpackage;
+public final class jf2 implements Runnable {
+    public final byte a;
+    public final ig2 b;
 
-import org.telegram.tgnet.TLRPC;
-public interface jf2 {
-    void a(k2d k2dVar);
+    public jf2(ig2 ig2Var, byte b) {
+        this.a = b;
+        this.b = ig2Var;
+    }
 
-    void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ig2 ig2Var = this.b;
+        switch (b) {
+            case 0:
+                ig2Var.B0();
+                return;
+            default:
+                ig2Var.getMessagesController().h3(0, ig2Var.Q, true);
+                return;
+        }
+    }
 }

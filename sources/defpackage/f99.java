@@ -1,96 +1,68 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class f99 extends gh9 {
-    public final z99 c;
+public final class f99 extends FrameLayout {
+    public final cn a;
+    public final g99 b;
 
-    public f99(z99 z99Var) {
-        this.c = z99Var;
+    public f99(g99 g99Var, Context context) {
+        super(context);
+        this.b = g99Var;
+        TextView k = dd8.k(context, 1, 16.0f);
+        bwe.X(k, ave.A6, g99Var.getResourceProvider());
+        k.setText(rf6.M0(2131751273, null));
+        addView(k, g2i.d(-1, -2.0f, 23, 20.0f, 0.0f, 48.0f, 0.0f));
+        this.a = new cn(pm.M(24.0f), this);
     }
 
-    @Override
-    public final int b() {
-        return this.c.s;
-    }
-
-    @Override
-    public final int d(int i) {
-        z99 z99Var = this.c;
-        j99 j99Var = (j99) z99Var.n.get(z99Var.f(i));
-        if (j99Var.b != null && i == j99Var.d) {
-            return 0;
-        }
-        return 1;
-    }
-
-    @Override
-    public final void t(ci9 ci9Var, int i) {
-        String str;
-        int i2;
-        z99 z99Var = this.c;
-        j99 j99Var = (j99) z99Var.n.get(z99Var.f(i));
-        int i3 = ci9Var.f;
-        View view = ci9Var.a;
-        int i4 = 1;
-        int i5 = 0;
-        if (i3 == 0) {
-            i99 i99Var = (i99) view;
-            String str2 = j99Var.b;
-            if (z99Var.x || j99Var.a != 2) {
-                i4 = 0;
-            }
-            TextView textView = i99Var.b;
-            TextView textView2 = i99Var.a;
-            if (str2 != null) {
-                str = str2.replace('\n', ' ');
-            } else {
-                str = null;
-            }
-            textView2.setText(str);
-            textView2.setTextColor(i99Var.c.y);
-            if (i4 != 0) {
-                i2 = 0;
-            } else {
-                i2 = 8;
-            }
-            textView.setVisibility(i2);
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView2.getLayoutParams();
-            int M = nm.M(15.0f);
-            if (i4 != 0) {
-                i5 = nm.M(6.0f) + nm.M(20.0f) + nm.M(12.0f) + ((int) Math.ceil(nu8.e(textView, textView.getPaint())));
-            }
-            int i6 = M + i5;
-            if (layoutParams.rightMargin != i6) {
-                layoutParams.rightMargin = i6;
-                textView2.setLayoutParams(layoutParams);
+    public final void a(boolean z) {
+        g99 g99Var = this.b;
+        String T = cw6.e0(g99.j0(g99Var)).T();
+        cn cnVar = this.a;
+        if (T != null && T.startsWith("animated_")) {
+            try {
+                cnVar.j(Long.parseLong(T.substring(9)), z);
                 return;
+            } catch (Exception unused) {
             }
-            return;
         }
-        ArrayList arrayList = j99Var.c;
-        int i7 = i - j99Var.d;
-        if (j99Var.b == null) {
-            i4 = 0;
+        blb blbVar = (blb) cw6.e0(g99.k0(g99Var)).r.get(T);
+        if (blbVar != null) {
+            cnVar.i(blbVar.static_icon, z);
         }
-        ((g99) view).set((TLRPC.Document) arrayList.get(i7 - i4));
+    }
+
+    public final void b() {
+        int width = getWidth();
+        cn cnVar = this.a;
+        cnVar.setBounds((width - cnVar.s) - pm.M(21.0f), (getHeight() - cnVar.s) / 2, getWidth() - pm.M(21.0f), (getHeight() + cnVar.s) / 2);
     }
 
     @Override
-    public final ci9 x(ViewGroup viewGroup, int i) {
-        View g99Var;
-        z99 z99Var = this.c;
-        if (i == 0) {
-            g99Var = new i99(z99Var, viewGroup.getContext());
-            g99Var.setLayoutParams(new oh9(-1, nm.M(44.0f)));
-        } else {
-            g99Var = new g99(viewGroup.getContext(), z99Var.a);
-            g99Var.setLayoutParams(new oh9(-1, -2));
-        }
-        return new ci9(g99Var);
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        b();
+        this.a.draw(canvas);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.a();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.b();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pm.M(50.0f), 1073741824));
     }
 }

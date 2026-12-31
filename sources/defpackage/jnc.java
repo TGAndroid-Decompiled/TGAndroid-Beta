@@ -1,25 +1,23 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class jnc extends cnc {
-    public ArrayList<Long> users = new ArrayList<>();
+public final class jnc extends hnc {
+    public int expires;
 
     @Override
     public final String getName() {
-        return "privacyValueAllowUsers";
+        return "peerSelfLocated";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.users = Vector.deserializeLong(inputSerializedData, z);
+        this.expires = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1198497870);
-        Vector.serializeLong(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(-118740917);
+        outputSerializedData.writeInt32(this.expires);
     }
 }

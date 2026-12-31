@@ -1,3 +1,6 @@
 package defpackage;
-public final class h89 extends Exception {
+
+import java.util.ArrayList;
+public interface h89 {
+    void d(ArrayList arrayList);
 }

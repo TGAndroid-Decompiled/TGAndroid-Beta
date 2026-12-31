@@ -1,25 +1,26 @@
 package defpackage;
-public final class kge {
-    public static final kge a;
-    public static final kge b;
-    public static final kge c;
-    public static final kge[] d;
 
-    static {
-        ?? r0 = new Enum("LEFT", 0);
-        a = r0;
-        ?? r1 = new Enum("CENTER", 1);
-        b = r1;
-        ?? r3 = new Enum("RIGHT", 2);
-        c = r3;
-        d = new kge[]{r0, r1, r3};
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class kge extends TLMethod {
+    public byte[] random_id;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
-    public static kge valueOf(String str) {
-        return (kge) Enum.valueOf(kge.class, str);
+    @Override
+    public final String getName() {
+        return "messages.viewSponsoredMessage";
     }
 
-    public static kge[] values() {
-        return (kge[]) d.clone();
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(647902787);
+        outputSerializedData.writeByteArray(this.random_id);
     }
 }

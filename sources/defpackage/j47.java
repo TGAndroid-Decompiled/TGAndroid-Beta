@@ -1,49 +1,44 @@
 package defpackage;
 
-import android.os.Bundle;
-import j$.util.Objects;
-public final class j47 {
-    public final e67 a;
-    public final int b;
-    public final int c;
-    public final boolean d;
-    public final i47 e;
-    public final Bundle f;
+import android.util.LongSparseArray;
+public final class j47 extends jh0 {
+    public static final j47[] b = new j47[4];
+    public final LongSparseArray a;
 
-    public j47(e67 e67Var, int i, int i2, boolean z, i47 i47Var, Bundle bundle) {
-        this.a = e67Var;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
-        this.e = i47Var;
-        this.f = bundle;
+    public j47(int i) {
+        super(i);
+        this.a = new LongSparseArray();
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof j47)) {
-            return false;
+    public static j47 a(int i) {
+        j47 j47Var;
+        j47[] j47VarArr = b;
+        j47 j47Var2 = j47VarArr[i];
+        if (j47Var2 == null) {
+            synchronized (j47.class) {
+                j47Var = j47VarArr[i];
+                if (j47Var == null) {
+                    j47Var = new j47(i);
+                    j47VarArr[i] = j47Var;
+                }
+            }
+            return j47Var;
         }
-        if (this == obj) {
-            return true;
-        }
-        j47 j47Var = (j47) obj;
-        i47 i47Var = j47Var.e;
-        i47 i47Var2 = this.e;
-        if (i47Var2 == null && i47Var == null) {
-            return this.a.equals(j47Var.a);
-        }
-        return Objects.equals(i47Var2, i47Var);
+        return j47Var2;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.e, this.a);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("ControllerInfo {pkg=");
-        e67 e67Var = this.a;
-        sb.append(e67Var.a.a);
-        sb.append(", uid=");
-        return mob.k(sb, e67Var.a.c, "}");
+    public final void b(t5d t5dVar) {
+        long j = -z77.G1(t5dVar.peer);
+        this.a.put(j, null);
+        lqb P0 = getMessagesController().P0(j);
+        if (P0 != null) {
+            P0.requests_pending = t5dVar.requests_pending;
+            P0.recent_requesters = t5dVar.recent_requesters;
+            P0.flags |= 131072;
+            getMessagesStorage().U1(P0, false);
+            ws7 notificationCenter = getNotificationCenter();
+            Boolean bool = Boolean.FALSE;
+            notificationCenter.k(ws7.V, P0, 0, bool, bool);
+        }
     }
 }

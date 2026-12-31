@@ -1,28 +1,41 @@
 package defpackage;
 
+import android.view.MotionEvent;
 import android.view.View;
-import java.io.Serializable;
-public final class ab9 implements sbf, tbf {
-    public final fb9 a;
+import android.view.ViewConfiguration;
+import android.view.ViewParent;
+public final class ab9 implements View.OnTouchListener {
+    public float a;
+    public float b;
+    public boolean c;
 
     @Override
-    public final Boolean f(v6f v6fVar, View view, Integer num, Float f, Float f2) {
-        boolean z = false;
-        if (v6fVar.a == 16) {
-            Object obj = v6fVar.H;
-            if (!(obj instanceof ib9) || !((ib9) obj).g) {
-                this.a.q0(v6fVar, view);
-                z = true;
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        ViewParent parent = view.getParent();
+        if (parent != null) {
+            if (motionEvent.getAction() == 0) {
+                this.a = motionEvent.getX();
+                this.b = motionEvent.getY();
+                this.c = true;
+                parent.requestDisallowInterceptTouchEvent(true);
+            }
+            if (motionEvent.getAction() == 2) {
+                float x = this.a - motionEvent.getX();
+                float y = this.b - motionEvent.getY();
+                float scaledTouchSlop = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
+                if (this.c) {
+                    if (Math.sqrt((y * y) + (x * x)) > scaledTouchSlop) {
+                        this.c = false;
+                        parent.requestDisallowInterceptTouchEvent(false);
+                        return false;
+                    }
+                }
+            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                this.c = false;
+                parent.requestDisallowInterceptTouchEvent(false);
+                return false;
             }
         }
-        return Boolean.valueOf(z);
-    }
-
-    @Override
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.o0((v6f) obj, (View) obj2);
+        return false;
     }
 }

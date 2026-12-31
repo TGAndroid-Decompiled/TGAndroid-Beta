@@ -1,10 +1,10 @@
 package defpackage;
-public final class y94 implements hx4 {
-    public final int a;
+public interface y94 {
+    public static final wii v = new wii((byte) 20);
 
-    @Override
-    public final Object apply(Object obj) {
-        Integer num = (Integer) obj;
-        return Integer.valueOf(this.a);
-    }
+    m8f D1(int i, int i2);
+
+    void O0();
+
+    void S1(a3a a3aVar);
 }

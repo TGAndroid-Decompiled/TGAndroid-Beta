@@ -1,4 +1,6 @@
 package defpackage;
-public final class bn4 {
-    public final en4 a;
+public abstract class bn4 {
+    public abstract float a(Object obj);
+
+    public abstract void b(Object obj, float f);
 }

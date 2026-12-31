@@ -1,17 +1,32 @@
 package defpackage;
-public final class j2h implements s08 {
-    public static final j2h a = new Object();
+public final class j2h implements b4h {
+    public b4h[] a;
 
-    static {
-        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
+    @Override
+    public final boolean zza(Class cls) {
+        for (b4h b4hVar : this.a) {
+            if (b4hVar.zza(cls)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
+    public final r7h zzb(Class cls) {
+        b4h[] b4hVarArr;
+        String str;
+        for (b4h b4hVar : this.a) {
+            if (b4hVar.zza(cls)) {
+                return b4hVar.zzb(cls);
+            }
         }
-        throw new ClassCastException();
+        String name = cls.getName();
+        if (name.length() != 0) {
+            str = "No factory is available for message type: ".concat(name);
+        } else {
+            str = new String("No factory is available for message type: ");
+        }
+        throw new UnsupportedOperationException(str);
     }
 }

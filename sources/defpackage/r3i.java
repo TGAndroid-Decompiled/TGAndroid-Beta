@@ -1,57 +1,52 @@
 package defpackage;
 public abstract class r3i {
-    public static String a(h71 h71Var) {
-        StringBuilder sb = new StringBuilder(h71Var.size());
-        for (int i = 0; i < h71Var.size(); i++) {
-            byte c = h71Var.c(i);
-            if (c != 34) {
-                if (c != 39) {
-                    if (c != 92) {
-                        switch (c) {
-                            case 7:
-                                sb.append("\\a");
-                                continue;
-                            case 8:
-                                sb.append("\\b");
-                                continue;
-                            case 9:
-                                sb.append("\\t");
-                                continue;
-                            case 10:
-                                sb.append("\\n");
-                                continue;
-                            case 11:
-                                sb.append("\\v");
-                                continue;
-                            case 12:
-                                sb.append("\\f");
-                                continue;
-                            case 13:
-                                sb.append("\\r");
-                                continue;
-                            default:
-                                if (c >= 32 && c <= 126) {
-                                    sb.append((char) c);
-                                    continue;
-                                } else {
-                                    sb.append('\\');
-                                    sb.append((char) (((c >>> 6) & 3) + 48));
-                                    sb.append((char) (((c >>> 3) & 7) + 48));
-                                    sb.append((char) ((c & 7) + 48));
-                                    break;
-                                }
-                                break;
-                        }
-                    } else {
-                        sb.append("\\\\");
+    public static Integer a(String str) {
+        if (str != null) {
+            switch (str.hashCode()) {
+                case -1118317585:
+                    if (str.equals("REPEAT_ALL_AND_SHUFFLE")) {
+                        return 3;
                     }
-                } else {
-                    sb.append("\\'");
-                }
-            } else {
-                sb.append("\\\"");
+                    return null;
+                case -962896020:
+                    if (str.equals("REPEAT_SINGLE")) {
+                        return 2;
+                    }
+                    return null;
+                case 1645938909:
+                    if (str.equals("REPEAT_ALL")) {
+                        return 1;
+                    }
+                    return null;
+                case 1645952171:
+                    if (str.equals("REPEAT_OFF")) {
+                        return 0;
+                    }
+                    return null;
+                default:
+                    return null;
             }
         }
-        return sb.toString();
+        return null;
+    }
+
+    public static String b(Integer num) {
+        if (num != null) {
+            int intValue = num.intValue();
+            if (intValue != 0) {
+                if (intValue != 1) {
+                    if (intValue != 2) {
+                        if (intValue != 3) {
+                            return null;
+                        }
+                        return "REPEAT_ALL_AND_SHUFFLE";
+                    }
+                    return "REPEAT_SINGLE";
+                }
+                return "REPEAT_ALL";
+            }
+            return "REPEAT_OFF";
+        }
+        return null;
     }
 }

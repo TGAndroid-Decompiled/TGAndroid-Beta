@@ -1,94 +1,137 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
 import android.graphics.Matrix;
-import android.os.SystemClock;
-import android.view.TextureView;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
 import android.view.View;
-import org.telegram.ui.Components.s;
-public final class sx5 extends TextureView {
-    public final byte a;
-    public final Object b;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.ui.ProfileActivity;
+public final class sx5 extends View {
+    private final Path H;
+    public final int[] I;
+    public final int[] J;
+    public Paint K;
+    public Paint L;
+    public LinearGradient M;
+    public final Matrix N;
+    public final wx5 O;
+    public boolean a;
+    public final Bitmap b;
+    public final Paint c;
+    public Bitmap d;
+    public final Paint e;
+    public final float f;
+    public final float h;
+    public final int n;
+    private final Path r;
+    public final RectF s;
+    public float w;
+    public float x;
+    public float y;
 
-    public sx5(byte b, Context context, Object obj) {
+    public sx5(wx5 wx5Var, Context context) {
         super(context);
-        this.a = b;
-        this.b = obj;
+        float f;
+        this.O = wx5Var;
+        this.r = new Path();
+        this.s = new RectF();
+        this.H = new Path();
+        this.I = new int[2];
+        this.J = new int[2];
+        this.N = new Matrix();
+        View view = wx5Var.f;
+        Rect rect = wx5Var.G;
+        if (view != null && (view.getParent() instanceof View)) {
+            this.f = view.getY() + ((View) view.getParent()).getY();
+            if (wx5Var.S) {
+                f = Math.min(pm.M(68.0f), Math.max(0.0f, view.getY() + ((View) view.getParent()).getY() + view.getHeight()));
+            } else {
+                f = 0.0f;
+            }
+            this.h = f;
+        } else {
+            this.f = 0.0f;
+            this.h = 0.0f;
+        }
+        this.n = en2.p(0, wx5Var.s);
+        if (wx5Var.t && (view instanceof whf) && (wx5Var.c instanceof ProfileActivity)) {
+            this.c = new Paint(3);
+            Bitmap createBitmap = Bitmap.createBitmap(rect.width() + view.getWidth(), rect.height() + view.getHeight(), Bitmap.Config.ARGB_8888);
+            this.b = createBitmap;
+            Canvas canvas = new Canvas(createBitmap);
+            canvas.translate(rect.left, rect.top);
+            view.draw(canvas);
+        } else {
+            this.c = null;
+            this.b = null;
+        }
+        if (!wx5Var.u && !wx5Var.v) {
+            return;
+        }
+        this.e = new Paint(3);
+        view.setAlpha(0.0f);
+        ViewGroup viewGroup = wx5Var.b;
+        tw4 tw4Var = new tw4(this, (byte) 13);
+        if (viewGroup == null) {
+            ny9.d(tw4Var);
+            return;
+        }
+        int i = ny9.S;
+        pm.n2(new li9(viewGroup, tw4Var, (byte) 5), 15.0f);
+    }
+
+    public final boolean a() {
+        int[] iArr;
+        int[] iArr2;
+        this.H.rewind();
+        getLocationInWindow(this.J);
+        ArrayList arrayList = this.O.Y;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            View view = (View) obj;
+            if (view.isShown() && view.getAlpha() > 0.0f) {
+                view.getLocationInWindow(this.I);
+                ((tx5) view).e(new rx5(this, iArr2[0] - iArr[0], iArr2[1] - iArr[1], (byte) 0));
+            }
+        }
+        return !this.H.isEmpty();
+    }
+
+    public final void b(float f, float f2, Path path) {
+        this.H.addPath(path, f, f2);
     }
 
     @Override
-    public final void invalidate() {
-        hz9 hz9Var;
-        switch (this.a) {
-            case 0:
-                s sVar = (s) this.b;
-                iff iffVar = sVar.U;
-                if (iffVar.u) {
-                    iffVar.invalidateSelf();
-                }
-                sVar.V();
-                sVar.D(false);
-                if (!sVar.N0 && (hz9Var = sVar.b0) != null && hz9Var.a == 3) {
-                    sVar.N0 = true;
-                    try {
-                        sVar.L0 = SystemClock.elapsedRealtimeNanos();
-                        sVar.d0();
-                    } finally {
-                        sVar.N0 = false;
-                    }
-                }
-                super.invalidate();
-                return;
-            default:
-                super.invalidate();
-                return;
-        }
+    public final void onDraw(android.graphics.Canvas r40) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sx5.onDraw(android.graphics.Canvas):void");
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                View.MeasureSpec.getSize(i);
-                super.onMeasure(i, i2);
-                return;
-            case 2:
-                jza jzaVar = (jza) this.b;
-                setMeasuredDimension(jzaVar.g, jzaVar.h);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        wx5 wx5Var = this.O;
+        pm0.d(wx5Var.n, this);
+        ViewGroup viewGroup = wx5Var.H;
+        if (viewGroup != null) {
+            viewGroup.invalidate();
         }
     }
 
-    @Override
-    public final void setTransform(Matrix matrix) {
-        switch (this.a) {
-            case 1:
-                super.setTransform(matrix);
-                mk4 mk4Var = ((cj8) this.b).p0;
-                if (mk4Var != null) {
-                    int width = getWidth();
-                    int height = getHeight();
-                    yn0 yn0Var = mk4Var.M;
-                    if (yn0Var != null) {
-                        Matrix matrix2 = yn0Var.v;
-                        matrix.invert(matrix2);
-                        float f = width;
-                        float f2 = height;
-                        matrix2.preScale(f, f2);
-                        matrix2.postScale(1.0f / f, 1.0f / f2);
-                        yn0Var.c(matrix2);
-                        mk4Var.b(false, false, false);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.setTransform(matrix);
-                return;
+    public void setProgress(float f) {
+        if (this.y == f) {
+            return;
         }
+        this.y = f;
+        invalidate();
     }
 }

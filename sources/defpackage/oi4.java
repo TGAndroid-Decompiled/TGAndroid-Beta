@@ -1,177 +1,190 @@
 package defpackage;
 
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.RectF;
-import android.view.MotionEvent;
+import android.text.StaticLayout;
 import android.view.View;
-import org.telegram.messenger.Utilities;
+import android.view.accessibility.AccessibilityNodeInfo;
 public final class oi4 extends View {
-    public final Paint a;
-    public final Paint b;
-    private final Path c;
+    public float H;
+    public float I;
+    public float J;
+    public boolean K;
+    public boolean L;
+    public int M;
+    public int N;
+    public StaticLayout O;
+    public StaticLayout P;
+    public StaticLayout Q;
+    public CharSequence R;
+    public ln S;
+    public StaticLayout T;
+    public ln U;
+    public StaticLayout V;
+    public ln W;
+    public ValueAnimator a;
+    public StaticLayout a0;
+    public mi4 b;
+    public boolean b0;
+    public int c;
+    public boolean c0;
     public int d;
+    public boolean d0;
     public int e;
-    public mie[] f;
-    public RectF[] h;
-    public float n;
-    public kd8 r;
-    public int s;
+    public float e0;
+    public final RectF f;
+    public int f0;
+    public int g0;
+    public CharSequence h;
+    public int h0;
+    public float i0;
+    public float j0;
+    public float k0;
+    public float l0;
+    public float m0;
+    public boolean n;
+    public float n0;
+    public float o0;
+    public boolean p0;
+    public final qi4 q0;
+    public ln r;
+    public StaticLayout s;
+    public int w;
+    public boolean x;
+    public float y;
 
-    public oi4(Context context) {
+    public oi4(qi4 qi4Var, Context context) {
         super(context);
-        this.a = new Paint(1);
-        this.b = new Paint(1);
-        this.c = new Path();
-        this.d = -1;
-        this.e = -1;
-        this.s = -1;
+        this.q0 = qi4Var;
+        this.f = new RectF();
+        this.M = -1;
     }
 
-    public final void a(float f, int i, int i2, Canvas canvas) {
-        mie[] mieVarArr = this.f;
-        int length = mieVarArr.length;
-        int i3 = 0;
-        float f2 = f;
-        while (i3 < length) {
-            mie mieVar = mieVarArr[i3];
-            int i4 = i2;
-            mieVar.c(f2, i / 2.0f, 1.0f, i4, canvas);
-            f2 += mieVar.j() + nm.M(24.0f);
-            i3++;
-            i2 = i4;
-        }
+    public final void a() {
+        this.x = false;
+        this.L = false;
+        this.b0 = false;
+        this.K = false;
+        this.d0 = false;
+        this.a = null;
+        invalidate();
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        if (this.f == null) {
+    public final void b(float f, int i) {
+        if (i == 6) {
+            this.H = 0.0f;
             return;
         }
-        int width = getWidth();
-        int height = getHeight();
-        float f2 = 4.0f;
-        int M = nm.M(4.0f) + y69.x(24.0f, this.f.length, nm.M(4.0f));
-        int i = 0;
-        while (true) {
-            mie[] mieVarArr = this.f;
-            if (i >= mieVarArr.length) {
-                break;
-            }
-            M = (int) (mieVarArr[i].j() + M);
-            i++;
-        }
-        float M2 = (height - nm.M(36.0f)) / 2.0f;
-        float M3 = (nm.M(36.0f) + height) / 2.0f;
-        float f3 = (width - M) / 2.0f;
-        float M4 = nm.M(16.0f) + f3;
-        RectF rectF = nm.P;
-        rectF.set(f3, M2, M + f3, M3);
-        canvas.drawRoundRect(rectF, nm.M(18.0f), nm.M(18.0f), this.a);
-        float M5 = f3 + nm.M(16.0f);
-        int i2 = 0;
-        while (i2 < this.f.length) {
-            this.h[i2].set(M5 - nm.M(16.0f), M2, this.f[i2].j() + M5 + nm.M(16.0f), M3);
-            M5 += this.f[i2].j() + nm.M(24.0f);
-            i2++;
-            f2 = f2;
-        }
-        nm.M(f2);
-        int j = Utilities.j((int) Math.floor(this.n), this.f.length - 1, 0);
-        int j2 = Utilities.j((int) Math.ceil(this.n), this.f.length - 1, 0);
-        float M6 = this.h[j].left + nm.M(f);
-        float M7 = this.h[j2].left + nm.M(f);
-        float f4 = this.n;
-        float V1 = nm.V1(M6, M7, (float) (f4 - Math.floor(f4)));
-        float M8 = this.h[j].right - nm.M(f);
-        float M9 = this.h[j2].right - nm.M(f);
-        float f5 = this.n;
-        float V12 = nm.V1(M8, M9, (float) (f5 - Math.floor(f5)));
-        RectF rectF2 = nm.P;
-        rectF2.set(V1, (height - nm.M(28.0f)) / 2.0f, V12, (nm.M(28.0f) + height) / 2.0f);
-        this.c.rewind();
-        this.c.addRoundRect(rectF2, nm.M(15.0f), nm.M(15.0f), Path.Direction.CW);
-        canvas.drawRoundRect(rectF2, nm.M(15.0f), nm.M(15.0f), this.b);
-        a(M4, height, this.d, canvas);
-        canvas.save();
-        canvas.clipPath(this.c);
-        a(M4, height, this.e, canvas);
-        canvas.restore();
+        AnimatorSet animatorSet = new AnimatorSet();
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, pm.M(f));
+        ofFloat.addUpdateListener(new hi4(this, (byte) 1));
+        animatorSet.playTogether(ofFloat);
+        animatorSet.setDuration(50L);
+        animatorSet.addListener(new ni4(this, i, f, (byte) 0));
+        animatorSet.start();
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        os1 os1Var;
-        int i = 0;
-        if (this.f == null || this.h == null) {
-            return false;
+    public int getId() {
+        return this.b.a;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        int i;
+        int i2;
+        int i3;
+        this.p0 = true;
+        super.onAttachedToWindow();
+        int i4 = 26;
+        if (this.b.g) {
+            i = 26;
+        } else {
+            i = 0;
         }
-        while (true) {
-            RectF[] rectFArr = this.h;
-            if (i < rectFArr.length) {
-                if (rectFArr[i].contains(motionEvent.getX(), motionEvent.getY())) {
-                    break;
-                }
-                i++;
+        this.r = pn.update(i, this, this.r, this.s);
+        if (this.b.g) {
+            i2 = 26;
+        } else {
+            i2 = 0;
+        }
+        this.S = pn.update(i2, this, this.S, this.T);
+        if (this.b.g) {
+            i3 = 26;
+        } else {
+            i3 = 0;
+        }
+        this.U = pn.update(i3, this, this.U, this.V);
+        if (!this.b.g) {
+            i4 = 0;
+        }
+        this.W = pn.update(i4, this, this.W, this.a0);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        this.p0 = false;
+        super.onDetachedFromWindow();
+        this.x = false;
+        this.L = false;
+        this.b0 = false;
+        this.K = false;
+        this.d0 = false;
+        ValueAnimator valueAnimator = this.a;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            this.a.removeAllUpdateListeners();
+            this.a.cancel();
+            this.a = null;
+        }
+        invalidate();
+        pn.release(this, this.r);
+        pn.release(this, this.S);
+        pn.release(this, this.U);
+        pn.release(this, this.W);
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r42) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oi4.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        boolean z;
+        int i;
+        int i2;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        mi4 mi4Var = this.b;
+        if (mi4Var != null && (i2 = this.q0.P) != -1 && mi4Var.a == i2) {
+            z = true;
+        } else {
+            z = false;
+        }
+        accessibilityNodeInfo.setSelected(z);
+        accessibilityNodeInfo.addAction(16);
+        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, rf6.M0(2131754811, null)));
+        if (this.b != null) {
+            StringBuilder sb = new StringBuilder();
+            sb.append(this.b.b);
+            mi4 mi4Var2 = this.b;
+            if (mi4Var2 != null) {
+                i = mi4Var2.d;
             } else {
-                i = -1;
-                break;
+                i = 0;
             }
-        }
-        if (i >= 0 && i != this.s) {
-            this.s = i;
-            kd8 kd8Var = this.r;
-            if (kd8Var != null && (os1Var = kd8Var.b.M) != null) {
-                os1Var.E(i);
+            if (i > 0) {
+                sb.append("\n");
+                sb.append(rf6.G(i, "AccDescrUnreadCount", new Object[0]));
             }
+            accessibilityNodeInfo.setContentDescription(sb);
         }
-        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            this.s = -1;
-        }
-        if (motionEvent.getAction() == 0 && i >= 0) {
-            return true;
-        }
-        return super.onTouchEvent(motionEvent);
     }
 
     @Override
-    public void setBackgroundColor(int i) {
-        this.a.setColor(i);
-        invalidate();
-    }
-
-    public void setSelected(float f) {
-        if (Math.abs(f - this.n) > 0.001f) {
-            invalidate();
-        }
-        this.n = f;
-    }
-
-    public void setSelectedColor(int i) {
-        this.b.setColor(i);
-        invalidate();
-    }
-
-    public void setSelectedTextColor(int i) {
-        this.e = i;
-        invalidate();
-    }
-
-    public void setTabs(CharSequence... charSequenceArr) {
-        this.f = new mie[charSequenceArr.length];
-        this.h = new RectF[charSequenceArr.length];
-        for (int i = 0; i < charSequenceArr.length; i++) {
-            this.f[i] = new mie(charSequenceArr[i], 14.0f, nm.o());
-            this.h[i] = new RectF();
-        }
-        invalidate();
-    }
-
-    public void setTextColor(int i) {
-        this.d = i;
-        invalidate();
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(pm.M(24.0f) + this.b.a(false) + this.q0.R, View.MeasureSpec.getSize(i2));
     }
 }

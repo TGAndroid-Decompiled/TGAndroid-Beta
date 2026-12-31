@@ -1,58 +1,46 @@
 package defpackage;
 
-import android.content.Intent;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class iq9 implements s42 {
-    public final w22 a;
-    public final qq9 b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class iq9 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final jq9 b;
 
-    public iq9(qq9 qq9Var, w22 w22Var) {
-        this.b = qq9Var;
-        this.a = w22Var;
+    public iq9(jq9 jq9Var, byte b) {
+        this.a = b;
+        this.b = jq9Var;
     }
 
     @Override
-    public final void E() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.setType("*/*");
-            this.b.startActivityForResult(intent, 21);
-        } catch (Exception e) {
-            ug4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void m(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        String str2;
-        boolean isEmpty = arrayList.isEmpty();
-        qq9 qq9Var = this.b;
-        if (!isEmpty) {
-            qq9Var.T.g2((String) arrayList.get(0));
-        } else if (!arrayList3.isEmpty()) {
-            fs9 fs9Var = qq9Var.T;
-            dc7 dc7Var = (dc7) arrayList3.get(0);
-            fs9Var.getClass();
-            if (dc7Var != null && dc7Var.I0() != null) {
-                TLRPC.Document I0 = dc7Var.I0();
-                TLRPC.Message message = dc7Var.k;
-                if (message != null) {
-                    str2 = message.attachPath;
-                } else {
-                    str2 = null;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        jq9 jq9Var = this.b;
+        switch (b) {
+            case 0:
+                if (jq9Var.h != null) {
+                    jq9Var.h = null;
+                    jq9Var.e = 0.0f;
+                    jq9Var.g();
+                    jq9Var.n.e();
+                    lk3 lk3Var = jq9Var.a;
+                    if (lk3Var != null) {
+                        lk3Var.onPause();
+                        jq9Var.a.onFragmentDestroy();
+                        jq9Var.removeAllViews();
+                        jq9Var.a = null;
+                        ws7.e().k(278, new Object[0]);
+                    }
+                    jq9Var.d(false);
+                    return;
                 }
-                fs9Var.h2(I0, str2);
-            }
+                return;
+            default:
+                if (jq9Var.h != null) {
+                    jq9Var.h = null;
+                    jq9Var.d(true);
+                    return;
+                }
+                return;
         }
-        this.a.W(true);
-    }
-
-    @Override
-    public final void a0() {
-    }
-
-    @Override
-    public final void o(ArrayList arrayList, boolean z, int i, long j) {
     }
 }

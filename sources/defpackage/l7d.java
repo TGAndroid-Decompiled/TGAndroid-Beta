@@ -1,28 +1,23 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class l7d extends k7d {
-    public long hash;
-    public ArrayList<m4d> wallpapers;
+public final class l7d extends a2d {
+    public b0d stealth_mode;
 
     @Override
     public final String getName() {
-        return "account.wallPapers";
+        return "updateStoriesStealthMode";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.hash = inputSerializedData.readInt64(z);
-        this.wallpapers = Vector.deserialize(inputSerializedData, new wxc((byte) 17), z);
+        this.stealth_mode = b0d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-842824308);
-        outputSerializedData.writeInt64(this.hash);
-        Vector.serialize(outputSerializedData, this.wallpapers);
+        outputSerializedData.writeInt32(738741697);
+        this.stealth_mode.serializeToStream(outputSerializedData);
     }
 }

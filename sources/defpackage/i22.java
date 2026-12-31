@@ -1,55 +1,53 @@
 package defpackage;
-public final class i22 extends c6 {
+public final class i22 implements pu3 {
     public final byte a;
-    public final w22 b;
+    public final float b;
+    public final Object c;
 
-    public i22(w22 w22Var, byte b) {
+    public i22(Object obj, float f, byte b) {
         this.a = b;
-        this.b = w22Var;
+        this.c = obj;
+        this.b = f;
     }
 
     @Override
-    public final void b(int i) {
-        k22 k22Var;
+    public final void a(ata ataVar, boolean z, float f, float f2) {
         byte b = this.a;
-        w22 w22Var = this.b;
+        float f3 = this.b;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                k22 k22Var2 = w22Var.K1;
-                if (i == -1) {
-                    if (!k22Var2.s()) {
-                        w22Var.dismiss();
+                l22 l22Var = (l22) obj;
+                l22Var.w = null;
+                if (!z) {
+                    l22Var.f = f3;
+                    l22Var.c();
+                    return;
+                }
+                l22Var.h = f3;
+                return;
+            case 1:
+                dv9 dv9Var = (dv9) obj;
+                ev9 ev9Var = dv9Var.S;
+                if (ev9Var.o0 == ataVar) {
+                    ev9Var.o0 = null;
+                    if (!z) {
+                        dv9Var.k(f3);
                         return;
                     }
                     return;
                 }
-                k22Var2.J(i);
                 return;
             default:
-                gva gvaVar = w22Var.k2;
-                if (i == -100) {
-                    gvaVar.U(w22Var.o2, w22Var.t2);
-                    return;
-                } else if (i == -101) {
-                    w22Var.v2.callOnClick();
-                    return;
-                } else if (i == -102) {
-                    r7 r7Var = w22Var.x2;
-                    if (r7Var != null) {
-                        r7Var.callOnClick();
-                        return;
-                    }
-                    return;
-                } else if (i == -103) {
-                    gvaVar.U(w22Var.r2, w22Var.z2);
-                    return;
-                } else if (i != -1 && (k22Var = w22Var.m4) != null) {
-                    k22Var.J(i);
-                    return;
-                } else {
-                    w22Var.j2.getActionBarMenuOnItemClick().b(i);
+                neb nebVar = (neb) obj;
+                if (!z) {
+                    nebVar.Q0.setTranslationY(f3);
+                    nebVar.Q0.O = false;
+                    nebVar.s2 = null;
+                    nebVar.t2 = null;
                     return;
                 }
+                return;
         }
     }
 }

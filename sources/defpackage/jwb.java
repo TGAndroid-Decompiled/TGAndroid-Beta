@@ -2,22 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class jwb extends mub {
-    public boolean new_value;
-
+public final class jwb extends gwb {
     @Override
     public final String getName() {
-        return "channelAdminLogEventActionToggleNoForwards";
+        return "emojiGroupPremium";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.new_value = inputSerializedData.readBool(z);
+        this.title = inputSerializedData.readString(z);
+        this.icon_emoji_id = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-886388890);
-        outputSerializedData.writeBool(this.new_value);
+        outputSerializedData.writeInt32(154914612);
+        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeInt64(this.icon_emoji_id);
     }
 }

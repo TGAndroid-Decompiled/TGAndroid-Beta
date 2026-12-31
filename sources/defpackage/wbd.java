@@ -3,59 +3,51 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class wbd extends TLObject {
-    public static final int a = 0;
-    public int channel_min_level;
-    public int color_id;
-    public xbd colors;
-    public xbd dark_colors;
-    public int flags;
-    public int group_min_level;
-    public boolean hidden;
+public final class wbd extends pbd {
+    public String counterparty_address;
+    private int flags;
+    public String offer_address;
+    public long price;
+    public long refund_amount;
 
     @Override
     public final String getName() {
-        return "help.peerColorOption";
+        return "walletOnchainGiftActionOfferDecline";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.hidden = TLObject.hasFlag(readInt32, 1);
-        this.color_id = inputSerializedData.readInt32(z);
+        this.flags = inputSerializedData.readInt32(z);
+        this.offer_address = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.counterparty_address = inputSerializedData.readString(z);
+        }
         if (TLObject.hasFlag(this.flags, 2)) {
-            this.colors = xbd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.price = inputSerializedData.readInt64(z);
         }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.dark_colors = xbd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.channel_min_level = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.group_min_level = inputSerializedData.readInt32(z);
-        }
+        this.refund_amount = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1377014082);
-        int flag = TLObject.setFlag(this.flags, 1, this.hidden);
+        boolean z;
+        outputSerializedData.writeInt32(-978823956);
+        int i = this.flags;
+        if (this.counterparty_address != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt32(this.color_id);
+        outputSerializedData.writeString(this.offer_address);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.counterparty_address);
+        }
         if (TLObject.hasFlag(this.flags, 2)) {
-            this.colors.serializeToStream(outputSerializedData);
+            outputSerializedData.writeInt64(this.price);
         }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.dark_colors.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeInt32(this.channel_min_level);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            outputSerializedData.writeInt32(this.group_min_level);
-        }
+        outputSerializedData.writeInt64(this.refund_amount);
     }
 }

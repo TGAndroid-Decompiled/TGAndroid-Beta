@@ -1,50 +1,29 @@
 package defpackage;
 
-import android.view.View;
-public final class ug9 implements Runnable {
-    public final View a;
-    public final int b;
-    public final float c;
-    public final float d;
-    public final vg9 e;
+import android.os.Bundle;
+public final class ug9 extends wu1 {
+    public boolean je;
+    public final nxc ke;
+    public final long le;
 
-    public ug9(vg9 vg9Var, View view, int i, float f, float f2) {
-        this.e = vg9Var;
-        this.a = view;
-        this.b = i;
-        this.c = f;
-        this.d = f2;
+    public ug9(Bundle bundle, nxc nxcVar, long j) {
+        super(bundle);
+        this.ke = nxcVar;
+        this.le = j;
+        this.je = false;
     }
 
     @Override
-    public final void run() {
-        i16 i16Var = this.e.b;
-        ch9 ch9Var = (ch9) i16Var.b;
-        if (this == ch9Var.U1) {
-            ch9Var.U1 = null;
-        }
-        View view = this.a;
-        if (view != null) {
-            ch9Var.s1(view, 0.0f, 0.0f, false);
-            if (!((ch9) i16Var.b).T1) {
-                try {
-                    view.playSoundEffect(0);
-                } catch (Exception unused) {
-                }
-                view.sendAccessibilityEvent(1);
-                int i = this.b;
-                if (i != -1) {
-                    ch9 ch9Var2 = (ch9) i16Var.b;
-                    qg9 qg9Var = ch9Var2.X0;
-                    if (qg9Var != null) {
-                        qg9Var.f(i, view);
-                        return;
-                    }
-                    rg9 rg9Var = ch9Var2.Y0;
-                    if (rg9Var != null) {
-                        rg9Var.e(this.c - view.getX(), this.d - view.getY(), i, view);
-                    }
-                }
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (!this.je) {
+            this.je = true;
+            c41 O = j41.b0(this).O(roe.b(this.ke), rf6.M0(2131752828, null), rf6.a0(null, null, 2131752829, nth.r(this.currentAccount, this.le)));
+            O.s = false;
+            O.j();
+            zl4 zl4Var = this.S9;
+            if (zl4Var != null) {
+                zl4Var.c(true);
             }
         }
     }

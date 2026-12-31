@@ -1,34 +1,22 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class k8b extends ClickableSpan {
-    public final dz0[] a;
-    public final Context b;
-    public final boolean c;
+import java.util.List;
+public final class k8b implements zjf {
+    public final l8b a;
+    public final boolean b;
+    public final int c;
+    public final List d;
 
-    public k8b(dz0[] dz0VarArr, Context context, boolean z) {
-        this.a = dz0VarArr;
-        this.b = context;
-        this.c = z;
+    public k8b(l8b l8bVar, boolean z, int i, List list) {
+        this.a = l8bVar;
+        this.b = z;
+        this.c = i;
+        this.d = list;
     }
 
     @Override
-    public final void onClick(View view) {
-        int i;
-        this.a[0].dismiss();
-        if (this.c) {
-            i = 2131744347;
-        } else {
-            i = 2131744344;
-        }
-        f21.u(this.b, fj6.M0(i, null));
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
+    public final Object a(Object obj) {
+        Integer num = (Integer) obj;
+        return Boolean.valueOf(this.a.q(this.c, this.d, this.b));
     }
 }

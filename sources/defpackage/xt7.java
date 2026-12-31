@@ -1,15 +1,51 @@
 package defpackage;
-public final class xt7 implements Runnable {
-    public final byte a;
-    public final xu7 b;
 
-    public xt7(xu7 xu7Var, byte b) {
-        this.a = b;
-        this.b = xu7Var;
+import android.app.Notification;
+import android.os.Parcel;
+public final class xt7 {
+    public final String a;
+    public final int b;
+    public final String c;
+    public final Notification d;
+
+    public xt7(String str, int i, String str2, Notification notification) {
+        this.a = str;
+        this.b = i;
+        this.c = str2;
+        this.d = notification;
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xt7.run():void");
+    public final void a(io5 io5Var) {
+        String str = this.a;
+        int i = this.b;
+        String str2 = this.c;
+        go5 go5Var = (go5) io5Var;
+        go5Var.getClass();
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken(io5.g);
+            obtain.writeString(str);
+            obtain.writeInt(i);
+            obtain.writeString(str2);
+            Notification notification = this.d;
+            if (notification != null) {
+                obtain.writeInt(1);
+                notification.writeToParcel(obtain, 0);
+            } else {
+                obtain.writeInt(0);
+            }
+            go5Var.a.transact(1, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("NotifyTask[packageName:");
+        sb.append(this.a);
+        sb.append(", id:");
+        sb.append(this.b);
+        sb.append(", tag:");
+        return c50.k(sb, this.c, "]");
     }
 }

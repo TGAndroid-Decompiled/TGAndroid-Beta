@@ -1,10 +1,33 @@
 package defpackage;
-public final class qs4 {
-    public final c14 a;
-    public boolean b = false;
-    public final vd3 c = new vd3();
 
-    public qs4(c14 c14Var) {
-        this.a = c14Var;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class qs4 implements Parcelable {
+    public static final Parcelable.Creator<qs4> CREATOR = new m41((byte) 19);
+    public ArrayList a;
+    public ArrayList b;
+    public ef0[] c;
+    public int d;
+    public String e;
+    public ArrayList f;
+    public ArrayList h;
+    public ArrayList n;
+
+    @Override
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeStringList(this.a);
+        parcel.writeStringList(this.b);
+        parcel.writeTypedArray(this.c, i);
+        parcel.writeInt(this.d);
+        parcel.writeString(this.e);
+        parcel.writeStringList(this.f);
+        parcel.writeTypedList(this.h);
+        parcel.writeTypedList(this.n);
     }
 }

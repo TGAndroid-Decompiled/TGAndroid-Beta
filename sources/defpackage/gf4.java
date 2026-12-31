@@ -1,13 +1,32 @@
 package defpackage;
-public final class gf4 extends im0 {
-    public char g;
-    public int h;
-    public int i;
-    public String j;
-    public String k;
+
+import java.util.ArrayList;
+public final class gf4 implements Runnable {
+    public final byte a;
+    public final nf4 b;
+    public final y5e c;
+    public final Object[] d;
+
+    public gf4(nf4 nf4Var, y5e y5eVar, Object[] objArr, byte b) {
+        this.a = b;
+        this.b = nf4Var;
+        this.c = y5eVar;
+        this.d = objArr;
+    }
 
     @Override
-    public final void a(xrg xrgVar) {
-        xrgVar.f(this);
+    public final void run() {
+        byte b = this.a;
+        Object[] objArr = this.d;
+        nf4 nf4Var = this.b;
+        switch (b) {
+            case 0:
+                boolean booleanValue = ((Boolean) objArr[5]).booleanValue();
+                nf4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (waa) objArr[4], booleanValue);
+                return;
+            default:
+                nf4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (waa) objArr[4], ((Boolean) objArr[5]).booleanValue());
+                return;
+        }
     }
 }

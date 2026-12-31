@@ -1,58 +1,224 @@
 package defpackage;
-public final class r57 implements c67 {
-    public final byte a;
-    public final d67 b;
-    public final int c;
 
-    public r57(d67 d67Var, int i, byte b) {
-        this.a = b;
-        this.b = d67Var;
-        this.c = i;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.view.animation.DecelerateInterpolator;
+public class r57 extends Drawable {
+    public final Paint a;
+    public final Paint b;
+    public boolean c;
+    public long d;
+    public float e;
+    public float f;
+    public int g;
+    public boolean h;
+    public final DecelerateInterpolator i;
+    public int j;
+    public int k;
+    public boolean l;
+    public float m;
+    public boolean n;
+    public int o;
+
+    public r57() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        this.h = true;
+        this.i = new DecelerateInterpolator();
+        this.o = 255;
+        paint.setStrokeWidth(pm.M(2.0f));
+        paint2.setStrokeWidth(pm.p * 1.66f);
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+        paint2.setStyle(Paint.Style.STROKE);
+        this.m = 1.0f;
+    }
+
+    public final void a(boolean z, float f) {
+        this.d = 0L;
+        float f2 = this.f;
+        if (f2 == 1.0f) {
+            this.c = true;
+        } else if (f2 == 0.0f) {
+            this.c = false;
+        }
+        this.d = 0L;
+        if (z) {
+            if (f2 < f) {
+                this.g = (int) (f2 * 200.0f);
+            } else {
+                this.g = (int) ((1.0f - f2) * 200.0f);
+            }
+            this.d = SystemClock.elapsedRealtime();
+            this.e = f;
+        } else {
+            this.f = f;
+            this.e = f;
+        }
+        invalidateSelf();
     }
 
     @Override
-    public final void a(j47 j47Var) {
-        byte b = this.a;
-        int i = 0;
-        r0 = false;
-        boolean z = false;
-        i = 0;
-        i = 0;
-        int i2 = this.c;
-        d67 d67Var = this.b;
-        switch (b) {
-            case 0:
-                l57 l57Var = d67Var.j;
-                l57Var.t();
-                sq8 sq8Var = l57Var.t;
-                int i3 = m96.a;
-                if (i2 != -1 && i2 != 0) {
-                    if (i2 != 1) {
-                        if (i2 != 2 && i2 != 3) {
-                            tgg.g("LegacyConversions", "Unrecognized PlaybackStateCompat.RepeatMode: " + i2 + " was converted to `Player.REPEAT_MODE_OFF`");
-                        } else {
-                            i = 2;
-                        }
+    public final void draw(Canvas canvas) {
+        int i;
+        float abs;
+        float M;
+        float abs2;
+        float abs3;
+        int i2;
+        float f;
+        float f2;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = this.d;
+        long j2 = elapsedRealtime - j;
+        float f3 = this.f;
+        float f4 = this.e;
+        if (f3 != f4) {
+            if (j != 0) {
+                int i3 = (int) (this.g + j2);
+                this.g = i3;
+                if (i3 >= 200) {
+                    this.f = f4;
+                } else {
+                    int i4 = (f3 > f4 ? 1 : (f3 == f4 ? 0 : -1));
+                    DecelerateInterpolator decelerateInterpolator = this.i;
+                    float f5 = i3 / 200.0f;
+                    if (i4 < 0) {
+                        this.f = decelerateInterpolator.getInterpolation(f5) * this.e;
                     } else {
-                        i = 1;
+                        this.f = 1.0f - decelerateInterpolator.getInterpolation(f5);
                     }
                 }
-                sq8Var.n0(i);
-                return;
-            default:
-                l57 l57Var2 = d67Var.j;
-                l57Var2.t();
-                sq8 sq8Var2 = l57Var2.t;
-                int i4 = m96.a;
-                if (i2 != -1 && i2 != 0) {
-                    if (i2 != 1 && i2 != 2) {
-                        ej6.j(mob.j(i2, "Unrecognized ShuffleMode: "));
-                        return;
-                    }
-                    z = true;
-                }
-                sq8Var2.v(z);
-                return;
+            }
+            invalidateSelf();
         }
+        float f6 = this.m;
+        if (f6 < 1.0f) {
+            float f7 = (((float) j2) / 200.0f) + f6;
+            this.m = f7;
+            if (f7 > 1.0f) {
+                this.m = 1.0f;
+            }
+            invalidateSelf();
+        }
+        this.d = elapsedRealtime;
+        canvas.save();
+        canvas.translate(((pm.M(24.0f) / 2) - pm.M(9.0f)) - (pm.M(1.0f) * this.f), pm.M(24.0f) / 2);
+        int i5 = this.j;
+        if (i5 == 0) {
+            i5 = ave.v0(null, ave.p8, false);
+        }
+        int i6 = this.k;
+        if (i6 == 0) {
+            i6 = ave.v0(null, ave.m8, false);
+        }
+        boolean z = this.h;
+        float f8 = this.f;
+        boolean z2 = this.c;
+        Paint paint = this.a;
+        if (z) {
+            if (z2) {
+                i2 = -180;
+            } else {
+                i2 = 180;
+            }
+            canvas.rotate(f8 * i2, pm.M(9.0f), 0.0f);
+            paint.setColor(i5);
+            paint.setAlpha(this.o);
+            if (this.l) {
+                f = of4.A(1.0f, this.f, paint.getStrokeWidth() / 2.0f, pm.M(0.5f) * this.f);
+            } else {
+                f = 0.0f;
+            }
+            float M2 = (pm.M(18.0f) - (pm.M(3.0f) * this.f)) - 0.0f;
+            if (this.l) {
+                f2 = (1.0f - this.f) * (paint.getStrokeWidth() / 2.0f);
+            } else {
+                f2 = 0.0f;
+            }
+            canvas.drawLine(f, 0.0f, M2 - f2, 0.0f, paint);
+            abs = ((1.0f - Math.abs(this.f)) * pm.M(5.0f)) - (Math.abs(this.f) * pm.M(0.5f));
+            M = pm.M(18.0f) - (Math.abs(this.f) * pm.M(2.5f));
+            abs2 = (Math.abs(this.f) * pm.M(2.0f)) + pm.M(5.0f);
+            abs3 = Math.abs(this.f) * pm.M(7.5f);
+            if (this.l) {
+                abs3 = of4.A(1.0f, this.f, paint.getStrokeWidth() / 2.0f, abs3);
+                float M3 = (pm.M(0.5f) * this.f) + abs;
+                M -= ((1.0f - this.f) * (paint.getStrokeWidth() / 2.0f)) + (pm.M(0.5f) * this.f);
+                abs2 -= pm.M(0.25f) * this.f;
+                abs = (pm.M(0.25f) * this.f) + M3;
+            }
+        } else {
+            if (z2) {
+                i = -225;
+            } else {
+                i = 135;
+            }
+            canvas.rotate(f8 * i, pm.M(9.0f), 0.0f);
+            if (this.n) {
+                paint.setColor(i5);
+                paint.setAlpha(this.o);
+                canvas.drawLine((pm.M(1.0f) * this.f) + ((1.0f - Math.abs(this.f)) * pm.O(2.0f)), 0.0f, ((pm.M(17.0f) * this.f) + ((1.0f - this.f) * pm.O(16.0f))) - 0.0f, 0.0f, paint);
+                abs = ((1.0f - Math.abs(this.f)) * pm.O(5.0f)) - (Math.abs(this.f) * pm.O(0.5f));
+                M = (Math.abs(this.f) * pm.O(9.0f)) + ((1.0f - Math.abs(this.f)) * pm.O(16.0f));
+                abs2 = (Math.abs(this.f) * pm.O(3.0f)) + pm.O(5.0f);
+                abs3 = (Math.abs(this.f) * pm.O(7.0f)) + pm.O(2.0f);
+            } else {
+                int v0 = ave.v0(null, ave.s8, false);
+                pm.U0(this.f, 1.0f, i6, ave.v0(null, ave.q8, false));
+                paint.setColor(pm.U0(this.f, 1.0f, i5, v0));
+                paint.setAlpha(this.o);
+                canvas.drawLine(this.f * pm.M(1.0f), 0.0f, (pm.M(18.0f) - (pm.M(1.0f) * this.f)) - 0.0f, 0.0f, paint);
+                abs = ((1.0f - Math.abs(this.f)) * pm.M(5.0f)) - (Math.abs(this.f) * pm.M(0.5f));
+                M = pm.M(18.0f) - (Math.abs(this.f) * pm.M(9.0f));
+                abs2 = (Math.abs(this.f) * pm.M(3.0f)) + pm.M(5.0f);
+                abs3 = Math.abs(this.f) * pm.M(9.0f);
+            }
+        }
+        float f9 = abs3;
+        float f10 = abs2;
+        float f11 = abs;
+        float f12 = M;
+        if (this.n) {
+            canvas.drawLine(f9, -f10, f12, -f11, paint);
+            canvas.drawLine(f9, f10, f12, f11, paint);
+        } else {
+            canvas.drawLine(f9, -f10, f12 - 0.0f, -f11, paint);
+            canvas.drawLine(f9, f10, f12, f11, paint);
+        }
+        canvas.restore();
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return pm.M(24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return pm.M(24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        if (this.o != i) {
+            this.o = i;
+            this.a.setAlpha(i);
+            this.b.setAlpha(i);
+            invalidateSelf();
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

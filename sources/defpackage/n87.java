@@ -1,103 +1,85 @@
 package defpackage;
+public final class n87 extends bte {
+    public final s87 w0;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.KeyEvent;
-import android.view.View;
-public final class n87 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final float c;
-    public final KeyEvent.Callback d;
-
-    public n87(KeyEvent.Callback callback, boolean z, float f, byte b) {
-        this.a = b;
-        this.d = callback;
-        this.b = z;
-        this.c = f;
+    public n87(s87 s87Var) {
+        this.w0 = s87Var;
+        this.g0 = s87Var.g0.J;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        float f;
-        byte b = this.a;
-        boolean z = this.b;
-        KeyEvent.Callback callback = this.d;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                if (!z) {
-                    super/*android.app.Dialog*/.dismiss();
-                    return;
-                }
-                return;
-            default:
-                w4a w4aVar = (w4a) callback;
-                mme mmeVar = w4aVar.e;
-                w4aVar.l0 = null;
-                if (z) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
-                }
-                w4aVar.m0 = f;
-                for (int i = 0; i < mmeVar.getChildCount(); i++) {
-                    mmeVar.getChildAt(i).invalidate();
-                }
-                mmeVar.invalidate();
-                w4aVar.p();
-                if (!z) {
-                    float childCount = w4aVar.o0 * mmeVar.getChildCount();
-                    float f2 = this.c;
-                    float scrollX = (w4aVar.getScrollX() + f2) / (w4aVar.n0 * mmeVar.getChildCount());
-                    float measuredWidth = (childCount - w4aVar.getMeasuredWidth()) / childCount;
-                    if (scrollX > measuredWidth) {
-                        f2 = 0.0f;
-                        scrollX = measuredWidth;
-                    }
-                    float f3 = childCount * scrollX;
-                    if (f3 - f2 < 0.0f) {
-                        f3 = f2;
-                    }
-                    w4aVar.p0 = (w4aVar.getScrollX() + f2) - f3;
-                    int i2 = (int) (f3 - f2);
-                    w4aVar.q0 = i2;
-                    if (i2 < 0) {
-                        w4aVar.q0 = 0;
-                    }
-                    for (int i3 = 0; i3 < mmeVar.getChildCount(); i3++) {
-                        View childAt = mmeVar.getChildAt(i3);
-                        if (childAt instanceof pdb) {
-                            ((pdb) childAt).setExpanded(false);
-                        }
-                        childAt.getLayoutParams().width = nm.M(33.0f);
-                    }
-                    w4aVar.k0 = false;
-                    w4aVar.getLayoutParams().height = nm.M(36.0f);
-                    mmeVar.requestLayout();
-                    return;
-                }
-                return;
+    public final void H(int i, int i2, z77 z77Var) {
+        nu1 nu1Var;
+        z77 z77Var2;
+        s87 s87Var = this.w0;
+        n87 n87Var = s87Var.e;
+        int i3 = n87Var.v - n87Var.u;
+        y87 y87Var = s87Var.g0;
+        if (i3 > gg7.w1(y87Var.x).r4.f2.f()) {
+            s87Var.f();
+            return;
+        }
+        d87 d87Var = y87Var.d;
+        d87Var.e = n87Var.u;
+        d87Var.f = n87Var.v;
+        z77 a = s87Var.a(z77Var);
+        if (a != null && ((nu1Var = y87Var.d.d) == null || nu1Var.m || (z77Var2 = nu1Var.a) == null || z77Var2.j1() != a.j1())) {
+            y87Var.d.d = nu1.b(i, i2, a);
+        }
+        y87Var.b();
+        y87Var.a(true);
+    }
+
+    @Override
+    public final boolean a() {
+        z77 a;
+        fac facVar;
+        s87 s87Var = this.w0;
+        if (s87Var.a == 0 && (a = s87Var.a(null)) != null && (facVar = a.k) != null && facVar.rich_message != null) {
+            return false;
+        }
+        d87 d87Var = s87Var.g0.d;
+        if (d87Var != null && d87Var.s) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean d() {
+        z77 a;
+        fac facVar;
+        s87 s87Var = this.w0;
+        int i = s87Var.a;
+        if (i == 0 && !s87Var.g0.d.i) {
+            if (i != 0 || (a = s87Var.a(null)) == null || (facVar = a.k) == null || facVar.rich_message == null || kp9.c(s87Var.a(null))) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final wue p() {
+        return this.g0;
+    }
+
+    @Override
+    public final void v() {
+        super.v();
+        pv pvVar = this.w0.f;
+        if (pvVar != null) {
+            pvVar.invalidate();
         }
     }
 
     @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                super.onAnimationStart(animator);
-                o87 o87Var = ((p87) this.d).H;
-                o87Var.setVisibility(0);
-                if (this.b) {
-                    float f = this.c;
-                    o87Var.setScaleX(f);
-                    o87Var.setScaleY(f);
-                    return;
-                }
-                return;
-            default:
-                super.onAnimationStart(animator);
-                return;
+    public final boolean y(z77 z77Var) {
+        s87 s87Var = this.w0;
+        if (s87Var.a == 0 && !s87Var.g0.d.i && w()) {
+            return true;
         }
+        return false;
     }
 }

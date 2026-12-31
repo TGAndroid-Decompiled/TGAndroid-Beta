@@ -1,23 +1,28 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class lwb extends mub {
-    public boolean value;
+import org.telegram.tgnet.Vector;
+public final class lwb extends kwb {
+    public ArrayList<String> emoticons;
+    public String keyword;
 
     @Override
     public final String getName() {
-        return "channelAdminLogEventActionToggleSignatureProfiles";
+        return "emojiKeyword";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.value = inputSerializedData.readBool(z);
+        this.keyword = inputSerializedData.readString(z);
+        this.emoticons = Vector.deserializeString(inputSerializedData, z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1621597305);
-        outputSerializedData.writeBool(this.value);
+        outputSerializedData.writeInt32(-709641735);
+        outputSerializedData.writeString(this.keyword);
+        Vector.serializeString(outputSerializedData, this.emoticons);
     }
 }

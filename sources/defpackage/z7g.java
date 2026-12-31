@@ -1,34 +1,32 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class z7g {
-    public final tp a;
-    public final tc4 b;
+import java.util.LinkedHashMap;
+import java.util.Map;
+public class z7g {
+    public final String a;
+    public final LinkedHashMap b;
 
-    public z7g(tp tpVar, tc4 tc4Var) {
-        this.a = tpVar;
-        this.b = tc4Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof z7g) {
-            z7g z7gVar = (z7g) obj;
-            if (kxh.a(this.a, z7gVar.a) && kxh.a(this.b, z7gVar.b)) {
-                return true;
-            }
-            return false;
+    public z7g(String str) {
+        if (xci.a(str)) {
+            this.a = str;
+            this.b = new LinkedHashMap();
+            return;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
+        qf6.j("'name' is not a valid token.");
+        throw null;
     }
 
     public final String toString() {
-        kf4 kf4Var = new kf4(this);
-        kf4Var.r(this.a, "key");
-        kf4Var.r(this.b, "feature");
-        return kf4Var.toString();
+        StringBuilder sb = new StringBuilder(this.a);
+        for (Map.Entry entry : this.b.entrySet()) {
+            sb.append("; ");
+            sb.append((String) entry.getKey());
+            String str = (String) entry.getValue();
+            if (str != null && str.length() != 0) {
+                sb.append("=");
+                sb.append(str);
+            }
+        }
+        return sb.toString();
     }
 }

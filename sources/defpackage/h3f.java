@@ -1,24 +1,40 @@
 package defpackage;
-
-import org.telegram.tgnet.tl.TL_stories;
-public final class h3f implements d66, c66 {
-    public final x3f a;
-    public final TL_stories.StoryItem b;
-    public final v3f c;
-
-    public h3f(x3f x3fVar, TL_stories.StoryItem storyItem, v3f v3fVar) {
-        this.a = x3fVar;
-        this.b = storyItem;
-        this.c = v3fVar;
+public enum h3f extends s3f {
+    public h3f() {
+        super("AfterDoctypeSystemKeyword", 60);
     }
 
     @Override
-    public final void a(String str) {
-        nm.h3(new p1b(this.a, this.b, str, this.c, (byte) 20));
-    }
-
-    @Override
-    public final void l(Exception exc) {
-        nm.h3(new bfb(this.a, this.b, this.c, (byte) 22));
+    public final void c(c1f c1fVar, fl1 fl1Var) {
+        char d = fl1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '\"') {
+                if (d != '\'') {
+                    n1f n1fVar = s3f.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            c1fVar.m(this);
+                            c1fVar.j();
+                            return;
+                        }
+                        c1fVar.l(this);
+                        c1fVar.j();
+                        c1fVar.c = n1fVar;
+                        return;
+                    }
+                    c1fVar.m(this);
+                    c1fVar.j();
+                    c1fVar.c = n1fVar;
+                    return;
+                }
+                c1fVar.m(this);
+                c1fVar.c = s3f.E0;
+                return;
+            }
+            c1fVar.m(this);
+            c1fVar.c = s3f.D0;
+            return;
+        }
+        c1fVar.c = s3f.C0;
     }
 }

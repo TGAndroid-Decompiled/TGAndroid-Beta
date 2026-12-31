@@ -1,103 +1,98 @@
 package defpackage;
 
-import android.media.MediaExtractor;
-import android.media.MediaFormat;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Stories.recorder.FfmpegAudioWaveformLoader;
-public final class jqe {
-    public final sn a;
-    public final int b;
-    public final short[] d;
-    public short e;
-    public final MediaExtractor f;
-    public final MediaFormat g;
-    public final long h;
-    public final FfmpegAudioWaveformLoader k;
-    public final rqe l;
-    public int c = 0;
-    public final Object i = new Object();
-    public boolean j = false;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class jqe extends FrameLayout {
+    public final mqe a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
 
-    public jqe(rqe rqeVar, String str, int i) {
-        long j;
-        this.l = rqeVar;
-        this.a = new sn(rqeVar, 0L, 600L, i63.h);
-        int i2 = 0;
-        MediaExtractor mediaExtractor = new MediaExtractor();
-        this.f = mediaExtractor;
-        String str2 = null;
-        try {
-            mediaExtractor.setDataSource(str);
-            int trackCount = mediaExtractor.getTrackCount();
-            while (true) {
-                if (i2 < trackCount) {
-                    MediaFormat trackFormat = this.f.getTrackFormat(i2);
-                    str2 = trackFormat.getString("mime");
-                    if (str2 != null && str2.startsWith("audio/")) {
-                        this.f.selectTrack(i2);
-                        this.g = trackFormat;
-                        break;
-                    }
-                    i2++;
-                } else {
-                    break;
-                }
-            }
-            MediaFormat mediaFormat = this.g;
-            if (mediaFormat != null) {
-                this.h = mediaFormat.getLong("durationUs") / 1000000;
-            }
-        } catch (Exception e) {
-            ug4.g(e, true);
+    public jqe(mqe mqeVar, View view, boolean z) {
+        super(mqeVar.getContext());
+        this.d = false;
+        this.e = true;
+        this.a = mqeVar;
+        setWillNotDraw(false);
+        if (!z) {
+            setPadding(pm.M(12.66f), pm.M(9.33f), pm.M(12.66f), pm.M(9.33f));
         }
-        lqe lqeVar = rqeVar.h;
-        if (lqeVar != null) {
-            j = lqeVar.e;
-        } else if (!rqeVar.s.isEmpty()) {
-            j = rqeVar.getBaseDuration();
-        } else if (rqeVar.I) {
-            j = rqeVar.L;
+        addView(view, g2i.c(-1.0f, -1));
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float f;
+        float f2;
+        float f3;
+        Path path;
+        float f4;
+        Path path2;
+        Path path3;
+        boolean z = this.b;
+        mqe mqeVar = this.a;
+        if (!z && !this.c) {
+            float f5 = mqeVar.h;
+            float f6 = mqeVar.h;
+            canvas2 = canvas;
+            canvas2.drawRect(f5, f5, getWidth() - f6, getHeight() + f6, mqeVar.e);
         } else {
-            j = this.h * 1000;
-        }
-        int min = Math.min(Math.round(((((float) (this.h * 1000)) / ((float) Math.min(j, rqeVar.getMaxScrollDuration()))) * i) / Math.round(nm.O(3.3333f))), 4000);
-        this.b = min;
-        this.d = new short[min];
-        if (this.h > 0 && this.g != null) {
-            if (!"audio/mpeg".equals(str2) && !"audio/mp3".equals(str2) && !"audio/mp4a".equals(str2) && !"audio/mp4a-latm".equals(str2)) {
-                Utilities.h.b(new vib(this, (byte) 26));
+            canvas2 = canvas;
+            float M = pm.M(10.0f);
+            float[] fArr = mqeVar.c;
+            float f7 = mqeVar.h;
+            boolean z2 = this.b;
+            if (z2 && this.d) {
+                f = M;
             } else {
-                this.k = new FfmpegAudioWaveformLoader(str, min, new h9b(this, (byte) 7));
+                f = 0.0f;
             }
-        }
-    }
-
-    public final void a() {
-        FfmpegAudioWaveformLoader ffmpegAudioWaveformLoader = this.k;
-        if (ffmpegAudioWaveformLoader != null) {
-            ffmpegAudioWaveformLoader.destroy();
-        }
-        Utilities.h.a(new vib(this, (byte) 26));
-        synchronized (this.i) {
-            this.j = true;
-        }
-    }
-
-    public final void b(short[] sArr, int i) {
-        for (int i2 = 0; i2 < i; i2++) {
-            int i3 = this.c + i2;
-            short[] sArr2 = this.d;
-            if (i3 >= sArr2.length) {
-                break;
+            fArr[1] = f;
+            fArr[0] = f;
+            if (z2 && this.e) {
+                f2 = M;
+            } else {
+                f2 = 0.0f;
             }
-            sArr2[i3] = sArr[i2];
-            short s = this.e;
-            short s2 = sArr[i2];
-            if (s < s2) {
-                this.e = s2;
+            fArr[3] = f2;
+            fArr[2] = f2;
+            boolean z3 = this.c;
+            if (z3 && this.e) {
+                f3 = M;
+            } else {
+                f3 = 0.0f;
             }
+            fArr[5] = f3;
+            fArr[4] = f3;
+            if (!z3 || !this.d) {
+                M = 0.0f;
+            }
+            fArr[7] = M;
+            fArr[6] = M;
+            path = mqeVar.b;
+            path.rewind();
+            RectF rectF = pm.P;
+            float width = getWidth() - f7;
+            float height = getHeight();
+            if (this.c) {
+                f4 = -1.0f;
+            } else {
+                f4 = 1.0f;
+            }
+            rectF.set(f7, f7, width, (f4 * f7) + height);
+            if (!this.e) {
+                rectF.right += mqeVar.f;
+            }
+            path2 = mqeVar.b;
+            path2.addRoundRect(rectF, mqeVar.c, Path.Direction.CW);
+            path3 = mqeVar.b;
+            canvas2.drawPath(path3, mqeVar.e);
         }
-        this.c += i;
-        this.l.invalidate();
+        super.onDraw(canvas2);
     }
 }

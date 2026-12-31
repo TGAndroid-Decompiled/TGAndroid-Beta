@@ -1,9 +1,17 @@
 package defpackage;
+public final class qrh implements lw7 {
+    public static final qrh a = new Object();
 
-import android.content.Context;
-public abstract class qrh {
-    public static w9g a(Context context) {
-        ryh.h(context);
-        return new w9g(context, new Object());
+    static {
+        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

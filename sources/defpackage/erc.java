@@ -2,23 +2,20 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public class erc extends lqc {
-    public static final int constructor = 608050278;
-    public int progress;
-
+public final class erc extends arc {
     @Override
-    public String getName() {
-        return "sendMessageUploadRoundAction";
+    public final String getName() {
+        return "recentMeUrlUnknown";
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.progress = inputSerializedData.readInt32(z);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.url = inputSerializedData.readString(z);
     }
 
     @Override
-    public void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(608050278);
-        outputSerializedData.writeInt32(this.progress);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1189204285);
+        outputSerializedData.writeString(this.url);
     }
 }

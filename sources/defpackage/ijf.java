@@ -1,31 +1,21 @@
 package defpackage;
+public final class ijf implements Runnable {
+    public final byte a;
+    public final jjf b;
+    public final String c;
+    public final boolean d;
+    public final boolean e;
 
-import android.view.View;
-import java.util.ArrayList;
-public abstract class ijf {
-    public boolean c(int i) {
-        return false;
+    public ijf(jjf jjfVar, String str, boolean z, boolean z2, byte b) {
+        this.a = b;
+        this.b = jjfVar;
+        this.c = str;
+        this.d = z;
+        this.e = z2;
     }
 
-    public abstract View d(int i);
-
-    public abstract int e();
-
-    public CharSequence g(int i) {
-        return "";
-    }
-
-    public int h(int i) {
-        return 0;
-    }
-
-    public void a(ArrayList arrayList) {
-    }
-
-    public int f(int i) {
-        return i;
-    }
-
-    public void b(View view, int i, int i2) {
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ijf.run():void");
     }
 }

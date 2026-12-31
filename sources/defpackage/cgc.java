@@ -1,48 +1,27 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public class cgc extends aec {
-    public String invoice_slug;
-    public boolean recurring_used;
-
+import org.telegram.tgnet.Vector;
+public final class cgc extends bgc {
     @Override
-    public final String getName() {
-        return "messageActionPaymentSent";
-    }
-
-    @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = (inputSerializedData.readInt32(z) & (-33)) | 16;
         this.flags = readInt32;
-        this.recurring_init = TLObject.hasFlag(readInt32, 4);
-        this.recurring_used = TLObject.hasFlag(this.flags, 8);
-        this.currency = inputSerializedData.readString(z);
-        this.total_amount = inputSerializedData.readInt64(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.invoice_slug = inputSerializedData.readString(z);
+        this.only_new_subscribers = TLObject.hasFlag(readInt32, 1);
+        this.refunded = TLObject.hasFlag(this.flags, 4);
+        this.channel_id = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.additional_peers_count = inputSerializedData.readInt32(z);
         }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.subscription_until_date = inputSerializedData.readInt32(z);
+        this.launch_msg_id = inputSerializedData.readInt32(z);
+        this.winners_count = inputSerializedData.readInt32(z);
+        this.unclaimed_count = inputSerializedData.readInt32(z);
+        this.winners = Vector.deserializeLong(inputSerializedData, z);
+        this.months = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.prize_description = inputSerializedData.readString(z);
         }
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-970673810);
-        int flag = TLObject.setFlag(this.flags, 4, this.recurring_init);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 8, this.recurring_used);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        outputSerializedData.writeString(this.currency);
-        outputSerializedData.writeInt64(this.total_amount);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.invoice_slug);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            outputSerializedData.writeInt32(this.subscription_until_date);
-        }
+        this.until_date = inputSerializedData.readInt32(z);
     }
 }

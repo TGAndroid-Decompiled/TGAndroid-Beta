@@ -1,12 +1,6 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class erh {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
-        }
-        return null;
+public final class erh extends RuntimeException {
+    public erh() {
+        super("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
     }
 }

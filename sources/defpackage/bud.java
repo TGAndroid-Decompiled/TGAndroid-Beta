@@ -1,30 +1,33 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class bud extends TLMethod {
-    public y4c channel;
-    public ArrayList<String> order;
+public final class bud extends aud {
+    public NativeByteBuffer bytes;
 
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+    public final void freeResources() {
+        NativeByteBuffer nativeByteBuffer;
+        if (!this.disableFree && (nativeByteBuffer = this.bytes) != null) {
+            nativeByteBuffer.reuse();
+            this.bytes = null;
+        }
     }
 
     @Override
     public final String getName() {
-        return "channels.reorderUsernames";
+        return "upload.cdnFile";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.bytes = inputSerializedData.readByteBuffer(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1268978403);
-        this.channel.serializeToStream(outputSerializedData);
-        Vector.serializeString(outputSerializedData, this.order);
+        outputSerializedData.writeInt32(-1449145777);
+        outputSerializedData.writeByteBuffer(this.bytes);
     }
 }

@@ -1,17 +1,20 @@
 package defpackage;
-public final class a1i implements s08 {
-    public static final a1i a = new Object();
 
-    static {
-        zkg.l(zkg.h(gog.class, new bmg(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
+import android.os.Build;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+public abstract class a1i {
+    public static InputConnection a(InputConnection inputConnection, EditorInfo editorInfo, ot5 ot5Var) {
+        if (editorInfo != null) {
+            if (Build.VERSION.SDK_INT >= 25) {
+                return new mt5(inputConnection, ot5Var);
+            }
+            if (yw3.a(editorInfo).length == 0) {
+                return inputConnection;
+            }
+            return new nt5(inputConnection, ot5Var);
         }
-        throw new ClassCastException();
+        scg.i("editorInfo must be non-null");
+        return null;
     }
 }

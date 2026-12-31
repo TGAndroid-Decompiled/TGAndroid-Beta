@@ -1,50 +1,74 @@
 package defpackage;
 
-import java.util.HashMap;
-public final class k02 extends HashMap {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
+public final class k02 extends AnimatorListenerAdapter {
     public final byte a;
-    public final Object b;
+    public final boolean b;
+    public final x80 c;
 
-    public k02(Object obj, byte b) {
+    public k02(x80 x80Var, boolean z, byte b) {
         this.a = b;
-        this.b = obj;
+        this.c = x80Var;
+        this.b = z;
     }
 
     @Override
-    public final Object get(Object obj) {
-        switch (this.a) {
+    public final void onAnimationEnd(Animator animator) {
+        int M;
+        byte b = this.a;
+        boolean z = this.b;
+        x80 x80Var = this.c;
+        switch (b) {
             case 0:
-                byte b = ((n02) this.b).w;
-                ic9 ic9Var = (ic9) super.get(obj);
-                if (ic9Var == null) {
-                    m02 m02Var = (m02) obj;
-                    ic9 ic9Var2 = new ic9(m02Var.c, nm.M(b), nm.M(b));
-                    put(m02Var, ic9Var2);
-                    return ic9Var2;
+                s12 s12Var = (s12) x80Var.e;
+                if (!z) {
+                    s12Var.L2.setVisibility(8);
+                    M = 0;
+                } else {
+                    s12Var.E2.setVisibility(8);
+                    M = pm.M(36.0f);
                 }
-                return ic9Var;
+                for (int i = 0; i < s12Var.J1.size(); i++) {
+                    ((m22) s12Var.J1.valueAt(i)).setMeasureOffsetY(M);
+                }
+                if (((ValueAnimator) x80Var.b) == animator) {
+                    x80Var.b = null;
+                    return;
+                }
+                return;
             default:
-                return super.get(obj);
+                s12 s12Var2 = (s12) x80Var.e;
+                s12Var2.I2 = z;
+                if (!z) {
+                    s12Var2.J2.setVisibility(8);
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final Object put(Object obj, Object obj2) {
-        String lowerCase;
+    public final void onAnimationStart(Animator animator) {
         switch (this.a) {
-            case 1:
-                String str = (String) obj;
-                String str2 = (String) obj2;
-                HashMap hashMap = ((ms7) this.b).f;
-                if (str == null) {
-                    lowerCase = str;
-                } else {
-                    lowerCase = str.toLowerCase();
+            case 0:
+                s12 s12Var = (s12) this.c.e;
+                if (this.b) {
+                    s12Var.L2.setAlpha(0.0f);
+                    s12Var.L2.setVisibility(0);
+                    int M = pm.M(36.0f);
+                    for (int i = 0; i < s12Var.J1.size(); i++) {
+                        ((m22) s12Var.J1.valueAt(i)).setMeasureOffsetY(M);
+                    }
+                    return;
                 }
-                hashMap.put(lowerCase, str2);
-                return (String) super.put(str, str2);
+                s12Var.E2.setAlpha(0.0f);
+                s12Var.E2.setVisibility(0);
+                return;
             default:
-                return super.put(obj, obj2);
+                super.onAnimationStart(animator);
+                return;
         }
     }
 }

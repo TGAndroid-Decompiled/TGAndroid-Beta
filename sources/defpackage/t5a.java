@@ -1,47 +1,27 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class t5a implements Runnable {
-    public final byte a;
-    public final z5a b;
+import android.os.Build;
+public final class t5a implements g35, f35 {
+    public final u5a a;
 
-    public t5a(z5a z5aVar, byte b) {
-        this.a = b;
-        this.b = z5aVar;
+    public t5a(u5a u5aVar) {
+        this.a = u5aVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        z5a z5aVar = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                ArrayList arrayList4 = new ArrayList();
-                int i = z5aVar.d;
-                pg4.I(i).A(arrayList);
-                pg4.I(i).S(arrayList2);
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    pg4.I(i);
-                    if (pg4.P(((dc7) arrayList.get(i2)).k, false, true).exists()) {
-                        arrayList3.add((dc7) arrayList.get(i2));
-                    }
-                }
-                for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                    pg4.I(i);
-                    if (!pg4.P(((dc7) arrayList2.get(i3)).k, false, true).exists()) {
-                        arrayList4.add((dc7) arrayList2.get(i3));
-                    }
-                }
-                nm.h3(new e49(z5aVar, arrayList3, arrayList4, (byte) 22));
-                return;
-            default:
-                e eVar = z5aVar.K;
-                eVar.showDialog(new dv8(eVar, 2, false));
-                return;
+    public final int h() {
+        return ave.u0(ave.X5, this.a.K0);
+    }
+
+    @Override
+    public final void r(int i) {
+        u5a u5aVar = this.a;
+        ts3 ts3Var = u5aVar.f2;
+        if (Build.VERSION.SDK_INT >= 31 && ts3Var != null) {
+            if (o3h.a(i, 4)) {
+                ts3Var.h(u5aVar.Y0.e());
+            }
+            ts3Var.e(u5aVar.h2, u5aVar.b.getWidth(), u5aVar.b.getHeight());
         }
     }
 }

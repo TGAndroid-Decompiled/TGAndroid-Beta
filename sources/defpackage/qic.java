@@ -1,28 +1,73 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class qic extends TLObject {
-    public static final int a = 0;
-    public byte[] option;
-    public String text;
-
-    @Override
-    public final String getName() {
-        return "messageReportOption";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.text = inputSerializedData.readString(z);
-        this.option = inputSerializedData.readByteArray(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2030298073);
-        outputSerializedData.writeString(this.text);
-        outputSerializedData.writeByteArray(this.option);
+import org.telegram.tgnet.TLRPC;
+public abstract class qic extends TLObject {
+    public static qic TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        switch (i) {
+            case -2134272152:
+                tLObject = new TLObject();
+                break;
+            case -1777752804:
+                tLObject = new TLObject();
+                break;
+            case -1629621880:
+                tLObject = new TLObject();
+                break;
+            case -1614803355:
+                tLObject = new TLObject();
+                break;
+            case -1253451181:
+                tLObject = new ric((byte) 6);
+                break;
+            case -1040652646:
+                tLObject = new ric((byte) 4);
+                break;
+            case -648121413:
+                tLObject = new TLRPC.TL_inputMessagesFilterPhotoVideoDocuments();
+                break;
+            case -530392189:
+                tLObject = new ric((byte) 1);
+                break;
+            case -419271411:
+                tLObject = new ric((byte) 3);
+                break;
+            case -97793782:
+                tLObject = new TLObject();
+                break;
+            case -3644025:
+                tLObject = new TLObject();
+                break;
+            case 464520273:
+                tLObject = new ric((byte) 5);
+                break;
+            case 928101534:
+                tLObject = new TLObject();
+                break;
+            case 975236280:
+                tLObject = new ric((byte) 0);
+                break;
+            case 1358283666:
+                tLObject = new ric((byte) 7);
+                break;
+            case 1458172132:
+                tLObject = new TLObject();
+                break;
+            case 1474492012:
+                tLObject = new ric((byte) 2);
+                break;
+            case 2054952868:
+                tLObject = new TLObject();
+                break;
+            case 2129714567:
+                tLObject = new TLObject();
+                break;
+            default:
+                tLObject = null;
+                break;
+        }
+        return (qic) TLObject.TLdeserialize("MessagesFilter", tLObject, inputSerializedData, i, z);
     }
 }

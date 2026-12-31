@@ -1,34 +1,61 @@
 package defpackage;
-public final class cla {
-    public final bma a;
-    public final bma b;
 
-    public cla(bma bmaVar, bma bmaVar2) {
-        bmaVar.getClass();
-        bmaVar2.getClass();
-        this.a = bmaVar;
-        this.b = bmaVar2;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class cla extends ei8 {
+    public final dla a;
+
+    public cla(dla dlaVar) {
+        this.a = dlaVar;
     }
 
-    public final double a() {
-        Double d = this.a.d();
-        if (d != null) {
-            double doubleValue = d.doubleValue();
-            if (0.0d <= doubleValue && doubleValue <= 1.0d) {
-                return doubleValue;
-            }
-        }
-        Double d2 = this.b.d();
-        if (d2 != null) {
-            double doubleValue2 = d2.doubleValue();
-            if (0.0d <= doubleValue2 && doubleValue2 <= 1.0d) {
-                return doubleValue2;
-            }
-        }
-        return 1.0d;
+    @Override
+    public final boolean K() {
+        return true;
     }
 
-    public final java.lang.Object b(defpackage.xy2 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cla.b(xy2):java.lang.Object");
+    @Override
+    public final li8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        ImageReceiver imageReceiver;
+        hc2 hc2Var;
+        z77 messageObject;
+        ela elaVar = this.a.c;
+        yja yjaVar = elaVar.r;
+        if (yjaVar != null) {
+            int childCount = yjaVar.getChildCount();
+            for (int i2 = 0; i2 < childCount; i2++) {
+                View childAt = elaVar.r.getChildAt(i2);
+                if ((childAt instanceof hc2) && z77Var != null && (messageObject = (hc2Var = (hc2) childAt).getMessageObject()) != null && messageObject.j1() == z77Var.j1()) {
+                    ArrayList arrayList = messageObject.s0;
+                    if (arrayList != null && i >= 0 && i < arrayList.size()) {
+                        imageReceiver = hc2Var.b2(((Integer) messageObject.s0.get(i)).intValue());
+                    } else {
+                        imageReceiver = hc2Var.b2(i);
+                    }
+                } else {
+                    imageReceiver = null;
+                }
+                if (imageReceiver != null) {
+                    int[] iArr = new int[2];
+                    childAt.getLocationInWindow(iArr);
+                    li8 li8Var = new li8();
+                    li8Var.b = iArr[0];
+                    li8Var.c = childAt.getPaddingTop() + iArr[1];
+                    li8Var.d = elaVar.r;
+                    li8Var.m = null;
+                    li8Var.a = imageReceiver;
+                    if (z) {
+                        li8Var.e = imageReceiver.o();
+                    }
+                    li8Var.h = imageReceiver.y();
+                    li8Var.j = 0;
+                    li8Var.i = 0;
+                    return li8Var;
+                }
+            }
+        }
+        return null;
     }
 }

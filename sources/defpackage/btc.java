@@ -3,26 +3,58 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class btc extends TLObject {
-    public static final int a = 0;
-    public int date;
-    public long upgrade_stars;
+public final class btc extends atc {
+    public svb draft;
+    private int flags;
+    public boolean nopaid_messages_exception;
+    public boolean unread_mark;
 
     @Override
     public final String getName() {
-        return "starGiftUpgradePrice";
+        return "monoForumDialog";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.date = inputSerializedData.readInt32(z);
-        this.upgrade_stars = inputSerializedData.readInt64(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.unread_mark = TLObject.hasFlag(readInt32, 8);
+        this.nopaid_messages_exception = TLObject.hasFlag(this.flags, 16);
+        this.peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.top_message = inputSerializedData.readInt32(z);
+        this.read_inbox_max_id = inputSerializedData.readInt32(z);
+        this.read_outbox_max_id = inputSerializedData.readInt32(z);
+        this.unread_count = inputSerializedData.readInt32(z);
+        this.unread_reactions_count = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.draft = svb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1712704739);
-        outputSerializedData.writeInt32(this.date);
-        outputSerializedData.writeInt64(this.upgrade_stars);
+        boolean z;
+        outputSerializedData.writeInt32(1681948327);
+        int flag = TLObject.setFlag(this.flags, 8, this.unread_mark);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 16, this.nopaid_messages_exception);
+        this.flags = flag2;
+        if (this.draft != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag3 = TLObject.setFlag(flag2, 2, z);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.top_message);
+        outputSerializedData.writeInt32(this.read_inbox_max_id);
+        outputSerializedData.writeInt32(this.read_outbox_max_id);
+        outputSerializedData.writeInt32(this.unread_count);
+        outputSerializedData.writeInt32(this.unread_reactions_count);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.draft.serializeToStream(outputSerializedData);
+        }
     }
 }

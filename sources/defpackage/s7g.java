@@ -1,42 +1,26 @@
 package defpackage;
+public final class s7g implements Runnable {
+    public final byte a;
+    public final v7g b;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class s7g extends q75 {
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public s7g(v7g v7gVar, byte b) {
+        this.a = b;
+        this.b = v7gVar;
+    }
+
+    private final void a() {
+        v7g v7gVar = this.b;
+        v7gVar.g();
+        synchronized (v7gVar.a) {
+            if (v7gVar.u) {
+                return;
+            }
+            pm.i3(new s7g(v7gVar, (byte) 2), 1000L);
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientNotificationTelemetryService");
-        if (queryLocalInterface instanceof c9g) {
-            return (c9g) queryLocalInterface;
-        }
-        return new i5g(iBinder, "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService", (byte) 1);
     }
 
     @Override
-    public final tc4[] f() {
-        return dkg.c;
-    }
-
-    @Override
-    public final int i() {
-        return 253600000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.common.telemetry.notification.service.START";
-    }
-
-    @Override
-    public final boolean p() {
-        return true;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s7g.run():void");
     }
 }

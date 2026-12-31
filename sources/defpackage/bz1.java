@@ -1,300 +1,490 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.text.SpannableStringBuilder;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.animation.OvershootInterpolator;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Components.c;
-import org.telegram.ui.Components.f;
-import org.telegram.ui.Components.l;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class bz1 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+public abstract class bz1 extends View implements vx5 {
+    public ValueAnimator A0;
+    public final RectF B0;
+    public final wo H;
+    public final un I;
+    public final Paint J;
+    public boolean K;
+    public boolean L;
+    public Drawable M;
+    public int N;
+    public int O;
+    public int P;
+    public int Q;
+    public final Paint R;
+    public float S;
+    public float T;
+    public final fn2[] U;
+    public final un V;
+    public final a61 W;
+    public boolean a;
+    public boolean a0;
+    public final un b;
+    public final pa4 b0;
+    public final wue c;
+    public boolean c0;
+    public int d;
+    public float d0;
+    public Drawable e;
+    public final un e0;
+    public Drawable f;
+    public final un f0;
+    private final Path g0;
+    public Drawable h;
+    public final Paint h0;
+    public final wo i0;
+    public float j0;
+    public od k0;
+    public final RectF l0;
+    public ChatActivityEnterView m0;
+    public final cn n;
+    public float n0;
+    public float o0;
+    public float p0;
+    public int q0;
+    public float r;
+    public int r0;
+    public float s;
+    public boolean s0;
+    public final un t0;
+    public Drawable u0;
+    public cn0 v0;
+    public long w;
+    public boolean w0;
+    public int x;
+    public int x0;
+    public boolean y;
+    public int y0;
+    public int z0;
 
-    public bz1(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public bz1(int i, wue wueVar, Context context, boolean z) {
+        super(context);
+        t43 t43Var = t43.h;
+        this.b = new un(this, 0L, 260L, t43Var);
+        this.I = new un(this, 0L, 320L, t43Var);
+        this.J = new Paint(1);
+        this.O = -1;
+        this.P = -1;
+        this.R = new Paint(1);
+        this.U = new fn2[1];
+        this.V = new un(this, 0L, 420L, t43Var);
+        this.W = new a61(this);
+        this.b0 = new pa4((byte) 1);
+        this.e0 = new un(this, 0L, 420L, t43Var);
+        this.f0 = new un(this, 0L, 500L, t43Var);
+        this.g0 = new Path();
+        Paint paint = new Paint(1);
+        this.h0 = paint;
+        wo woVar = new wo(true, true, true);
+        this.i0 = woVar;
+        this.j0 = 1.0f;
+        this.l0 = new RectF();
+        this.t0 = new un(1.0f, this, 0L, 320L, t43Var);
+        this.B0 = new RectF();
+        this.d = i;
+        this.c = wueVar;
+        this.K = z;
+        wo woVar2 = new wo(false, false, false);
+        this.H = woVar2;
+        woVar2.w(pm.M(15.0f));
+        woVar2.x(pm.o());
+        woVar2.u(-1);
+        woVar2.b = 3;
+        woVar2.setCallback(this);
+        woVar2.N = pm.q.x;
+        this.e = c50.e(context, i);
+        this.f = c50.e(context, i);
+        this.h = c50.e(context, i);
+        this.n = new cn(pm.M(14.0f), this);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(pm.M(2.0f));
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        woVar.setCallback(this);
+        woVar.u(-1);
+        woVar.w(pm.M(12.0f));
+        woVar.x(pm.o());
+        woVar.b = 17;
+    }
+
+    public final void a() {
+        ValueAnimator valueAnimator = this.A0;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.9f, 1.0f);
+        this.A0 = ofFloat;
+        ofFloat.addUpdateListener(new ls1(this, (byte) 2));
+        this.A0.addListener(new hz0(this, (byte) 14));
+        this.A0.setDuration(180L);
+        this.A0.setInterpolator(new OvershootInterpolator());
+        this.A0.start();
+    }
+
+    public boolean b() {
+        return false;
     }
 
     @Override
-    public final void run() {
-        nn[] nnVarArr;
-        nn[] nnVarArr2;
-        boolean z = false;
-        switch (this.a) {
-            case 0:
-                ((kof) this.b).a((hp3) this.c);
-                return;
-            case 1:
-                c cVar = (c) this.b;
-                cVar.getClass();
-                nm.F2((tof) this.c);
-                ChatActivityEnterView chatActivityEnterView = cVar.a;
-                chatActivityEnterView.w1 = false;
-                ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.F2;
-                if (recordCircle != null) {
-                    recordCircle.invalidate();
-                    return;
+    public final void c(RectF rectF) {
+        float measuredWidth = (getMeasuredWidth() - pm.M(4.0f)) - this.S;
+        float measuredHeight = (getMeasuredHeight() - pm.M(4.0f)) - this.T;
+        rectF.set(measuredWidth - getCircleWidth(), measuredHeight - getCircleHeight(), measuredWidth, measuredHeight);
+    }
+
+    @Override
+    public final void d(Canvas canvas, float f) {
+        float V1;
+        float V12;
+        float Y1;
+        float f2;
+        float f3;
+        float f4;
+        int i = this.Q;
+        if (i != 0) {
+            Paint paint = this.R;
+            paint.setColor(i);
+            paint.setAlpha((int) (Color.alpha(this.Q) * f));
+            float f5 = this.V.c;
+            float f6 = this.I.c;
+            if (this.w0) {
+                V1 = pm.V1(getMeasuredWidth() - (getMeasuredHeight() / 2.0f), getMeasuredWidth() - pm.M(4.0f), f5) - this.S;
+                Y1 = getCircleHeight() * f5;
+                V12 = ((getMeasuredHeight() - this.T) - pm.M(4.0f)) - (Y1 / 2.0f);
+            } else {
+                V1 = pm.V1(pm.V1(getMeasuredWidth() - (getMeasuredHeight() / 2.0f), getMeasuredWidth() - pm.M(4.0f), f5) - this.S, getMeasuredWidth() - pm.M(9.0f), f6);
+                V12 = pm.V1(((getMeasuredHeight() - this.T) - pm.M(4.0f)) - (getCircleHeight() / 2.0f), getMeasuredHeight() - pm.M(24.0f), f6);
+                Y1 = pm.Y1(f6, getCircleHeight(), pm.M(32.0f)) * f5;
+            }
+            float circleWidth = getCircleWidth();
+            if (this.K) {
+                f2 = 20.0f;
+            } else {
+                f2 = 22.0f;
+            }
+            float V13 = pm.V1(circleWidth, this.H.c() + pm.M(f2), f6) * f5;
+            if (f5 > 0.0f && V13 > 0.0f && Y1 > 0.0f) {
+                RectF rectF = pm.P;
+                float f7 = Y1 / 2.0f;
+                rectF.set(V1 - V13, V12 - f7, V1, f7 + V12);
+                rectF.inset(-pm.M(4.0f), -pm.M(4.0f));
+                float min = (Math.min(V13, Y1) / 2.0f) + pm.M(4.0f);
+                canvas.drawRoundRect(rectF, min, min, paint);
+            }
+            wo woVar = this.i0;
+            float i2 = (1.0f - f6) * woVar.i();
+            if (i2 > 0.0f) {
+                float max = Math.max(woVar.c() + pm.M(9.0f), pm.M(18.0f));
+                if (this.w0) {
+                    f3 = V1 - pm.M(50.0f);
+                    f4 = (max / 2.0f) + (V12 - (getCircleHeight() / 2.0f));
+                } else {
+                    float f8 = max / 2.0f;
+                    float measuredWidth = (getMeasuredWidth() - this.S) - f8;
+                    float measuredHeight = (getMeasuredHeight() - this.T) - f8;
+                    f3 = measuredWidth;
+                    f4 = measuredHeight;
                 }
-                return;
-            case 2:
-                ((iof) this.b).setPillAlpha(1.0f);
-                nm.F2((FrameLayout) this.c);
-                return;
-            case 3:
-                ((f) this.b).onAnimationEnd((Animator) this.c);
-                return;
-            case 4:
-                l lVar = (l) this.b;
-                a02 a02Var = (a02) this.c;
-                ChatActivityEnterView chatActivityEnterView2 = lVar.n1;
-                chatActivityEnterView2.a2 = chatActivityEnterView2.l1.getAudioRightMs() - lVar.n1.l1.getAudioLeftMs();
-                MediaController x = MediaController.x();
-                long audioLeftMs = lVar.n1.l1.getAudioLeftMs();
-                long audioRightMs = lVar.n1.l1.getAudioRightMs();
-                if (x.z1 != null) {
-                    j50 j50Var = x.z1.b;
-                    j50Var.getClass();
-                    j50.s();
-                    if (j50Var.G == 5) {
-                        long k = j50Var.k();
-                        long max = Math.max(0L, Math.min(k, audioLeftMs));
-                        long max2 = Math.max(max, Math.min(k, audioRightMs));
-                        if (max2 - max >= Math.min(j50Var.c, k)) {
-                            j50Var.r = max;
-                            j50Var.s = max2;
-                            fa4 fa4Var = j50Var.A;
-                            if (fa4Var != null) {
-                                fa4Var.l1(max);
-                            }
-                            j50Var.f.getClass();
-                            j50Var.n();
-                            nm.h3(a02Var);
-                            return;
-                        }
-                    }
-                }
-                nu8.r(audioRightMs, nu8.o(audioLeftMs, "AudioRecorderV2 trim rejected: ", ".."));
-                nm.h3(a02Var);
-                return;
-            case 5:
-                ((w22) this.b).d.removeView((an5) this.c);
-                return;
-            case 6:
-                e eVar = (e) this.c;
-                ((w22) this.b).W(true);
-                if (eVar != null) {
-                    eVar.presentFragment(new PremiumPreviewFragment(0, "caption_limit"));
-                    return;
-                }
-                return;
-            case 7:
-                w22 w22Var = (w22) this.b;
-                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) this.c;
-                if (!w22Var.Q && editTextBoldCursor.isFocusable() && editTextBoldCursor.hasFocus() && editTextBoldCursor.isShown()) {
-                    w22Var.v(editTextBoldCursor);
-                    return;
-                }
-                return;
-            case 8:
-                w22 w22Var2 = (w22) this.b;
-                wrb wrbVar = ((l22) this.c).c;
-                wrbVar.side_menu_disclaimer_needed = false;
-                wrbVar.inactive = false;
-                w22Var2.a1(wrbVar.bot_id, null, false, true);
-                zz6 e0 = zz6.e0(w22Var2.Q2);
-                esb esbVar = e0.b;
-                if (esbVar != null) {
-                    e0.getMessagesStorage().a.b(new ef7(e0, esbVar, e0.a, e0.e, (byte) 8));
-                    return;
-                }
-                return;
-            case 9:
-                w22 w22Var3 = (w22) this.b;
-                zz6.e0(w22Var3.Q2).I0(false, true, null);
-                if (w22Var3.K1 == w22Var3.J1.get(((wrb) this.c).bot_id)) {
-                    w22Var3.d1(w22Var3.s1);
-                    return;
-                }
-                return;
-            case 10:
-                g32 g32Var = (g32) this.b;
-                g32Var.V = false;
-                g32Var.W = (ArrayList) this.c;
-                g32Var.h0();
-                return;
-            case 11:
-                q32 q32Var = (q32) this.b;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) this.c;
-                if (!q32Var.j0) {
-                    if (tL_error != null) {
-                        q32Var.d.dismiss();
-                        return;
-                    } else {
-                        nm.i3(q32Var.k0, 60000L);
-                        return;
-                    }
-                }
-                return;
-            case 12:
-                q32 q32Var2 = (q32) this.b;
-                o41 Q = new v41(q32Var2.d.b, q32Var2.c).Q(2131623990, 36, nm.X2((String) this.c));
-                Q.j = 5000;
-                Q.k(true);
-                return;
-            case 13:
-                nm.h3(new bz1((i42) this.b, ((h42) this.c).run(), (byte) 14));
-                return;
-            case 14:
-                ((i42) this.b).setStatus((CharSequence) this.c);
-                return;
-            case 15:
-                b52 b52Var = (b52) this.b;
-                String str = (String) this.c;
-                b52Var.getClass();
-                ArrayList arrayList = new ArrayList(b52Var.b0.P.e);
-                if (b52Var.b0.P.f.isEmpty()) {
-                    arrayList.addAll(0, (ArrayList) b52Var.b0.P.h);
-                }
-                Utilities.g.b(new di(b52Var, str, !b52Var.V.isEmpty(), arrayList, (byte) 8));
-                return;
-            case 16:
-                b52 b52Var2 = (b52) this.b;
-                ArrayList arrayList2 = (ArrayList) this.c;
-                c52 c52Var = b52Var2.b0;
-                boolean z2 = c52Var.q0;
-                q42 q42Var = c52Var.N;
-                if (z2) {
-                    gh9 adapter = q42Var.getAdapter();
-                    b52 b52Var3 = c52Var.S;
-                    if (adapter != b52Var3) {
-                        q42Var.setAdapter(b52Var3);
-                    }
-                }
-                b52Var2.s = arrayList2;
-                b52Var2.f();
-                return;
-            case 17:
-                eu2.v(null, 2131742610, new v41((n52) this.b, (ule) this.c), 2131623994, 36);
-                return;
-            case 18:
-                w22 w22Var4 = ((n52) this.b).d;
-                w22Var4.dismiss();
-                w22Var4.n1.presentFragment(yv1.ra(((k2d) this.c).id));
-                return;
-            case 19:
-                float[] fArr = (float[]) this.c;
-                ((b62) this.b).w0(fArr[0], fArr[1]);
-                return;
-            case 20:
-                boolean z3 = ChatAttachAlertPhotoLayout.T1;
-                ((ChatAttachAlertPhotoLayout) this.b).d.b.removeView((c72) this.c);
-                return;
-            case 21:
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.c;
-                boolean z4 = ChatAttachAlertPhotoLayout.T1;
-                c72 c72Var = ((ChatAttachAlertPhotoLayout) this.b).h0;
-                if (c72Var != null) {
-                    c72Var.setLayoutParams(layoutParams);
-                    return;
-                }
-                return;
-            case 22:
-                ma2 ma2Var = (ma2) this.b;
-                nn nnVar = (nn) this.c;
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ma2Var.h.getText());
-                for (nn nnVar2 : (nn[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), nn.class)) {
-                    if (nnVar2 == nnVar) {
-                        int editTextSelectionEnd = ma2Var.h.getEditTextSelectionEnd();
-                        int spanEnd = spannableStringBuilder.getSpanEnd(nnVar2);
-                        int spanStart = spannableStringBuilder.getSpanStart(nnVar2);
-                        ma2Var.h.getText().delete(spanStart, spanEnd);
-                        int i = spanEnd - spanStart;
-                        ja2 ja2Var = ma2Var.h;
-                        if (spanEnd <= editTextSelectionEnd) {
-                            editTextSelectionEnd -= i;
-                        }
-                        ja2Var.setSelection(editTextSelectionEnd);
-                        return;
-                    }
-                }
-                return;
-            case 23:
-                ma2 ma2Var2 = (ma2) this.b;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) this.c;
-                if (ma2Var2.a0 != null && tL_error2.text.equals("BOOSTS_REQUIRED")) {
-                    df9.f(-ma2Var2.W, ma2Var2.b0, ma2Var2.a0);
-                    return;
-                }
-                String str2 = tL_error2.text;
-                if (str2.equals("REACTIONS_TOO_MANY")) {
-                    str2 = fj6.G(ma2Var2.R, "ReactionMaxCountError", new Object[0]);
-                }
-                v41.b0(ma2Var2).t(str2, null).j();
-                return;
-            case 24:
-                nn nnVar3 = (nn) this.c;
-                ma2 ma2Var3 = ((ka2) this.b).j2;
-                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ma2Var3.h.getText());
-                for (nn nnVar4 : (nn[]) spannableStringBuilder2.getSpans(0, spannableStringBuilder2.length(), nn.class)) {
-                    if (nnVar4 == nnVar3) {
-                        int editTextSelectionEnd2 = ma2Var3.h.getEditTextSelectionEnd();
-                        int spanEnd2 = spannableStringBuilder2.getSpanEnd(nnVar4);
-                        int spanStart2 = spannableStringBuilder2.getSpanStart(nnVar4);
-                        ma2Var3.h.getText().delete(spanStart2, spanEnd2);
-                        int i2 = spanEnd2 - spanStart2;
-                        ja2 ja2Var2 = ma2Var3.h;
-                        if (spanEnd2 <= editTextSelectionEnd2) {
-                            editTextSelectionEnd2 -= i2;
-                        }
-                        ja2Var2.setSelection(editTextSelectionEnd2);
-                        return;
-                    }
-                }
-                return;
-            case 25:
-                bb2 bb2Var = (bb2) this.b;
-                bb2Var.getClass();
-                bb2Var.presentFragment(sbb.m0((bxb) this.c, true));
-                return;
-            case 26:
-                ob2 ob2Var = (ob2) this.b;
-                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) this.c;
-                z = (tL_error3 == null || !tL_error3.text.equals("CHANNELS_ADMIN_PUBLIC_TOO_MUCH")) ? true : true;
-                ob2Var.g0 = z;
-                if (!z && ob2Var.getUserConfig().p() && !ob2Var.h0 && ob2Var.y != null) {
-                    ob2Var.h0 = true;
-                    ob2Var.q0();
-                    ob2Var.getConnectionsManager().sendRequest(new TLMethod<>(), new cb2(ob2Var, (byte) 1));
-                    return;
-                }
-                return;
-            case 27:
-                ob2 ob2Var2 = (ob2) this.b;
-                String str3 = (String) this.c;
-                ?? tLMethod = new TLMethod();
-                tLMethod.username = str3;
-                tLMethod.channel = ob2Var2.getMessagesController().j1(ob2Var2.d0);
-                ob2Var2.l0 = ob2Var2.getConnectionsManager().sendRequest(tLMethod, new dp0(ob2Var2, str3, (Object) tLMethod, (byte) 18), 2);
-                return;
-            case 28:
-                ((rb2) this.b).c.d();
-                ((r51) this.c).run();
-                return;
-            default:
-                ((ec2) this.b).h0((ze[]) this.c);
-                return;
+                canvas.drawCircle(f3, f4, ((max / 2.0f) + pm.M(2.0f)) * i2 * this.j0, paint);
+            }
         }
+        draw(canvas);
+    }
+
+    @Override
+    public void draw(Canvas canvas) {
+        if (!this.L) {
+            super.draw(canvas);
+            return;
+        }
+        canvas.saveLayerAlpha(-pm.M(6.0f), -pm.M(6.0f), getWidth(), getHeight(), 255, 31);
+        super.draw(canvas);
+        RectF rectF = this.B0;
+        float M = pm.M(18.0f) / 2.0f;
+        float M2 = (rectF.left + M) - pm.M(6.0f);
+        float M3 = (rectF.top + M) - pm.M(6.0f);
+        canvas.drawCircle(M2, M3, pm.M(2.0f) + M, ave.ym);
+        canvas.drawCircle(M2, M3, M, this.J);
+        if (this.M == null) {
+            Drawable mutate = getContext().getResources().getDrawable(2131231990).mutate();
+            this.M = mutate;
+            int i = this.x0;
+            this.N = i;
+            mutate.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+        }
+        if (this.N != this.x0) {
+            Drawable drawable = this.M;
+            int i2 = this.x0;
+            this.N = i2;
+            drawable.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
+        }
+        this.M.setBounds((int) (M2 - pm.M(8.0f)), (int) (M3 - pm.M(8.0f)), (int) (M2 + pm.M(8.0f)), (int) (M3 + pm.M(8.0f)));
+        this.M.draw(canvas);
+        canvas.restore();
+    }
+
+    public boolean e() {
+        return false;
+    }
+
+    public boolean f() {
+        return true;
+    }
+
+    public final void g(int i, boolean z) {
+        String valueOf;
+        if (i <= 0) {
+            valueOf = "";
+        } else {
+            valueOf = String.valueOf(i);
+        }
+        this.i0.t(valueOf, z, true);
+        invalidate();
+    }
+
+    public int getCircleHeight() {
+        int i = this.P;
+        if (i >= 0) {
+            return i;
+        }
+        return getMeasuredHeight() - pm.M(8.0f);
+    }
+
+    public int getCircleWidth() {
+        int i = this.O;
+        if (i >= 0) {
+            return i;
+        }
+        return getMeasuredHeight() - pm.M(8.0f);
+    }
+
+    public int getFillColor() {
+        return ave.u0(ave.Je, this.c);
+    }
+
+    public final void h(boolean z) {
+        long j;
+        float f = -3.0f;
+        if (this.c0 == z && ((!z || Math.abs(this.d0 - (-3.0f)) < 0.01f) && this.a0)) {
+            return;
+        }
+        this.a0 = true;
+        if (!this.c0 && z) {
+            this.f0.f(true, 0.0f);
+        }
+        un unVar = this.e0;
+        if (z && unVar.c >= 1.0f) {
+            j = 650;
+        } else {
+            j = 0;
+        }
+        unVar.f = (int) j;
+        this.c0 = z;
+        if (!z) {
+            f = 1.0f;
+        }
+        this.d0 = f;
+        invalidate();
+    }
+
+    public final void i(int i, long j, boolean z) {
+        if (this.w == j && this.x == i) {
+            return;
+        }
+        this.w = j;
+        this.x = i;
+        int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        boolean z2 = false;
+        wo woVar = this.H;
+        if (i2 > 0) {
+            woVar.t(n2b.h1(false, "⭐️".concat(rf6.E(j * Math.max(1, i), ',')), this.U), z, true);
+        } else {
+            woVar.t("", z, true);
+        }
+        if (!z) {
+            if (this.w > 0) {
+                z2 = true;
+            }
+            this.I.a(z2);
+            return;
+        }
+        invalidate();
+    }
+
+    public boolean j() {
+        return this instanceof w02;
+    }
+
+    public final void k() {
+        int u0;
+        boolean z = this.K;
+        wue wueVar = this.c;
+        if (z) {
+            u0 = -1;
+        } else {
+            u0 = ave.u0(ave.Je, wueVar);
+        }
+        int u02 = ave.u0(ave.Fl, wueVar);
+        int u03 = ave.u0(ave.Nf, wueVar);
+        if (u0 != this.x0 || u02 != this.y0 || u03 != this.z0) {
+            this.x0 = u0;
+            this.y0 = u02;
+            this.z0 = u03;
+            Drawable drawable = this.e;
+            PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+            drawable.setColorFilter(new PorterDuffColorFilter(u0, mode));
+            this.f.setColorFilter(new PorterDuffColorFilter(Color.argb(180, Color.red(u02), Color.green(u02), Color.blue(u02)), mode));
+            this.h.setColorFilter(new PorterDuffColorFilter(u03, mode));
+        }
+        boolean z2 = this.K;
+        Paint paint = this.J;
+        if (z2) {
+            paint.setColor(ave.u0(ave.Je, wueVar));
+        } else if (j()) {
+            paint.setColor(getFillColor());
+        } else {
+            paint.setColor(en2.p(-1, 75));
+        }
+    }
+
+    public final int l() {
+        getMeasuredHeight();
+        return m();
+    }
+
+    public final int m() {
+        float f;
+        float f2;
+        float f3 = 0.0f;
+        if (f()) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        if (this.w > 0) {
+            f3 = 1.0f;
+        }
+        float circleWidth = this.S + getCircleWidth() + this.S;
+        int M = pm.M(18.0f);
+        if (this.K) {
+            f2 = 20.0f;
+        } else {
+            f2 = 22.0f;
+        }
+        return (int) pm.V1(circleWidth, pm.M(f2) + M + this.H.d, f3 * f);
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r44) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bz1.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bz1.onTouchEvent(android.view.MotionEvent):boolean");
+    }
+
+    public void setBlurredBackgroundDrawable(cn0 cn0Var) {
+        this.v0 = cn0Var;
+        cn0Var.s(pm.M(22.0f));
+        this.v0.r(pm.M(4.0f));
+    }
+
+    public void setCircleSize(int i) {
+        this.O = i;
+        this.P = i;
+    }
+
+    public void setEffect(long j) {
+        sx3 sx3Var;
+        alb b1 = gg7.w1(zhf.w0).b1(j);
+        if (b1 != null) {
+            sx3Var = wx3.g(b1.emoticon);
+        } else {
+            sx3Var = null;
+        }
+        setEmoji(sx3Var);
+    }
+
+    public void setEmoji(Drawable drawable) {
+        this.n.g(drawable, true);
+    }
+
+    public void setEphemeralFactor(float f) {
+        if (this.r != f) {
+            this.r = f;
+            invalidate();
+        }
+    }
+
+    public void setIconDimmed(boolean z) {
+        if (this.a != z) {
+            this.a = z;
+            invalidate();
+        }
+    }
+
+    public void setLocked(boolean z) {
+        if (this.L == z) {
+            return;
+        }
+        this.L = z;
+        invalidate();
+    }
+
+    @Override
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+        this.W.c(z);
+    }
+
+    public void setResourceId(int i) {
+        if (this.d != i) {
+            this.d = i;
+            this.e = getContext().getResources().getDrawable(i).mutate();
+            this.f = getContext().getResources().getDrawable(i).mutate();
+            this.h = getContext().getResources().getDrawable(i).mutate();
+            invalidate();
+        }
+    }
+
+    public void setSameWidthFactor(float f) {
+        if (this.s != f) {
+            this.s = f;
+            invalidate();
+        }
+    }
+
+    @Override
+    public void setScrimHidden(boolean z) {
+        of4.a(this, z);
+    }
+
+    public void setScrimViewBackgroundColor(int i) {
+        this.Q = i;
+        this.R.setColor(i);
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.i0 && drawable != this.n && drawable != this.H && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

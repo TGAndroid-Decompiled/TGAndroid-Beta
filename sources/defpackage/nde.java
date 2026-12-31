@@ -1,52 +1,33 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class nde extends TLMethod {
     private int flags;
-    public boolean forwards_first;
-    public int id;
-    public boolean just_contacts;
-    public int limit;
-    public String offset;
-    public g8c peer;
-    public String q;
-    public boolean reactions_first;
+    public boolean force;
+    public ArrayList<y0c> order;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return rkd.TLdeserialize(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "stories.getStoryViewsList";
+        return "messages.reorderPinnedSavedDialogs";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2127707223);
-        boolean z = true;
-        int flag = TLObject.setFlag(this.flags, 1, this.just_contacts);
+        outputSerializedData.writeInt32(-1955502713);
+        int flag = TLObject.setFlag(this.flags, 1, this.force);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 4, this.reactions_first);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 8, this.forwards_first);
-        this.flags = flag3;
-        if (this.q == null) {
-            z = false;
-        }
-        int flag4 = TLObject.setFlag(flag3, 2, z);
-        this.flags = flag4;
-        outputSerializedData.writeInt32(flag4);
-        this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.q);
-        }
-        outputSerializedData.writeInt32(this.id);
-        outputSerializedData.writeString(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(flag);
+        Vector.serialize(outputSerializedData, this.order);
     }
 }

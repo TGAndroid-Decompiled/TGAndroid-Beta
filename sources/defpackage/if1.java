@@ -1,83 +1,24 @@
 package defpackage;
+public final class if1 implements omf {
+    public final byte a;
+    public final s25 b;
 
-import android.animation.ValueAnimator;
-import java.net.URL;
-public final class if1 {
-    public int a;
-    public long b;
-    public Object c;
-
-    public if1(int i, URL url, long j) {
-        this.a = i;
-        this.c = url;
-        this.b = j;
-    }
-
-    public final void a(nm0 nm0Var, o79 o79Var) {
-        long j;
-        boolean z;
-        int i;
-        int b = zzh.b(nm0Var);
-        if (nm0Var != null) {
-            j = nm0Var.a;
-        } else {
-            j = Long.MIN_VALUE;
-        }
-        if (j == this.b && this.a >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.b = j;
-        ValueAnimator valueAnimator = (ValueAnimator) this.c;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.c = null;
-        }
-        if (z && (i = this.a) != b) {
-            ValueAnimator ofInt = ValueAnimator.ofInt(i, b);
-            ofInt.addUpdateListener(new rl(this, o79Var, (byte) 28));
-            ofInt.setInterpolator(i63.f);
-            ofInt.setDuration(200L);
-            this.c = ofInt;
-            ofInt.start();
-            return;
-        }
+    public if1(s25 s25Var, byte b) {
         this.a = b;
-        o79Var.a(b);
+        this.b = s25Var;
     }
 
-    public final synchronized long b(int i) {
-        if (i != 429 && (i < 500 || i >= 600)) {
-            return 86400000L;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        s25 s25Var = this.b;
+        switch (b) {
+            case 0:
+                s25Var.flush();
+                return;
+            default:
+                s25Var.b();
+                return;
         }
-        return (long) Math.min(Math.pow(2.0d, this.a) + ((long) (Math.random() * 1000.0d)), 1800000.0d);
-    }
-
-    public final synchronized boolean c() {
-        boolean z;
-        if (this.a != 0) {
-            ((ybf) this.c).a.getClass();
-            if (System.currentTimeMillis() <= this.b) {
-                z = false;
-            }
-        }
-        z = true;
-        return z;
-    }
-
-    public final synchronized void d() {
-        this.a = 0;
-    }
-
-    public final synchronized void e(int i) {
-        if ((i < 200 || i >= 300) && i != 401 && i != 404) {
-            this.a++;
-            long b = b(i);
-            ((ybf) this.c).a.getClass();
-            this.b = System.currentTimeMillis() + b;
-            return;
-        }
-        d();
     }
 }

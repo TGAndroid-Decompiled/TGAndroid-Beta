@@ -1,6 +1,17 @@
 package defpackage;
+public final class t8i implements lw7 {
+    public static final t8i a = new Object();
 
-import android.database.Cursor;
-public final class t8i {
-    public Cursor a;
+    static {
+        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

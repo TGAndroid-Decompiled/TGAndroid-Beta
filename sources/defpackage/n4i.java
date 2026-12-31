@@ -1,17 +1,12 @@
 package defpackage;
-public final class n4i implements s08 {
-    public static final n4i a = new Object();
 
-    static {
-        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)));
-    }
+import java.util.List;
+public interface n4i extends List {
+    Object e(int i);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    void f(bwh bwhVar);
+
+    List zzd();
+
+    n4i zze();
 }

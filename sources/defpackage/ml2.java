@@ -1,63 +1,73 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public abstract class ml2 extends Drawable {
-    public final Paint a;
-    public long b;
-    public final RectF c;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.widget.FrameLayout;
+public final class ml2 extends FrameLayout {
+    public final mx a;
+    public il2 b;
+    public yjf c;
     public float d;
     public boolean e;
-    public int f;
-    public int g;
+    public ValueAnimator f;
 
-    public ml2(float f) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.c = new RectF();
-        this.g = 255;
-        paint.setColor(-1);
-        paint.setStrokeWidth(nm.M(f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStyle(Paint.Style.STROKE);
-        this.f = nm.M(8.0f);
+    public ml2(Activity activity, xm4 xm4Var) {
+        super(activity);
+        mx mxVar = new mx(this, activity);
+        this.a = mxVar;
+        mxVar.setAdapter(new kl2(this, activity, xm4Var, (byte) 0));
+        mxVar.setLayoutManager(new l86(0, false));
+        mxVar.setClipToPadding(false);
+        mxVar.setVisibility(8);
+        mxVar.setWillNotDraw(false);
+        mxVar.setOnItemClickListener(new t(this, (byte) 15));
+        addView(mxVar, g2i.c(56.0f, -1));
     }
 
-    public int a() {
-        return yle.v0(null, yle.Zf, false);
+    public final void a(boolean z, boolean z2) {
+        ValueAnimator valueAnimator = this.f;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        if (this.e == z) {
+            return;
+        }
+        this.e = z;
+        float f = 0.0f;
+        int i = 0;
+        mx mxVar = this.a;
+        if (z2) {
+            mxVar.setVisibility(0);
+            float f2 = this.d;
+            if (z) {
+                f = 1.0f;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+            this.f = ofFloat;
+            ofFloat.addUpdateListener(new ls1(this, (byte) 17));
+            this.f.addListener(new a8(this, z, (byte) 20));
+            this.f.setInterpolator(t43.h);
+            this.f.setDuration(340L);
+            this.f.start();
+            return;
+        }
+        if (z) {
+            f = 1.0f;
+        }
+        this.d = f;
+        mxVar.invalidate();
+        if (!z) {
+            i = 8;
+        }
+        mxVar.setVisibility(i);
     }
 
-    @Override
-    public final void draw(android.graphics.Canvas r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ml2.draw(android.graphics.Canvas):void");
+    public void setOnLayoutClick(yjf yjfVar) {
+        this.c = yjfVar;
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return nm.M(24.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return nm.M(24.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    public ml2() {
-        this(2.0f);
+    public void setSelected(il2 il2Var) {
+        this.b = il2Var;
+        pm.a4(this.a);
     }
 }

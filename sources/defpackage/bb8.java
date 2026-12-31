@@ -1,79 +1,60 @@
 package defpackage;
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class bb8 implements Runnable {
-    public final byte a;
-    public final db8 b;
-    public final TLRPC.TL_error c;
-    public final TLObject d;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+public final class bb8 implements b99 {
+    public final xb8 a;
 
-    public bb8(db8 db8Var, TLObject tLObject, TLRPC.TL_error tL_error) {
-        this.a = (byte) 0;
-        this.b = db8Var;
-        this.d = tLObject;
-        this.c = tL_error;
+    public bb8(xb8 xb8Var) {
+        this.a = xb8Var;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                db8 db8Var = this.b;
-                TLObject tLObject = this.d;
-                TLRPC.TL_error tL_error = this.c;
-                mb8 mb8Var = db8Var.e;
-                if (tLObject instanceof Vector) {
-                    mb8Var.H = new r5d();
-                    Vector vector = (Vector) tLObject;
-                    int size = vector.objects.size();
-                    for (int i = 0; i < size; i++) {
-                        mb8Var.H.values.add((xpc) vector.objects.get(i));
-                    }
-                    db8Var.a();
-                    return;
-                }
-                if ("APP_VERSION_OUTDATED".equals(tL_error.text)) {
-                    qk.u0(mb8Var.getParentActivity(), fj6.M0(2131743235, null), true);
-                } else {
-                    mb8Var.X1(fj6.M0(2131689472, null), tL_error.text);
-                }
-                mb8Var.Y1(true, false);
-                return;
-            case 1:
-                db8 db8Var2 = this.b;
-                TLRPC.TL_error tL_error2 = this.c;
-                TLObject tLObject2 = this.d;
-                if (tL_error2 == null) {
-                    j6d j6dVar = (j6d) tLObject2;
-                    db8Var2.e.N = j6dVar;
-                    TwoStepVerificationActivity.n0(j6dVar);
-                    db8Var2.b();
-                    return;
-                }
-                return;
-            default:
-                db8 db8Var3 = this.b;
-                TLRPC.TL_error tL_error3 = this.c;
-                TLObject tLObject3 = this.d;
-                if (tL_error3 == null) {
-                    j6d j6dVar2 = (j6d) tLObject3;
-                    db8Var3.e.N = j6dVar2;
-                    TwoStepVerificationActivity.n0(j6dVar2);
-                    Utilities.e.b(new s28(db8Var3, db8Var3.b, db8Var3.d, (byte) 6));
-                    return;
-                }
-                return;
+    public final boolean C0() {
+        return this.a.A0();
+    }
+
+    @Override
+    public final boolean O1() {
+        return false;
+    }
+
+    @Override
+    public final void o0(View view, p99 p99Var, boolean z, boolean z2) {
+        xb8 xb8Var = this.a;
+        if (!z) {
+            xb8Var.X(new jf7(this, view, p99Var, z, z2));
+        } else {
+            sk.X(xb8Var.g2, xb8Var.f1, 1, new vv1(this, z, p99Var, view));
         }
     }
 
-    public bb8(db8 db8Var, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = db8Var;
-        this.c = tL_error;
-        this.d = tLObject;
+    @Override
+    public final void o1(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+        xb8 xb8Var = this.a;
+        Paint paint = xb8Var.R1;
+        sq sqVar = xb8Var.t1;
+        float f4 = -f2;
+        float f5 = -f3;
+        sqVar.m(f4, f5, xb8Var.getMeasuredWidth() + f4, xb8Var.getMeasuredHeight() + f5);
+        if (f > 0.0f) {
+            canvas.drawRoundRect(rectF, f, f, (Paint) sqVar.a);
+            canvas.drawRoundRect(rectF, f, f, paint);
+            return;
+        }
+        canvas.drawRect(rectF, (Paint) sqVar.a);
+        canvas.drawRect(rectF, paint);
+    }
+
+    @Override
+    public final boolean p0() {
+        return true;
+    }
+
+    @Override
+    public final void p1() {
+        ((web) this.a.u1).b(false);
     }
 }

@@ -1,33 +1,34 @@
 package defpackage;
-public abstract class qi0 implements iu6 {
-    public final long a;
-    public final long b;
-    public long c;
 
-    public qi0(long j, long j2) {
-        this.a = j;
-        this.b = j2;
-        this.c = j - 1;
+import j$.util.Objects;
+public final class qi0 {
+    public final String a;
+    public final String b;
+    public final int c;
+    public final int d;
+
+    public qi0(int i, int i2, String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = i2;
     }
 
-    public final void a() {
-        long j = this.c;
-        if (j >= this.a && j <= this.b) {
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        wa5.o();
+        if (!(obj instanceof qi0)) {
+            return false;
+        }
+        qi0 qi0Var = (qi0) obj;
+        if (this.c == qi0Var.c && this.d == qi0Var.d && Objects.equals(this.a, qi0Var.a) && Objects.equals(this.b, qi0Var.b)) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final boolean next() {
-        boolean z;
-        long j = this.c + 1;
-        this.c = j;
-        if (j > this.b) {
-            z = true;
-        } else {
-            z = false;
-        }
-        return !z;
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, Integer.valueOf(this.c), Integer.valueOf(this.d));
     }
 }

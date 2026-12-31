@@ -1,8 +1,15 @@
 package defpackage;
+public abstract class byh {
+    public final byte a = 1;
 
-import android.os.IInterface;
-public interface byh extends IInterface {
-    void t(ubh ubhVar);
+    public abstract Object d();
 
-    void zze();
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return d().toString();
+            default:
+                return super.toString();
+        }
+    }
 }

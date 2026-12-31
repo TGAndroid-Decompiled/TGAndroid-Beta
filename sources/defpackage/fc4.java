@@ -1,85 +1,50 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.view.ActionMode;
-import android.view.Menu;
-public final class fc4 extends ox3 {
-    public final rm i2;
-    public int j2;
-    public final uo k2;
-    public final int l2;
-    public final ule m2;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
+public final class fc4 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
 
-    public fc4(Activity activity, ule uleVar, int i, ule uleVar2) {
-        super(activity, uleVar);
-        this.l2 = i;
-        this.m2 = uleVar2;
-        this.i2 = new rm(this);
-        uo uoVar = new uo(false, true, true);
-        this.k2 = uoVar;
-        uoVar.n(0.2f, 160L, i63.h);
-        uoVar.w(nm.M(15.33f));
-        uoVar.setCallback(this);
-        uoVar.b = 5;
+    public fc4(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = i;
+        this.c = obj2;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        super.dispatchDraw(canvas);
-        if (this.j2 < 0) {
-            i = yle.j7;
-        } else {
-            i = yle.J5;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        Object obj = this.c;
+        int i = this.b;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                mc4 mc4Var = (mc4) obj2;
+                mc4Var.K = i;
+                mc4Var.L = 0.0f;
+                ((xx3) obj).run();
+                for (int i2 = 0; i2 < mc4Var.getChildCount(); i2++) {
+                    mc4Var.getChildAt(i2).setAlpha(0.0f);
+                    mc4Var.getChildAt(i2).setTranslationY(pm.M(6.0f));
+                }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                mc4Var.N = ofFloat;
+                ofFloat.addUpdateListener(new nb4(this, (byte) 3));
+                ofFloat.addListener(new qf2(this, (byte) 28));
+                ofFloat.setDuration(360L);
+                ofFloat.setInterpolator(t43.h);
+                ofFloat.start();
+                return;
+            default:
+                yq yqVar = (yq) obj2;
+                ((rb9) yqVar.d).scrollBy(0, i - ((int[]) obj)[0]);
+                yqVar.c = null;
+                return;
         }
-        int a = this.i2.a(yle.u0(i, this.m2), false);
-        uo uoVar = this.k2;
-        uoVar.u(a);
-        uoVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-        uoVar.draw(canvas);
-    }
-
-    @Override
-    public final void o(ActionMode actionMode, Menu menu) {
-        if (menu.findItem(2131296493) != null) {
-            return;
-        }
-        menu.removeItem(16908341);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(fj6.M0(2131753626, null));
-        spannableStringBuilder.setSpan(new s6f(nm.o()), 0, spannableStringBuilder.length(), 33);
-        menu.add(2131296498, 2131296493, 6, spannableStringBuilder);
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(fj6.M0(2131748729, null));
-        spannableStringBuilder2.setSpan(new s6f(nm.r1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
-        menu.add(2131296498, 2131296499, 7, spannableStringBuilder2);
-        menu.add(2131296498, 2131296500, 8, fj6.M0(2131751667, null));
-        menu.add(2131296498, 2131296505, 9, fj6.M0(2131745868, null));
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        String valueOf;
-        super.onTextChanged(charSequence, i, i2, i3);
-        uo uoVar = this.k2;
-        if (uoVar != null) {
-            this.j2 = this.l2 - charSequence.length();
-            uoVar.a();
-            if (this.j2 > 4) {
-                valueOf = "";
-            } else {
-                valueOf = String.valueOf(this.j2);
-            }
-            uoVar.t(valueOf, true, true);
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.k2 && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
     }
 }

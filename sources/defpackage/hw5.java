@@ -1,23 +1,31 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class hw5 extends c4 {
-    public static final Parcelable.Creator<hw5> CREATOR = new o4h((byte) 0);
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
+public final class hw5 extends ClickableSpan {
+    public final sy0[] a;
+    public final csb b;
 
-    public final boolean equals(Object obj) {
-        if (this == obj || (obj instanceof hw5)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return 0;
+    public hw5(sy0[] sy0VarArr, csb csbVar) {
+        this.a = sy0VarArr;
+        this.b = csbVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        n0i.s(parcel, n0i.r(parcel, 20293));
+    public final void onClick(View view) {
+        this.a[0].dismiss();
+        e T = LaunchActivity.T();
+        if (T != null) {
+            T.presentFragment(ProfileActivity.m3(this.b.user_id));
+        }
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

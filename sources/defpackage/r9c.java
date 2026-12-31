@@ -2,35 +2,49 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class r9c extends m9c {
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z) & (-257);
-        this.reply_to_msg_id = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.top_msg_id = inputSerializedData.readInt32(z);
+public abstract class r9c extends TLObject {
+    public s9c coordinates;
+    public boolean dark;
+    public boolean flipped;
+    public qqc reaction;
+
+    public static r9c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        switch (i) {
+            case -1300094593:
+                tLObject = new TLObject();
+                break;
+            case -1098720356:
+                tLObject = new TLObject();
+                break;
+            case -891992787:
+                tLObject = new TLObject();
+                break;
+            case -544523486:
+                tLObject = new TLObject();
+                break;
+            case 340088945:
+                tLObject = new TLObject();
+                break;
+            case 577893055:
+                tLObject = new TLObject();
+                break;
+            case 926421125:
+                tLObject = new TLObject();
+                break;
+            case 1235637404:
+                tLObject = new TLObject();
+                break;
+            case 1468491885:
+                tLObject = new TLObject();
+                break;
+            case 1996756655:
+                tLObject = new TLObject();
+                break;
+            default:
+                tLObject = null;
+                break;
         }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.reply_to_peer_id = g8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.quote_text = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.quote_entities = Vector.deserialize(inputSerializedData, new r67((byte) 28), z);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.quote_offset = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.monoforum_peer_id = g8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            this.todo_item_id = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 128)) {
-            this.poll_option = inputSerializedData.readByteArray(z);
-        }
+        return (r9c) TLObject.TLdeserialize("MediaArea", tLObject, inputSerializedData, i, z);
     }
 }

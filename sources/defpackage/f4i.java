@@ -1,107 +1,126 @@
 package defpackage;
-
-import java.io.ByteArrayOutputStream;
-import java.util.ArrayList;
 public abstract class f4i {
-    public static int[] a;
-
-    public static int a(ArrayList arrayList, ls6 ls6Var) {
-        int size = arrayList.size();
-        ArrayList arrayList2 = ls6Var.a;
-        int size2 = arrayList2.size();
-        int i = 0;
-        while (i < size2) {
-            Object obj = arrayList2.get(i);
-            i++;
-            yue yueVar = (yue) obj;
-            ?? obj2 = new Object();
-            obj2.a = yueVar.a;
-            obj2.b = yueVar.b;
-            obj2.c = yueVar.c;
-            obj2.d = new int[yueVar.d.length];
-            int i2 = 0;
-            while (true) {
-                int[] iArr = yueVar.d;
-                if (i2 < iArr.length) {
-                    obj2.d[i2] = iArr[i2] + size;
-                    i2++;
-                }
-            }
-            arrayList.add(obj2);
-        }
-        return ls6Var.b + size;
-    }
-
-    public static ls6 b(byte[] bArr) {
-        boolean z;
-        if (c(0, 4, bArr) == -1242653582) {
-            int i = bArr[4];
-            if ((i & 128) != 0) {
-                z = true;
+    public static xp a(h48 h48Var) {
+        String str;
+        int m = h48Var.m();
+        if (h48Var.m() == 1684108385) {
+            int m2 = h48Var.m();
+            byte[] bArr = f01.a;
+            int i = m2 & 16777215;
+            if (i == 13) {
+                str = "image/jpeg";
+            } else if (i == 14) {
+                str = "image/png";
             } else {
-                z = false;
+                str = null;
             }
-            int i2 = i & 7;
-            int i3 = bArr[5] & 255;
-            int c = c(6, i2, bArr);
-            int i4 = 6 + i2;
-            int c2 = c(i4, i2, bArr);
-            int i5 = i4 + i2 + i2 + i3;
-            if (c2 == 1) {
-                int c3 = c(i5, i2, bArr);
-                int i6 = i5 + i2;
-                if (z) {
-                    i6 += i3 * c;
-                }
-                ?? obj = new Object();
-                obj.a = new ArrayList();
-                obj.b = c3;
-                for (int i7 = 0; i7 < c; i7++) {
-                    ?? obj2 = new Object();
-                    int i8 = i6 + 1;
-                    int i9 = bArr[i6];
-                    obj2.a = i9 & 255;
-                    int i10 = i6 + 2;
-                    int i11 = bArr[i8] & 255;
-                    obj2.b = i11;
-                    if ((i9 & 16) == 0) {
-                        int i12 = i9 & 7;
-                        int i13 = (i11 + 1) / 2;
-                        byte[] bArr2 = new byte[i13];
-                        obj2.c = bArr2;
-                        System.arraycopy(bArr, i10, bArr2, 0, i13);
-                        i6 = i10 + i13;
-                        obj2.d = new int[i12];
-                        for (int i14 = 0; i14 < i12; i14++) {
-                            obj2.d[i14] = c(i6, i2, bArr);
-                            i6 += i2;
-                        }
-                        obj.a.add(obj2);
-                    } else {
-                        ej6.j("Cells with cached hashes are not supported");
-                        return null;
-                    }
-                }
-                return obj;
+            if (str == null) {
+                qp8.q(i, "Unrecognized cover art flags: ", "MetadataUtil");
+                return null;
             }
-            ej6.j("Expected one root cell");
-            return null;
+            h48Var.O(4);
+            int i2 = m - 16;
+            byte[] bArr2 = new byte[i2];
+            h48Var.k(0, i2, bArr2);
+            return new xp(3, str, null, bArr2);
         }
-        ej6.j("Unsupported BOC");
+        log.g("MetadataUtil", "Failed to parse cover art attribute");
         return null;
     }
 
-    public static int c(int i, int i2, byte[] bArr) {
-        int i3 = 0;
-        for (int i4 = 0; i4 < i2; i4++) {
-            i3 = (i3 << 8) | (bArr[i + i4] & 255);
+    public static ise b(int i, h48 h48Var, String str) {
+        int m = h48Var.m();
+        if (h48Var.m() == 1684108385 && m >= 22) {
+            h48Var.O(10);
+            int H = h48Var.H();
+            if (H > 0) {
+                String valueOf = String.valueOf(H);
+                int H2 = h48Var.H();
+                if (H2 > 0) {
+                    valueOf = valueOf + "/" + H2;
+                }
+                return new ise(str, null, vr5.u(valueOf));
+            }
         }
-        return i3;
+        log.g("MetadataUtil", "Failed to parse index/count attribute: ".concat(zx5.e(i)));
+        return null;
     }
 
-    public static void d(ByteArrayOutputStream byteArrayOutputStream, int i, int i2) {
-        for (int i3 = i2 - 1; i3 >= 0; i3--) {
-            byteArrayOutputStream.write((i >>> (i3 << 3)) & 255);
+    public static int c(h48 h48Var) {
+        int m = h48Var.m();
+        if (h48Var.m() == 1684108385) {
+            h48Var.O(8);
+            int i = m - 16;
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        if (i == 4 && (h48Var.j() & 128) == 0) {
+                            return h48Var.E();
+                        }
+                    } else {
+                        return h48Var.D();
+                    }
+                } else {
+                    return h48Var.H();
+                }
+            } else {
+                return h48Var.A();
+            }
+        }
+        log.g("MetadataUtil", "Failed to parse data atom to int");
+        return -1;
+    }
+
+    public static fp5 d(int i, String str, h48 h48Var, boolean z, boolean z2) {
+        int c = c(h48Var);
+        if (z2) {
+            c = Math.min(1, c);
+        }
+        if (c >= 0) {
+            if (z) {
+                return new ise(str, null, vr5.u(Integer.toString(c)));
+            }
+            return new mn2("und", str, Integer.toString(c));
+        }
+        log.g("MetadataUtil", "Failed to parse uint8 attribute: ".concat(zx5.e(i)));
+        return null;
+    }
+
+    public static ise e(int i, h48 h48Var, String str) {
+        int m = h48Var.m();
+        if (h48Var.m() == 1684108385) {
+            h48Var.O(8);
+            return new ise(str, null, vr5.u(h48Var.w(m - 16)));
+        }
+        log.g("MetadataUtil", "Failed to parse text attribute: ".concat(zx5.e(i)));
+        return null;
+    }
+
+    public static void f(int i, ij7 ij7Var, pq4 pq4Var, ij7 ij7Var2, ij7... ij7VarArr) {
+        gj7[] gj7VarArr;
+        if (ij7Var2 == null) {
+            ij7Var2 = new ij7(new gj7[0]);
+        }
+        if (ij7Var != null) {
+            tr5 p = vr5.p();
+            for (gj7 gj7Var : ij7Var.a) {
+                if (eq6.class.isAssignableFrom(gj7Var.getClass())) {
+                    p.c((gj7) eq6.class.cast(gj7Var));
+                }
+            }
+            mp4 listIterator = p.g().listIterator(0);
+            while (listIterator.hasNext()) {
+                eq6 eq6Var = (eq6) listIterator.next();
+                if (!eq6Var.a.equals("com.android.capture.fps") || i == 2) {
+                    ij7Var2 = ij7Var2.a(eq6Var);
+                }
+            }
+        }
+        for (ij7 ij7Var3 : ij7VarArr) {
+            ij7Var2 = ij7Var2.b(ij7Var3);
+        }
+        if (ij7Var2.a.length > 0) {
+            pq4Var.l = ij7Var2;
         }
     }
 }

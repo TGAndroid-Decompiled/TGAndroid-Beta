@@ -1,162 +1,52 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class e5g extends View {
-    public int H;
-    public float I;
-    public boolean J;
-    public boolean K;
-    public float L;
-    public float M;
-    public float N;
-    public AnimatorSet O;
-    public d5g P;
-    public boolean Q;
-    public final w30 R;
-    public final Drawable a;
-    public final Drawable b;
-    public final Drawable c;
-    public final Drawable d;
-    public final Drawable e;
-    public final Drawable f;
-    public int h;
-    public int n;
-    public int r;
-    public int s;
-    public int w;
-    public int x;
-    public int y;
+import android.util.LongSparseArray;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.WallpapersListActivity;
+public final class e5g extends e6 {
+    public final WallpapersListActivity a;
 
-    public e5g(Context context) {
-        super(context);
-        this.Q = true;
-        this.R = new w30(this);
-        this.a = context.getResources().getDrawable(2131232906);
-        this.b = context.getResources().getDrawable(2131232907);
-        this.c = context.getResources().getDrawable(2131232910);
-        this.d = context.getResources().getDrawable(2131232911);
-        this.e = context.getResources().getDrawable(2131232908);
-        this.f = context.getResources().getDrawable(2131232909);
-    }
-
-    public final boolean a(float f) {
-        if (f < 0.0f || f > 1.0f) {
-            return false;
-        }
-        AnimatorSet animatorSet = this.O;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-        }
-        this.N = f;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.O = animatorSet2;
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(this, this.R, f));
-        this.O.setDuration(180L);
-        this.O.addListener(new fkf(this, (byte) 17));
-        this.O.start();
-        return true;
-    }
-
-    public final void b(boolean r3, float r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.e5g.b(boolean, float):void");
-    }
-
-    public float getZoom() {
-        if (this.O != null) {
-            return this.N;
-        }
-        return this.I;
+    public e5g(WallpapersListActivity wallpapersListActivity) {
+        this.a = wallpapersListActivity;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        boolean z;
-        Drawable drawable;
-        int measuredWidth = getMeasuredWidth() / 2;
-        int measuredHeight = getMeasuredHeight() / 2;
-        if (getMeasuredWidth() > getMeasuredHeight()) {
-            z = true;
-        } else {
-            z = false;
+    public final void b(int i) {
+        poa poaVar;
+        poa poaVar2;
+        WallpapersListActivity wallpapersListActivity = this.a;
+        LongSparseArray longSparseArray = wallpapersListActivity.i0;
+        if (i == -1) {
+            poaVar = ((e) wallpapersListActivity).simpleActionBar;
+            if (poaVar.M()) {
+                longSparseArray.clear();
+                poaVar2 = ((e) wallpapersListActivity).simpleActionBar;
+                poaVar2.L();
+                wallpapersListActivity.Q0();
+                return;
+            }
+            wallpapersListActivity.finishFragment();
+        } else if (i == 4) {
+            if (wallpapersListActivity.getParentActivity() != null) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(wallpapersListActivity.getParentActivity());
+                String G = rf6.G(longSparseArray.size(), "DeleteBackground", new Object[0]);
+                bf bfVar = alertDialog$Builder.a;
+                bfVar.V = G;
+                bfVar.X = rf6.a0("DeleteChatBackgroundsAlert", null, 2131751477, new Object[0]);
+                alertDialog$Builder.j(rf6.M0(2131751521, null), new c5g(this));
+                alertDialog$Builder.g(rf6.M0(2131752532, null), null);
+                wallpapersListActivity.showDialog(bfVar);
+                TextView textView = (TextView) bfVar.d(-1);
+                if (textView != null) {
+                    bwe.X(textView, ave.k7, null);
+                }
+            }
+        } else if (i == 3) {
+            jl3 jl3Var = new jl3(of4.l(3, "onlySelect", "dialogsType", true));
+            jl3Var.H2 = new c5g(this);
+            wallpapersListActivity.presentFragment(jl3Var);
         }
-        if (z) {
-            this.h = nm.M(41.0f);
-            this.n = measuredHeight;
-            this.r = getMeasuredWidth() - nm.M(41.0f);
-            this.s = measuredHeight;
-            this.w = nm.M(18.0f) + this.h;
-            this.x = measuredHeight;
-            this.y = this.r - nm.M(18.0f);
-            this.H = measuredHeight;
-        } else {
-            this.h = measuredWidth;
-            this.n = nm.M(41.0f);
-            this.r = measuredWidth;
-            this.s = getMeasuredHeight() - nm.M(41.0f);
-            this.w = measuredWidth;
-            this.x = nm.M(18.0f) + this.n;
-            this.y = measuredWidth;
-            this.H = this.s - nm.M(18.0f);
-        }
-        int M = this.h - nm.M(7.0f);
-        int M2 = this.n - nm.M(7.0f);
-        int M3 = nm.M(7.0f) + this.h;
-        int M4 = nm.M(7.0f) + this.n;
-        Drawable drawable2 = this.a;
-        drawable2.setBounds(M, M2, M3, M4);
-        drawable2.draw(canvas);
-        int M5 = this.r - nm.M(7.0f);
-        int M6 = this.s - nm.M(7.0f);
-        int M7 = nm.M(7.0f) + this.r;
-        int M8 = nm.M(7.0f) + this.s;
-        Drawable drawable3 = this.b;
-        drawable3.setBounds(M5, M6, M7, M8);
-        drawable3.draw(canvas);
-        int i = this.y;
-        int i2 = this.w;
-        int i3 = this.H;
-        int i4 = this.x;
-        float f = this.I;
-        int i5 = (int) (((i - i2) * f) + i2);
-        int i6 = (int) (((i3 - i4) * f) + i4);
-        Drawable drawable4 = this.c;
-        Drawable drawable5 = this.d;
-        if (z) {
-            drawable4.setBounds(i2, i4 - nm.M(3.0f), this.y, nm.M(3.0f) + this.x);
-            drawable5.setBounds(this.w, this.x - nm.M(3.0f), i5, nm.M(3.0f) + this.x);
-        } else {
-            drawable4.setBounds(i4, 0, i3, nm.M(6.0f));
-            drawable5.setBounds(this.x, 0, i6, nm.M(6.0f));
-            canvas.save();
-            canvas.rotate(90.0f);
-            canvas.translate(0.0f, (-this.w) - nm.M(3.0f));
-        }
-        drawable4.draw(canvas);
-        drawable5.draw(canvas);
-        if (!z) {
-            canvas.restore();
-        }
-        if (this.K) {
-            drawable = this.f;
-        } else {
-            drawable = this.e;
-        }
-        int intrinsicWidth = drawable.getIntrinsicWidth() / 2;
-        drawable.setBounds(i5 - intrinsicWidth, i6 - intrinsicWidth, i5 + intrinsicWidth, i6 + intrinsicWidth);
-        drawable.draw(canvas);
-    }
-
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.e5g.onTouchEvent(android.view.MotionEvent):boolean");
-    }
-
-    public void setDelegate(d5g d5gVar) {
-        this.P = d5gVar;
     }
 }

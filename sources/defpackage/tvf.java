@@ -1,408 +1,189 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
 import android.animation.ValueAnimator;
-import android.graphics.RectF;
-import android.os.SystemClock;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
-import android.view.animation.LinearInterpolator;
-import android.view.animation.PathInterpolator;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
-public final class tvf {
-    public final w22 a;
-    public final ViewGroup b;
-    public final View c;
-    public final btf d;
-    public final wrf e;
-    public final TL_wallet.walletTransaction f;
-    public final Runnable g;
-    public final rvf h;
-    public final btf i;
-    public final ivf j = new ivf();
-    public final PathInterpolator k = new PathInterpolator(0.3f, 0.0f, 0.8f, 0.15f);
-    public final float l;
-    public final AnimatorSet m;
-    public final RectF n;
-    public final RectF o;
-    public r0f p;
-    public boolean q;
-    public boolean r;
-    public boolean s;
-    public final long t;
-    public final qvf u;
+public final class tvf extends View {
+    public boolean H;
+    public boolean I;
+    public int J;
+    public boolean K;
+    public final ksf L;
+    public final Paint M;
+    public final Rect N;
+    public final boolean O;
+    public final hxf[] a;
+    public final hxf[] b;
+    public ValueAnimator c;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
+    public int y;
 
-    public tvf(ViewGroup viewGroup, View view, btf btfVar, wrf wrfVar, TL_wallet.walletTransaction wallettransaction, Runnable runnable, w22 w22Var) {
-        AnimatorSet animatorSet = new AnimatorSet();
-        this.m = animatorSet;
-        this.o = new RectF();
-        this.t = SystemClock.uptimeMillis();
-        this.u = new Runnable(this) {
-            public final tvf b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void run() {
-                r0f r0fVar;
-                TL_wallet.walletTransaction wallettransaction2;
-                byte b = r2;
-                tvf tvfVar = this.b;
-                switch (b) {
-                    case 0:
-                        btf btfVar2 = tvfVar.d;
-                        ViewGroup viewGroup2 = tvfVar.b;
-                        AnimatorSet animatorSet2 = tvfVar.m;
-                        btf btfVar3 = tvfVar.i;
-                        RectF rectF = tvfVar.o;
-                        RectF rectF2 = tvfVar.n;
-                        if (!tvfVar.s && !tvfVar.r) {
-                            tvfVar.e();
-                            tvfVar.c(rectF2.centerX(), rectF2.centerY(), rectF2.width());
-                            wrf wrfVar2 = tvfVar.e;
-                            TL_wallet.walletTransaction wallettransaction3 = tvfVar.f;
-                            l8f l8fVar = wrfVar2.C0[0];
-                            r0f r0fVar2 = null;
-                            if (l8fVar != null) {
-                                int i = 0;
-                                while (true) {
-                                    if (i < l8fVar.getChildCount()) {
-                                        View childAt = l8fVar.getChildAt(i);
-                                        if ((childAt instanceof r0f) && (wallettransaction2 = (r0fVar = (r0f) childAt).c0) != null && p0f.j(wallettransaction2, wallettransaction3)) {
-                                            r0fVar2 = r0fVar;
-                                        } else {
-                                            i++;
-                                        }
-                                    }
-                                }
-                            }
-                            if (r0fVar2 != null && r0fVar2.getWidth() > 0) {
-                                r0f r0fVar3 = tvfVar.p;
-                                if (r0fVar3 != r0fVar2) {
-                                    if (r0fVar3 != null) {
-                                        r0fVar3.f(false);
-                                    }
-                                    tvfVar.p = r0fVar2;
-                                    r0fVar2.f(true);
-                                }
-                                btf pendingDiamond = tvfVar.p.getPendingDiamond();
-                                if (tvfVar.q && pendingDiamond != null && pendingDiamond.getWidth() > 0 && !tvfVar.p.isLayoutRequested()) {
-                                    rectF.set(tvfVar.d(pendingDiamond));
-                                    if (rectF.centerY() > 0.0f && rectF.centerY() < viewGroup2.getHeight()) {
-                                        tvfVar.r = true;
-                                        btfVar3.c(btfVar2);
-                                        btfVar3.setAlpha(1.0f);
-                                        btfVar2.setAlpha(0.0f);
-                                        tvfVar.j.b(rectF2.centerX(), rectF2.centerY());
-                                        animatorSet2.start();
-                                        return;
-                                    }
-                                }
-                            }
-                            if (SystemClock.uptimeMillis() - tvfVar.t <= 450 && viewGroup2.isAttachedToWindow()) {
-                                tvfVar.h.postOnAnimation(tvfVar.u);
-                                return;
-                            }
-                            tvfVar.r = true;
-                            btfVar3.setAlpha(0.0f);
-                            animatorSet2.setDuration(180L);
-                            animatorSet2.start();
-                            return;
-                        }
-                        return;
-                    default:
-                        tvfVar.q = true;
-                        return;
-                }
-            }
-        };
-        this.a = w22Var;
-        this.b = viewGroup;
-        this.c = view;
-        this.d = btfVar;
-        this.l = btfVar.getAlpha();
-        this.e = wrfVar;
-        this.f = wallettransaction;
-        this.g = runnable;
-        RectF a = a(btfVar, viewGroup);
-        this.n = a;
-        rvf rvfVar = new rvf(this, viewGroup.getContext());
-        this.h = rvfVar;
-        rvfVar.setClipChildren(false);
-        rvfVar.setClipToPadding(false);
-        rvfVar.setClickable(true);
-        btf btfVar2 = new btf(60, viewGroup.getContext(), true);
-        this.i = btfVar2;
-        btfVar2.setContinuousRotation(540.0f);
-        btfVar2.c(btfVar);
-        btfVar2.setAlpha(0.0f);
-        rvfVar.addView(btfVar2, euh.e(60, 60, 51));
-        viewGroup.addView(rvfVar, new ViewGroup.LayoutParams(-1, -1));
-        c(a.centerX(), a.centerY(), a.width());
-        btfVar2.l(new Runnable(this) {
-            public final tvf b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void run() {
-                r0f r0fVar;
-                TL_wallet.walletTransaction wallettransaction2;
-                byte b = r2;
-                tvf tvfVar = this.b;
-                switch (b) {
-                    case 0:
-                        btf btfVar22 = tvfVar.d;
-                        ViewGroup viewGroup2 = tvfVar.b;
-                        AnimatorSet animatorSet2 = tvfVar.m;
-                        btf btfVar3 = tvfVar.i;
-                        RectF rectF = tvfVar.o;
-                        RectF rectF2 = tvfVar.n;
-                        if (!tvfVar.s && !tvfVar.r) {
-                            tvfVar.e();
-                            tvfVar.c(rectF2.centerX(), rectF2.centerY(), rectF2.width());
-                            wrf wrfVar2 = tvfVar.e;
-                            TL_wallet.walletTransaction wallettransaction3 = tvfVar.f;
-                            l8f l8fVar = wrfVar2.C0[0];
-                            r0f r0fVar2 = null;
-                            if (l8fVar != null) {
-                                int i = 0;
-                                while (true) {
-                                    if (i < l8fVar.getChildCount()) {
-                                        View childAt = l8fVar.getChildAt(i);
-                                        if ((childAt instanceof r0f) && (wallettransaction2 = (r0fVar = (r0f) childAt).c0) != null && p0f.j(wallettransaction2, wallettransaction3)) {
-                                            r0fVar2 = r0fVar;
-                                        } else {
-                                            i++;
-                                        }
-                                    }
-                                }
-                            }
-                            if (r0fVar2 != null && r0fVar2.getWidth() > 0) {
-                                r0f r0fVar3 = tvfVar.p;
-                                if (r0fVar3 != r0fVar2) {
-                                    if (r0fVar3 != null) {
-                                        r0fVar3.f(false);
-                                    }
-                                    tvfVar.p = r0fVar2;
-                                    r0fVar2.f(true);
-                                }
-                                btf pendingDiamond = tvfVar.p.getPendingDiamond();
-                                if (tvfVar.q && pendingDiamond != null && pendingDiamond.getWidth() > 0 && !tvfVar.p.isLayoutRequested()) {
-                                    rectF.set(tvfVar.d(pendingDiamond));
-                                    if (rectF.centerY() > 0.0f && rectF.centerY() < viewGroup2.getHeight()) {
-                                        tvfVar.r = true;
-                                        btfVar3.c(btfVar22);
-                                        btfVar3.setAlpha(1.0f);
-                                        btfVar22.setAlpha(0.0f);
-                                        tvfVar.j.b(rectF2.centerX(), rectF2.centerY());
-                                        animatorSet2.start();
-                                        return;
-                                    }
-                                }
-                            }
-                            if (SystemClock.uptimeMillis() - tvfVar.t <= 450 && viewGroup2.isAttachedToWindow()) {
-                                tvfVar.h.postOnAnimation(tvfVar.u);
-                                return;
-                            }
-                            tvfVar.r = true;
-                            btfVar3.setAlpha(0.0f);
-                            animatorSet2.setDuration(180L);
-                            animatorSet2.start();
-                            return;
-                        }
-                        return;
-                    default:
-                        tvfVar.q = true;
-                        return;
-                }
-            }
-        });
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        ofFloat.setDuration(600L);
-        ofFloat.setInterpolator(new LinearInterpolator());
-        ofFloat.addUpdateListener(new mtf(this, (byte) 5));
-        animatorSet.playTogether(ofFloat);
-        animatorSet.addListener(new svf(this, w22Var, btfVar));
-        wrfVar.h1();
-        wrfVar.q1(false);
-        xa xaVar = wrfVar.a;
-        if (xaVar != null) {
-            xaVar.I0();
-            wrfVar.a.i3.g1(0, 0);
-            l8f l8fVar = wrfVar.C0[0];
-            if (l8fVar != null) {
-                f8f f8fVar = l8fVar.j3;
-                l8fVar.I0();
-                f8fVar.O(false);
-                for (int i = 0; i < f8fVar.H.size(); i++) {
-                    v6f G = f8fVar.G(i);
-                    if (G != null) {
-                        Object obj = G.H;
-                        if (obj instanceof TL_wallet.walletTransaction) {
-                            TL_wallet.walletTransaction wallettransaction2 = (TL_wallet.walletTransaction) obj;
-                            int i2 = p0f.b;
-                            if ((wallettransaction2 instanceof o0f ? ((o0f) wallettransaction2).a : wallettransaction2) == wallettransaction || c.D0((TL_wallet.walletTransaction) obj, wallettransaction)) {
-                                l8fVar.i3.g1(i, 0);
-                                break;
-                            }
-                        } else {
-                            continue;
-                        }
-                    }
-                }
-            }
-        }
-        this.h.post(this.u);
-    }
-
-    public static RectF a(View view, ViewGroup viewGroup) {
-        RectF rectF = new RectF(0.0f, 0.0f, view.getWidth(), view.getHeight());
-        while (view != viewGroup) {
-            view.getMatrix().mapRect(rectF);
-            rectF.offset(view.getLeft(), view.getTop());
-            ViewParent parent = view.getParent();
-            if (!(parent instanceof View)) {
-                break;
-            }
-            view = (View) parent;
-            rectF.offset(-view.getScrollX(), -view.getScrollY());
-        }
-        return rectF;
-    }
-
-    public static void f(View view, View view2, ViewGroup viewGroup, RectF rectF) {
-        if (view.isAttachedToWindow() && view.getWidth() > 0 && view.getHeight() > 0) {
-            RectF rectF2 = new RectF(0.0f, 0.0f, view.getWidth(), view.getHeight());
-            while (view != viewGroup) {
-                view.getMatrix().mapRect(rectF2);
-                if (view == view2) {
-                    rectF2.offset(0.0f, -view2.getTranslationY());
-                }
-                rectF2.offset(view.getLeft(), view.getTop());
-                ViewParent parent = view.getParent();
-                if (parent instanceof View) {
-                    view = (View) parent;
-                    rectF2.offset(-view.getScrollX(), -view.getScrollY());
-                } else {
-                    return;
-                }
-            }
-            rectF.set(rectF2);
-        }
-    }
-
-    public final void b() {
-        TL_wallet.walletTransaction wallettransaction;
-        if (this.s) {
+    public tvf(Activity activity, s8d s8dVar, ksf ksfVar) {
+        super(activity);
+        Paint paint = new Paint(1);
+        this.M = paint;
+        this.N = new Rect();
+        boolean e = a3i.e(512);
+        this.O = e;
+        this.L = ksfVar;
+        if (!e) {
             return;
         }
-        this.s = true;
-        qvf qvfVar = this.u;
-        rvf rvfVar = this.h;
-        rvfVar.removeCallbacks(qvfVar);
-        btf btfVar = this.i;
-        btfVar.l(null);
-        r0f r0fVar = this.p;
-        if (r0fVar != null && (wallettransaction = r0fVar.c0) != null && p0f.j(wallettransaction, this.f)) {
-            btf pendingDiamond = this.p.getPendingDiamond();
-            if (pendingDiamond != null) {
-                pendingDiamond.c(btfVar);
+        this.a = new hxf[]{new hxf(s8dVar, this, pm.M(32.0f)), new hxf(s8dVar, this, pm.M(28.0f)), new hxf(s8dVar, this, pm.M(35.0f)), new hxf(s8dVar, this, pm.M(28.0f)), new hxf(s8dVar, this, pm.M(26.0f))};
+        this.b = new hxf[]{new hxf(s8dVar, this, pm.M(32.0f)), new hxf(s8dVar, this, pm.M(28.0f)), new hxf(s8dVar, this, pm.M(35.0f)), new hxf(s8dVar, this, pm.M(28.0f)), new hxf(s8dVar, this, pm.M(26.0f))};
+        ksfVar.a(this);
+        setLayerType(2, null);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        hxf[] hxfVarArr;
+        hxf[] hxfVarArr2;
+        super.onAttachedToWindow();
+        if (this.O) {
+            for (hxf hxfVar : this.a) {
+                cn cnVar = hxfVar.a;
+                if (cnVar != null) {
+                    cnVar.a();
+                    ValueAnimator valueAnimator = hxfVar.b;
+                    if (valueAnimator != null) {
+                        valueAnimator.start();
+                    }
+                }
             }
-            this.p.f(false);
-            RectF rectF = this.o;
-            if (!rectF.isEmpty()) {
-                float centerY = (((rectF.centerY() - (Math.min(this.n.centerY(), rectF.centerY()) - nm.M(150.0f))) * 2.0f) / 0.6f) / nm.p;
-                r0f r0fVar2 = this.p;
-                r0fVar2.d();
-                sza szaVar = new sza(new pp4(0.0f));
-                r0fVar2.P = szaVar;
-                tza tzaVar = new tza(0.0f);
-                tzaVar.a(0.65f);
-                tzaVar.b(200.0f);
-                szaVar.m = tzaVar;
-                r0fVar2.P.f(0.001f);
-                r0fVar2.P.a = Math.max(20.0f, Math.min(36.0f, centerY * 0.04f));
-                r0fVar2.P.b(new j30(r0fVar2, (byte) 18));
-                r0fVar2.P.h();
-            }
-        }
-        btfVar.setPaused(true);
-        rvfVar.removeView(btfVar);
-        rvfVar.setClickable(false);
-        this.d.setAlpha(this.l);
-        w22 w22Var = this.a;
-        ViewGroup viewGroup = this.b;
-        if (w22Var == null) {
-            this.c.setTranslationY(0.0f);
-        } else {
-            w22Var.V0(1.0f);
-            if (this.j.d()) {
-                wrf wrfVar = this.e;
-                if (wrfVar.getParentLayout() != null) {
-                    ViewGroup view = wrfVar.getParentLayout().getView();
-                    if (view.isAttachedToWindow()) {
-                        int[] iArr = new int[2];
-                        int[] iArr2 = new int[2];
-                        viewGroup.getLocationOnScreen(iArr);
-                        view.getLocationOnScreen(iArr2);
-                        viewGroup.removeView(rvfVar);
-                        rvfVar.setTranslationX(iArr[0] - iArr2[0]);
-                        rvfVar.setTranslationY(iArr[1] - iArr2[1]);
-                        view.addView(rvfVar, new ViewGroup.LayoutParams(-1, -1));
-                        viewGroup = view;
+            for (hxf hxfVar2 : this.b) {
+                cn cnVar2 = hxfVar2.a;
+                if (cnVar2 != null) {
+                    cnVar2.a();
+                    ValueAnimator valueAnimator2 = hxfVar2.b;
+                    if (valueAnimator2 != null) {
+                        valueAnimator2.start();
                     }
                 }
             }
         }
-        this.g.run();
-        nm.i3(new lkf(this, viewGroup, (byte) 29), 650L);
     }
 
-    public final void c(float f, float f2, float f3) {
-        float M = nm.M(60.0f);
-        rvf rvfVar = this.h;
-        float f4 = M / 2.0f;
-        btf btfVar = this.i;
-        btfVar.setTranslationX((f - rvfVar.getLeft()) - f4);
-        btfVar.setTranslationY((f2 - rvfVar.getTop()) - f4);
-        float f5 = f3 / M;
-        btfVar.setScaleX(f5);
-        btfVar.setScaleY(f5);
-    }
-
-    public final RectF d(btf btfVar) {
-        w22 w22Var = this.a;
-        ViewGroup viewGroup = this.b;
-        if (w22Var == null) {
-            return a(btfVar, viewGroup);
+    @Override
+    public final void onDetachedFromWindow() {
+        hxf[] hxfVarArr;
+        hxf[] hxfVarArr2;
+        super.onDetachedFromWindow();
+        if (this.O) {
+            for (hxf hxfVar : this.a) {
+                cn cnVar = hxfVar.a;
+                if (cnVar != null) {
+                    ValueAnimator valueAnimator = hxfVar.b;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                        hxfVar.b = null;
+                    }
+                    cnVar.b();
+                }
+            }
+            for (hxf hxfVar2 : this.b) {
+                cn cnVar2 = hxfVar2.a;
+                if (cnVar2 != null) {
+                    ValueAnimator valueAnimator2 = hxfVar2.b;
+                    if (valueAnimator2 != null) {
+                        valueAnimator2.cancel();
+                        hxfVar2.b = null;
+                    }
+                    cnVar2.b();
+                }
+            }
+            ValueAnimator valueAnimator3 = this.c;
+            if (valueAnimator3 != null) {
+                valueAnimator3.cancel();
+            }
         }
-        ViewGroup viewGroup2 = (ViewGroup) btfVar.getRootView();
-        RectF a = a(btfVar, viewGroup2);
-        int[] iArr = new int[2];
-        viewGroup2.getLocationOnScreen(iArr);
-        a.offset(iArr[0], iArr[1]);
-        viewGroup.getLocationOnScreen(iArr);
-        a.offset(-iArr[0], -iArr[1]);
-        return a;
     }
 
-    public final void e() {
-        RectF rectF = this.n;
-        ViewGroup viewGroup = this.b;
-        w22 w22Var = this.a;
-        btf btfVar = this.d;
-        if (w22Var == null) {
-            f(btfVar, this.c, viewGroup, rectF);
-        } else if (btfVar.isAttachedToWindow() && btfVar.getRootView() == viewGroup.getRootView()) {
-            rectF.set(a(btfVar, viewGroup));
-            rectF.offset(0.0f, -w22Var.H1);
+    @Override
+    public final void onDraw(Canvas canvas) {
+        if (!this.O || this.K) {
+            return;
         }
+        int width = getWidth();
+        int height = getHeight();
+        Rect rect = this.N;
+        rect.set(0, 0, width, height);
+        float x = getX();
+        float y = getY();
+        ksf ksfVar = this.L;
+        ksfVar.d(x, y);
+        int measuredWidth = getMeasuredWidth() / 2;
+        hxf[] hxfVarArr = this.a;
+        hxfVarArr[0].b((measuredWidth - pm.M(120.0f)) - this.d, pm.M(120.0f) - this.r);
+        hxfVarArr[1].b((measuredWidth - pm.M(180.0f)) - this.e, pm.M(150.0f) - this.s);
+        hxfVarArr[2].b((measuredWidth - pm.M(150.0f)) - this.f, pm.M(185.0f) - this.w);
+        hxfVarArr[3].b((measuredWidth - pm.M(176.0f)) - this.h, pm.M(240.0f) - this.x);
+        hxfVarArr[4].b((measuredWidth - pm.M(130.0f)) - this.n, pm.M(265.0f) - this.y);
+        for (hxf hxfVar : hxfVarArr) {
+            hxfVar.a(canvas);
+        }
+        hxf[] hxfVarArr2 = this.b;
+        hxfVarArr2[0].b(pm.M(50.0f) + measuredWidth + this.d, pm.M(120.0f) - this.r);
+        hxfVarArr2[1].b(pm.M(110.0f) + measuredWidth + this.e, pm.M(150.0f) - this.s);
+        hxfVarArr2[2].b(pm.M(80.0f) + measuredWidth + this.f, pm.M(185.0f) - this.w);
+        hxfVarArr2[3].b(pm.M(106.0f) + measuredWidth + this.h, pm.M(240.0f) - this.x);
+        hxfVarArr2[4].b(pm.M(60.0f) + measuredWidth + this.n, pm.M(265.0f) - this.y);
+        for (hxf hxfVar2 : hxfVarArr2) {
+            hxfVar2.a(canvas);
+        }
+        int alpha = ksfVar.b().getAlpha();
+        Paint paint = this.M;
+        paint.setAlpha(255);
+        canvas.saveLayer(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint, 31);
+        ksfVar.b().setAlpha(255);
+        canvas.drawRect(rect, ksfVar.b());
+        ksfVar.b().setAlpha(alpha);
+        if (ksfVar.e) {
+            int alpha2 = ((Paint) ksfVar.d.a).getAlpha();
+            ((Paint) ksfVar.d.a).setAlpha(255);
+            canvas.drawRect(rect, (Paint) ksfVar.d.a);
+            ((Paint) ksfVar.d.a).setAlpha(alpha2);
+        }
+        canvas.restore();
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        hxf[] hxfVarArr;
+        hxf[] hxfVarArr2;
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.O) {
+            for (hxf hxfVar : this.a) {
+                int measuredWidth = getMeasuredWidth();
+                getMeasuredHeight();
+                hxfVar.o = measuredWidth;
+                hxfVar.k.invalidate();
+            }
+            for (hxf hxfVar2 : this.b) {
+                int measuredWidth2 = getMeasuredWidth();
+                getMeasuredHeight();
+                hxfVar2.o = measuredWidth2;
+                hxfVar2.k.invalidate();
+            }
+        }
+    }
+
+    public void setState(boolean z) {
+        this.K = z;
+        invalidate();
     }
 }

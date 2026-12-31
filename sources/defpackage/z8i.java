@@ -1,46 +1,24 @@
 package defpackage;
-public final class z8i extends pki {
-    private static final z8i zzb;
-    private int zzd;
-    private int zze;
-    private boolean zzf;
-    private int zzg;
-    private boolean zzh;
-    private xki zzi;
-    private xki zzj;
-    private String zzk;
+public abstract class z8i {
+    public final byte a = 1;
 
-    static {
-        z8i z8iVar = new z8i();
-        zzb = z8iVar;
-        pki.e(z8i.class, z8iVar);
-    }
-
-    public z8i() {
-        lmi lmiVar = lmi.d;
-        this.zzi = lmiVar;
-        this.zzj = lmiVar;
-        this.zzk = "";
-    }
-
-    @Override
-    public final Object h(int i, pki pkiVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new oki(zzb);
-                }
-                return new z8i();
-            }
-            return new mmi(zzb, "\u0001\u0007\u0000\u0001\u0001\t\u0007\u0000\u0002\u0000\u0001᠌\u0000\u0002ဇ\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0007\u001b\b\u001b\tဈ\u0004", new Object[]{"zzd", "zze", d5i.n, "zzf", "zzg", lo7.n, "zzh", "zzi", rei.class, "zzj", rei.class, "zzk"});
+    public final int hashCode() {
+        switch (this.a) {
+            case 1:
+                return toString().hashCode();
+            default:
+                return super.hashCode();
         }
-        return (byte) 1;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                String b = fd9.a(getClass()).b();
+                b.getClass();
+                return b;
+            default:
+                return super.toString();
+        }
     }
 }

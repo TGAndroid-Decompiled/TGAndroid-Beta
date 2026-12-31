@@ -1,28 +1,28 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class zwc extends rvc {
-    public ArrayList<Integer> ids;
-    public ukc peer;
+import org.telegram.tgnet.TLRPC;
+public class zwc extends hwc {
+    public TLRPC.Document document;
 
     @Override
     public final String getName() {
-        return "updateDeleteEphemeralMessages";
+        return "starGiftAttributePattern";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.ids = Vector.deserializeInt(inputSerializedData, z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.name = inputSerializedData.readString(z);
+        this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.rarity = nwc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1457257720);
-        this.peer.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.ids);
+        outputSerializedData.writeInt32(1315997162);
+        outputSerializedData.writeString(this.name);
+        this.document.serializeToStream(outputSerializedData);
+        this.rarity.serializeToStream(outputSerializedData);
     }
 }

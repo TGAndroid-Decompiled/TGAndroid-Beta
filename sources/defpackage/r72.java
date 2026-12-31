@@ -1,26 +1,25 @@
 package defpackage;
-public final class r72 implements ubf {
+public final class r72 implements Runnable {
     public final byte a;
-    public final p82 b;
-    public final int c;
+    public final zv3 b;
 
-    public r72(p82 p82Var, int i, byte b) {
+    public r72(zv3 zv3Var, byte b) {
         this.a = b;
-        this.b = p82Var;
-        this.c = i;
+        this.b = zv3Var;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        int i = this.c;
-        p82 p82Var = this.b;
+        zv3 zv3Var = this.b;
         switch (b) {
             case 0:
-                p82Var.w0(i, (dr8) obj);
+                yv3 yv3Var = zv3Var.d;
+                yv3Var.requestFocus();
+                pm.J3(yv3Var);
                 return;
             default:
-                p82Var.w0(i, new ir8((String) obj));
+                pm.x1(zv3Var.d);
                 return;
         }
     }

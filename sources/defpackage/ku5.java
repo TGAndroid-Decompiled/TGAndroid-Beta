@@ -1,196 +1,80 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.os.Trace;
-import java.util.ArrayDeque;
-public final class ku5 extends ui0 {
-    public final sl0 N;
-    public final xb3 O;
-    public final ArrayDeque P;
-    public boolean Q;
-    public boolean R;
-    public ju5 S;
-    public long T;
-    public long U;
-    public byte V;
-    public int W;
-    public et4 X;
-    public tl0 Y;
-    public xb3 Z;
-    public ia4 a0;
-    public Bitmap b0;
-    public boolean c0;
-    public if1 d0;
-    public if1 e0;
-    public int f0;
-    public boolean g0;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.s;
+public final class ku5 extends wf0 {
+    public final byte K;
+    public final Object L;
+    public final FrameLayout M;
 
-    public ku5(sl0 sl0Var) {
-        super(4);
-        this.N = sl0Var;
-        this.O = new xb3(0, 0);
-        this.S = ju5.c;
-        this.P = new ArrayDeque();
-        this.U = -9223372036854775807L;
-        this.T = -9223372036854775807L;
-        this.V = (byte) 0;
-        this.W = 1;
+    public ku5(FrameLayout frameLayout, Context context, Object obj, byte b) {
+        super(context);
+        this.K = b;
+        this.M = frameLayout;
+        this.L = obj;
     }
 
     @Override
-    public final void B(long j, long j2) {
-        if (!this.R) {
-            if (this.X == null) {
-                ey3 ey3Var = this.c;
-                ey3Var.b();
-                xb3 xb3Var = this.O;
-                xb3Var.clear();
-                int A = A(ey3Var, xb3Var, 2);
-                if (A == -5) {
-                    et4 et4Var = (et4) ey3Var.c;
-                    et4Var.getClass();
-                    this.X = et4Var;
-                    this.g0 = true;
-                } else if (A == -4) {
-                    wyh.q(xb3Var.isEndOfStream());
-                    this.Q = true;
-                    this.R = true;
-                    return;
-                } else {
+    public final void onDraw(Canvas canvas) {
+        float min;
+        int M;
+        int M2;
+        switch (this.K) {
+            case 0:
+                super.onDraw(canvas);
+                s sVar = (s) this.M;
+                if (sVar.s0) {
+                    if (sVar.Z1 != null) {
+                        min = 0.0f;
+                    } else {
+                        min = Math.min(getWidth(), getHeight()) * 0.5f;
+                    }
+                    RectF rectF = pm.P;
+                    rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+                    canvas.drawRoundRect(rectF, min, min, (Paint) this.L);
                     return;
                 }
-            }
-            if (this.Y == null) {
-                M();
-            }
-            try {
-                Trace.beginSection("drainAndFeedDecoder");
-                do {
-                } while (K(j));
-                do {
-                } while (L(j));
-                Trace.endSection();
-            } catch (xs5 e) {
-                throw e(e, null, false, 4003);
-            }
+                return;
+            case 1:
+                nn6 nn6Var = (nn6) this.M;
+                f9b f9bVar = nn6Var.R;
+                if (nn6Var.r != null) {
+                    float M3 = pm.M(1.0f);
+                    f9bVar.F.set(M3, M3, getMeasuredWidth() - M, getMeasuredHeight() - M);
+                    f9bVar.a = false;
+                    f9bVar.b = false;
+                    f9bVar.v = true;
+                    f9bVar.o = false;
+                    f9bVar.J = (wue) this.L;
+                    e0d e0dVar = nn6Var.r;
+                    f9bVar.d = e0dVar;
+                    h9b.h(e0dVar.dialogId, canvas, this.a, f9bVar);
+                    return;
+                }
+                super.onDraw(canvas);
+                return;
+            default:
+                u4b u4bVar = (u4b) this.M;
+                f9b f9bVar2 = u4bVar.r;
+                r4b r4bVar = u4bVar.w;
+                if (r4bVar != null && (r4bVar.a instanceof ppc)) {
+                    float M4 = pm.M(1.0f);
+                    f9bVar2.F.set(M4, M4, getMeasuredWidth() - M2, getMeasuredHeight() - M2);
+                    f9bVar2.a = false;
+                    f9bVar2.b = false;
+                    f9bVar2.v = true;
+                    f9bVar2.o = false;
+                    f9bVar2.z = 1;
+                    f9bVar2.J = (wue) this.L;
+                    h9b.h(0L, canvas, this.a, f9bVar2);
+                    return;
+                }
+                super.onDraw(canvas);
+                return;
         }
-    }
-
-    @Override
-    public final int G(et4 et4Var) {
-        return sl0.d(et4Var);
-    }
-
-    public final boolean K(long r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ku5.K(long):boolean");
-    }
-
-    public final boolean L(long r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ku5.L(long):boolean");
-    }
-
-    public final void M() {
-        if (!this.g0) {
-            return;
-        }
-        et4 et4Var = this.X;
-        et4Var.getClass();
-        int d = sl0.d(et4Var);
-        if (d != y69.b(4, 0, 0, 0) && d != y69.b(3, 0, 0, 0)) {
-            throw e(new Exception("Provided decoder factory can't create decoder for format."), this.X, false, 4005);
-        }
-        tl0 tl0Var = this.Y;
-        if (tl0Var != null) {
-            tl0Var.release();
-        }
-        this.Y = new tl0(this.N.a);
-        this.g0 = false;
-    }
-
-    public final void N() {
-        this.Z = null;
-        this.V = (byte) 0;
-        this.U = -9223372036854775807L;
-        tl0 tl0Var = this.Y;
-        if (tl0Var != null) {
-            tl0Var.release();
-            this.Y = null;
-        }
-    }
-
-    @Override
-    public final void d(int i, Object obj) {
-        if (i == 15 || i != 23) {
-            return;
-        }
-        this.a0 = (ia4) obj;
-    }
-
-    @Override
-    public final String i() {
-        return "ImageRenderer";
-    }
-
-    @Override
-    public final boolean l() {
-        return this.R;
-    }
-
-    @Override
-    public final boolean m() {
-        int i = this.W;
-        if (i != 3) {
-            if (i != 0 || !this.c0) {
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    @Override
-    public final void p() {
-        this.X = null;
-        this.S = ju5.c;
-        this.P.clear();
-        N();
-    }
-
-    @Override
-    public final void q(boolean z, boolean z2) {
-        this.W = z2 ? 1 : 0;
-    }
-
-    @Override
-    public final void r(long j, boolean z, boolean z2) {
-        this.W = Math.min(this.W, 1);
-        this.R = false;
-        this.Q = false;
-        this.b0 = null;
-        this.d0 = null;
-        this.e0 = null;
-        this.c0 = false;
-        this.Z = null;
-        tl0 tl0Var = this.Y;
-        if (tl0Var != null) {
-            tl0Var.flush();
-        }
-        this.P.clear();
-    }
-
-    @Override
-    public final void t() {
-        N();
-    }
-
-    @Override
-    public final void v() {
-        N();
-        this.W = Math.min(this.W, 1);
-    }
-
-    @Override
-    public final void y(defpackage.et4[] r5, long r6, long r8, defpackage.h77 r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ku5.y(et4[], long, long, h77):void");
     }
 }

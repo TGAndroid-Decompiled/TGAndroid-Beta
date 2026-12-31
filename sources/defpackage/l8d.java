@@ -1,28 +1,30 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public abstract class l8d extends TLObject {
-    public g8d next_type;
-    public String phone_code_hash;
-    public int timeout;
-    public m8d type;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
+public final class l8d extends g8d {
+    @Override
+    public final String getName() {
+        return "updates";
+    }
 
-    public static l8d a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -125665601) {
-            if (i != 596704836) {
-                if (i != 1577067778) {
-                    tLObject = null;
-                } else {
-                    tLObject = new TLObject();
-                }
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            tLObject = new TLObject();
-        }
-        return (l8d) TLObject.TLdeserialize("auth.SentCode", tLObject, inputSerializedData, i, z);
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.updates = Vector.deserialize(inputSerializedData, new zgc((byte) 26), z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
+        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
+        this.date = inputSerializedData.readInt32(z);
+        this.seq = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1957577280);
+        Vector.serialize(outputSerializedData, this.updates);
+        Vector.serialize(outputSerializedData, this.users);
+        Vector.serialize(outputSerializedData, this.chats);
+        outputSerializedData.writeInt32(this.date);
+        outputSerializedData.writeInt32(this.seq);
     }
 }

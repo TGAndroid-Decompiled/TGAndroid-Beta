@@ -1,54 +1,23 @@
 package defpackage;
 
-import android.os.Build;
-import android.util.SparseBooleanArray;
-public final class dp4 {
-    public final SparseBooleanArray a;
+import java.io.Serializable;
+public final class dp4 implements uo4 {
+    public final byte a = 1;
+    public final uo4 b;
+    public final Serializable c;
 
-    public dp4(SparseBooleanArray sparseBooleanArray) {
-        this.a = sparseBooleanArray;
+    public dp4(uo4 uo4Var, cd9 cd9Var) {
+        this.b = uo4Var;
+        this.c = cd9Var;
     }
 
-    public final int a(int i) {
-        SparseBooleanArray sparseBooleanArray = this.a;
-        wyh.j(i, sparseBooleanArray.size());
-        return sparseBooleanArray.keyAt(i);
+    @Override
+    public final java.lang.Object c(java.lang.Object r10, defpackage.hx2 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dp4.c(java.lang.Object, hx2):java.lang.Object");
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof dp4) {
-                dp4 dp4Var = (dp4) obj;
-                SparseBooleanArray sparseBooleanArray = dp4Var.a;
-                int i = Build.VERSION.SDK_INT;
-                SparseBooleanArray sparseBooleanArray2 = this.a;
-                if (i < 24) {
-                    if (sparseBooleanArray2.size() == sparseBooleanArray.size()) {
-                        for (int i2 = 0; i2 < sparseBooleanArray2.size(); i2++) {
-                            if (a(i2) == dp4Var.a(i2)) {
-                            }
-                        }
-                        return true;
-                    }
-                } else {
-                    return sparseBooleanArray2.equals(sparseBooleanArray);
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i = Build.VERSION.SDK_INT;
-        SparseBooleanArray sparseBooleanArray = this.a;
-        if (i < 24) {
-            int size = sparseBooleanArray.size();
-            for (int i2 = 0; i2 < sparseBooleanArray.size(); i2++) {
-                size = (size * 31) + a(i2);
-            }
-            return size;
-        }
-        return sparseBooleanArray.hashCode();
+    public dp4(h83 h83Var, uo4 uo4Var) {
+        this.c = h83Var;
+        this.b = uo4Var;
     }
 }

@@ -1,42 +1,45 @@
 package defpackage;
 
-import org.telegram.messenger.voip.OpusDred;
-public final class kf7 implements Runnable {
-    public final byte a;
-    public final boolean[] b;
-    public final Runnable[] c;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+public final class kf7 {
+    public final int a;
+    public final long b;
+    public boolean c;
+    public boolean d;
+    public final ArrayList e;
+    public int f;
+    public int g;
 
-    public kf7(boolean[] zArr, Runnable[] runnableArr, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = runnableArr;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Runnable[] runnableArr = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                zArr[0] = true;
-                Runnable runnable = runnableArr[0];
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-            case 1:
-                OpusDred.f(zArr, runnableArr);
-                return;
-            default:
-                zArr[0] = true;
-                Runnable runnable2 = runnableArr[0];
-                if (runnable2 != null) {
-                    runnable2.run();
-                    return;
-                }
-                return;
+    public kf7(int i, long j) {
+        long j2;
+        int i2;
+        ArrayList arrayList = new ArrayList();
+        this.e = arrayList;
+        this.f = -1;
+        this.a = i;
+        this.b = j;
+        if (!this.c && !this.d) {
+            boolean isEmpty = arrayList.isEmpty();
+            this.c = true;
+            ?? tLMethod = new TLMethod();
+            tLMethod.user_id = gg7.w1(i).s1(j);
+            if (arrayList.isEmpty()) {
+                j2 = 0;
+            } else {
+                j2 = ((iqb) c50.g(1, arrayList)).id;
+            }
+            tLMethod.max_id = j2;
+            if (isEmpty) {
+                i2 = 15;
+            } else {
+                i2 = 30;
+            }
+            tLMethod.limit = i2;
+            int sendRequest = ConnectionsManager.getInstance(i).sendRequest(tLMethod, new vj1(this, r7, isEmpty, (byte) 10));
+            this.f = sendRequest;
+            int[] iArr = {sendRequest};
         }
     }
 }

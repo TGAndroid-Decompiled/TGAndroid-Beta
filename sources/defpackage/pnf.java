@@ -1,44 +1,116 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class pnf implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final qnf b;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.os.SystemClock;
+import java.util.Arrays;
+public final class pnf {
+    public int b;
+    public int c;
+    public int[] d;
+    public float[] e;
+    public float[] f;
+    public float[] h;
+    public int[] i;
+    public final RectF a = new RectF();
+    public final long g = SystemClock.uptimeMillis();
+    public final Paint j = new Paint();
+    public float k = -1.0f;
 
-    public pnf(qnf qnfVar, byte b) {
-        this.a = b;
-        this.b = qnfVar;
+    public static float b(int i, int i2) {
+        int i3 = (i * (-1640531527)) + i2;
+        int i4 = (i3 ^ (i3 >>> 16)) * 2146121005;
+        int i5 = (i4 ^ (i4 >>> 15)) * (-2073254261);
+        return ((i5 ^ (i5 >>> 16)) >>> 8) * 5.9604645E-8f;
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        qnf qnfVar = this.b;
-        switch (b) {
-            case 0:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                qnfVar.d = intValue;
-                qnfVar.e = intValue;
-                qnfVar.f = intValue;
-                qnfVar.h = intValue;
-                qnfVar.n = intValue;
-                qnfVar.invalidate();
-                return;
-            default:
-                qnfVar.getClass();
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qnfVar.d = nm.Y1(floatValue, qnfVar.J, nm.M(56.0f));
-                qnfVar.e = nm.Y1(floatValue, qnfVar.J, nm.M(36.0f));
-                qnfVar.f = nm.Y1(floatValue, qnfVar.J, nm.M(60.0f));
-                qnfVar.h = nm.Y1(floatValue, qnfVar.J, nm.M(36.0f));
-                qnfVar.n = nm.Y1(floatValue, qnfVar.J, nm.M(64.0f));
-                qnfVar.r = nm.Y1(floatValue, 0, nm.M(50.0f));
-                qnfVar.s = nm.Y1(floatValue, 0, nm.M(20.0f));
-                qnfVar.w = nm.Y1(floatValue, 0, 0);
-                qnfVar.x = nm.Y1(floatValue, 0, nm.M(-20.0f));
-                qnfVar.y = nm.Y1(floatValue, 0, nm.M(-40.0f));
-                qnfVar.invalidate();
-                return;
+    public final boolean a() {
+        float[] fArr;
+        if (this.e != null) {
+            float uptimeMillis = ((float) (SystemClock.uptimeMillis() - this.g)) / 1000.0f;
+            for (float f : this.e) {
+                if (f > -1.0E7f && uptimeMillis - f < 1.205f) {
+                    return true;
+                }
+            }
         }
+        return false;
+    }
+
+    public final void c(Bitmap bitmap, RectF rectF, float f, float f2) {
+        boolean z;
+        int width = bitmap.getWidth();
+        int height = bitmap.getHeight();
+        RectF rectF2 = this.a;
+        if (rectF2.equals(rectF) && width == this.b && height == this.c && this.e != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int[] iArr = new int[width * height];
+        this.d = iArr;
+        bitmap.getPixels(iArr, 0, width, 0, 0, width, height);
+        if (z) {
+            return;
+        }
+        rectF2.set(rectF);
+        this.b = width;
+        this.c = height;
+        int i = (width << 1) * 3;
+        float[] fArr = new float[i];
+        this.e = fArr;
+        this.f = new float[i];
+        Arrays.fill(fArr, -1.0E7f);
+        Arrays.fill(this.f, -1.0f);
+        d(f, f2, -1000.0f);
+    }
+
+    public final boolean d(float f, float f2, float f3) {
+        boolean z;
+        boolean z2;
+        float[] fArr;
+        boolean z3 = false;
+        for (int i = 0; i < 2; i++) {
+            for (int i2 = 0; i2 < this.b; i2++) {
+                RectF rectF = this.a;
+                int i3 = this.b;
+                float width = ((rectF.width() * (i2 + 0.5f)) / i3) + rectF.left;
+                if (i != 0 ? width > f2 : width < f) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                int i4 = ((i3 * i) + i2) * 3;
+                if (this.e[i4] > -1.0E7f && this.f[i4] < 0.0f) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                if (z) {
+                    if (!z2) {
+                        int i5 = 2;
+                        while (true) {
+                            fArr = this.e;
+                            if (i5 <= 0) {
+                                break;
+                            }
+                            int i6 = i4 + i5;
+                            int i7 = i6 - 1;
+                            fArr[i6] = fArr[i7];
+                            float[] fArr2 = this.f;
+                            fArr2[i6] = fArr2[i7];
+                            i5--;
+                        }
+                        fArr[i4] = f3;
+                        this.f[i4] = -1.0f;
+                        z3 = true;
+                    }
+                } else if (z2) {
+                    this.f[i4] = f3;
+                }
+            }
+        }
+        return z3;
     }
 }

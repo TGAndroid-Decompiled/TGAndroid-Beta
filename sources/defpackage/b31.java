@@ -1,44 +1,39 @@
 package defpackage;
+public final class b31 extends bn4 {
+    public final byte a;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.style.LeadingMarginSpan;
-public final class b31 implements LeadingMarginSpan {
-    public final int a;
-    public final int b;
-
-    public b31(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public b31(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
-        int i8;
-        if (((Spanned) charSequence).getSpanStart(this) == i6) {
-            Paint.Style style = paint.getStyle();
-            int color = paint.getColor();
-            paint.setColor(-11491093);
-            paint.setStyle(Paint.Style.FILL);
-            if (layout != null) {
-                if (layout.getLineForOffset(i6) != layout.getLineCount() - 1) {
-                    i8 = (int) layout.getSpacingAdd();
-                } else {
-                    i8 = 0;
-                }
-                i5 -= i8;
-            }
-            int i9 = this.b;
-            canvas.drawCircle((i2 * i9) + i, (i3 + i5) / 2.0f, i9, paint);
-            paint.setColor(color);
-            paint.setStyle(style);
+    public final float a(Object obj) {
+        switch (this.a) {
+            case 0:
+                return ((h31) obj).inOutOffset;
+            case 1:
+                return ((jn6) obj).R;
+            default:
+                return ((jn6) obj).Q;
         }
     }
 
     @Override
-    public final int getLeadingMargin(boolean z) {
-        return (this.b << 1) + this.a;
+    public final void b(Object obj, float f) {
+        switch (this.a) {
+            case 0:
+                h31.b((h31) obj, f);
+                return;
+            case 1:
+                jn6 jn6Var = (jn6) obj;
+                jn6Var.R = f;
+                jn6Var.invalidate();
+                return;
+            default:
+                jn6 jn6Var2 = (jn6) obj;
+                jn6Var2.Q = f;
+                jn6Var2.invalidate();
+                return;
+        }
     }
 }

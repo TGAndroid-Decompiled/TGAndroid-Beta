@@ -1,19 +1,17 @@
 package defpackage;
-public abstract class tth {
-    public static hif a(Class cls) {
-        try {
-            Object newInstance = cls.getDeclaredConstructor(null).newInstance(null);
-            newInstance.getClass();
-            return (hif) newInstance;
-        } catch (IllegalAccessException e) {
-            yu9.d("Cannot create an instance of ", cls, e);
-            return null;
-        } catch (InstantiationException e2) {
-            yu9.d("Cannot create an instance of ", cls, e2);
-            return null;
-        } catch (NoSuchMethodException e3) {
-            yu9.d("Cannot create an instance of ", cls, e3);
-            return null;
+public final class tth implements lw7 {
+    public static final tth a = new Object();
+
+    static {
+        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

@@ -1,66 +1,27 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.BubbleActivity;
-public final class i53 extends View {
-    public final Paint a;
-    private final Path b;
-    public final RectF c;
-    public final Matrix d;
-    public final Matrix e;
-    public final Matrix f;
-    public final Matrix h;
-    public final Matrix n;
-    public final Matrix r;
-    public final j53 s;
+import android.animation.ValueAnimator;
+public final class i53 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final n53 b;
 
-    public i53(j53 j53Var, Context context) {
-        super(context);
-        this.s = j53Var;
-        this.a = new Paint(1);
-        this.b = new Path();
-        this.c = new RectF();
-        this.d = new Matrix();
-        this.e = new Matrix();
-        this.f = new Matrix();
-        this.h = new Matrix();
-        this.n = new Matrix();
-        this.r = new Matrix();
-    }
-
-    private float getContainerHeight() {
-        float f;
-        if (!(getContext() instanceof BubbleActivity)) {
-            f = nm.m;
-        } else {
-            f = 0.0f;
-        }
-        return ((getHeight() - f) - this.s.f.H) - nm.M(32.0f);
-    }
-
-    private float getContainerWidth() {
-        return getWidth() - nm.M(32.0f);
-    }
-
-    public final void a(android.graphics.Matrix r14, boolean r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i53.a(android.graphics.Matrix, boolean):void");
-    }
-
-    public final void b(android.graphics.Canvas r19, boolean r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i53.b(android.graphics.Canvas, boolean):void");
+    public i53(n53 n53Var, byte b) {
+        this.a = b;
+        this.b = n53Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.s.y == null) {
-            return;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        n53 n53Var = this.b;
+        switch (b) {
+            case 0:
+                n53Var.getClass();
+                n53Var.a.setAlpha(1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            default:
+                n53Var.a.invalidate();
+                return;
         }
-        b(canvas, false);
     }
 }

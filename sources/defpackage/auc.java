@@ -2,22 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class auc extends ytc {
-    public String token;
+public final class auc extends ztc {
+    public String email;
 
     @Override
     public final String getName() {
-        return "statsGraphAsync";
+        return "securePlainEmail";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.token = inputSerializedData.readString(z);
+        this.email = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1244130093);
-        outputSerializedData.writeString(this.token);
+        outputSerializedData.writeInt32(569137759);
+        outputSerializedData.writeString(this.email);
     }
 }

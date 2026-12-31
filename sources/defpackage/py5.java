@@ -1,6 +1,4 @@
 package defpackage;
-
-import java.util.List;
-import java.util.RandomAccess;
-public interface py5 extends List, RandomAccess {
+public final class py5 extends o53 {
+    public String g;
 }

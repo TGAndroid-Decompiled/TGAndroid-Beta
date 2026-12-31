@@ -1,12 +1,17 @@
 package defpackage;
-public final class ryg {
-    public final hyg a;
-    public final Integer b;
-    public final y8i c;
+public final class ryg implements lw7 {
+    public static final ryg a = new Object();
 
-    public ryg(sbg sbgVar) {
-        this.a = (hyg) sbgVar.b;
-        this.b = (Integer) sbgVar.c;
-        this.c = (y8i) sbgVar.d;
+    static {
+        emg.o(emg.h(amg.class, new tkg(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

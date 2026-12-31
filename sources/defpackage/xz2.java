@@ -1,4 +1,3 @@
 package defpackage;
-public interface xz2 {
-    void m(long j);
+public abstract class xz2 {
 }

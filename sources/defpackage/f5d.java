@@ -2,29 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public class f5d extends d5d {
+public final class f5d extends a2d {
+    public cxb message;
+    public int qts;
+
     @Override
     public final String getName() {
-        return "webPageEmpty";
+        return "updateNewEncryptedMessage";
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.id = inputSerializedData.readInt64(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.url = inputSerializedData.readString(z);
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.message = cxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.qts = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(555358088);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeInt64(this.id);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.url);
-        }
+        outputSerializedData.writeInt32(314359194);
+        this.message.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.qts);
     }
 }

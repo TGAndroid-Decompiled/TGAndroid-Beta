@@ -1,44 +1,53 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class vtd extends TLMethod {
+import org.telegram.tgnet.Vector;
+public final class vtd extends utd {
     private int flags;
-    public boolean for_live_stories;
-    public boolean for_paid_reactions;
-    public g8c peer;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-191450938 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.peers = new ArrayList<>();
-            tLObject2.chats = new ArrayList<>();
-            tLObject2.users = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (i9d) TLObject.TLdeserialize("channels.sendAsPeers", tLObject, inputSerializedData, i, z);
-    }
 
     @Override
     public final String getName() {
-        return "channels.getSendAs";
+        return "updates.difference";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.topics = Vector.deserialize(inputSerializedData, new mid((byte) 18), z);
+        }
+        this.new_messages = Vector.deserialize(inputSerializedData, new nkb((byte) 11), z);
+        this.new_encrypted_messages = Vector.deserialize(inputSerializedData, new ctd((byte) 5), z);
+        this.other_updates = Vector.deserialize(inputSerializedData, new zgc((byte) 26), z);
+        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
+        this.state = ztd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-410672065);
-        int flag = TLObject.setFlag(this.flags, 1, this.for_paid_reactions);
+        boolean z;
+        outputSerializedData.writeInt32(-1215313344);
+        int i = this.flags;
+        if (this.topics != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.for_live_stories);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            Vector.serialize(outputSerializedData, this.topics);
+        }
+        Vector.serialize(outputSerializedData, this.new_messages);
+        Vector.serialize(outputSerializedData, this.new_encrypted_messages);
+        Vector.serialize(outputSerializedData, this.other_updates);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
+        this.state.serializeToStream(outputSerializedData);
     }
 }

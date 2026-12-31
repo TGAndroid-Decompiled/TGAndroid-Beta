@@ -1,33 +1,20 @@
 package defpackage;
-public final class n2i {
-    public final ljh a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
 
-    public n2i(ljh ljhVar, String str, Object[] objArr) {
-        this.a = ljhVar;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
-        }
-        int i = charAt & 8191;
-        int i2 = 13;
-        int i3 = 1;
-        while (true) {
-            int i4 = i3 + 1;
-            char charAt2 = str.charAt(i3);
-            if (charAt2 >= 55296) {
-                i |= (charAt2 & 8191) << i2;
-                i2 += 13;
-                i3 = i4;
-            } else {
-                this.d = i | (charAt2 << i2);
-                return;
-            }
-        }
+import android.content.Context;
+public abstract class n2i {
+    public static mq2 a(String str, String str2) {
+        xb0 xb0Var = new xb0(str, str2);
+        lq2 b = mq2.b(xb0.class);
+        b.e = true;
+        b.f = new kq2(xb0Var, (byte) 1);
+        return b.b();
+    }
+
+    public static mq2 b(String str, tk4 tk4Var) {
+        lq2 b = mq2.b(xb0.class);
+        b.e = true;
+        b.a(kg3.b(Context.class));
+        b.f = new sv3(str, tk4Var, (byte) 20);
+        return b.b();
     }
 }

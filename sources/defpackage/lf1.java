@@ -1,195 +1,168 @@
 package defpackage;
 
-import android.text.Layout;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.style.ForegroundColorSpan;
-import android.text.style.StyleSpan;
-import android.text.style.UnderlineSpan;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-public final class lf1 {
-    public final ArrayList a;
-    public final ArrayList b;
-    public final StringBuilder c;
-    public int d;
-    public int e;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.ui.ActionBar.e;
+public final class lf1 extends e {
+    public kf1 a;
+    public zv3 b;
+    public soa c;
+    public l2a d;
+    public wue e;
     public int f;
-    public byte g;
-    public byte h;
 
-    public lf1(int i, int i2) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        ArrayList arrayList2 = new ArrayList();
-        this.b = arrayList2;
-        StringBuilder sb = new StringBuilder();
-        this.c = sb;
-        this.g = i;
-        arrayList.clear();
-        arrayList2.clear();
-        sb.setLength(0);
-        this.d = 15;
-        this.e = 0;
-        this.f = 0;
-        this.h = i2;
+    @Override
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(ave.U6));
+        hashSet.add(Integer.valueOf(ave.X5));
+        hashSet.add(Integer.valueOf(ave.A6));
+        hashSet.add(Integer.valueOf(ave.B6));
     }
 
-    public final void a(char c) {
-        StringBuilder sb = this.c;
-        if (sb.length() < 32) {
-            sb.append(c);
+    @Override
+    public final View createView(Context context) {
+        kf1 kf1Var;
+        wue wueVar = this.e;
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(2131231249);
+        this.simpleActionBar.setTitle(rf6.M0(2131751187, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 19));
+        this.c = this.simpleActionBar.D(1, rf6.M0(2131751277, null), null, null);
+        s8d b2 = gg7.w1(this.currentAccount).b2(Long.valueOf(zhf.h(this.currentAccount).e()));
+        if (b2 == null) {
+            b2 = zhf.h(this.currentAccount).f();
+        }
+        s8d s8dVar = b2;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        t1 t1Var = new t1(context, (byte) 12);
+        t1Var.setOrientation(1);
+        l2a l2aVar = new l2a(context, t1Var, wueVar, false);
+        this.d = l2aVar;
+        l2aVar.setFillViewport(true);
+        this.d.setVerticalScrollBarEnabled(false);
+        bwe.h(ave.U6, wueVar, this.d);
+        this.d.addView(t1Var, new FrameLayout.LayoutParams(-1, -2));
+        frameLayout.addView(this.d, g2i.c(-1.0f, -1));
+        kf1 kf1Var2 = new kf1(this, context, rf6.M0(2131750612, null), wueVar);
+        this.a = kf1Var2;
+        int i = ave.X5;
+        bwe.h(i, wueVar, kf1Var2);
+        this.a.setDivider(true);
+        this.a.d.setInputType(49153);
+        this.a.d.setImeOptions(5);
+        this.a.d.setOnEditorActionListener(new u6(this, (byte) 4));
+        t1Var.addView(this.a, g2i.o(-1, -2));
+        zv3 zv3Var = new zv3(context, rf6.M0(2131748668, null), false, false, -1, this.e);
+        this.b = zv3Var;
+        bwe.h(i, wueVar, zv3Var);
+        this.b.d.setInputType(49153);
+        this.b.d(new jf1(this, (byte) 1));
+        t1Var.addView(this.b, g2i.o(-1, -2));
+        if (s8dVar != null) {
+            this.a.setText(s8dVar.first_name);
+            yv3 yv3Var = this.a.d;
+            yv3Var.setSelection(yv3Var.length());
+            this.b.setText(s8dVar.last_name);
+        }
+        soa soaVar = this.c;
+        if (soaVar != null && (kf1Var = this.a) != null) {
+            soaVar.a(!TextUtils.isEmpty(kf1Var.getText()), false);
+        }
+        return this.fragmentView;
+    }
+
+    public final void e0() {
+        String str;
+        if (TextUtils.isEmpty(this.a.getText())) {
+            dy0.APP_ERROR.a();
+            kf1 kf1Var = this.a;
+            int i = -this.f;
+            this.f = i;
+            pm.F3(i, kf1Var, null);
+            return;
+        }
+        s8d f = zhf.h(this.currentAccount).f();
+        if (f != null && this.b.getText() != null && this.a.getText() != null) {
+            String charSequence = this.a.getText().toString();
+            String charSequence2 = this.b.getText().toString();
+            String str2 = f.first_name;
+            if (str2 == null || !str2.equals(charSequence) || (str = f.last_name) == null || !str.equals(charSequence2)) {
+                ?? tLMethod = new TLMethod();
+                tLMethod.first_name = charSequence;
+                f.first_name = charSequence;
+                tLMethod.last_name = charSequence2;
+                f.last_name = charSequence2;
+                s8d b2 = gg7.w1(this.currentAccount).b2(Long.valueOf(zhf.h(this.currentAccount).e()));
+                if (b2 != null) {
+                    b2.first_name = tLMethod.first_name;
+                    b2.last_name = tLMethod.last_name;
+                }
+                zhf.h(this.currentAccount).u(true);
+                ws7.f(this.currentAccount).k(ws7.l0, new Object[0]);
+                ws7.f(this.currentAccount).k(2, 1);
+                ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLMethod, new mf1((byte) 2));
+            }
+        }
+        finishFragment();
+    }
+
+    @Override
+    public final wue getResourceProvider() {
+        return this.e;
+    }
+
+    @Override
+    public final l2a getScrollViewForSimpleGlass() {
+        return this.d;
+    }
+
+    @Override
+    public final ArrayList getThemeDescriptions() {
+        return new ArrayList();
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final qbg onInsetsInternal(View view, qbg qbgVar) {
+        qbg onInsetsInternal = super.onInsetsInternal(view, qbgVar);
+        int i = qbgVar.a.f(8).d;
+        l2a l2aVar = this.d;
+        if (l2aVar != null && i > this.mSystemInsets.d) {
+            l2aVar.setPadding(l2aVar.getPaddingLeft(), this.d.getPaddingTop(), this.d.getPaddingRight(), (this.d.getPaddingBottom() + i) - this.mSystemInsets.d);
+        }
+        return onInsetsInternal;
+    }
+
+    @Override
+    public final void onResume() {
+        super.onResume();
+        if (!gg7.g1().getBoolean("view_animations", true)) {
+            this.a.d.requestFocus();
+            pm.J3(this.a.d);
         }
     }
 
-    public final void b() {
-        StringBuilder sb = this.c;
-        int length = sb.length();
-        if (length > 0) {
-            sb.delete(length - 1, length);
-            ArrayList arrayList = this.a;
-            for (int size = arrayList.size() - 1; size >= 0; size--) {
-                kf1 kf1Var = (kf1) arrayList.get(size);
-                int i = kf1Var.c;
-                if (i == length) {
-                    kf1Var.c = i - 1;
-                } else {
-                    return;
-                }
-            }
+    @Override
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        if (z) {
+            pm.i3(new jf1(this, (byte) 0), 100L);
         }
     }
 
-    public final k63 c(int i) {
-        float f;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i2 >= arrayList.size()) {
-                break;
-            }
-            spannableStringBuilder.append((CharSequence) arrayList.get(i2));
-            spannableStringBuilder.append('\n');
-            i2++;
-        }
-        spannableStringBuilder.append((CharSequence) d());
-        if (spannableStringBuilder.length() == 0) {
-            return null;
-        }
-        int i3 = this.e + this.f;
-        int length = (32 - i3) - spannableStringBuilder.length();
-        int i4 = i3 - length;
-        int i5 = i;
-        if (i5 == Integer.MIN_VALUE) {
-            if (this.g == 2 && (Math.abs(i4) < 3 || length < 0)) {
-                i5 = 1;
-            } else if (this.g == 2 && i4 > 0) {
-                i5 = 2;
-            } else {
-                i5 = 0;
-            }
-        }
-        if (i5 != 1) {
-            if (i5 != 2) {
-                f = h50.B(i3, 32.0f, 0.8f, 0.1f);
-            } else {
-                f = h50.B(32 - length, 32.0f, 0.8f, 0.1f);
-            }
-        } else {
-            f = 0.5f;
-        }
-        int i6 = this.d;
-        if (i6 > 7) {
-            i6 -= 17;
-        } else if (this.g == 1) {
-            i6 -= this.h - 1;
-        }
-        return new k63(spannableStringBuilder, Layout.Alignment.ALIGN_NORMAL, null, null, i6, 1, Integer.MIN_VALUE, f, i5, Integer.MIN_VALUE, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, Integer.MIN_VALUE, 0.0f, 0);
-    }
-
-    public final SpannableString d() {
-        int i;
-        int i2;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.c);
-        int length = spannableStringBuilder.length();
-        int i3 = -1;
-        int i4 = -1;
-        int i5 = -1;
-        int i6 = -1;
-        int i7 = 0;
-        int i8 = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i7 >= arrayList.size()) {
-                break;
-            }
-            kf1 kf1Var = (kf1) arrayList.get(i7);
-            boolean z2 = kf1Var.b;
-            int i9 = kf1Var.a;
-            if (i9 != 8) {
-                if (i9 == 7) {
-                    z = true;
-                } else {
-                    i6 = mf1.B[i9];
-                    z = false;
-                }
-            }
-            int i10 = kf1Var.c;
-            i7++;
-            if (i7 < arrayList.size()) {
-                i = ((kf1) arrayList.get(i7)).c;
-            } else {
-                i = length;
-            }
-            if (i10 != i) {
-                if (i3 != -1) {
-                    if (!z2) {
-                        i2 = 33;
-                        spannableStringBuilder.setSpan(new UnderlineSpan(), i3, i10, 33);
-                        i3 = -1;
-                    } else {
-                        i2 = 33;
-                    }
-                } else {
-                    i2 = 33;
-                    if (z2) {
-                        i3 = i10;
-                    }
-                }
-                if (i4 != -1) {
-                    if (!z) {
-                        spannableStringBuilder.setSpan(new StyleSpan(2), i4, i10, i2);
-                        i4 = -1;
-                    }
-                } else if (z) {
-                    i4 = i10;
-                }
-                if (i6 != i5) {
-                    if (i5 != -1) {
-                        spannableStringBuilder.setSpan(new ForegroundColorSpan(i5), i8, i10, 33);
-                    }
-                    i5 = i6;
-                    i8 = i10;
-                }
-            }
-        }
-        if (i3 != -1 && i3 != length) {
-            spannableStringBuilder.setSpan(new UnderlineSpan(), i3, length, 33);
-        }
-        if (i4 != -1 && i4 != length) {
-            spannableStringBuilder.setSpan(new StyleSpan(2), i4, length, 33);
-        }
-        if (i8 != length && i5 != -1) {
-            spannableStringBuilder.setSpan(new ForegroundColorSpan(i5), i8, length, 33);
-        }
-        return new SpannableString(spannableStringBuilder);
-    }
-
-    public final boolean e() {
-        if (this.a.isEmpty() && this.b.isEmpty() && this.c.length() == 0) {
-            return true;
-        }
-        return false;
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

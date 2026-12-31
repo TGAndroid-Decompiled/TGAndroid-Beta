@@ -1,36 +1,49 @@
 package defpackage;
 
-import android.text.TextUtils;
-public final class rke implements Runnable {
-    public final byte a;
-    public final ske b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class rke extends TLMethod {
+    public long allow_paid_stars;
+    public c2c call;
+    public int flags;
+    public TLRPC.TL_textWithEntities message;
+    public long random_id;
+    public h4c send_as;
 
-    public rke(ske skeVar, byte b) {
-        this.a = b;
-        this.b = skeVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return g8d.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ske skeVar = this.b;
-        switch (b) {
-            case 0:
-                skeVar.l0();
-                return;
-            default:
-                for (y3f y3fVar : skeVar.f) {
-                    y3fVar.e();
-                }
-                xa xaVar = skeVar.a;
-                if (xaVar != null && xaVar.j3 != null) {
-                    if (skeVar.r != qi6.c() || !TextUtils.equals(skeVar.s, ske.n0())) {
-                        skeVar.a.j3.O(true);
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final String getName() {
+        return "phone.sendGroupCallMessage";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-1311697904);
+        int i = this.flags;
+        if (this.send_as != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 2, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.call.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.random_id);
+        this.message.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt64(this.allow_paid_stars);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.send_as.serializeToStream(outputSerializedData);
         }
     }
 }

@@ -1,12 +1,17 @@
 package defpackage;
-public abstract class g7i {
-    public static int a(Object obj) {
-        int hashCode;
+public final class g7i implements lw7 {
+    public static final g7i a = new Object();
+
+    static {
+        emg.o(emg.i(vvg.class, new qtg(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
         }
-        return (int) (Integer.rotateLeft((int) (hashCode * (-862048943)), 15) * 461845907);
+        throw new ClassCastException();
     }
 }

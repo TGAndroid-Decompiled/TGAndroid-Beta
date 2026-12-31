@@ -1,4 +1,10 @@
 package defpackage;
-public final class f3a extends g3a {
-    public long d;
+public interface f3a extends a3a {
+    long a(long j);
+
+    long b();
+
+    long c();
+
+    int g();
 }

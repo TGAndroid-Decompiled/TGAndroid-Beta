@@ -2,26 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class pqd extends TLMethod {
-    public String key;
-    public String provider;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y7d.a(inputSerializedData, i, z);
-    }
+public final class pqd extends oqd {
+    public g8d updates;
 
     @Override
     public final String getName() {
-        return "agent.connect";
+        return "payments.paymentResult";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.updates = g8d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-14388756);
-        outputSerializedData.writeString(this.provider);
-        outputSerializedData.writeString(this.key);
+        outputSerializedData.writeInt32(1314881805);
+        this.updates.serializeToStream(outputSerializedData);
     }
 }

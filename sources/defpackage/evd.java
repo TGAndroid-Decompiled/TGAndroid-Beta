@@ -1,36 +1,27 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class evd extends TLMethod {
-    public m5c chatlist;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-1816295539 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.missing_peers = new ArrayList<>();
-            tLObject2.chats = new ArrayList<>();
-            tLObject2.users = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (q9d) TLObject.TLdeserialize("chatlists.chatlistUpdates", tLObject, inputSerializedData, i, z);
-    }
+public final class evd extends TLObject {
+    public byte[] challenge;
+    public long event_id;
 
     @Override
     public final String getName() {
-        return "chatlists.getChatlistUpdates";
+        return "wallet.tonConnectChallenge";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.challenge = inputSerializedData.readByteArray(z);
+        this.event_id = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1992190687);
-        this.chatlist.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1271436947);
+        outputSerializedData.writeByteArray(this.challenge);
+        outputSerializedData.writeInt64(this.event_id);
     }
 }

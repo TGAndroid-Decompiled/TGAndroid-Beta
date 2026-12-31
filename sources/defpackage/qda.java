@@ -1,33 +1,27 @@
 package defpackage;
+public final class qda {
+    public static final double f = Math.random();
+    public static final int g = 0;
+    public final rk4 a;
+    public final al4 b;
+    public final rea c;
+    public final d64 d;
+    public final ux2 e;
 
-import android.content.Context;
-import android.view.View;
-public final class qda extends View {
-    public final byte a;
-    public final sda b;
-
-    public qda(sda sdaVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = sdaVar;
+    public qda(rk4 rk4Var, al4 al4Var, rea reaVar, d64 d64Var, ux2 ux2Var) {
+        rk4Var.getClass();
+        al4Var.getClass();
+        reaVar.getClass();
+        d64Var.getClass();
+        ux2Var.getClass();
+        this.a = rk4Var;
+        this.b = al4Var;
+        this.c = reaVar;
+        this.d = d64Var;
+        this.e = ux2Var;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        sda sdaVar = this.b;
-        switch (b) {
-            case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(sdaVar.d.e), 1073741824));
-                return;
-            default:
-                wda wdaVar = sdaVar.d;
-                int i3 = wdaVar.y.J;
-                if (i3 >= wdaVar.r.getPaddingTop() && !wdaVar.V) {
-                    i3 = 0;
-                }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i3, 1073741824));
-                return;
-        }
+    public final java.lang.Object a(defpackage.ix2 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qda.a(ix2):java.lang.Object");
     }
 }

@@ -1,98 +1,60 @@
 package defpackage;
+public final class nr7 extends ad3 {
+    public final pr7 F;
 
-import j$.util.DesugarCollections;
-import java.util.Arrays;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class nr7 {
-    public final LinkedHashMap a;
-    public final oag b;
-
-    public nr7(LinkedHashMap linkedHashMap, boolean z) {
-        this.a = linkedHashMap;
-        this.b = new oag(z);
+    public nr7(pr7 pr7Var) {
+        this.F = pr7Var;
     }
 
-    public final Map a() {
-        e88 e88Var;
-        Set<Map.Entry> entrySet = this.a.entrySet();
-        int b = ws6.b(pn2.c(entrySet, 10));
-        if (b < 16) {
-            b = 16;
-        }
-        LinkedHashMap linkedHashMap = new LinkedHashMap(b);
-        for (Map.Entry entry : entrySet) {
-            Object value = entry.getValue();
-            if (value instanceof byte[]) {
-                byte[] bArr = (byte[]) value;
-                e88Var = new e88(entry.getKey(), Arrays.copyOf(bArr, bArr.length));
-            } else {
-                e88Var = new e88(entry.getKey(), entry.getValue());
-            }
-            linkedHashMap.put(e88Var.a, e88Var.b);
-        }
-        Map unmodifiableMap = DesugarCollections.unmodifiableMap(linkedHashMap);
-        unmodifiableMap.getClass();
-        return unmodifiableMap;
-    }
-
-    public final void b() {
-        if (!((AtomicBoolean) this.b.a).get()) {
-            return;
-        }
-        rfe.b("Do mutate preferences once returned to DataStore.");
-    }
-
-    public final void c(eu8 eu8Var, Object obj) {
-        eu8Var.getClass();
-        d(eu8Var, obj);
-    }
-
-    public final void d(eu8 eu8Var, Object obj) {
-        eu8Var.getClass();
-        b();
-        LinkedHashMap linkedHashMap = this.a;
-        if (obj == null) {
-            b();
-            linkedHashMap.remove(eu8Var);
-        } else if (obj instanceof Set) {
-            Set unmodifiableSet = DesugarCollections.unmodifiableSet(nn2.m((Set) obj));
-            unmodifiableSet.getClass();
-            linkedHashMap.put(eu8Var, unmodifiableSet);
-        } else if (obj instanceof byte[]) {
-            byte[] bArr = (byte[]) obj;
-            linkedHashMap.put(eu8Var, Arrays.copyOf(bArr, bArr.length));
+    @Override
+    public final long K(long j, long j2, long j3) {
+        long j4;
+        long j5 = 0;
+        if (j > 0) {
+            j4 = 150;
         } else {
-            linkedHashMap.put(eu8Var, obj);
+            j4 = 0;
+        }
+        if (j2 > 0 || j3 > 0) {
+            j5 = 150;
+        }
+        return j4 + j5;
+    }
+
+    @Override
+    public final long L() {
+        return 150L;
+    }
+
+    @Override
+    public final void M() {
+        za zaVar = this.F.a;
+        if (zaVar != null) {
+            zaVar.invalidate();
         }
     }
 
-    public final boolean equals(java.lang.Object r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nr7.equals(java.lang.Object):boolean");
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        for (Map.Entry entry : this.a.entrySet()) {
-            Object value = entry.getValue();
-            if (value instanceof byte[]) {
-                hashCode = Arrays.hashCode((byte[]) value);
-            } else {
-                hashCode = value.hashCode();
-            }
-            i += hashCode;
+    @Override
+    public final void O() {
+        za zaVar = this.F.a;
+        if (zaVar != null) {
+            zaVar.invalidate();
         }
-        return i;
     }
 
-    public final String toString() {
-        return nn2.f(this.a.entrySet(), ",\n", "{\n", "\n}", uh4.d, 24);
+    @Override
+    public final void P(rc9 rc9Var) {
+        za zaVar = this.F.a;
+        if (zaVar != null) {
+            zaVar.invalidate();
+        }
     }
 
-    public nr7(boolean z) {
-        this(new LinkedHashMap(), z);
+    @Override
+    public final void Q() {
+        za zaVar = this.F.a;
+        if (zaVar != null) {
+            zaVar.invalidate();
+        }
     }
 }

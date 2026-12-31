@@ -1,38 +1,65 @@
 package defpackage;
 
-import java.util.HashMap;
-public final class dp2 {
-    public static final dp2 a;
-    public static final HashMap b;
-    public static final dp2[] c;
-    dp2 EF0;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
+public abstract class dp2 extends FrameLayout {
+    public a a;
+    public final kz1 b;
+    public final FrameLayout c;
+    public pgf d;
+    public boolean e;
+    public final fp2 f;
 
-    static {
-        Enum r0 = new Enum("X86_32", 0);
-        Enum r1 = new Enum("X86_64", 1);
-        Enum r3 = new Enum("ARM_UNKNOWN", 2);
-        Enum r5 = new Enum("PPC", 3);
-        Enum r7 = new Enum("PPC64", 4);
-        Enum r9 = new Enum("ARMV6", 5);
-        Enum r11 = new Enum("ARMV7", 6);
-        ?? r13 = new Enum("UNKNOWN", 7);
-        a = r13;
-        Enum r15 = new Enum("ARMV7S", 8);
-        Enum r2 = new Enum("ARM64", 9);
-        c = new dp2[]{r0, r1, r3, r5, r7, r9, r11, r13, r15, r2};
-        HashMap hashMap = new HashMap(4);
-        b = hashMap;
-        hashMap.put("armeabi-v7a", r11);
-        hashMap.put("armeabi", r9);
-        hashMap.put("arm64-v8a", r2);
-        hashMap.put("x86", r0);
+    public dp2(fp2 fp2Var, Context context) {
+        super(context);
+        this.f = fp2Var;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c = frameLayout;
+        frameLayout.setPadding(0, 0, 0, 0);
+        frameLayout.setClipToPadding(true);
+        addView(frameLayout, g2i.e(-1, -1, 119));
+        kz1 kz1Var = new kz1(getContext());
+        this.b = kz1Var;
+        kz1Var.setupColorKey(ave.U6);
+        kz1Var.setFadeZoneBottom(pm.M(72.0f) + pm.n);
+        kz1Var.setFadeHeightBottom(pm.M(24.0f));
+        kz1Var.setFadeZoneTop(pm.M(64.0f) + pm.m);
+        kz1Var.a.b(-pm.M(20.0f), false);
+        frameLayout.addView(kz1Var, g2i.g());
     }
 
-    public static dp2 valueOf(String str) {
-        return (dp2) Enum.valueOf(dp2.class, str);
+    public final void a() {
+        this.d.l(new qo2(this, (byte) 2));
+        cp2 cp2Var = new cp2(this);
+        cp2Var.n(350L);
+        cp2Var.o(t43.h);
+        cp2Var.C = false;
+        cp2Var.m = false;
+        this.d.setItemAnimator(cp2Var);
     }
 
-    public static dp2[] values() {
-        return (dp2[]) c.clone();
+    public float b() {
+        float f = pm.q.y;
+        for (int i = 0; i < this.d.getChildCount(); i++) {
+            View childAt = this.d.getChildAt(i);
+            rc9 W = this.d.W(childAt);
+            if (W != null) {
+                aff G = this.d.j3.G(W.b());
+                if (G != null && G.d != 99) {
+                    f = Math.min(childAt.getY() + this.c.getPaddingTop(), f);
+                }
+            }
+        }
+        return f;
+    }
+
+    public void c() {
+        float b = b();
+        a aVar = this.a;
+        if (aVar != null) {
+            aVar.setTranslationY(Math.max(pm.m, b));
+        }
     }
 }

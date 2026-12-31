@@ -1,50 +1,33 @@
 package defpackage;
+public final class org extends grg {
+    public final w29 a;
 
-import j$.util.Objects;
-public final class org extends xng {
-    public static final org w = new org(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
-
-    public org(int i, Object[] objArr) {
-        super((byte) 4);
-        this.r = objArr;
-        this.s = i;
+    public org(w29 w29Var) {
+        this.a = w29Var;
     }
 
     @Override
-    public final Object get(int i) {
-        q7i.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    public final Object a() {
+        return this.a;
     }
 
     @Override
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    public final boolean b() {
+        return true;
     }
 
-    @Override
-    public final int q() {
-        return this.s;
+    public final boolean equals(Object obj) {
+        if (obj instanceof org) {
+            return this.a.equals(((org) obj).a);
+        }
+        return false;
     }
 
-    @Override
-    public final int s() {
-        return 0;
+    public final int hashCode() {
+        return this.a.hashCode() + 1502476572;
     }
 
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.r;
+    public final String toString() {
+        return zo6.o("Optional.of(", this.a.toString(), ")");
     }
 }

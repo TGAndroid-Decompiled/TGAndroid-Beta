@@ -7,46 +7,48 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 public final class qee extends TLMethod {
+    public boolean emojis;
+    public String emoticon;
     private int flags;
-    public byte[] new_public_key;
-    public ArrayList<byte[]> parts;
-    public s4d proof;
+    public long hash;
+    public ArrayList<String> lang_code;
+    public int limit;
+    public int offset;
+    public String q;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return u4d.a(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (i != -2100698480) {
+            if (i != 1611711796) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.stickers = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (fnd) TLObject.TLdeserialize("messages.FoundStickers", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "wallet.enableBackup";
+        return "messages.searchStickers";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(1157678373);
-        int i = this.flags;
-        boolean z2 = false;
-        if (this.new_public_key != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 2, z);
+        outputSerializedData.writeInt32(699516522);
+        int flag = TLObject.setFlag(this.flags, 1, this.emojis);
         this.flags = flag;
-        if (this.proof != null) {
-            z2 = true;
-        }
-        int flag2 = TLObject.setFlag(flag, 4, z2);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        Vector.serializeByteArray(outputSerializedData, this.parts);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeByteArray(this.new_public_key);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.proof.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.q);
+        outputSerializedData.writeString(this.emoticon);
+        Vector.serializeString(outputSerializedData, this.lang_code);
+        outputSerializedData.writeInt32(this.offset);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

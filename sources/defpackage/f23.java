@@ -1,45 +1,37 @@
 package defpackage;
 
-import android.os.Looper;
-public final class f23 extends xx4 implements vw4 {
-    public final byte a;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+public final class f23 extends zef {
+    public static final int b = 0;
 
-    public f23(int i, Object obj, Class cls, String str, String str2, int i2, byte b) {
-        super(i, obj, cls, str, str2, i2);
-        this.a = b;
+    static {
+        zef.h(new zef());
     }
 
     @Override
-    public final Object invoke() {
-        byte b = this.a;
-        boolean z = false;
-        a8f a8fVar = a8f.a;
-        switch (b) {
-            case 0:
-                ((g23) this.receiver).getClass();
-                String name = Thread.currentThread().getName();
-                name.getClass();
-                if (inb.f(0, 2, name, "Firebase Background Thread #") >= 0) {
-                    z = true;
-                }
-                return Boolean.valueOf(z);
-            case 1:
-                ((g23) this.receiver).getClass();
-                String name2 = Thread.currentThread().getName();
-                name2.getClass();
-                if (inb.f(0, 2, name2, "Firebase Blocking Thread #") >= 0) {
-                    z = true;
-                }
-                return Boolean.valueOf(z);
-            case 2:
-                ((g23) this.receiver).getClass();
-                return Boolean.valueOf(!Looper.getMainLooper().isCurrentThread());
-            case 3:
-                ((b28) this.receiver).c();
-                return a8fVar;
-            default:
-                ((b28) this.receiver).c();
-                return a8fVar;
+    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+        bse bseVar = (bse) view;
+        bseVar.c(affVar.m, affVar.o, !affVar.j);
+        ysa ysaVar = bseVar.a;
+        if (affVar.m instanceof SpannableStringBuilder) {
+            ysaVar.setTextSize(1, 13.0f);
+            ysaVar.setTranslationY(pm.M(2.0f));
+            ysaVar.setTypeface(pm.r1("fonts/rmono.ttf"));
         }
+    }
+
+    @Override
+    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+        bse bseVar = new bse(wueVar, context, true);
+        bwe.h(ave.X5, wueVar, bseVar);
+        Drawable mutate = context.getDrawable(2131232118).mutate();
+        bwe.x(bseVar, mutate, ave.F6, wueVar, PorterDuff.Mode.MULTIPLY);
+        bseVar.setImage(mutate);
+        bseVar.setImageClickListener(new sc1(this, context, bseVar));
+        return bseVar;
     }
 }

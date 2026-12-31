@@ -1,42 +1,94 @@
 package defpackage;
-public final class a9a {
-    public final d9a a;
-    public final d9a b;
 
-    public a9a(d9a d9aVar, d9a d9aVar2) {
-        this.a = d9aVar;
-        this.b = d9aVar2;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class a9a implements Runnable {
+    public final byte a;
+    public final CharSequence b;
+    public final l5 c;
+    public final long d;
+    public final long e;
+    public final boolean f;
+    public final int h;
+    public final int n;
+
+    public a9a(CharSequence charSequence, l5 l5Var, long j, long j2, boolean z, int i, int i2, byte b) {
+        this.a = b;
+        this.b = charSequence;
+        this.c = l5Var;
+        this.d = j;
+        this.e = j2;
+        this.f = z;
+        this.h = i;
+        this.n = i2;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && a9a.class == obj.getClass()) {
-                a9a a9aVar = (a9a) obj;
-                if (this.a.equals(a9aVar.a) && this.b.equals(a9aVar.b)) {
-                    return true;
+    @Override
+    public final void run() {
+        z77 z77Var;
+        fyb g;
+        fac facVar;
+        switch (this.a) {
+            case 0:
+                CharSequence charSequence = this.b;
+                l5 l5Var = this.c;
+                long j = this.d;
+                long j2 = this.e;
+                boolean z = this.f;
+                int i = this.h;
+                int i2 = this.n;
+                CharSequence G = hba.G(charSequence);
+                int i3 = l5Var.a;
+                int x1 = gg7.w1(i3).x1();
+                if (G != null && G.length() != 0) {
+                    int ceil = (int) Math.ceil(G.length() / x1);
+                    char c = 0;
+                    int i4 = 1;
+                    if (j != 0 && (g = gg7.w1(i3).m4.g(-j2, j)) != null && (facVar = g.topicStartMessage) != null) {
+                        z77Var = new z77(i3, facVar, false, false);
+                        z77Var.p = true;
+                    } else {
+                        z77Var = null;
+                    }
+                    int i5 = 0;
+                    while (i5 < ceil) {
+                        int i6 = i5 + 1;
+                        CharSequence[] charSequenceArr = new CharSequence[i4];
+                        charSequenceArr[c] = G.subSequence(i5 * x1, Math.min(i6 * x1, G.length()));
+                        ArrayList Z = cw6.e0(i3).Z(charSequenceArr, i4, i4);
+                        int i7 = i;
+                        char c2 = c;
+                        boolean z2 = i4;
+                        int i8 = ceil;
+                        CharSequence charSequence2 = G;
+                        int i9 = i2;
+                        int i10 = x1;
+                        z77 z77Var2 = z77Var;
+                        fba d = fba.d(charSequenceArr[c].toString(), j2, z77Var2, z77Var, null, true, null, null, null, z, i7, i9, null, false);
+                        d.w = Z;
+                        if (i5 == 0) {
+                            d.Q = 0L;
+                        }
+                        hba.B(i3).q0(d);
+                        G = charSequence2;
+                        z77Var = z77Var2;
+                        i = i7;
+                        i2 = i9;
+                        i5 = i6;
+                        x1 = i10;
+                        c = c2;
+                        i4 = z2;
+                        ceil = i8;
+                    }
+                    return;
                 }
-                return false;
-            }
-            return false;
+                return;
+            case 1:
+                Utilities.d.b(new a9a(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 2));
+                return;
+            default:
+                pm.h3(new a9a(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 0));
+                return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("[");
-        d9a d9aVar = this.a;
-        sb.append(d9aVar);
-        d9a d9aVar2 = this.b;
-        if (d9aVar.equals(d9aVar2)) {
-            str = "";
-        } else {
-            str = ", " + d9aVar2;
-        }
-        return h50.k(sb, str, "]");
     }
 }

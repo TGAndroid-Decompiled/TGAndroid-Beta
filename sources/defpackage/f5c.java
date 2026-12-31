@@ -1,23 +1,25 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class f5c extends e5c {
-    public v8c id;
+import org.telegram.tgnet.Vector;
+public final class f5c extends z4c {
+    public ArrayList<w7c> users = new ArrayList<>();
 
     @Override
     public final String getName() {
-        return "inputChatPhoto";
+        return "inputPrivacyValueAllowUsers";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.id = v8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.users = Vector.deserialize(inputSerializedData, new nkb((byte) 13), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1991004873);
-        this.id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(320652927);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

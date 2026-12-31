@@ -1,30 +1,34 @@
 package defpackage;
+public final class ps1 implements Runnable {
+    public final byte a;
+    public final qs1 b;
 
-import android.content.Context;
-import android.os.Bundle;
-public final class ps1 extends gw1 {
-    public final byte f;
-    public boolean h;
-
-    public ps1(Context context, lr5 lr5Var, Bundle bundle, byte b) {
-        super(context, lr5Var, bundle);
-        this.f = b;
+    public ps1(qs1 qs1Var, byte b) {
+        this.a = b;
+        this.b = qs1Var;
     }
 
     @Override
-    public final void a() {
-        switch (this.f) {
+    public final void run() {
+        byte b = this.a;
+        qs1 qs1Var = this.b;
+        switch (b) {
             case 0:
-                if (!this.h) {
-                    this.h = true;
-                    super.a();
+                xr1 xr1Var = qs1Var.L.e0;
+                if (xr1Var != null) {
+                    xr1Var.X0 = false;
+                    ny1 ny1Var = xr1Var.Y0;
+                    if (ny1Var != null) {
+                        ny1Var.s(false);
+                        return;
+                    }
                     return;
                 }
                 return;
             default:
-                if (!this.h) {
-                    this.h = true;
-                    super.a();
+                xr1 xr1Var2 = qs1Var.L.e0;
+                if (xr1Var2 != null) {
+                    xr1Var2.v1();
                     return;
                 }
                 return;

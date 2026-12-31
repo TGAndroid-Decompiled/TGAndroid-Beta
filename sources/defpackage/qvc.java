@@ -1,37 +1,27 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class qvc extends TLObject {
-    public int offset;
-    public int time_ms;
-
+public abstract class qvc extends TLObject {
     public static qvc a(InputSerializedData inputSerializedData, int i, boolean z) {
         TLObject tLObject;
-        if (202388210 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
+        switch (i) {
+            case -1783830449:
+                tLObject = new TLObject();
+                break;
+            case -336796051:
+                tLObject = new TLObject();
+                break;
+            case 1069099867:
+                tLObject = new TLObject();
+                break;
+            case 1689466081:
+                tLObject = new xvc();
+                break;
+            default:
+                tLObject = null;
+                break;
         }
-        return (qvc) TLObject.TLdeserialize("transcriptionTimestamp", tLObject, inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "transcriptionTimestamp";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.offset = inputSerializedData.readInt32(z);
-        this.time_ms = inputSerializedData.readInt32(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(202388210);
-        outputSerializedData.writeInt32(this.offset);
-        outputSerializedData.writeInt32(this.time_ms);
+        return (qvc) TLObject.TLdeserialize("ShareTheme", tLObject, inputSerializedData, i, z);
     }
 }

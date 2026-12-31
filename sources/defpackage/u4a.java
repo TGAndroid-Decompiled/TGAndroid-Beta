@@ -1,4 +1,7 @@
 package defpackage;
-public interface u4a {
-    void a(int i);
+
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class u4a extends FrameLayout {
+    public TextView a;
 }

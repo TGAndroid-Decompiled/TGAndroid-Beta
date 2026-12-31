@@ -1,17 +1,19 @@
 package defpackage;
-public final class byg implements s08 {
-    public static final byg a = new Object();
 
-    static {
-        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)));
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class byg extends j0i {
+    public final TaskCompletionSource b;
+
+    public byg(TaskCompletionSource taskCompletionSource) {
+        this.b = taskCompletionSource;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void t(ijh ijhVar) {
+        jci.a(ijhVar.a, Boolean.TRUE, this.b);
+    }
+
+    @Override
+    public final void zze() {
     }
 }

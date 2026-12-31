@@ -1,28 +1,33 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class led extends ked {
-    public o2c invite;
-    public ArrayList<k2d> users;
+import org.telegram.tgnet.TLObject;
+public abstract class led extends TLObject {
+    public umc current_algo;
+    public String email_unconfirmed_pattern;
+    public boolean has_password;
+    public boolean has_recovery;
+    public boolean has_secure_values;
+    public String hint;
+    public String login_email_pattern;
+    public umc new_algo;
+    public vtc new_secure_algo;
+    public int pending_reset_date;
+    public byte[] secure_random;
+    public byte[] srp_B;
+    public long srp_id;
 
-    @Override
-    public final String getName() {
-        return "messages.exportedChatInvite";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.invite = o2c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(410107472);
-        this.invite.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.users);
+    public static led a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -1787080453) {
+            if (i != 408623183) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (led) TLObject.TLdeserialize("account.Password", tLObject, inputSerializedData, i, z);
     }
 }

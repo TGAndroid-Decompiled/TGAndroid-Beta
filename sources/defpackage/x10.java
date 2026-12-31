@@ -1,32 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-public final class x10 implements ypb {
+import java.util.Map;
+public final class x10 implements xo8 {
     public final byte a;
-    public final Context b;
 
-    public x10(Context context, byte b) {
+    public x10(byte b) {
         this.a = b;
-        this.b = context;
     }
 
     @Override
-    public final Object get() {
-        byte b = this.a;
-        Context context = this.b;
-        switch (b) {
+    public final boolean apply(Object obj) {
+        switch (this.a) {
             case 0:
-                return k20.e(context);
+                return !((y10) obj).a.m;
             case 1:
-                return new bf3(context, new ud3());
+                if (((Map.Entry) obj).getKey() == null) {
+                    return false;
+                }
+                return true;
             case 2:
-                return new if3(context);
+                if (((String) obj) == null) {
+                    return false;
+                }
+                return true;
             case 3:
-                return new bf3(context, new ud3());
+                if (((d94) obj).b == null) {
+                    return false;
+                }
+                return true;
             case 4:
-                return new hg3(context);
+                if (((d94) obj).c == null) {
+                    return false;
+                }
+                return true;
+            case 5:
+                hv5 hv5Var = (hv5) obj;
+                if (!hv5Var.b.equals("com.apple.iTunes") || !hv5Var.c.equals("iTunSMPB")) {
+                    return false;
+                }
+                return true;
+            case 6:
+                return m1i.a(((uw3) obj).a, new x10((byte) 9));
+            case 7:
+                return m1i.a(((uw3) obj).a, new x10((byte) 8));
+            case 8:
+                return !((tw3) obj).f.b.isEmpty();
             default:
-                return uc3.d(context);
+                return !((tw3) obj).f.a.isEmpty();
         }
     }
 }

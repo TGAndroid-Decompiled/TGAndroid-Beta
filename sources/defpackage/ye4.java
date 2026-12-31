@@ -1,134 +1,160 @@
 package defpackage;
+
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.File;
+import java.io.IOException;
+import java.util.Collections;
+import java.util.HashSet;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.messenger.a;
 public final class ye4 {
-    public final long a;
-    public final long b;
-    public final long c;
-    public final int d;
-    public final String e;
-    public final we4 f;
-    public String g;
-    public String h;
-    public Integer i;
-    public final int j;
-    public long k;
-    public int l;
+    public static final HashSet i = new HashSet(0);
+    public static final ConcurrentHashMap j = new ConcurrentHashMap();
+    public static final ThreadLocal k = new ThreadLocal();
+    public tq3 a;
+    public final int b;
+    public SQLiteDatabase c;
+    public File d;
+    public File e;
+    public final ConcurrentHashMap f = new ConcurrentHashMap();
+    public final xe4 g = new Object();
+    public boolean h;
 
-    public ye4(long j, long j2, int i, String str, String str2, String str3, we4 we4Var, int i2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.d = i;
-        this.g = str;
-        this.h = str2;
-        this.e = str3;
-        this.f = we4Var;
-        this.j = i2;
-        this.c = j3;
+    public ye4(int i2) {
+        this.b = i2;
     }
 
-    public static ye4 a(String str) {
-        Long valueOf;
-        String str2;
-        we4 we4Var;
-        String[] split = str.split("\t");
-        Integer num = null;
-        if (split[6].equals("null")) {
-            valueOf = null;
-        } else {
-            valueOf = Long.valueOf(split[6]);
+    public static boolean e(File file) {
+        File parentFile;
+        if (file == null) {
+            return false;
         }
-        long parseLong = Long.parseLong(split[0]);
-        long parseLong2 = Long.parseLong(split[1]);
-        int parseInt = Integer.parseInt(split[2]);
-        String str3 = split[3];
-        String str4 = split[4];
-        if (str4.equals("null")) {
-            str2 = null;
-        } else {
-            str2 = str4;
-        }
-        String str5 = split[5];
-        if (valueOf == null && split[8].equals("null")) {
-            we4Var = null;
-        } else {
-            int parseInt2 = Integer.parseInt(split[7]);
-            String str6 = split[8];
-            if (str6.equals("null")) {
-                str6 = null;
+        HashSet hashSet = (HashSet) k.get();
+        if (hashSet != null && (parentFile = file.getParentFile()) != null) {
+            String absolutePath = parentFile.getAbsolutePath();
+            ConcurrentHashMap concurrentHashMap = j;
+            we4 we4Var = (we4) concurrentHashMap.get(absolutePath);
+            if (!hashSet.contains(absolutePath)) {
+                hashSet.add(absolutePath);
+                long lastModified = parentFile.lastModified();
+                if (we4Var == null || lastModified == 0 || we4Var.a != lastModified) {
+                    String[] list = parentFile.list();
+                    if (list != null) {
+                        HashSet hashSet2 = new HashSet(Math.max(16, ((int) (list.length / 0.75f)) + 1));
+                        Collections.addAll(hashSet2, list);
+                        if (concurrentHashMap.size() > 32) {
+                            concurrentHashMap.clear();
+                        }
+                        we4Var = new we4(lastModified, hashSet2);
+                        concurrentHashMap.put(absolutePath, we4Var);
+                    } else if (lastModified == 0 && !parentFile.exists()) {
+                        we4Var = new we4(0L, i);
+                        concurrentHashMap.put(absolutePath, we4Var);
+                    } else {
+                        concurrentHashMap.remove(absolutePath);
+                        we4Var = null;
+                    }
+                }
             }
-            we4Var = new we4(valueOf, parseInt2, str6);
+            if (we4Var != null && !we4Var.b.contains(file.getName())) {
+                return false;
+            }
         }
-        ye4 ye4Var = new ye4(parseLong, parseLong2, parseInt, str3, str2, str5, we4Var, Integer.parseInt(split[10]), Long.parseLong(split[11]));
-        if (!split[9].equals("null")) {
-            num = Integer.valueOf(split[9]);
-        }
-        ye4Var.i = num;
-        ye4Var.k = Long.parseLong(split[12]);
-        ye4Var.l = Integer.parseInt(split[13]);
-        return ye4Var;
+        return file.exists();
     }
 
-    public final String b() {
-        we4 we4Var;
-        String str;
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a);
-        sb.append("\t");
-        sb.append(this.b);
-        sb.append("\t");
-        sb.append(this.d);
-        sb.append("\t");
-        sb.append(this.g);
-        sb.append("\t");
-        sb.append(this.h);
-        sb.append("\t");
-        sb.append(this.e);
-        sb.append("\t");
-        if (this.f == null) {
-            str = "null\t0\tnull";
-        } else {
-            str = we4Var.a + "\t" + we4Var.b + "\t" + we4Var.c;
+    public final void a() {
+        File h = a.h();
+        int i2 = this.b;
+        if (i2 != 0) {
+            File file = new File(h, of4.q(i2, "account", "/"));
+            file.mkdirs();
+            h = file;
         }
-        sb.append(str);
-        sb.append("\t");
-        sb.append(this.i);
-        sb.append("\t");
-        sb.append(this.j);
-        sb.append("\t");
-        sb.append(this.c);
-        sb.append("\t");
-        sb.append(this.k);
-        sb.append("\t");
-        sb.append(this.l);
-        return sb.toString();
+        File file2 = new File(h, "file_to_path_backup.db");
+        try {
+            pm.E(this.d, file2);
+            qe4.b("file db backup created " + file2.getAbsolutePath());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.g);
-        String str2 = "";
-        if (this.h == null) {
-            str = "";
-        } else {
-            str = h50.k(new StringBuilder("("), this.h, ")");
+    public final void b(int r10, boolean r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ye4.b(int, boolean):void");
+    }
+
+    public final void c() {
+        if (!this.h) {
+            if (!jo7.a) {
+                int i2 = 0;
+                while (!jo7.a) {
+                    try {
+                        Thread.sleep(1000L);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+                    i2++;
+                    if (i2 > 5) {
+                        break;
+                    }
+                }
+            }
+            b(0, false);
+            this.h = true;
         }
-        sb.append(str);
-        sb.append(" ");
-        sb.append(-this.a);
-        sb.append(":");
-        sb.append(this.d);
-        sb.append(" ");
-        sb.append(this.e);
-        sb.append(" ");
-        Object obj = this.f;
-        if (obj == null) {
-            obj = "-#0 -";
+    }
+
+    public final void d() {
+        if (this.a == null) {
+            synchronized (this) {
+                if (this.a == null) {
+                    tq3 tq3Var = new tq3("files_database_queue_" + this.b);
+                    this.a = tq3Var;
+                    tq3Var.setPriority(10);
+                }
+            }
         }
-        sb.append(obj);
-        if (this.i != null) {
-            str2 = " " + this.i + "ms";
+    }
+
+    public final defpackage.xe4 f(java.io.File r10, defpackage.xe4 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ye4.f(java.io.File, xe4):xe4");
+    }
+
+    public final java.lang.String g(final int r22, final int r23, final long r24, boolean r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ye4.g(int, int, long, boolean):java.lang.String");
+    }
+
+    public final void h(int i2) {
+        if (i2 == 1) {
+            os2.x(this.c, "CREATE INDEX IF NOT EXISTS path_in_paths ON paths(path);");
+            os2.x(this.c, "PRAGMA user_version = 2");
+            i2 = 2;
         }
-        sb.append(str2);
-        return sb.toString();
+        if (i2 == 2) {
+            os2.x(this.c, "CREATE TABLE paths_by_dialog_id(path TEXT PRIMARY KEY, dialog_id INTEGER);");
+            os2.x(this.c, "PRAGMA user_version = 3");
+            i2 = 3;
+        }
+        if (i2 == 3) {
+            os2.x(this.c, "ALTER TABLE paths_by_dialog_id ADD COLUMN message_id INTEGER default 0");
+            os2.x(this.c, "ALTER TABLE paths_by_dialog_id ADD COLUMN message_type INTEGER default 0");
+            os2.x(this.c, "PRAGMA user_version = 4");
+            i2 = 4;
+        }
+        if (i2 != 4 && i2 != 5 && i2 != 6) {
+            return;
+        }
+        try {
+            this.c.executeFast("ALTER TABLE paths ADD COLUMN flags INTEGER default 0").stepThis().dispose();
+        } catch (Throwable th) {
+            qe4.g(th, true);
+        }
+        os2.x(this.c, "PRAGMA user_version = 7");
+    }
+
+    public final void i(Runnable runnable) {
+        d();
+        this.a.b(runnable);
     }
 }

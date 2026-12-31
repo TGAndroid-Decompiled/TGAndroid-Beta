@@ -1,81 +1,85 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public abstract class qd5 extends pd5 {
-    public final ArrayList Q;
-    public boolean R;
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import java.security.SecureRandom;
+import org.telegram.messenger.Utilities;
+public final class qd5 {
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public Shader g;
+    public final byte i;
+    public float a = -1.0f;
+    public float b = -1.0f;
+    public final Matrix h = new Matrix();
 
-    public qd5(boolean z) {
-        super(1000, z);
-        this.Q = new ArrayList(4);
-        this.R = true;
+    public qd5(int i) {
+        this.i = i;
     }
 
-    public boolean A1(View view) {
-        return false;
+    public final void a() {
+        byte b = this.i;
+        if (rd5.d1(b)) {
+            this.a = zo6.e(Utilities.b.nextInt(100), 0.2f, 100.0f, 0.85f);
+            this.b = 1.0f;
+        } else if (b == 1) {
+            SecureRandom secureRandom = Utilities.b;
+            this.a = zo6.e(secureRandom.nextInt(100), 0.3f, 100.0f, 0.2f);
+            this.b = zo6.e(secureRandom.nextInt(100), 0.3f, 100.0f, 0.7f);
+        } else {
+            SecureRandom secureRandom2 = Utilities.b;
+            this.a = c50.B(secureRandom2.nextInt(100), 100.0f, 0.2f, 0.8f);
+            this.b = secureRandom2.nextInt(100) / 100.0f;
+        }
     }
 
-    @Override
-    public final void Y0(defpackage.jj2 r22, defpackage.zh9 r23, defpackage.vb6 r24, defpackage.ub6 r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qd5.Y0(jj2, zh9, vb6, ub6):void");
-    }
-
-    @Override
-    public final void d1(jj2 jj2Var, int i, int i2) {
-        if (i >= 0) {
-            int r = r();
-            if (this.v) {
-                int i3 = r - 1;
-                for (int i4 = i3; i4 >= 0; i4--) {
-                    View q = q(i4);
-                    if (q.getBottom() + ((ViewGroup.MarginLayoutParams) ((oh9) q.getLayoutParams())).bottomMargin <= i) {
-                        if (q.getHeight() + q.getTop() <= i) {
-                        }
-                    }
-                    c1(jj2Var, i3, i4);
-                    return;
-                }
-                return;
+    public final void b(int i, int i2, int i3, long j, float f) {
+        float f2;
+        if (this.g == null) {
+            return;
+        }
+        float f3 = this.e;
+        if (f3 == 0.0f || this.f >= f3) {
+            this.e = Utilities.b.nextInt(200) + 1500;
+            this.f = 0.0f;
+            if (this.a == -1.0f) {
+                a();
             }
-            for (int i5 = 0; i5 < r; i5++) {
-                View q2 = q(i5);
-                if (q2.getBottom() + ((ViewGroup.MarginLayoutParams) ((oh9) q2.getLayoutParams())).bottomMargin <= i) {
-                    if (q2.getHeight() + q2.getTop() <= i) {
-                    }
-                }
-                c1(jj2Var, 0, i5);
-                return;
+            this.c = this.a;
+            this.d = this.b;
+            a();
+        }
+        float f4 = (float) j;
+        float f5 = 1.0f;
+        float f6 = (f4 * 0.02f * f) + (f4 * 1.0f) + this.f;
+        this.f = f6;
+        float f7 = this.e;
+        if (f6 > f7) {
+            this.f = f7;
+            f6 = f7;
+        }
+        float interpolation = t43.g.getInterpolation(f6 / f7);
+        float f8 = i3;
+        float f9 = this.c;
+        float f10 = (((((this.a - f9) * interpolation) + f9) * f8) + i2) - 200.0f;
+        float f11 = this.d;
+        float f12 = (((((this.b - f11) * interpolation) + f11) * f8) + i) - 200.0f;
+        byte b = this.i;
+        if (!rd5.d1(b)) {
+            if (b == 1) {
+                f2 = 4.0f;
+            } else {
+                f2 = 2.5f;
             }
+            f5 = f2;
         }
+        float M = (pm.M(122.0f) / 400.0f) * f5;
+        Matrix matrix = this.h;
+        matrix.reset();
+        matrix.postTranslate(f10, f12);
+        matrix.postScale(M, M, f10 + 200.0f, f12 + 200.0f);
+        this.g.setLocalMatrix(matrix);
     }
-
-    @Override
-    public final boolean e() {
-        return this.R;
-    }
-
-    @Override
-    public final int[] p1(int i, int i2, int[] iArr) {
-        if (iArr == null || iArr.length != i + 1 || iArr[iArr.length - 1] != i2) {
-            iArr = new int[i + 1];
-        }
-        iArr[0] = 0;
-        for (int i3 = 1; i3 <= i; i3++) {
-            iArr[i3] = (int) Math.ceil((i3 / i) * i2);
-        }
-        return iArr;
-    }
-
-    @Override
-    public final void v1(int i, View view, boolean z) {
-        od5 od5Var = (od5) view.getLayoutParams();
-        Rect rect = od5Var.b;
-        int i2 = rect.top + rect.bottom + ((ViewGroup.MarginLayoutParams) od5Var).topMargin + ((ViewGroup.MarginLayoutParams) od5Var).bottomMargin;
-        w1(nh9.s(false, this.K[od5Var.f], i, rect.left + rect.right + ((ViewGroup.MarginLayoutParams) od5Var).leftMargin + ((ViewGroup.MarginLayoutParams) od5Var).rightMargin, ((ViewGroup.MarginLayoutParams) od5Var).width), nh9.s(true, this.q.k(), this.l, i2, ((ViewGroup.MarginLayoutParams) od5Var).height), view, z);
-    }
-
-    public abstract boolean z1(int i);
 }

@@ -1,4 +1,3 @@
 package defpackage;
-public interface dgb {
-    void b(int[] iArr);
+public abstract class dgb extends cgb {
 }

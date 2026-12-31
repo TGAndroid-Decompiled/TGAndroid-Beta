@@ -1,92 +1,115 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class b91 extends ijf {
-    public m8 a;
-    public final Context b;
-    public final d65 c;
-    public final e d;
-    public final fua e;
-    public final q91 f;
+import android.view.ViewGroup;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class b91 extends r81 {
+    public final e91 n;
 
-    public b91(q91 q91Var, Context context, d65 d65Var, e eVar, fua fuaVar) {
-        this.f = q91Var;
-        this.b = context;
-        this.c = d65Var;
-        this.d = eVar;
-        this.e = fuaVar;
+    public b91(e91 e91Var) {
+        super(e91Var, 3);
+        this.n = e91Var;
     }
 
     @Override
-    public final void b(View view, int i, int i2) {
-        q91 q91Var = this.f;
-        ch9 a = q91Var.a(view);
-        ArrayList arrayList = q91Var.f;
-        a.setAdapter(((o91) arrayList.get(i)).c);
-        if (((o91) arrayList.get(i)).b != 1 && ((o91) arrayList.get(i)).b != 4) {
-            view.getContext();
-            a.setLayoutManager(new xb6());
+    public final void t(rc9 rc9Var, int i) {
+        boolean z;
+        boolean z2;
+        float f;
+        v81 v81Var = (v81) rc9Var.a;
+        mia miaVar = (mia) v81Var.b.getChildAt(0);
+        k81 k81Var = ((x81) this.e.get(i)).d;
+        if (k81Var == v81Var.getTag()) {
+            z = true;
         } else {
-            view.getContext();
-            a.setLayoutManager(new pd5(3));
+            z = false;
         }
-        a.setTag(Integer.valueOf(((o91) arrayList.get(i)).b));
-        view.setTag(Integer.valueOf(((o91) arrayList.get(i)).b));
-        if (this.e != null) {
-            ((eh9) q91Var.n).L(view);
-        }
-    }
-
-    @Override
-    public final View d(int i) {
-        Context context = this.b;
-        ch9 ch9Var = new ch9(context, null);
-        d65 d65Var = this.c;
-        if (d65Var != null) {
-            d65Var.b(ch9Var);
-        }
-        re3 re3Var = (re3) ch9Var.getItemAnimator();
-        re3Var.C = false;
-        re3Var.m = false;
-        ch9Var.setClipToPadding(false);
-        if (i != 1 && i != 4 && d65Var != null) {
-            ch9Var.setSections(false);
-        }
-        ch9Var.setCaptureSectionsDecoratorAllowed(true);
-        q91 q91Var = this.f;
-        if (i == 1) {
-            ch9Var.setPadding(nm.M(2.0f), 0, 0, q91Var.w);
+        if (i != this.e.size() - 1) {
+            z2 = true;
         } else {
-            ch9Var.setPadding(0, 0, 0, q91Var.w);
+            z2 = false;
         }
-        ch9Var.setOnItemClickListener(new a91(this, ch9Var));
-        ch9Var.setOnItemLongClickListener(new ag(this, ch9Var, this.d, (byte) 9));
-        if (this.e == null) {
-            return ch9Var;
+        v81Var.setTag(k81Var);
+        e91 e91Var = this.n;
+        z77 z77Var = k81Var.f;
+        if (z77Var == null) {
+            fac facVar = new fac();
+            facVar.out = true;
+            facVar.id = i;
+            facVar.peer_id = new TLObject();
+            ?? tLObject = new TLObject();
+            facVar.from_id = tLObject;
+            bnc bncVar = facVar.peer_id;
+            long e = zhf.h(e91Var.e.getCurrentAccount()).e();
+            tLObject.user_id = e;
+            bncVar.user_id = e;
+            facVar.date = (int) (System.currentTimeMillis() / 1000);
+            facVar.message = "";
+            facVar.attachPath = k81Var.a.getPath();
+            mfc mfcVar = new mfc();
+            facVar.media = mfcVar;
+            mfcVar.flags |= 3;
+            mfcVar.document = new TLRPC.TL_document();
+            facVar.flags |= 768;
+            facVar.dialog_id = k81Var.b;
+            String F = le4.F(k81Var.a);
+            TLRPC.Document document = facVar.media.document;
+            document.id = 0L;
+            document.access_hash = 0L;
+            document.file_reference = new byte[0];
+            document.date = facVar.date;
+            if (F.length() <= 0) {
+                F = "mp3";
+            }
+            document.mime_type = "audio/".concat(F);
+            TLRPC.Document document2 = facVar.media.document;
+            document2.size = k81Var.c;
+            document2.dc_id = 0;
+            TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio = new TLRPC.TL_documentAttributeAudio();
+            if (k81Var.e == null) {
+                rs5 rs5Var = new rs5();
+                k81Var.e = rs5Var;
+                rs5Var.b = true;
+                Utilities.e.b(new zv0(e91Var, k81Var, tL_documentAttributeAudio, (byte) 11));
+            }
+            tL_documentAttributeAudio.flags |= 3;
+            facVar.media.document.attributes.add(tL_documentAttributeAudio);
+            ?? tLObject2 = new TLObject();
+            tLObject2.file_name = k81Var.a.getName();
+            facVar.media.document.attributes.add(tLObject2);
+            z77 z77Var2 = new z77(e91Var.e.getCurrentAccount(), facVar, false, false);
+            k81Var.f = z77Var2;
+            z77Var2.z0 = true;
+            z77Var = z77Var2;
         }
-        return new p91(ch9Var, context);
+        miaVar.f(z77Var, z2);
+        boolean z3 = k81Var.e.b;
+        boolean z4 = !z3;
+        if (!z) {
+            if (!z3) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            miaVar.k0 = f;
+        }
+        if (miaVar.j0 != z4) {
+            miaVar.j0 = z4;
+            miaVar.invalidate();
+        }
+        v81Var.d = z2;
+        v81Var.c.setText(pm.j0(k81Var.c, false, false));
+        v81Var.a.a(this.n.h.j.contains(k81Var), z);
     }
 
     @Override
-    public final int e() {
-        return this.f.f.size();
-    }
-
-    @Override
-    public final int f(int i) {
-        return ((o91) this.f.f.get(i)).b;
-    }
-
-    @Override
-    public final CharSequence g(int i) {
-        return ((o91) this.f.f.get(i)).a;
-    }
-
-    @Override
-    public final int h(int i) {
-        return ((o91) this.f.f.get(i)).b;
+    public final rc9 x(ViewGroup viewGroup, int i) {
+        v81 v81Var = new v81(this, viewGroup.getContext(), (byte) 1);
+        v81Var.e = (byte) 3;
+        a91 a91Var = new a91(this, viewGroup.getContext(), v81Var);
+        a91Var.setCheckForButtonPress(true);
+        v81Var.b.addView(a91Var);
+        return new rc9(v81Var);
     }
 }

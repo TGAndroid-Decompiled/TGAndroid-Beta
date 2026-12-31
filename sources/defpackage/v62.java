@@ -1,77 +1,47 @@
 package defpackage;
+public final class v62 implements yjf {
+    public final byte a;
+    public final yjf b;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.view.View;
-import android.widget.ImageView;
-import org.telegram.messenger.camera.CameraView;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class v62 implements CameraView.CameraViewDelegate {
-    public final ChatAttachAlertPhotoLayout a;
-
-    public v62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
-        this.a = chatAttachAlertPhotoLayout;
+    public v62(yjf yjfVar, byte b) {
+        this.a = b;
+        this.b = yjfVar;
     }
 
     @Override
-    public final void onCameraInit() {
-        int i;
-        float f;
-        int i2;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.a;
-        ImageView imageView = chatAttachAlertPhotoLayout.G0;
-        ImageView[] imageViewArr = chatAttachAlertPhotoLayout.k0;
-        c72 c72Var = chatAttachAlertPhotoLayout.h0;
-        if (c72Var != null && c72Var.getCameraSession() != null) {
-            String currentFlashMode = chatAttachAlertPhotoLayout.h0.getCameraSession().getCurrentFlashMode();
-            String nextFlashMode = chatAttachAlertPhotoLayout.h0.getCameraSession().getNextFlashMode();
-            if (currentFlashMode != null && nextFlashMode != null) {
-                int i3 = 4;
-                if (currentFlashMode.equals(nextFlashMode)) {
-                    for (int i4 = 0; i4 < 2; i4++) {
-                        imageViewArr[i4].setVisibility(4);
-                        imageViewArr[i4].setAlpha(0.0f);
-                        imageViewArr[i4].setTranslationY(0.0f);
-                    }
-                } else {
-                    ChatAttachAlertPhotoLayout.N0(imageViewArr[0], chatAttachAlertPhotoLayout.h0.getCameraSession().getCurrentFlashMode());
-                    for (int i5 = 0; i5 < 2; i5++) {
-                        ImageView imageView2 = imageViewArr[i5];
-                        if (i5 == 0) {
-                            i = 0;
-                        } else {
-                            i = 4;
-                        }
-                        imageView2.setVisibility(i);
-                        ImageView imageView3 = imageViewArr[i5];
-                        if (i5 == 0 && chatAttachAlertPhotoLayout.q0) {
-                            f = 1.0f;
-                        } else {
-                            f = 0.0f;
-                        }
-                        imageView3.setAlpha(f);
-                        imageViewArr[i5].setTranslationY(0.0f);
-                    }
+    public final void a(Object obj) {
+        byte b = this.a;
+        yjf yjfVar = this.b;
+        switch (b) {
+            case 0:
+                yjfVar.a(new om8((String) obj));
+                return;
+            case 1:
+                e4g e4gVar = (e4g) obj;
+                if (e4gVar != null) {
+                    yjfVar.a(e4gVar);
+                    return;
                 }
-                if (chatAttachAlertPhotoLayout.h0.isFrontface()) {
-                    i2 = 2131230933;
-                } else {
-                    i2 = 2131230934;
+                return;
+            case 2:
+                String str = (String) obj;
+                aa5.m("disconnect session", str);
+                yjfVar.a(str);
+                return;
+            case 3:
+                int[] iArr = (int[]) obj;
+                boolean z = false;
+                if (iArr.length >= 1 && iArr[0] == 0) {
+                    z = true;
                 }
-                imageView.setImageResource(i2);
-                if (chatAttachAlertPhotoLayout.h0.hasFrontFaceCamera()) {
-                    i3 = 0;
-                }
-                imageView.setVisibility(i3);
-                if (!chatAttachAlertPhotoLayout.q0) {
-                    AnimatorSet animatorSet = new AnimatorSet();
-                    chatAttachAlertPhotoLayout.g0 = animatorSet;
-                    animatorSet.playTogether(ObjectAnimator.ofFloat(chatAttachAlertPhotoLayout.h0, View.ALPHA, 0.0f, 1.0f));
-                    chatAttachAlertPhotoLayout.g0.setDuration(180L);
-                    chatAttachAlertPhotoLayout.g0.addListener(new sz0(this, (byte) 20));
-                    chatAttachAlertPhotoLayout.g0.start();
-                }
-            }
+                yjfVar.a(Boolean.valueOf(z));
+                return;
+            case 4:
+                yjfVar.a((fwc) obj);
+                return;
+            default:
+                yjfVar.a((Boolean) obj);
+                return;
         }
     }
 }

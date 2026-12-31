@@ -1,32 +1,46 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class ned extends TLObject {
-    public int count;
-    public ArrayList<o2c> invites;
-    public ArrayList<k2d> users;
+    public String email;
+    private int flags;
+    public fuc secure_settings;
 
     @Override
     public final String getName() {
-        return "messages.exportedChatInvites";
+        return "account.passwordSettings";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.count = inputSerializedData.readInt32(z);
-        this.invites = Vector.deserialize(inputSerializedData, new u9d((byte) 26), z);
-        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
+        TLObject tLObject;
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.email = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            int readInt322 = inputSerializedData.readInt32(z);
+            if (354925740 != readInt322) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+            this.secure_settings = (fuc) TLObject.TLdeserialize("secureSecretSettings", tLObject, inputSerializedData, readInt322, z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1111085620);
-        outputSerializedData.writeInt32(this.count);
-        Vector.serialize(outputSerializedData, this.invites);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(-1705233435);
+        outputSerializedData.writeInt32(this.flags);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.email);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.secure_settings.serializeToStream(outputSerializedData);
+        }
     }
 }

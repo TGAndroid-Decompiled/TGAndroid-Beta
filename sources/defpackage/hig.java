@@ -1,77 +1,97 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.RemoteException;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.HashMap;
-public final class hig implements pj9 {
-    public final byte a;
-    public final alg b;
-    public final String c;
-    public final String d;
+import android.app.Activity;
+import android.app.Fragment;
+import android.content.Intent;
+import android.os.Bundle;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.util.Map;
+import java.util.WeakHashMap;
+public final class hig extends Fragment implements u66 {
+    public static final WeakHashMap b = new WeakHashMap();
+    public final yj8 a = new yj8();
 
-    public hig(alg algVar, String str, String str2, byte b) {
-        this.a = b;
-        this.b = algVar;
-        this.c = str;
-        this.d = str2;
+    @Override
+    public final void a(String str, q66 q66Var) {
+        this.a.a(str, q66Var);
     }
 
     @Override
-    public final void accept(Object obj, Object obj2) {
-        boolean z = false;
-        boolean z2 = true;
-        switch (this.a) {
-            case 0:
-                alg algVar = this.b;
-                String str = this.c;
-                String str2 = this.d;
-                fni fniVar = (fni) obj;
-                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
-                if (algVar.G != 2) {
-                    z2 = false;
-                }
-                ryh.j("Not connected to device", z2);
-                adg adgVar = (adg) fniVar.k();
-                Parcel R = adgVar.R();
-                R.writeString(str);
-                R.writeString(str2);
-                int i = jmg.a;
-                R.writeInt(0);
-                adgVar.W(R, 14);
-                synchronized (algVar.s) {
-                    if (algVar.p != null) {
-                        algVar.i(2477);
-                    }
-                    algVar.p = taskCompletionSource;
-                }
-                return;
-            default:
-                alg algVar2 = this.b;
-                String str3 = this.c;
-                String str4 = this.d;
-                fni fniVar2 = (fni) obj;
-                TaskCompletionSource taskCompletionSource2 = (TaskCompletionSource) obj2;
-                HashMap hashMap = algVar2.C;
-                long incrementAndGet = algVar2.r.incrementAndGet();
-                if (algVar2.G == 2) {
-                    z = true;
-                }
-                ryh.j("Not connected to device", z);
-                try {
-                    hashMap.put(Long.valueOf(incrementAndGet), taskCompletionSource2);
-                    adg adgVar2 = (adg) fniVar2.k();
-                    Parcel R2 = adgVar2.R();
-                    R2.writeString(str3);
-                    R2.writeString(str4);
-                    R2.writeLong(incrementAndGet);
-                    adgVar2.W(R2, 9);
-                    return;
-                } catch (RemoteException e) {
-                    hashMap.remove(Long.valueOf(incrementAndGet));
-                    taskCompletionSource2.setException(e);
-                    return;
-                }
+    public final q66 b(Class cls, String str) {
+        return (q66) cls.cast(((Map) this.a.b).get(str));
+    }
+
+    @Override
+    public final void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        super.dump(str, fileDescriptor, printWriter, strArr);
+        for (q66 q66Var : ((Map) this.a.b).values()) {
+            q66Var.dump(str, fileDescriptor, printWriter, strArr);
+        }
+    }
+
+    @Override
+    public final Activity e() {
+        return getActivity();
+    }
+
+    @Override
+    public final void onActivityResult(int i, int i2, Intent intent) {
+        super.onActivityResult(i, i2, intent);
+        for (q66 q66Var : ((Map) this.a.b).values()) {
+            q66Var.onActivityResult(i, i2, intent);
+        }
+    }
+
+    @Override
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        this.a.b(bundle);
+    }
+
+    @Override
+    public final void onDestroy() {
+        super.onDestroy();
+        yj8 yj8Var = this.a;
+        yj8Var.a = (byte) 5;
+        for (q66 q66Var : ((Map) yj8Var.b).values()) {
+            q66Var.onDestroy();
+        }
+    }
+
+    @Override
+    public final void onResume() {
+        super.onResume();
+        yj8 yj8Var = this.a;
+        yj8Var.a = (byte) 3;
+        for (q66 q66Var : ((Map) yj8Var.b).values()) {
+            q66Var.onResume();
+        }
+    }
+
+    @Override
+    public final void onSaveInstanceState(Bundle bundle) {
+        super.onSaveInstanceState(bundle);
+        this.a.c(bundle);
+    }
+
+    @Override
+    public final void onStart() {
+        super.onStart();
+        yj8 yj8Var = this.a;
+        yj8Var.a = (byte) 2;
+        for (q66 q66Var : ((Map) yj8Var.b).values()) {
+            q66Var.onStart();
+        }
+    }
+
+    @Override
+    public final void onStop() {
+        super.onStop();
+        yj8 yj8Var = this.a;
+        yj8Var.a = (byte) 4;
+        for (q66 q66Var : ((Map) yj8Var.b).values()) {
+            q66Var.onStop();
         }
     }
 }

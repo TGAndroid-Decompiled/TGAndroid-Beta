@@ -1,9 +1,16 @@
 package defpackage;
-public final class mp7 extends k16 {
-    public final r88 e;
+public abstract class mp7 {
+    public static final lp7 a;
+    public static final lp7 b;
 
-    public mp7(int i, r88 r88Var) {
-        super(i, (byte) 1);
-        this.e = r88Var;
+    static {
+        q19 q19Var = q19.c;
+        lp7 lp7Var = null;
+        try {
+            lp7Var = (lp7) Class.forName("androidx.datastore.preferences.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
+        }
+        a = lp7Var;
+        b = new Object();
     }
 }

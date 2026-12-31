@@ -1,67 +1,64 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Message;
-import android.os.SystemClock;
-import android.view.Surface;
-public final class cv6 implements Handler.Callback {
-    public final Handler a;
-    public final dv6 b;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class cv6 implements RequestDelegate {
+    public final byte a;
+    public final cw6 b;
+    public final byte c;
 
-    public cv6(dv6 dv6Var, lu6 lu6Var) {
-        this.b = dv6Var;
-        Handler r = lbf.r(this);
-        this.a = r;
-        lu6Var.p(this, r);
-    }
-
-    public final void a(long j) {
-        boolean z;
-        Surface surface;
-        dv6 dv6Var = this.b;
-        uk9 uk9Var = dv6Var.f1;
-        if (this == dv6Var.T1 && dv6Var.f0 != null) {
-            if (j == Long.MAX_VALUE) {
-                dv6Var.P0 = true;
-                return;
-            }
-            try {
-                dv6Var.I0(j);
-                ahf ahfVar = dv6Var.O1;
-                if (!ahfVar.equals(ahf.d) && !ahfVar.equals(dv6Var.P1)) {
-                    dv6Var.P1 = ahfVar;
-                    uk9Var.N0(ahfVar);
-                }
-                dv6Var.R0.e++;
-                ref refVar = dv6Var.i1;
-                if (refVar.e != 3) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                refVar.e = 3;
-                refVar.k.getClass();
-                refVar.g = lbf.X(SystemClock.elapsedRealtime());
-                if (z && (surface = dv6Var.y1) != null) {
-                    uk9Var.M0(surface);
-                    dv6Var.B1 = true;
-                }
-                dv6Var.n0(j);
-            } catch (o94 e) {
-                dv6Var.Q0 = e;
-            }
-        }
+    public cv6(cw6 cw6Var, int i, byte b) {
+        this.a = b;
+        this.b = cw6Var;
+        this.c = i;
     }
 
     @Override
-    public final boolean handleMessage(Message message) {
-        if (message.what != 0) {
-            return false;
+    public final void run(TLObject tLObject, jxb jxbVar) {
+        ArrayList<TLRPC.Document> arrayList = null;
+        switch (this.a) {
+            case 0:
+                cw6 cw6Var = this.b;
+                Long[] lArr = cw6Var.J0;
+                Long valueOf = Long.valueOf(System.currentTimeMillis() / 1000);
+                byte b = this.c;
+                lArr[b] = valueOf;
+                if (tLObject instanceof hed) {
+                    cw6Var.L0[b] = false;
+                    return;
+                } else if (tLObject instanceof ged) {
+                    ged gedVar = (ged) tLObject;
+                    cw6Var.H0[b] = gedVar.hash;
+                    cw6Var.I0[b] = gedVar.statuses;
+                    cw6Var.getMessagesStorage().a.b(new he4(cw6Var, b, gedVar, (byte) 7));
+                    pm.h3(new rv6(cw6Var, (byte) 3));
+                    return;
+                } else {
+                    return;
+                }
+            case 1:
+                if (tLObject instanceof pod) {
+                    arrayList = ((pod) tLObject).gifs;
+                }
+                this.b.B1(this.c, arrayList, true, 0, true);
+                return;
+            default:
+                byte b2 = this.c;
+                if (b2 != 3 && b2 != 7) {
+                    if (b2 == 2) {
+                        if (tLObject instanceof wmd) {
+                            arrayList = ((wmd) tLObject).stickers;
+                        }
+                    } else if (tLObject instanceof iod) {
+                        arrayList = ((iod) tLObject).stickers;
+                    }
+                } else if (tLObject instanceof lpd) {
+                    arrayList = ((lpd) tLObject).stickers;
+                }
+                this.b.B1(b2, arrayList, false, 0, true);
+                return;
         }
-        int i = message.arg1;
-        int i2 = message.arg2;
-        String str = lbf.a;
-        a(((i & 4294967295L) << 32) | (i2 & 4294967295L));
-        return true;
     }
 }

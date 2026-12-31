@@ -6,40 +6,29 @@ import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class lfe extends TLMethod {
-    public byte[] body;
-    private int flags;
-    public int msg_id;
-    public long session_id;
-    public String trace_id;
+    public uuc action;
+    public int flags;
+    public h4c peer;
+    public int top_msg_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "wallet.tonConnectSubmitResponse";
+        return "messages.setTyping";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-87655108);
-        int i = this.flags;
-        if (this.trace_id != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.session_id);
-        outputSerializedData.writeInt32(this.msg_id);
-        outputSerializedData.writeByteArray(this.body);
+        outputSerializedData.writeInt32(1486110434);
+        outputSerializedData.writeInt32(this.flags);
+        this.peer.serializeToStream(outputSerializedData);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.trace_id);
+            outputSerializedData.writeInt32(this.top_msg_id);
         }
+        this.action.serializeToStream(outputSerializedData);
     }
 }

@@ -2,25 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class jjc extends hjc {
-    public String data;
-    public String title;
+public final class jjc extends fjc {
+    public long id;
 
     @Override
     public final String getName() {
-        return "notificationSoundLocal";
+        return "notificationSoundRingtone";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.title = inputSerializedData.readString(z);
-        this.data = inputSerializedData.readString(z);
+        this.id = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2096391452);
-        outputSerializedData.writeString(this.title);
-        outputSerializedData.writeString(this.data);
+        outputSerializedData.writeInt32(-9666487);
+        outputSerializedData.writeInt64(this.id);
     }
 }

@@ -1,42 +1,36 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class amc extends olc {
-    private int flags;
+import org.telegram.tgnet.Vector;
+public class amc extends zlc {
+    public ArrayList<wjc> blocks = new ArrayList<>();
+    int flags;
 
     @Override
     public final String getName() {
-        return "phoneCallRequested";
+        return "pageListItemBlocks";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.video = TLObject.hasFlag(readInt32, 64);
-        this.id = inputSerializedData.readInt64(z);
-        this.access_hash = inputSerializedData.readInt64(z);
-        this.date = inputSerializedData.readInt32(z);
-        this.admin_id = inputSerializedData.readInt64(z);
-        this.participant_id = inputSerializedData.readInt64(z);
-        this.g_a_hash = inputSerializedData.readByteArray(z);
-        this.protocol = ulc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.checkbox = TLObject.hasFlag(readInt32, 1);
+        this.checked = TLObject.hasFlag(this.flags, 2);
+        this.blocks = Vector.deserialize(inputSerializedData, new une((byte) 14), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(347139340);
-        int flag = TLObject.setFlag(this.flags, 64, this.video);
+        outputSerializedData.writeInt32(1674209194);
+        int flag = TLObject.setFlag(this.flags, 1, this.checkbox);
         this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.id);
-        outputSerializedData.writeInt64(this.access_hash);
-        outputSerializedData.writeInt32(this.date);
-        outputSerializedData.writeInt64(this.admin_id);
-        outputSerializedData.writeInt64(this.participant_id);
-        outputSerializedData.writeByteArray(this.g_a_hash);
-        this.protocol.serializeToStream(outputSerializedData);
+        int flag2 = TLObject.setFlag(flag, 2, this.checked);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        Vector.serialize(outputSerializedData, this.blocks);
     }
 }

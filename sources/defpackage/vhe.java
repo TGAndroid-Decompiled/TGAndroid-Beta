@@ -1,34 +1,40 @@
 package defpackage;
-public final class vhe extends she {
-    public final Runnable c;
 
-    public vhe(long j, boolean z, Runnable runnable) {
-        super(j, z);
-        this.c = runnable;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class vhe extends TLMethod {
+    public long hash;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -1359565892) {
+            if (i != -617358640) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.auctions = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject2.chats = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (vqd) TLObject.TLdeserialize("payments.StarGiftActiveAuctions", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        this.c.run();
+    public final String getName() {
+        return "payments.getStarGiftActiveAuctions";
     }
 
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("Task[");
-        Runnable runnable = this.c;
-        sb.append(runnable.getClass().getSimpleName());
-        sb.append('@');
-        sb.append(mb3.a(runnable));
-        sb.append(", ");
-        sb.append(this.a);
-        sb.append(", ");
-        if (this.b) {
-            str = "Blocking";
-        } else {
-            str = "Non-blocking";
-        }
-        sb.append(str);
-        sb.append(']');
-        return sb.toString();
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1513074355);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

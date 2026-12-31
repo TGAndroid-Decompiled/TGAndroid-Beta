@@ -6,21 +6,34 @@ import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class xyd extends TLMethod {
-    public long chat_id;
+    private int flags;
+    public zzb message;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "messages.deleteChat";
+        return "account.updateBusinessGreetingMessage";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1540419152);
-        outputSerializedData.writeInt64(this.chat_id);
+        boolean z;
+        outputSerializedData.writeInt32(1724755908);
+        int i = this.flags;
+        if (this.message != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.message.serializeToStream(outputSerializedData);
+        }
     }
 }

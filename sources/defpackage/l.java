@@ -1,5 +1,5 @@
 package defpackage;
-public final class l implements ubf {
+public final class l implements yjf {
     public final byte a;
     public final a1 b;
     public final z0 c;
@@ -25,10 +25,10 @@ public final class l implements ubf {
                 }
                 return;
             default:
-                srb srbVar = (srb) obj;
-                if (a1Var.o2 != srbVar) {
-                    z0Var.d(srbVar, true);
-                    a1Var.m1(srbVar);
+                ikb ikbVar = (ikb) obj;
+                if (a1Var.o2 != ikbVar) {
+                    z0Var.d(ikbVar, true);
+                    a1Var.m1(ikbVar);
                     return;
                 }
                 return;

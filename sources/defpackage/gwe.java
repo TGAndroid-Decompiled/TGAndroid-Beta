@@ -1,69 +1,82 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-public abstract class gwe extends View {
-    public final hwe a;
-    public ubf b;
-    public final xia c;
-    public View d;
+import android.text.TextUtils;
+public final class gwe {
+    public final String a;
+    public final String b;
 
-    public gwe(int i, ule uleVar, Context context) {
-        super(context);
-        xia xiaVar = new xia(uleVar);
-        this.c = xiaVar;
-        hwe hweVar = new hwe(i, this, uleVar, xiaVar, false);
-        this.a = hweVar;
-        hweVar.t = new vib(this, (byte) 29);
+    public gwe(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        yle.H1(this, this.d, this.c);
-        this.a.c(canvas, getWidth(), 0.0f, 0.0f, 0.75f, 1.0f, true);
+    public static boolean a(gwe gweVar, gwe gweVar2) {
+        if (gweVar == gweVar2) {
+            return true;
+        }
+        if (gweVar != null && gweVar2 != null) {
+            return gweVar.equals(gweVar2);
+        }
+        return false;
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a();
+    public static gwe c(dtb dtbVar) {
+        if (dtbVar instanceof etb) {
+            return new gwe(((etb) dtbVar).emoticon, null);
+        }
+        if (!(dtbVar instanceof ftb)) {
+            return null;
+        }
+        return new gwe(null, ((ftb) dtbVar).gift.slug);
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.b();
+    public static gwe d(String str) {
+        return new gwe(str, null);
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(33.0f), 1073741824));
+    public final boolean b() {
+        if (TextUtils.isEmpty(this.a) && TextUtils.isEmpty(this.b)) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.a.d(motionEvent, false) && !super.onTouchEvent(motionEvent)) {
+    public final boolean equals(Object obj) {
+        String replace;
+        if (obj instanceof gwe) {
+            gwe gweVar = (gwe) obj;
+            String str = null;
+            String str2 = this.a;
+            if (str2 == null) {
+                replace = null;
+            } else {
+                replace = str2.replace("️", "");
+            }
+            String str3 = gweVar.a;
+            if (str3 != null) {
+                str = str3.replace("️", "");
+            }
+            if (TextUtils.equals(replace, str) && TextUtils.equals(this.b, gweVar.b)) {
+                return true;
+            }
             return false;
         }
-        return true;
+        return false;
     }
 
-    public void set(dc7 dc7Var) {
-        hwe hweVar = this.a;
-        hweVar.e(dc7Var);
-        if (isAttachedToWindow()) {
-            hweVar.a();
+    public final int hashCode() {
+        int i;
+        int i2 = 0;
+        String str = this.a;
+        if (str != null) {
+            i = str.replace("️", "").hashCode();
+        } else {
+            i = 0;
         }
-    }
-
-    public void setOnTopicClickListener(ubf ubfVar) {
-        this.b = ubfVar;
-    }
-
-    public void setServiceBackground(View view) {
-        this.d = view;
+        String str2 = this.b;
+        if (str2 != null) {
+            i2 = str2.hashCode();
+        }
+        return i ^ i2;
     }
 }

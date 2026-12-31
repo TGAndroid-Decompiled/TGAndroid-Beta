@@ -1,23 +1,33 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public final class d1d extends rvc {
-    public ouc stealth_mode;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public abstract class d1d extends TLObject {
+    public int accent_color;
+    public dlb base_theme;
+    public int flags;
+    public ArrayList<Integer> message_colors = new ArrayList<>();
+    public boolean message_colors_animated;
+    public int outbox_accent_color;
+    public ibd wallpaper;
 
-    @Override
-    public final String getName() {
-        return "updateStoriesStealthMode";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.stealth_mode = ouc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(738741697);
-        this.stealth_mode.serializeToStream(outputSerializedData);
+    public static d1d TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject d1dVar;
+        if (i != -1917524116) {
+            if (i != -1676371894) {
+                if (i != -94849324) {
+                    d1dVar = null;
+                } else {
+                    d1dVar = new d1d();
+                }
+            } else {
+                d1dVar = new TLRPC.TL_themeSettings_layer131();
+            }
+        } else {
+            d1dVar = new d1d();
+        }
+        return (d1d) TLObject.TLdeserialize("ThemeSettings", d1dVar, inputSerializedData, i, z);
     }
 }

@@ -1,55 +1,114 @@
 package defpackage;
 
-import java.util.ArrayList;
-public abstract class k0g extends Thread {
-    public final e0g a;
+import android.content.Context;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.View;
+import android.view.WindowManager;
+import java.util.WeakHashMap;
+public final class k0g implements SensorEventListener {
+    public static k0g K;
+    public float H;
+    public float I;
+    public final SensorManager a;
+    public final Sensor b;
+    public final WindowManager c;
+    public boolean r;
+    public boolean s;
+    public float w;
+    public float x;
+    public final Handler d = new Handler(Looper.getMainLooper());
+    public final WeakHashMap e = new WeakHashMap();
+    public final float[] f = new float[9];
+    public final float[] h = new float[9];
+    public final float[] n = new float[3];
+    public int y = -1;
+    public final j0g J = new j0g(this);
 
-    public k0g(String str, e0g e0gVar, int i) {
-        super(str);
-        this.a = e0gVar;
+    public k0g(Context context) {
+        Sensor defaultSensor;
+        SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
+        this.a = sensorManager;
+        this.c = (WindowManager) context.getSystemService("window");
+        if (sensorManager == null) {
+            defaultSensor = null;
+        } else {
+            defaultSensor = sensorManager.getDefaultSensor(15);
+        }
+        if (defaultSensor == null && sensorManager != null) {
+            defaultSensor = sensorManager.getDefaultSensor(11);
+        }
+        this.b = defaultSensor;
     }
 
-    public abstract void a();
+    public final void a() {
+        if (this.r) {
+            this.a.unregisterListener(this);
+        }
+        this.s = false;
+        this.r = false;
+        this.d.removeCallbacks(this.J);
+        this.I = 0.0f;
+        this.H = 0.0f;
+    }
 
     @Override
-    public final void run() {
-        tm4 tm4Var = this.a.d;
-        int i = 0;
-        if (tm4Var != null) {
-            ArrayList arrayList = (ArrayList) tm4Var.u();
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                ob5 ob5Var = (ob5) obj;
-                try {
-                    try {
-                        ob5Var.getClass();
-                    } catch (Throwable unused) {
-                        ob5Var.getClass();
-                    }
-                } catch (Throwable unused2) {
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        int i;
+        float[] fArr = sensorEvent.values;
+        float[] fArr2 = this.f;
+        SensorManager.getRotationMatrixFromVector(fArr2, fArr);
+        int rotation = this.c.getDefaultDisplay().getRotation();
+        int i2 = this.y;
+        if (i2 != rotation) {
+            this.s = false;
+            this.y = rotation;
+        } else {
+            rotation = i2;
+        }
+        int i3 = 129;
+        if (rotation == 1) {
+            i = 129;
+            i3 = 2;
+        } else {
+            i = 130;
+            if (rotation != 2) {
+                if (rotation == 3) {
+                    i3 = 130;
+                    i = 1;
+                } else {
+                    i = 2;
+                    i3 = 1;
                 }
             }
         }
-        a();
-        if (tm4Var != null) {
-            ArrayList arrayList2 = (ArrayList) tm4Var.u();
-            int size2 = arrayList2.size();
-            while (i < size2) {
-                Object obj2 = arrayList2.get(i);
-                i++;
-                ob5 ob5Var2 = (ob5) obj2;
-                try {
-                    try {
-                        ob5Var2.getClass();
-                    } catch (Throwable unused3) {
-                        ob5Var2.getClass();
-                    }
-                } catch (Throwable unused4) {
-                }
+        float[] fArr3 = this.h;
+        SensorManager.remapCoordinateSystem(fArr2, i3, i, fArr3);
+        float[] fArr4 = this.n;
+        SensorManager.getOrientation(fArr3, fArr4);
+        if (!Float.isNaN(fArr4[1]) && !Float.isNaN(fArr4[2])) {
+            if (!this.s) {
+                this.w = fArr4[1];
+                this.x = fArr4[2];
+                this.s = true;
+            }
+            float z = zo6.z((float) Math.IEEEremainder(fArr4[2] - this.x, 6.283185307179586d), 0.45f, 1.0f, -1.0f);
+            float z2 = zo6.z((float) Math.IEEEremainder(fArr4[1] - this.w, 6.283185307179586d), 0.45f, 1.0f, -1.0f);
+            float f = this.H;
+            this.H = of4.A(z, f, 0.12f, f);
+            float f2 = this.I;
+            this.I = of4.A(z2, f2, 0.12f, f2);
+            for (View view : this.e.keySet()) {
+                view.invalidate();
             }
         }
+    }
+
+    @Override
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

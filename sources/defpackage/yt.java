@@ -1,93 +1,96 @@
 package defpackage;
 
+import java.util.AbstractSet;
 import java.util.Iterator;
-public final class yt implements Iterator {
-    public int a;
-    public int b;
-    public boolean c;
-    public final byte d;
-    public final Object e;
+import java.util.Map;
+public final class yt extends AbstractSet {
+    public final byte a;
+    public final Map b;
 
-    public yt(bu buVar, byte b) {
-        this(buVar.c);
-        this.d = b;
-        switch (b) {
+    public yt(Map map, byte b) {
+        this.a = b;
+        this.b = map;
+    }
+
+    @Override
+    public final boolean add(Object obj) {
+        switch (this.a) {
             case 1:
-                this.e = buVar;
-                this(buVar.c);
+                Map.Entry entry = (Map.Entry) obj;
+                if (!contains(entry)) {
+                    ((tqa) this.b).put((Comparable) entry.getKey(), entry.getValue());
+                    return true;
+                }
+                return false;
+            default:
+                return super.add(obj);
+        }
+    }
+
+    @Override
+    public final void clear() {
+        switch (this.a) {
+            case 1:
+                ((tqa) this.b).clear();
                 return;
             default:
-                this.e = buVar;
+                super.clear();
                 return;
         }
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.b < this.a) {
-            return true;
+    public final boolean contains(Object obj) {
+        switch (this.a) {
+            case 1:
+                Map.Entry entry = (Map.Entry) obj;
+                Object obj2 = ((tqa) this.b).get(entry.getKey());
+                Object value = entry.getValue();
+                if (obj2 != value && (obj2 == null || !obj2.equals(value))) {
+                    return false;
+                }
+                return true;
+            default:
+                return super.contains(obj);
         }
-        return false;
     }
 
     @Override
-    public final Object next() {
-        Object f;
-        if (hasNext()) {
-            int i = this.b;
-            byte b = this.d;
-            Object obj = this.e;
-            switch (b) {
-                case 0:
-                    f = ((bu) obj).f(i);
-                    break;
-                case 1:
-                    f = ((bu) obj).i(i);
-                    break;
-                default:
-                    f = ((du) obj).b[i];
-                    break;
-            }
-            this.b++;
-            this.c = true;
-            return f;
+    public final Iterator iterator() {
+        byte b = this.a;
+        Map map = this.b;
+        switch (b) {
+            case 0:
+                return new bu((cu) map);
+            default:
+                return new vqa((tqa) map);
         }
-        wa5.o();
-        return null;
     }
 
     @Override
-    public final void remove() {
-        if (this.c) {
-            int i = this.b - 1;
-            this.b = i;
-            byte b = this.d;
-            Object obj = this.e;
-            switch (b) {
-                case 0:
-                    ((bu) obj).g(i);
-                    break;
-                case 1:
-                    ((bu) obj).g(i);
-                    break;
-                default:
-                    ((du) obj).c(i);
-                    break;
-            }
-            this.a--;
-            this.c = false;
-            return;
+    public final boolean remove(Object obj) {
+        switch (this.a) {
+            case 1:
+                Map.Entry entry = (Map.Entry) obj;
+                if (contains(entry)) {
+                    ((tqa) this.b).remove(entry.getKey());
+                    return true;
+                }
+                return false;
+            default:
+                return super.remove(obj);
         }
-        rfe.b("Call next() before removing an element.");
     }
 
-    public yt(du duVar) {
-        this(duVar.c);
-        this.d = (byte) 2;
-        this.e = duVar;
-    }
-
-    public yt(int i) {
-        this.a = i;
+    @Override
+    public final int size() {
+        byte b = this.a;
+        Map map = this.b;
+        switch (b) {
+            case 0:
+                return ((cu) map).c;
+            default:
+                return ((tqa) map).size();
+        }
     }
 }

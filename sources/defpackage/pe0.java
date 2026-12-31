@@ -1,109 +1,120 @@
 package defpackage;
-public class pe0 implements b9a {
-    public final byte a;
-    public final long b;
-    public final Object c;
 
-    public pe0(long j, long j2) {
-        d9a d9aVar;
-        this.a = (byte) 2;
-        this.b = j;
-        if (j2 == 0) {
-            d9aVar = d9a.c;
-        } else {
-            d9aVar = new d9a(0L, j2);
+import java.util.List;
+public final class pe0 implements w94 {
+    public final byte a;
+    public final h48 b;
+    public final spa c;
+
+    public pe0(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new h48(4);
+                this.c = new spa(-1, -1, "image/webp");
+                return;
+            default:
+                this.b = new h48(4);
+                this.c = new spa(-1, -1, "image/avif");
+                return;
         }
-        this.c = new a9a(d9aVar, d9aVar);
     }
 
     @Override
-    public final boolean d() {
-        switch (this.a) {
+    public final w94 a() {
+        byte b = this.a;
+        return this;
+    }
+
+    @Override
+    public final int b(x94 x94Var, d31 d31Var) {
+        byte b = this.a;
+        spa spaVar = this.c;
+        switch (b) {
             case 0:
-            case 1:
-                return true;
+                return spaVar.b(x94Var, d31Var);
             default:
+                return spaVar.b(x94Var, d31Var);
+        }
+    }
+
+    @Override
+    public final boolean c(x94 x94Var) {
+        byte b = this.a;
+        h48 h48Var = this.b;
+        switch (b) {
+            case 0:
+                ec3 ec3Var = (ec3) x94Var;
+                ec3Var.a(4, false);
+                h48Var.K(4);
+                ec3Var.f(h48Var.a, 0, 4, false);
+                if (h48Var.C() == 1718909296) {
+                    h48Var.K(4);
+                    ec3Var.f(h48Var.a, 0, 4, false);
+                    if (h48Var.C() == 1635150182) {
+                        return true;
+                    }
+                }
+                return false;
+            default:
+                h48Var.K(4);
+                ec3 ec3Var2 = (ec3) x94Var;
+                ec3Var2.f(h48Var.a, 0, 4, false);
+                if (h48Var.C() == 1380533830) {
+                    ec3Var2.a(4, false);
+                    h48Var.K(4);
+                    ec3Var2.f(h48Var.a, 0, 4, false);
+                    if (h48Var.C() == 1464156752) {
+                        return true;
+                    }
+                }
                 return false;
         }
     }
 
     @Override
-    public final boolean e() {
+    public final void d(long j, long j2) {
         byte b = this.a;
-        return false;
-    }
-
-    @Override
-    public final a9a f(long j) {
-        long j2;
-        long j3;
-        byte b = this.a;
-        int i = 1;
-        Object obj = this.c;
+        spa spaVar = this.c;
         switch (b) {
             case 0:
-                re0 re0Var = (re0) obj;
-                a9a b2 = re0Var.i[0].b(j);
-                while (true) {
-                    pj2[] pj2VarArr = re0Var.i;
-                    if (i < pj2VarArr.length) {
-                        a9a b3 = pj2VarArr[i].b(j);
-                        if (b3.a.b < b2.a.b) {
-                            b2 = b3;
-                        }
-                        i++;
-                    } else {
-                        return b2;
-                    }
-                }
-            case 1:
-                zo4 zo4Var = (zo4) obj;
-                zo4Var.k.getClass();
-                kf4 kf4Var = zo4Var.k;
-                long[] jArr = (long[]) kf4Var.b;
-                long[] jArr2 = (long[]) kf4Var.c;
-                int f = lbf.f(jArr, lbf.k((zo4Var.e * j) / 1000000, 0L, zo4Var.j - 1), false);
-                if (f == -1) {
-                    j3 = 0;
-                    j2 = 0;
-                } else {
-                    j2 = jArr[f];
-                    j3 = jArr2[f];
-                }
-                int i2 = zo4Var.e;
-                long j4 = (j2 * 1000000) / i2;
-                long j5 = this.b;
-                d9a d9aVar = new d9a(j4, j3 + j5);
-                if (j4 != j && f != jArr.length - 1) {
-                    int i3 = f + 1;
-                    return new a9a(d9aVar, new d9a((jArr[i3] * 1000000) / i2, j5 + jArr2[i3]));
-                }
-                return new a9a(d9aVar, d9aVar);
+                spaVar.d(j, j2);
+                return;
             default:
-                return (a9a) obj;
+                spaVar.d(j, j2);
+                return;
         }
     }
 
     @Override
-    public final long h() {
-        switch (this.a) {
+    public final List e() {
+        byte b = this.a;
+        mp4 mp4Var = vr5.b;
+        return wd9.e;
+    }
+
+    @Override
+    public final void f(y94 y94Var) {
+        byte b = this.a;
+        spa spaVar = this.c;
+        switch (b) {
             case 0:
-                return this.b;
-            case 1:
-                return ((zo4) this.c).b();
+                spaVar.f(y94Var);
+                return;
             default:
-                return this.b;
+                spaVar.f(y94Var);
+                return;
         }
     }
 
-    public pe0(long j) {
-        this(j, 0L);
-        this.a = (byte) 2;
+    @Override
+    public final void release() {
+        byte b = this.a;
     }
 
-    public pe0(Object obj, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
+    private final void g() {
+    }
+
+    private final void h() {
     }
 }

@@ -1,17 +1,31 @@
 package defpackage;
-public final class zng implements s08 {
-    public static final zng a = new Object();
 
-    static {
-        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class zng extends e4 {
+    public static final Parcelable.Creator<zng> CREATOR = new bng((byte) 7);
+    public final String a;
+
+    public zng(String str) {
+        this.a = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof zng)) {
+            return false;
+        }
+        return t5i.a(this.a, ((zng) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.l(parcel, 1, this.a);
+        o8i.s(parcel, r);
     }
 }

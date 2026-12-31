@@ -1,58 +1,18 @@
 package defpackage;
-public final class kng extends xng {
-    public final transient xng r;
 
-    public kng(xng xngVar) {
-        super((byte) 4);
-        this.r = xngVar;
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        return this.r.contains(obj);
-    }
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class kng extends e4 {
+    public static final Parcelable.Creator<kng> CREATOR = new bng((byte) 4);
+    public String a;
+    public Bundle b;
 
     @Override
-    public final Object get(int i) {
-        xng xngVar = this.r;
-        q7i.a(i, xngVar.size());
-        return xngVar.get((xngVar.size() - 1) - i);
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        xng xngVar = this.r;
-        int lastIndexOf = xngVar.lastIndexOf(obj);
-        if (lastIndexOf < 0) {
-            return -1;
-        }
-        return (xngVar.size() - 1) - lastIndexOf;
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        xng xngVar = this.r;
-        int indexOf = xngVar.indexOf(obj);
-        if (indexOf < 0) {
-            return -1;
-        }
-        return (xngVar.size() - 1) - indexOf;
-    }
-
-    @Override
-    public final int size() {
-        return this.r.size();
-    }
-
-    @Override
-    public final xng y() {
-        return this.r;
-    }
-
-    @Override
-    public final xng subList(int i, int i2) {
-        xng xngVar = this.r;
-        q7i.b(i, i2, xngVar.size());
-        return xngVar.subList(xngVar.size() - i2, xngVar.size() - i).y();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.l(parcel, 2, this.a);
+        o8i.b(parcel, 3, this.b);
+        o8i.s(parcel, r);
     }
 }

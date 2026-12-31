@@ -1,20 +1,45 @@
 package defpackage;
-public interface wk4 {
-    void a(float f);
+public final class wk4 {
+    public final String a;
+    public final String b;
 
-    boolean c();
+    public wk4(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+    }
 
-    void f();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof wk4)) {
+            return false;
+        }
+        wk4 wk4Var = (wk4) obj;
+        if (lv5.a(this.a, wk4Var.a) && lv5.a(this.b, wk4Var.b)) {
+            return true;
+        }
+        return false;
+    }
 
-    boolean g(zk4 zk4Var);
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        String str = this.a;
+        if (str == null) {
+            hashCode = 0;
+        } else {
+            hashCode = str.hashCode();
+        }
+        int i2 = hashCode * 31;
+        String str2 = this.b;
+        if (str2 != null) {
+            i = str2.hashCode();
+        }
+        return i2 + i;
+    }
 
-    boolean h();
-
-    void i(int i);
-
-    void j(int i, int i2);
-
-    int l(int i);
-
-    void r(xk4 xk4Var, boolean z);
+    public final String toString() {
+        return "FirebaseInstallationId(fid=" + this.a + ", authToken=" + this.b + ')';
+    }
 }

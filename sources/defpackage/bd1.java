@@ -1,90 +1,67 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
+import android.content.res.Resources;
 import android.graphics.RectF;
-import android.view.KeyEvent;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class bd1 extends l97 {
-    public final byte c0;
-    public final KeyEvent.Callback d0;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+public final class bd1 {
+    public final int a;
+    public final Drawable b;
+    public final a61 c;
+    public final un d;
+    public final un e;
+    public final RectF f;
+    public String g;
+    public ore h;
+    public ore i;
+    public float j;
+    public boolean k;
+    public final cd1 l;
 
-    public bd1(KeyEvent.Callback callback, Context context, long j, e eVar, ule uleVar, byte b) {
-        super(context, j, 0L, eVar, uleVar);
-        this.c0 = b;
-        this.d0 = callback;
+    public bd1(cd1 cd1Var, int i) {
+        int i2;
+        this.l = cd1Var;
+        this.c = new a61(cd1Var);
+        t43 t43Var = t43.h;
+        this.d = new un(cd1Var, 0L, 260L, t43Var);
+        this.e = new un(cd1Var, 0L, 260L, t43Var);
+        this.f = new RectF();
+        this.a = i;
+        Resources resources = cd1Var.getContext().getResources();
+        if (i < 0) {
+            i2 = 2131230937;
+        } else {
+            i2 = 2131230936;
+        }
+        this.b = resources.getDrawable(i2).mutate();
     }
 
-    @Override
-    public final void f(Canvas canvas, Rect rect, float f) {
-        switch (this.c0) {
-            case 0:
-                fd1 fd1Var = (fd1) this.d0;
-                Paint paint = fd1Var.e;
-                RectF rectF = fd1Var.C0;
-                rectF.set(rect);
-                boolean g = fd1Var.g();
-                xn0 xn0Var = fd1Var.a0;
-                if (g) {
-                    fd1Var.h(xn0Var, canvas, fd1Var.C0, f, false, -fd1Var.Q.getX(), -fd1Var.Q.getY(), false);
-                    return;
-                }
-                Paint c = xn0Var.c(1.0f);
-                if (c == null) {
-                    paint.setAlpha(128);
-                    canvas.drawRoundRect(rectF, f, f, paint);
-                    return;
-                }
-                canvas.drawRoundRect(rectF, f, f, c);
-                paint.setAlpha(80);
-                canvas.drawRoundRect(rectF, f, f, paint);
-                return;
-            default:
-                super.f(canvas, rect, f);
-                return;
+    public final float a() {
+        float M = pm.M(30.0f);
+        int i = this.a;
+        cd1 cd1Var = this.l;
+        if (i < 0) {
+            float f = M / 2.0f;
+            return Math.max(pm.M(8.0f) + f, (cd1Var.h - pm.M(8.0f)) - f);
         }
+        return (M / 2.0f) + cd1Var.n + pm.M(8.0f);
     }
 
-    @Override
-    public final boolean h() {
-        switch (this.c0) {
-            case 0:
-                return true;
-            default:
-                return super.h();
+    public final void b(String str) {
+        ore oreVar;
+        if (TextUtils.equals(str, this.g)) {
+            return;
         }
-    }
-
-    @Override
-    public final void i() {
-        switch (this.c0) {
-            case 1:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((w22) this.d0).s1;
-                if (chatAttachAlertPhotoLayout != null) {
-                    chatAttachAlertPhotoLayout.m0();
-                    return;
-                }
-                return;
-            default:
-                return;
+        this.g = str;
+        cd1 cd1Var = this.l;
+        if (str == null) {
+            oreVar = null;
+        } else {
+            ore oreVar2 = new ore(str, 14.0f, pm.o());
+            oreVar2.p = c50.d(110.0f, cd1Var.getWidth(), pm.M(40.0f));
+            oreVar = oreVar2;
         }
-    }
-
-    @Override
-    public final void n(boolean z) {
-        switch (this.c0) {
-            case 1:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((w22) this.d0).s1;
-                if (chatAttachAlertPhotoLayout != null) {
-                    chatAttachAlertPhotoLayout.m0();
-                    return;
-                }
-                return;
-            default:
-                return;
-        }
+        this.h = oreVar;
+        cd1Var.invalidate();
     }
 }

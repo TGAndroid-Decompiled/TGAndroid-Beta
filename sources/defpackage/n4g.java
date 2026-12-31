@@ -1,3 +1,13 @@
 package defpackage;
-public enum n4g extends o4g {
+
+import android.graphics.Matrix;
+import android.graphics.RectF;
+public final class n4g {
+    public final RectF a;
+    public final Matrix b;
+
+    public n4g(RectF rectF, Matrix matrix) {
+        this.a = rectF;
+        this.b = matrix;
+    }
 }

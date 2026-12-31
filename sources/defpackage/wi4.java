@@ -1,73 +1,133 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class wi4 extends FrameLayout implements rle {
-    public final Paint a;
-    public final float[] b;
-    private Path c;
-    public float d;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PhotoViewer;
+public final class wi4 extends ei8 {
+    public final hj4 a;
 
-    public wi4(Activity activity) {
-        super(activity);
-        Paint paint = new Paint();
-        this.a = paint;
-        this.b = new float[8];
-        this.c = new Path();
-        setWillNotDraw(false);
-        paint.setColor(yle.v0(null, yle.xi, false));
-    }
-
-    public final void a(float f, float f2) {
-        float[] fArr = this.b;
-        fArr[7] = f;
-        fArr[6] = f;
-        fArr[1] = f;
-        fArr[0] = f;
-        fArr[5] = f2;
-        fArr[4] = f2;
-        fArr[3] = f2;
-        fArr[2] = f2;
+    public wi4(hj4 hj4Var) {
+        this.a = hj4Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float measuredWidth = getMeasuredWidth() / 2.0f;
-        this.c.rewind();
-        RectF rectF = nm.P;
-        rectF.set(0.0f, 0.0f, measuredWidth - nm.Y1(this.d, 0, nm.M(4.0f)), getMeasuredHeight());
-        a(nm.M(8.0f), nm.Y1(this.d, 0, nm.M(8.0f)));
-        Path path = this.c;
-        Path.Direction direction = Path.Direction.CW;
-        float[] fArr = this.b;
-        path.addRoundRect(rectF, fArr, direction);
-        Path path2 = this.c;
-        Paint paint = this.a;
-        canvas.drawPath(path2, paint);
-        this.c.rewind();
-        rectF.set(measuredWidth + nm.Y1(this.d, 0, nm.M(4.0f)), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        a(nm.Y1(this.d, 0, nm.M(8.0f)), nm.M(8.0f));
-        this.c.addRoundRect(rectF, fArr, direction);
-        canvas.drawPath(this.c, paint);
+    public final CharSequence B(int i) {
+        return rf6.s(((z77) this.a.f.get(i)).k.date, false);
     }
 
     @Override
-    public final void updateColors() {
-        try {
-            this.a.setColor(yle.v0(null, yle.xi, false));
-            invalidate();
-        } catch (Exception e) {
-            ug4.g(e, true);
+    public final li8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        ImageReceiver photoImage;
+        View pinnedHeader;
+        int i2;
+        z77 z77Var2;
+        wf0 wf0Var;
+        if (z77Var != null) {
+            pv pvVar = this.a.b;
+            int childCount = pvVar.getChildCount();
+            for (int i3 = 0; i3 < childCount; i3++) {
+                View childAt = pvVar.getChildAt(i3);
+                int[] iArr = new int[2];
+                if (childAt instanceof xla) {
+                    xla xlaVar = (xla) childAt;
+                    photoImage = null;
+                    for (int i4 = 0; i4 < 6; i4++) {
+                        if (i4 >= xlaVar.e) {
+                            z77Var2 = null;
+                        } else {
+                            z77Var2 = xlaVar.b[i4];
+                        }
+                        if (z77Var2 == null) {
+                            break;
+                        }
+                        if (z77Var2.j1() == z77Var.j1()) {
+                            if (i4 >= xlaVar.e) {
+                                wf0Var = null;
+                            } else {
+                                wf0Var = xlaVar.a[i4].a;
+                            }
+                            ImageReceiver imageReceiver = wf0Var.getImageReceiver();
+                            wf0Var.getLocationInWindow(iArr);
+                            photoImage = imageReceiver;
+                        }
+                    }
+                } else if (childAt instanceof qia) {
+                    qia qiaVar = (qia) childAt;
+                    if (qiaVar.getMessage().j1() == z77Var.j1()) {
+                        wf0 imageView = qiaVar.getImageView();
+                        ImageReceiver imageReceiver2 = imageView.getImageReceiver();
+                        imageView.getLocationInWindow(iArr);
+                        photoImage = imageReceiver2;
+                    }
+                    photoImage = null;
+                } else {
+                    if (childAt instanceof dx2) {
+                        dx2 dx2Var = (dx2) childAt;
+                        z77 z77Var3 = (z77) dx2Var.getParentObject();
+                        if (z77Var3 != null && z77Var3.j1() == z77Var.j1()) {
+                            photoImage = dx2Var.getPhotoImage();
+                            dx2Var.getLocationInWindow(iArr);
+                        }
+                    }
+                    photoImage = null;
+                }
+                if (photoImage != null) {
+                    li8 li8Var = new li8();
+                    li8Var.b = iArr[0];
+                    li8Var.c = iArr[1];
+                    li8Var.d = pvVar;
+                    pvVar.getLocationInWindow(iArr);
+                    li8Var.n = -iArr[1];
+                    li8Var.a = photoImage;
+                    li8Var.o = false;
+                    li8Var.h = photoImage.y();
+                    li8Var.e = li8Var.a.o();
+                    li8Var.d.getLocationInWindow(iArr);
+                    li8Var.j = 0;
+                    if (PhotoViewer.P0(z77Var) && (pinnedHeader = pvVar.getPinnedHeader()) != null) {
+                        if (childAt instanceof qia) {
+                            i2 = pm.M(8.0f);
+                        } else {
+                            i2 = 0;
+                        }
+                        int i5 = i2 - li8Var.c;
+                        if (i5 > childAt.getHeight()) {
+                            pvVar.scrollBy(0, -(pinnedHeader.getHeight() + i5));
+                            return li8Var;
+                        }
+                        int height = li8Var.c - pvVar.getHeight();
+                        if (childAt instanceof qia) {
+                            height -= pm.M(8.0f);
+                        }
+                        if (height >= 0) {
+                            pvVar.scrollBy(0, childAt.getHeight() + height);
+                        }
+                    }
+                    return li8Var;
+                }
+            }
         }
+        return null;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final boolean a0() {
+        hj4 hj4Var = this.a;
+        if (!hj4Var.R) {
+            hj4Var.h(hj4Var.I, hj4Var.J, hj4Var.L, hj4Var.K, hj4Var.H, hj4Var.N, hj4Var.x, false);
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final CharSequence d0(int i) {
+        return hj4.c((z77) this.a.f.get(i), true, 0, null);
+    }
+
+    @Override
+    public final int x() {
+        return this.a.S;
     }
 }

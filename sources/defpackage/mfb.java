@@ -1,33 +1,50 @@
 package defpackage;
-public final class mfb implements Runnable {
-    public final byte a;
-    public final pfb b;
 
-    public mfb(pfb pfbVar, byte b) {
-        this.a = b;
-        this.b = pfbVar;
+import android.os.SystemClock;
+public final class mfb {
+    public final short a;
+    public float b;
+    public float c;
+    public long d;
+
+    public mfb(long j) {
+        this.a = (int) j;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        pfb pfbVar = this.b;
-        switch (b) {
-            case 0:
-                pfbVar.u = false;
-                pfbVar.w = true;
-                ex7.f(pfbVar.c).k(336, pfbVar, Boolean.FALSE);
-                return;
-            case 1:
-                pfbVar.z = false;
-                return;
-            case 2:
-                pfbVar.k.clear();
-                pfbVar.d(true);
-                return;
-            default:
-                ex7.f(pfbVar.c).k(336, pfbVar);
-                return;
+    public final float a() {
+        if (this.d == 0) {
+            return this.c;
         }
+        float uptimeMillis = ((float) (SystemClock.uptimeMillis() - this.d)) / this.a;
+        if (uptimeMillis >= 1.0f) {
+            this.d = 0L;
+            return this.c;
+        }
+        float f = this.b;
+        return (t43.h.getInterpolation(uptimeMillis) * (this.c - f)) + f;
+    }
+
+    public final boolean b() {
+        if (this.d != 0 && SystemClock.uptimeMillis() < this.d + this.a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void c(boolean z, float f) {
+        if (f == this.c && (z || this.d == 0)) {
+            return;
+        }
+        if (z && Math.abs(f - a()) > 0.001f) {
+            this.b = a();
+            this.d = SystemClock.uptimeMillis();
+        } else {
+            this.d = 0L;
+        }
+        this.c = f;
+    }
+
+    public mfb() {
+        this(320L);
     }
 }

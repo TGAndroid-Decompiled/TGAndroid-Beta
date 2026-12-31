@@ -1,43 +1,23 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class a9c extends y8c {
-    public final byte b;
+public final class a9c extends u8c {
+    public String value;
 
     @Override
     public final String getName() {
-        switch (this.b) {
-            case 0:
-                return "inputPrivacyValueAllowBots";
-            case 1:
-                return "inputPrivacyValueAllowPremium";
-            case 2:
-                return "inputPrivacyValueDisallowAll";
-            case 3:
-                return "inputPrivacyValueDisallowBots";
-            default:
-                return "inputPrivacyValueDisallowContacts";
-        }
+        return "jsonString";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.value = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        switch (this.b) {
-            case 0:
-                outputSerializedData.writeInt32(1515179237);
-                return;
-            case 1:
-                outputSerializedData.writeInt32(2009975281);
-                return;
-            case 2:
-                outputSerializedData.writeInt32(-697604407);
-                return;
-            case 3:
-                outputSerializedData.writeInt32(-991594219);
-                return;
-            default:
-                outputSerializedData.writeInt32(195371015);
-                return;
-        }
+        outputSerializedData.writeInt32(-1222740358);
+        outputSerializedData.writeString(this.value);
     }
 }

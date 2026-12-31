@@ -1,52 +1,18 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_chatlists;
-public final class cvd extends TLMethod {
-    public m5c chatlist;
-    public int flags;
-    public ArrayList<g8c> peers = new ArrayList<>();
-    public boolean revoked;
-    public String slug;
-    public String title;
-
+public final class cvd extends bvd {
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TL_chatlists.TL_exportedChatlistInvite.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "chatlists.editExportedInvite";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(1698543165);
-        int i = this.flags;
-        if (this.title != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 2, z);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 1, this.revoked);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        this.chatlist.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.slug);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.title);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            Vector.serialize(outputSerializedData, this.peers);
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z) & (-29);
+        this.flags = readInt32;
+        this.halted = TLObject.hasFlag(readInt32, 1);
+        this.deposits_closed = TLObject.hasFlag(this.flags, 2);
+        this.apr = inputSerializedData.readDouble(z);
+        this.staked = inputSerializedData.readInt64(z);
+        this.available = inputSerializedData.readInt64(z);
+        this.pending_ton = inputSerializedData.readInt64(z);
+        this.round_closes_at = inputSerializedData.readInt32(z);
     }
 }

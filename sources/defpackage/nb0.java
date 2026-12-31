@@ -1,31 +1,64 @@
 package defpackage;
-public final class nb0 {
-    public int a;
-    public String b;
-    public String c;
-    public boolean d;
-    public byte e;
 
-    public final ob0 a() {
+import java.util.HashMap;
+public final class nb0 {
+    public Object a;
+    public Object b;
+    public Object c;
+    public Object d;
+    public Object e = new wye();
+    public Object f;
+    public Object g;
+    public Object h;
+    public Object i;
+    public Object j;
+
+    public nb0(e84 e84Var, y74 y74Var, xjb xjbVar, int i, int i2, int i3, int i4) {
+        this.a = e84Var;
+        this.c = y74Var;
+        this.d = xjbVar;
+        this.f = xjbVar.a(e84Var.t, new qq3(this, (byte) 2));
+        this.g = new qgb(this, i);
+        this.h = new oc(this, i2);
+        this.i = new rgb(this, i3);
+        this.j = new sgb(this, i4);
+        x40 x40Var = new x40(this, (byte) 3);
+        this.b = x40Var;
+        e84Var.m.a(x40Var);
+    }
+
+    public final void a(String str, String str2) {
+        HashMap hashMap = (HashMap) this.h;
+        if (hashMap != null) {
+            hashMap.put(str, str2);
+        } else {
+            une.b("Property \"autoMetadata\" has not been set");
+        }
+    }
+
+    public final ob0 b() {
         String str;
-        String str2;
-        if (this.e == 3 && (str = this.b) != null && (str2 = this.c) != null) {
-            return new ob0(this.a, str, str2, this.d);
+        if (((String) this.a) == null) {
+            str = " transportName";
+        } else {
+            str = "";
         }
-        StringBuilder sb = new StringBuilder();
-        if ((this.e & 1) == 0) {
-            sb.append(" platform");
+        if (((r44) this.e) == null) {
+            str = str.concat(" encodedPayload");
         }
-        if (this.b == null) {
-            sb.append(" version");
+        if (((Long) this.f) == null) {
+            str = str.concat(" eventMillis");
         }
-        if (this.c == null) {
-            sb.append(" buildVersion");
+        if (((Long) this.g) == null) {
+            str = str.concat(" uptimeMillis");
         }
-        if ((this.e & 2) == 0) {
-            sb.append(" jailbroken");
+        if (((HashMap) this.h) == null) {
+            str = str.concat(" autoMetadata");
         }
-        rfe.b(eu2.o("Missing required properties:", sb));
+        if (str.isEmpty()) {
+            return new ob0((String) this.a, (Integer) this.c, (r44) this.e, ((Long) this.f).longValue(), ((Long) this.g).longValue(), (HashMap) this.h, (Integer) this.d, (String) this.b, (byte[]) this.i, (byte[]) this.j);
+        }
+        une.b("Missing required properties:".concat(str));
         return null;
     }
 }

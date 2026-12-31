@@ -1,44 +1,30 @@
 package defpackage;
+public final class yq1 extends o8 {
+    public final wu1 p;
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class yq1 extends f24 {
-    public final byte P1;
-    public final Object Q1;
-
-    public yq1(Object obj, e eVar, Context context, ule uleVar, ArrayList arrayList, byte b) {
-        super(eVar, context, uleVar, arrayList);
-        this.P1 = b;
-        this.Q1 = obj;
-    }
-
-    @Override
-    public final void C0() {
-        byte b = this.P1;
-        Object obj = this.Q1;
-        switch (b) {
-            case 1:
-                ((f24) obj).dismiss();
-                return;
-            case 2:
-                ((pv8) obj).dismiss();
-                return;
-            default:
-                return;
-        }
+    public yq1(wu1 wu1Var, xq1 xq1Var) {
+        super(xq1Var, -2, -2);
+        this.p = wu1Var;
     }
 
     @Override
     public final void dismiss() {
-        switch (this.P1) {
-            case 0:
-                super.dismiss();
-                ((zq1) this.Q1).p.F6(false, true, 0.0f);
-                return;
-            default:
-                super.dismiss();
-                return;
+        d(true);
+        wu1 wu1Var = this.p;
+        if (wu1Var.p9 == this) {
+            wu1Var.p9 = null;
+            wu1Var.u9 = null;
+            wu1Var.t9 = null;
+            wu1Var.G0.R = true;
+            if (wu1Var.q9) {
+                wu1Var.F6(false, true, 0.0f);
+            } else {
+                wu1Var.q9 = true;
+            }
+            xr1 xr1Var = wu1Var.e0;
+            if (xr1Var != null && xr1Var.getEditField() != null) {
+                wu1Var.e0.getEditField().setAllowDrawCursor(true);
+            }
         }
     }
 }

@@ -1,239 +1,341 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class yba extends d01 {
-    public bxb R1;
-    public final k2d S1;
-    public final xe T1;
-    public TLObject U1;
-    public final FrameLayout V1;
-    public final wc W1;
-    public final sn8 X1;
-    public final xba Y1;
-    public final xba Z1;
-    public final xba a2;
-    public final w61 b2;
-    public f8f c2;
-    public Context d2;
+import android.graphics.Bitmap;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class yba implements sy, ry {
+    public static final qq4 A;
+    public static final qq4 B;
+    public final wd9 a;
+    public final hs5 b;
+    public final k49 c;
+    public final qy d;
+    public final u9f e;
+    public final zjb f;
+    public final HashMap g;
+    public final HashMap h;
+    public final tr5 i;
+    public final AtomicInteger j;
+    public final AtomicInteger k;
+    public boolean l;
+    public int m;
+    public sy n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public int r;
+    public int s;
+    public qq4 t;
+    public qq4 u;
+    public volatile boolean v;
+    public volatile long w;
+    public volatile long x;
+    public volatile boolean y;
+    public volatile boolean z;
 
-    public yba(Activity activity, bxb bxbVar, k2d k2dVar, xe xeVar, ule uleVar) {
-        super(2, uleVar, (Context) activity, true);
-        this.D1 = nm.M(12.0f);
-        this.R0 = true;
-        this.R1 = bxbVar;
-        this.S1 = k2dVar;
-        this.U1 = k2dVar;
-        this.T1 = xeVar;
-        t9f.h(this.a).f();
-        FrameLayout frameLayout = new FrameLayout(activity);
-        this.V1 = frameLayout;
-        FrameLayout frameLayout2 = new FrameLayout(activity);
-        int M = nm.M(20.0f);
-        int i = yle.I5;
-        ShapeDrawable Z = yle.Z(M, yle.u0(i, this.K0));
-        wme M2 = ane.M(i);
-        frameLayout2.setBackground(Z);
-        ane.j(frameLayout2, Z, M2, null, uleVar);
-        ImageView imageView = new ImageView(activity);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(2131232769);
-        int i2 = yle.J5;
-        ane.s(imageView, i2, uleVar, PorterDuff.Mode.SRC_IN);
-        frameLayout2.addView(imageView, euh.d(24, 24.0f, 19, 11.0f, 0.0f, 0.0f, 0.0f));
-        wc wcVar = new wc(activity, (byte) 7);
-        this.W1 = wcVar;
-        ane.X(wcVar, yle.L5, uleVar);
-        ane.D(wcVar, i2, uleVar);
-        wcVar.setTextSize(1, 15.0f);
-        wcVar.setSingleLine(true);
-        wcVar.setBackground(null);
-        wcVar.setCursorWidth(1.5f);
-        wcVar.setGravity(112);
-        wcVar.setClipToPadding(true);
-        wcVar.setPadding(nm.M(46.0f), 0, nm.M(16.0f), 0);
-        wcVar.setTranslationY(-nm.M(0.66f));
-        wcVar.setInputType(wcVar.getInputType() | 524288);
-        wcVar.setImeOptions(33554435);
-        wcVar.setTextIsSelectable(false);
-        wcVar.setOnEditorActionListener(new s6(this, (byte) 25));
-        wcVar.addTextChangedListener(new q00(this));
-        wcVar.setHint(fj6.M0(2131745286, null));
-        frameLayout2.addView(wcVar, euh.e(-1, -1, 119));
-        frameLayout.addView(frameLayout2, euh.d(-1, 40.0f, 23, 11.0f, 0.0f, 11.0f, 0.0f));
-        ViewGroup viewGroup = this.b;
-        int max = Math.max(0, viewGroup.indexOfChild(this.n1));
-        float f = this.v0 / nm.p;
-        viewGroup.addView(frameLayout, max, euh.d(-1, 64.0f, 55, f, 0.0f, f, 0.0f));
-        sn8 sn8Var = new sn8(activity, (byte) 11);
-        this.X1 = sn8Var;
-        cg0 cg0Var = new cg0(activity);
-        cg0Var.setImageDrawable(new ic9(2131624332, nm.M(130.0f), nm.M(130.0f)));
-        sn8Var.addView(cg0Var, euh.e(130, 130, 17));
-        xba xbaVar = new xba(this.a, bxbVar.id, new wwb((byte) 0));
-        xbaVar.e.add(new l8a(this, (byte) 4));
-        this.Y1 = xbaVar;
-        xba xbaVar2 = new xba(this.a, bxbVar.id, new wwb((byte) 3));
-        xbaVar2.e.add(new l8a(this, (byte) 4));
-        this.Z1 = xbaVar2;
-        xba xbaVar3 = new xba(this.a, bxbVar.id, new TLObject());
-        xbaVar3.e.add(new l8a(this, (byte) 4));
-        this.a2 = xbaVar3;
-        ch9 ch9Var = this.m1;
-        int i3 = this.v0;
-        ch9Var.setPadding(i3, 0, i3, nm.M(68.0f));
-        this.m1.setClipToPadding(false);
-        this.m1.setOnItemClickListener(new c99(this, (byte) 6));
-        wba wbaVar = new wba(this);
-        wbaVar.m = false;
-        wbaVar.C = false;
-        wbaVar.o(i63.h);
-        wbaVar.n(350L);
-        this.m1.setItemAnimator(wbaVar);
-        this.m1.addOnLayoutChangeListener(new zx0(this, (byte) 3));
-        this.m1.l(new xd7(this, (byte) 22));
-        this.b.addView(new fb7(this, getContext()), euh.e(-1, 68, 87));
-        w61 w61Var = new w61(uleVar, getContext(), true);
-        w61Var.setRoundRadius(24);
-        this.b2 = w61Var;
-        w61Var.setColor(yle.u0(yle.l7, this.K0));
-        V0(false);
-        ViewGroup viewGroup2 = this.b;
-        float f2 = (this.v0 / nm.p) + 10.0f;
-        viewGroup2.addView(w61Var, euh.d(-1, 48.0f, 87, f2, 10.0f, f2, 10.0f));
-        w61Var.setOnClickListener(new xs8(this, (byte) 27));
-        f8f f8fVar = this.c2;
-        if (f8fVar != null) {
-            f8fVar.O(false);
-        }
-        xbaVar.b();
-        xbaVar2.b();
+    static {
+        pq4 pq4Var = new pq4();
+        pq4Var.s = rj7.n("audio/mp4a-latm");
+        pq4Var.O = 44100;
+        pq4Var.M = 2;
+        A = new qq4(pq4Var);
+        pq4 pq4Var2 = new pq4();
+        pq4Var2.z = 16;
+        pq4Var2.A = 16;
+        pq4Var2.s = rj7.n("image/raw");
+        pq4Var2.K = jm2.i;
+        B = new qq4(pq4Var2);
     }
 
-    @Override
-    public final bh9 C0(ch9 ch9Var) {
-        f8f f8fVar = new f8f(ch9Var, getContext(), this.a, 0, false, new ps8(this, (byte) 18), this.K0);
-        this.c2 = f8fVar;
-        return f8fVar;
-    }
-
-    @Override
-    public final CharSequence F0() {
-        return fj6.M0(2131754163, null);
-    }
-
-    public final void U0(k2d k2dVar, p5c p5cVar, TwoStepVerificationActivity twoStepVerificationActivity) {
-        p5c p5cVar2;
-        if (getContext() != null) {
-            this.d2 = getContext();
-        }
-        if (this.d2 != null) {
-            if (p5cVar != null && !qe2.T(this.R1)) {
-                e T = LaunchActivity.T();
-                if (T == null) {
-                    return;
+    public yba(uw3 uw3Var, va3 va3Var, qy qyVar, u9f u9fVar, Looper looper) {
+        boolean z;
+        boolean z2;
+        hs5 hs5Var = uw3Var.b;
+        this.b = hs5Var;
+        wd9 wd9Var = uw3Var.a;
+        if (!hs5Var.contains(-2)) {
+            ?? pr5Var = new pr5(4);
+            mp4 listIterator = wd9Var.listIterator(0);
+            while (listIterator.hasNext()) {
+                tw3 tw3Var = (tw3) listIterator.next();
+                if (tw3.d(tw3Var.a)) {
+                    pr5Var.c(tw3Var);
+                } else {
+                    sw3 a = tw3Var.a();
+                    if (!tw3Var.b && hs5Var.contains(1)) {
+                        z = false;
+                    } else {
+                        z = true;
+                    }
+                    a.b = z;
+                    if (!tw3Var.c && hs5Var.contains(2)) {
+                        z2 = false;
+                    } else {
+                        z2 = true;
+                    }
+                    a.c = z2;
+                    pr5Var.c(new tw3(a));
                 }
-                mk7.w1(this.a).R(this.d2, this.R1.id, T, new yu(this, k2dVar, p5cVar, twoStepVerificationActivity, (byte) 21), null);
-                return;
             }
-            ?? tLMethod = new TLMethod();
-            if (qe2.T(this.R1)) {
-                ?? tLObject = new TLObject();
-                tLMethod.channel = tLObject;
-                bxb bxbVar = this.R1;
-                tLObject.channel_id = bxbVar.id;
-                tLObject.access_hash = bxbVar.access_hash;
-            } else {
-                tLMethod.channel = new TLObject();
+            wd9Var = pr5Var.g();
+        }
+        this.a = wd9Var;
+        k49 k49Var = new k49(this, va3Var, false, (byte) 7);
+        this.c = k49Var;
+        this.d = qyVar;
+        this.e = u9fVar;
+        this.f = new zjb(new Handler(looper, null));
+        this.g = new HashMap();
+        this.h = new HashMap();
+        this.i = new pr5(4);
+        this.j = new AtomicInteger();
+        this.k = new AtomicInteger();
+        this.l = true;
+        this.n = k49Var.r((tw3) wd9Var.get(0), looper, this, qyVar);
+    }
+
+    @Override
+    public final void a(b94 b94Var) {
+        this.e.a(b94Var);
+    }
+
+    @Override
+    public final int b(d50 d50Var) {
+        int b = this.n.b(d50Var);
+        int i = this.a.d;
+        if (i != 1 && b != 0) {
+            int b0 = pjf.b0(this.m, i);
+            if (b == 2) {
+                b0 += d50Var.a / i;
             }
-            if (p5cVar != null) {
-                p5cVar2 = p5cVar;
-            } else {
-                p5cVar2 = new TLObject();
-            }
-            tLMethod.password = p5cVar2;
-            tLMethod.user_id = mk7.w1(this.a).u1(k2dVar);
-            ConnectionsManager.getInstance(this.a).sendRequest(tLMethod, new hp0(this, p5cVar, k2dVar, twoStepVerificationActivity, (Object) tLMethod, (byte) 15));
+            d50Var.a = b0;
+            return 2;
+        }
+        return b;
+    }
+
+    @Override
+    public final void c(int i) {
+        this.j.set(i);
+        this.k.set(i);
+    }
+
+    @Override
+    public final zr5 e() {
+        return this.n.e();
+    }
+
+    @Override
+    public final void f(long j) {
+        boolean z;
+        if (j == -9223372036854775807L && !j()) {
+            z = false;
+        } else {
+            z = true;
+        }
+        a7i.c(this.m, "Could not retrieve required duration for EditedMediaItem %s", z);
+        this.x = ((tw3) this.a.get(this.m)).b(j);
+        this.w = j;
+        if (this.a.d == 1) {
+            this.e.getClass();
         }
     }
 
-    public final void V0(boolean z) {
-        int i;
-        int M;
+    @Override
+    public final boolean g(int i, qq4 qq4Var) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        boolean z5;
+        int i2 = 0;
+        boolean z6 = false;
+        if (qdi.b(qq4Var.t) == 1) {
+            z = true;
+        } else {
+            z = false;
+        }
+        LinkedHashMap linkedHashMap = y93.a;
+        synchronized (y93.class) {
+        }
+        if (z) {
+            this.t = qq4Var;
+        } else {
+            this.u = qq4Var;
+        }
+        if (!this.l) {
+            if (z) {
+                z5 = this.p;
+            } else {
+                z5 = this.q;
+            }
+            if (z5) {
+                return z5;
+            }
+            if ((i & 1) != 0) {
+                z6 = true;
+            }
+            a7i.f(z6);
+            return z5;
+        }
+        if (this.j.get() == 1) {
+            if (this.b.contains(1) && !z) {
+                z4 = true;
+            } else {
+                z4 = false;
+            }
+            if (this.b.contains(2) && z) {
+                z3 = true;
+                z2 = z4;
+            } else {
+                z3 = false;
+                z2 = z4;
+            }
+        } else {
+            z2 = false;
+            z3 = false;
+        }
+        if (!this.o) {
+            int i3 = this.j.get();
+            if (z2 || z3) {
+                i2 = 1;
+            }
+            this.e.c(i3 + i2);
+            this.o = true;
+        }
+        boolean g = this.e.g(i, qq4Var);
+        if (z) {
+            this.p = g;
+        } else {
+            this.q = g;
+        }
+        if (z2) {
+            this.e.g(2, A);
+            this.p = true;
+        }
+        if (z3) {
+            this.e.g(2, B);
+            this.q = true;
+        }
+        return g;
+    }
+
+    public final void h() {
+        int i = this.r;
+        wd9 wd9Var = this.a;
+        int i2 = wd9Var.d * i;
+        int i3 = this.m;
+        if (i2 + i3 >= this.s) {
+            tw3 tw3Var = (tw3) wd9Var.get(i3);
+            zr5 e = this.n.e();
+            this.i.c(new d94(this.w, this.t, this.u, (String) e.get(1), (String) e.get(2)));
+            this.s++;
+        }
+    }
+
+    public final void i(Bitmap bitmap) {
+        xba xbaVar = (xba) this.g.get(2);
+        xbaVar.getClass();
+        if (xbaVar.a.e(bitmap, new vt2(30.0f, 0, this.w).a()) != 1) {
+            this.f.g(new s2a(this, bitmap, (byte) 11), 10L);
+        } else {
+            xbaVar.f();
+        }
+    }
+
+    public final boolean j() {
+        if (this.m == this.a.d - 1) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void k(int i, qq4 qq4Var) {
+        dy7 dy7Var = (dy7) this.h.get(Integer.valueOf(i));
+        if (dy7Var == null) {
+            return;
+        }
+        tw3 tw3Var = (tw3) this.a.get(this.m);
+        long j = this.w;
+        if (tw3.d(tw3Var.a) && i == 1) {
+            qq4Var = null;
+        }
+        dy7Var.c(tw3Var, j, qq4Var, j());
+    }
+
+    @Override
+    public final xba d(qq4 qq4Var) {
         String str;
-        if (qe2.V(this.R1)) {
-            i = 2131748639;
-        } else {
-            i = 2131748630;
+        xba xbaVar;
+        int b = qdi.b(qq4Var.t);
+        pjf.M(b);
+        LinkedHashMap linkedHashMap = y93.a;
+        synchronized (y93.class) {
         }
-        float M2 = nm.M(32.0f);
-        w61 w61Var = this.b2;
-        if (w61Var.getWidth() > 0) {
-            M = w61Var.getWidth();
-        } else {
-            M = nm.q.x - nm.M(20.0f);
-        }
-        float max = Math.max(M2, (M - nm.M(16.0f)) - w61Var.getTextPaint().measureText(fj6.M0(i, null)));
-        TLObject tLObject = this.U1;
-        if (tLObject instanceof k2d) {
-            str = faf.l((k2d) tLObject);
-        } else if (tLObject instanceof bxb) {
-            str = ((bxb) tLObject).title;
-        } else {
-            str = "";
-        }
-        w61Var.i(fj6.a0(null, null, i, TextUtils.ellipsize(str, w61Var.getTextPaint(), max, TextUtils.TruncateAt.MIDDLE)), z, true);
-    }
-
-    public final void W0() {
-        float f = -nm.M(64.0f);
-        int i = 0;
-        while (true) {
-            ch9 ch9Var = this.m1;
-            if (i >= ch9Var.getChildCount()) {
-                break;
+        if (this.l) {
+            if (b == 2) {
+                this.z = true;
+            } else {
+                this.y = true;
             }
-            View childAt = ch9Var.getChildAt(i);
-            if (childAt.getId() == 3) {
-                f = childAt.getY();
-                break;
+            sw9 d = this.e.d(qq4Var);
+            if (d == null) {
+                return null;
             }
-            i++;
+            xbaVar = new xba(this, d, b);
+            this.g.put(Integer.valueOf(b), xbaVar);
+            if (this.j.get() == 1) {
+                if (this.b.contains(1) && b == 2) {
+                    u9f u9fVar = this.e;
+                    pq4 a = A.a();
+                    a.s = rj7.n("audio/raw");
+                    a.P = 2;
+                    sw9 d2 = u9fVar.d(new qq4(a));
+                    d2.getClass();
+                    this.g.put(1, new xba(this, d2, 1));
+                } else if (this.b.contains(2) && b == 1) {
+                    sw9 d3 = this.e.d(B);
+                    d3.getClass();
+                    this.g.put(2, new xba(this, d3, 2));
+                }
+            }
+        } else {
+            if (b == 1) {
+                str = "The preceding MediaItem does not contain any audio track. If the sequence starts with an item without audio track (like images), followed by items with audio tracks, then EditedMediaItemSequence.Builder.experimentalSetForceAudioTrack() needs to be set to true.";
+            } else {
+                str = "The preceding MediaItem does not contain any video track. If the sequence starts with an item without video track (audio only), followed by items with video tracks, then EditedMediaItemSequence.Builder.experimentalSetForceVideoTrack() needs to be set to true.";
+            }
+            xbaVar = (xba) this.g.get(Integer.valueOf(b));
+            a7i.l(xbaVar, str);
         }
-        this.V1.setTranslationY(f);
+        k(b, qq4Var);
+        if (this.j.get() == 1 && this.g.size() == 2) {
+            if (b == 1) {
+                k(2, B);
+                this.k.incrementAndGet();
+                this.f.f(new d5a(this, (byte) 11));
+                return xbaVar;
+            }
+            k(1, null);
+        }
+        return xbaVar;
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.Y1.a();
-        this.Z1.a();
-        this.a2.a();
+    public final void release() {
+        this.n.release();
+        this.v = true;
     }
 
     @Override
-    public final void m0() {
-        try {
-            super.m0();
-            w61 w61Var = this.b2;
-            if (w61Var != null) {
-                w61Var.setColor(yle.u0(yle.l7, this.K0));
-            }
-        } catch (Exception e) {
-            ug4.g(e, true);
+    public final void start() {
+        this.n.start();
+        if (this.a.d <= 1) {
+            return;
         }
+        this.e.getClass();
     }
 }

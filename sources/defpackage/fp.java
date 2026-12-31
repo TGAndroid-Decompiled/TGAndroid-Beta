@@ -1,23 +1,45 @@
 package defpackage;
 
-import android.view.animation.OvershootInterpolator;
-public abstract class fp {
-    public static final OvershootInterpolator a = new OvershootInterpolator(1.9f);
-    public static final dp b = new dp("alpha", (byte) 0);
-    public static final bo c;
-    public static final dp d;
-    public static final dp e;
-    public static final bo f;
-    public static final bo g;
-    public static final bo h;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+public final class fp extends gp {
+    public final byte b;
 
-    static {
-        new dp("color", (byte) 1);
-        c = new bo("currentAlpha", (byte) 1);
-        d = new dp("alpha", (byte) 2);
-        e = new dp("alpha", (byte) 3);
-        f = new bo("animationProgress", (byte) 2);
-        g = new bo("animationValue", (byte) 3);
-        h = new bo("clipProgress", (byte) 4);
+    public fp(String str, byte b) {
+        super(str, (byte) 1);
+        this.b = b;
+    }
+
+    @Override
+    public final void b(int i, Object obj) {
+        switch (this.b) {
+            case 0:
+                ((Paint) obj).setAlpha(i);
+                return;
+            case 1:
+                ((Paint) obj).setColor(i);
+                return;
+            case 2:
+                ((Drawable) obj).setAlpha(i);
+                return;
+            default:
+                ((ShapeDrawable) obj).getPaint().setAlpha(i);
+                return;
+        }
+    }
+
+    @Override
+    public final Object get(Object obj) {
+        switch (this.b) {
+            case 0:
+                return Integer.valueOf(((Paint) obj).getAlpha());
+            case 1:
+                return Integer.valueOf(((Paint) obj).getColor());
+            case 2:
+                return Integer.valueOf(((Drawable) obj).getAlpha());
+            default:
+                return Integer.valueOf(((ShapeDrawable) obj).getPaint().getAlpha());
+        }
     }
 }

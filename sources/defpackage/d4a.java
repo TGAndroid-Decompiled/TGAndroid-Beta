@@ -1,25 +1,16 @@
 package defpackage;
-public final class d4a {
-    public static final d4a a;
-    public static final d4a b;
-    public static final d4a c;
-    public static final d4a[] d;
 
-    static {
-        ?? r0 = new Enum("NETWORK_UNMETERED", 0);
-        a = r0;
-        ?? r1 = new Enum("DEVICE_IDLE", 1);
-        b = r1;
-        ?? r3 = new Enum("DEVICE_CHARGING", 2);
-        c = r3;
-        d = new d4a[]{r0, r1, r3};
+import android.content.Context;
+public final class d4a extends s4a {
+    public final q5a o3;
+
+    public d4a(q5a q5aVar, Context context) {
+        super(q5aVar, context);
+        this.o3 = q5aVar;
     }
 
-    public static d4a valueOf(String str) {
-        return (d4a) Enum.valueOf(d4a.class, str);
-    }
-
-    public static d4a[] values() {
-        return (d4a[]) d.clone();
+    @Override
+    public final void q0(int i) {
+        this.o3.f();
     }
 }

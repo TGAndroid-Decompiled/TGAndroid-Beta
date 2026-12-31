@@ -1,5 +1,3 @@
 package defpackage;
-public final class o5a {
-    public String a;
-    public int b;
+public interface o5a {
 }

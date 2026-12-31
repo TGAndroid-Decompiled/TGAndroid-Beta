@@ -1,4 +1,8 @@
 package defpackage;
-public final class up5 {
-    public byte[] a;
+
+import java.io.Closeable;
+public interface up5 extends Closeable, v66, a08 {
+    @Override
+    @cy7(m66.ON_DESTROY)
+    void close();
 }

@@ -1,27 +1,29 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.accessibility.AccessibilityNodeInfo;
-public final class p09 extends k19 {
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        tm tmVar;
-        super.dispatchDraw(canvas);
-        cn cnVar = this.e;
-        if (cnVar != null && (tmVar = cnVar.k) != null) {
-            tmVar.u0(false);
-        }
+import android.animation.ValueAnimator;
+public final class p09 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final u09 b;
+
+    public p09(u09 u09Var, byte b) {
+        this.a = b;
+        this.b = u09Var;
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (getImageReceiver().D()) {
-            accessibilityNodeInfo.setText(fj6.M0(2131754793, null));
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, fj6.M0(2131747349, null)));
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, fj6.M0(2131754813, null)));
-            return;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        u09 u09Var = this.b;
+        switch (b) {
+            case 0:
+                u09Var.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                u09Var.e();
+                return;
+            default:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                u09Var.U = floatValue;
+                u09Var.r.setUseGyroscope(floatValue);
+                return;
         }
-        accessibilityNodeInfo.setVisibleToUser(false);
     }
 }

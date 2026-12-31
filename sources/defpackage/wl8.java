@@ -1,35 +1,33 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-import org.telegram.ui.PhotoViewer;
-public final class wl8 extends ViewOutlineProvider {
-    public final byte a;
-    public final float b;
-    public final Object c;
+import android.os.Looper;
+public final class wl8 {
+    public final vl8 a;
+    public final o84 b;
+    public byte c;
+    public Object d;
+    public final Looper e;
+    public boolean f;
 
-    public wl8(Object obj, float f, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = f;
+    public wl8(o84 o84Var, vl8 vl8Var, zye zyeVar, int i, Looper looper) {
+        this.b = o84Var;
+        this.a = vl8Var;
+        this.e = looper;
     }
 
-    @Override
-    public final void getOutline(View view, Outline outline) {
-        byte b = this.a;
-        float f = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                float f2 = 1.0f / f;
-                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), f2 * nm.M(10.0f) * ((Float) ((ValueAnimator) obj).getAnimatedValue()).floatValue());
-                return;
-            default:
-                float f3 = 1.0f / f;
-                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), f3 * nm.M(10.0f) * (1.0f - ((PhotoViewer) obj).a0));
-                return;
+    public final synchronized void a(boolean z) {
+        notifyAll();
+    }
+
+    public final void b() {
+        a7i.q(!this.f);
+        this.f = true;
+        o84 o84Var = this.b;
+        if (!o84Var.d0 && o84Var.r.getThread().isAlive()) {
+            o84Var.h.c(14, this).b();
+            return;
         }
+        log.g("ExoPlayerImplInternal", "Ignoring messages sent after release.");
+        a(false);
     }
 }

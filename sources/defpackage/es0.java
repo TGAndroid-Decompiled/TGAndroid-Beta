@@ -1,22 +1,25 @@
 package defpackage;
-public final class es0 extends cs0 {
-    public final byte a;
-    public final int b;
-    public final int c;
 
-    public es0(int i, int i2, int i3) {
-        this.a = i;
-        this.c = i2;
-        this.b = i3;
+import android.location.Location;
+import android.location.LocationListener;
+import android.location.LocationManager;
+public final class es0 implements LocationListener {
+    public final LocationManager a;
+    public final LocationListener[] b;
+    public final yjf c;
+    public final gs0 d;
+
+    public es0(gs0 gs0Var, LocationManager locationManager, LocationListener[] locationListenerArr, yjf yjfVar) {
+        this.d = gs0Var;
+        this.a = locationManager;
+        this.b = locationListenerArr;
+        this.c = yjfVar;
     }
 
     @Override
-    public final int c() {
-        return this.b;
-    }
-
-    @Override
-    public final String d() {
-        return fj6.M0(this.c, null);
+    public final void onLocationChanged(Location location) {
+        this.a.removeUpdates(this.b[0]);
+        this.d.getClass();
+        this.c.a(gs0.g(location));
     }
 }

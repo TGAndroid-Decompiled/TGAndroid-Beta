@@ -1,39 +1,26 @@
 package defpackage;
-public final class ty9 implements Runnable {
-    public final byte a;
-    public final iz9 b;
-    public final fz9 c;
 
-    public ty9(iz9 iz9Var, fz9 fz9Var, Exception exc) {
-        this.a = (byte) 2;
-        this.b = iz9Var;
-        this.c = fz9Var;
+import android.view.View;
+public final class ty9 implements View.OnClickListener {
+    public final byte a;
+    public final yy9 b;
+
+    public ty9(yy9 yy9Var, byte b) {
+        this.a = b;
+        this.b = yy9Var;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
+    public final void onClick(View view) {
+        byte b = this.a;
+        yy9 yy9Var = this.b;
+        switch (b) {
             case 0:
-                this.b.e.c(this.c.a);
-                return;
-            case 1:
-                this.b.e.c(this.c.a);
+                yy9Var.f.a(((Integer) view.getTag(2131296463)).intValue());
                 return;
             default:
-                iz9 iz9Var = this.b;
-                fz9 fz9Var = this.c;
-                cie cieVar = iz9Var.e;
-                long j = fz9Var.a;
-                synchronized (cieVar) {
-                    cieVar.c(j);
-                }
+                yy9Var.f.a(((Integer) view.getTag(2131296463)).intValue());
                 return;
         }
-    }
-
-    public ty9(iz9 iz9Var, fz9 fz9Var, int i, byte b) {
-        this.a = b;
-        this.b = iz9Var;
-        this.c = fz9Var;
     }
 }

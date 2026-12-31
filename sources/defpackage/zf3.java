@@ -1,21 +1,15 @@
 package defpackage;
-public final class zf3 extends fg3 implements Comparable {
-    public final int e;
-    public final int f;
+public final class zf3 implements rjf {
+    public final byte a;
+    public final gg3 b;
 
-    public zf3(int i, a0f a0fVar, int i2, cg3 cg3Var, int i3) {
-        super(i, a0fVar, i2);
-        this.e = y69.c(i3, cg3Var.B0) ? 1 : 0;
-        this.f = this.d.b();
+    public zf3(gg3 gg3Var, byte b) {
+        this.a = b;
+        this.b = gg3Var;
     }
 
     @Override
-    public final int a() {
-        return this.e;
-    }
-
-    @Override
-    public final int compareTo(Object obj) {
-        return Integer.compare(this.f, ((zf3) obj).f);
+    public final void a(java.lang.Object r13, java.lang.Object r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zf3.a(java.lang.Object, java.lang.Object):void");
     }
 }

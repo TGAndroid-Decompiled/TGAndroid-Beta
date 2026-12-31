@@ -1,72 +1,43 @@
 package defpackage;
 
-import android.os.SystemClock;
+import android.app.Activity;
 public final class tf9 implements Runnable {
     public final byte a;
-    public final vf9 b;
+    public final wu1 b;
+    public final Activity c;
+    public final wue d;
+    public final z77 e;
 
-    public tf9(vf9 vf9Var, byte b) {
+    public tf9(wu1 wu1Var, Activity activity, wue wueVar, z77 z77Var, byte b) {
         this.a = b;
-        this.b = vf9Var;
+        this.b = wu1Var;
+        this.c = activity;
+        this.d = wueVar;
+        this.e = z77Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        vf9 vf9Var = this.b;
+        z77 z77Var = this.e;
+        wue wueVar = this.d;
+        Activity activity = this.c;
+        wu1 wu1Var = this.b;
         switch (b) {
             case 0:
-                vf9Var.v0 = false;
-                vf9Var.D0 = false;
-                vf9Var.z0 = SystemClock.elapsedRealtime();
-                vf9Var.y0 = true;
-                vf9Var.A0 = false;
-                vf9Var.N.c(false);
-                vf9Var.O.c(false);
-                vf9Var.P.c(false);
-                ((skb) vf9Var.a).e(true);
+                j41.b0(wu1Var).c(pm.S2(rf6.M0(2131754480, null), -1, 2, new p9(activity, (byte) 3), wueVar)).j();
+                wu1Var.lb(z77Var);
+                wu1Var.nb(z77Var);
                 return;
             case 1:
-                vf9Var.U = System.currentTimeMillis();
-                vf9Var.V = 0L;
-                vf9Var.v0 = true;
-                ((skb) vf9Var.a).a.N0.a(0L, true);
-                return;
-            case 2:
-                if (!vf9Var.v0 && !vf9Var.b()) {
-                    if (!((skb) vf9Var.a).a.Z()) {
-                        vf9Var.A0 = false;
-                        vf9Var.N.c(false);
-                        vf9Var.O.c(false);
-                        vf9Var.P.c(false);
-                        return;
-                    }
-                    vf9Var.D0 = true;
-                    vf9Var.E0 = true;
-                    ((skb) vf9Var.a).f(new tf9(vf9Var, (byte) 4), true);
-                    return;
-                }
-                return;
-            case 3:
-                if (!vf9Var.v0 && !vf9Var.b()) {
-                    xkb xkbVar = ((skb) vf9Var.a).a.F0;
-                    if (xkbVar != null) {
-                        xkbVar.toggleDual();
-                    }
-                    vf9Var.d(360.0f);
-                    vf9Var.A0 = false;
-                    vf9Var.N.c(false);
-                    vf9Var.O.c(false);
-                    vf9Var.P.c(false);
-                    return;
-                }
+                j41.b0(wu1Var).c(pm.S2(rf6.M0(2131754480, null), -1, 2, new p9(activity, (byte) 2), wueVar)).j();
+                wu1Var.lb(z77Var);
+                wu1Var.nb(z77Var);
                 return;
             default:
-                vf9Var.U = System.currentTimeMillis();
-                vf9Var.v0 = true;
-                uf9 uf9Var = vf9Var.a;
-                vf9Var.V = 0L;
-                ((skb) uf9Var).a.N0.a(0L, true);
+                j41.b0(wu1Var).c(pm.S2(rf6.M0(2131754480, null), -1, 2, new p9(activity, (byte) 4), wueVar)).j();
+                wu1Var.lb(z77Var);
+                wu1Var.nb(z77Var);
                 return;
         }
     }

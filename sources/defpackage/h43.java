@@ -1,16 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import java.util.concurrent.Executor;
-public interface h43 {
-    boolean isAvailableOnDevice();
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class h43 extends AnimatorListenerAdapter {
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final k43 e;
 
-    void onCreateCredential(Context context, y23 y23Var, CancellationSignal cancellationSignal, Executor executor, d43 d43Var);
+    public h43(k43 k43Var, boolean z, boolean z2, boolean z3, boolean z4) {
+        this.e = k43Var;
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = z4;
+    }
 
-    void onGetCredential(Context context, lw8 lw8Var, CancellationSignal cancellationSignal, Executor executor, d43 d43Var);
-
-    void onGetCredential(Context context, t05 t05Var, CancellationSignal cancellationSignal, Executor executor, d43 d43Var);
-
-    void onPrepareCredential(t05 t05Var, CancellationSignal cancellationSignal, Executor executor, d43 d43Var);
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        k43 k43Var = this.e;
+        k43Var.J = false;
+        if (!this.a) {
+            k43Var.d(this.b, this.c, this.d, true);
+        }
+    }
 }

@@ -1,44 +1,49 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class ih5 implements ValueAnimator.AnimatorUpdateListener {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class ih5 extends AnimatorListenerAdapter {
     public final byte a;
-    public final nh5 b;
+    public final kh5 b;
 
-    public ih5(nh5 nh5Var, byte b) {
+    public ih5(kh5 kh5Var, byte b) {
         this.a = b;
-        this.b = nh5Var;
+        this.b = kh5Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        boolean z;
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        nh5 nh5Var = this.b;
+        kh5 kh5Var = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nh5Var.d0 = floatValue;
-                nh5Var.e0.setAlpha(floatValue);
-                nh5Var.a.invalidate();
+                if (kh5Var.f0 == animator) {
+                    kh5Var.f0 = null;
+                    kh5Var.b();
+                    return;
+                }
                 return;
             default:
-                jh5 jh5Var = nh5Var.a;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (floatValue2 < 0.5f) {
-                    z = false;
-                } else {
-                    floatValue2 -= 1.0f;
-                    z = true;
+                if (kh5Var.e0 == animator) {
+                    kh5Var.e0 = null;
+                    return;
                 }
-                if (z && !nh5Var.L0) {
-                    nh5Var.A0.setAlpha(1.0f);
-                    nh5Var.L0 = true;
-                    jh5Var.d.a();
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 1:
+                jh5 jh5Var = this.b.d0;
+                if (jh5Var != null) {
+                    ((pg8) jh5Var).a.i0.requestLayout();
+                    return;
                 }
-                float f = floatValue2 * 180.0f;
-                nh5Var.A0.setRotationY(f);
-                jh5Var.d.setRotationY(f);
+                return;
+            default:
+                super.onAnimationStart(animator);
                 return;
         }
     }

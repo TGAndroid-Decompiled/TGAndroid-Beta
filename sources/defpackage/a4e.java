@@ -2,29 +2,31 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class a4e extends TLMethod {
-    public int msg_id;
-    public g8c peer;
-    public int read_max_id;
+    public boolean broadcast_messages_allowed;
+    public c0c channel;
+    private int flags;
+    public long send_paid_messages_stars;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+        return g8d.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.readDiscussion";
+        return "channels.updatePaidMessagesPrice";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-147740172);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
-        outputSerializedData.writeInt32(this.read_max_id);
+        outputSerializedData.writeInt32(1259483771);
+        int flag = TLObject.setFlag(this.flags, 1, this.broadcast_messages_allowed);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.send_paid_messages_stars);
     }
 }

@@ -1,80 +1,37 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.os.SystemClock;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
-import android.view.View;
-public final class pkf extends ReplacementSpan {
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnum;
+import org.telegram.tgnet.Vector;
+public final class pkf implements yjf {
     public final byte a;
-    public final Object b;
-    public final Object c;
+    public final OutputSerializedData b;
 
-    public pkf(View[] viewArr) {
-        this.a = (byte) 0;
-        this.b = new i63(0.33d, 0.0d, 0.67d, 1.0d);
-        this.c = viewArr;
+    public pkf(OutputSerializedData outputSerializedData, byte b) {
+        this.a = b;
+        this.b = outputSerializedData;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float interpolation;
+    public final void a(Object obj) {
         byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
+        OutputSerializedData outputSerializedData = this.b;
         switch (b) {
             case 0:
-                i63 i63Var = (i63) obj;
-                canvas.save();
-                canvas.translate(f + nm.M(4.0f), i4 / 2.0f);
-                long uptimeMillis = (SystemClock.uptimeMillis() % 250) + 500;
-                for (int i6 = 0; i6 < 3; i6++) {
-                    float min = Math.min(1.0f, ((float) (((i6 * 250) + uptimeMillis) % 750)) / 667.0f);
-                    if (min <= 0.425f) {
-                        interpolation = i63Var.getInterpolation(min / 0.425f);
-                    } else {
-                        interpolation = 1.0f - i63Var.getInterpolation((min - 0.425f) / 0.575f);
-                    }
-                    canvas.drawCircle(nm.O((i63Var.getInterpolation(min) * 16.0f) + 1.667f), nm.M(3.0f), nm.O(interpolation * 2.0f), paint);
-                }
-                canvas.restore();
-                for (View view : (View[]) obj2) {
-                    view.invalidate();
-                }
+                outputSerializedData.writeString((String) obj);
+                return;
+            case 1:
+                outputSerializedData.writeInt64(((Long) obj).longValue());
+                return;
+            case 2:
+                outputSerializedData.writeInt32(((Integer) obj).intValue());
+                return;
+            case 3:
+                Vector.a(outputSerializedData, (TLEnum) obj);
                 return;
             default:
-                Paint.FontMetrics fontMetrics = paint.getFontMetrics();
-                float x = sh4.x(fontMetrics.ascent, fontMetrics.descent, 2.0f, i4);
-                float M = f + nm.M(8.0f);
-                Paint paint2 = (Paint) obj2;
-                paint2.setStyle(Paint.Style.STROKE);
-                paint2.setStrokeWidth(nm.M(1.1f));
-                paint2.setColor(paint.getColor());
-                canvas.drawCircle(M, x, nm.M(7.5f), paint2);
-                TextPaint textPaint = (TextPaint) obj;
-                textPaint.setColor(paint.getColor());
-                textPaint.setTextSize(nm.M(10.5f));
-                textPaint.setTextAlign(Paint.Align.CENTER);
-                Paint.FontMetrics fontMetrics2 = textPaint.getFontMetrics();
-                canvas.drawText(charSequence, i, i2, M, eu2.B(fontMetrics2.ascent, fontMetrics2.descent, 2.0f, x), textPaint);
+                outputSerializedData.writeByteArray((byte[]) obj);
                 return;
         }
-    }
-
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                return nm.M(20.0f);
-            default:
-                return nm.M(18.0f);
-        }
-    }
-
-    public pkf() {
-        this.a = (byte) 1;
-        this.b = new TextPaint(1);
-        this.c = new Paint(1);
     }
 }

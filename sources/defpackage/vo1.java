@@ -1,43 +1,41 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.ui.PhotoViewer;
-public final class vo1 implements View.OnClickListener {
+import android.content.DialogInterface;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.LaunchActivity;
+public final class vo1 implements DialogInterface.OnCancelListener {
     public final byte a;
-    public final h16 b;
+    public final boolean[] b;
 
-    public vo1(h16 h16Var, sd sdVar) {
-        this.a = (byte) 1;
-        this.b = h16Var;
+    public vo1(boolean[] zArr, byte b) {
+        this.a = b;
+        this.b = zArr;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void onCancel(DialogInterface dialogInterface) {
         byte b = this.a;
-        h16 h16Var = this.b;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                h16Var.s();
+                zArr[0] = true;
                 return;
             case 1:
-                if (h16Var.Q) {
-                    h16Var.v();
-                    return;
-                }
+                String str = LaunchActivity.I1;
+                zArr[0] = true;
                 return;
             case 2:
-                Drawable[] drawableArr = PhotoViewer.m9;
-                h16Var.s();
+                ConcurrentHashMap concurrentHashMap = MediaController.N1;
+                zArr[0] = true;
+                return;
+            case 3:
+                ConcurrentHashMap concurrentHashMap2 = MediaController.N1;
+                zArr[0] = true;
                 return;
             default:
-                h16Var.s();
+                zArr[0] = true;
                 return;
         }
-    }
-
-    public vo1(h16 h16Var, byte b) {
-        this.a = b;
-        this.b = h16Var;
     }
 }

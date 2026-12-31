@@ -1,36 +1,6 @@
 package defpackage;
-public final class f6b implements Runnable {
-    public final byte a;
-    public final h7b b;
-    public final aid c;
-
-    public f6b(h7b h7bVar, aid aidVar, byte b) {
-        this.a = b;
-        this.b = h7bVar;
-        this.c = aidVar;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        aid aidVar = this.c;
-        h7b h7bVar = this.b;
-        switch (b) {
-            case 0:
-                mk7.w1(h7bVar.a).d4(aidVar.updates, false);
-                return;
-            case 1:
-                mk7.w1(h7bVar.a).d4(aidVar.updates, false);
-                return;
-            case 2:
-                mk7.w1(h7bVar.a).d4(aidVar.updates, false);
-                return;
-            case 3:
-                mk7.w1(h7bVar.a).d4(aidVar.updates, false);
-                return;
-            default:
-                mk7.w1(h7bVar.a).d4(aidVar.updates, false);
-                return;
-        }
+public final class f6b extends y31 {
+    public f6b(android.content.Context r15, org.telegram.tgnet.TLObject r16, int r17, int r18, org.telegram.tgnet.TLRPC.Document r19, defpackage.wue r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f6b.<init>(android.content.Context, org.telegram.tgnet.TLObject, int, int, org.telegram.tgnet.TLRPC$Document, wue):void");
     }
 }

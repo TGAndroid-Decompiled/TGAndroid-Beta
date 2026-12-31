@@ -1,114 +1,45 @@
 package defpackage;
 
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.BaseAdapter;
-import androidx.appcompat.view.menu.ListMenuItemView;
-import java.util.ArrayList;
-public final class m97 extends BaseAdapter {
-    public final p97 a;
-    public int b = -1;
-    public boolean c;
-    public final boolean d;
-    public final LayoutInflater e;
-    public final int f;
+import org.telegram.messenger.Utilities;
+public final class m97 extends by3 {
+    public final int[] R;
+    public final w97 S;
 
-    public m97(p97 p97Var, LayoutInflater layoutInflater, boolean z, int i) {
-        this.d = z;
-        this.e = layoutInflater;
-        this.a = p97Var;
-        this.f = i;
-        a();
+    public m97(w97 w97Var, l97 l97Var, int i) {
+        super(i, l97Var);
+        this.S = w97Var;
+        this.R = new int[2];
     }
 
-    public final void a() {
-        p97 p97Var = this.a;
-        t97 t97Var = p97Var.v;
-        if (t97Var != null) {
-            p97Var.i();
-            ArrayList arrayList = p97Var.j;
-            int size = arrayList.size();
-            for (int i = 0; i < size; i++) {
-                if (((t97) arrayList.get(i)) == t97Var) {
-                    this.b = i;
-                    return;
-                }
+    @Override
+    public final void g(ay3 ay3Var) {
+        w97 w97Var = this.S;
+        s97 s97Var = w97Var.N;
+        if (ay3Var != null) {
+            if (w97Var.o0 != null) {
+                ay3Var.c = true;
+                float f = (by3.f() * pm.p) / 1.3f;
+                float f2 = f / 3.0f;
+                ay3Var.d = f2;
+                ay3Var.e = f2;
+                ay3Var.a = Utilities.i(w97Var.o0.right - (0.75f * f), pm.q.x - f, 0.0f);
+                ay3Var.b = w97Var.o0.bottom - (f / 2.0f);
+                return;
+            }
+            hc2 hc2Var = w97Var.T;
+            if (hc2Var != null && hc2Var.isAttachedToWindow() && w97Var.T.getMessageObject() != null && w97Var.T.getMessageObject().j1() == w97Var.U) {
+                hc2 hc2Var2 = w97Var.T;
+                int[] iArr = this.R;
+                hc2Var2.getLocationOnScreen(iArr);
+                ay3Var.c = true;
+                float f3 = (by3.f() * pm.p) / 1.3f;
+                float f4 = f3 / 3.0f;
+                ay3Var.d = f4;
+                ay3Var.e = f4;
+                float f5 = f3 / 2.0f;
+                ay3Var.a = Utilities.i(((s97Var.getScaleX() * w97Var.T.getTimeX()) + iArr[0]) - f5, pm.q.x - f3, 0.0f);
+                ay3Var.b = ((s97Var.getScaleY() * w97Var.T.getTimeY()) + iArr[1]) - f5;
             }
         }
-        this.b = -1;
-    }
-
-    @Override
-    public final t97 getItem(int i) {
-        ArrayList l;
-        boolean z = this.d;
-        p97 p97Var = this.a;
-        if (z) {
-            p97Var.i();
-            l = p97Var.j;
-        } else {
-            l = p97Var.l();
-        }
-        int i2 = this.b;
-        if (i2 >= 0 && i >= i2) {
-            i++;
-        }
-        return (t97) l.get(i);
-    }
-
-    @Override
-    public final int getCount() {
-        ArrayList l;
-        boolean z = this.d;
-        p97 p97Var = this.a;
-        if (z) {
-            p97Var.i();
-            l = p97Var.j;
-        } else {
-            l = p97Var.l();
-        }
-        if (this.b < 0) {
-            return l.size();
-        }
-        return l.size() - 1;
-    }
-
-    @Override
-    public final long getItemId(int i) {
-        return i;
-    }
-
-    @Override
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        int i2;
-        boolean z = false;
-        if (view == null) {
-            view = this.e.inflate(this.f, viewGroup, false);
-        }
-        int i3 = getItem(i).b;
-        int i4 = i - 1;
-        if (i4 >= 0) {
-            i2 = getItem(i4).b;
-        } else {
-            i2 = i3;
-        }
-        ListMenuItemView listMenuItemView = (ListMenuItemView) view;
-        if (this.a.m() && i3 != i2) {
-            z = true;
-        }
-        listMenuItemView.setGroupDividerEnabled(z);
-        la7 la7Var = (la7) view;
-        if (this.c) {
-            listMenuItemView.setForceShowIcon(true);
-        }
-        la7Var.a(getItem(i));
-        return view;
-    }
-
-    @Override
-    public final void notifyDataSetChanged() {
-        a();
-        super.notifyDataSetChanged();
     }
 }

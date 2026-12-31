@@ -1,36 +1,31 @@
 package defpackage;
 
-import org.telegram.tgnet.TLMethod;
-public final class jj7 extends v81 {
-    public final mk7 e;
+import android.content.Context;
+import com.google.android.datatransport.cct.CctBackendFactory;
+import java.util.HashMap;
+public final class jj7 {
+    public final nw3 a;
+    public final oh2 b;
+    public final HashMap c;
 
-    public jj7(mk7 mk7Var) {
-        this.e = mk7Var;
+    public jj7(Context context, oh2 oh2Var) {
+        nw3 nw3Var = new nw3(context, (byte) 19);
+        this.c = new HashMap();
+        this.a = nw3Var;
+        this.b = oh2Var;
     }
 
-    @Override
-    public final void e(int i, Object obj, nbf nbfVar) {
-        Integer num = (Integer) obj;
-        this.e.getMessagesStorage().a.b(new hj7(i, (e) nbfVar, (byte) 0));
-    }
-
-    @Override
-    public final void f(int i, Object obj, long j, u81 u81Var) {
-        Integer num = (Integer) obj;
-        ?? tLMethod = new TLMethod();
-        tLMethod.hash = (int) j;
-        this.e.getConnectionsManager().sendRequest(tLMethod, new ij7(u81Var, (byte) 0));
-    }
-
-    @Override
-    public final void g(int i, Object obj, Object obj2) {
-        Integer num = (Integer) obj;
-        cn7.c0(i).a.b(new l23(i, (fbd) obj2, (byte) 26));
-    }
-
-    @Override
-    public final boolean j(Object obj) {
-        Integer num = (Integer) obj;
-        return false;
+    public final synchronized kcf a(String str) {
+        if (this.c.containsKey(str)) {
+            return (kcf) this.c.get(str);
+        }
+        CctBackendFactory L = this.a.L(str);
+        if (L == null) {
+            return null;
+        }
+        oh2 oh2Var = this.b;
+        kcf create = L.create(new lb0((Context) oh2Var.b, (wj2) oh2Var.c, (wj2) oh2Var.d, str));
+        this.c.put(str, create);
+        return create;
     }
 }

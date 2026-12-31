@@ -1,33 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-public final class v28 implements ubf {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class v28 extends AnimatorListenerAdapter {
     public final byte a;
-    public final Context b;
-    public final int c;
-    public final ule d;
-    public final u28 e;
+    public final g38 b;
 
-    public v28(Context context, int i, ule uleVar, u28 u28Var, byte b) {
+    public v28(g38 g38Var, byte b) {
         this.a = b;
-        this.b = context;
-        this.c = i;
-        this.d = uleVar;
-        this.e = u28Var;
+        this.b = g38Var;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        u28 u28Var = this.e;
+        g38 g38Var = this.b;
         switch (b) {
             case 0:
-                v41 i = u28Var.i();
-                v38.v(this.b, this.c, this.d, i, (String) obj, null);
+                g38Var.H1 = 0.0f;
+                g38Var.F1.setAlpha(1.0f);
+                g38Var.F1.setVisibility(8);
+                g38Var.F1.k();
+                return;
+            case 1:
+                g38Var.Z1.setTranslationY(0.0f);
                 return;
             default:
-                v41 i2 = u28Var.i();
-                v38.v(this.b, this.c, this.d, i2, (String) obj, null);
+                g38Var.c2 = false;
+                g38Var.Z1.setTranslationY(0.0f);
+                g38Var.n0();
                 return;
         }
     }

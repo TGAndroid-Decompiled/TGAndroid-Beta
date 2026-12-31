@@ -1,17 +1,44 @@
 package defpackage;
-public final class b0i implements s08 {
-    public static final b0i a = new Object();
 
-    static {
-        zkg.l(zkg.h(gog.class, new bmg(1)));
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class b0i extends xcg {
+    public final byte b;
+    public final TaskCompletionSource c;
+
+    public b0i(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 13);
+        this.b = b;
+        this.c = taskCompletionSource;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
+    public final void P(Status status, ys5 ys5Var) {
+        switch (this.b) {
+            case 0:
+                return;
+            default:
+                status.getClass();
+                jci.a(status, ys5Var, this.c);
+                return;
         }
-        throw new ClassCastException();
+    }
+
+    @Override
+    public final void f(Status status, t64 t64Var) {
+        switch (this.b) {
+            case 0:
+                status.getClass();
+                jci.a(status, t64Var, this.c);
+                return;
+            default:
+                return;
+        }
+    }
+
+    private final void T(Status status, t64 t64Var) {
+    }
+
+    private final void U(Status status, ys5 ys5Var) {
     }
 }

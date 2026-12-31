@@ -1,123 +1,66 @@
 package defpackage;
 
-import android.os.SystemClock;
-public final class j01 implements r18 {
-    public long a;
-    public long b;
-    public Object c;
-    public Object d;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.os.Bundle;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public abstract class j01 extends FrameLayout {
+    public final byte a;
+    public final ImageView b;
+    public final ImageView c;
+    public final i01 d;
 
-    public j01(long j, int i) {
-        boolean z;
-        if (((tk) this.c) == null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        wyh.q(z);
-        this.a = j;
-        this.b = j + i;
+    public j01(Context context) {
+        super(context);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        addView(imageView, g2i.d(24, 24.0f, 51, 17.0f, 12.0f, 0.0f, 0.0f));
+        i01 i01Var = new i01(context, true, null, (byte) 0);
+        this.d = i01Var;
+        i01Var.setReportChanges(true);
+        i01Var.setDelegate(new tq9(this, (byte) 13));
+        i01Var.setImportantForAccessibility(2);
+        addView(i01Var, g2i.d(-1, 38.0f, 51, 54.0f, 5.0f, 54.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.c = imageView2;
+        addView(imageView2, g2i.d(24, 24.0f, 53, 0.0f, 12.0f, 17.0f, 0.0f));
+        imageView.setImageResource(2131232090);
+        imageView2.setImageResource(2131232089);
+        this.a = (byte) 48;
     }
 
     @Override
-    public final void M0(long j) {
-        long[] jArr = (long[]) ((kf4) this.d).b;
-        this.b = jArr[lbf.f(jArr, j, true)];
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        int i = ave.g6;
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        bwe.s(this.b, i, null, mode);
+        bwe.s(this.c, i, null, mode);
     }
 
     @Override
-    public final b9a U() {
-        boolean z;
-        if (this.a != -1) {
-            z = true;
-        } else {
-            z = false;
-        }
-        wyh.q(z);
-        return new pe0((zo4) this.c, this.a, (byte) 1);
-    }
-
-    public final we4 a(int i, long j) {
-        boolean z;
-        String str;
-        boolean z2;
-        if (j != 0 && j == this.a) {
-            z = true;
-        } else {
-            z = false;
-        }
-        for (int i2 : (int[]) this.d) {
-            if (i2 == i) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            z |= z2;
-        }
-        we4 we4Var = (we4) this.c;
-        if (z) {
-            str = "opened";
-        } else {
-            str = "neighbour";
-        }
-        return new we4(we4Var.a, we4Var.b, str);
-    }
-
-    public final void b(Exception exc) {
-        boolean z;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (((Exception) this.c) == null) {
-            this.c = exc;
-        }
-        if (this.a == -9223372036854775807L) {
-            ((p60) ((sc3) this.d).r).getClass();
-            synchronized (n60.s) {
-                if (n60.u > 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-            }
-            if (!z) {
-                this.a = 200 + elapsedRealtime;
-            }
-        }
-        long j = this.a;
-        if (j != -9223372036854775807L && elapsedRealtime >= j) {
-            Exception exc2 = (Exception) this.c;
-            if (exc2 != exc) {
-                exc2.addSuppressed(exc);
-            }
-            Exception exc3 = (Exception) this.c;
-            this.c = null;
-            this.a = -9223372036854775807L;
-            this.b = -9223372036854775807L;
-            throw exc3;
-        }
-        this.b = elapsedRealtime + 50;
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        this.d.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
     }
 
     @Override
-    public final long i(td3 td3Var) {
-        long j = this.b;
-        if (j < 0) {
-            return -1L;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pm.M(this.a), 1073741824));
+    }
+
+    @Override
+    public final boolean performAccessibilityAction(int i, Bundle bundle) {
+        if (!super.performAccessibilityAction(i, bundle) && !this.d.getSeekBarAccessibilityDelegate().g(this, i, bundle)) {
+            return false;
         }
-        long j2 = -(j + 2);
-        this.b = -1L;
-        return j2;
+        return true;
     }
 
-    public j01(Object obj, Object obj2, long j, long j2) {
-        this.c = obj;
-        this.d = obj2;
-        this.a = j;
-        this.b = j2;
-    }
-
-    public j01(sc3 sc3Var) {
-        this.d = sc3Var;
-        this.a = -9223372036854775807L;
-        this.b = -9223372036854775807L;
+    public void setProgress(float f) {
+        this.d.setProgress(f);
     }
 }

@@ -1,26 +1,108 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class lp9 extends u6f {
-    public static final int b = 0;
+import android.graphics.Rect;
+import android.text.Layout;
+public final class lp9 implements kte {
+    public final byte a;
+    public final Object b;
+    public final int c;
+    public final int d;
 
-    static {
-        u6f.h(new u6f());
+    public lp9(Object obj, int i, int i2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
-        ((mp9) view).c = (nm0) v6fVar.H;
+    public final Layout a() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return (Layout) obj;
+            case 1:
+                return (Layout) obj;
+            case 2:
+                return (Layout) obj;
+            default:
+                return ((kte) obj).a();
+        }
     }
 
     @Override
-    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
-        return new mp9(context, uleVar);
+    public final Rect c() {
+        byte b = this.a;
+        return null;
     }
 
     @Override
-    public final boolean f() {
-        return false;
+    public final CharSequence getPrefix() {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+                return null;
+            default:
+                return ((kte) this.b).getPrefix();
+        }
+    }
+
+    @Override
+    public final int getRow() {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return 0;
+            case 2:
+                return 1;
+            default:
+                return ((kte) this.b).getRow();
+        }
+    }
+
+    @Override
+    public final CharSequence getText() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((Layout) obj).getText();
+            case 1:
+                return ((Layout) obj).getText();
+            case 2:
+                return ((Layout) obj).getText();
+            default:
+                return ((kte) obj).getText();
+        }
+    }
+
+    @Override
+    public final int getX() {
+        switch (this.a) {
+            case 0:
+                return this.c;
+            case 1:
+                return this.c;
+            case 2:
+                return this.c;
+            default:
+                return ((kte) this.b).getX() + this.c;
+        }
+    }
+
+    @Override
+    public final int getY() {
+        switch (this.a) {
+            case 0:
+                return this.d;
+            case 1:
+                return this.d;
+            case 2:
+                return this.d;
+            default:
+                return ((kte) this.b).getY() + this.d;
+        }
     }
 }

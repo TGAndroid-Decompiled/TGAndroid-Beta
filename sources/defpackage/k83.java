@@ -1,22 +1,18 @@
 package defpackage;
-public interface k83 {
-    long C(long j, long j2);
+public final class k83 extends ix2 {
+    public Object a;
+    public int b;
+    public final l83 c;
 
-    vc9 D(long j);
+    public k83(l83 l83Var, hx2 hx2Var) {
+        super(hx2Var);
+        this.c = l83Var;
+    }
 
-    boolean K0();
-
-    long M0();
-
-    long N0(long j);
-
-    long b(long j);
-
-    long i1(long j, long j2);
-
-    long p0(long j, long j2);
-
-    long q(long j, long j2);
-
-    long x(long j, long j2);
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.b |= Integer.MIN_VALUE;
+        return this.c.c(null, this);
+    }
 }

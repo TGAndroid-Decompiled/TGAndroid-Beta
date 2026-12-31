@@ -1,3 +1,10 @@
 package defpackage;
-public interface ex4 extends mx4 {
+
+import androidx.recyclerview.widget.RecyclerView;
+public final class ex4 {
+    public boolean a;
+    public int b;
+    public int c;
+    public RecyclerView d;
+    public int e;
 }

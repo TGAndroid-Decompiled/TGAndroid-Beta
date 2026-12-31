@@ -1,85 +1,60 @@
 package defpackage;
 
+import android.graphics.drawable.BitmapDrawable;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_bots;
 public class xsb extends wsb {
-    public static final int constructor = 1300890265;
+    public static final int constructor = 476978193;
 
     @Override
     public String getName() {
-        return "botInfo";
+        return "chatPhoto";
     }
 
     @Override
     public void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.has_preview_medias = TLObject.hasFlag(readInt32, 64);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.user_id = inputSerializedData.readInt64(z);
-        }
+        this.has_video = TLObject.hasFlag(readInt32, 1);
+        this.photo_id = inputSerializedData.readInt64(z);
         if (TLObject.hasFlag(this.flags, 2)) {
-            this.description = inputSerializedData.readString(z);
+            this.stripped_thumb = inputSerializedData.readByteArray(z);
         }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.description_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.dc_id = inputSerializedData.readInt32(z);
+        long j = this.photo_id;
+        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = new TLRPC.TL_fileLocationToBeDeprecated();
+        tL_fileLocationToBeDeprecated.volume_id = -j;
+        tL_fileLocationToBeDeprecated.local_id = 97;
+        this.photo_small = tL_fileLocationToBeDeprecated;
+        long j2 = this.photo_id;
+        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated2 = new TLRPC.TL_fileLocationToBeDeprecated();
+        tL_fileLocationToBeDeprecated2.volume_id = -j2;
+        tL_fileLocationToBeDeprecated2.local_id = 99;
+        this.photo_big = tL_fileLocationToBeDeprecated2;
+        byte[] bArr = this.stripped_thumb;
+        BitmapDrawable bitmapDrawable = null;
+        if (bArr != null) {
+            try {
+                bitmapDrawable = new BitmapDrawable(sq5.B("b", bArr));
+            } catch (Throwable th) {
+                qe4.g(th, true);
+            }
         }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.description_document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.commands = Vector.deserialize(inputSerializedData, new rfe((byte) 0), z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.menu_button = rtb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 128)) {
-            this.privacy_policy_url = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 256)) {
-            this.app_settings = TL_bots.botAppSettings.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 512)) {
-            this.verifier_settings = TL_bots.BotVerifierSettings.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+        this.strippedBitmap = bitmapDrawable;
     }
 
     @Override
     public void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1300890265);
-        int flag = TLObject.setFlag(this.flags, 64, this.has_preview_medias);
+        outputSerializedData.writeInt32(476978193);
+        int flag = TLObject.setFlag(this.flags, 1, this.has_video);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt64(this.user_id);
-        }
+        outputSerializedData.writeInt64(this.photo_id);
         if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.description);
+            outputSerializedData.writeByteArray(this.stripped_thumb);
         }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.description_photo.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.description_document.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            Vector.serialize(outputSerializedData, this.commands);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.menu_button.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 128)) {
-            outputSerializedData.writeString(this.privacy_policy_url);
-        }
-        if (TLObject.hasFlag(this.flags, 256)) {
-            this.app_settings.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 512)) {
-            this.verifier_settings.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(this.dc_id);
     }
 }

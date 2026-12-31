@@ -1,6 +1,56 @@
 package defpackage;
-public abstract class bje {
-    public static final f51 a = new f51((lo7) null, false);
-    public static final f51 b = new f51((lo7) null, true);
-    public static final f51 c = new f51(lo7.c, false);
+
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class bje extends TLMethod {
+    public int collection_id;
+    public int flags;
+    public h4c peer;
+    public String title;
+    public ArrayList<y5c> delete_stargift = new ArrayList<>();
+    public ArrayList<y5c> add_stargift = new ArrayList<>();
+    public ArrayList<y5c> order = new ArrayList<>();
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return kxc.a(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "payments.updateStarGiftCollection";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(1339932391);
+        int i = this.flags;
+        if (this.title != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.collection_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.title);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            Vector.serialize(outputSerializedData, this.delete_stargift);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            Vector.serialize(outputSerializedData, this.add_stargift);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            Vector.serialize(outputSerializedData, this.order);
+        }
+    }
 }

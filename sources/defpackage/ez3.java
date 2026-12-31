@@ -1,271 +1,189 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.app.Activity;
-import android.content.Intent;
-import android.util.Property;
-import android.view.TextureView;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.WindowManager;
-import android.view.animation.DecelerateInterpolator;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashMap;
-import org.telegram.messenger.BringAppForegroundService;
-import org.telegram.messenger.a;
-public final class ez3 implements szf {
-    public final hz3 a;
+import org.telegram.messenger.Utilities;
+public final class ez3 extends View {
+    public final RectF H;
+    public final RectF I;
+    public float J;
+    public cy3 K;
+    public int L;
+    public final TextPaint a;
+    public final Paint b;
+    public StaticLayout c;
+    public float d;
+    public float e;
+    public StaticLayout f;
+    public float h;
+    public float n;
+    public StaticLayout r;
+    public float s;
+    public float w;
+    public final RectF x;
+    public final RectF y;
 
-    public ez3(hz3 hz3Var) {
-        this.a = hz3Var;
+    public ez3(Context context) {
+        super(context);
+        this.a = new TextPaint(1);
+        this.b = new Paint(1);
+        this.x = new RectF();
+        this.y = new RectF();
+        this.H = new RectF();
+        this.I = new RectF();
     }
 
     @Override
-    public final void a(boolean z, ozf ozfVar, float f, boolean z2) {
-        if (z) {
-            hz3 hz3Var = this.a;
-            if (hz3Var.r1 != null) {
-                try {
-                    hz3Var.b.setSystemUiVisibility(0);
-                    hz3 hz3Var2 = this.a;
-                    int i = hz3Var2.E1;
-                    if (i != -2) {
-                        hz3Var2.r1.setRequestedOrientation(i);
-                    }
-                } catch (Exception e) {
-                    ug4.g(e, true);
-                }
-            }
-            if (this.a.n1.getVisibility() == 0) {
-                ViewGroup viewGroup = this.a.b;
-                viewGroup.setTranslationY(nm.M(10.0f) + viewGroup.getMeasuredHeight());
-                this.a.b0.setAlpha(0);
-            }
-            this.a.setOnShowListener(null);
-            hz3 hz3Var3 = this.a;
-            if (z2) {
-                TextureView textureView = hz3Var3.l1.getTextureView();
-                View controlsView = this.a.l1.getControlsView();
-                ImageView textureImageView = this.a.l1.getTextureImageView();
-                ag9 C0 = this.a.C0(true, f);
-                float width = C0.c / textureView.getWidth();
-                AnimatorSet animatorSet = new AnimatorSet();
-                Property property = View.SCALE_X;
-                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(textureImageView, property, width);
-                Property property2 = View.SCALE_Y;
-                ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(textureImageView, property2, width);
-                Property property3 = View.TRANSLATION_X;
-                ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(textureImageView, property3, C0.a);
-                Property property4 = View.TRANSLATION_Y;
-                ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(textureImageView, property4, C0.b);
-                ObjectAnimator ofFloat5 = ObjectAnimator.ofFloat(textureView, property, width);
-                ObjectAnimator ofFloat6 = ObjectAnimator.ofFloat(textureView, property2, width);
-                ObjectAnimator ofFloat7 = ObjectAnimator.ofFloat(textureView, property3, C0.a);
-                ObjectAnimator ofFloat8 = ObjectAnimator.ofFloat(textureView, property4, C0.b);
-                ViewGroup viewGroup2 = this.a.b;
-                ObjectAnimator ofFloat9 = ObjectAnimator.ofFloat(viewGroup2, property4, nm.M(10.0f) + viewGroup2.getMeasuredHeight());
-                ObjectAnimator ofInt = ObjectAnimator.ofInt(this.a.b0, fp.d, 0);
-                FrameLayout frameLayout = this.a.n1;
-                Property property5 = View.ALPHA;
-                animatorSet.playTogether(ofFloat, ofFloat2, ofFloat3, ofFloat4, ofFloat5, ofFloat6, ofFloat7, ofFloat8, ofFloat9, ofInt, ObjectAnimator.ofFloat(frameLayout, property5, 0.0f), ObjectAnimator.ofFloat(controlsView, property5, 0.0f));
-                animatorSet.setInterpolator(new DecelerateInterpolator());
-                animatorSet.setDuration(250L);
-                animatorSet.addListener(new u5(this, ozfVar, (byte) 21));
-                animatorSet.start();
-                return;
-            }
-            if (hz3Var3.n1.getVisibility() == 0) {
-                this.a.n1.setAlpha(1.0f);
-                this.a.n1.setVisibility(4);
-            }
-            ozfVar.run();
-            this.a.C();
-            return;
-        }
-        if (a.x) {
-            try {
-                this.a.r1.startService(new Intent(a.b, BringAppForegroundService.class));
-            } catch (Throwable th) {
-                ug4.g(th, true);
-            }
-        }
-        hz3 hz3Var4 = this.a;
-        if (z2) {
-            hz3Var4.setOnShowListener(hz3Var4.K1);
-            ag9 C02 = this.a.C0(false, f);
-            TextureView textureView2 = this.a.l1.getTextureView();
-            ImageView textureImageView2 = this.a.l1.getTextureImageView();
-            float f2 = C02.c / textureView2.getLayoutParams().width;
-            textureImageView2.setScaleX(f2);
-            textureImageView2.setScaleY(f2);
-            textureImageView2.setTranslationX(C02.a);
-            textureImageView2.setTranslationY(C02.b);
-            textureView2.setScaleX(f2);
-            textureView2.setScaleY(f2);
-            textureView2.setTranslationX(C02.a);
-            textureView2.setTranslationY(C02.b);
+    public final void dispatchDraw(Canvas canvas) {
+        RectF rectF;
+        RectF rectF2;
+        canvas.drawColor(-14737633);
+        Paint paint = this.b;
+        paint.setColor(-13224394);
+        float f = this.J;
+        int i = (int) f;
+        RectF rectF3 = this.H;
+        RectF rectF4 = this.y;
+        RectF rectF5 = this.x;
+        if (i <= 0) {
+            rectF = rectF5;
+        } else if (i == 1) {
+            rectF = rectF4;
         } else {
-            hz3Var4.z0();
+            rectF = rectF3;
         }
-        hz3 hz3Var5 = this.a;
-        hz3Var5.g0 = true;
-        hz3Var5.show();
-        if (z2) {
-            hz3 hz3Var6 = this.a;
-            hz3Var6.I1 = 4;
-            hz3Var6.b0.setAlpha(1);
-            ViewGroup viewGroup3 = this.a.b;
-            viewGroup3.setTranslationY(nm.M(10.0f) + viewGroup3.getMeasuredHeight());
-        }
-    }
-
-    @Override
-    public final TextureView b(View view, boolean z, float f, int i, boolean z2) {
-        hz3 hz3Var = this.a;
-        Activity activity = hz3Var.r1;
-        FrameLayout frameLayout = hz3Var.n1;
-        if (z) {
-            frameLayout.setVisibility(0);
-            frameLayout.setAlpha(1.0f);
-            frameLayout.addView(hz3Var.l1.getAspectRatioView());
-            hz3Var.G1 = false;
-            hz3Var.F1 = z2;
-            if (activity != null) {
-                try {
-                    hz3Var.E1 = activity.getRequestedOrientation();
-                    if (z2) {
-                        if (((WindowManager) activity.getSystemService("window")).getDefaultDisplay().getRotation() == 3) {
-                            activity.setRequestedOrientation(8);
-                        } else {
-                            activity.setRequestedOrientation(0);
-                        }
-                    }
-                    hz3Var.b.setSystemUiVisibility(1028);
-                    return null;
-                } catch (Exception e) {
-                    ug4.g(e, true);
-                    return null;
-                }
-            }
-            return null;
-        }
-        frameLayout.setVisibility(4);
-        hz3Var.F1 = false;
-        if (activity != null) {
-            try {
-                hz3Var.b.setSystemUiVisibility(0);
-                activity.setRequestedOrientation(hz3Var.E1);
-                return null;
-            } catch (Exception e2) {
-                ug4.g(e2, true);
-                return null;
-            }
-        }
-        return null;
-    }
-
-    @Override
-    public final void c() {
-        hz3 hz3Var = this.a;
-        if (hz3Var.l1.f()) {
-            hz3Var.C();
-        }
-    }
-
-    @Override
-    public final void e() {
-        hz3 hz3Var = this.a;
-        dz3 dz3Var = hz3Var.k1;
-        dz3Var.setVisibility(0);
-        hz3Var.s1.setVisibility(0);
-        hz3Var.t1.setVisibility(4);
-        dz3Var.setKeepScreenOn(true);
-        vzf vzfVar = hz3Var.l1;
-        vzfVar.setVisibility(4);
-        vzfVar.getControlsView().setVisibility(4);
-        vzfVar.getTextureView().setVisibility(4);
-        if (vzfVar.getTextureImageView() != null) {
-            vzfVar.getTextureImageView().setVisibility(4);
-        }
-        hz3Var.l1.g(null, null, null, null, false);
-        HashMap hashMap = new HashMap();
-        hashMap.put("Referer", "messenger.telegram.org");
-        try {
-            dz3Var.loadUrl(hz3Var.D1, hashMap);
-        } catch (Exception e) {
-            ug4.g(e, true);
-        }
-    }
-
-    @Override
-    public final TextureView f(View view, boolean z, int i, int i2, boolean z2) {
-        hz3 hz3Var = this.a;
-        vzf vzfVar = hz3Var.l1;
-        int[] iArr = hz3Var.x1;
-        if (z) {
-            view.setTranslationY(0.0f);
-            TextureView textureView = new TextureView(hz3Var.r1);
-            hz3Var.F0(textureView, i, i2);
-            return textureView;
-        } else if (z2) {
-            hz3Var.H1 = true;
-            vzfVar.getAspectRatioView().getLocationInWindow(iArr);
-            iArr[0] = iArr[0] - hz3Var.M();
-            iArr[1] = (int) (iArr[1] - hz3Var.b.getTranslationY());
-            TextureView textureView2 = vzfVar.getTextureView();
-            ImageView textureImageView = vzfVar.getTextureImageView();
-            AnimatorSet animatorSet = new AnimatorSet();
-            Property property = View.SCALE_X;
-            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(textureImageView, property, 1.0f);
-            Property property2 = View.SCALE_Y;
-            ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(textureImageView, property2, 1.0f);
-            Property property3 = View.TRANSLATION_X;
-            ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(textureImageView, property3, iArr[0]);
-            Property property4 = View.TRANSLATION_Y;
-            animatorSet.playTogether(ofFloat, ofFloat2, ofFloat3, ObjectAnimator.ofFloat(textureImageView, property4, iArr[1]), ObjectAnimator.ofFloat(textureView2, property, 1.0f), ObjectAnimator.ofFloat(textureView2, property2, 1.0f), ObjectAnimator.ofFloat(textureView2, property3, iArr[0]), ObjectAnimator.ofFloat(textureView2, property4, iArr[1]), ObjectAnimator.ofFloat(hz3Var.b, property4, 0.0f), ObjectAnimator.ofInt(hz3Var.b0, fp.d, 51));
-            animatorSet.setInterpolator(new DecelerateInterpolator());
-            animatorSet.setDuration(250L);
-            animatorSet.addListener(new dh2(this, (byte) 19));
-            animatorSet.start();
-            return null;
+        int ceil = (int) Math.ceil(f);
+        if (ceil <= 0) {
+            rectF2 = rectF5;
+        } else if (ceil == 1) {
+            rectF2 = rectF4;
         } else {
-            hz3Var.b.setTranslationY(0.0f);
-            return null;
+            rectF2 = rectF3;
+        }
+        float f2 = this.J;
+        RectF rectF6 = this.I;
+        pm.Z1(f2 - ((int) f2), rectF, rectF2, rectF6);
+        canvas.drawRoundRect(rectF6, pm.M(20.0f), pm.M(20.0f), paint);
+        StaticLayout staticLayout = this.c;
+        TextPaint textPaint = this.a;
+        if (staticLayout != null) {
+            canvas.save();
+            canvas.translate((rectF5.left + pm.M(12.0f)) - this.e, vp1.x(rectF5.height(), this.c.getHeight(), 2.0f, rectF5.top));
+            textPaint.setColor(en2.f(Utilities.i(1.0f - Math.abs(this.J - 0.0f), 1.0f, 0.0f), -8158333, -1));
+            this.c.draw(canvas);
+            canvas.restore();
+        }
+        if (this.f != null) {
+            canvas.save();
+            canvas.translate((rectF4.left + pm.M(12.0f)) - this.n, vp1.x(rectF4.height(), this.f.getHeight(), 2.0f, rectF4.top));
+            textPaint.setColor(en2.f(Utilities.i(1.0f - Math.abs(this.J - 1.0f), 1.0f, 0.0f), -8158333, -1));
+            this.f.draw(canvas);
+            canvas.restore();
+        }
+        if (this.r != null) {
+            canvas.save();
+            canvas.translate((rectF3.left + pm.M(12.0f)) - this.w, vp1.x(rectF3.height(), this.r.getHeight(), 2.0f, rectF3.top));
+            textPaint.setColor(en2.f(Utilities.i(1.0f - Math.abs(this.J - 2.0f), 1.0f, 0.0f), -8158333, -1));
+            this.r.draw(canvas);
+            canvas.restore();
         }
     }
 
     @Override
-    public final void g(vzf vzfVar, boolean z) {
-        Activity activity = this.a.r1;
-        if (z) {
-            try {
-                activity.getWindow().addFlags(128);
-                return;
-            } catch (Exception e) {
-                ug4.g(e, true);
-                return;
+    public final void onMeasure(int i, int i2) {
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        setMeasuredDimension(View.MeasureSpec.getSize(i), pm.M(40.0f) + pm.n);
+        if (getMeasuredWidth() != this.L || this.c == null) {
+            TextPaint textPaint = this.a;
+            textPaint.setTextSize(pm.M(14.0f));
+            textPaint.setTypeface(pm.o());
+            String N0 = rf6.N0("Emoji");
+            int measuredWidth = getMeasuredWidth();
+            Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+            StaticLayout staticLayout = new StaticLayout(N0, textPaint, measuredWidth, alignment, 1.0f, 0.0f, false);
+            this.c = staticLayout;
+            float f6 = 0.0f;
+            if (staticLayout.getLineCount() >= 1) {
+                f = this.c.getLineWidth(0);
+            } else {
+                f = 0.0f;
+            }
+            this.d = f;
+            if (this.c.getLineCount() >= 1) {
+                f2 = this.c.getLineLeft(0);
+            } else {
+                f2 = 0.0f;
+            }
+            this.e = f2;
+            StaticLayout staticLayout2 = new StaticLayout(rf6.N0("AccDescrStickers"), textPaint, getMeasuredWidth(), alignment, 1.0f, 0.0f, false);
+            this.f = staticLayout2;
+            if (staticLayout2.getLineCount() >= 1) {
+                f3 = this.f.getLineWidth(0);
+            } else {
+                f3 = 0.0f;
+            }
+            this.h = f3;
+            if (this.f.getLineCount() >= 1) {
+                f4 = this.f.getLineLeft(0);
+            } else {
+                f4 = 0.0f;
+            }
+            this.n = f4;
+            StaticLayout staticLayout3 = new StaticLayout(rf6.M0(2131754875, null), textPaint, getMeasuredWidth(), alignment, 1.0f, 0.0f, false);
+            this.r = staticLayout3;
+            if (staticLayout3.getLineCount() >= 1) {
+                f5 = this.r.getLineWidth(0);
+            } else {
+                f5 = 0.0f;
+            }
+            this.s = f5;
+            if (this.r.getLineCount() >= 1) {
+                f6 = this.r.getLineLeft(0);
+            }
+            this.w = f6;
+            float M = pm.M(14.0f) / 2.0f;
+            float M2 = pm.M(66.0f) / 2.0f;
+            float measuredWidth2 = (getMeasuredWidth() - ((((((pm.M(12.0f) + this.d) + pm.M(36.0f)) + this.h) + pm.M(36.0f)) + this.s) + pm.M(12.0f))) / 2.0f;
+            this.x.set(measuredWidth2, M, this.d + measuredWidth2 + pm.M(24.0f), M2);
+            float M3 = this.d + pm.M(36.0f) + measuredWidth2;
+            this.y.set(M3, M, this.h + M3 + pm.M(24.0f), M2);
+            float M4 = this.h + pm.M(36.0f) + M3;
+            this.H.set(M4, M, this.s + M4 + pm.M(24.0f), M2);
+            pm.M(36.0f);
+        }
+        this.L = getMeasuredWidth();
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0) {
+            if (motionEvent.getAction() == 1 && this.K != null) {
+                if (this.x.contains(motionEvent.getX(), motionEvent.getY())) {
+                    this.K.a(0);
+                    return true;
+                }
+                if (this.y.contains(motionEvent.getX(), motionEvent.getY())) {
+                    this.K.a(1);
+                    return true;
+                }
+                if (this.H.contains(motionEvent.getX(), motionEvent.getY())) {
+                    this.K.a(2);
+                }
+            } else {
+                return super.onTouchEvent(motionEvent);
             }
         }
-        try {
-            activity.getWindow().clearFlags(128);
-        } catch (Exception e2) {
-            ug4.g(e2, true);
-        }
-    }
-
-    @Override
-    public final ViewGroup h() {
-        return this.a.c;
-    }
-
-    @Override
-    public final boolean i() {
         return true;
-    }
-
-    @Override
-    public final void d(float f) {
     }
 }

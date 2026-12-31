@@ -2,120 +2,91 @@ package defpackage;
 
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
+import android.graphics.Color;
 import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.Utilities;
-public final class zm0 extends Drawable {
-    public final ym0 b;
-    public Bitmap c;
-    public Canvas d;
-    public int e;
-    public float f;
-    public int g;
-    public int h;
-    public final Paint a = new Paint(2);
-    public int i = 255;
+import android.graphics.Rect;
+import android.graphics.drawable.NinePatchDrawable;
+public final class zm0 extends t3h {
+    public NinePatchDrawable d;
+    public long e;
+    public final cn0 g;
+    public final thb a = new Object();
+    public final Paint b = new Paint(1);
+    public final Rect c = new Rect();
+    public final Bitmap[] f = new Bitmap[1];
 
-    public zm0(ym0 ym0Var) {
-        this.b = ym0Var;
+    public zm0(cn0 cn0Var) {
+        this.g = cn0Var;
     }
 
-    public final void a() {
-        Bitmap bitmap = this.c;
-        if (bitmap != null) {
-            bitmap.recycle();
-            this.c = null;
-        }
-    }
-
-    public final void b(int i, int i2, float f, int i3) {
-        int i4 = i3 << 1;
-        int i5 = (int) ((i + i4) / f);
-        int i6 = (int) ((i2 + i4) / f);
-        Bitmap bitmap = this.c;
-        if (bitmap != null && bitmap.getWidth() == i5 && this.c.getHeight() == i6) {
-            this.c.eraseColor(0);
+    @Override
+    public final void b(Canvas canvas, b45 b45Var) {
+        int i;
+        b45 w = cn0.w(b45Var);
+        cn0 cn0Var = this.g;
+        if (Color.alpha(cn0Var.y) != 255 && (w instanceof g45)) {
+            i = ((g45) w).b;
         } else {
-            Bitmap bitmap2 = this.c;
-            if (bitmap2 != null) {
-                bitmap2.recycle();
-            }
-            this.c = Bitmap.createBitmap(i5, i6, Bitmap.Config.ARGB_8888);
-            this.d = new Canvas(this.c);
+            i = 0;
         }
-        this.f = f;
-        this.e = i3;
-        this.d.save();
-        float f2 = i3 / f;
-        this.d.translate(f2, f2);
-        float f3 = 1.0f / f;
-        this.d.scale(f3, f3);
-        this.b.n(this.d, 255);
-        Utilities.stackBlurBitmap(this.c, (int) f2);
-        this.d.restore();
+        c(canvas, en2.l(cn0Var.y, i));
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        int i = this.i;
-        ym0 ym0Var = this.b;
-        if (i == 255) {
-            canvas.save();
-            canvas.translate(this.g, this.h);
-            ym0Var.n(canvas, 255);
-            canvas.restore();
-        } else if (i != 0) {
-            double d = i / 255.0d;
-            double d2 = d / ((1.0d - d) * 6.0d);
-            double d3 = 1.0d + d2;
-            double sqrt = ((-d3) + Math.sqrt((d3 * d3) - (((-d2) * 4.0d) * (-d)))) / ((-2.0d) * d2);
-            int b = mvh.b((int) (d2 * sqrt * 255.0d), 0, 255);
-            int b2 = mvh.b((int) (sqrt * 255.0d), 0, 255);
-            if (b2 > 0 && this.c != null) {
-                Paint paint = this.a;
-                paint.setAlpha(b2);
-                canvas.save();
-                int i2 = this.g;
-                int i3 = this.e;
-                canvas.translate(i2 - i3, this.h - i3);
-                float f = this.f;
-                canvas.scale(f, f);
-                canvas.drawBitmap(this.c, 0.0f, 0.0f, paint);
-                canvas.restore();
-            }
-            if (b > 0) {
-                canvas.save();
-                canvas.translate(this.g, this.h);
-                ym0Var.n(canvas, b);
-                canvas.restore();
-            }
+    public final void c(Canvas canvas, int i) {
+        long j;
+        int i2;
+        cn0 cn0Var = this.g;
+        bn0 bn0Var = cn0Var.V;
+        if (Color.alpha(i) == 0 && Color.alpha(cn0Var.x) == 0) {
+            return;
         }
-    }
-
-    @Override
-    public final int getAlpha() {
-        return this.i;
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.i = i;
-    }
-
-    @Override
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        this.g = i;
-        this.h = i2;
-        super.setBounds(i, i2, i3, i4);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+        if (bn0Var.e()) {
+            float f = cn0Var.c / 255.0f;
+            int q1 = ave.q1(f, i);
+            Paint paint = this.b;
+            paint.setColor(q1);
+            int q12 = ave.q1(f * cn0Var.a0, cn0Var.x);
+            if (Color.alpha(q12) != 0) {
+                paint.setShadowLayer(cn0Var.Y, 0.0f, cn0Var.Z, q12);
+            } else {
+                paint.clearShadowLayer();
+            }
+            canvas.drawPath(bn0Var.k, paint);
+            return;
+        }
+        thb thbVar = this.a;
+        thbVar.a = 0L;
+        thbVar.b = false;
+        thbVar.a(i);
+        thbVar.a(cn0Var.x);
+        for (float f2 : bn0Var.b) {
+            thbVar.c(f2);
+        }
+        thbVar.c(cn0Var.Y);
+        thbVar.c(0.0f);
+        thbVar.c(cn0Var.Z);
+        if (thbVar.b) {
+            j = -1;
+        } else {
+            j = thbVar.a;
+        }
+        NinePatchDrawable ninePatchDrawable = this.d;
+        Rect rect = this.c;
+        if (ninePatchDrawable == null || this.e != j) {
+            this.e = j;
+            if (Color.alpha(i) == 255) {
+                i2 = i;
+            } else {
+                i2 = 1;
+            }
+            NinePatchDrawable b = c5i.b(this.f, i, bn0Var.b, cn0Var.Y, cn0Var.x, cn0Var.Z, i2);
+            this.d = b;
+            b.getPadding(rect);
+        }
+        NinePatchDrawable ninePatchDrawable2 = this.d;
+        Rect rect2 = bn0Var.m;
+        ninePatchDrawable2.setBounds(rect2.left - rect.left, rect2.top - rect.top, rect2.right + rect.right, rect2.bottom + rect.bottom);
+        ninePatchDrawable2.setAlpha(cn0Var.c);
+        ninePatchDrawable2.draw(canvas);
     }
 }

@@ -1,79 +1,101 @@
 package defpackage;
 
-import android.app.ApplicationExitInfo;
-import android.system.OsConstants;
-import j$.util.Objects;
-import j$.util.function.Predicate$CC;
-import java.io.File;
-import java.util.function.Predicate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
-public final class nf implements Predicate {
+import android.view.View;
+public final class nf implements View.OnClickListener {
     public final byte a;
+    public final boolean[] b;
 
-    public nf(byte b) {
+    public nf(boolean[] zArr, byte b) {
         this.a = b;
-    }
-
-    public final Predicate and(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$CC.$default$and(this, predicate);
-    }
-
-    public final Predicate negate() {
-        byte b = this.a;
-        return Predicate$CC.$default$negate(this);
-    }
-
-    public final Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$CC.$default$or(this, predicate);
+        this.b = zArr;
     }
 
     @Override
-    public final boolean test(Object obj) {
-        boolean z;
-        boolean z2;
-        switch (this.a) {
+    public final void onClick(View view) {
+        byte b = this.a;
+        boolean[] zArr = this.b;
+        switch (b) {
             case 0:
-                return !dc7.q3(((dc7) obj).k);
+                boolean z = !zArr[0];
+                zArr[0] = z;
+                ((bh2) view).c(z, true);
+                return;
             case 1:
-                return Objects.nonNull((TLObject) obj);
+                boolean z2 = !zArr[0];
+                zArr[0] = z2;
+                ((bh2) view).c(z2, true);
+                return;
             case 2:
-                if (((String) obj) == null) {
-                    return false;
-                }
-                return true;
+                boolean z3 = !zArr[0];
+                zArr[0] = z3;
+                ((bh2) view).c(z3, true);
+                return;
             case 3:
-                if (((Integer) obj).intValue() == 0) {
-                    return false;
-                }
-                return true;
+                boolean z4 = !zArr[0];
+                zArr[0] = z4;
+                ((bh2) view).c(z4, true);
+                return;
             case 4:
-                return ((File) obj).exists();
+                boolean z5 = !zArr[0];
+                zArr[0] = z5;
+                ((bh2) view).c(z5, true);
+                return;
             case 5:
-                return !((TL_stars.StarGift) obj).auction;
+                boolean z6 = !zArr[0];
+                zArr[0] = z6;
+                ((bh2) view).c(z6, true);
+                return;
             case 6:
-                if (((ApplicationExitInfo) obj).getReason() != 6) {
-                    return false;
+                boolean z7 = !zArr[0];
+                zArr[0] = z7;
+                ((bh2) view).c(z7, true);
+                return;
+            case 7:
+                boolean z8 = !zArr[1];
+                zArr[1] = z8;
+                ((bh2) view).c(z8, true);
+                return;
+            case 8:
+                boolean z9 = !zArr[0];
+                zArr[0] = z9;
+                ((bh2) view).c(z9, true);
+                return;
+            case 9:
+                boolean z10 = !zArr[0];
+                zArr[0] = z10;
+                ((bh2) view).c(z10, true);
+                return;
+            case 10:
+                boolean z11 = !zArr[0];
+                zArr[0] = z11;
+                ((bh2) view).c(z11, true);
+                return;
+            case 11:
+                if (view.isEnabled()) {
+                    boolean z12 = !zArr[0];
+                    zArr[0] = z12;
+                    ((bh2) view).c(z12, true);
+                    return;
                 }
-                return true;
+                return;
+            case 12:
+                boolean z13 = !zArr[0];
+                zArr[0] = z13;
+                ((bh2) view).c(z13, true);
+                return;
+            case 13:
+                if (view.isEnabled()) {
+                    boolean z14 = !zArr[0];
+                    zArr[0] = z14;
+                    ((bh2) view).c(z14, true);
+                    return;
+                }
+                return;
             default:
-                ApplicationExitInfo applicationExitInfo = (ApplicationExitInfo) obj;
-                if (applicationExitInfo.getReason() == 3 && applicationExitInfo.getDescription() != null && applicationExitInfo.getDescription().contains("OOM")) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (applicationExitInfo.getReason() == 2 && applicationExitInfo.getStatus() == OsConstants.SIGKILL) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                if (!z && !z2) {
-                    return false;
-                }
-                return true;
+                boolean z15 = !zArr[0];
+                zArr[0] = z15;
+                ((bh2) view).c(z15, true);
+                return;
         }
     }
 }

@@ -1,58 +1,50 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class r7d extends TLObject {
-    public static final int a = 0;
-    public String description;
-    public boolean effort_supported;
+import org.telegram.tgnet.Vector;
+public final class r7d extends a2d {
     private int flags;
-    public long icon_emoji_id;
-    public String id;
-    public String name;
+    public boolean pending;
+    public String text;
+    public ArrayList<z1d> timestamps;
+    public long transcription_id;
 
     @Override
     public final String getName() {
-        return "agentModel";
+        return "updateTranscribedAudioFile";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.effort_supported = TLObject.hasFlag(readInt32, 4);
-        this.id = inputSerializedData.readString(z);
-        this.name = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.description = inputSerializedData.readString(z);
-        }
+        this.pending = TLObject.hasFlag(readInt32, 1);
+        this.transcription_id = inputSerializedData.readInt64(z);
+        this.text = inputSerializedData.readString(z);
         if (TLObject.hasFlag(this.flags, 2)) {
-            this.icon_emoji_id = inputSerializedData.readInt64(z);
+            this.timestamps = Vector.deserialize(inputSerializedData, new nkb((byte) 3), z);
         }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-707511254);
-        int flag = TLObject.setFlag(this.flags, 4, this.effort_supported);
+        outputSerializedData.writeInt32(-913720527);
+        boolean z = true;
+        int flag = TLObject.setFlag(this.flags, 1, this.pending);
         this.flags = flag;
-        if (this.description != null) {
-            z = true;
-        } else {
+        if (this.timestamps == null) {
             z = false;
         }
-        int flag2 = TLObject.setFlag(flag, 1, z);
+        int flag2 = TLObject.setFlag(flag, 2, z);
         this.flags = flag2;
         outputSerializedData.writeInt32(flag2);
-        outputSerializedData.writeString(this.id);
-        outputSerializedData.writeString(this.name);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.description);
-        }
+        outputSerializedData.writeInt64(this.transcription_id);
+        outputSerializedData.writeString(this.text);
         if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt64(this.icon_emoji_id);
+            Vector.serialize(outputSerializedData, this.timestamps);
         }
     }
 }

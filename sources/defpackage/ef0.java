@@ -1,40 +1,112 @@
 package defpackage;
 
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public abstract class ef0 {
-    public static void a(yv1 yv1Var, int i, bxb bxbVar, k2d k2dVar, TLRPC.TL_forumTopic tL_forumTopic, long j, int i2, int i3) {
-        lr5 parentLayout;
-        if ((bxbVar != null || k2dVar != null) && (parentLayout = yv1Var.getParentLayout()) != null) {
-            if (parentLayout.getPulledDialogs() == null) {
-                parentLayout.setPulledDialogs(new ArrayList());
-            }
-            for (df0 df0Var : parentLayout.getPulledDialogs()) {
-                if (tL_forumTopic == null) {
-                    if (df0Var.f == j) {
-                        return;
-                    }
+public final class ef0 implements Parcelable {
+    public static final Parcelable.Creator<ef0> CREATOR = new m41((byte) 4);
+    public final boolean H;
+    public final int[] a;
+    public final ArrayList b;
+    public final int[] c;
+    public final int[] d;
+    public final int e;
+    public final String f;
+    public final int h;
+    public final int n;
+    public final CharSequence r;
+    public final int s;
+    public final CharSequence w;
+    public final ArrayList x;
+    public final ArrayList y;
+
+    public ef0(df0 df0Var) {
+        String str;
+        int size = df0Var.a.size();
+        this.a = new int[size * 6];
+        if (df0Var.g) {
+            this.b = new ArrayList(size);
+            this.c = new int[size];
+            this.d = new int[size];
+            int i = 0;
+            for (int i2 = 0; i2 < size; i2++) {
+                et4 et4Var = (et4) df0Var.a.get(i2);
+                int i3 = i + 1;
+                this.a[i] = et4Var.a;
+                ArrayList arrayList = this.b;
+                mr4 mr4Var = et4Var.b;
+                if (mr4Var != null) {
+                    str = mr4Var.e;
                 } else {
-                    TLRPC.TL_forumTopic tL_forumTopic2 = df0Var.e;
-                    if (tL_forumTopic2 != null && tL_forumTopic2.id == tL_forumTopic.id) {
-                        return;
-                    }
+                    str = null;
                 }
+                arrayList.add(str);
+                int[] iArr = this.a;
+                iArr[i3] = et4Var.c ? 1 : 0;
+                iArr[i + 2] = et4Var.d;
+                iArr[i + 3] = et4Var.e;
+                int i4 = i + 5;
+                iArr[i + 4] = et4Var.f;
+                i += 6;
+                iArr[i4] = et4Var.g;
+                this.c[i2] = et4Var.h.ordinal();
+                this.d[i2] = et4Var.i.ordinal();
             }
-            ?? obj = new Object();
-            obj.a = yv1.class;
-            obj.b = i;
-            obj.f = j;
-            obj.h = i3;
-            obj.g = i2;
-            obj.c = bxbVar;
-            obj.d = k2dVar;
-            obj.e = tL_forumTopic;
-            parentLayout.getPulledDialogs().add(obj);
+            this.e = df0Var.f;
+            this.f = df0Var.h;
+            this.h = df0Var.s;
+            this.n = df0Var.i;
+            this.r = df0Var.j;
+            this.s = df0Var.k;
+            this.w = df0Var.l;
+            this.x = df0Var.m;
+            this.y = df0Var.n;
+            this.H = df0Var.o;
+            return;
         }
+        une.b("Not on back stack");
+        throw null;
     }
 
-    public static defpackage.m8 b(org.telegram.ui.ActionBar.e r35, android.view.View r36, long r37, long r39, defpackage.ule r41) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ef0.b(org.telegram.ui.ActionBar.e, android.view.View, long, long, ule):m8");
+    @Override
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeIntArray(this.a);
+        parcel.writeStringList(this.b);
+        parcel.writeIntArray(this.c);
+        parcel.writeIntArray(this.d);
+        parcel.writeInt(this.e);
+        parcel.writeString(this.f);
+        parcel.writeInt(this.h);
+        parcel.writeInt(this.n);
+        TextUtils.writeToParcel(this.r, parcel, 0);
+        parcel.writeInt(this.s);
+        TextUtils.writeToParcel(this.w, parcel, 0);
+        parcel.writeStringList(this.x);
+        parcel.writeStringList(this.y);
+        parcel.writeInt(this.H ? 1 : 0);
+    }
+
+    public ef0(Parcel parcel) {
+        this.a = parcel.createIntArray();
+        this.b = parcel.createStringArrayList();
+        this.c = parcel.createIntArray();
+        this.d = parcel.createIntArray();
+        this.e = parcel.readInt();
+        this.f = parcel.readString();
+        this.h = parcel.readInt();
+        this.n = parcel.readInt();
+        Parcelable.Creator creator = TextUtils.CHAR_SEQUENCE_CREATOR;
+        this.r = (CharSequence) creator.createFromParcel(parcel);
+        this.s = parcel.readInt();
+        this.w = (CharSequence) creator.createFromParcel(parcel);
+        this.x = parcel.createStringArrayList();
+        this.y = parcel.createStringArrayList();
+        this.H = parcel.readInt() != 0;
     }
 }

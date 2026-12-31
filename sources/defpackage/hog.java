@@ -1,40 +1,23 @@
 package defpackage;
+public abstract class hog {
+    public static final xt2 a = new xt2("COMPLETING_ALREADY", (byte) 4);
+    public static final xt2 b = new xt2("COMPLETING_WAITING_CHILDREN", (byte) 4);
+    public static final xt2 c = new xt2("COMPLETING_RETRY", (byte) 4);
+    public static final xt2 d = new xt2("TOO_LATE_TO_CANCEL", (byte) 4);
+    public static final xt2 e = new xt2("SEALED", (byte) 4);
+    public static final y34 f = new y34(false);
+    public static final y34 g = new y34(true);
 
-import java.util.Iterator;
-public final class hog extends xlg {
-    public final transient qog c;
-    public final transient kog d;
-
-    public hog(qog qogVar, kog kogVar) {
-        this.c = qogVar;
-        this.d = kogVar;
-    }
-
-    @Override
-    public final int c(Object[] objArr) {
-        return this.d.c(objArr);
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (this.c.get(obj) != null) {
-            return true;
+    public static final Object a(Object obj) {
+        qs5 qs5Var;
+        if (obj instanceof qs5) {
+            qs5Var = (qs5) obj;
+        } else {
+            qs5Var = null;
         }
-        return false;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.d.listIterator(0);
-    }
-
-    @Override
-    public final elg k() {
-        return this.d;
-    }
-
-    @Override
-    public final int size() {
-        return this.c.h;
+        if (qs5Var != null) {
+            return qs5Var.a;
+        }
+        return obj;
     }
 }

@@ -1,31 +1,28 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-public final class ds3 implements Executor {
-    public static final ds3 b = new ds3((byte) 0);
-    public static final ds3 c = new ds3((byte) 1);
-    public static final ds3 d = new ds3((byte) 2);
-    public static final ds3 e = new ds3((byte) 3);
+import android.view.ViewGroup;
+public final class ds3 implements Runnable {
     public final byte a;
+    public final es3 b;
 
-    public ds3(byte b2) {
-        this.a = b2;
+    public ds3(es3 es3Var, byte b) {
+        this.a = b;
+        this.b = es3Var;
     }
 
     @Override
-    public final void execute(Runnable runnable) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        es3 es3Var = this.b;
+        switch (b) {
             case 0:
-                runnable.run();
-                return;
-            case 1:
-                runnable.run();
-                return;
-            case 2:
-                runnable.run();
+                if (es3Var.getParent() instanceof ViewGroup) {
+                    ((ViewGroup) es3Var.getParent()).removeView(es3Var);
+                    return;
+                }
                 return;
             default:
-                runnable.run();
+                es3Var.a();
                 return;
         }
     }

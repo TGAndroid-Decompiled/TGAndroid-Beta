@@ -1,13 +1,10 @@
 package defpackage;
-
-import android.graphics.Matrix;
-import android.graphics.RectF;
 public final class twf {
-    public final RectF a;
-    public final Matrix b;
+    public final String a;
+    public final int[] b;
 
-    public twf(RectF rectF, Matrix matrix) {
-        this.a = rectF;
-        this.b = matrix;
+    public twf(String str, int[] iArr) {
+        this.a = str;
+        this.b = iArr;
     }
 }

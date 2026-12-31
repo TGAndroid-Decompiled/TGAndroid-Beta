@@ -1,33 +1,49 @@
 package defpackage;
-public final class uja {
-    public final aka a;
-    public final dt b;
 
-    public uja(aka akaVar, dt dtVar) {
-        this.a = akaVar;
-        this.b = dtVar;
+import android.content.Context;
+import android.graphics.Rect;
+public final class uja extends j09 {
+    public final tla y;
+
+    public uja(tla tlaVar, Context context, h8b h8bVar, sca scaVar, wue wueVar) {
+        super(context, h8bVar, scaVar, wueVar);
+        this.y = tlaVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof uja) {
-                uja ujaVar = (uja) obj;
-                if (!this.a.equals(ujaVar.a) || !this.b.equals(ujaVar.b)) {
-                    return false;
+    @Override
+    public final void c() {
+        yja yjaVar;
+        Rect rect = this.w;
+        rect.set(0, 0, getMeasuredWidth(), (int) getVisualHeight());
+        setClipBounds(rect);
+        invalidate();
+        tla tlaVar = this.y;
+        wka[] wkaVarArr = tlaVar.b0;
+        if (wkaVarArr != null) {
+            for (wka wkaVar : wkaVarArr) {
+                if (wkaVar != null && (yjaVar = wkaVar.h) != null) {
+                    int paddingTop = yjaVar.getPaddingTop();
+                    yja yjaVar2 = wkaVar.h;
+                    int paddingLeft = yjaVar2.getPaddingLeft();
+                    int V = tlaVar.V(wkaVar.y);
+                    int paddingRight = wkaVar.h.getPaddingRight();
+                    yja yjaVar3 = wkaVar.h;
+                    int U = tlaVar.U(tlaVar.z0());
+                    yjaVar3.l3 = U;
+                    yjaVar2.setPadding(paddingLeft, V, paddingRight, U);
+                    int paddingTop2 = paddingTop - wkaVar.h.getPaddingTop();
+                    if (paddingTop2 != 0) {
+                        pm.K(wkaVar.h, new zia(wkaVar, paddingTop2, (byte) 2));
+                    }
                 }
-                return true;
+                if (wkaVar != null && wkaVar.n != null) {
+                    tlaVar.O1(wkaVar);
+                }
             }
-            return false;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        int hashCode = this.a.hashCode();
-        return this.b.hashCode() + ((hashCode + (q84.SESSION_START.hashCode() * 31)) * 31);
-    }
-
-    public final String toString() {
-        return "SessionEvent(eventType=" + q84.SESSION_START + ", sessionData=" + this.a + ", applicationInfo=" + this.b + ')';
+        ml3 ml3Var = tlaVar.G0;
+        if (ml3Var != null) {
+            ml3Var.setTranslationY(tlaVar.B1);
+        }
     }
 }

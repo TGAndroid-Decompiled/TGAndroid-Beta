@@ -1,73 +1,73 @@
 package defpackage;
 
-import java.io.OutputStreamWriter;
-public final class sg4 implements Runnable {
-    public final byte a;
-    public final Throwable b;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class sg4 extends FrameLayout implements tue {
+    public final Paint a;
+    public final float[] b;
+    private Path c;
+    public float d;
 
-    public sg4(Throwable th, byte b) {
-        this.a = b;
-        this.b = th;
+    public sg4(Activity activity) {
+        super(activity);
+        Paint paint = new Paint();
+        this.a = paint;
+        this.b = new float[8];
+        this.c = new Path();
+        setWillNotDraw(false);
+        paint.setColor(ave.v0(null, ave.xi, false));
+    }
+
+    public final void a(float f, float f2) {
+        float[] fArr = this.b;
+        fArr[7] = f;
+        fArr[6] = f;
+        fArr[1] = f;
+        fArr[0] = f;
+        fArr[5] = f2;
+        fArr[4] = f2;
+        fArr[3] = f2;
+        fArr[2] = f2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        Throwable th = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    OutputStreamWriter outputStreamWriter = ug4.j().a;
-                    outputStreamWriter.write(ug4.j().b.format(System.currentTimeMillis()) + " E/tmessages: " + th + "\n");
-                    StackTraceElement[] stackTrace = th.getStackTrace();
-                    for (int i2 = 0; i2 < stackTrace.length; i2++) {
-                        OutputStreamWriter outputStreamWriter2 = ug4.j().a;
-                        outputStreamWriter2.write(ug4.j().b.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTrace[i2] + "\n");
-                    }
-                    Throwable cause = th.getCause();
-                    if (cause != null) {
-                        OutputStreamWriter outputStreamWriter3 = ug4.j().a;
-                        outputStreamWriter3.write(ug4.j().b.format(System.currentTimeMillis()) + " E/tmessages: Caused by " + cause + "\n");
-                        StackTraceElement[] stackTrace2 = cause.getStackTrace();
-                        while (i < stackTrace2.length) {
-                            OutputStreamWriter outputStreamWriter4 = ug4.j().a;
-                            outputStreamWriter4.write(ug4.j().b.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTrace2[i] + "\n");
-                            i++;
-                        }
-                    }
-                    ug4.j().a.flush();
-                    return;
-                } catch (Exception e) {
-                    e.printStackTrace();
-                    return;
-                }
-            default:
-                try {
-                    OutputStreamWriter outputStreamWriter5 = ug4.j().a;
-                    outputStreamWriter5.write(ug4.j().b.format(System.currentTimeMillis()) + " FATAL/tmessages: " + th + "\n");
-                    StackTraceElement[] stackTrace3 = th.getStackTrace();
-                    for (int i3 = 0; i3 < stackTrace3.length; i3++) {
-                        OutputStreamWriter outputStreamWriter6 = ug4.j().a;
-                        outputStreamWriter6.write(ug4.j().b.format(System.currentTimeMillis()) + " FATAL/tmessages: \tat " + stackTrace3[i3] + "\n");
-                    }
-                    Throwable cause2 = th.getCause();
-                    if (cause2 != null) {
-                        OutputStreamWriter outputStreamWriter7 = ug4.j().a;
-                        outputStreamWriter7.write(ug4.j().b.format(System.currentTimeMillis()) + " E/tmessages: Caused by " + cause2 + "\n");
-                        StackTraceElement[] stackTrace4 = cause2.getStackTrace();
-                        while (i < stackTrace4.length) {
-                            OutputStreamWriter outputStreamWriter8 = ug4.j().a;
-                            outputStreamWriter8.write(ug4.j().b.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTrace4[i] + "\n");
-                            i++;
-                        }
-                    }
-                    ug4.j().a.flush();
-                } catch (Exception e2) {
-                    e2.printStackTrace();
-                }
-                boolean z = z21.a;
-                return;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float measuredWidth = getMeasuredWidth() / 2.0f;
+        this.c.rewind();
+        RectF rectF = pm.P;
+        rectF.set(0.0f, 0.0f, measuredWidth - pm.Y1(this.d, 0, pm.M(4.0f)), getMeasuredHeight());
+        a(pm.M(8.0f), pm.Y1(this.d, 0, pm.M(8.0f)));
+        Path path = this.c;
+        Path.Direction direction = Path.Direction.CW;
+        float[] fArr = this.b;
+        path.addRoundRect(rectF, fArr, direction);
+        Path path2 = this.c;
+        Paint paint = this.a;
+        canvas.drawPath(path2, paint);
+        this.c.rewind();
+        rectF.set(measuredWidth + pm.Y1(this.d, 0, pm.M(4.0f)), 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        a(pm.Y1(this.d, 0, pm.M(8.0f)), pm.M(8.0f));
+        this.c.addRoundRect(rectF, fArr, direction);
+        canvas.drawPath(this.c, paint);
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            this.a.setColor(ave.v0(null, ave.xi, false));
+            invalidate();
+        } catch (Exception e) {
+            qe4.g(e, true);
         }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

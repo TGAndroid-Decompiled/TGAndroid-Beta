@@ -1,24 +1,8 @@
 package defpackage;
-public abstract class ff9 extends Exception {
-    public static final boolean a;
-    public static final StackTraceElement[] b;
 
-    static {
-        boolean z;
-        if (System.getProperty("surefire.test.class.path") != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        a = z;
-        b = new StackTraceElement[0];
-    }
+import android.os.Handler;
+public interface ff9 {
+    void a(oi0 oi0Var);
 
-    @Override
-    public final synchronized Throwable fillInStackTrace() {
-        if (a) {
-            return super.fillInStackTrace();
-        }
-        return this;
-    }
+    oi0[] b(Handler handler, y74 y74Var, y74 y74Var2, y74 y74Var3, y74 y74Var4);
 }

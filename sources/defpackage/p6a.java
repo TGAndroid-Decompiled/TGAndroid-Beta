@@ -1,59 +1,20 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-public final class p6a implements TextWatcher {
-    public final s30 a;
-    public final l7 b;
-    public String c;
-    public boolean d;
-    public boolean e;
+import android.content.Context;
+public final class p6a extends y6a {
+    public final q6a O;
 
-    public p6a(l7 l7Var, s30 s30Var) {
-        this.a = s30Var;
-        this.b = l7Var;
-    }
-
-    public final void a() {
-        this.e = true;
+    public p6a(q6a q6aVar, Context context, wue wueVar) {
+        super(context, wueVar);
+        this.O = q6aVar;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        String obj = editable.toString();
-        boolean isEmpty = TextUtils.isEmpty(this.c);
-        boolean isEmpty2 = TextUtils.isEmpty(obj);
-        if (isEmpty && !isEmpty2) {
-            b(true);
-        }
-        this.c = obj;
-        this.a.l(this.b);
-        if (!isEmpty && isEmpty2 && !this.e) {
-            b(false);
-        }
-    }
-
-    public final void b(boolean z) {
-        if (this.d != z) {
-            s30 s30Var = this.a;
-            if (!s30Var.c()) {
-                return;
-            }
-            if (z) {
-                s30Var.i();
-            } else {
-                s30Var.h();
-            }
-            this.d = z;
-        }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int measuredHeight = getMeasuredHeight();
+        q6a q6aVar = this.O;
+        q6aVar.j2 = pm.M(78.0f) + measuredHeight;
+        q6aVar.i2.G();
     }
 }

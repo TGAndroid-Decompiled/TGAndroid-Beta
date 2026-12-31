@@ -5,25 +5,29 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class e7e extends TLMethod {
-    public g8c peer;
-    public boolean pinned;
-    public int topic_id;
+    public String lang_code;
+    public String lang_pack;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (-288727837 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (k9c) TLObject.TLdeserialize("langPackLanguage", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.updatePinnedForumTopic";
+        return "langpack.getLanguage";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(392032849);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.topic_id);
-        outputSerializedData.writeBool(this.pinned);
+        outputSerializedData.writeInt32(1784243458);
+        outputSerializedData.writeString(this.lang_pack);
+        outputSerializedData.writeString(this.lang_code);
     }
 }

@@ -1,6 +1,4 @@
 package defpackage;
-public interface ct4 {
-    void a();
-
-    void b();
+public final class ct4 {
+    public static final ct4 a = new Object();
 }

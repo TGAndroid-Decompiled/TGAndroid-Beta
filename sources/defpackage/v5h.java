@@ -1,17 +1,32 @@
 package defpackage;
-public final class v5h implements s08 {
-    public static final v5h a = new Object();
 
-    static {
-        zkg.l(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, new cpg(1)), 2)), 3)));
+import java.util.Arrays;
+public final class v5h {
+    public final uii a;
+    public final Boolean b;
+    public final tpi c;
+
+    public v5h(qqf qqfVar) {
+        this.a = (uii) qqfVar.b;
+        this.b = (Boolean) qqfVar.c;
+        this.c = (tpi) qqfVar.d;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw new ClassCastException();
+        if (!(obj instanceof v5h)) {
+            return false;
+        }
+        v5h v5hVar = (v5h) obj;
+        if (t5i.a(this.a, v5hVar.a) && t5i.a(this.b, v5hVar.b) && t5i.a(null, null) && t5i.a(this.c, v5hVar.c)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
     }
 }

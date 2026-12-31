@@ -1,34 +1,30 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class rie extends AnimatorListenerAdapter {
-    public final byte a;
-    public final int b;
-    public final tie c;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class rie extends TLMethod {
+    public ArrayList<Integer> order;
+    public h4c peer;
 
-    public rie(tie tieVar, int i, byte b) {
-        this.a = b;
-        this.c = tieVar;
-        this.b = i;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        int i = this.b;
-        tie tieVar = this.c;
-        switch (b) {
-            case 0:
-                tieVar.r = 0;
-                tieVar.setBackgroundColor(i);
-                tieVar.invalidate();
-                return;
-            default:
-                tieVar.setBackgroundColor(i);
-                tieVar.r = 0;
-                tieVar.invalidate();
-                return;
-        }
+    public final String getName() {
+        return "payments.reorderStarGiftCollections";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1020594996);
+        this.peer.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.order);
     }
 }

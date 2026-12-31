@@ -1,12 +1,29 @@
 package defpackage;
 
-import java.util.List;
-public interface vob {
-    long G(int i);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class vob extends tnb {
+    public String new_rank;
+    public String prev_rank;
+    public long user_id;
 
-    List V(long j);
+    @Override
+    public final String getName() {
+        return "channelAdminLogEventActionParticipantEditRank";
+    }
 
-    int g(long j);
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt64(z);
+        this.prev_rank = inputSerializedData.readString(z);
+        this.new_rank = inputSerializedData.readString(z);
+    }
 
-    int o0();
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1476834540);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeString(this.prev_rank);
+        outputSerializedData.writeString(this.new_rank);
+    }
 }

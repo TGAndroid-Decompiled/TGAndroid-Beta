@@ -1,28 +1,21 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class nye {
-    public TLRPC.TL_forumTopic a;
-    public m3a b;
-    public final rye c;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class nye extends e4 {
+    public static final Parcelable.Creator<nye> CREATOR = new avh((byte) 23);
+    public long a;
+    public long b;
 
-    public nye(rye ryeVar) {
-        this.c = ryeVar;
-    }
-
-    public final long a() {
-        m3a m3aVar = this.b;
-        if (m3aVar != null) {
-            return m3aVar.a;
-        }
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        if (tL_forumTopic == null) {
-            return 0L;
-        }
-        int i = rye.u0;
-        if (this.c.c) {
-            return gj3.n(tL_forumTopic.from_id);
-        }
-        return tL_forumTopic.id;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        long j = this.a;
+        o8i.q(parcel, 2, 8);
+        parcel.writeLong(j);
+        long j2 = this.b;
+        o8i.q(parcel, 3, 8);
+        parcel.writeLong(j2);
+        o8i.s(parcel, r);
     }
 }

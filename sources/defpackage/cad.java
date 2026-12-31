@@ -1,14 +1,8 @@
 package defpackage;
 
-import org.telegram.tgnet.OutputSerializedData;
-public final class cad extends aad {
+import org.telegram.tgnet.InputSerializedData;
+public final class cad extends bad {
     @Override
-    public final String getName() {
-        return "contacts.contactsNotModified";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1219778094);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
     }
 }

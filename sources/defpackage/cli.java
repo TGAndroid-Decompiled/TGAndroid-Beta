@@ -1,37 +1,35 @@
 package defpackage;
+public final class cli extends asi {
+    private static final cli zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private lki zzg;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class cli extends c4 {
-    public static final Parcelable.Creator<cli> CREATOR = new rli((byte) 5);
-    public final boolean a;
-
-    public cli(boolean z) {
-        this.a = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if ((obj instanceof cli) && this.a == ((cli) obj).a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        if (this.a) {
-            return 1;
-        }
-        return 0;
+    static {
+        ?? asiVar = new asi();
+        zzb = asiVar;
+        asi.e(cli.class, asiVar);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        n0i.s(parcel, r);
+    public final Object h(int i, asi asiVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new zri(zzb);
+                }
+                return new asi();
+            }
+            return new xti(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", "zzf", "zzg"});
+        }
+        return (byte) 1;
     }
 }

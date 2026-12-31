@@ -1,84 +1,23 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-public final class s4b extends or2 {
-    public final w61 c;
-    public final Paint d;
-    private final Path e;
-    public final long f;
-    public float h;
+import android.content.Context;
+public final class s4b extends f4b {
+    public qp1 H;
+    public final int w;
+    public final int x;
+    public int y;
 
-    public s4b(w61 w61Var, int i) {
-        super(w61Var);
-        Paint paint = new Paint(1);
-        this.d = paint;
-        Path path = new Path();
-        this.e = path;
-        this.f = System.currentTimeMillis();
-        this.h = 1.0f;
-        this.c = w61Var;
-        ((Paint) this.b).setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setColor(i);
-        path.rewind();
-        path.moveTo(-nm.O(2.91f), nm.O(1.08f));
-        path.lineTo(0.0f, -nm.O(1.08f));
-        path.lineTo(nm.O(2.91f), nm.O(1.08f));
+    public s4b(Context context, int i, int i2, gh0 gh0Var, int i3) {
+        super(context, i2, gh0Var, null);
+        this.w = i;
+        this.x = i3;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        float f;
-        Paint paint = (Paint) this.b;
-        paint.setAlpha((int) (this.h * 255.0f));
-        canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), getBounds().width() / 2.0f, paint);
-        float currentTimeMillis = ((float) ((System.currentTimeMillis() - this.f) % 400)) / 400.0f;
-        Paint paint2 = this.d;
-        int alpha = paint2.getAlpha();
-        paint2.setAlpha((int) (alpha * this.h));
-        paint2.setStrokeWidth(nm.O(1.33f));
-        canvas.save();
-        y69.m(oq1.e(1.166f, 2.0f, nm.O(2.16f) * 3.0f), 2.0f, getBounds().centerY(), getBounds().centerX(), canvas);
-        for (int i = 0; i < 4; i++) {
-            if (i == 0) {
-                f = 1.0f - currentTimeMillis;
-            } else if (i == 3) {
-                f = currentTimeMillis;
-            } else {
-                f = 1.0f;
-            }
-            paint2.setAlpha((int) (f * 255.0f * this.h));
-            canvas.save();
-            float V1 = nm.V1(0.5f, 1.0f, f);
-            canvas.scale(V1, V1);
-            canvas.drawPath(this.e, paint2);
-            canvas.restore();
-            canvas.translate(0.0f, nm.O(3.3260002f) * f);
+    public final void b(g4b g4bVar) {
+        int i;
+        if (g4bVar != null && (i = this.y) >= 0) {
+            g4bVar.a(this.w, this.x, i, this.H);
         }
-        canvas.restore();
-        paint2.setAlpha(alpha);
-        w61 w61Var = this.c;
-        if (w61Var != null) {
-            w61Var.invalidate();
-        }
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return nm.M(18.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return nm.M(18.0f);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.h = i / 255.0f;
     }
 }

@@ -1,25 +1,26 @@
 package defpackage;
-public final class a80 implements s08 {
+public final class a80 implements lw7 {
     public static final a80 a = new Object();
-    public static final lf4 b = lf4.c("identifier");
-    public static final lf4 c = lf4.c("version");
-    public static final lf4 d = lf4.c("displayVersion");
-    public static final lf4 e = lf4.c("organization");
-    public static final lf4 f = lf4.c("installationUuid");
-    public static final lf4 g = lf4.c("developmentPlatform");
-    public static final lf4 h = lf4.c("developmentPlatformVersion");
+    public static final hd4 b = hd4.c("baseAddress");
+    public static final hd4 c = hd4.c("size");
+    public static final hd4 d = hd4.c("name");
+    public static final hd4 e = hd4.c("uuid");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        f13 f13Var = (f13) obj;
-        t08 t08Var = (t08) obj2;
-        t08Var.a(b, ((qa0) f13Var).a);
-        qa0 qa0Var = (qa0) f13Var;
-        t08Var.a(c, qa0Var.b);
-        t08Var.a(d, qa0Var.c);
-        t08Var.a(e, null);
-        t08Var.a(f, qa0Var.d);
-        t08Var.a(g, qa0Var.e);
-        t08Var.a(h, qa0Var.f);
+        byte[] bArr;
+        sz2 sz2Var = (sz2) obj;
+        mw7 mw7Var = (mw7) obj2;
+        mw7Var.g(b, ((ua0) sz2Var).a);
+        ua0 ua0Var = (ua0) sz2Var;
+        mw7Var.g(c, ua0Var.b);
+        mw7Var.a(d, ua0Var.c);
+        String str = ua0Var.d;
+        if (str != null) {
+            bArr = str.getBytes(j03.a);
+        } else {
+            bArr = null;
+        }
+        mw7Var.a(e, bArr);
     }
 }

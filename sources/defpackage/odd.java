@@ -1,23 +1,57 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public abstract class odd extends TLObject {
-    public ArrayList<bxb> chats = new ArrayList<>();
-    public int count;
+public final class odd extends TLObject {
+    private int flags;
+    public boolean fullscreen;
+    public boolean fullsize;
+    public long query_id;
+    public boolean same_origin;
+    public String url;
 
     public static odd a(InputSerializedData inputSerializedData, int i, boolean z) {
-        odd oddVar;
-        if (i != -1663561404) {
-            if (i != 1694474197) {
-                oddVar = null;
-            } else {
-                oddVar = new odd();
-            }
+        TLObject tLObject;
+        if (1294139288 != i) {
+            tLObject = null;
         } else {
-            oddVar = new odd();
+            tLObject = new TLObject();
         }
-        return (odd) TLObject.TLdeserialize("messages.Chats", oddVar, inputSerializedData, i, z);
+        return (odd) TLObject.TLdeserialize("webViewResultUrl", tLObject, inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "webViewResultUrl";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.fullsize = TLObject.hasFlag(readInt32, 2);
+        this.fullscreen = TLObject.hasFlag(this.flags, 4);
+        this.same_origin = TLObject.hasFlag(this.flags, 8);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.query_id = inputSerializedData.readInt64(z);
+        }
+        this.url = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1294139288);
+        int flag = TLObject.setFlag(this.flags, 2, this.fullsize);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 4, this.fullscreen);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 8, this.same_origin);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt64(this.query_id);
+        }
+        outputSerializedData.writeString(this.url);
     }
 }

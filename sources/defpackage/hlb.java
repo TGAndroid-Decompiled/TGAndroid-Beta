@@ -1,60 +1,70 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Matrix;
-import android.view.View;
-public final class hlb extends tw8 {
-    public final rlb G0;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public class hlb extends glb {
+    int flags;
 
-    public hlb(rlb rlbVar, Activity activity, tn0 tn0Var, p20 p20Var) {
-        super(activity, tn0Var, p20Var);
-        this.G0 = rlbVar;
+    @Override
+    public final String getName() {
+        return "boost";
     }
 
     @Override
-    public final void a() {
-        fib fibVar = this.d;
-        if (fibVar != null && !fibVar.u) {
-            if (this.n != null) {
-                Matrix matrix = fibVar.n0;
-                Matrix matrix2 = this.d0;
-                matrix2.set(matrix);
-                float width = 1.0f / getWidth();
-                int i = this.d.k0;
-                if (i < 0) {
-                    i = this.f;
-                }
-                float f = width * i;
-                float height = 1.0f / getHeight();
-                int i2 = this.d.l0;
-                if (i2 < 0) {
-                    i2 = this.h;
-                }
-                matrix2.preScale(f, height * i2);
-                matrix2.postScale(getWidth() / this.d.i0, getHeight() / this.d.j0);
-                Matrix matrix3 = this.n0;
-                matrix3.reset();
-                this.m0.invert(matrix3);
-                this.n.setTransform(matrix2);
-                this.n.invalidate();
-            }
-            invalidate();
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.gift = TLObject.hasFlag(readInt32, 2);
+        this.giveaway = TLObject.hasFlag(this.flags, 4);
+        this.unclaimed = TLObject.hasFlag(this.flags, 8);
+        this.id = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.user_id = inputSerializedData.readInt64(z);
         }
-        this.G0.h();
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.giveaway_msg_id = inputSerializedData.readInt32(z);
+        }
+        this.date = inputSerializedData.readInt32(z);
+        this.expires = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.used_gift_slug = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.multiplier = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.stars = inputSerializedData.readInt64(z);
+        }
     }
 
     @Override
-    public final void h() {
-        wkb wkbVar;
-        rlb rlbVar = this.G0;
-        fib fibVar = rlbVar.O1;
-        if (fibVar != null && fibVar.u && fibVar.K && (wkbVar = rlbVar.z1) != null && wkbVar.v0 != null) {
-            for (int i = 0; i < rlbVar.z1.v0.getChildCount(); i++) {
-                View childAt = rlbVar.z1.v0.getChildAt(i);
-                if (childAt instanceof nb7) {
-                    ((nb7) childAt).s();
-                }
-            }
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1262359766);
+        int flag = TLObject.setFlag(this.flags, 2, this.gift);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 4, this.giveaway);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 8, this.unclaimed);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        outputSerializedData.writeString(this.id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt64(this.user_id);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeInt32(this.giveaway_msg_id);
+        }
+        outputSerializedData.writeInt32(this.date);
+        outputSerializedData.writeInt32(this.expires);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            outputSerializedData.writeString(this.used_gift_slug);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            outputSerializedData.writeInt32(this.multiplier);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            outputSerializedData.writeInt64(this.stars);
         }
     }
 }

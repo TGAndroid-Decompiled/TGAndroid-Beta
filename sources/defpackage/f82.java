@@ -1,39 +1,48 @@
 package defpackage;
 
-import android.content.Context;
+import android.os.SystemClock;
+import android.text.StaticLayout;
 import android.view.View;
-public final class f82 extends yb6 {
-    public final y32 r;
+import java.util.ArrayList;
+public final class f82 {
+    public final View a;
+    public final String b;
+    public qab c;
+    public ArrayList d;
+    public boolean e;
+    public boolean f;
+    public long g;
+    public long h;
+    public float i;
+    public String j;
+    public float k;
+    public StaticLayout l;
+    public float m;
+    public long n;
+    public StaticLayout o;
+    public long p;
+    public long q;
+    public long r;
+    public boolean s;
 
-    public f82(y32 y32Var, Context context) {
-        super(context);
-        this.r = y32Var;
+    public f82(View view, String str) {
+        this.a = view;
+        this.b = str;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        this.h = uptimeMillis;
+        this.n = uptimeMillis;
     }
 
-    @Override
-    public final int k(int i, View view) {
-        int i2;
-        p82 p82Var = (p82) this.r.V;
-        if (p82Var.k1) {
-            i = -1;
+    public final void a() {
+        qab qabVar = this.c;
+        if (qabVar != null) {
+            qabVar.f();
+            this.c = null;
         }
-        int k = super.k(i, view);
-        if (p82Var.k1) {
-            k += nm.M(160.0f);
-        }
-        if (!p82Var.k1) {
-            k = y69.f(7.0f, p82Var.g1 - p82Var.d.W.c, k);
-        }
-        if (p82Var.k1 && k == 0 && (i2 = p82Var.l1) >= 0) {
-            p82Var.z0(i2);
-            p82Var.l1 = -1;
-        }
-        p82Var.k1 = false;
-        return k;
-    }
-
-    @Override
-    public final int m(int i) {
-        return super.m(i) << 1;
+        this.d = null;
+        this.e = false;
+        this.l = null;
+        this.j = null;
+        this.o = null;
     }
 }

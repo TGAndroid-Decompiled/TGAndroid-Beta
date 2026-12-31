@@ -1,14 +1,14 @@
 package defpackage;
 
 import org.telegram.tgnet.OutputSerializedData;
-public final class y6d extends x6d {
+public final class y6d extends a2d {
     @Override
     public final String getName() {
-        return "account.savedRingtone";
+        return "updateSavedRingtones";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1222230163);
+        outputSerializedData.writeInt32(1960361625);
     }
 }

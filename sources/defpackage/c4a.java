@@ -1,250 +1,209 @@
 package defpackage;
 
-import android.app.Activity;
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.RenderNode;
-import android.os.Build;
-import android.text.SpannableStringBuilder;
-import android.view.MotionEvent;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class c4a extends View {
-    public boolean H;
-    public b4a I;
-    public glb J;
-    public Object K;
-    public mre L;
-    public String M;
-    public final int[] N;
-    public final int[] O;
-    public boolean P;
-    public final int a;
-    public final bkb b;
-    public dkb c;
-    public final sn d;
-    public final RectF e;
-    public final RectF f;
-    public final ImageReceiver h;
-    public boolean n;
-    public mie r;
-    public mie s;
-    private final Path w;
-    public final Paint x;
-    public final m61 y;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class c4a extends FrameLayout {
+    public final byte a;
+    public Object b;
+    public Object c;
 
-    public c4a(Activity activity, int i, bkb bkbVar) {
-        super(activity);
-        this.d = new sn(this, 0L, 320L, i63.h);
-        this.e = new RectF();
-        this.f = new RectF();
-        this.h = new ImageReceiver(this);
-        this.w = new Path();
-        this.x = new Paint(1);
-        this.y = new m61(this);
-        this.N = new int[2];
-        this.O = new int[2];
-        this.a = i;
-        this.b = bkbVar;
-    }
-
-    public final void a() {
-        String r;
-        b4a b4aVar = this.I;
-        if (b4aVar == null) {
-            return;
-        }
-        switch (b4aVar.b) {
-            case 0:
-                r = faf.r((k2d) b4aVar.c);
-                break;
-            default:
-                r = ((bxb) b4aVar.c).title;
-                break;
-        }
-        this.r = new mie(r, 16.0f, nm.o());
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.I.a());
-        if (spannableStringBuilder.toString().contains(">")) {
-            spannableStringBuilder.clear();
-            spannableStringBuilder.append((CharSequence) nm.I2(this.I.a(), false));
-        } else {
-            spannableStringBuilder.append((CharSequence) " ");
-            spannableStringBuilder.append((CharSequence) ">");
-            to2 to2Var = new to2(2131232728, 0);
-            to2Var.L = 1.25f;
-            to2Var.M = 1.25f;
-            spannableStringBuilder.setSpan(to2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
-        }
-        this.s = new mie(spannableStringBuilder, 14.0f, null);
-        b4a b4aVar2 = this.I;
-        byte b = b4aVar2.b;
-        ImageReceiver imageReceiver = this.h;
+    public c4a(kxe kxeVar, Context context, byte b) {
+        super(context);
+        this.a = b;
         switch (b) {
-            case 0:
-                sd0 sd0Var = new sd0((ule) null);
-                k2d k2dVar = (k2d) b4aVar2.c;
-                sd0Var.p(k2dVar);
-                imageReceiver.S(k2dVar, sd0Var, null);
-                break;
+            case 3:
+                this.c = kxeVar;
+                super(context);
+                this.b = new int[2];
+                return;
             default:
-                sd0 sd0Var2 = new sd0((ule) null);
-                bxb bxbVar = (bxb) b4aVar2.c;
-                sd0Var2.o(bxbVar);
-                imageReceiver.S(bxbVar, sd0Var2, null);
-                break;
+                this.c = kxeVar;
+                this.b = new Paint();
+                return;
         }
-        this.n = true;
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        Object obj;
-        int[] iArr;
-        int[] iArr2;
-        float e = this.d.e(this.H);
-        mie mieVar = this.r;
-        if (mieVar != null && this.s != null && e > 0.0f) {
-            mieVar.p = getWidth() * 0.7f;
-            this.s.p = getWidth() * 0.7f;
-            float M = nm.M(5.0f);
-            float M2 = nm.M(10.0f);
-            float M3 = nm.M(32.0f);
-            float M4 = nm.M(2.0f);
-            float M5 = nm.M(11.0f);
-            float min = Math.min(nm.M(200.0f), getWidth() * 0.8f);
-            if (this.n) {
-                f = M5 + M3 + M5;
-            } else {
-                f = 0.0f;
-            }
-            float max = Math.max(min, Math.max(this.r.c, this.s.c) + f + M + nm.M(15.0f) + M);
-            if (this.n) {
-                f2 = M3;
-            } else {
-                f2 = 0.0f;
-            }
-            float max2 = Math.max(f2, this.s.h() + this.r.h() + M4) + M2 + M2;
-            float V1 = nm.V1(0.6f, 1.0f, e) * this.y.a(0.05f);
-            float M6 = (1.0f - e) * nm.M(15.0f);
-            RectF rectF = this.e;
-            rectF.set((getWidth() - max) / 2.0f, (getHeight() - max2) / 2.0f, (getWidth() + max) / 2.0f, (getHeight() + max2) / 2.0f);
-            RectF rectF2 = this.f;
-            rectF2.set(rectF);
-            nm.j3(rectF2, V1, rectF2.centerX(), rectF2.centerY());
-            rectF2.offset(0.0f, M6);
-            int i = Build.VERSION.SDK_INT;
-            Paint paint = this.x;
-            if (i >= 29 && (obj = this.K) != null && this.J != null) {
-                RenderNode h = pn0.h(obj);
-                this.w.rewind();
-                f4 = 2.0f;
-                f3 = M;
-                this.w.addRoundRect(rectF2, nm.M(12.0f), nm.M(12.0f), Path.Direction.CW);
-                getLocationOnScreen(this.N);
-                this.J.getLocationOnScreen(this.O);
-                canvas.saveLayerAlpha(rectF2, (int) (255.0f * e), 31);
-                canvas.clipPath(this.w);
-                canvas.translate(iArr2[0] - iArr[0], iArr2[1] - iArr[1]);
-                float max3 = Math.max(this.J.getWidth() / h.getWidth(), this.J.getHeight() / h.getHeight());
-                canvas.scale(max3, max3);
-                canvas.drawRenderNode(h);
-                canvas.restore();
-                paint.setColor(yle.q1(e, 1879048192));
-                canvas.drawRoundRect(rectF2, nm.M(12.0f), nm.M(12.0f), paint);
-            } else {
-                f3 = M;
-                f4 = 2.0f;
-                paint.setColor(yle.q1(e, -587202560));
-                canvas.drawRoundRect(rectF2, nm.M(12.0f), nm.M(12.0f), paint);
-            }
-            canvas.save();
-            float f6 = 0.0f;
-            canvas.translate(0.0f, M6);
-            canvas.scale(V1, V1, rectF.centerX(), rectF.centerY());
-            if (this.n) {
-                float f7 = M3 / f4;
-                ImageReceiver imageReceiver = this.h;
-                imageReceiver.o0((int) f7);
-                imageReceiver.g0(rectF.left + f3 + M5, rectF.centerY() - f7, M3, M3);
-                imageReceiver.setAlpha(e);
-                imageReceiver.g(canvas);
-            }
-            float centerY = rectF.centerY() - ((this.s.h() + (this.r.h() + M4)) / f4);
-            mie mieVar2 = this.r;
-            float f8 = rectF.left;
-            if (this.n) {
-                f5 = M5 + M3 + M5;
-            } else {
-                f5 = 0.0f;
-            }
-            mieVar2.c(f8 + f5 + f3, (mieVar2.h() / f4) + centerY, e, -1, canvas);
-            mie mieVar3 = this.s;
-            float f9 = rectF.left;
-            if (this.n) {
-                f6 = M3 + M5 + M5;
-            }
-            mieVar3.c(f9 + f6 + f3, (this.s.h() / f4) + this.r.h() + centerY + M4, e, yle.s(-16777216, -1610612737), canvas);
-            canvas.restore();
+        switch (this.a) {
+            case 5:
+                super.dispatchDraw(canvas);
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                return;
         }
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        dkb dkbVar;
-        boolean z = this.H;
-        m61 m61Var = this.y;
-        if (z && this.I != null) {
-            int action = motionEvent.getAction();
-            RectF rectF = this.e;
-            if (action == 0) {
-                if (rectF.contains(motionEvent.getX(), motionEvent.getY())) {
-                    this.P = true;
-                    m61Var.c(true);
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        Rect rect;
+        switch (this.a) {
+            case 0:
+                if (view == ((q5a) this.c).l0 && cm5.b && cm5.f) {
+                    for (int i = 0; i < ((q5a) this.c).l0.getChildCount(); i++) {
+                        View childAt = ((q5a) this.c).l0.getChildAt(i);
+                        if (childAt instanceof z4a) {
+                            z4a z4aVar = (z4a) childAt;
+                            if (z4aVar.getAnimatedScale() == 1.0f) {
+                                ((Rect) this.b).set(childAt.getLeft(), childAt.getTop(), childAt.getRight(), childAt.getBottom());
+                                canvas.save();
+                                canvas.clipRect((Rect) this.b);
+                                super.drawChild(canvas, view, j);
+                                canvas.restore();
+                            } else if (z4aVar.getAnimatedScale() > 0.0f) {
+                                ((Rect) this.b).set(childAt.getLeft(), childAt.getTop(), childAt.getRight(), childAt.getBottom());
+                                ((Rect) this.b).set((int) (rect.centerX() - (z4aVar.getAnimatedScale() * (((Rect) this.b).width() / 2.0f))), (int) (((Rect) this.b).centerY() - (z4aVar.getAnimatedScale() * (((Rect) this.b).height() / 2.0f))), (int) ((z4aVar.getAnimatedScale() * (((Rect) this.b).width() / 2.0f)) + ((Rect) this.b).centerX()), (int) ((z4aVar.getAnimatedScale() * (((Rect) this.b).height() / 2.0f)) + ((Rect) this.b).centerY()));
+                                canvas.save();
+                                canvas.clipRect((Rect) this.b);
+                                canvas.scale(z4aVar.getAnimatedScale(), z4aVar.getAnimatedScale(), ((Rect) this.b).centerX(), ((Rect) this.b).centerY());
+                                super.drawChild(canvas, view, j);
+                                canvas.restore();
+                            }
+                        } else if ((childAt instanceof TextView) || (childAt instanceof u4a) || (childAt instanceof t4a) || (childAt instanceof v4a)) {
+                            ((Rect) this.b).set(childAt.getLeft(), childAt.getTop(), childAt.getRight(), childAt.getBottom());
+                            canvas.save();
+                            canvas.clipRect((Rect) this.b);
+                            super.drawChild(canvas, view, j);
+                            canvas.restore();
+                        }
+                    }
+                    return false;
                 }
-            } else if (motionEvent.getAction() == 2) {
-                if (m61Var.i && !rectF.contains(motionEvent.getX(), motionEvent.getY())) {
-                    m61Var.c(false);
+                return super.drawChild(canvas, view, j);
+            case 5:
+                wzf wzfVar = (wzf) this.c;
+                if (view == wzfVar.D0 && wzfVar.J) {
+                    int save = canvas.save();
+                    canvas.concat(wzfVar.M);
+                    boolean drawChild = super.drawChild(canvas, view, j);
+                    canvas.restoreToCount(save);
+                    return drawChild;
                 }
-            } else if (motionEvent.getAction() == 1) {
-                if (m61Var.i && (dkbVar = this.c) != null && this.I != null) {
-                    dkbVar.a(new a4a(this, (byte) 1));
-                }
-                m61Var.c(false);
-                this.P = false;
-            } else if (motionEvent.getAction() == 3) {
-                m61Var.c(false);
-                this.P = false;
-            }
-            if (!this.P && !m61Var.i) {
-                return false;
-            }
-            return true;
+                return super.drawChild(canvas, view, j);
+            default:
+                return super.drawChild(canvas, view, j);
         }
-        this.P = false;
-        m61Var.c(false);
-        return false;
+    }
+
+    @Override
+    public final void invalidate() {
+        switch (this.a) {
+            case 3:
+                super.invalidate();
+                m7 m7Var = ((kxe) this.c).y0;
+                if (m7Var != null) {
+                    m7Var.invalidate();
+                    return;
+                }
+                return;
+            default:
+                super.invalidate();
+                return;
+        }
     }
 
     @Override
     public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.h.H();
+        switch (this.a) {
+            case 5:
+                super.onAttachedToWindow();
+                getViewTreeObserver().addOnPreDrawListener((gc) this.b);
+                return;
+            default:
+                super.onAttachedToWindow();
+                return;
+        }
     }
 
     @Override
     public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.h.J();
+        switch (this.a) {
+            case 5:
+                getViewTreeObserver().removeOnPreDrawListener((gc) this.b);
+                super.onDetachedFromWindow();
+                return;
+            default:
+                super.onDetachedFromWindow();
+                return;
+        }
     }
 
-    public void setLink(java.lang.String r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c4a.setLink(java.lang.String):void");
+    @Override
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 2:
+                int intrinsicHeight = ave.c3.getIntrinsicHeight();
+                ave.c3.setBounds(0, 0, getMeasuredWidth(), intrinsicHeight);
+                ave.c3.draw(canvas);
+                Paint paint = (Paint) this.b;
+                paint.setColor(((kxe) this.c).getThemedColor(ave.De));
+                canvas.drawRect(0.0f, intrinsicHeight, getMeasuredWidth(), getMeasuredHeight(), paint);
+                return;
+            case 3:
+                int[] iArr = (int[]) this.b;
+                kxe kxeVar = (kxe) this.c;
+                if (!pm.D) {
+                    getLocationInWindow(iArr);
+                    float translationY = kxeVar.x0.getTranslationY();
+                    int i = iArr[1];
+                    if (translationY != i) {
+                        kxeVar.x0.setTranslationY(-i);
+                        kxeVar.y0.invalidate();
+                    }
+                    if (SystemClock.elapsedRealtime() < kxeVar.U) {
+                        invalidate();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 4:
+                canvas.save();
+                cuf cufVar = ((duf) this.c).b;
+                canvas.scale(cufVar.getScaleX(), cufVar.getScaleY(), cufVar.getPivotX() + cufVar.getLeft(), cufVar.getPivotY() + cufVar.getTop());
+                Drawable drawable = (Drawable) this.b;
+                drawable.setBounds(cufVar.getLeft() - pm.M(2.0f), cufVar.getTop() - pm.M(2.0f), pm.M(2.0f) + cufVar.getRight(), pm.M(2.0f) + cufVar.getBottom());
+                drawable.draw(canvas);
+                canvas.restore();
+                super.onDraw(canvas);
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
+    }
+
+    public c4a(duf dufVar, Context context, Drawable drawable) {
+        super(context);
+        this.a = (byte) 4;
+        this.c = dufVar;
+        this.b = drawable;
+    }
+
+    public c4a(wzf wzfVar, Context context) {
+        super(context);
+        this.a = (byte) 5;
+        this.c = wzfVar;
+        this.b = new gc(this, (byte) 13);
+    }
+
+    public c4a(q5a q5aVar, Context context) {
+        super(context);
+        this.a = (byte) 0;
+        this.c = q5aVar;
+        this.b = new Rect();
+    }
+
+    public c4a(Context context) {
+        super(context);
+        this.a = (byte) 1;
     }
 }

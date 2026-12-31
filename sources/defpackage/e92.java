@@ -1,57 +1,34 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewTreeObserver;
-import android.widget.EditText;
-public final class e92 implements ViewTreeObserver.OnGlobalFocusChangeListener {
-    public final byte a;
-    public final Object b;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+public final class e92 extends pn {
+    public final Bitmap a;
 
-    public e92(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public e92(f92 f92Var) {
+        super(-1L, (Paint.FontMetricsInt) null);
+        Bitmap createBitmap = Bitmap.createBitmap(pm.M(24.0f), pm.M(24.0f), Bitmap.Config.ARGB_8888);
+        this.a = createBitmap;
+        Drawable mutate = f92Var.getParentActivity().getResources().getDrawable(2131232791).mutate();
+        mutate.setBounds(0, 0, pm.M(24.0f), pm.M(24.0f));
+        mutate.draw(new Canvas(createBitmap));
     }
 
     @Override
-    public final void onGlobalFocusChanged(View view, View view2) {
-        byte b = this.a;
-        boolean z = false;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((i92) obj).x0();
-                return;
-            case 1:
-                be7 be7Var = (be7) obj;
-                if (!be7Var.w0 && (view2 instanceof EditText)) {
-                    nm.x1(be7Var.V);
-                    nm.i3(new md7(be7Var, (EditText) view2, (byte) 0), 200L);
-                    return;
-                }
-                return;
-            case 2:
-                ((qq9) obj).J0();
-                return;
-            case 3:
-                fs9 fs9Var = (fs9) obj;
-                if (view2 != null && fs9Var.I(view2) != null) {
-                    z = true;
-                }
-                fs9Var.l3 = z;
-                if (view2 instanceof wp9) {
-                    fs9Var.W3 = (wp9) view2;
-                    return;
-                }
-                return;
-            default:
-                ov9 ov9Var = (ov9) obj;
-                ov9Var.z();
-                qv9 qv9Var = ov9Var.w;
-                if (qv9Var != null) {
-                    qv9Var.invalidate();
-                    return;
-                }
-                return;
-        }
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+        canvas.save();
+        canvas.translate(f, ((i3 + i5) / 2.0f) - pm.M(12.0f));
+        float f2 = this.extraScale;
+        canvas.scale(f2, f2, f + pm.M(12.0f), pm.M(12.0f));
+        canvas.drawBitmap(this.a, 0.0f, 0.0f, (Paint) null);
+        canvas.restore();
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return pm.M(5.0f) + super.getSize(paint, charSequence, i, i2, fontMetricsInt);
     }
 }

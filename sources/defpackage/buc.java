@@ -2,22 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class buc extends ytc {
-    public String error;
+public final class buc extends ztc {
+    public String phone;
 
     @Override
     public final String getName() {
-        return "statsGraphError";
+        return "securePlainPhone";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.error = inputSerializedData.readString(z);
+        this.phone = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1092839390);
-        outputSerializedData.writeString(this.error);
+        outputSerializedData.writeInt32(2103482845);
+        outputSerializedData.writeString(this.phone);
     }
 }

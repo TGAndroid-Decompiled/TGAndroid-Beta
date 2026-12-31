@@ -1,18 +1,37 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.PhotoViewer;
-public final class ok8 implements View.OnClickListener {
-    public final byte a;
-    public final PhotoViewer b;
+import java.lang.reflect.Method;
+public abstract class ok8 {
+    public static final Method a;
 
-    public ok8(PhotoViewer photoViewer, byte b) {
-        this.a = b;
-        this.b = photoViewer;
-    }
-
-    @Override
-    public final void onClick(android.view.View r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ok8.onClick(android.view.View):void");
+    static {
+        Method method;
+        Method[] methods = Throwable.class.getMethods();
+        methods.getClass();
+        int length = methods.length;
+        int i = 0;
+        while (true) {
+            method = null;
+            if (i >= length) {
+                break;
+            }
+            Method method2 = methods[i];
+            if (lv5.a(method2.getName(), "addSuppressed")) {
+                Class<?>[] parameterTypes = method2.getParameterTypes();
+                parameterTypes.getClass();
+                if (parameterTypes.length == 1) {
+                    method = parameterTypes[0];
+                }
+                if (lv5.a(method, Throwable.class)) {
+                    method = method2;
+                    break;
+                }
+            }
+            i++;
+        }
+        a = method;
+        int length2 = methods.length;
+        for (int i2 = 0; i2 < length2 && !lv5.a(methods[i2].getName(), "getSuppressed"); i2++) {
+        }
     }
 }

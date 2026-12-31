@@ -1,4 +1,10 @@
 package defpackage;
-public interface h11 {
-    void b(g11 g11Var);
+public final class h11 {
+    public final byte[] a;
+    public final int b;
+
+    public h11(int i, byte[] bArr) {
+        this.a = bArr;
+        this.b = i;
+    }
 }

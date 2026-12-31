@@ -1,30 +1,22 @@
 package defpackage;
+public final class ima {
+    public static final ima a;
+    public static final ima b;
+    public static final ima[] c;
 
-import org.telegram.tgnet.TLRPC;
-public final class ima implements ubf {
-    public final byte a;
-    public final pv0 b;
-    public final TLRPC.Document c;
-
-    public ima(pv0 pv0Var, TLRPC.Document document, byte b) {
-        this.a = b;
-        this.b = pv0Var;
-        this.c = document;
+    static {
+        ?? r0 = new Enum("GENERAL", 0);
+        a = r0;
+        ?? r1 = new Enum("FALLBACK", 1);
+        b = r1;
+        c = new ima[]{r0, r1};
     }
 
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        TLRPC.Document document = this.c;
-        pv0 pv0Var = this.b;
-        String str = (String) obj;
-        switch (b) {
-            case 0:
-                pv0Var.a(str, document);
-                return;
-            default:
-                pv0Var.a(str, document);
-                return;
-        }
+    public static ima valueOf(String str) {
+        return (ima) Enum.valueOf(ima.class, str);
+    }
+
+    public static ima[] values() {
+        return (ima[]) c.clone();
     }
 }

@@ -1,3 +1,4 @@
 package defpackage;
-public final class e9g extends i5g {
+public interface e9g {
+    void mo21run();
 }

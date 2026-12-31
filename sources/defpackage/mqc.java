@@ -1,14 +1,6 @@
 package defpackage;
 
-import org.telegram.tgnet.OutputSerializedData;
-public final class mqc extends lqc {
-    @Override
-    public final String getName() {
-        return "sendMessageCancelAction";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-44119819);
-    }
+import org.telegram.tgnet.TLObject;
+public abstract class mqc extends TLObject {
+    public static final int a = 0;
 }

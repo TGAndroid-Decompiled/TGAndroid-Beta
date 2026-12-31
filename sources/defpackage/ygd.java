@@ -1,29 +1,31 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class ygd extends xgd {
-    public long hash;
-    public ArrayList<TLRPC.Document> stickers;
+import org.telegram.tgnet.TLObject;
+public final class ygd extends ogd {
+    private int flags;
 
     @Override
     public final String getName() {
-        return "messages.stickers";
+        return "auth.sentCodeTypeSmsPhrase";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.hash = inputSerializedData.readInt64(z);
-        this.stickers = Vector.deserialize(inputSerializedData, new nfe((byte) 10), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.beginning = inputSerializedData.readString(z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(816245886);
-        outputSerializedData.writeInt64(this.hash);
-        Vector.serialize(outputSerializedData, this.stickers);
+        outputSerializedData.writeInt32(-1284008785);
+        outputSerializedData.writeInt32(this.flags);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.beginning);
+        }
     }
 }

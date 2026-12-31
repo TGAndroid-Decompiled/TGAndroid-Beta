@@ -1,23 +1,34 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class b6d extends a6d {
-    public String email;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class b6d extends a2d {
+    private int flags;
+    public ArrayList<avb> order;
 
     @Override
     public final String getName() {
-        return "account.emailVerified";
+        return "updatePinnedSavedDialogs";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.email = inputSerializedData.readString(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.order = Vector.deserialize(inputSerializedData, new zgc((byte) 24), z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(731303195);
-        outputSerializedData.writeString(this.email);
+        outputSerializedData.writeInt32(1751942566);
+        outputSerializedData.writeInt32(this.flags);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            Vector.serialize(outputSerializedData, this.order);
+        }
     }
 }

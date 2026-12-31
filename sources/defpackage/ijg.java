@@ -1,31 +1,32 @@
 package defpackage;
 
-import android.util.Log;
-public final class ijg implements Runnable {
-    public final byte a;
-    public final xjg b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class ijg extends e4 {
+    public static final Parcelable.Creator<ijg> CREATOR = new pig((byte) 11);
+    public final long a;
 
-    public ijg(xjg xjgVar, byte b) {
-        this.a = b;
-        this.b = xjgVar;
+    public ijg(long j) {
+        this.a = j;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ijg) || this.a != ((ijg) obj).a) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Long.valueOf(this.a)});
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        xjg xjgVar = this.b;
-        switch (b) {
-            case 0:
-                zl6 zl6Var = xjg.i;
-                Log.i(zl6Var.a, zl6Var.d("transfer with type = %d has timed out", Integer.valueOf(xjgVar.e)));
-                xjgVar.b(101);
-                return;
-            default:
-                tjg tjgVar = new tjg(xjgVar);
-                bka bkaVar = xjgVar.f;
-                ryh.h(bkaVar);
-                bkaVar.a(tjgVar);
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.q(parcel, 1, 8);
+        parcel.writeLong(this.a);
+        o8i.s(parcel, r);
     }
 }

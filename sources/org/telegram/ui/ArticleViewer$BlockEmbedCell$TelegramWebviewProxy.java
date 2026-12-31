@@ -10,6 +10,6 @@ public class ArticleViewer$BlockEmbedCell$TelegramWebviewProxy {
 
     @JavascriptInterface
     public void postEvent(String str, String str2) {
-        nm.h3(new f(this, str, str2, (byte) 0));
+        pm.h3(new f(this, str, str2, (byte) 0));
     }
 }

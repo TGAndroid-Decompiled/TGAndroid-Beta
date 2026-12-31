@@ -1,57 +1,18 @@
 package defpackage;
 public abstract class pbi {
-    public static String a(lgh lghVar) {
-        StringBuilder sb = new StringBuilder(lghVar.k());
-        for (int i = 0; i < lghVar.k(); i++) {
-            byte c = lghVar.c(i);
-            if (c != 34) {
-                if (c != 39) {
-                    if (c != 92) {
-                        switch (c) {
-                            case 7:
-                                sb.append("\\a");
-                                continue;
-                            case 8:
-                                sb.append("\\b");
-                                continue;
-                            case 9:
-                                sb.append("\\t");
-                                continue;
-                            case 10:
-                                sb.append("\\n");
-                                continue;
-                            case 11:
-                                sb.append("\\v");
-                                continue;
-                            case 12:
-                                sb.append("\\f");
-                                continue;
-                            case 13:
-                                sb.append("\\r");
-                                continue;
-                            default:
-                                if (c >= 32 && c <= 126) {
-                                    sb.append((char) c);
-                                    continue;
-                                } else {
-                                    sb.append('\\');
-                                    sb.append((char) (((c >>> 6) & 3) + 48));
-                                    sb.append((char) (((c >>> 3) & 7) + 48));
-                                    sb.append((char) ((c & 7) + 48));
-                                    break;
-                                }
-                                break;
-                        }
-                    } else {
-                        sb.append("\\\\");
-                    }
-                } else {
-                    sb.append("\\'");
-                }
-            } else {
-                sb.append("\\\"");
+    public static boolean a(wud wudVar, String str) {
+        String str2;
+        String str3;
+        ocd ocdVar = wudVar.content_url;
+        String concat = "https://nft.fragment.com/".concat(str);
+        if (ocdVar == null || (str3 = ocdVar.url) == null || !str3.startsWith(concat)) {
+            ocd ocdVar2 = wudVar.image;
+            String concat2 = "https://nft.fragment.com/".concat(str);
+            if (ocdVar2 != null && (str2 = ocdVar2.url) != null && str2.startsWith(concat2)) {
+                return true;
             }
+            return false;
         }
-        return sb.toString();
+        return true;
     }
 }

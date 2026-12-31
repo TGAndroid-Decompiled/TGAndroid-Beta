@@ -1,24 +1,25 @@
 package defpackage;
-public final class fx3 extends uo {
-    public final byte e0;
-    public final ox3 f0;
 
-    public fx3(ox3 ox3Var, byte b) {
-        super(false, false, false);
-        this.e0 = b;
-        this.f0 = ox3Var;
+import org.webrtc.EglThread;
+public final class fx3 implements Runnable {
+    public final byte a;
+    public final EglThread b;
+
+    public fx3(EglThread eglThread, byte b) {
+        this.a = b;
+        this.b = eglThread;
     }
 
     @Override
-    public final void invalidateSelf() {
-        byte b = this.e0;
-        ox3 ox3Var = this.f0;
+    public final void run() {
+        byte b = this.a;
+        EglThread eglThread = this.b;
         switch (b) {
             case 0:
-                ox3Var.invalidate();
+                EglThread.c(eglThread);
                 return;
             default:
-                ox3Var.invalidate();
+                EglThread.d(eglThread);
                 return;
         }
     }

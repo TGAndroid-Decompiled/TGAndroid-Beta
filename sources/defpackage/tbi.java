@@ -1,4 +1,12 @@
 package defpackage;
-public abstract class tbi extends h5g implements vbi {
-    public static final int b = 0;
+public abstract class tbi {
+    public static long a(pmc pmcVar) {
+        if (pmcVar instanceof qmc) {
+            return 2666000L;
+        }
+        if (pmcVar instanceof smc) {
+            return nth.m(pmcVar.peer);
+        }
+        return 0L;
+    }
 }

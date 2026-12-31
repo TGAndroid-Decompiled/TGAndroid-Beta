@@ -1,70 +1,42 @@
 package defpackage;
+public abstract class ok5 implements Comparable {
+    public final String a;
+    public final nk5 b;
+    public final long c;
+    public final int d;
+    public final long e;
+    public final ht3 f;
+    public final String h;
+    public final String n;
+    public final long r;
+    public final long s;
+    public final boolean w;
 
-import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
-public final class ok5 {
-    public static final byte[] e = {0, 0, 1};
-    public byte[] a;
-    public int b;
-    public int c;
-    public boolean d;
-
-    public final void a(int i, int i2, byte[] bArr) {
-        if (!this.d) {
-            return;
-        }
-        int i3 = i2 - i;
-        byte[] bArr2 = this.a;
-        int length = bArr2.length;
-        int i4 = this.b + i3;
-        if (length < i4) {
-            bArr2 = Arrays.copyOf(bArr2, i4 << 1);
-            this.a = bArr2;
-        }
-        System.arraycopy(bArr, i, bArr2, this.b, i3);
-        this.b += i3;
+    public ok5(String str, nk5 nk5Var, long j, int i, long j2, ht3 ht3Var, String str2, String str3, long j3, long j4, boolean z) {
+        this.a = str;
+        this.b = nk5Var;
+        this.c = j;
+        this.d = i;
+        this.e = j2;
+        this.f = ht3Var;
+        this.h = str2;
+        this.n = str3;
+        this.r = j3;
+        this.s = j4;
+        this.w = z;
     }
 
-    public final int b() {
-        int i;
-        int i2;
-        if (!this.d && (i2 = (i = this.c) + 4) <= this.b) {
-            byte[] bArr = this.a;
-            int i3 = (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
-            this.c = i2;
-            return i3;
+    @Override
+    public final int compareTo(Object obj) {
+        Long l = (Long) obj;
+        long longValue = l.longValue();
+        long j = this.e;
+        if (j > longValue) {
+            return 1;
         }
-        this.d = true;
+        if (j < l.longValue()) {
+            return -1;
+        }
         return 0;
-    }
-
-    public final String c() {
-        int i;
-        int i2;
-        int i3;
-        if (!this.d && (i = this.c) < (i2 = this.b)) {
-            byte[] bArr = this.a;
-            int i4 = bArr[i] & 255;
-            if (i4 == 254) {
-                if (i + 4 > i2) {
-                    this.d = true;
-                    return null;
-                }
-                i4 = (bArr[i + 1] & 255) | ((bArr[i + 2] & 255) << 8) | ((bArr[i + 3] & 255) << 16);
-                i3 = 4;
-            } else {
-                i3 = 1;
-            }
-            int i5 = (i3 + i4 + 3) & (-4);
-            if (i + i5 > i2) {
-                this.d = true;
-                return null;
-            }
-            String str = new String(bArr, i + i3, i4, StandardCharsets.UTF_8);
-            this.c += i5;
-            return str;
-        }
-        this.d = true;
-        return null;
     }
 }

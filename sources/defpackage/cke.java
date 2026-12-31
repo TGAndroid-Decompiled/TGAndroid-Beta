@@ -1,28 +1,45 @@
 package defpackage;
 
-import android.graphics.Path;
-public class cke extends Path {
-    public float a;
-
-    private cke() {
-        this.a = 0.0f;
-    }
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class cke extends TLMethod {
+    public c2c call;
+    public int limit;
+    public String offset;
+    public ArrayList<h4c> ids = new ArrayList<>();
+    public ArrayList<Integer> sources = new ArrayList<>();
 
     @Override
-    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        super.addRect(f, f2, f3, f4, direction);
-        if (f4 > this.a) {
-            this.a = f4;
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-193506890 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.participants = new ArrayList<>();
+            tLObject2.chats = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
         }
+        return (gsd) TLObject.TLdeserialize("phone.groupParticipants", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void reset() {
-        super.reset();
-        this.a = 0.0f;
+    public final String getName() {
+        return "phone.getGroupParticipants";
     }
 
-    public cke(int i) {
-        this();
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-984033109);
+        this.call.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.ids);
+        Vector.serializeInt(outputSerializedData, this.sources);
+        outputSerializedData.writeString(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

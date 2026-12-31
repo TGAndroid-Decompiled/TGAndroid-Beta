@@ -1,319 +1,299 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.Intent;
-import android.graphics.Bitmap;
-import android.os.Bundle;
-import android.util.LongSparseArray;
-import com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.util.ArrayList;
-import java.util.Map;
-import java.util.concurrent.ExecutorService;
-import org.telegram.messenger.AppStartReceiver;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.PushListenerController;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.messenger.b;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.ui.Dictation.DictationLid;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.utils.twidget.z;
-public final class sd implements Runnable {
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.Components.s;
+public final class sd extends Drawable {
     public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public sd(byte b) {
-        this.a = b;
+    public sd(int i, wue wueVar, Context context, boolean z) {
+        String str;
+        this.a = (byte) 4;
+        if (z) {
+            str = "BoostLevelPlus";
+        } else {
+            str = "BoostLevel";
+        }
+        this.c = new ore(rf6.G(i, str, new Object[0]), 12.0f, pm.o());
+        Drawable e = c50.e(context, 2131231990);
+        this.b = e;
+        e.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        this.d = new jq8(ave.uk, ave.vk, -1, -1, wueVar);
+    }
+
+    public final void a() {
+        ((un) this.d).f(true, 0.0f);
+        invalidateSelf();
+    }
+
+    public final void d(int i) {
+        Rect rect = (Rect) this.c;
+        if (rect.left == 0 && rect.top == 0 && rect.right == 0 && rect.bottom == i) {
+            return;
+        }
+        rect.set(0, 0, 0, i);
+        onBoundsChange(getBounds());
+        invalidateSelf();
     }
 
     @Override
-    public final void run() {
-        yp3[] k0;
-        int i = 0;
-        switch (this.a) {
+    public final void draw(Canvas canvas) {
+        Rect bounds;
+        byte b = this.a;
+        float f = 0.0f;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        Object obj3 = this.d;
+        switch (b) {
             case 0:
-                int i2 = AlarmManagerSchedulerBroadcastReceiver.a;
+                Drawable drawable = (Drawable) obj2;
+                drawable.setBounds(getBounds());
+                drawable.draw(canvas);
+                float f2 = ((un) obj3).f(false, 1.0f);
+                float width = (bounds.width() * 0.352f) + bounds.left;
+                float height = (bounds.height() * 0.248f) + bounds.top;
+                float width2 = bounds.width() * 0.105f * ((float) (1.0d - Math.sin(pm.s(f2, 0.0f, 2.0f, 1.5f) * 3.141592653589793d)));
+                float width3 = (bounds.width() * 0.215f) + bounds.left;
+                float height2 = (bounds.height() * 0.43f) + bounds.top;
+                float width4 = bounds.width() * 0.09f * ((float) (1.0d - Math.sin(pm.s(f2, 1.0f, 2.0f, 1.5f) * 3.141592653589793d)));
+                Drawable drawable2 = (Drawable) obj;
+                drawable2.setBounds((int) (width - width2), (int) (height - width2), (int) (width + width2), (int) (height + width2));
+                drawable2.draw(canvas);
+                drawable2.setBounds((int) (width3 - width4), (int) (height2 - width4), (int) (width3 + width4), (int) (height2 + width4));
+                drawable2.draw(canvas);
                 return;
             case 1:
-                e T = LaunchActivity.T();
-                if (T != 0) {
-                    ?? obj = new Object();
-                    obj.a = true;
-                    T.showAsSheet(new PremiumPreviewFragment(0, "schedule_repeat"), obj);
+                Paint paint = (Paint) obj2;
+                Rect rect = (Rect) obj3;
+                if (!rect.isEmpty() && paint.getAlpha() != 0 && !pm.n0) {
+                    canvas.drawRect(rect, paint);
                     return;
                 }
                 return;
             case 2:
-                nm.r(cn.w);
-                try {
-                    if (cn.r != null) {
-                        for (int i3 = 0; i3 < cn.r.size(); i3++) {
-                            LongSparseArray longSparseArray = (LongSparseArray) cn.r.valueAt(i3);
-                            int i4 = 0;
-                            while (i4 < longSparseArray.size()) {
-                                if (!((cn) longSparseArray.valueAt(i4)).a) {
-                                    longSparseArray.removeAt(i4);
-                                    i4--;
-                                }
-                                i4++;
-                            }
-                        }
-                        return;
-                    }
-                    return;
-                } catch (Exception unused) {
-                    boolean z = z21.a;
-                    return;
+                Paint paint2 = (Paint) obj3;
+                hc2 hc2Var = (hc2) obj2;
+                int s = ave.s(ave.u0(ave.la, hc2Var.Dc), ave.q1(0.5f, ave.u0(ave.s6, hc2Var.Dc)));
+                int[] iArr = (int[]) obj;
+                if (s != iArr[0]) {
+                    int alpha = paint2.getAlpha();
+                    iArr[0] = s;
+                    paint2.setColor(s);
+                    paint2.setAlpha(alpha);
                 }
+                canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), getBounds().width() / 2.0f, paint2);
+                return;
             case 3:
-                int i5 = AppStartReceiver.a;
-                apa.s();
-                if (apa.q.length() > 0) {
-                    apa.v = true;
-                    apa.z();
-                }
-                a.w();
-                return;
-            case 4:
-                Utilities.e.b(new sd((byte) 7));
-                return;
-            case 5:
-                boolean z2 = ug4.j;
-                StringBuilder sb = new StringBuilder();
-                for (Map.Entry<Thread, StackTraceElement[]> entry : Thread.getAllStackTraces().entrySet()) {
-                    StackTraceElement[] value = entry.getValue();
-                    sb.append("Thread: ");
-                    sb.append(entry.getKey().getName());
-                    sb.append("\n");
-                    for (StackTraceElement stackTraceElement : value) {
-                        sb.append("\tat ");
-                        sb.append(stackTraceElement);
-                        sb.append("\n");
+                Rect rect2 = (Rect) obj;
+                s sVar = (s) obj3;
+                Paint paint3 = sVar.N2;
+                vm4 vm4Var = sVar.N;
+                if (sVar.D2 > 0.001f) {
+                    paint3.setColor(-419441142);
+                    wue wueVar = sVar.h;
+                    if (wueVar == null || !wueVar.a()) {
+                        f = sVar.P2.getAlpha();
                     }
-                    sb.append("\n\n");
-                }
-                ug4.d("ANR thread dump\n".concat(sb.toString()));
-                ug4.j();
-                ug4.c(false);
-                return;
-            case 6:
-                a.w();
-                return;
-            case 7:
-                z.d(a.b);
-                Context context = a.b;
-                ExecutorService executorService = DictationLid.a;
-                if (context != null) {
-                    for (yp3 yp3Var : DictationAsr.k0()) {
-                        if (DictationAsr.N(yp3Var) && DictationAsr.V(yp3Var)) {
-                            DictationLid.a(context, true, false);
-                            return;
-                        }
-                    }
-                    return;
-                }
-                return;
-            case 8:
-                if (((b) a.k()).hasServices()) {
-                    ((b) a.k()).onRequestPushToken();
-                    return;
-                }
-                if (z21.a) {
-                    a.k();
-                    ug4.b("No valid Google Play Services APK found.");
-                }
-                apa.g = "__NO_GOOGLE_PLAY_SERVICES__";
-                a.k();
-                PushListenerController.sendRegistrationToServer(2, null);
-                return;
-            case 9:
-                wq wqVar = fm0.B;
-                if (wqVar != null) {
-                    ArrayList arrayList = null;
-                    while (i < fm0.y) {
-                        if (((Bitmap[]) wqVar.d)[i] != null) {
-                            if (arrayList == null) {
-                                arrayList = new ArrayList();
-                            }
-                            arrayList.add(((Bitmap[]) wqVar.d)[i]);
-                        }
-                        ((Bitmap[]) wqVar.d)[i] = null;
-                        ((xu5[]) wqVar.c)[i] = null;
-                        i++;
-                    }
-                    if (arrayList != null) {
-                        Utilities.e.b(new kg(arrayList, (byte) 3));
-                    }
-                    fm0.B = null;
-                    return;
-                }
-                return;
-            case 10:
-                return;
-            case 11:
-                Utilities.e.b(new sd((byte) 13));
-                return;
-            case 12:
-                ArrayList arrayList2 = new ArrayList();
-                LongSparseArray longSparseArray2 = new LongSparseArray();
-                try {
-                    File file = new File(pg4.B(4), "webhistory.dat");
-                    if (file.exists()) {
-                        SerializedData serializedData = new SerializedData(file);
-                        long readInt64 = serializedData.readInt64(true);
-                        for (long j = 0; j < readInt64; j++) {
-                            ?? tLObject = new TLObject();
-                            tLObject.readParams(serializedData, true);
-                            arrayList2.add(tLObject);
-                            longSparseArray2.put(tLObject.a, tLObject);
-                        }
-                    }
-                } catch (Exception e) {
-                    ug4.g(e, true);
-                }
-                nm.h3(new a21(arrayList2, longSparseArray2, (byte) 1));
-                return;
-            case 13:
-                try {
-                    File file2 = new File(pg4.B(4), "webhistory.dat");
-                    if (!file2.exists()) {
-                        file2.createNewFile();
-                    }
-                    long size = kwg.c.size();
-                    SerializedData serializedData2 = new SerializedData(true);
-                    serializedData2.writeInt64(size);
-                    ArrayList arrayList3 = kwg.c;
-                    int size2 = arrayList3.size();
-                    int i6 = 0;
-                    while (i6 < size2) {
-                        Object obj2 = arrayList3.get(i6);
-                        i6++;
-                        ((g21) obj2).serializeToStream(serializedData2);
-                    }
-                    SerializedData serializedData3 = new SerializedData(serializedData2.length());
-                    serializedData3.writeInt64(size);
-                    ArrayList arrayList4 = kwg.c;
-                    int size3 = arrayList4.size();
-                    while (i < size3) {
-                        Object obj3 = arrayList4.get(i);
-                        i++;
-                        ((g21) obj3).serializeToStream(serializedData3);
-                    }
-                    try {
-                        FileOutputStream fileOutputStream = new FileOutputStream(file2);
-                        fileOutputStream.write(serializedData3.toByteArray());
-                        fileOutputStream.close();
-                        return;
-                    } catch (Exception e2) {
-                        ug4.g(e2, true);
+                    paint3.setAlpha((int) ((1.0f - f) * sVar.D2 * 230.0f));
+                    canvas.drawCircle(vm4Var.getWidth() / 2.0f, vm4Var.getHeight() / 2.0f, pm.O(0.5f) + ((Math.min(vm4Var.getWidth(), vm4Var.getHeight()) / 2.0f) - pm.O(3.0f)), paint3);
+                    Drawable drawable3 = vm4Var.getDrawable();
+                    if (drawable3 != null) {
+                        int intrinsicWidth = drawable3.getIntrinsicWidth();
+                        int intrinsicHeight = drawable3.getIntrinsicHeight();
+                        rect2.set(drawable3.getBounds());
+                        drawable3.setBounds((vm4Var.getWidth() - intrinsicWidth) / 2, (vm4Var.getHeight() - intrinsicHeight) / 2, (vm4Var.getWidth() + intrinsicWidth) / 2, (vm4Var.getHeight() + intrinsicHeight) / 2);
+                        drawable3.setColorFilter((PorterDuffColorFilter) obj2);
+                        drawable3.setAlpha((int) (sVar.D2 * 255.0f));
+                        drawable3.draw(canvas);
+                        drawable3.setAlpha(255);
+                        drawable3.setColorFilter(vm4Var.getColorFilter());
+                        drawable3.setBounds(rect2);
                         return;
                     }
-                } catch (Exception e3) {
-                    ug4.g(e3, true);
                     return;
                 }
-            case 14:
-                LaunchActivity launchActivity = LaunchActivity.N1;
-                if (launchActivity != null && !launchActivity.isFinishing()) {
-                    Intent intent = new Intent("android.intent.action.VIEW_DOWNLOADS");
-                    intent.setFlags(268468224);
-                    LaunchActivity.N1.startActivity(intent);
-                    return;
-                }
-                return;
-            case 15:
-                e R = LaunchActivity.R();
-                if (R != null) {
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("user_id", t9f.h(R.getCurrentAccount()).e());
-                    R.presentFragment(new yv1(bundle));
-                    return;
-                }
-                return;
-            case 16:
-                e R2 = LaunchActivity.R();
-                if (R2 != null) {
-                    Bundle bundle2 = new Bundle();
-                    bundle2.putLong("user_id", t9f.h(R2.getCurrentAccount()).e());
-                    bundle2.putInt("chatMode", 1);
-                    R2.presentFragment(new yv1(bundle2));
-                    return;
-                }
-                return;
-            case 17:
-                we9.b(true);
-                return;
-            case 18:
-                ex7 e4 = ex7.e();
-                Boolean bool = Boolean.TRUE;
-                e4.k(274, Boolean.FALSE, bool, bool);
-                return;
-            case 19:
-                float f = ChatActivityEnterView.s9;
-                return;
-            case 20:
-                MediaController.x().A0(0, 0, false, false);
-                return;
-            case 21:
-                MediaController.x().A0(0, 0, false, false);
-                return;
-            case 22:
-                ex7.e().k(102, 512);
-                return;
-            case 23:
-                PhotoViewer.s0().A(false, false);
-                return;
-            case 24:
-                PhotoViewer.s0().A(false, false);
-                return;
-            case 25:
-                break;
-            case 26:
-                return;
-            case 27:
-                zbb.z0();
-                return;
-            case 28:
                 return;
             default:
-                yp3[] yp3VarArr = DictationAsr.a;
-                ArrayList arrayList5 = new ArrayList(DictationAsr.h);
-                int size4 = arrayList5.size();
-                while (i < size4) {
-                    Object obj4 = arrayList5.get(i);
-                    i++;
-                    ((Runnable) obj4).run();
-                }
+                int i = getBounds().left;
+                int centerY = getBounds().centerY();
+                RectF rectF = pm.P;
+                float f3 = centerY;
+                rectF.set(i, f3 - (pm.M(18.33f) / 2.0f), getIntrinsicWidth() + i, (pm.M(18.33f) / 2.0f) + f3);
+                jq8 jq8Var = (jq8) obj3;
+                jq8Var.e(rectF);
+                canvas.drawRoundRect(rectF, pm.M(10.0f), pm.M(10.0f), jq8Var.f);
+                Drawable drawable4 = (Drawable) obj2;
+                drawable4.setBounds(pm.M(3.33f) + i, (int) (f3 - ((drawable4.getIntrinsicHeight() * 0.875f) / 2.0f)), (int) ((drawable4.getIntrinsicWidth() * 0.875f) + pm.M(3.33f) + i), (int) zo6.e(drawable4.getIntrinsicHeight(), 0.875f, 2.0f, f3));
+                drawable4.draw(canvas);
+                ((ore) obj).c(pm.M(3.66f) + i + (drawable4.getIntrinsicWidth() * 0.875f), f3, 1.0f, -1, canvas);
                 return;
         }
-        while (i < 4) {
-            if (t9f.h(i).o()) {
-                ConnectionsManager.getInstance(i).resumeNetworkMaybe();
-                Utilities.e.b(new nw2(jx2.r(i), (byte) 3));
-            }
-            i++;
+    }
+
+    @Override
+    public final int getAlpha() {
+        switch (this.a) {
+            case 1:
+                return ((Paint) this.b).getAlpha();
+            default:
+                return super.getAlpha();
         }
     }
 
-    public sd(Object obj, byte b) {
-        this.a = b;
+    @Override
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 0:
+                return ((Drawable) this.b).getIntrinsicHeight();
+            case 4:
+                return pm.M(18.33f);
+            default:
+                return super.getIntrinsicHeight();
+        }
     }
 
-    private final void a() {
+    @Override
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 0:
+                return ((Drawable) this.b).getIntrinsicWidth();
+            case 4:
+                float intrinsicWidth = ((Drawable) this.b).getIntrinsicWidth() * 0.875f;
+                return (int) (((ore) this.c).j() + intrinsicWidth + pm.M(9.66f));
+            default:
+                return super.getIntrinsicWidth();
+        }
     }
 
-    private final void b() {
+    @Override
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+            case 2:
+            default:
+                return -2;
+            case 1:
+                return 0;
+            case 3:
+                return -3;
+        }
     }
 
-    private final void c() {
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        switch (this.a) {
+            case 1:
+                super.onBoundsChange(rect);
+                Rect rect2 = (Rect) this.d;
+                rect2.set(rect);
+                int i = rect2.left;
+                Rect rect3 = (Rect) this.c;
+                rect2.left = Math.max(0, rect3.left) + i;
+                rect2.top = Math.max(0, rect3.top) + rect2.top;
+                rect2.right -= Math.max(0, rect3.right);
+                rect2.bottom -= Math.max(0, rect3.bottom);
+                return;
+            default:
+                super.onBoundsChange(rect);
+                return;
+        }
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                ((Drawable) obj).setAlpha(i);
+                ((Drawable) obj2).setAlpha(i);
+                return;
+            case 1:
+                ((Paint) obj).setAlpha(i);
+                invalidateSelf();
+                return;
+            case 2:
+                ((Paint) this.d).setAlpha(ave.q1(i / 255.0f, ((int[]) obj2)[0]));
+                return;
+            case 3:
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((Drawable) obj).setColorFilter(colorFilter);
+                ((Drawable) this.c).setColorFilter(colorFilter);
+                return;
+            case 1:
+                ((Paint) obj).setColorFilter(colorFilter);
+                return;
+            case 2:
+                ((Paint) this.d).setColorFilter(colorFilter);
+                return;
+            case 3:
+            default:
+                return;
+        }
+    }
+
+    private final void b(int i) {
+    }
+
+    private final void c(int i) {
+    }
+
+    private final void e(ColorFilter colorFilter) {
+    }
+
+    private final void f(ColorFilter colorFilter) {
+    }
+
+    public sd() {
+        this.a = (byte) 1;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new Rect();
+        this.d = new Rect();
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC));
+        paint.setColor(-16777216);
+    }
+
+    public sd(hc2 hc2Var, int[] iArr, Paint paint) {
+        this.a = (byte) 2;
+        this.b = hc2Var;
+        this.c = iArr;
+        this.d = paint;
+    }
+
+    public sd(Context context) {
+        this.a = (byte) 0;
+        this.d = new un(new rd(this, (byte) 0), 1200L, t43.h, 0);
+        this.b = c50.e(context, 2131231502);
+        this.c = c50.e(context, 2131231503);
+    }
+
+    public sd(s sVar) {
+        this.a = (byte) 3;
+        this.d = sVar;
+        this.b = new PorterDuffColorFilter(-14013910, PorterDuff.Mode.SRC_IN);
+        this.c = new Rect();
     }
 }

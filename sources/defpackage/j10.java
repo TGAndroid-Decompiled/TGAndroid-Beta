@@ -1,17 +1,23 @@
 package defpackage;
 
+import android.content.BroadcastReceiver;
 import android.content.Context;
-import android.view.View;
-public final class j10 extends View {
-    public final float a;
+import android.content.Intent;
+public final class j10 extends BroadcastReceiver {
+    public final y74 a;
+    public final zjb b;
+    public final gk4 c;
 
-    public j10(Context context, float f) {
-        super(context);
-        this.a = f;
+    public j10(gk4 gk4Var, zjb zjbVar, y74 y74Var) {
+        this.c = gk4Var;
+        this.b = zjbVar;
+        this.a = y74Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (View.MeasureSpec.getSize(i) * this.a), 1073741824), i2);
+    public final void onReceive(Context context, Intent intent) {
+        if ("android.media.AUDIO_BECOMING_NOISY".equals(intent.getAction())) {
+            this.b.f(new mz(this, (byte) 5));
+        }
     }
 }

@@ -1,14 +1,25 @@
 package defpackage;
 
-import android.graphics.Paint;
-public interface bhe {
-    Paint getHeaderPaint();
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class bhe extends TLMethod {
+    public int offer_msg_id;
 
-    Paint getLinePaint();
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return g8d.a(inputSerializedData, i, z);
+    }
 
-    Paint getStripPaint();
+    @Override
+    public final String getName() {
+        return "payments.declineStarGiftOnchainOffer";
+    }
 
-    void i(vge vgeVar, int i);
-
-    vge k(ikc ikcVar, int i);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1511098022);
+        outputSerializedData.writeInt32(this.offer_msg_id);
+    }
 }

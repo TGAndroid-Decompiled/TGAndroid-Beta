@@ -17,7 +17,7 @@ public final class d extends AnimatorListenerAdapter {
         l lVar = this.b;
         switch (b) {
             case 0:
-                ay ayVar = lVar.O;
+                wx wxVar = lVar.O;
                 if (lVar.j0.e) {
                     lVar.y0[0].setBackgroundDrawable(null);
                     k[] kVarArr = lVar.y0;
@@ -27,26 +27,26 @@ public final class d extends AnimatorListenerAdapter {
                     lVar.l0.i();
                     lVar.e1.a(lVar.y0[0].getBackgroundColor(), true);
                     lVar.f1.a(lVar.y0[1].getBackgroundColor(), true);
-                    if (ayVar != null) {
-                        ayVar.z();
+                    if (wxVar != null) {
+                        wxVar.z();
                     }
-                    Object n = sh4.n(1, lVar.h0);
+                    Object o = of4.o(1, lVar.h0);
                     lVar.T0.Q(lVar.y0[0].b);
-                    yje yjeVar = lVar.T0;
-                    yjeVar.z0 = lVar.y0[0].d;
-                    yjeVar.e(true);
+                    ate ateVar = lVar.T0;
+                    ateVar.z0 = lVar.y0[0].d;
+                    ateVar.e(true);
                     lVar.g0(false);
                     lVar.d0();
                     lVar.y0[1].a();
                     lVar.y0[1].setVisibility(8);
-                    if (n instanceof ix) {
-                        ((ix) n).a();
+                    if (o instanceof ex) {
+                        ((ex) o).a();
                     }
-                    if (n instanceof d5d) {
-                        fzf.o((d5d) n);
+                    if (o instanceof tcd) {
+                        x6g.o((tcd) o);
                     }
-                } else if (ayVar != null) {
-                    ayVar.release();
+                } else if (wxVar != null) {
+                    wxVar.release();
                     lVar.p();
                 } else {
                     lVar.S();
@@ -67,24 +67,24 @@ public final class d extends AnimatorListenerAdapter {
                     lVar.l0.i();
                     lVar.e1.a(lVar.y0[0].getBackgroundColor(), true);
                     lVar.f1.a(lVar.y0[1].getBackgroundColor(), true);
-                    ay ayVar2 = lVar.O;
-                    if (ayVar2 != null) {
-                        ayVar2.z();
+                    wx wxVar2 = lVar.O;
+                    if (wxVar2 != null) {
+                        wxVar2.z();
                     }
-                    Object n2 = sh4.n(1, lVar.h0);
+                    Object o2 = of4.o(1, lVar.h0);
                     lVar.T0.Q(lVar.y0[0].b);
-                    yje yjeVar2 = lVar.T0;
-                    yjeVar2.z0 = lVar.y0[0].d;
-                    yjeVar2.e(true);
+                    ate ateVar2 = lVar.T0;
+                    ateVar2.z0 = lVar.y0[0].d;
+                    ateVar2.e(true);
                     lVar.g0(false);
                     lVar.d0();
                     lVar.y0[1].a();
                     lVar.y0[1].setVisibility(8);
-                    if (n2 instanceof ix) {
-                        ((ix) n2).a();
+                    if (o2 instanceof ex) {
+                        ((ex) o2).a();
                     }
-                    if (n2 instanceof d5d) {
-                        fzf.o((d5d) n2);
+                    if (o2 instanceof tcd) {
+                        x6g.o((tcd) o2);
                     }
                 } else {
                     lVar.S();
@@ -97,7 +97,7 @@ public final class d extends AnimatorListenerAdapter {
                 return;
             default:
                 ArticleViewer$WindowView articleViewer$WindowView3 = lVar.j0;
-                ay ayVar3 = lVar.O;
+                wx wxVar3 = lVar.O;
                 if (articleViewer$WindowView3.e) {
                     lVar.y0[0].setBackgroundDrawable(null);
                     k[] kVarArr3 = lVar.y0;
@@ -107,26 +107,26 @@ public final class d extends AnimatorListenerAdapter {
                     lVar.l0.i();
                     lVar.e1.a(lVar.y0[0].getBackgroundColor(), true);
                     lVar.f1.a(lVar.y0[1].getBackgroundColor(), true);
-                    if (ayVar3 != null) {
-                        ayVar3.z();
+                    if (wxVar3 != null) {
+                        wxVar3.z();
                     }
-                    Object n3 = sh4.n(1, lVar.h0);
+                    Object o3 = of4.o(1, lVar.h0);
                     lVar.T0.Q(lVar.y0[0].b);
-                    yje yjeVar3 = lVar.T0;
-                    yjeVar3.z0 = lVar.y0[0].d;
-                    yjeVar3.e(true);
+                    ate ateVar3 = lVar.T0;
+                    ateVar3.z0 = lVar.y0[0].d;
+                    ateVar3.e(true);
                     lVar.g0(false);
                     lVar.d0();
                     lVar.y0[1].a();
                     lVar.y0[1].setVisibility(8);
-                    if (n3 instanceof ix) {
-                        ((ix) n3).a();
+                    if (o3 instanceof ex) {
+                        ((ex) o3).a();
                     }
-                    if (n3 instanceof d5d) {
-                        fzf.o((d5d) n3);
+                    if (o3 instanceof tcd) {
+                        x6g.o((tcd) o3);
                     }
-                } else if (ayVar3 != null) {
-                    ayVar3.release();
+                } else if (wxVar3 != null) {
+                    wxVar3.release();
                     lVar.p();
                 } else {
                     lVar.S();

@@ -1,18 +1,12 @@
 package defpackage;
-public enum d7h implements wth {
-    RESULT_UNKNOWN(0),
-    RESULT_SUCCESS(1),
-    RESULT_FAIL(2),
-    RESULT_SKIPPED(3);
-    
-    public final byte a;
 
-    d7h(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final String toString() {
-        return "<" + d7h.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+import java.util.List;
+public abstract class d7h {
+    public static String a(String str) {
+        if (str != null) {
+            return rpg.a(new rpg(str, (List) null));
+        }
+        qf6.j("applicationId cannot be null");
+        return null;
     }
 }

@@ -1,34 +1,45 @@
 package defpackage;
-public final class ag5 implements Runnable {
-    public final byte a;
-    public final bg5 b;
 
-    public ag5(bg5 bg5Var, byte b) {
+import android.view.View;
+public final class ag5 implements ws4, te, lx7 {
+    public final byte a;
+    public final mg5 b;
+
+    public ag5(mg5 mg5Var, byte b) {
         this.a = b;
-        this.b = bg5Var;
+        this.b = mg5Var;
     }
 
     @Override
-    public final void run() {
+    public final qbg V0(View view, qbg qbgVar) {
+        int i = pm.J0(qbgVar, false).d;
+        mg5 mg5Var = this.b;
+        mg5Var.q0 = i;
+        b10 b10Var = mg5Var.J;
+        if (b10Var != null) {
+            b10Var.setPadding(0, 0, 0, i);
+        }
+        mg5Var.s0();
+        mg5Var.q0();
+        return qbg.b;
+    }
+
+    @Override
+    public final void a(int i) {
+        mg5 mg5Var = this.b;
+        mg5Var.b.a(Math.min(i, mg5Var.g0));
+    }
+
+    @Override
+    public final void q(bf bfVar, int i) {
         byte b = this.a;
-        bg5 bg5Var = this.b;
+        mg5 mg5Var = this.b;
         switch (b) {
-            case 0:
-                ub ubVar = bg5Var.b;
-                if (ubVar != null) {
-                    ubVar.setVisibility(0);
-                }
-                nm.i3(new ag5(bg5Var, (byte) 2), 16L);
-                return;
             case 1:
-                ub ubVar2 = bg5Var.b;
-                if (ubVar2 != null) {
-                    ubVar2.setVisibility(4);
-                    return;
-                }
+                mg5Var.z0();
                 return;
             default:
-                bg5Var.b();
+                mg5Var.finishFragment();
                 return;
         }
     }

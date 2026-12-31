@@ -1,196 +1,57 @@
 package defpackage;
 
-import android.text.SpannableString;
-import android.text.Spanned;
-import android.view.KeyEvent;
-import android.view.View;
+import android.graphics.Path;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class k78 implements w44 {
-    public final q78 a;
+public final class k78 {
+    private Path a = new Path();
+    public float b = -1.0f;
+    public final ArrayList c = new ArrayList();
 
-    public k78(q78 q78Var) {
-        this.a = q78Var;
-    }
-
-    @Override
-    public final boolean A() {
-        return false;
-    }
-
-    @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final int d() {
-        return 0;
-    }
-
-    @Override
-    public final boolean e() {
-        return false;
-    }
-
-    @Override
-    public final boolean g() {
-        return false;
-    }
-
-    @Override
-    public final boolean i() {
-        return false;
-    }
-
-    @Override
-    public final boolean j() {
-        by3 editText = ((pje) this.a.n0).getEditText();
-        if (editText == null || editText.length() == 0) {
-            return false;
-        }
-        editText.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
-    }
-
-    @Override
-    public final void k(String str) {
-        pje pjeVar;
-        by3 editText;
-        lz3[] lz3VarArr;
-        o74 o74Var = this.a.n0;
-        if (!(o74Var instanceof pje) || (editText = (pjeVar = (pje) o74Var).getEditText()) == null) {
-            return;
-        }
-        int selectionEnd = editText.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
+    public final void a(String str, float f) {
         try {
-            CharSequence m = oz3.m(str, pjeVar.getFontMetricsInt(), false, null, 0);
-            if ((m instanceof Spanned) && (lz3VarArr = (lz3[]) ((Spanned) m).getSpans(0, m.length(), lz3.class)) != null) {
-                for (lz3 lz3Var : lz3VarArr) {
-                    lz3Var.b = 0.85f;
+            ?? obj = new Object();
+            obj.a = new ArrayList();
+            obj.b = f * 1.0f;
+            String[] split = str.split(" ");
+            int i = 0;
+            while (i < split.length) {
+                char charAt = split[i].charAt(0);
+                if (charAt != 'C') {
+                    if (charAt != 'L') {
+                        if (charAt == 'M') {
+                            ?? obj2 = new Object();
+                            obj2.a = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
+                            i += 2;
+                            obj2.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
+                            obj.a.add(obj2);
+                        }
+                    } else {
+                        ?? obj3 = new Object();
+                        obj3.a = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
+                        i += 2;
+                        obj3.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
+                        obj.a.add(obj3);
+                    }
+                } else {
+                    ?? obj4 = new Object();
+                    obj4.c = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
+                    obj4.d = (Float.parseFloat(split[i + 2]) - 28.0f) * 0.293f;
+                    obj4.e = (Float.parseFloat(split[i + 3]) - 26.0f) * 0.293f;
+                    obj4.f = (Float.parseFloat(split[i + 4]) - 28.0f) * 0.293f;
+                    obj4.a = (Float.parseFloat(split[i + 5]) - 26.0f) * 0.293f;
+                    i += 6;
+                    obj4.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
+                    obj.a.add(obj4);
                 }
+                i++;
             }
-            editText.setText(editText.getText().insert(selectionEnd, m));
-            int length = selectionEnd + m.length();
-            editText.setSelection(length, length);
+            this.c.add(obj);
         } catch (Exception e) {
-            ug4.g(e, true);
+            qe4.g(e, true);
         }
     }
 
-    @Override
-    public final void n() {
-        q78 q78Var = this.a;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, q78Var.m1, q78Var.getContext());
-        String M0 = fj6.M0(2131751991, null);
-        ze zeVar = alertDialog$Builder.a;
-        zeVar.V = M0;
-        zeVar.X = fj6.M0(2131751992, null);
-        alertDialog$Builder.j(fj6.M0(2131752022, null), new c18(this, (byte) 5));
-        alertDialog$Builder.g(fj6.M0(2131752532, null), null);
-        alertDialog$Builder.o();
-    }
-
-    @Override
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override
-    public final void v(long j, TLRPC.Document document, String str, boolean z) {
-        nn nnVar;
-        by3 editText = ((pje) this.a.n0).getEditText();
-        if (editText == null) {
-            return;
-        }
-        int selectionEnd = editText.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            SpannableString spannableString = new SpannableString(str);
-            if (document != null) {
-                nnVar = new nn(document.id, 1.0f, editText.getPaint().getFontMetricsInt());
-                nnVar.document = document;
-            } else {
-                nnVar = new nn(j, 1.0f, editText.getPaint().getFontMetricsInt());
-            }
-            spannableString.setSpan(nnVar, 0, spannableString.length(), 33);
-            editText.setText(editText.getText().insert(selectionEnd, spannableString));
-            int length = selectionEnd + spannableString.length();
-            editText.setSelection(length, length);
-        } catch (Exception e) {
-            ug4.g(e, true);
-        }
-    }
-
-    @Override
-    public final boolean y() {
-        return false;
-    }
-
-    @Override
-    public final void p() {
-    }
-
-    @Override
-    public final void s() {
-    }
-
-    @Override
-    public final void u() {
-    }
-
-    @Override
-    public final void f(y4f y4fVar) {
-    }
-
-    @Override
-    public final void h(int i) {
-    }
-
-    @Override
-    public final void m(juc jucVar) {
-    }
-
-    @Override
-    public final void q(int i) {
-    }
-
-    @Override
-    public final void r(ArrayList arrayList) {
-    }
-
-    @Override
-    public final void x(long j) {
-    }
-
-    @Override
-    public final void z(juc jucVar) {
-    }
-
-    @Override
-    public final void c(Object obj, Object obj2) {
-    }
-
-    @Override
-    public final void l(TLRPC.StickerSet stickerSet, oac oacVar, boolean z) {
-    }
-
-    @Override
-    public final void t(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override
-    public final void w(View view, TLRPC.Document document, String str, Object obj, yb7 yb7Var, boolean z, int i) {
+    public final void b(android.graphics.Canvas r20, android.graphics.Paint r21, float r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k78.b(android.graphics.Canvas, android.graphics.Paint, float):void");
     }
 }

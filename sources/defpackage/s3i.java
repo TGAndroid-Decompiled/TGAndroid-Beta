@@ -1,27 +1,24 @@
 package defpackage;
+public enum s3i implements mxg {
+    UNKNOWN_FORMAT(0),
+    NV16(1),
+    NV21(2),
+    YV12(3),
+    YUV_420_888(7),
+    JPEG(8),
+    BITMAP(4),
+    CM_SAMPLE_BUFFER_REF(5),
+    UI_IMAGE(6),
+    CV_PIXEL_BUFFER_REF(9);
+    
+    public final byte a;
 
-import android.content.Context;
-import android.widget.TextView;
-public abstract class s3i {
-    public static od6 a(Context context, float f, int i, boolean z, ule uleVar) {
-        int i2 = yle.Rc;
-        od6 od6Var = new od6(context, null);
-        od6Var.setTextSize(1, f);
-        ane.X(od6Var, i, uleVar);
-        ane.G(od6Var, i2, uleVar);
-        if (z) {
-            od6Var.setTypeface(nm.o());
-        }
-        return od6Var;
+    s3i(int i) {
+        this.a = i;
     }
 
-    public static TextView b(Context context, float f, int i, boolean z, ule uleVar) {
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, f);
-        ane.X(textView, i, uleVar);
-        if (z) {
-            textView.setTypeface(nm.o());
-        }
-        return textView;
+    @Override
+    public final int zza() {
+        return this.a;
     }
 }

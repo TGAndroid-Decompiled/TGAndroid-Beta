@@ -1,31 +1,45 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-public final class nrf extends u6f {
-    public static final int b = 0;
+public final class nrf implements gb9, hb9 {
+    public final trf a;
 
-    static {
-        u6f.h(new u6f());
+    public nrf(trf trfVar) {
+        this.a = trfVar;
     }
 
     @Override
-    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
-        ((orf) view).a(v6fVar.k, v6fVar.m, v6fVar.n);
+    public final void e(float f, float f2, int i, View view) {
+        trf trfVar = this.a;
+        srf srfVar = trfVar.H;
+        if (srfVar == null || srfVar.c()) {
+            rrf rrfVar = (rrf) view;
+            if (i == trfVar.J && trfVar.H != null) {
+                return;
+            }
+            sjf sjfVar = trfVar.p0;
+            if (sjfVar != null && ((Boolean) sjfVar.h(Integer.valueOf(rrfVar.a.a), Integer.valueOf(i))).booleanValue()) {
+                return;
+            }
+            trfVar.f(rrfVar.a.a, i);
+        }
     }
 
     @Override
-    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
-        return new orf(context, uleVar);
+    public final boolean f(int i, View view) {
+        sjf sjfVar = this.a.b;
+        if (sjfVar == null) {
+            return false;
+        }
+        return ((Boolean) sjfVar.h(Integer.valueOf(((rrf) view).a.a), view)).booleanValue();
     }
 
     @Override
-    public final boolean f() {
+    public final boolean u(View view) {
         return false;
     }
 
     @Override
-    public final boolean g() {
-        return true;
+    public final void o(View view, float f, float f2) {
     }
 }

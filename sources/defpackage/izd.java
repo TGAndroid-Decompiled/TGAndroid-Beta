@@ -6,21 +6,21 @@ import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class izd extends TLMethod {
-    public int shortcut_id;
+    public boolean offline;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "messages.deleteQuickReplyShortcut";
+        return "account.updateStatus";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1019234112);
-        outputSerializedData.writeInt32(this.shortcut_id);
+        outputSerializedData.writeInt32(1713919532);
+        outputSerializedData.writeBool(this.offline);
     }
 }

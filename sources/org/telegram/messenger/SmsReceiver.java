@@ -20,8 +20,8 @@ public class SmsReceiver extends BroadcastReceiver {
         d = true;
         b = "error";
         String str = "OTHER";
-        if (th instanceof np) {
-            String a2 = nfh.a(((np) th).getStatusCode());
+        if (th instanceof pp) {
+            String a2 = loh.a(((pp) th).getStatusCode());
             if (a2.matches("[A-Z_]{1,32}")) {
                 str = a2;
             }
@@ -42,8 +42,8 @@ public class SmsReceiver extends BroadcastReceiver {
                 SharedPreferences sharedPreferences = a.b.getSharedPreferences("mainconfig", 0);
                 String string = sharedPreferences.getString("sms_hash", null);
                 if ("com.google.android.gms.auth.api.phone.SMS_RETRIEVED".equals(intent.getAction())) {
-                    synchronized (nm.k) {
-                        z = nm.j;
+                    synchronized (pm.k) {
+                        z = pm.j;
                     }
                     if (z) {
                         Bundle extras = intent.getExtras();
@@ -57,7 +57,7 @@ public class SmsReceiver extends BroadcastReceiver {
                                 c = "TIMEOUT";
                             } else {
                                 b = "error";
-                                String a2 = nfh.a(i);
+                                String a2 = loh.a(i);
                                 if (!a2.matches("[A-Z_]{1,32}")) {
                                     a2 = "OTHER";
                                 }
@@ -81,12 +81,12 @@ public class SmsReceiver extends BroadcastReceiver {
                                 SharedPreferences.Editor edit = sharedPreferences.edit();
                                 edit.putString("sms_hash_code", string + "|" + replace).commit();
                             }
-                            nm.h3(new ow2(replace, (byte) 8));
+                            pm.h3(new av2(replace, (byte) 8));
                         }
                     }
                 }
             } catch (Throwable th) {
-                ug4.g(th, true);
+                qe4.g(th, true);
             }
         }
     }

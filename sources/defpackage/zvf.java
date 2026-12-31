@@ -1,59 +1,33 @@
 package defpackage;
-
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class zvf extends Drawable {
-    public final Paint a = new Paint(1);
-    public final boolean b;
+public final class zvf implements Runnable {
+    public final byte a;
+    public final ewf b;
     public final int c;
 
-    public zvf(int i, boolean z) {
-        this.b = z;
+    public zvf(ewf ewfVar, int i, byte b) {
+        this.a = b;
+        this.b = ewfVar;
         this.c = i;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        float exactCenterX = bounds.exactCenterX();
-        float exactCenterY = bounds.exactCenterY();
-        float min = Math.min(bounds.width(), bounds.height()) / 2.0f;
-        Paint paint = this.a;
-        paint.setColor(-1);
-        canvas.drawCircle(exactCenterX, exactCenterY, min, paint);
-        paint.setColor(this.c);
-        float f = 0.5927778f * min;
-        float f2 = min * 0.14833334f;
-        canvas.drawRoundRect(exactCenterX - f, exactCenterY - f2, exactCenterX + f, exactCenterY + f2, f2, f2, paint);
-        if (this.b) {
-            canvas.drawRoundRect(exactCenterX - f2, exactCenterY - f, exactCenterX + f2, exactCenterY + f, f2, f2, paint);
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        ewf ewfVar = this.b;
+        switch (b) {
+            case 0:
+                pm.h3(new zvf(ewfVar, i, (byte) 2));
+                return;
+            case 1:
+                pm.h3(new zvf(ewfVar, i, (byte) 3));
+                return;
+            case 2:
+                ewfVar.c(i);
+                return;
+            default:
+                ewfVar.a(i);
+                return;
         }
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return nm.M(18.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return nm.M(18.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

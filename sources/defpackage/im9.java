@@ -1,13 +1,8 @@
 package defpackage;
+public final class im9 {
+    public final om9 a;
 
-import android.view.View;
-public final class im9 extends a8 {
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = nm.M(250.0f);
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
+    public im9(om9 om9Var) {
+        this.a = om9Var;
     }
 }

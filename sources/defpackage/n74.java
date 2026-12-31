@@ -1,78 +1,64 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.DashPathEffect;
-import android.graphics.Paint;
-import android.widget.FrameLayout;
-public abstract class n74 extends FrameLayout {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public int d;
-    public final sn e;
-    public boolean f;
-    public final o74 h;
+import android.os.Bundle;
+public final class n74 extends Exception {
+    public static final String H;
+    public static final String I;
+    public static final String J;
+    public static final String w;
+    public static final String x;
+    public static final String y;
+    public final int a;
+    public final long b;
+    public final Bundle c;
+    public final byte d;
+    public final String e;
+    public final int f;
+    public final qq4 h;
+    public final int n;
+    public final k37 r;
+    public final boolean s;
 
-    public n74(o74 o74Var, Context context) {
-        super(context);
-        this.h = o74Var;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        Paint paint3 = new Paint(1);
-        this.c = paint3;
-        this.e = new sn(this, 0L, 250L, i63.h);
-        this.f = true;
-        setWillNotDraw(false);
-        paint.setColor(-1);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setStrokeWidth(nm.M(2.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setPathEffect(new DashPathEffect(new float[]{nm.M(10.0f), nm.M(10.0f)}, 0.5f));
-        paint.setShadowLayer(nm.O(0.75f), 0.0f, 0.0f, 1342177280);
-        paint2.setColor(-15033089);
-        paint3.setColor(-1);
-        paint3.setStyle(style);
-        paint3.setStrokeWidth(nm.O(2.66f));
-        paint3.setShadowLayer(nm.O(0.75f), 0.0f, 0.0f, 1342177280);
+    static {
+        String str = pjf.a;
+        w = "0";
+        x = "1";
+        y = "2";
+        H = "3";
+        I = "4";
+        J = "5";
     }
 
-    public int a(float f, float f2) {
-        float M = nm.M(19.5f);
-        float M2 = nm.M(1.0f) + M;
-        float f3 = M2 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f3;
-        float x = oq1.x(getMeasuredHeight(), f3, 2.0f, M2);
-        if (f > M2 - M && f2 > x - M && f < M2 + M && f2 < x + M) {
-            return 1;
-        }
-        float f4 = M2 + measuredWidth;
-        if (f > f4 - M && f2 > x - M && f < f4 + M && f2 < x + M) {
-            return 2;
-        }
-        return 0;
+    public n74(int r14, java.lang.Throwable r15, int r16, java.lang.String r17, int r18, defpackage.qq4 r19, int r20, defpackage.k37 r21, boolean r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n74.<init>(int, java.lang.Throwable, int, java.lang.String, int, qq4, int, k37, boolean):void");
     }
 
-    public final void b() {
-        o74 o74Var = this.h;
-        ag9 selectionBounds = o74Var.getSelectionBounds();
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) getLayoutParams();
-        layoutParams.leftMargin = (int) selectionBounds.a;
-        layoutParams.topMargin = (int) selectionBounds.b;
-        layoutParams.width = (int) selectionBounds.c;
-        layoutParams.height = (int) selectionBounds.d;
-        setLayoutParams(layoutParams);
-        setRotation(o74Var.getRotation());
+    public final n74 a(k37 k37Var) {
+        String message = getMessage();
+        String str = pjf.a;
+        return new n74(message, getCause(), this.a, this.d, this.e, this.f, this.h, this.n, k37Var, this.b, this.s);
     }
 
-    public float getShowAlpha() {
-        return this.e.e(this.f);
+    public n74(String str, Throwable th, int i, int i2, String str2, int i3, qq4 qq4Var, int i4, k37 k37Var, long j, boolean z) {
+        super(str, th);
+        Bundle bundle = Bundle.EMPTY;
+        Bundle bundle2 = Bundle.EMPTY;
+        this.a = i;
+        this.c = bundle2;
+        this.b = j;
+        boolean z2 = false;
+        a7i.f(!z || i2 == 1);
+        a7i.f((th != null || i2 == 3) ? true : z2);
+        this.d = i2;
+        this.e = str2;
+        this.f = i3;
+        this.h = qq4Var;
+        this.n = i4;
+        this.r = k37Var;
+        this.s = z;
     }
 
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.n74.onTouchEvent(android.view.MotionEvent):boolean");
+    public n74(int i, Exception exc, int i2) {
+        this(i, exc, i2, null, -1, null, 4, null, false);
     }
 }

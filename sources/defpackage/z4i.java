@@ -1,17 +1,17 @@
 package defpackage;
-public abstract class z4i {
-    public static s4i a;
+public final class z4i implements lw7 {
+    public static final z4i a = new Object();
 
-    public static synchronized n3i a(b2i b2iVar) {
-        n3i n3iVar;
-        synchronized (z4i.class) {
-            s4i s4iVar = a;
-            if (s4iVar == null) {
-                s4iVar = new s4i((byte) 0);
-                a = s4iVar;
-            }
-            n3iVar = (n3i) s4iVar.c(b2iVar);
+    static {
+        emg.o(emg.i(vvg.class, emg.m(emg.i(vvg.class, new qtg(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
         }
-        return n3iVar;
+        throw new ClassCastException();
     }
 }

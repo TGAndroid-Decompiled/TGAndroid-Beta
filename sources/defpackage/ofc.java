@@ -1,30 +1,36 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class ofc extends aec {
-    @Override
-    public final String getName() {
-        return "messageActionGroupCall";
-    }
+public final class ofc extends nfc {
+    public final byte a;
 
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.call = y6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.duration = inputSerializedData.readInt32(z);
+    public ofc(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.vcard = "";
+                return;
+            default:
+                return;
         }
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2047704898);
-        outputSerializedData.writeInt32(this.flags);
-        this.call.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.duration);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        switch (this.a) {
+            case 0:
+                this.phone_number = inputSerializedData.readString(z);
+                this.first_name = inputSerializedData.readString(z);
+                this.last_name = inputSerializedData.readString(z);
+                this.vcard = inputSerializedData.readString(z);
+                this.user_id = inputSerializedData.readInt32(z);
+                return;
+            default:
+                this.phone_number = inputSerializedData.readString(z);
+                this.first_name = inputSerializedData.readString(z);
+                this.last_name = inputSerializedData.readString(z);
+                this.user_id = inputSerializedData.readInt32(z);
+                return;
         }
     }
 }

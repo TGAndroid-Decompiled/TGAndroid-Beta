@@ -1,21 +1,23 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.text.StaticLayout;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class uob {
-    public final EditTextBoldCursor a;
-    public StaticLayout b;
-    public StaticLayout c;
-    public StaticLayout d;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public float h;
-    public float i;
-    public ValueAnimator j;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class uob extends tnb {
+    public kxb invite;
 
-    public uob(EditTextBoldCursor editTextBoldCursor) {
-        this.a = editTextBoldCursor;
+    @Override
+    public final String getName() {
+        return "channelAdminLogEventActionExportedInviteRevoke";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.invite = kxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1091179342);
+        this.invite.serializeToStream(outputSerializedData);
     }
 }

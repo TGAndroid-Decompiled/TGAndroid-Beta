@@ -1,44 +1,36 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.tl.TL_keyboard;
-public final class ps9 implements nx3, rs9 {
-    public final byte a;
-    public final es9 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import org.telegram.messenger.camera.CameraView;
+public final class ps9 extends CameraView {
+    private final Path a;
+    public final qs9 b;
 
-    public ps9(es9 es9Var, byte b) {
-        this.a = b;
-        this.b = es9Var;
+    public ps9(qs9 qs9Var, Context context) {
+        super(context, true, false);
+        this.b = qs9Var;
+        this.a = new Path();
     }
 
     @Override
-    public final void a(String str) {
-        byte b = this.a;
-        es9 es9Var = this.b;
-        switch (b) {
-            case 0:
-                if (!TextUtils.isEmpty(str)) {
-                    TL_keyboard.TL_inlineButtonTypeUrl tL_inlineButtonTypeUrl = new TL_keyboard.TL_inlineButtonTypeUrl();
-                    tL_inlineButtonTypeUrl.url = str;
-                    es9Var.a(tL_inlineButtonTypeUrl);
-                    return;
-                }
-                return;
-            default:
-                if (!TextUtils.isEmpty(str)) {
-                    TL_keyboard.TL_inlineButtonTypeCopy tL_inlineButtonTypeCopy = new TL_keyboard.TL_inlineButtonTypeCopy();
-                    tL_inlineButtonTypeCopy.copy_text = str;
-                    es9Var.a(tL_inlineButtonTypeCopy);
-                    return;
-                }
-                return;
-        }
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        this.a.rewind();
+        this.a.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth() / 2.0f, getHeight() / 2.0f), Path.Direction.CW);
+        canvas.clipPath(this.a);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final void run(long j) {
-        TL_keyboard.TL_inlineButtonTypeUserProfile tL_inlineButtonTypeUserProfile = new TL_keyboard.TL_inlineButtonTypeUserProfile();
-        tL_inlineButtonTypeUserProfile.user_id = j;
-        this.b.a(tL_inlineButtonTypeUserProfile);
+    public final void receivedAmplitude(double d) {
+        ((yc1) this.b).J.setAmplitude(d);
+    }
+
+    @Override
+    public final boolean square() {
+        return true;
     }
 }

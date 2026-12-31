@@ -1,22 +1,50 @@
 package defpackage;
+public final class wk1 extends yk1 {
+    public static final wk1 c = new wk1("CharMatcher.any()", (byte) 0);
+    public static final wk1 d = new wk1("CharMatcher.ascii()", (byte) 1);
+    public static final wk1 e = new wk1("CharMatcher.javaIsoControl()", (byte) 2);
+    public static final wk1 f = new wk1("CharMatcher.none()", (byte) 3);
+    public final String a;
+    public final byte b;
 
-import org.telegram.tgnet.tl.TL_stars;
-public final class wk1 {
-    public String b;
-    public String c;
-    public long d;
-    public long e;
-    public String f;
-    public boolean g;
-    public String h;
-    public long j;
-    public boolean a = true;
-    public TL_stars.StarsAmount i = TL_stars.StarsAmount.ofStars(0);
+    public wk1(String str, byte b) {
+        this.b = b;
+        this.a = str;
+    }
 
-    public static wk1 a(String str, String str2) {
-        wk1 wk1Var = new wk1();
-        wk1Var.b = str;
-        wk1Var.c = str2;
-        return wk1Var;
+    @Override
+    public final boolean b(char c2) {
+        switch (this.b) {
+            case 0:
+                return true;
+            case 1:
+                if (c2 <= 127) {
+                    return true;
+                }
+                return false;
+            case 2:
+                if (c2 > 31 && (c2 < 127 || c2 > 159)) {
+                    return false;
+                }
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    @Override
+    public final cl1 c() {
+        switch (this.b) {
+            case 0:
+                return f;
+            case 3:
+                return c;
+            default:
+                return super.c();
+        }
+    }
+
+    public final String toString() {
+        return this.a;
     }
 }

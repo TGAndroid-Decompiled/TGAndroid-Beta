@@ -1,16 +1,17 @@
 package defpackage;
-public final class ntg extends h5g {
-    public hi0 b;
-    public final int c;
+public final class ntg implements lw7 {
+    public static final ntg a = new Object();
 
-    public ntg(hi0 hi0Var, int i) {
-        super("com.google.android.gms.common.internal.IGmsCallbacks", (byte) 6);
-        this.b = hi0Var;
-        this.c = i;
+    static {
+        emg.o(emg.h(amg.class, emg.l(emg.h(amg.class, emg.l(emg.h(amg.class, new tkg(1)), 2)), 3)));
     }
 
     @Override
-    public final boolean d(int r8, android.os.Parcel r9, android.os.Parcel r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ntg.d(int, android.os.Parcel, android.os.Parcel):boolean");
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

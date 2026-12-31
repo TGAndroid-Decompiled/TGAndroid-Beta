@@ -1,27 +1,27 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class jgd extends igd {
-    public ArrayList<uoc> tags = new ArrayList<>();
+import org.telegram.tgnet.TLObject;
+public final class jgd extends TLObject {
+    public String digital_credential_payload;
+    public String nonce;
 
     @Override
     public final String getName() {
-        return "messages.savedReactionTags";
+        return "auth.firebasePnvIntent";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.tags = Vector.deserialize(inputSerializedData, new bgd((byte) 1), z);
-        this.hash = inputSerializedData.readInt64(z);
+        this.nonce = inputSerializedData.readString(z);
+        this.digital_credential_payload = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(844731658);
-        Vector.serialize(outputSerializedData, this.tags);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(-547700724);
+        outputSerializedData.writeString(this.nonce);
+        outputSerializedData.writeString(this.digital_credential_payload);
     }
 }

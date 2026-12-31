@@ -1,4 +1,3 @@
 package defpackage;
-public interface ipe {
-    void run();
+public final class ipe extends o53 {
 }

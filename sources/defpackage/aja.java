@@ -1,137 +1,77 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Parcel;
-import android.os.RemoteException;
-public abstract class aja {
-    public static final zl6 b = new zl6("Session", null);
-    public final jgg a;
+import java.util.Collections;
+import org.telegram.tgnet.TLObject;
+public final class aja implements Runnable {
+    public final byte a;
+    public final tla b;
+    public final jxb c;
+    public final int d;
+    public final int e;
+    public final TLObject f;
 
-    public aja(Context context, String str, String str2) {
-        jgg jggVar;
-        try {
-            jggVar = wcg.b(context).b0(str, str2, new xbg(this));
-        } catch (RemoteException | so7 e) {
-            wcg.a.a(e, "Unable to call %s on %s.", "newSessionImpl", rdg.class.getSimpleName());
-            jggVar = null;
-        }
-        this.a = jggVar;
+    public aja(tla tlaVar, jxb jxbVar, int i, int i2, TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = tlaVar;
+        this.c = jxbVar;
+        this.d = i;
+        this.e = i2;
+        this.f = tLObject;
     }
 
-    public final String a() {
-        ryh.e("Must be called from the main thread.");
-        jgg jggVar = this.a;
-        if (jggVar != null) {
-            try {
-                wfg wfgVar = (wfg) jggVar;
-                Parcel T = wfgVar.T(wfgVar.R(), 3);
-                String readString = T.readString();
-                T.recycle();
-                return readString;
-            } catch (RemoteException e) {
-                b.a(e, "Unable to call %s on %s.", "getSessionId", jgg.class.getSimpleName());
-            }
-        }
-        return null;
-    }
-
-    public final boolean b() {
-        boolean z;
-        ryh.e("Must be called from the main thread.");
-        jgg jggVar = this.a;
-        if (jggVar != null) {
-            try {
-                wfg wfgVar = (wfg) jggVar;
-                Parcel T = wfgVar.T(wfgVar.R(), 5);
-                int i = jmg.a;
-                if (T.readInt() != 0) {
-                    z = true;
-                } else {
-                    z = false;
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                tla tlaVar = this.b;
+                ws7.f(tlaVar.k1.getCurrentAccount()).d(new aja(tlaVar, this.c, this.d, this.e, this.f, (byte) 1));
+                return;
+            default:
+                tla tlaVar2 = this.b;
+                kla[] klaVarArr = tlaVar2.i1;
+                if (this.c == null) {
+                    int i = this.e;
+                    kla klaVar = klaVarArr[i];
+                    if (this.d == klaVar.p) {
+                        wod wodVar = (wod) this.f;
+                        klaVar.e.clear();
+                        int size = wodVar.positions.size();
+                        int i2 = 0;
+                        for (int i3 = 0; i3 < size; i3++) {
+                            otc otcVar = wodVar.positions.get(i3);
+                            int i4 = otcVar.date;
+                            if (i4 != 0) {
+                                ?? obj = new Object();
+                                obj.c = i4;
+                                obj.d = otcVar.msg_id;
+                                obj.b = otcVar.offset;
+                                obj.a = rf6.e0(i4, true);
+                                klaVarArr[i].e.add(obj);
+                            }
+                        }
+                        Collections.sort(klaVarArr[i].e, new mx9((byte) 11));
+                        kla klaVar2 = klaVarArr[i];
+                        klaVar2.f[0] = wodVar.count;
+                        klaVar2.h = true;
+                        if (!klaVar2.e.isEmpty()) {
+                            while (true) {
+                                wka[] wkaVarArr = tlaVar2.b0;
+                                if (i2 < wkaVarArr.length) {
+                                    wka wkaVar = wkaVarArr[i2];
+                                    if (wkaVar.y == i) {
+                                        wkaVar.b = true;
+                                        tlaVar2.I1(wkaVar, true);
+                                    }
+                                    i2++;
+                                }
+                            }
+                        }
+                        tlaVar2.n.f();
+                        return;
+                    }
+                    return;
                 }
-                T.recycle();
-                return z;
-            } catch (RemoteException e) {
-                b.a(e, "Unable to call %s on %s.", "isConnected", jgg.class.getSimpleName());
-            }
+                return;
         }
-        return false;
-    }
-
-    public final boolean c() {
-        boolean z;
-        ryh.e("Must be called from the main thread.");
-        jgg jggVar = this.a;
-        if (jggVar != null) {
-            try {
-                wfg wfgVar = (wfg) jggVar;
-                Parcel T = wfgVar.T(wfgVar.R(), 6);
-                int i = jmg.a;
-                if (T.readInt() != 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                T.recycle();
-                return z;
-            } catch (RemoteException e) {
-                b.a(e, "Unable to call %s on %s.", "isConnecting", jgg.class.getSimpleName());
-            }
-        }
-        return false;
-    }
-
-    public final void d(int i) {
-        jgg jggVar = this.a;
-        if (jggVar == null) {
-            return;
-        }
-        try {
-            wfg wfgVar = (wfg) jggVar;
-            Parcel R = wfgVar.R();
-            R.writeInt(i);
-            wfgVar.V(R, 13);
-        } catch (RemoteException e) {
-            b.a(e, "Unable to call %s on %s.", "notifySessionEnded", jgg.class.getSimpleName());
-        }
-    }
-
-    public final int e() {
-        ryh.e("Must be called from the main thread.");
-        jgg jggVar = this.a;
-        if (jggVar != null) {
-            try {
-                wfg wfgVar = (wfg) jggVar;
-                Parcel T = wfgVar.T(wfgVar.R(), 17);
-                int readInt = T.readInt();
-                T.recycle();
-                if (readInt >= 211100000) {
-                    wfg wfgVar2 = (wfg) jggVar;
-                    Parcel T2 = wfgVar2.T(wfgVar2.R(), 18);
-                    int readInt2 = T2.readInt();
-                    T2.recycle();
-                    return readInt2;
-                }
-            } catch (RemoteException e) {
-                b.a(e, "Unable to call %s on %s.", "getSessionStartType", jgg.class.getSimpleName());
-            }
-        }
-        return 0;
-    }
-
-    public final pr5 f() {
-        jgg jggVar = this.a;
-        if (jggVar != null) {
-            try {
-                wfg wfgVar = (wfg) jggVar;
-                Parcel T = wfgVar.T(wfgVar.R(), 1);
-                pr5 T2 = u08.T(T.readStrongBinder());
-                T.recycle();
-                return T2;
-            } catch (RemoteException e) {
-                b.a(e, "Unable to call %s on %s.", "getWrappedObject", jgg.class.getSimpleName());
-            }
-        }
-        return null;
     }
 }

@@ -1,91 +1,44 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class nne implements RequestDelegate {
-    public final byte a;
-    public final ooe b;
+public final class nne extends TLMethod {
+    public long hash;
+    public w7c id;
+    public int limit;
+    public int offset;
 
-    public nne(ooe ooeVar, byte b) {
-        this.a = b;
-        this.b = ooeVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -477656412) {
+            if (i != 883094167) {
+                tLObject = null;
+            } else {
+                ?? tLObject2 = new TLObject();
+                tLObject2.documents = new ArrayList<>();
+                tLObject = tLObject2;
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (hud) TLObject.TLdeserialize("users.SavedMusic", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final ooe ooeVar = this.b;
-        switch (b) {
-            case 0:
-                ooeVar.getClass();
-                nm.h3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLObject tLObject2 = tLObject;
-                        ooe ooeVar2 = ooeVar;
-                        switch (b2) {
-                            case 0:
-                                ooeVar2.i1(tLObject2);
-                                return;
-                            default:
-                                ooeVar2.getClass();
-                                if (tLObject2 instanceof q4d) {
-                                    q4d q4dVar = (q4d) tLObject2;
-                                    if (q4dVar.pattern) {
-                                        ooeVar2.b1 = q4dVar;
-                                        ooeVar2.o1(false);
-                                        ooeVar2.x1();
-                                        ooeVar2.Z0.add(0, ooeVar2.b1);
-                                        moe moeVar = ooeVar2.V0;
-                                        if (moeVar != null) {
-                                            moeVar.f();
-                                            return;
-                                        }
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-                return;
-            default:
-                nm.h3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLObject tLObject2 = tLObject;
-                        ooe ooeVar2 = ooeVar;
-                        switch (b2) {
-                            case 0:
-                                ooeVar2.i1(tLObject2);
-                                return;
-                            default:
-                                ooeVar2.getClass();
-                                if (tLObject2 instanceof q4d) {
-                                    q4d q4dVar = (q4d) tLObject2;
-                                    if (q4dVar.pattern) {
-                                        ooeVar2.b1 = q4dVar;
-                                        ooeVar2.o1(false);
-                                        ooeVar2.x1();
-                                        ooeVar2.Z0.add(0, ooeVar2.b1);
-                                        moe moeVar = ooeVar2.V0;
-                                        if (moeVar != null) {
-                                            moeVar.f();
-                                            return;
-                                        }
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-                return;
-        }
+    public final String getName() {
+        return "users.getSavedMusic";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2022539235);
+        this.id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.offset);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

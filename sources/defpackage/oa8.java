@@ -1,54 +1,32 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class oa8 implements TextWatcher {
-    public boolean a;
-    public final EditTextBoldCursor b;
-    public final String c;
-    public final mb8 d;
+import android.animation.ValueAnimator;
+public final class oa8 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final xb8 b;
 
-    public oa8(mb8 mb8Var, EditTextBoldCursor editTextBoldCursor, String str) {
-        this.d = mb8Var;
-        this.b = editTextBoldCursor;
-        this.c = str;
+    public oa8(xb8 xb8Var, byte b) {
+        this.a = b;
+        this.b = xb8Var;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        if (this.a) {
-            return;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        xb8 xb8Var = this.b;
+        switch (b) {
+            case 0:
+                xb8Var.l2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xb8Var.invalidate();
+                return;
+            case 1:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xb8Var.X2 = floatValue;
+                xb8Var.V2.setTransitionProgress(floatValue);
+                return;
+            default:
+                xb8Var.x0(valueAnimator);
+                return;
         }
-        boolean z = true;
-        this.a = true;
-        int i = 0;
-        while (true) {
-            if (i < editable.length()) {
-                char charAt = editable.charAt(i);
-                if ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && !((charAt >= '0' && charAt <= '9') || charAt == '-' || charAt == ' '))) {
-                    break;
-                }
-                i++;
-            } else {
-                z = false;
-                break;
-            }
-        }
-        this.a = false;
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        if (z) {
-            editTextBoldCursor.setErrorText(fj6.M0(2131746981, null));
-        } else {
-            this.d.X0(editTextBoldCursor, this.c, editable, false);
-        }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

@@ -1,50 +1,29 @@
 package defpackage;
+public final class ic8 implements ss7 {
+    public final int a;
+    public final yjf b;
+    public final ss7[] c;
 
-import org.telegram.ui.m;
-public final class ic8 implements Runnable {
-    public final byte a;
-    public final m b;
-
-    public ic8(m mVar, byte b) {
-        this.a = b;
-        this.b = mVar;
+    public ic8(int i, yjf yjfVar, ss7[] ss7VarArr) {
+        this.a = i;
+        this.b = yjfVar;
+        this.c = ss7VarArr;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        m mVar = this.b;
-        switch (b) {
-            case 0:
-                mVar.f[0].requestFocus();
-                nm.J3(mVar.f[0]);
-                return;
-            case 1:
-                if (mVar.h0 != null) {
-                    mVar.I0();
-                    mVar.h0 = null;
-                    return;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = ws7.y5;
+        if (i == i3) {
+            int intValue = ((Integer) objArr[0]).intValue();
+            String[] strArr = (String[]) objArr[1];
+            int[] iArr = (int[]) objArr[2];
+            if (intValue == this.a) {
+                yjf yjfVar = this.b;
+                if (yjfVar != null) {
+                    yjfVar.a(iArr);
                 }
-                return;
-            case 2:
-                mVar.q0();
-                return;
-            default:
-                mVar.getMessagesController().h4 = null;
-                if (mVar.j1 == 3 && !mVar.isFinishing()) {
-                    mVar.j1 = 4;
-                    gd8 gd8Var = mVar.d1;
-                    if (gd8Var != null) {
-                        gd8Var.d(4);
-                    }
-                    mVar.finishFragment();
-                    return;
-                } else if (mVar.j1 == 1 && !mVar.isFinishing()) {
-                    mVar.finishFragment();
-                    return;
-                } else {
-                    return;
-                }
+                ws7.e().n(this.c[0], i3);
+            }
         }
     }
 }

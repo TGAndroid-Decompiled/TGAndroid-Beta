@@ -1,16 +1,60 @@
 package defpackage;
-public final class u90 implements s08 {
-    public static final u90 a = new Object();
-    public static final lf4 b = lf4.c("performance");
-    public static final lf4 c = lf4.c("crashlytics");
-    public static final lf4 d = lf4.c("sessionSamplingRate");
+public final class u90 {
+    public final int a;
+    public final long b;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        u83 u83Var = (u83) obj;
-        t08 t08Var = (t08) obj2;
-        t08Var.a(b, u83Var.a);
-        t08Var.a(c, u83Var.b);
-        t08Var.f(d, u83Var.c);
+    public u90(int i, long j) {
+        if (i != 0) {
+            this.a = i;
+            this.b = j;
+            return;
+        }
+        scg.i("Null status");
+        throw null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof u90) {
+                u90 u90Var = (u90) obj;
+                if (qp8.c(this.a, u90Var.a) && this.b == u90Var.b) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        long j = this.b;
+        return ((qp8.F(this.a) ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
+    }
+
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder("BackendResponse{status=");
+        int i = this.a;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        str = "null";
+                    } else {
+                        str = "INVALID_PAYLOAD";
+                    }
+                } else {
+                    str = "FATAL_ERROR";
+                }
+            } else {
+                str = "TRANSIENT_ERROR";
+            }
+        } else {
+            str = "OK";
+        }
+        sb.append(str);
+        sb.append(", nextRequestWaitMillis=");
+        return zo6.r(sb, this.b, "}");
     }
 }

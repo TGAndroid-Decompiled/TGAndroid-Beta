@@ -1,35 +1,26 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class hcc extends TLObject {
-    public ArrayList<u0c> attributes;
-    public String mime_type;
-    public int size;
-    public String url;
+public final class hcc extends gac {
+    public boolean new_value;
+    public boolean prev_value;
 
     @Override
     public final String getName() {
-        return "inputWebDocument";
+        return "messageActionNoForwardsToggle";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.url = inputSerializedData.readString(z);
-        this.size = inputSerializedData.readInt32(z);
-        this.mime_type = inputSerializedData.readString(z);
-        this.attributes = Vector.deserialize(inputSerializedData, new nfe((byte) 7), z);
+        this.prev_value = inputSerializedData.readBool(z);
+        this.new_value = inputSerializedData.readBool(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1678949555);
-        outputSerializedData.writeString(this.url);
-        outputSerializedData.writeInt32(this.size);
-        outputSerializedData.writeString(this.mime_type);
-        Vector.serialize(outputSerializedData, this.attributes);
+        outputSerializedData.writeInt32(-1082301070);
+        outputSerializedData.writeBool(this.prev_value);
+        outputSerializedData.writeBool(this.new_value);
     }
 }

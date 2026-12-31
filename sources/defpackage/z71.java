@@ -1,25 +1,40 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class z71 implements Runnable {
-    public final byte a;
-    public final t81 b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public final ArrayList e;
-    public final x81 f;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.HashSet;
+public final class z71 extends View implements tue {
+    public Paint a;
+    public Paint b;
+    public float c;
+    public un d;
 
-    public z71(t81 t81Var, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, x81 x81Var, byte b) {
-        this.a = b;
-        this.b = t81Var;
-        this.c = arrayList;
-        this.d = arrayList2;
-        this.e = arrayList3;
-        this.f = x81Var;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        RectF rectF = pm.P;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawRoundRect(rectF, pm.M(3.0f), pm.M(3.0f), this.b);
+        rectF.set(0.0f, 0.0f, this.d.f(false, this.c) * getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawRoundRect(rectF, pm.M(3.0f), pm.M(3.0f), this.a);
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.z71.run():void");
+    public final void updateColors() {
+        try {
+            Paint paint = this.a;
+            int i = ave.H6;
+            paint.setColor(ave.v0(null, i, false));
+            this.b.setColor(ave.q1(0.2f, ave.v0(null, i, false)));
+            invalidate();
+        } catch (Exception e) {
+            qe4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

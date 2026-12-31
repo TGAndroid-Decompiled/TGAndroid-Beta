@@ -1,22 +1,23 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class pdd extends odd {
-    @Override
-    public final String getName() {
-        return "messages.chats";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1694474197);
-        Vector.serialize(outputSerializedData, this.chats);
+import org.telegram.tgnet.TLObject;
+public abstract class pdd extends TLObject {
+    public static pdd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -12897356) {
+            if (i != 383307531) {
+                if (i != 421545948) {
+                    tLObject = null;
+                } else {
+                    tLObject = new TLObject();
+                }
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (pdd) TLObject.TLdeserialize("WidgetQueryType", tLObject, inputSerializedData, i, z);
     }
 }

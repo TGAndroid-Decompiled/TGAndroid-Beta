@@ -1,109 +1,105 @@
 package defpackage;
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class ab8 implements RequestDelegate {
-    public final byte a;
-    public final db8 b;
+import android.app.Activity;
+import android.graphics.Bitmap;
+import android.view.View;
+import java.util.ArrayList;
+public final class ab8 implements pu5 {
+    public final xb8 a;
 
-    public ab8(db8 db8Var, byte b) {
-        this.a = b;
-        this.b = db8Var;
+    public ab8(xb8 xb8Var) {
+        this.a = xb8Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final db8 db8Var = this.b;
-        switch (b) {
-            case 0:
-                nm.h3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        int i;
-                        int i2;
-                        switch (r3) {
-                            case 0:
-                                db8 db8Var2 = db8Var;
-                                TLRPC.TL_error tL_error2 = tL_error;
-                                if (tL_error2 != null && "SRP_ID_INVALID".equals(tL_error2.text)) {
-                                    TLMethod<?> tLMethod = new TLMethod<>();
-                                    i = ((e) db8Var2.e).currentAccount;
-                                    ConnectionsManager.getInstance(i).sendRequest(tLMethod, new ab8(db8Var2, (byte) 3), 8);
-                                    return;
-                                }
-                                Utilities.e.b(new s28(db8Var2, db8Var2.b, db8Var2.d, (byte) 6));
-                                return;
-                            default:
-                                db8 db8Var3 = db8Var;
-                                TLRPC.TL_error tL_error3 = tL_error;
-                                mb8 mb8Var = db8Var3.e;
-                                if (tL_error3 != null && "SRP_ID_INVALID".equals(tL_error3.text)) {
-                                    TLMethod<?> tLMethod2 = new TLMethod<>();
-                                    i2 = ((e) mb8Var).currentAccount;
-                                    ConnectionsManager.getInstance(i2).sendRequest(tLMethod2, new ab8(db8Var3, (byte) 4), 8);
-                                    return;
-                                }
-                                if (mb8Var.H == null) {
-                                    mb8Var.H = new r5d();
-                                }
-                                db8Var3.a();
-                                return;
-                        }
-                    }
-                });
-                return;
-            case 1:
-                nm.h3(new bb8(db8Var, tLObject, tL_error));
-                return;
-            case 2:
-                nm.h3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        int i;
-                        int i2;
-                        switch (r3) {
-                            case 0:
-                                db8 db8Var2 = db8Var;
-                                TLRPC.TL_error tL_error2 = tL_error;
-                                if (tL_error2 != null && "SRP_ID_INVALID".equals(tL_error2.text)) {
-                                    TLMethod<?> tLMethod = new TLMethod<>();
-                                    i = ((e) db8Var2.e).currentAccount;
-                                    ConnectionsManager.getInstance(i).sendRequest(tLMethod, new ab8(db8Var2, (byte) 3), 8);
-                                    return;
-                                }
-                                Utilities.e.b(new s28(db8Var2, db8Var2.b, db8Var2.d, (byte) 6));
-                                return;
-                            default:
-                                db8 db8Var3 = db8Var;
-                                TLRPC.TL_error tL_error3 = tL_error;
-                                mb8 mb8Var = db8Var3.e;
-                                if (tL_error3 != null && "SRP_ID_INVALID".equals(tL_error3.text)) {
-                                    TLMethod<?> tLMethod2 = new TLMethod<>();
-                                    i2 = ((e) mb8Var).currentAccount;
-                                    ConnectionsManager.getInstance(i2).sendRequest(tLMethod2, new ab8(db8Var3, (byte) 4), 8);
-                                    return;
-                                }
-                                if (mb8Var.H == null) {
-                                    mb8Var.H = new r5d();
-                                }
-                                db8Var3.a();
-                                return;
-                        }
-                    }
-                });
-                return;
-            case 3:
-                nm.h3(new bb8(db8Var, tL_error, tLObject, (byte) 1));
-                return;
-            default:
-                nm.h3(new bb8(db8Var, tL_error, tLObject, (byte) 2));
-                return;
+    public final boolean B() {
+        return false;
+    }
+
+    @Override
+    public final boolean C(int[] iArr) {
+        return false;
+    }
+
+    @Override
+    public final void L(ds6 ds6Var, bmf bmfVar, boolean z, int i, boolean z2, long j) {
+        l5 accountInstance;
+        l5 accountInstance2;
+        boolean z3;
+        l5 accountInstance3;
+        xb8 xb8Var = this.a;
+        e0d e0dVar = xb8Var.s1.a;
+        if (e0dVar != null && !(e0dVar instanceof h0d)) {
+            e0dVar.dialogId = xb8Var.f1;
+            if (ds6Var.b) {
+                accountInstance3 = xb8Var.getAccountInstance();
+                String str = ds6Var.I;
+                long j2 = xb8Var.f1;
+                ArrayList arrayList = ds6Var.n;
+                hba.a0(ds6Var.x, i, j2, 0L, j, 0L, accountInstance3, null, null, null, null, null, null, e0dVar, bmfVar, ds6Var.a, str, null, arrayList, null, z, false, ds6Var.M);
+            } else if (ds6Var.h != null) {
+                accountInstance2 = xb8Var.getAccountInstance();
+                hba.Y(accountInstance2, ds6Var.h, ds6Var.c, null, xb8Var.f1, null, null, null, ds6Var.n, ds6Var.r, null, ds6Var.x, null, bmfVar, z, i, false, ds6Var.a, null, 0L, j, 0L, null);
+            } else if (ds6Var.I != null) {
+                accountInstance = xb8Var.getAccountInstance();
+                hba.Y(accountInstance, ds6Var.I, ds6Var.c, null, xb8Var.f1, null, null, null, ds6Var.n, ds6Var.r, null, ds6Var.x, null, bmfVar, z, i, false, ds6Var.a, null, 0L, j, 0L, null);
+            }
+            if (j <= 0) {
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            xb8Var.U(z3);
         }
+    }
+
+    @Override
+    public final boolean N() {
+        return false;
+    }
+
+    @Override
+    public final boolean U(int[] iArr) {
+        return false;
+    }
+
+    @Override
+    public final void a0(ArrayList arrayList) {
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Bitmap) obj).recycle();
+        }
+    }
+
+    @Override
+    public final float d() {
+        return 0.0f;
+    }
+
+    @Override
+    public final int getClassGuid() {
+        return this.a.d2;
+    }
+
+    @Override
+    public final View getFragmentView() {
+        return this.a;
+    }
+
+    @Override
+    public final Activity getParentActivity() {
+        return pm.X(this.a.getContext());
+    }
+
+    @Override
+    public final boolean z() {
+        return false;
+    }
+
+    @Override
+    public final void u(Bitmap bitmap) {
     }
 }

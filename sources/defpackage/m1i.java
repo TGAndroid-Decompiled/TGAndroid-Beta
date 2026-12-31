@@ -1,33 +1,67 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import java.util.AbstractCollection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.SortedSet;
 public abstract class m1i {
-    public static FrameLayout a(Activity activity, ule uleVar, int i, int i2, String str, String str2) {
-        FrameLayout frameLayout = new FrameLayout(activity);
-        ImageView imageView = new ImageView(activity);
-        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
-        imageView.setImageResource(i);
-        frameLayout.addView(imageView, euh.d(24, 24.0f, 51, 0.0f, 8.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(activity);
-        linearLayout.setOrientation(1);
-        TextView textView = new TextView(activity);
-        textView.setTextColor(yle.u0(yle.d5, uleVar));
-        textView.setTypeface(nm.o());
-        textView.setTextSize(0, nm.M(14.0f));
-        textView.setText(str);
-        linearLayout.addView(textView, euh.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
-        TextView textView2 = new TextView(activity);
-        textView2.setTextColor(yle.u0(yle.t6, uleVar));
-        textView2.setTextSize(0, nm.M(14.0f));
-        textView2.setText(str2);
-        linearLayout.addView(textView2, euh.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
-        frameLayout.addView(linearLayout, euh.d(-1, -2.0f, 55, 41.0f, 0.0f, 0.0f, 0.0f));
-        return frameLayout;
+    public static boolean a(Iterable iterable, xo8 xo8Var) {
+        Iterator it = iterable.iterator();
+        a7i.l(xo8Var, "predicate");
+        int i = 0;
+        while (true) {
+            if (it.hasNext()) {
+                if (xo8Var.apply(it.next())) {
+                    break;
+                }
+                i++;
+            } else {
+                i = -1;
+                break;
+            }
+        }
+        if (i == -1) {
+            return false;
+        }
+        return true;
+    }
+
+    public static Object b(AbstractCollection abstractCollection, Object obj) {
+        Iterator it = abstractCollection.iterator();
+        if (it.hasNext()) {
+            return it.next();
+        }
+        return obj;
+    }
+
+    public static Object c(Iterable iterable) {
+        Object next;
+        if (iterable instanceof List) {
+            List list = (List) iterable;
+            if (!list.isEmpty()) {
+                return vp1.n(1, list);
+            }
+            c85.o();
+            return null;
+        } else if (iterable instanceof SortedSet) {
+            return ((SortedSet) iterable).last();
+        } else {
+            Iterator it = iterable.iterator();
+            do {
+                next = it.next();
+            } while (it.hasNext());
+            return next;
+        }
+    }
+
+    public static void d(List list, xo8 xo8Var, int i, int i2) {
+        for (int size = list.size() - 1; size > i2; size--) {
+            if (xo8Var.apply(list.get(size))) {
+                list.remove(size);
+            }
+        }
+        for (int i3 = i2 - 1; i3 >= i; i3--) {
+            list.remove(i3);
+        }
     }
 }

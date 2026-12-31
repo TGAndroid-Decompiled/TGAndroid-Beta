@@ -5,25 +5,29 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class p0e extends TLMethod {
-    public int limit;
-    public long max_id;
-    public sbc user_id;
+    public String api_hash;
+    public int api_id;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return odd.a(inputSerializedData, i, z);
+        TLObject tLObject;
+        if (-503089271 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (lgd) TLObject.TLdeserialize("auth.passkeyLoginOptions", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.getCommonChats";
+        return "auth.initPasskeyLogin";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-468934396);
-        this.user_id.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.max_id);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(1368051895);
+        outputSerializedData.writeInt32(this.api_id);
+        outputSerializedData.writeString(this.api_hash);
     }
 }

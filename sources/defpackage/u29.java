@@ -1,110 +1,188 @@
 package defpackage;
 
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.os.Build;
-import android.view.View;
-import java.util.Iterator;
-public final class u29 {
-    public static final float[] n = new ColorMatrix().getArray();
-    public static final float[] o;
-    public static final ll2 p;
-    public final s55 a;
-    public final r55 b;
-    public final kn0 c;
-    public final kn0 d;
-    public final kn0 e;
-    public final b75 f;
-    public final kn0 g;
-    public final oi9 h = new oi9(0, false);
-    public final oi9 i = new oi9(0, false);
-    public int j;
-    public boolean k;
-    public float l;
-    public float m;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.os.ResultReceiver;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class u29 extends e4 {
+    public static final Parcelable.Creator<u29> CREATOR = new pig((byte) 23);
+    public final x29 a;
+    public final a39 b;
+    public final byte[] c;
+    public final ArrayList d;
+    public final Double e;
+    public final ArrayList f;
+    public final b70 h;
+    public final Integer n;
+    public final b1f r;
+    public final zz s;
+    public final u60 w;
+    public final String x;
+    public final ResultReceiver y;
 
-    static {
-        ColorMatrix colorMatrix = new ColorMatrix();
-        nm.i(colorMatrix, 0.65f);
-        nm.p2(colorMatrix, 0.5f);
-        o = colorMatrix.getArray();
-        p = new ll2((byte) 25);
-    }
-
-    public u29(d65 d65Var, di0 di0Var) {
-        r55 r55Var;
-        if (Build.VERSION.SDK_INT >= 31) {
-            di0Var.m = true;
-            s55 s55Var = di0Var.h;
-            this.a = s55Var;
-            if (s55Var != null) {
-                r55Var = s55Var.d(4);
-            } else {
-                r55Var = null;
+    public u29(x29 x29Var, a39 a39Var, byte[] bArr, ArrayList arrayList, Double d, ArrayList arrayList2, b70 b70Var, Integer num, b1f b1fVar, String str, u60 u60Var, String str2, ResultReceiver resultReceiver) {
+        this.y = resultReceiver;
+        if (str2 != null) {
+            try {
+                u29 b = b(new JSONObject(str2));
+                this.a = b.a;
+                this.b = b.b;
+                this.c = b.c;
+                this.d = b.d;
+                this.e = b.e;
+                this.f = b.f;
+                this.h = b.h;
+                this.n = b.n;
+                this.r = b.r;
+                this.s = b.s;
+                this.w = b.w;
+                this.x = str2;
+                return;
+            } catch (JSONException e) {
+                throw new IllegalArgumentException(e);
             }
-            this.b = r55Var;
+        }
+        z6i.h(x29Var);
+        this.a = x29Var;
+        z6i.h(a39Var);
+        this.b = a39Var;
+        z6i.h(bArr);
+        this.c = bArr;
+        z6i.h(arrayList);
+        this.d = arrayList;
+        this.e = d;
+        this.f = arrayList2;
+        this.h = b70Var;
+        this.n = num;
+        this.r = b1fVar;
+        if (str != null) {
+            try {
+                this.s = zz.a(str);
+            } catch (yz e2) {
+                throw new IllegalArgumentException(e2);
+            }
         } else {
-            this.a = null;
-            this.b = null;
+            this.s = null;
         }
-        v65 t29Var = new t29(this, null);
-        v65 t29Var2 = new t29(this, new s29(di0Var.c));
-        this.c = a(d65Var, t29Var);
-        kn0 a = a(d65Var, t29Var2);
-        this.d = a;
-        a.k = true;
-        b75 b75Var = new b75(t29Var2, new s29(di0Var.g));
-        this.f = b75Var;
-        kn0 a2 = a(d65Var, b75Var);
-        this.e = a2;
-        a2.k = true;
-        this.g = a(d65Var, new s29(di0Var.c));
+        this.w = u60Var;
+        this.x = null;
     }
 
-    public final kn0 a(d65 d65Var, v65 v65Var) {
-        kn0 kn0Var = new kn0(v65Var, v65Var, v65Var);
-        kn0Var.j = d65Var;
-        kn0Var.g = this.h;
-        kn0Var.f = this.i;
-        return kn0Var;
+    public static defpackage.u29 b(org.json.JSONObject r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u29.b(org.json.JSONObject):u29");
     }
 
-    public final void b() {
-        Iterator it = this.i.iterator();
-        while (it.hasNext()) {
-            ((in0) it.next()).updateColors();
-        }
-        Iterator it2 = this.h.iterator();
-        while (it2.hasNext()) {
-            ((View) it2.next()).invalidate();
-        }
-    }
-
-    public final void c(float f) {
-        s55 s55Var;
-        ColorMatrixColorFilter colorMatrixColorFilter;
-        if (this.l != f) {
-            this.l = f;
-            if (Build.VERSION.SDK_INT >= 31 && (s55Var = this.a) != null) {
-                if (f > 0.0f) {
-                    float[] fArr = n;
-                    int length = fArr.length;
-                    float[] fArr2 = new float[length];
-                    for (int i = 0; i < length; i++) {
-                        fArr2[i] = nm.V1(fArr[i], o[i], f);
+    public final boolean equals(Object obj) {
+        if (obj instanceof u29) {
+            u29 u29Var = (u29) obj;
+            ArrayList arrayList = u29Var.f;
+            ArrayList arrayList2 = u29Var.d;
+            if (t5i.a(this.a, u29Var.a) && t5i.a(this.b, u29Var.b) && Arrays.equals(this.c, u29Var.c) && t5i.a(this.e, u29Var.e)) {
+                ArrayList arrayList3 = this.d;
+                if (arrayList3.containsAll(arrayList2) && arrayList2.containsAll(arrayList3)) {
+                    ArrayList arrayList4 = this.f;
+                    if (arrayList4 == null) {
+                        if (arrayList != null) {
+                            return false;
+                        }
+                    } else if (arrayList == null || !arrayList4.containsAll(arrayList) || !arrayList.containsAll(arrayList4)) {
+                        return false;
                     }
-                    colorMatrixColorFilter = new ColorMatrixColorFilter(fArr2);
-                } else {
-                    colorMatrixColorFilter = null;
-                }
-                if (s55Var.k != colorMatrixColorFilter) {
-                    s55Var.k = colorMatrixColorFilter;
-                    for (int i2 = 0; i2 < s55Var.b; i2++) {
-                        ((q55) s55Var.a.get(i2)).c(colorMatrixColorFilter);
+                    if (t5i.a(this.h, u29Var.h) && t5i.a(this.n, u29Var.n) && t5i.a(this.r, u29Var.r) && t5i.a(this.s, u29Var.s) && t5i.a(this.w, u29Var.w) && t5i.a(this.x, u29Var.x)) {
+                        return true;
                     }
+                    return false;
                 }
+                return false;
             }
-            b();
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, Integer.valueOf(Arrays.hashCode(this.c)), this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w, this.x});
+    }
+
+    public final String toString() {
+        String valueOf = String.valueOf(this.a);
+        String valueOf2 = String.valueOf(this.b);
+        String b = u2h.b(this.c);
+        String valueOf3 = String.valueOf(this.d);
+        String valueOf4 = String.valueOf(this.f);
+        String valueOf5 = String.valueOf(this.h);
+        String valueOf6 = String.valueOf(this.r);
+        String valueOf7 = String.valueOf(this.s);
+        String valueOf8 = String.valueOf(this.w);
+        StringBuilder o = loa.o("PublicKeyCredentialCreationOptions{\n rp=", valueOf, ", \n user=", valueOf2, ", \n challenge=");
+        dd8.r(o, b, ", \n parameters=", valueOf3, ", \n timeoutSeconds=");
+        o.append(this.e);
+        o.append(", \n excludeList=");
+        o.append(valueOf4);
+        o.append(", \n authenticatorSelection=");
+        o.append(valueOf5);
+        o.append(", \n requestId=");
+        o.append(this.n);
+        o.append(", \n tokenBinding=");
+        o.append(valueOf6);
+        o.append(", \n attestationConveyancePreference=");
+        o.append(valueOf7);
+        o.append(", \n authenticationExtensions=");
+        o.append(valueOf8);
+        o.append("}");
+        return o.toString();
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        String str;
+        int r = o8i.r(parcel, 20293);
+        o8i.k(parcel, 2, this.a, i);
+        o8i.k(parcel, 3, this.b, i);
+        o8i.c(parcel, 4, this.c);
+        o8i.p(parcel, 5, this.d);
+        Double d = this.e;
+        if (d != null) {
+            o8i.q(parcel, 6, 8);
+            parcel.writeDouble(d.doubleValue());
+        }
+        o8i.p(parcel, 7, this.f);
+        o8i.k(parcel, 8, this.h, i);
+        o8i.i(parcel, 9, this.n);
+        o8i.k(parcel, 10, this.r, i);
+        zz zzVar = this.s;
+        if (zzVar == null) {
+            str = null;
+        } else {
+            str = zzVar.a;
+        }
+        o8i.l(parcel, 11, str);
+        o8i.k(parcel, 12, this.w, i);
+        o8i.l(parcel, 13, this.x);
+        o8i.k(parcel, 14, this.y, i);
+        o8i.s(parcel, r);
+    }
+
+    public u29(String str) {
+        try {
+            u29 b = b(new JSONObject(str));
+            this.a = b.a;
+            this.b = b.b;
+            this.c = b.c;
+            this.d = b.d;
+            this.e = b.e;
+            this.f = b.f;
+            this.h = b.h;
+            this.n = b.n;
+            this.r = b.r;
+            this.s = b.s;
+            this.w = b.w;
+            this.x = str;
+        } catch (JSONException e) {
+            throw new IllegalArgumentException(e);
         }
     }
 }

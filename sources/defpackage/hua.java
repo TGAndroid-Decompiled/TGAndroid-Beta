@@ -1,61 +1,76 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class hua extends c4 {
-    public static final Parcelable.Creator<hua> CREATOR = new f7g((byte) 24);
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final Uri e;
-    public final String f;
-    public final String h;
-    public final String n;
-    public final b89 r;
+import android.content.Context;
+import android.graphics.Rect;
+public final class hua extends o45 implements ka4 {
+    public static final int w = 0;
+    public final la4 f;
+    public final pk9 h;
+    public final n45[] n;
+    public final wue r;
+    public int s;
 
-    public hua(String str, String str2, String str3, String str4, Uri uri, String str5, String str6, String str7, b89 b89Var) {
-        ryh.h(str);
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = uri;
-        this.f = str5;
-        this.h = str6;
-        this.n = str7;
-        this.r = b89Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof hua)) {
-            return false;
+    public hua(Context context, wue wueVar, pk9 pk9Var) {
+        super(context);
+        this.f = new la4(0, this, t43.h, 1600L);
+        this.h = pk9Var;
+        this.r = wueVar;
+        int i = ave.Fl;
+        int q1 = ave.q1(0.09411765f, ave.u0(i, wueVar));
+        ave.q1(0.1254902f, ave.u0(i, wueVar));
+        this.e.setColor(q1);
+        this.n = new n45[]{n45.c(context, wueVar, m45.L, 2131749314), n45.c(context, wueVar, m45.x, 2131749331), n45.c(context, wueVar, m45.O, 2131749312)};
+        int i2 = 0;
+        while (true) {
+            n45[] n45VarArr = this.n;
+            if (i2 < n45VarArr.length) {
+                this.a.addView(n45VarArr[i2], g2i.l(1.0f, 0, -1));
+                this.n[i2].setOnClickListener(new v0(this, i2, (byte) 27));
+                i2++;
+            } else {
+                n45VarArr[0].f(true, false);
+                return;
+            }
         }
-        hua huaVar = (hua) obj;
-        if (!kxh.a(this.a, huaVar.a) || !kxh.a(this.b, huaVar.b) || !kxh.a(this.c, huaVar.c) || !kxh.a(this.d, huaVar.d) || !kxh.a(this.e, huaVar.e) || !kxh.a(this.f, huaVar.f) || !kxh.a(this.h, huaVar.h) || !kxh.a(this.n, huaVar.n) || !kxh.a(this.r, huaVar.r)) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e, this.f, this.h, this.n, this.r});
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.l(parcel, 1, this.a);
-        n0i.l(parcel, 2, this.b);
-        n0i.l(parcel, 3, this.c);
-        n0i.l(parcel, 4, this.d);
-        n0i.k(parcel, 5, this.e, i);
-        n0i.l(parcel, 6, this.f);
-        n0i.l(parcel, 7, this.h);
-        n0i.l(parcel, 8, this.n);
-        n0i.k(parcel, 9, this.r, i);
-        n0i.s(parcel, r);
+    public final void Q(int i, float f, float f2, la4 la4Var) {
+        b();
+        invalidate();
+    }
+
+    public final void a(int i) {
+        int i2 = this.s;
+        if (i2 != i) {
+            n45[] n45VarArr = this.n;
+            n45VarArr[i2].f(false, true);
+            n45VarArr[i].f(true, true);
+            this.s = i;
+            this.f.a(i);
+            this.h.a(Integer.valueOf(i));
+        }
+    }
+
+    public final void b() {
+        float f = this.f.f;
+        int measuredHeight = getMeasuredHeight() - pm.M(8.0f);
+        Rect rect = this.c;
+        rect.set(pm.Y1(f / 3.0f, pm.M(8.0f), getMeasuredWidth() - pm.M(8.0f)), pm.M(8.0f), pm.Y1((f + 1.0f) / 3.0f, pm.M(8.0f), getMeasuredWidth() - pm.M(8.0f)), measuredHeight);
+        int M = pm.M(this.b * 7.0f);
+        Rect rect2 = this.d;
+        rect2.set(rect);
+        int i = -M;
+        rect2.inset(i, i);
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        b();
+    }
+
+    @Override
+    public final void G0(float f, int i) {
     }
 }

@@ -2,45 +2,37 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public class ffc extends aec {
-    public static final int constructor = 1223234306;
-    public TLRPC.TL_textWithEntities message;
-
+import org.telegram.tgnet.json.TLJsonBuilder;
+import org.telegram.tgnet.json.TLJsonParser;
+public final class ffc extends fec {
     @Override
-    public String getName() {
-        return "messageActionGiftPremium";
+    public final void deserializeFromJson(TLJsonParser tLJsonParser) {
+        this.offset = tLJsonParser.readInt32("offset", 0);
+        this.length = tLJsonParser.readInt32("length", 0);
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.currency = inputSerializedData.readString(z);
-        this.amount = inputSerializedData.readInt64(z);
-        this.days = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.cryptoCurrency = inputSerializedData.readString(z);
-            this.cryptoAmount = inputSerializedData.readInt64(z);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.message = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+    public final String getName() {
+        return "messageEntityUrl";
     }
 
     @Override
-    public void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1223234306);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeString(this.currency);
-        outputSerializedData.writeInt64(this.amount);
-        outputSerializedData.writeInt32(this.days);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.cryptoCurrency);
-            outputSerializedData.writeInt64(this.cryptoAmount);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.message.serializeToStream(outputSerializedData);
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.offset = inputSerializedData.readInt32(z);
+        this.length = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToJson(TLJsonBuilder tLJsonBuilder) {
+        tLJsonBuilder.writeString("_", "messageEntityUrl");
+        tLJsonBuilder.writeInt32("offset", this.offset);
+        tLJsonBuilder.writeInt32("length", this.length);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1859134776);
+        outputSerializedData.writeInt32(this.offset);
+        outputSerializedData.writeInt32(this.length);
     }
 }

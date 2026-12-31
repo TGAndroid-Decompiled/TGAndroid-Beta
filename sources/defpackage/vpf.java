@@ -1,6 +1,18 @@
 package defpackage;
-public final class vpf implements ax7 {
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
+
+import android.view.View;
+import android.view.WindowInsets;
+public abstract class vpf {
+    public static WindowInsets a(View view, WindowInsets windowInsets) {
+        int i = hqf.a;
+        return view.dispatchApplyWindowInsets(windowInsets);
+    }
+
+    public static WindowInsets b(View view, WindowInsets windowInsets) {
+        return view.onApplyWindowInsets(windowInsets);
+    }
+
+    public static void c(View view) {
+        view.requestApplyInsets();
     }
 }

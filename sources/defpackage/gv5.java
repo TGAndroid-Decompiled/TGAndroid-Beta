@@ -1,68 +1,33 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
-public class gv5 extends ii0 implements Serializable {
-    public final transient lj9 e;
-    public final transient int f;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+public abstract class gv5 {
+    public static final Charset a;
+    public static final byte[] b;
 
-    public gv5(lj9 lj9Var, int i) {
-        this.e = lj9Var;
-        this.f = i;
-    }
-
-    @Override
-    public final boolean c(Object obj) {
-        if (obj != null && super.c(obj)) {
-            return true;
+    static {
+        Charset.forName("US-ASCII");
+        a = Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        try {
+            new bl2(bArr, 0, 0, false).e(0);
+        } catch (sv5 e) {
+            throw new IllegalArgumentException(e);
         }
-        return false;
     }
 
-    @Override
-    public final Collection e() {
-        return new lv5(this);
-    }
-
-    @Override
-    public final Collection g() {
-        return (av5) super.g();
-    }
-
-    @Override
-    public final Iterator h() {
-        return new kv5(this);
-    }
-
-    @Override
-    public final Collection i(Object obj) {
-        fv5 fv5Var = (fv5) this.e.get(obj);
-        if (fv5Var == null) {
-            yr4 yr4Var = fv5.b;
-            return gj9.e;
+    public static void a(Object obj, String str) {
+        if (obj != null) {
+            return;
         }
-        return fv5Var;
+        scg.i(str);
     }
 
-    @Override
-    public final Set j() {
-        return this.e.keySet();
-    }
-
-    @Override
-    public final boolean k(Object obj, Object obj2) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final int l() {
-        return this.f;
-    }
-
-    @Override
-    public jv5 a() {
-        return this.e;
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 }

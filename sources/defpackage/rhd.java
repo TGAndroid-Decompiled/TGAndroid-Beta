@@ -1,64 +1,37 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public class rhd extends phd {
-    public static final int constructor = -512366993;
-    public int activated_count;
-    public int finish_date;
-    public int flags;
-    public String gift_code_slug;
-    public boolean refunded;
-    public long stars_prize;
-    public int start_date;
-    public boolean winner;
-    public int winners_count;
+import org.telegram.tgnet.Vector;
+public final class rhd extends phd {
+    public ArrayList<bnc> already_peers;
+    public ArrayList<iqb> chats;
+    public int filter_id;
+    public ArrayList<bnc> missing_peers;
+    public ArrayList<s8d> users;
 
     @Override
-    public String getName() {
-        return "payments.giveawayInfoResults";
+    public final String getName() {
+        return "chatlists.chatlistInviteAlready";
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.winner = TLObject.hasFlag(readInt32, 1);
-        this.refunded = TLObject.hasFlag(this.flags, 2);
-        this.start_date = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.gift_code_slug = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.stars_prize = inputSerializedData.readInt64(z);
-        }
-        this.finish_date = inputSerializedData.readInt32(z);
-        this.winners_count = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.activated_count = inputSerializedData.readInt32(z);
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.filter_id = inputSerializedData.readInt32(z);
+        this.missing_peers = Vector.deserialize(inputSerializedData, new u27((byte) 26), z);
+        this.already_peers = Vector.deserialize(inputSerializedData, new u27((byte) 26), z);
+        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
     }
 
     @Override
-    public void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-512366993);
-        int flag = TLObject.setFlag(this.flags, 1, this.winner);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.refunded);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        outputSerializedData.writeInt32(this.start_date);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeString(this.gift_code_slug);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            outputSerializedData.writeInt64(this.stars_prize);
-        }
-        outputSerializedData.writeInt32(this.finish_date);
-        outputSerializedData.writeInt32(this.winners_count);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeInt32(this.activated_count);
-        }
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-91752871);
+        outputSerializedData.writeInt32(this.filter_id);
+        Vector.serialize(outputSerializedData, this.missing_peers);
+        Vector.serialize(outputSerializedData, this.already_peers);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

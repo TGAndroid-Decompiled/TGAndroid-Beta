@@ -1,48 +1,48 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class bff extends c4 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public static final zl6 d = new zl6("VideoInfo", null);
-    public static final Parcelable.Creator<bff> CREATOR = new pvg((byte) 9);
+import android.text.TextPaint;
+public final class bff extends eff {
+    public static boolean h = true;
+    public final int e;
+    public final qte f;
 
-    public bff(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof bff)) {
-            return false;
-        }
-        bff bffVar = (bff) obj;
-        if (this.b == bffVar.b && this.a == bffVar.a && this.c == bffVar.c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Integer.valueOf(this.c)});
+    public bff(String str, int i, qte qteVar) {
+        super(str, (qte) null);
+        this.e = i;
+        this.f = qteVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = n0i.r(parcel, 20293);
-        n0i.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        n0i.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        n0i.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        n0i.s(parcel, r);
+    public final void updateDrawState(TextPaint textPaint) {
+        int i;
+        int i2;
+        super.updateDrawState(textPaint);
+        int i3 = this.e;
+        if (i3 == 2) {
+            textPaint.setColor(-1);
+        } else {
+            boolean z = h;
+            if (i3 == 1) {
+                if (z) {
+                    i2 = ave.Sc;
+                } else {
+                    i2 = ave.Qc;
+                }
+                textPaint.setColor(ave.v0(null, i2, false));
+            } else {
+                if (z) {
+                    i = ave.Rc;
+                } else {
+                    i = ave.Pc;
+                }
+                textPaint.setColor(ave.v0(null, i, false));
+            }
+        }
+        qte qteVar = this.f;
+        if (qteVar != null) {
+            qteVar.a(textPaint);
+        } else {
+            textPaint.setUnderlineText(false);
+        }
     }
 }

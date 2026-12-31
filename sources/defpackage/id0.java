@@ -1,34 +1,39 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
+import android.content.Context;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class id0 extends FrameLayout {
-    private Path a;
-    public final Paint b;
-    public final qd0 c;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class id0 extends View {
+    public gd0 a;
+    public final un b;
+    public boolean c;
+    public boolean d;
+    public final g65 e;
+    public Drawable f;
+    public Drawable h;
+    public boolean n;
+    public Paint r;
+    public Paint s;
+    public boolean w;
+    public final ld0 x;
 
-    public id0(qd0 qd0Var, Activity activity) {
-        super(activity);
-        this.c = qd0Var;
-        this.a = new Path();
-        this.b = new Paint(1);
+    public id0(ld0 ld0Var, Context context) {
+        super(context);
+        this.x = ld0Var;
+        un unVar = new un(400L, pm.H);
+        this.b = unVar;
+        this.e = new g65();
+        unVar.a = this;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Paint paint = this.b;
-        yle.m(paint);
-        paint.setColor(yle.u0(yle.A8, this.c.getResourceProvider()));
-        paint.setAlpha((int) (getAlpha() * 255.0f));
-        RectF rectF = nm.P;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        this.a.rewind();
-        this.a.addRoundRect(rectF, nm.M(12.0f), nm.M(12.0f), Path.Direction.CW);
-        canvas.drawPath(this.a, paint);
-        super.dispatchDraw(canvas);
+    public final void onDraw(android.graphics.Canvas r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.id0.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.x.S, 1073741824), View.MeasureSpec.makeMeasureSpec(pm.M(48.0f), 1073741824));
     }
 }

@@ -1,24 +1,5 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class dwb extends mub {
-    public TLRPC.Message message;
-
-    @Override
-    public final String getName() {
-        return "channelAdminLogEventActionStopPoll";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.message = TLRPC.Message.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1895328189);
-        this.message.serializeToStream(outputSerializedData);
-    }
+import org.telegram.tgnet.TLObject;
+public abstract class dwb extends TLObject {
 }

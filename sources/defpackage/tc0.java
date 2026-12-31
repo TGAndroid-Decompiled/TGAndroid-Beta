@@ -1,56 +1,165 @@
 package defpackage;
 
-import android.os.Build;
+import java.util.Locale;
 public final class tc0 {
-    public final boolean a;
+    public final byte a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final String e;
 
-    public tc0(boolean z) {
-        String str = Build.VERSION.RELEASE;
-        String str2 = Build.VERSION.CODENAME;
-        if (str != null) {
-            if (str2 != null) {
-                this.a = z;
-                return;
-            } else {
-                i3g.j("Null osCodeName");
-                throw null;
-            }
-        }
-        i3g.j("Null osRelease");
-        throw null;
+    public tc0(int i, int i2, int i3, int i4, String str) {
+        this.a = i;
+        this.e = str;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof tc0) {
-                tc0 tc0Var = (tc0) obj;
-                String str = Build.VERSION.RELEASE;
-                if (str.equals(str)) {
-                    String str2 = Build.VERSION.CODENAME;
-                    if (str2.equals(str2) && this.a == tc0Var.a) {
-                        return true;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i;
-        int hashCode = (((Build.VERSION.RELEASE.hashCode() ^ 1000003) * 1000003) ^ Build.VERSION.CODENAME.hashCode()) * 1000003;
-        if (this.a) {
-            i = 1231;
+    public static String a(int i, int i2, int i3, boolean z) {
+        String str;
+        StringBuilder n = loa.n(i, "av01.", ".");
+        Object[] objArr = {Integer.valueOf(i2)};
+        String str2 = pjf.a;
+        Locale locale = Locale.US;
+        n.append(String.format(locale, "%02d", objArr));
+        if (z) {
+            str = "H";
         } else {
-            i = 1237;
+            str = "M";
         }
-        return hashCode ^ i;
+        n.append(str);
+        n.append(".");
+        n.append(String.format(locale, "%02d", Integer.valueOf(i3)));
+        return n.toString();
     }
 
-    public final String toString() {
-        return "OsData{osRelease=" + Build.VERSION.RELEASE + ", osCodeName=" + Build.VERSION.CODENAME + ", isRooted=" + this.a + "}";
+    public static tc0 b(byte[] bArr) {
+        int i;
+        int f;
+        int f2;
+        int i2;
+        int i3;
+        try {
+            af1 af1Var = new af1(bArr.length, bArr);
+            af1Var.m();
+            int f3 = af1Var.f(7);
+            if (f3 != 1) {
+                log.g("Av1Config", "Unsupported av1C version: " + f3);
+                return null;
+            }
+            int f4 = af1Var.f(3);
+            int f5 = af1Var.f(5);
+            boolean e = af1Var.e();
+            boolean e2 = af1Var.e();
+            boolean e3 = af1Var.e();
+            if (e2) {
+                if (e3) {
+                    i3 = 12;
+                } else {
+                    i3 = 10;
+                }
+                i = i3;
+            } else {
+                i = 8;
+            }
+            af1Var.n(13);
+            String a = a(f4, f5, i, e);
+            if (af1Var.b() <= 0) {
+                return new tc0(i, a);
+            }
+            af1Var.m();
+            int f6 = af1Var.f(4);
+            if (f6 != 1) {
+                log.f("Av1Config", "Unsupported obu_type: " + f6);
+                return new tc0(i, a);
+            } else if (af1Var.e()) {
+                log.f("Av1Config", "Unsupported obu_extension_flag");
+                return new tc0(i, a);
+            } else {
+                boolean e4 = af1Var.e();
+                af1Var.m();
+                if (e4 && af1Var.f(8) > 127) {
+                    log.f("Av1Config", "Excessive obu_size");
+                    return new tc0(i, a);
+                }
+                int f7 = af1Var.f(3);
+                af1Var.m();
+                if (af1Var.e()) {
+                    log.f("Av1Config", "Unsupported reduced_still_picture_header");
+                    return new tc0(i, a);
+                } else if (af1Var.e()) {
+                    log.f("Av1Config", "Unsupported timing_info_present_flag");
+                    return new tc0(i, a);
+                } else if (af1Var.e()) {
+                    log.f("Av1Config", "Unsupported initial_display_delay_present_flag");
+                    return new tc0(i, a);
+                } else {
+                    int f8 = af1Var.f(5);
+                    boolean z = false;
+                    for (int i4 = 0; i4 <= f8; i4++) {
+                        af1Var.n(12);
+                        if (af1Var.f(5) > 7) {
+                            af1Var.m();
+                        }
+                    }
+                    int f9 = af1Var.f(4);
+                    int f10 = af1Var.f(4);
+                    af1Var.n(f9 + 1);
+                    af1Var.n(f10 + 1);
+                    if (af1Var.e()) {
+                        af1Var.n(7);
+                    }
+                    af1Var.n(7);
+                    boolean e5 = af1Var.e();
+                    if (e5) {
+                        af1Var.n(2);
+                    }
+                    if (af1Var.e()) {
+                        f = 2;
+                    } else {
+                        f = af1Var.f(1);
+                    }
+                    if (f > 0 && !af1Var.e()) {
+                        af1Var.n(1);
+                    }
+                    if (e5) {
+                        af1Var.n(3);
+                    }
+                    af1Var.n(3);
+                    boolean e6 = af1Var.e();
+                    if (f7 == 2 && e6) {
+                        af1Var.m();
+                    }
+                    if (f7 != 1 && af1Var.e()) {
+                        z = true;
+                    }
+                    if (!af1Var.e()) {
+                        return new tc0(i, a);
+                    }
+                    int f11 = af1Var.f(8);
+                    int f12 = af1Var.f(8);
+                    int f13 = af1Var.f(8);
+                    if (!z && f11 == 1 && f12 == 13 && f13 == 0) {
+                        f2 = 1;
+                    } else {
+                        f2 = af1Var.f(1);
+                    }
+                    int i5 = jm2.i(f11);
+                    if (f2 == 1) {
+                        i2 = 1;
+                    } else {
+                        i2 = 2;
+                    }
+                    return new tc0(i, i5, i2, jm2.j(f12), a);
+                }
+            }
+        } catch (RuntimeException e7) {
+            throw k48.a("Error parsing AV1 config", e7);
+        }
+    }
+
+    public tc0(int i, String str) {
+        this(i, -1, -1, -1, str);
     }
 }

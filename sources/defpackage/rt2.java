@@ -1,78 +1,45 @@
 package defpackage;
 
-import android.os.SystemClock;
-public final class rt2 {
-    public final irb a;
-    public boolean b;
+import org.telegram.tgnet.TLObject;
+public final class rt2 implements Runnable {
+    public final byte a;
+    public final rjf b;
+    public final TLObject c;
+    public final jxb d;
 
-    public rt2() {
-        this(irb.a);
+    public rt2(rjf rjfVar, TLObject tLObject, jxb jxbVar, byte b) {
+        this.a = b;
+        this.b = rjfVar;
+        this.c = tLObject;
+        this.d = jxbVar;
     }
 
-    public final synchronized void a() {
-        while (!this.b) {
-            this.a.getClass();
-            wait();
-        }
-    }
-
-    public final synchronized void b() {
-        boolean z = false;
-        while (!this.b) {
-            try {
-                this.a.getClass();
-                wait();
-            } catch (InterruptedException unused) {
-                z = true;
-            }
-        }
-        if (z) {
-            Thread.currentThread().interrupt();
-        }
-    }
-
-    public final synchronized boolean c(long j) {
-        if (j <= 0) {
-            return this.b;
-        }
-        this.a.getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j2 = j + elapsedRealtime;
-        if (j2 < elapsedRealtime) {
-            b();
-        } else {
-            boolean z = false;
-            while (!this.b && elapsedRealtime < j2) {
-                try {
-                    this.a.getClass();
-                    wait(j2 - elapsedRealtime);
-                } catch (InterruptedException unused) {
-                    z = true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Object obj = null;
+        jxb jxbVar = this.d;
+        TLObject tLObject = this.c;
+        rjf rjfVar = this.b;
+        switch (b) {
+            case 0:
+                rjfVar.a(tLObject, jxbVar);
+                return;
+            case 1:
+                if (tLObject instanceof rrd) {
+                    obj = ((rrd) tLObject).status;
                 }
-                this.a.getClass();
-                elapsedRealtime = SystemClock.elapsedRealtime();
-            }
-            if (z) {
-                Thread.currentThread().interrupt();
-            }
+                rjfVar.a(obj, jxbVar);
+                return;
+            case 2:
+                if (tLObject instanceof gjd) {
+                    obj = (gjd) tLObject;
+                }
+                rjfVar.a(obj, jxbVar);
+                return;
+            default:
+                rjfVar.a(tLObject, jxbVar);
+                return;
         }
-        return this.b;
-    }
-
-    public final synchronized void d() {
-        this.b = false;
-    }
-
-    public final synchronized boolean e() {
-        if (this.b) {
-            return false;
-        }
-        this.b = true;
-        notifyAll();
-        return true;
-    }
-
-    public rt2(irb irbVar) {
-        this.a = irbVar;
     }
 }

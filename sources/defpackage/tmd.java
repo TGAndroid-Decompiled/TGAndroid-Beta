@@ -1,52 +1,31 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class tmd extends TLMethod {
-    private int flags;
-    public String phone_code;
-    public String phone_code_hash;
-    public hac sim;
-    public jac status;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class tmd extends rmd {
+    public kxb invite;
+    public kxb new_invite;
+    public ArrayList<s8d> users;
 
     @Override
     public final String getName() {
-        return "account.confirmSimBind";
+        return "messages.exportedChatInviteReplaced";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.invite = kxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.new_invite = kxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(1515530308);
-        int i = this.flags;
-        boolean z2 = false;
-        if (this.sim != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        if (this.status != null) {
-            z2 = true;
-        }
-        int flag2 = TLObject.setFlag(flag, 2, z2);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        outputSerializedData.writeString(this.phone_code_hash);
-        outputSerializedData.writeString(this.phone_code);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.sim.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.status.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(572915951);
+        this.invite.serializeToStream(outputSerializedData);
+        this.new_invite.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

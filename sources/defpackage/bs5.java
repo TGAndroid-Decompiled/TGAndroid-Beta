@@ -1,30 +1,37 @@
 package defpackage;
 
-import android.os.IInterface;
-public interface bs5 extends IInterface {
-    void B(int i, byte[] bArr);
+import java.util.Collection;
+import java.util.Map;
+public final class bs5 extends rr5 {
+    public final wr5 b;
 
-    void E(int i, int i2, byte[] bArr);
+    public bs5(wr5 wr5Var) {
+        this.b = wr5Var;
+    }
 
-    void I(byte[] bArr);
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            Collection collection = (Collection) this.b.a().get(key);
+            if (collection != null && collection.contains(value)) {
+                return true;
+            }
+        }
+        return false;
+    }
 
-    void J(int i, float f);
+    @Override
+    public final vgf iterator() {
+        wr5 wr5Var = this.b;
+        wr5Var.getClass();
+        return new as5(wr5Var);
+    }
 
-    void O(int i);
-
-    void m(int i, int i2, int i3, byte[] bArr);
-
-    byte[] n(int i, int i2, int i3, int i4, int i5);
-
-    void o(int i);
-
-    void p(byte[] bArr, byte[] bArr2, double d, int i, int i2, float f, float f2, int i3, int i4);
-
-    float[] q(int i, byte[] bArr, float f, int i2, boolean z, byte[] bArr2);
-
-    void w(byte[] bArr);
-
-    float y(int i, byte[] bArr);
-
-    void z(int i, int i2, int i3, int[] iArr);
+    @Override
+    public final int size() {
+        return this.b.f;
+    }
 }

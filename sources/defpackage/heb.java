@@ -1,18 +1,62 @@
 package defpackage;
+public final class heb extends jeb {
+    public final byte g;
+    public final Object h;
 
-import android.content.Context;
-import android.view.View;
-public final class heb extends qcb {
-    public final ieb S;
-
-    public heb(ieb iebVar, Context context, ule uleVar) {
-        super(uleVar, context, false);
-        this.S = iebVar;
+    public heb(Object obj, byte b) {
+        this.g = b;
+        this.h = obj;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        meb mebVar = this.S.r;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(mebVar.H1, 1073741824), View.MeasureSpec.makeMeasureSpec(mebVar.H1, 1073741824));
+    public final void e() {
+        byte b = this.g;
+        Object obj = this.h;
+        switch (b) {
+            case 0:
+                ov8 ov8Var = (ov8) obj;
+                ov8Var.U = false;
+                ov8Var.invalidate();
+                return;
+            case 1:
+                xb8 x = ((efb) obj).x();
+                if (x != null) {
+                    x.W(true);
+                    return;
+                }
+                return;
+            default:
+                wf0 wf0Var = (wf0) obj;
+                wf0Var.post(new ocb(wf0Var, (byte) 4));
+                return;
+        }
+    }
+
+    @Override
+    public final void f(boolean z) {
+        byte b = this.g;
+        Object obj = this.h;
+        switch (b) {
+            case 0:
+                ov8 ov8Var = (ov8) obj;
+                ov8Var.U = true;
+                ov8Var.invalidate();
+                return;
+            case 1:
+                xb8 x = ((efb) obj).x();
+                if (x != null) {
+                    x.W(false);
+                }
+                eb8 eb8Var = this.f;
+                if (eb8Var != null) {
+                    eb8Var.setTranslationX(0.0f);
+                    this.f.setTranslationY(0.0f);
+                    return;
+                }
+                return;
+            default:
+                ((wf0) obj).setVisibility(0);
+                return;
+        }
     }
 }

@@ -1,171 +1,134 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
-import android.view.animation.Interpolator;
-import android.widget.FrameLayout;
-import j$.util.Objects;
-import java.util.WeakHashMap;
-public final class g3g implements View.OnApplyWindowInsetsListener {
-    public final y2g a;
-    public b4g b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import java.util.Random;
+public final class g3g {
+    public static final int[] f = {-16106272, -16754689, -14779393, -13326081, -10235137, -6559233};
+    public final ArrayList a = new ArrayList();
+    public final Random b = new Random();
+    public final Paint c = new Paint(1);
+    private final Path d;
+    public long e;
 
-    public g3g(FrameLayout frameLayout, y2g y2gVar) {
-        b4g b4gVar;
-        r3g n3gVar;
-        this.a = y2gVar;
-        WeakHashMap weakHashMap = cif.a;
-        b4g a = vhf.a(frameLayout);
-        if (a != null) {
-            int i = Build.VERSION.SDK_INT;
-            if (i >= 34) {
-                n3gVar = new q3g(a);
-            } else if (i >= 30) {
-                n3gVar = new p3g(a);
-            } else if (i >= 29) {
-                n3gVar = new o3g(a);
-            } else {
-                n3gVar = new n3g(a);
-            }
-            b4gVar = n3gVar.b();
-        } else {
-            b4gVar = null;
-        }
-        this.b = b4gVar;
+    public g3g() {
+        Path path = new Path();
+        this.d = path;
+        path.moveTo(0.0f, -1.0f);
+        path.quadTo(0.12f, -0.12f, 1.0f, 0.0f);
+        path.quadTo(0.12f, 0.12f, 0.0f, 1.0f);
+        path.quadTo(-0.12f, 0.12f, -1.0f, 0.0f);
+        path.quadTo(-0.12f, -0.12f, 0.0f, -1.0f);
+        path.close();
     }
 
-    @Override
-    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        Interpolator interpolator;
-        long j;
-        int[] iArr;
-        boolean z;
-        boolean z2;
-        if (!view.isLaidOut()) {
-            this.b = b4g.h(view, windowInsets);
-            if (view.getTag(2131296689) != null) {
-                return windowInsets;
-            }
-            return view.onApplyWindowInsets(windowInsets);
+    public final f3g a(float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
+        ArrayList arrayList = this.a;
+        if (arrayList.isEmpty()) {
+            this.e = SystemClock.uptimeMillis();
         }
-        b4g h = b4g.h(view, windowInsets);
-        y3g y3gVar = h.a;
-        b4g b4gVar = this.b;
-        if (b4gVar == null) {
-            WeakHashMap weakHashMap = cif.a;
-            b4gVar = vhf.a(view);
-            this.b = b4gVar;
+        ?? obj = new Object();
+        obj.l = 1.0f;
+        obj.a = f2;
+        obj.b = f3;
+        double d = f4;
+        obj.c = ((float) Math.cos(d)) * f5;
+        obj.d = ((float) Math.sin(d)) * f5;
+        obj.e = f6;
+        obj.f = f7;
+        obj.g = f8;
+        obj.k = f[this.b.nextInt(6)];
+        obj.h = e(0.0f, 90.0f);
+        obj.i = e(-180.0f, 180.0f);
+        arrayList.add(obj);
+        return obj;
+    }
+
+    public final void b(float f2, float f3) {
+        float f4 = pm.p;
+        for (int i = 0; i < 28; i++) {
+            a(f2, f3, e(0.0f, 6.2831855f), e(60.0f, 300.0f) * f4, e(2.5f, 6.0f) * f4, e(0.5f, 0.9f), 3.0f);
         }
-        if (b4gVar == null) {
-            this.b = h;
-            if (view.getTag(2131296689) == null) {
-                return view.onApplyWindowInsets(windowInsets);
-            }
-        } else {
-            y2g i = h3g.i(view);
-            if (i != null && Objects.equals(i.a, h)) {
-                if (view.getTag(2131296689) == null) {
-                    return view.onApplyWindowInsets(windowInsets);
-                }
-            } else {
-                int[] iArr2 = new int[1];
-                int[] iArr3 = new int[1];
-                b4g b4gVar2 = this.b;
-                int i2 = 1;
-                while (i2 <= 512) {
-                    ex5 f = y3gVar.f(i2);
-                    ex5 f2 = b4gVar2.a.f(i2);
-                    int i3 = f.a;
-                    int i4 = f.d;
-                    int i5 = f.c;
-                    int i6 = f.b;
-                    int i7 = f2.a;
-                    int i8 = f2.d;
-                    int i9 = f2.c;
-                    int i10 = f2.b;
-                    if (i3 <= i7 && i6 <= i10 && i5 <= i9 && i4 <= i8) {
-                        iArr = iArr2;
-                        z = false;
-                    } else {
-                        iArr = iArr2;
-                        z = true;
-                    }
-                    if (i3 >= i7 && i6 >= i10 && i5 >= i9 && i4 >= i8) {
-                        z2 = false;
-                    } else {
-                        z2 = true;
-                    }
-                    if (z != z2) {
-                        if (z) {
-                            iArr[0] = iArr[0] | i2;
-                        } else {
-                            iArr3[0] = iArr3[0] | i2;
-                        }
-                    }
-                    i2 <<= 1;
-                    iArr2 = iArr;
-                }
-                int i11 = iArr2[0];
-                int i12 = iArr3[0];
-                int i13 = i11 | i12;
-                if (i13 == 0) {
-                    this.b = h;
-                    if (view.getTag(2131296689) == null) {
-                        return view.onApplyWindowInsets(windowInsets);
-                    }
+    }
+
+    public final void c(Canvas canvas) {
+        long uptimeMillis = SystemClock.uptimeMillis();
+        float min = Math.min(0.033f, ((float) (uptimeMillis - this.e)) / 1000.0f);
+        this.e = uptimeMillis;
+        ArrayList arrayList = this.a;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            f3g f3gVar = (f3g) arrayList.get(size);
+            float f2 = f3gVar.j + min;
+            f3gVar.j = f2;
+            if (f2 >= 0.0f) {
+                if (f2 >= f3gVar.f) {
+                    arrayList.remove(size);
                 } else {
-                    b4g b4gVar3 = this.b;
-                    if ((i11 & 8) != 0) {
-                        interpolator = h3g.e;
-                    } else if ((i12 & 8) != 0) {
-                        interpolator = h3g.f;
-                    } else if ((i11 & 519) != 0) {
-                        interpolator = h3g.g;
-                    } else if ((i12 & 519) != 0) {
-                        interpolator = h3g.h;
-                    } else {
-                        interpolator = null;
-                    }
-                    if ((i13 & 8) != 0) {
-                        j = 160;
-                    } else {
-                        j = 250;
-                    }
-                    m3g m3gVar = new m3g(i13, interpolator, j);
-                    m3gVar.a.d(0.0f);
-                    ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(m3gVar.a.a());
-                    ex5 f3 = y3gVar.f(i13);
-                    ex5 f4 = b4gVar3.a.f(i13);
-                    int min = Math.min(f3.a, f4.a);
-                    int i14 = f3.b;
-                    int i15 = f4.b;
-                    int min2 = Math.min(i14, i15);
-                    int i16 = f3.c;
-                    int i17 = f4.c;
-                    int min3 = Math.min(i16, i17);
-                    int i18 = f3.d;
-                    int i19 = f4.d;
-                    ul9 ul9Var = new ul9(ex5.b(min, min2, min3, Math.min(i18, i19)), ex5.b(Math.max(f3.a, f4.a), Math.max(i14, i15), Math.max(i16, i17), Math.max(i18, i19)), false, (byte) 15);
-                    h3g.f(view, m3gVar, h, false);
-                    duration.addUpdateListener(new f3g(m3gVar, h, b4gVar3, i13, view));
-                    duration.addListener(new wa8((Object) m3gVar, view, (byte) 28));
-                    ue1 ue1Var = new ue1(view, m3gVar, ul9Var, duration, (byte) 1);
-                    if (view != null) {
-                        c48 c48Var = new c48(view, ue1Var);
-                        view.getViewTreeObserver().addOnPreDrawListener(c48Var);
-                        view.addOnAttachStateChangeListener(c48Var);
-                    } else {
-                        i3g.j("view == null");
-                    }
-                    this.b = h;
-                    if (view.getTag(2131296689) == null) {
-                        return view.onApplyWindowInsets(windowInsets);
-                    }
+                    float exp = (float) Math.exp((-f3gVar.g) * min);
+                    float f3 = f3gVar.c * exp;
+                    f3gVar.c = f3;
+                    float f4 = f3gVar.d * exp;
+                    f3gVar.d = f4;
+                    f3gVar.a = (f3 * min) + f3gVar.a;
+                    f3gVar.b = (f4 * min) + f3gVar.b;
+                    f3gVar.h = (f3gVar.i * min) + f3gVar.h;
+                    float f5 = f3gVar.j / f3gVar.f;
+                    float j = os2.j(f5, 0.35f, 0.65f, 1.0f, 0.0f);
+                    float min2 = (1.0f - ((3.0f - (j * 2.0f)) * (j * j))) * Math.min(1.0f, 8.0f * f5) * f3gVar.l;
+                    float B = loa.B(f5, 0.5f, 1.0f, f3gVar.e);
+                    int save = canvas.save();
+                    canvas.translate(f3gVar.a, f3gVar.b);
+                    canvas.rotate(f3gVar.h);
+                    canvas.scale(B, B);
+                    int i = f3gVar.k;
+                    Paint paint = this.c;
+                    paint.setColor(i);
+                    paint.setAlpha(Math.round(20.4f * min2));
+                    canvas.drawCircle(0.0f, 0.0f, 1.4f, paint);
+                    paint.setAlpha(Math.round(min2 * 255.0f));
+                    canvas.drawPath(this.d, paint);
+                    canvas.restoreToCount(save);
                 }
             }
         }
-        return windowInsets;
+    }
+
+    public final boolean d() {
+        return !this.a.isEmpty();
+    }
+
+    public final float e(float f2, float f3) {
+        return of4.A(f3, f2, this.b.nextFloat(), f2);
+    }
+
+    public final void f() {
+        float f2;
+        this.a.clear();
+        float f3 = pm.p;
+        for (int i = 0; i < 48; i++) {
+            int i2 = -1;
+            while (i2 <= 1) {
+                if (i2 < 0) {
+                    f2 = 3.1415927f;
+                } else {
+                    f2 = 0.0f;
+                }
+                g3g g3gVar = this;
+                f3g a = g3gVar.a(0.0f, (this.e(-3.0f, 3.0f) * f3) + 0.0f, this.e(-0.6f, 0.6f) + f2, this.e(150.0f, 310.0f) * f3, this.e(1.3f, 3.2f) * f3, this.e(0.65f, 1.05f), 1.8f);
+                a.k = -6562049;
+                a.l = g3gVar.e(0.3f, 1.0f);
+                a.j = (-i) * 0.006f;
+                i2 += 2;
+                this = g3gVar;
+            }
+        }
+    }
+
+    public final void g(float f2, float f3) {
+        float f4 = pm.p;
+        a(f2, f3, e(0.0f, 6.2831855f), e(0.0f, 28.0f) * f4, e(1.5f, 3.5f) * f4, e(0.35f, 0.6f), 2.0f);
     }
 }

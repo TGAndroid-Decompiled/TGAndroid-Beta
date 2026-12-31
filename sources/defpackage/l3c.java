@@ -2,36 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public class l3c extends k3c {
-    public static final int constructor = -1297942941;
-    public int flags;
+public final class l3c extends v2c {
+    public int id;
+    public h4c peer;
 
     @Override
-    public String getName() {
-        return "geoPoint";
+    public final String getName() {
+        return "inputMediaStory";
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this._long = inputSerializedData.readDouble(z);
-        this.lat = inputSerializedData.readDouble(z);
-        this.access_hash = inputSerializedData.readInt64(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.accuracy_radius = inputSerializedData.readInt32(z);
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peer = h4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.id = inputSerializedData.readInt32(z);
     }
 
     @Override
-    public void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1297942941);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeDouble(this._long);
-        outputSerializedData.writeDouble(this.lat);
-        outputSerializedData.writeInt64(this.access_hash);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.accuracy_radius);
-        }
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1979852936);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.id);
     }
 }

@@ -1,23 +1,24 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class yw2 implements Runnable {
-    public final byte a;
-    public final byte b;
-    public final Object c;
-    public final Object d;
-    public final Serializable e;
+import android.content.Context;
+import android.widget.LinearLayout;
+public final class yw2 extends LinearLayout {
+    public final wf0 a;
+    public final kpa b;
+    public final wue c;
+    public szc d;
 
-    public yw2(Object obj, Object obj2, int i, Serializable serializable, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = i;
-        this.e = serializable;
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yw2.run():void");
+    public yw2(Context context, wue wueVar) {
+        super(context);
+        this.c = wueVar;
+        wf0 wf0Var = new wf0(context);
+        this.a = wf0Var;
+        kpa kpaVar = new kpa(context);
+        this.b = kpaVar;
+        kpaVar.setTextSize(16);
+        kpaVar.setTextColor(-1);
+        setOrientation(0);
+        addView(wf0Var, g2i.t(24, 24, 17, 17, 0, 17, 0));
+        addView(kpaVar, g2i.t(-2, -2, 17, 0, 0, 12, 0));
     }
 }

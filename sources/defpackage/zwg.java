@@ -1,17 +1,11 @@
 package defpackage;
-public final class zwg implements s08 {
-    public static final zwg a = new Object();
+public final class zwg {
+    public static final zwg b = new zwg(new j2("Failure occurred while trying to finish a future.", (byte) 1));
+    public static final zwg c = new zwg(new j2("Failure.exception is unexpectedly null.", (byte) 2));
+    public final Throwable a;
 
-    static {
-        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public zwg(Throwable th) {
+        th.getClass();
+        this.a = th;
     }
 }

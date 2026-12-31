@@ -1,29 +1,28 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class ngd extends TLObject {
-    public int count;
-    public ArrayList<fpc> positions;
+public abstract class ngd extends TLObject {
+    public igd next_type;
+    public String phone_code_hash;
+    public int timeout;
+    public ogd type;
 
-    @Override
-    public final String getName() {
-        return "messages.searchResultsPositions";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.count = inputSerializedData.readInt32(z);
-        this.positions = Vector.deserialize(inputSerializedData, new bgd((byte) 3), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1404185519);
-        outputSerializedData.writeInt32(this.count);
-        Vector.serialize(outputSerializedData, this.positions);
+    public static ngd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -125665601) {
+            if (i != 596704836) {
+                if (i != 1577067778) {
+                    tLObject = null;
+                } else {
+                    tLObject = new TLObject();
+                }
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (ngd) TLObject.TLdeserialize("auth.SentCode", tLObject, inputSerializedData, i, z);
     }
 }

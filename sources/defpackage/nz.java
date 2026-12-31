@@ -1,67 +1,76 @@
 package defpackage;
 
-import android.view.animation.DecelerateInterpolator;
-import android.view.inputmethod.InputMethodManager;
-public final class nz implements Runnable {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+public final class nz extends AnimatorListenerAdapter {
     public final byte a;
-    public final xz b;
+    public final s12 b;
 
-    public nz(xz xzVar, byte b) {
+    public nz(s12 s12Var, byte b) {
         this.a = b;
-        this.b = xzVar;
+        this.b = s12Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationCancel(Animator animator) {
         byte b = this.a;
-        xz xzVar = this.b;
+        s12 s12Var = this.b;
         switch (b) {
             case 0:
-                xzVar.b.invalidate();
-                g22 g22Var = xzVar.d;
-                if (g22Var != null) {
-                    g22Var.invalidate();
+                AnimatorSet animatorSet = s12Var.y;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    s12Var.y = null;
+                    s12Var.H = (byte) 0;
                     return;
                 }
                 return;
             case 1:
-                xzVar.q();
+            default:
+                super.onAnimationCancel(animator);
                 return;
             case 2:
-                xzVar.X = false;
-                if (!xzVar.Q) {
-                    xzVar.q();
+                AnimatorSet animatorSet2 = s12Var.y;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    s12Var.y = null;
+                    s12Var.H = (byte) 0;
                     return;
                 }
                 return;
-            case 3:
-                if (!xzVar.Q) {
-                    if (xzVar.e0 >= 0 && xzVar.W.g > 0) {
-                        xzVar.t();
-                        return;
-                    } else {
-                        xzVar.f();
-                        return;
-                    }
+        }
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        ata ataVar;
+        byte b = this.a;
+        s12 s12Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = s12Var.y;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    s12Var.y = null;
+                    s12Var.H = (byte) 0;
+                    pm.h3(new mz(this, (byte) 1));
+                }
+                ws7.e().k(102, 512);
+                return;
+            case 1:
+                if (s12Var.D3 == animator) {
+                    s12Var.D3 = null;
+                    return;
                 }
                 return;
             default:
-                DecelerateInterpolator decelerateInterpolator = xz.t0;
-                uz uzVar = xzVar.b;
-                if (xzVar.e0 >= 0 && uzVar.getWindowToken() != null) {
-                    try {
-                        InputMethodManager inputMethodManager = (InputMethodManager) uzVar.getContext().getSystemService("input_method");
-                        if (inputMethodManager != null && !inputMethodManager.hideSoftInputFromWindow(uzVar.getWindowToken(), 0, new sz(xzVar, xzVar.f0)) && !xzVar.g0) {
-                            nz nzVar = xzVar.h0;
-                            nm.r(nzVar);
-                            nm.i3(nzVar, 2500L);
-                            return;
-                        }
-                        return;
-                    } catch (Exception e) {
-                        ug4.g(e, true);
+                AnimatorSet animatorSet2 = s12Var.y;
+                if (animatorSet2 != null && animatorSet2.equals(animator) && (ataVar = s12Var.U3) != null && !ataVar.f) {
+                    qo1 qo1Var = s12Var.W3;
+                    s12Var.W3 = null;
+                    if (qo1Var != null) {
+                        qo1Var.run();
                         return;
                     }
+                    return;
                 }
                 return;
         }

@@ -1,35 +1,48 @@
 package defpackage;
-public final class ja0 extends z03 {
-    public final String a;
-    public final String b;
 
-    public ja0(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-    }
+import java.util.List;
+public final class ja0 {
+    public String a;
+    public String b;
+    public String c;
+    public long d;
+    public Long e;
+    public boolean f;
+    public la0 g;
+    public kb0 h;
+    public jb0 i;
+    public oa0 j;
+    public List k;
+    public int l;
+    public byte m;
 
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof z03) {
-                ja0 ja0Var = (ja0) ((z03) obj);
-                if (this.a.equals(ja0Var.a) && this.b.equals(ja0Var.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final ka0 a() {
+        String str;
+        String str2;
+        la0 la0Var;
+        if (this.m == 7 && (str = this.a) != null && (str2 = this.b) != null && (la0Var = this.g) != null) {
+            return new ka0(str, str2, this.c, this.d, this.e, this.f, la0Var, this.h, this.i, this.j, this.k, this.l);
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("CustomAttribute{key=");
-        sb.append(this.a);
-        sb.append(", value=");
-        return h50.k(sb, this.b, "}");
+        StringBuilder sb = new StringBuilder();
+        if (this.a == null) {
+            sb.append(" generator");
+        }
+        if (this.b == null) {
+            sb.append(" identifier");
+        }
+        if ((this.m & 1) == 0) {
+            sb.append(" startedAt");
+        }
+        if ((this.m & 2) == 0) {
+            sb.append(" crashed");
+        }
+        if (this.g == null) {
+            sb.append(" app");
+        }
+        if ((this.m & 4) == 0) {
+            sb.append(" generatorType");
+        }
+        une.b(os2.o("Missing required properties:", sb));
+        return null;
     }
 }

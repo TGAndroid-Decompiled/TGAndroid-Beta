@@ -1,40 +1,81 @@
 package defpackage;
 
-import java.util.concurrent.Future;
-public abstract class uph {
-    public static Object a(Future future) {
-        Object obj;
-        wyh.s(future.isDone(), "Future was expected to be done: %s", future);
-        boolean z = false;
-        while (true) {
-            try {
-                obj = future.get();
-                break;
-            } catch (InterruptedException unused) {
-                z = true;
-            } catch (Throwable th) {
-                if (z) {
-                    Thread.currentThread().interrupt();
-                }
-                throw th;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Base64;
+import java.util.Arrays;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class uph extends e4 {
+    public static final Parcelable.Creator<uph> CREATOR = new avh((byte) 4);
+    public final boolean a;
+    public final znh b;
+
+    public uph(boolean z, znh znhVar) {
+        this.a = z;
+        this.b = znhVar;
+    }
+
+    public final JSONObject b() {
+        byte[] p;
+        try {
+            JSONObject jSONObject = new JSONObject();
+            if (this.a) {
+                jSONObject.put("enabled", true);
             }
+            znh znhVar = this.b;
+            if (znhVar == null) {
+                p = null;
+            } else {
+                p = znhVar.p();
+            }
+            if (p != null) {
+                JSONObject jSONObject2 = new JSONObject();
+                jSONObject2.put("first", Base64.encodeToString(Arrays.copyOf(p, 32), 11));
+                if (p.length == 64) {
+                    jSONObject2.put("second", Base64.encodeToString(Arrays.copyOfRange(p, 32, 64), 11));
+                }
+                jSONObject.put("results", jSONObject2);
+            }
+            return jSONObject;
+        } catch (JSONException e) {
+            v8f.h("Error encoding AuthenticationExtensionsPrfOutputs to JSON object", e);
+            return null;
         }
-        if (z) {
-            Thread.currentThread().interrupt();
-        }
-        return obj;
     }
 
-    public static tu5 b(Exception exc) {
-        ?? obj = new Object();
-        obj.m(exc);
-        return obj;
+    public final boolean equals(Object obj) {
+        if (obj instanceof uph) {
+            uph uphVar = (uph) obj;
+            if (this.a == uphVar.a && t5i.a(this.b, uphVar.b)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 
-    public static uu5 c(Object obj) {
-        if (obj == null) {
-            return uu5.b;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
+    }
+
+    public final String toString() {
+        return zo6.o("AuthenticationExtensionsPrfOutputs{", b().toString(), "}");
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        byte[] p;
+        int r = o8i.r(parcel, 20293);
+        o8i.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        znh znhVar = this.b;
+        if (znhVar == null) {
+            p = null;
+        } else {
+            p = znhVar.p();
         }
-        return new uu5(obj);
+        o8i.c(parcel, 2, p);
+        o8i.s(parcel, r);
     }
 }

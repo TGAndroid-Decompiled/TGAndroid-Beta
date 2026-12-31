@@ -1,53 +1,72 @@
 package defpackage;
 
-import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
-public final class g33 implements Runnable {
-    public final byte a;
-    public final d43 b;
+import android.credentials.CreateCredentialException;
+import android.credentials.CreateCredentialResponse;
+import android.credentials.Credential;
+import android.credentials.GetCredentialException;
+import android.credentials.GetCredentialResponse;
+import android.os.Bundle;
+import android.os.OutcomeReceiver;
+import android.util.Log;
+public final class g33 implements OutcomeReceiver {
+    public final byte a = 0;
+    public final p23 b;
 
-    public g33(d43 d43Var, byte b) {
-        this.a = b;
-        this.b = d43Var;
+    public g33(p23 p23Var, h33 h33Var) {
+        this.b = p23Var;
     }
 
-    @Override
-    public final void run() {
+    public final void onError(Throwable th) {
         byte b = this.a;
-        d43 d43Var = this.b;
+        p23 p23Var = this.b;
         switch (b) {
             case 0:
-                d43Var.r(new s23((CharSequence) null, (byte) 2));
-                return;
-            case 1:
-                d43Var.r(new s23((CharSequence) null, (byte) 2));
-                return;
-            case 2:
-                CredentialProviderPlayServicesImpl.$r8$lambda$33t67ADGbdHQ3I8DmDG2pssxk8c(d43Var);
-                return;
-            case 3:
-                CredentialProviderPlayServicesImpl.m0$r8$lambda$AHEPAGD45gIS5fVQxoF8ULIdY(d43Var);
-                return;
-            case 4:
-                CredentialProviderPlayServicesImpl.m1$r8$lambda$CzTvhVIglA1BRk85Mc5RmIPn9A(d43Var);
-                return;
-            case 5:
-                CredentialProviderPlayServicesImpl.$r8$lambda$5b_NZniORttBMkbFQZx_nT7Z9tM(d43Var);
-                return;
-            case 6:
-                CredentialProviderPlayServicesImpl.m2$r8$lambda$VaWGKHMq8i7ItapkClFK107fk(d43Var);
-                return;
-            case 7:
-                CredentialProviderPlayServicesImpl.$r8$lambda$DfT1zIu2fR0eiSNwtnuBSJy7kq8(d43Var);
-                return;
-            case 8:
-                CredentialProviderPlayServicesImpl.$r8$lambda$4jXvrTRoERmCISXRfwXYkLdVeEA(d43Var);
-                return;
-            case 9:
-                d43Var.r(new q05("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
+                CreateCredentialException createCredentialException = (CreateCredentialException) th;
+                createCredentialException.getClass();
+                Log.i("CredManProvService", "CreateCredentialResponse error returned from framework");
+                String type = createCredentialException.getType();
+                type.getClass();
+                ((dig) p23Var).f(jqh.a(createCredentialException.getMessage(), type));
                 return;
             default:
-                d43Var.r(new q05("No provider data returned.", (byte) 2));
+                GetCredentialException getCredentialException = (GetCredentialException) th;
+                getCredentialException.getClass();
+                Log.i("CredManProvService", "GetCredentialResponse error returned from framework");
+                String type2 = getCredentialException.getType();
+                type2.getClass();
+                p23Var.f(jqh.b(getCredentialException.getMessage(), type2));
                 return;
         }
+    }
+
+    public final void onResult(Object obj) {
+        byte b = this.a;
+        p23 p23Var = this.b;
+        switch (b) {
+            case 0:
+                CreateCredentialResponse createCredentialResponse = (CreateCredentialResponse) obj;
+                createCredentialResponse.getClass();
+                Log.i("CredManProvService", "Create Result returned from framework: ");
+                Bundle data = createCredentialResponse.getData();
+                data.getClass();
+                ((dig) p23Var).onResult(hrh.a("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", data));
+                return;
+            default:
+                GetCredentialResponse getCredentialResponse = (GetCredentialResponse) obj;
+                getCredentialResponse.getClass();
+                Log.i("CredManProvService", "GetCredentialResponse returned from framework");
+                Credential credential = getCredentialResponse.getCredential();
+                credential.getClass();
+                String type = credential.getType();
+                type.getClass();
+                Bundle data2 = credential.getData();
+                data2.getClass();
+                p23Var.onResult(new ey4(nrh.a(type, data2)));
+                return;
+        }
+    }
+
+    public g33(dig digVar, b23 b23Var, h33 h33Var) {
+        this.b = digVar;
     }
 }

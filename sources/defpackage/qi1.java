@@ -1,66 +1,58 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class qi1 implements pbf {
-    public final kj1 a;
-    public final int b;
-    public final View c;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public final class qi1 extends qb9 {
+    public final int c;
+    public final wue d;
+    public final ri1 e;
 
-    public qi1(kj1 kj1Var, int i, View view) {
-        this.a = kj1Var;
-        this.b = i;
-        this.c = view;
+    public qi1(ri1 ri1Var, int i, wue wueVar) {
+        this.e = ri1Var;
+        this.c = i;
+        this.d = wueVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2, Object obj3) {
-        boolean z;
-        Long l = (Long) obj;
-        Integer num = (Integer) obj2;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
-        kj1 kj1Var = this.a;
-        int i = kj1Var.Y;
-        int i2 = this.b;
-        if (i2 == i) {
-            kj1Var.n = l.longValue();
-            kj1Var.p1(true);
-        } else if (i2 == kj1Var.g0) {
-            kj1Var.x = l.longValue();
-            kj1Var.q1();
-        } else if (i2 == kj1Var.j0) {
-            if (l.longValue() == 0) {
-                kj1Var.H = null;
-            } else if (tL_starGiftUnique != null) {
-                TLRPC.TL_emojiStatusCollectible q0 = mk7.q0(tL_starGiftUnique);
-                if (num != null) {
-                    q0.flags |= 1;
-                    q0.until = num.intValue();
-                }
-                kj1Var.H = q0;
-                kj1Var.s = -1;
-                kj1Var.x = 0L;
+    public final boolean D(rc9 rc9Var) {
+        return true;
+    }
+
+    @Override
+    public final int b() {
+        return this.e.c.size();
+    }
+
+    @Override
+    public final void t(defpackage.rc9 r21, int r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qi1.t(rc9, int):void");
+    }
+
+    @Override
+    public final rc9 x(ViewGroup viewGroup, int i) {
+        Context context = viewGroup.getContext();
+        return new rc9(new vxe(this.c, 3, this.d, context));
+    }
+
+    @Override
+    public final void y(rc9 rc9Var) {
+        ibd ibdVar;
+        ri1 ri1Var = this.e;
+        ArrayList arrayList = ri1Var.c;
+        int b = rc9Var.b();
+        View view = rc9Var.a;
+        if (b >= 0 && b < arrayList.size()) {
+            ve2 ve2Var = (ve2) arrayList.get(b);
+            vxe vxeVar = (vxe) view;
+            vxeVar.h(ve2Var.d, false);
+            if (ve2Var.a.b) {
+                ibdVar = null;
             } else {
-                TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-                tL_emojiStatus.document_id = l.longValue();
-                if (num != null) {
-                    tL_emojiStatus.flags |= 1;
-                    tL_emojiStatus.until = num.intValue();
-                }
-                kj1Var.H = tL_emojiStatus;
+                ibdVar = ri1Var.w;
             }
-            kj1Var.q1();
+            vxeVar.setFallbackWallpaper(ibdVar);
         }
-        kj1Var.m1(true);
-        yi1 yi1Var = (yi1) this.c;
-        long longValue = l.longValue();
-        if (tL_starGiftUnique != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        yi1Var.c(longValue, z, true);
-        kj1Var.o1(true);
     }
 }

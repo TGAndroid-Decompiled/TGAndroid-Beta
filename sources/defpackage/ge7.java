@@ -1,79 +1,93 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
+import android.graphics.drawable.Drawable;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.ActionBar.e;
-public final class ge7 extends dbb {
-    public final he7 w;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class ge7 implements Runnable {
+    public final byte a;
+    public final boolean b;
+    public final boolean c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
 
-    public ge7(he7 he7Var, Context context, int i, mh0 mh0Var, ule uleVar) {
-        super(context, i, mh0Var, uleVar);
-        this.w = he7Var;
+    public ge7(gg7 gg7Var, jxb jxbVar, e eVar, g2e g2eVar, boolean z, boolean z2) {
+        this.a = (byte) 0;
+        this.e = gg7Var;
+        this.f = jxbVar;
+        this.d = eVar;
+        this.h = g2eVar;
+        this.b = z;
+        this.c = z2;
     }
 
     @Override
-    public final void c() {
-        int i;
-        int i2;
-        int i3;
-        je7 je7Var = this.w.d;
-        if (this.r.c <= 0) {
-            performClick();
-            nh0 nh0Var = this.b;
-            if (nh0Var.x0.K) {
-                long selectedDate = nh0Var.getSelectedDate();
-                fbb fbbVar = this.r;
-                if (this.s == 4) {
-                    fbbVar.e = new f0b(fbbVar.d, selectedDate);
-                    g(false);
-                } else if (fbbVar.g == null) {
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        boolean z2 = this.b;
+        Object obj = this.h;
+        Object obj2 = this.d;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        switch (b) {
+            case 0:
+                sk.c0(((gg7) obj4).currentAccount, (jxb) obj3, (e) obj2, (g2e) obj, Boolean.valueOf(z2), Boolean.valueOf(z));
+                return;
+            case 1:
+                ActionBarLayout actionBarLayout = (ActionBarLayout) obj4;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) obj3;
+                e eVar = (e) obj2;
+                e eVar2 = (e) obj;
+                Drawable drawable = ActionBarLayout.z1;
+                if (z2) {
+                    actionBarLayout.h = true;
+                    actionBarLayout.N = actionBarPopupWindow$ActionBarPopupWindowLayout;
+                    actionBarLayout.e0 = false;
+                    actionBarLayout.s.setScaleX(1.0f);
+                    actionBarLayout.s.setScaleY(1.0f);
                 } else {
-                    f();
-                    String str = this.r.g + "_" + selectedDate;
-                    em1 em1Var = (em1) je7Var.w.j(str);
-                    if (em1Var != null) {
-                        this.r.e = em1Var;
-                        g(false);
-                        return;
-                    }
-                    ?? tLMethod = new TLMethod();
-                    tLMethod.token = this.r.g;
-                    if (selectedDate != 0) {
-                        tLMethod.x = selectedDate;
-                        tLMethod.flags |= 1;
-                    }
-                    ?? obj = new Object();
-                    je7Var.x = obj;
-                    je7Var.f.getClass();
-                    obj.a = RecyclerView.U(this);
-                    nh0Var.x0.d(true, false);
-                    i = ((e) je7Var).currentAccount;
-                    int sendRequest = ConnectionsManager.getInstance(i).sendRequest(tLMethod, new oe5(this, str, obj, (byte) 18), null, null, 0, je7Var.a.stats_dc, 1, true);
-                    i2 = ((e) je7Var).currentAccount;
-                    ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
-                    i3 = ((e) je7Var).classGuid;
-                    connectionsManager.bindRequestToGuid(sendRequest, i3);
+                    actionBarLayout.V(eVar, z);
+                    actionBarLayout.s.setTranslationX(0.0f);
                 }
-            }
+                if (eVar != null) {
+                    eVar.onTransitionAnimationEnd(false, false);
+                }
+                eVar2.onTransitionAnimationEnd(true, false);
+                eVar2.onBecomeFullyVisible();
+                return;
+            case 2:
+                ((vu7) obj4).G((ArrayList) obj3, (ArrayList) obj2, this.b, this.c, (CountDownLatch) obj);
+                return;
+            default:
+                ((TwoStepVerificationActivity) obj4).s0((jxb) obj3, (TLObject) obj2, this.b, this.c, (Runnable) obj);
+                return;
         }
     }
 
-    @Override
-    public final void f() {
-        je7 je7Var = this.w.d;
-        uy uyVar = je7Var.x;
-        if (uyVar != null) {
-            uyVar.b = true;
-        }
-        int childCount = je7Var.f.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = je7Var.f.getChildAt(i);
-            if (childAt instanceof dbb) {
-                ((dbb) childAt).b.x0.d(false, true);
-            }
-        }
+    public ge7(ss7 ss7Var, Object obj, Object obj2, boolean z, boolean z2, Object obj3, byte b) {
+        this.a = b;
+        this.e = ss7Var;
+        this.f = obj;
+        this.d = obj2;
+        this.b = z;
+        this.c = z2;
+        this.h = obj3;
+    }
+
+    public ge7(ActionBarLayout actionBarLayout, boolean z, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, boolean z2, e eVar, e eVar2) {
+        this.a = (byte) 1;
+        this.e = actionBarLayout;
+        this.b = z;
+        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.c = z2;
+        this.d = eVar;
+        this.h = eVar2;
     }
 }

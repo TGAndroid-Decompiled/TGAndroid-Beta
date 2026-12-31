@@ -1,87 +1,93 @@
 package defpackage;
 
-import java.util.Locale;
-public final class obb {
-    public String A;
-    public boolean B;
-    public boolean C;
-    public String D;
-    public String E;
-    public String F;
-    public boolean G;
-    public boolean H;
-    public String a;
-    public String b;
-    public String c;
-    public boolean d;
-    public String e;
-    public String f;
-    public String g;
-    public boolean h;
-    public String i;
-    public String j;
-    public String k;
-    public boolean l;
-    public String m;
-    public String n;
-    public String o;
-    public String p;
-    public String q;
-    public boolean r;
-    public boolean s;
-    public String t;
-    public String u;
-    public String v;
-    public boolean w;
-    public boolean x;
-    public String y;
-    public String z;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.ImageView;
+public final class obb extends zef {
+    public static final int b = 0;
 
-    public static zia a(wtc wtcVar) {
-        float abs;
-        boolean z;
-        double d = wtcVar.current;
-        double d2 = wtcVar.previous;
-        int i = (int) (d - d2);
-        if (d2 == 0.0d) {
-            abs = 0.0f;
+    static {
+        zef.h(new zef());
+    }
+
+    @Override
+    public final void b(View view, aff affVar, boolean z, kgf kgfVar, pgf pgfVar) {
+        tcd tcdVar;
+        boolean z2;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        String str;
+        pbb pbbVar = (pbb) view;
+        Object obj = affVar.H;
+        if (obj instanceof tcd) {
+            tcdVar = (tcd) obj;
         } else {
-            abs = Math.abs((i / ((float) d2)) * 100.0f);
+            tcdVar = null;
         }
-        String p0 = nm.p0((int) wtcVar.current, 0);
-        boolean z2 = true;
-        String str = "";
-        if (i != 0 && abs != 0.0f) {
-            int i2 = (int) abs;
-            if (abs == i2) {
-                Locale locale = Locale.ENGLISH;
-                if (i > 0) {
-                    str = "+";
-                }
-                str = (str + nm.p0(i, 0)) + " (" + i2 + "%)";
-            } else {
-                Locale locale2 = Locale.ENGLISH;
-                if (i > 0) {
-                    str = "+";
-                }
-                str = String.format(locale2, "%s (%.1f%s)", str + nm.p0(i, 0), Float.valueOf(abs), "%");
-            }
-        }
-        if (i >= 0) {
-            z = true;
+        View.OnClickListener onClickListener = affVar.E;
+        xo xoVar = pbbVar.e;
+        ImageView imageView = pbbVar.b;
+        ImageView imageView2 = pbbVar.c;
+        if (tcdVar != null && !(tcdVar instanceof jdd)) {
+            z2 = true;
         } else {
-            z = false;
-        }
-        if (i == 0 && wtcVar.current == 0.0d) {
             z2 = false;
         }
-        Boolean valueOf = Boolean.valueOf(z);
-        Boolean valueOf2 = Boolean.valueOf(z2);
-        zia ziaVar = new zia((byte) 18, false);
-        ziaVar.b = p0;
-        ziaVar.e = str;
-        ziaVar.c = valueOf;
-        ziaVar.d = valueOf2;
-        return ziaVar;
+        float f5 = 0.0f;
+        float f6 = 1.0f;
+        if (z2) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        imageView.setAlpha(f);
+        if (z2) {
+            f2 = 1.0f;
+        } else {
+            f2 = 0.4f;
+        }
+        imageView.setScaleX(f2);
+        if (z2) {
+            f3 = 1.0f;
+        } else {
+            f3 = 0.4f;
+        }
+        imageView.setScaleY(f3);
+        if (!z2) {
+            f5 = 1.0f;
+        }
+        imageView2.setAlpha(f5);
+        if (z2) {
+            f4 = 0.4f;
+        } else {
+            f4 = 1.0f;
+        }
+        imageView2.setScaleX(f4);
+        if (z2) {
+            f6 = 0.4f;
+        }
+        imageView2.setScaleY(f6);
+        xo xoVar2 = pbbVar.d;
+        if (z2) {
+            if (TextUtils.isEmpty(tcdVar.site_name)) {
+                str = tcdVar.title;
+            } else {
+                str = tcdVar.site_name;
+            }
+            xoVar2.c(str, false, true);
+            xoVar.c(tcdVar.description, false, true);
+        } else {
+            xoVar2.c(pbbVar.h, false, true);
+            xoVar.c(pbbVar.n, false, true);
+        }
+        pbbVar.f.setOnClickListener(onClickListener);
+    }
+
+    @Override
+    public final View d(Context context, rb9 rb9Var, int i, wue wueVar) {
+        return new pbb(context);
     }
 }

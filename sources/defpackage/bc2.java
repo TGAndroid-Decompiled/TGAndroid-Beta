@@ -1,52 +1,50 @@
 package defpackage;
 
-import android.widget.LinearLayout;
-import org.telegram.tgnet.TLRPC;
-public final class bc2 extends LinearLayout implements ax7 {
-    public cg0 a;
-    public yh6 b;
-    public int c;
+import android.graphics.RectF;
+import android.text.StaticLayout;
+import org.telegram.messenger.ImageReceiver;
+public final class bc2 {
+    public final boolean a;
+    public final ImageReceiver b;
+    public final nd0 c;
+    public final RectF d;
+    public final a61 e;
+    public StaticLayout f;
+    public StaticLayout g;
+    public StaticLayout h;
+    public StaticLayout i;
+    public boolean j;
+    public int k;
+    public float l;
+    public int[] m;
+    public int[] n;
+    public boolean o;
+    public int p;
+    public int q;
+    public float r;
+    public rq9 s;
+    public int t;
+    public ge6 u;
+    public boolean v;
+    public final float[] w;
+    public final hc2 x;
 
-    public final void a() {
-        boolean z;
-        cg0 cg0Var = this.a;
-        int i = this.c;
-        TLRPC.TL_messages_stickerSet r0 = zz6.e0(i).r0("tg_placeholders_android");
-        if (r0 == null) {
-            r0 = zz6.e0(i).p0("tg_placeholders_android");
+    public bc2(hc2 hc2Var, boolean z) {
+        this.x = hc2Var;
+        ImageReceiver imageReceiver = new ImageReceiver(hc2Var);
+        this.b = imageReceiver;
+        this.c = new nd0((wue) null);
+        this.d = new RectF();
+        this.e = new a61(hc2Var);
+        this.w = new float[8];
+        this.a = z;
+        imageReceiver.o0(pm.M(16.0f) / 2);
+        if (hc2Var.R0) {
+            imageReceiver.H();
         }
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = r0;
-        if (tL_messages_stickerSet != null && tL_messages_stickerSet.documents.size() >= 3) {
-            cg0Var.o(au5.b(tL_messages_stickerSet.documents.get(2)), "104_104", "tgs", this.b, tL_messages_stickerSet);
-            return;
-        }
-        zz6 e0 = zz6.e0(i);
-        if (tL_messages_stickerSet == null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        e0.f1("tg_placeholders_android", false, z);
-        cg0Var.setImageDrawable(this.b);
     }
 
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ex7.A0 && "tg_placeholders_android".equals((String) objArr[0])) {
-            a();
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-        ex7.f(this.c).b(this, ex7.A0);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ex7.f(this.c).n(this, ex7.A0);
+    public final void a(java.lang.String r20, org.telegram.tgnet.TLObject r21, java.lang.CharSequence r22, android.text.TextPaint r23, java.lang.CharSequence r24, int r25, boolean r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bc2.a(java.lang.String, org.telegram.tgnet.TLObject, java.lang.CharSequence, android.text.TextPaint, java.lang.CharSequence, int, boolean):void");
     }
 }

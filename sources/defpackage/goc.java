@@ -1,26 +1,36 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public abstract class goc extends TLObject {
-    public static goc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1917633461) {
-            if (i != -253435722) {
-                if (i != 1862904881) {
-                    tLObject = null;
-                } else {
-                    tLObject = new TLObject();
-                }
-            } else {
-                ?? tLObject2 = new TLObject();
-                tLObject2.options = new ArrayList<>();
-                tLObject = tLObject2;
-            }
-        } else {
-            tLObject = new TLObject();
-        }
-        return (goc) TLObject.TLdeserialize("ReportResult", tLObject, inputSerializedData, i, z);
+import org.telegram.tgnet.Vector;
+public class goc extends foc {
+    @Override
+    public final String getName() {
+        return "phoneCallProtocol";
+    }
+
+    @Override
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.udp_p2p = TLObject.hasFlag(readInt32, 1);
+        this.udp_reflector = TLObject.hasFlag(this.flags, 2);
+        this.min_layer = inputSerializedData.readInt32(z);
+        this.max_layer = inputSerializedData.readInt32(z);
+        this.library_versions = Vector.deserializeString(inputSerializedData, z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-58224696);
+        int flag = TLObject.setFlag(this.flags, 1, this.udp_p2p);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.udp_reflector);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt32(this.min_layer);
+        outputSerializedData.writeInt32(this.max_layer);
+        Vector.serializeString(outputSerializedData, this.library_versions);
     }
 }

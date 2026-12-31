@@ -1,32 +1,10 @@
 package defpackage;
+public final class xj0 {
+    public final zt8 a;
+    public final String b;
 
-import java.util.Collections;
-public final class xj0 implements Runnable {
-    public final byte a;
-    public final ck0 b;
-
-    public xj0(ck0 ck0Var, byte b) {
-        this.a = b;
-        this.b = ck0Var;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ck0 ck0Var = this.b;
-        switch (b) {
-            case 0:
-                ck0Var.getClass();
-                try {
-                    ck0Var.o(Collections.singletonList(ck0.k), new yj0(ck0Var, (byte) 0));
-                    return;
-                } catch (Exception e) {
-                    ug4.g(e, true);
-                    return;
-                }
-            default:
-                ck0Var.q();
-                return;
-        }
+    public xj0(uh2 uh2Var) {
+        this.a = (zt8) uh2Var.b;
+        this.b = (String) uh2Var.c;
     }
 }

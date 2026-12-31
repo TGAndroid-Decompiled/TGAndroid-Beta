@@ -1,19 +1,17 @@
 package defpackage;
+public final class jth implements lw7 {
+    public static final jth a = new Object();
 
-import java.io.Serializable;
-import java.util.Arrays;
-public abstract class jth {
-    public static final Object a(nr7 nr7Var, eu8 eu8Var, Serializable serializable) {
-        nr7Var.getClass();
-        eu8Var.getClass();
-        Object obj = nr7Var.a.get(eu8Var);
-        if (obj instanceof byte[]) {
-            byte[] bArr = (byte[]) obj;
-            obj = Arrays.copyOf(bArr, bArr.length);
-        }
+    static {
+        emg.o(emg.j(yxg.class, emg.n(emg.j(yxg.class, emg.n(emg.j(yxg.class, new rwg(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            return serializable;
+            mw7 mw7Var = (mw7) obj2;
+            throw null;
         }
-        return obj;
+        throw new ClassCastException();
     }
 }

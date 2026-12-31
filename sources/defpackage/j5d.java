@@ -2,31 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public class j5d extends d5d {
+public final class j5d extends a2d {
+    public fac message;
+
     @Override
     public final String getName() {
-        return "webPagePending";
+        return "updateNewScheduledMessage";
     }
 
     @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.id = inputSerializedData.readInt64(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.url = inputSerializedData.readString(z);
-        }
-        this.date = inputSerializedData.readInt32(z);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.message = fac.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1328464313);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeInt64(this.id);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.url);
-        }
-        outputSerializedData.writeInt32(this.date);
+        outputSerializedData.writeInt32(967122427);
+        this.message.serializeToStream(outputSerializedData);
     }
 }

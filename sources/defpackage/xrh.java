@@ -1,40 +1,110 @@
 package defpackage;
-public abstract class xrh {
-    public static void a(nie nieVar, nie nieVar2, int i) {
-        if (nieVar != null && nieVar2 != null && nieVar != nieVar2) {
-            StringBuilder sb = new StringBuilder(i);
-            sb.append(nieVar.g);
-            rq6 rq6Var = (rq6) nieVar2.f;
-            for (rq6 rq6Var2 = (rq6) nieVar.f; rq6Var2 != rq6Var; rq6Var2 = (rq6) rq6Var2.f) {
-                sb.append(((nie) rq6Var2).g);
-                rq6Var2.g();
-            }
-            nieVar.g = sb.toString();
-        }
+
+import java.util.AbstractList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
+public abstract class xrh extends AbstractList implements u2i {
+    public boolean a = true;
+
+    @Override
+    public boolean add(Object obj) {
+        c();
+        return super.add(obj);
     }
 
-    public static void b(rq6 rq6Var, rq6 rq6Var2) {
-        nie nieVar = null;
-        nie nieVar2 = null;
-        int i = 0;
-        while (rq6Var != null) {
-            if (rq6Var instanceof nie) {
-                nieVar2 = (nie) rq6Var;
-                if (nieVar == null) {
-                    nieVar = nieVar2;
-                }
-                i = nieVar2.g.length() + i;
-            } else {
-                a(nieVar, nieVar2, i);
-                nieVar = null;
-                nieVar2 = null;
-                i = 0;
-            }
-            if (rq6Var == rq6Var2) {
-                break;
-            }
-            rq6Var = (rq6) rq6Var.f;
+    @Override
+    public boolean addAll(Collection collection) {
+        c();
+        return super.addAll(collection);
+    }
+
+    public final void c() {
+        if (this.a) {
+            return;
         }
-        a(nieVar, nieVar2, i);
+        scg.a();
+    }
+
+    @Override
+    public void clear() {
+        c();
+        super.clear();
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof List)) {
+            return false;
+        }
+        if (!(obj instanceof RandomAccess)) {
+            return super.equals(obj);
+        }
+        List list = (List) obj;
+        int size = size();
+        if (size != list.size()) {
+            return false;
+        }
+        for (int i = 0; i < size; i++) {
+            if (!get(i).equals(list.get(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override
+    public abstract Object remove(int i);
+
+    @Override
+    public final boolean remove(Object obj) {
+        c();
+        int indexOf = indexOf(obj);
+        if (indexOf == -1) {
+            return false;
+        }
+        remove(indexOf);
+        return true;
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        c();
+        return super.removeAll(collection);
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        c();
+        return super.retainAll(collection);
+    }
+
+    @Override
+    public final boolean zza() {
+        return this.a;
+    }
+
+    @Override
+    public final void zzb() {
+        this.a = false;
+    }
+
+    @Override
+    public boolean addAll(int i, Collection collection) {
+        c();
+        return super.addAll(i, collection);
     }
 }

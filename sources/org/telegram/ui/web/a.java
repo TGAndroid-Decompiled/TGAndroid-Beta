@@ -10,56 +10,56 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import java.io.InputStream;
 import org.telegram.ui.LaunchActivity;
-public final class a implements ubf {
-    public final wqe a;
+public final class a implements yjf {
+    public final tze a;
     public final boolean[] b;
-    public final xqe c;
-    public final fzf d;
-    public final ubf e;
+    public final uze c;
+    public final x6g d;
+    public final yjf e;
 
-    public a(wqe wqeVar, boolean[] zArr, xqe xqeVar, fzf fzfVar, ubf ubfVar) {
-        this.a = wqeVar;
+    public a(tze tzeVar, boolean[] zArr, uze uzeVar, x6g x6gVar, yjf yjfVar) {
+        this.a = tzeVar;
         this.b = zArr;
-        this.c = xqeVar;
-        this.d = fzfVar;
-        this.e = ubfVar;
+        this.c = uzeVar;
+        this.d = x6gVar;
+        this.e = yjfVar;
     }
 
     @Override
     public final void a(Object obj) {
-        wqe wqeVar = this.a;
+        tze tzeVar = this.a;
         boolean[] zArr = this.b;
-        xqe xqeVar = this.c;
-        fzf fzfVar = this.d;
-        ubf ubfVar = this.e;
+        uze uzeVar = this.c;
+        x6g x6gVar = this.d;
+        yjf yjfVar = this.e;
         InputStream inputStream = (InputStream) obj;
-        xqe.a(wqeVar);
+        uze.a(tzeVar);
         if (zArr[0]) {
             return;
         }
-        wqe d = xqe.d(xqeVar, "readHTML");
-        String str = fzfVar.a;
-        final yv0 yv0Var = new yv0(d, zArr, xqeVar, fzfVar, ubfVar, (byte) 9);
+        tze d = uze.d(uzeVar, "readHTML");
+        String str = x6gVar.a;
+        final nv0 nv0Var = new nv0(d, zArr, uzeVar, x6gVar, yjfVar, (byte) 9);
         if (inputStream == null) {
-            yv0Var.a(null);
+            nv0Var.a(null);
             return;
         }
         Context context = LaunchActivity.N1;
         if (context == null) {
             context = org.telegram.messenger.a.b;
         }
-        Activity X = nm.X(context);
+        Activity X = pm.X(context);
         if (X == null) {
-            yv0Var.a(null);
+            nv0Var.a(null);
             return;
         }
         View rootView = X.findViewById(16908290).getRootView();
         if (!(rootView instanceof ViewGroup)) {
-            yv0Var.a(null);
+            nv0Var.a(null);
             return;
         }
-        final zyf zyfVar = new zyf(context, (byte) 0);
-        ((ViewGroup) rootView).addView(zyfVar);
+        final r6g r6gVar = new r6g(context, (byte) 0);
+        ((ViewGroup) rootView).addView(r6gVar);
         final WebView webView = new WebView(context);
         WebSettings settings = webView.getSettings();
         settings.setAllowContentAccess(false);
@@ -71,14 +71,14 @@ public final class a implements ubf {
         settings.setDomStorageEnabled(false);
         settings.setAllowFileAccessFromFileURLs(false);
         settings.setAllowUniversalAccessFromFileURLs(false);
-        webView.setWebViewClient(new azf(fzfVar, inputStream));
+        webView.setWebViewClient(new s6g(x6gVar, inputStream));
         webView.setWebChromeClient(new WebChromeClient());
-        zyfVar.addView(webView, euh.c(-1.0f, -1));
+        r6gVar.addView(webView, g2i.c(-1.0f, -1));
         final boolean[] zArr2 = {false};
         webView.addJavascriptInterface(new Object() {
             @JavascriptInterface
             public void done(String str2) {
-                nm.h3(new g6b(zArr2, webView, zyfVar, str2, yv0Var));
+                pm.h3(new iza(zArr2, webView, r6gVar, str2, nv0Var));
             }
         }, "Instant");
         webView.loadUrl(str);

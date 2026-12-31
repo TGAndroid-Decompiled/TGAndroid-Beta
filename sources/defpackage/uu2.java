@@ -1,23 +1,44 @@
 package defpackage;
 
-import java.util.ArrayDeque;
-public final class uu2 {
-    public final Object a;
-    public final l01 b;
-    public ija d;
-    public dq8 e;
-    public boolean f;
-    public dqe h;
-    public l0f i;
-    public final ArrayDeque c = new ArrayDeque();
-    public dq8 g = dq8.b;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ContactsActivity;
+public final class uu2 extends hc9 {
+    public boolean a;
+    public boolean b;
+    public final ContactsActivity c;
 
-    public uu2(Object obj, l01 l01Var, ija ijaVar, dq8 dq8Var, dqe dqeVar, l0f l0fVar) {
-        this.a = obj;
-        this.b = l01Var;
-        this.d = ijaVar;
-        this.e = dq8Var;
-        this.h = dqeVar;
-        this.i = l0fVar;
+    public uu2(ContactsActivity contactsActivity) {
+        this.c = contactsActivity;
+    }
+
+    @Override
+    public final void a(RecyclerView recyclerView, int i) {
+        if (i == 1) {
+            ContactsActivity contactsActivity = this.c;
+            if (contactsActivity.H && contactsActivity.y) {
+                pm.x1(contactsActivity.getParentActivity().getCurrentFocus());
+            }
+            this.b = true;
+            return;
+        }
+        this.b = false;
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        boolean z;
+        ContactsActivity contactsActivity = this.c;
+        if (contactsActivity.s != null && !contactsActivity.H) {
+            if (i2 > 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (i2 != 0 && this.a && (z || this.b)) {
+                contactsActivity.w = !z;
+                contactsActivity.l0();
+            }
+            this.a = true;
+        }
     }
 }

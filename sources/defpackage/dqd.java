@@ -1,28 +1,26 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class dqd extends TLMethod {
-    public k6d new_settings;
-    public n5c password;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
-    }
+import org.telegram.tgnet.Vector;
+public final class dqd extends TLObject {
+    public ArrayList<mub> rates;
 
     @Override
     public final String getName() {
-        return "account.updatePasswordSettings";
+        return "payments.currencyRates";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.rates = Vector.deserialize(inputSerializedData, new ppd((byte) 4), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1516564433);
-        this.password.serializeToStream(outputSerializedData);
-        this.new_settings.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1144199998);
+        Vector.serialize(outputSerializedData, this.rates);
     }
 }

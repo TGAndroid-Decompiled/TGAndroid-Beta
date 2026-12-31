@@ -1,53 +1,33 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class zvc extends rvc {
-    public byte[] data;
-    private int flags;
-    public long query_id;
-    public n5d query_type;
-    public long user_id;
-    public TL_wallet.card wallet_card;
+import org.telegram.tgnet.Vector;
+public final class zvc extends TLObject {
+    public static final int a = 0;
+    public String id;
+    public ArrayList<i9c> prices = new ArrayList<>();
+    public String title;
 
     @Override
     public final String getName() {
-        return "updateBotProfileWidgetQuery";
+        return "shippingOption";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.query_id = inputSerializedData.readInt64(z);
-        this.query_type = n5d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.user_id = inputSerializedData.readInt64(z);
-        this.data = inputSerializedData.readByteArray(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.wallet_card = TL_wallet.card.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+        this.id = inputSerializedData.readString(z);
+        this.title = inputSerializedData.readString(z);
+        this.prices = Vector.deserialize(inputSerializedData, new nkb((byte) 20), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-1444874970);
-        int i = this.flags;
-        if (this.wallet_card != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.query_id);
-        this.query_type.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.user_id);
-        outputSerializedData.writeByteArray(this.data);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.wallet_card.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(-1239335713);
+        outputSerializedData.writeString(this.id);
+        outputSerializedData.writeString(this.title);
+        Vector.serialize(outputSerializedData, this.prices);
     }
 }

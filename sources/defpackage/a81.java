@@ -1,28 +1,38 @@
 package defpackage;
 
-import org.telegram.messenger.Utilities;
-public final class a81 implements Runnable {
-    public final byte a;
-    public final t81 b;
-    public final p c;
-    public final i81 d;
+import android.util.SparseArray;
+public final class a81 {
+    public long a;
+    public int b;
+    public long c;
+    public final SparseArray d = new SparseArray();
 
-    public a81(t81 t81Var, p pVar, i81 i81Var, byte b) {
-        this.a = b;
-        this.b = t81Var;
-        this.c = pVar;
-        this.d = i81Var;
+    public a81(long j) {
+        this.a = j;
     }
 
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                Utilities.e.b(new a81(this.b, this.c, this.d, (byte) 1));
-                return;
-            default:
-                this.b.o0(this.c, this.d);
-                return;
+    public final void a(k81 k81Var, int i) {
+        SparseArray sparseArray = this.d;
+        b81 b81Var = (b81) sparseArray.get(i, null);
+        if (b81Var == null) {
+            b81Var = new b81();
+            sparseArray.put(i, b81Var);
+        }
+        long j = k81Var.c;
+        b81Var.a += j;
+        this.c += j;
+        this.b++;
+        b81Var.b.add(k81Var);
+    }
+
+    public final void b(k81 k81Var) {
+        b81 b81Var = (b81) this.d.get(k81Var.d, null);
+        if (b81Var != null && b81Var.b.remove(k81Var)) {
+            long j = b81Var.a;
+            long j2 = k81Var.c;
+            b81Var.a = j - j2;
+            this.c -= j2;
+            this.b--;
         }
     }
 }

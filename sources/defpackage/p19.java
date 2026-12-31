@@ -1,3 +1,6 @@
 package defpackage;
-public final class p19 extends y29 {
+public @interface p19 {
+    o19 intEncoding() default o19.a;
+
+    int tag();
 }

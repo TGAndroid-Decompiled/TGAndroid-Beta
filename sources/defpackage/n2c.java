@@ -1,49 +1,47 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class n2c extends l2c {
+public final class n2c extends g2c {
+    public int flags;
+    public long gift_id;
+    public boolean hide_name;
+    public boolean include_upgrade;
+    public TLRPC.TL_textWithEntities message;
+    public h4c peer;
+
+    @Override
+    public final String getName() {
+        return "inputInvoiceStarGift";
+    }
+
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-24577);
+        int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.out = TLObject.hasFlag(readInt32, 1);
-        this.welcome = TLObject.hasFlag(this.flags, 32);
-        this.invert_media = TLObject.hasFlag(this.flags, 128);
-        this.noforwards = TLObject.hasFlag(this.flags, 4096);
-        this.id = inputSerializedData.readInt32(z);
-        this.from_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 512)) {
-            this.peer_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        this.receiver_id = inputSerializedData.readInt64(z);
+        this.hide_name = TLObject.hasFlag(readInt32, 1);
+        this.include_upgrade = TLObject.hasFlag(this.flags, 4);
+        this.peer = h4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.gift_id = inputSerializedData.readInt64(z);
         if (TLObject.hasFlag(this.flags, 2)) {
-            this.top_msg_id = inputSerializedData.readInt32(z);
+            this.message = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        this.date = inputSerializedData.readInt32(z);
-        this.message = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.entities = Vector.deserialize(inputSerializedData, new r67((byte) 28), z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.media = TLRPC.MessageMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.reply_markup = TLRPC.ReplyMarkup.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            this.reply_to = TLRPC.MessageReplyHeader.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 256)) {
-            this.rich_message = qoc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 1024)) {
-            this.chat_instance = inputSerializedData.readInt64(z);
-        }
-        if (TLObject.hasFlag(this.flags, 2048)) {
-            this.anchor_msg_id = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-396206446);
+        int flag = TLObject.setFlag(this.flags, 1, this.hide_name);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 4, this.include_upgrade);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.gift_id);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.message.serializeToStream(outputSerializedData);
         }
     }
 }

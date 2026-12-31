@@ -1,45 +1,28 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class lke implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final mke b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class lke extends TLMethod {
+    public nub debug;
+    public v4c peer;
 
-    public lke(mke mkeVar, byte b) {
-        this.a = b;
-        this.b = mkeVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new ctd((byte) 14));
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        mke mkeVar = this.b;
-        switch (b) {
-            case 0:
-                mkeVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mkeVar.invalidate();
-                return;
-            case 1:
-                mkeVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mkeVar.invalidate();
-                return;
-            case 2:
-                mkeVar.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mkeVar.invalidate();
-                return;
-            case 3:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mkeVar.s = floatValue;
-                mkeVar.x = (int) ((mkeVar.h * floatValue) + 0.0f);
-                mkeVar.invalidate();
-                return;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mkeVar.w = floatValue2;
-                int i = mkeVar.r;
-                mkeVar.y = i + ((int) Math.ceil((mkeVar.n - i) * floatValue2));
-                mkeVar.invalidate();
-                return;
-        }
+    public final String getName() {
+        return "phone.saveCallDebug";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(662363518);
+        this.peer.serializeToStream(outputSerializedData);
+        this.debug.serializeToStream(outputSerializedData);
     }
 }

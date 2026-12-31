@@ -1,54 +1,46 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-public final class tf2 implements Runnable {
-    public final byte a;
-    public final ig2 b;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class tf2 implements zd2 {
+    public final TLObject a;
+    public final long b;
+    public final boolean c;
+    public final ig2 d;
 
-    public tf2(ig2 ig2Var, byte b) {
-        this.a = b;
-        this.b = ig2Var;
+    public tf2(ig2 ig2Var, TLObject tLObject, long j, boolean z) {
+        this.d = ig2Var;
+        this.a = tLObject;
+        this.b = j;
+        this.c = z;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ig2 ig2Var = this.b;
-        switch (b) {
-            case 0:
-                ig2Var.p1.f();
-                return;
-            case 1:
-                ig2Var.A0(true);
-                return;
-            case 2:
-                yv1 yv1Var = ig2Var.t1;
-                e m0 = sbb.m0(yv1Var.getMessagesController().O0(Long.valueOf(-yv1Var.a())), true);
-                ?? obj = new Object();
-                obj.a = true;
-                m0.setResourceProvider(yv1Var.getResourceProvider());
-                obj.c = new sd((byte) 23);
-                obj.d = new tf2(ig2Var, (byte) 3);
-                obj.b = new tf2(ig2Var, (byte) 4);
-                obj.e = true;
-                ig2Var.P1 = m0;
-                yv1Var.showAsSheet(m0, obj);
-                return;
-            case 3:
-                ig2Var.E0();
-                return;
-            case 4:
-                ig2Var.P1 = null;
-                return;
-            case 5:
-                ig2Var.E0();
-                return;
-            case 6:
-                ig2Var.P1 = null;
-                return;
-            default:
-                ig2Var.M1.c(ig2Var.y1);
-                return;
+    public final void a(s8d s8dVar) {
+        this.d.D0(s8dVar);
+    }
+
+    @Override
+    public final void b(int i, jqb jqbVar, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLObject tLObject = this.a;
+        if (tLObject instanceof TLRPC.ChannelParticipant) {
+            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
+            channelParticipant.admin_rights = jqbVar;
+            channelParticipant.banned_rights = tL_chatBannedRights;
+            channelParticipant.rank = str;
+        }
+        ig2 ig2Var = this.d;
+        bg2 bg2Var = ig2Var.p1;
+        if (bg2Var != null) {
+            long j = this.b;
+            if (i == 1) {
+                bg2Var.b(j);
+            } else {
+                bg2Var.c(j, tLObject);
+            }
+        }
+        if (this.c) {
+            ig2Var.removeSelfFromStack();
         }
     }
 }

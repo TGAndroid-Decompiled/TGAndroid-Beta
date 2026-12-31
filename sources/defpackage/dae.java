@@ -5,26 +5,21 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class dae extends TLMethod {
-    private int flags;
-    public boolean keep_original_details;
-    public w9c stargift;
+    public int hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        return omd.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "payments.upgradeStarGift";
+        return "messages.getEmojiStickerGroups";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1361648395);
-        int flag = TLObject.setFlag(this.flags, 1, this.keep_original_details);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.stargift.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(500711669);
+        outputSerializedData.writeInt32(this.hash);
     }
 }

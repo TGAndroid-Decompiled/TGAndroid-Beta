@@ -2,23 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class z6d extends x6d {
-    public TLRPC.Document document;
+public final class z6d extends a2d {
+    public ngd sent_code;
 
     @Override
     public final String getName() {
-        return "account.savedRingtoneConverted";
+        return "updateSentPhoneCode";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.sent_code = ngd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(523271863);
-        this.document.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1347068303);
+        this.sent_code.serializeToStream(outputSerializedData);
     }
 }

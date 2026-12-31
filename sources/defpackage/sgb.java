@@ -1,40 +1,45 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class sgb implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final zgb b;
-    public final float c;
-    public final float d;
+import android.os.SystemClock;
+public final class sgb {
+    public final int a;
+    public int b;
+    public boolean c;
+    public long d;
+    public final nb0 e;
 
-    public sgb(zgb zgbVar, float f, float f2, byte b) {
-        this.a = b;
-        this.b = zgbVar;
-        this.c = f;
-        this.d = f2;
+    public sgb(nb0 nb0Var, int i) {
+        this.e = nb0Var;
+        this.a = i;
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        float f = this.d;
-        float f2 = this.c;
-        zgb zgbVar = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zgbVar.setScrollY((int) nm.V1(f2, 0.0f, floatValue));
-                ygb ygbVar = zgbVar.e0;
-                ygbVar.x = nm.V1(f, 0.0f, floatValue);
-                ygbVar.invalidate();
+    public final void a() {
+        nb0 nb0Var = this.e;
+        zjb zjbVar = (zjb) nb0Var.f;
+        e84 e84Var = (e84) nb0Var.a;
+        int v0 = e84Var.v0();
+        if (e84Var.s() && e84Var.h() != 1 && e84Var.h() != 4 && v0 != 0 && v0 != 1) {
+            ((xjb) nb0Var.d).getClass();
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            boolean z = this.c;
+            int i = this.a;
+            if (z && this.b == v0) {
+                if (elapsedRealtime - this.d >= i) {
+                    ((y74) nb0Var.c).a.w1(new n74(2, new tgb(4, i), 1003));
+                    return;
+                }
                 return;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zgbVar.setScrollY((int) nm.V1(f2, Math.min((zgbVar.getMeasuredHeight() - zgbVar.x0) - nm.M(64.0f), zgbVar.u0.getBottom() - zgbVar.getMeasuredHeight()), floatValue2));
-                ygb ygbVar2 = zgbVar.e0;
-                ygbVar2.x = nm.V1(f, 1.0f, floatValue2);
-                ygbVar2.invalidate();
-                return;
+            }
+            this.c = true;
+            this.d = elapsedRealtime;
+            this.b = v0;
+            zjbVar.i(4);
+            zjbVar.k(4, i);
+            return;
         }
+        if (this.c) {
+            zjbVar.i(4);
+        }
+        this.c = false;
     }
 }

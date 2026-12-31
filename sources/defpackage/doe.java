@@ -1,26 +1,42 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-public final class doe extends noa {
-    public final sv8 T2;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class doe extends TLMethod {
+    public String bg_nft_address;
+    private int flags;
+    public ArrayList<h8c> stickers;
 
-    public doe(sv8 sv8Var, Activity activity, String str, String str2) {
-        super(activity, null, str, false, str2, false, null);
-        this.T2 = sv8Var;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return oud.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void H0(sp6 sp6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (!z) {
-            return;
-        }
-        int m = sp6Var.m();
-        ooe ooeVar = (ooe) this.T2.b;
-        if (m == 1) {
-            ooeVar.q0.m(((g0c) sp6Var.n(0)).id, Integer.valueOf(i), 61);
+    public final String getName() {
+        return "wallet.setCardStickers";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(109382060);
+        int i = this.flags;
+        if (this.bg_nft_address != null) {
+            z = true;
         } else {
-            ooeVar.q0.k(0L, 61, Integer.valueOf(i), Integer.valueOf(sp6Var.m()), null, null);
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        Vector.serialize(outputSerializedData, this.stickers);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.bg_nft_address);
         }
     }
 }

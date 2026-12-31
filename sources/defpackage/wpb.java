@@ -1,178 +1,105 @@
 package defpackage;
 
-import android.graphics.RenderEffect;
-import android.graphics.RuntimeShader;
-import android.view.RoundedCorner;
-import android.view.View;
-import android.view.WindowInsets;
-import java.util.ArrayList;
-public final class wpb extends a43 {
-    public final ArrayList b;
-    public final RuntimeShader c;
-    public RenderEffect d;
-    public int e;
-    public int f;
-    public int g;
-    public float h;
-    public final float[] i;
-    public final float[] j;
-    public final float[] k;
-    public final float[] l;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class wpb extends TLObject {
+    public boolean ban;
+    public boolean delete;
+    public boolean demote;
+    public boolean edit;
+    public boolean edit_rank;
+    private int flags;
+    public boolean forums;
+    public boolean group_call;
+    public boolean info;
+    public boolean invite;
+    public boolean invites;
+    public boolean join;
+    public boolean kick;
+    public boolean leave;
+    public boolean pinned;
+    public boolean promote;
+    public boolean send;
+    public boolean settings;
+    public boolean sub_extend;
+    public boolean unban;
+    public boolean unkick;
 
-    public wpb(View view) {
-        super(view);
-        this.b = new ArrayList();
-        this.i = new float[7];
-        this.j = new float[7];
-        this.k = new float[7];
-        this.l = new float[7];
-        RuntimeShader e = ed.e(nm.z2(null, 2131624253));
-        this.c = e;
-        h(true);
-        this.d = RenderEffect.createRuntimeShaderEffect(e, "img");
+    @Override
+    public final String getName() {
+        return "channelAdminLogEventsFilter";
     }
 
-    public final void h(boolean z) {
-        RoundedCorner roundedCorner;
-        RoundedCorner roundedCorner2;
-        RoundedCorner roundedCorner3;
-        RoundedCorner roundedCorner4;
-        float f;
-        float radius;
-        float f2;
-        View view = (View) this.a;
-        if (!z && this.f == view.getWidth() && this.g == view.getHeight() && Math.abs(this.h - nm.p) <= 0.01f) {
-            return;
-        }
-        RuntimeShader runtimeShader = this.c;
-        int width = view.getWidth();
-        this.f = width;
-        int height = view.getHeight();
-        this.g = height;
-        runtimeShader.setFloatUniform("size", width, height);
-        RuntimeShader runtimeShader2 = this.c;
-        float f3 = nm.p;
-        this.h = f3;
-        runtimeShader2.setFloatUniform("density", f3);
-        WindowInsets rootWindowInsets = view.getRootWindowInsets();
-        if (rootWindowInsets == null) {
-            roundedCorner4 = null;
-            roundedCorner = null;
-            roundedCorner2 = null;
-            roundedCorner3 = null;
-        } else {
-            roundedCorner = rootWindowInsets.getRoundedCorner(0);
-            roundedCorner2 = rootWindowInsets.getRoundedCorner(1);
-            roundedCorner3 = rootWindowInsets.getRoundedCorner(3);
-            roundedCorner4 = rootWindowInsets.getRoundedCorner(2);
-        }
-        RuntimeShader runtimeShader3 = this.c;
-        float f4 = 0.0f;
-        if (roundedCorner4 != null && (view == view.getRootView() || nm.n <= 0)) {
-            f = roundedCorner4.getRadius();
-        } else {
-            f = 0.0f;
-        }
-        if (roundedCorner2 == null) {
-            radius = 0.0f;
-        } else {
-            radius = roundedCorner2.getRadius();
-        }
-        if (roundedCorner3 != null && (view == view.getRootView() || nm.n <= 0)) {
-            f2 = roundedCorner3.getRadius();
-        } else {
-            f2 = 0.0f;
-        }
-        if (roundedCorner != null) {
-            f4 = roundedCorner.getRadius();
-        }
-        runtimeShader3.setFloatUniform("radius", f, radius, f2, f4);
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.join = TLObject.hasFlag(readInt32, 1);
+        this.leave = TLObject.hasFlag(this.flags, 2);
+        this.invite = TLObject.hasFlag(this.flags, 4);
+        this.ban = TLObject.hasFlag(this.flags, 8);
+        this.unban = TLObject.hasFlag(this.flags, 16);
+        this.kick = TLObject.hasFlag(this.flags, 32);
+        this.unkick = TLObject.hasFlag(this.flags, 64);
+        this.promote = TLObject.hasFlag(this.flags, 128);
+        this.demote = TLObject.hasFlag(this.flags, 256);
+        this.info = TLObject.hasFlag(this.flags, 512);
+        this.settings = TLObject.hasFlag(this.flags, 1024);
+        this.pinned = TLObject.hasFlag(this.flags, 2048);
+        this.edit = TLObject.hasFlag(this.flags, 4096);
+        this.delete = TLObject.hasFlag(this.flags, 8192);
+        this.group_call = TLObject.hasFlag(this.flags, 16384);
+        this.invites = TLObject.hasFlag(this.flags, 32768);
+        this.send = TLObject.hasFlag(this.flags, 65536);
+        this.forums = TLObject.hasFlag(this.flags, 131072);
+        this.sub_extend = TLObject.hasFlag(this.flags, 262144);
+        this.edit_rank = TLObject.hasFlag(this.flags, 524288);
     }
 
-    public final void i() {
-        RenderEffect renderEffect;
-        boolean z;
-        float[] fArr;
-        float[] fArr2;
-        float[] fArr3;
-        float[] fArr4;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        View view = (View) this.a;
-        ArrayList arrayList = this.b;
-        boolean z5 = false;
-        if (!arrayList.isEmpty()) {
-            boolean z6 = true;
-            if (this.e != Math.min(7, arrayList.size())) {
-                z = true;
-            } else {
-                z = false;
-            }
-            this.e = Math.min(7, arrayList.size());
-            int i = 0;
-            while (true) {
-                int i2 = this.e;
-                fArr = this.l;
-                fArr2 = this.k;
-                fArr3 = this.j;
-                fArr4 = this.i;
-                if (i >= i2) {
-                    break;
-                }
-                vpb vpbVar = (vpb) arrayList.get(i);
-                if (!z && Math.abs(fArr4[i] - vpbVar.d) <= 0.001f) {
-                    z2 = false;
-                } else {
-                    z2 = true;
-                }
-                float f = vpbVar.d;
-                float f2 = vpbVar.c;
-                float f3 = vpbVar.b;
-                float f4 = vpbVar.a;
-                fArr4[i] = f;
-                if (!z2 && Math.abs(fArr3[i] - f4) <= 0.001f) {
-                    z3 = false;
-                } else {
-                    z3 = true;
-                }
-                fArr3[i] = f4;
-                if (!z3 && Math.abs(fArr2[i] - f3) <= 0.001f) {
-                    z4 = false;
-                } else {
-                    z4 = true;
-                }
-                fArr2[i] = f3;
-                if (!z4 && Math.abs(fArr[i] - f2) <= 0.001f) {
-                    z = false;
-                } else {
-                    z = true;
-                }
-                fArr[i] = f2;
-                i++;
-            }
-            if (!z && this.f == view.getWidth() && this.g == view.getHeight() && Math.abs(this.h - nm.p) <= 0.01f) {
-                z6 = false;
-            }
-            if (z6) {
-                this.c.setIntUniform("count", this.e);
-                this.c.setFloatUniform("t", fArr4);
-                this.c.setFloatUniform("centerX", fArr3);
-                this.c.setFloatUniform("centerY", fArr2);
-                this.c.setFloatUniform("intensity", fArr);
-                h(false);
-                this.d = RenderEffect.createRuntimeShaderEffect(this.c, "img");
-            }
-            z5 = z6;
-        }
-        if (arrayList.isEmpty()) {
-            renderEffect = null;
-        } else {
-            renderEffect = this.d;
-        }
-        view.setRenderEffect(renderEffect);
-        if (z5) {
-            view.invalidate();
-        }
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-368018716);
+        int flag = TLObject.setFlag(this.flags, 1, this.join);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.leave);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.invite);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 8, this.ban);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 16, this.unban);
+        this.flags = flag5;
+        int flag6 = TLObject.setFlag(flag5, 32, this.kick);
+        this.flags = flag6;
+        int flag7 = TLObject.setFlag(flag6, 64, this.unkick);
+        this.flags = flag7;
+        int flag8 = TLObject.setFlag(flag7, 128, this.promote);
+        this.flags = flag8;
+        int flag9 = TLObject.setFlag(flag8, 256, this.demote);
+        this.flags = flag9;
+        int flag10 = TLObject.setFlag(flag9, 512, this.info);
+        this.flags = flag10;
+        int flag11 = TLObject.setFlag(flag10, 1024, this.settings);
+        this.flags = flag11;
+        int flag12 = TLObject.setFlag(flag11, 2048, this.pinned);
+        this.flags = flag12;
+        int flag13 = TLObject.setFlag(flag12, 4096, this.edit);
+        this.flags = flag13;
+        int flag14 = TLObject.setFlag(flag13, 8192, this.delete);
+        this.flags = flag14;
+        int flag15 = TLObject.setFlag(flag14, 16384, this.group_call);
+        this.flags = flag15;
+        int flag16 = TLObject.setFlag(flag15, 32768, this.invites);
+        this.flags = flag16;
+        int flag17 = TLObject.setFlag(flag16, 65536, this.send);
+        this.flags = flag17;
+        int flag18 = TLObject.setFlag(flag17, 131072, this.forums);
+        this.flags = flag18;
+        int flag19 = TLObject.setFlag(flag18, 262144, this.sub_extend);
+        this.flags = flag19;
+        int flag20 = TLObject.setFlag(flag19, 524288, this.edit_rank);
+        this.flags = flag20;
+        outputSerializedData.writeInt32(flag20);
     }
 }

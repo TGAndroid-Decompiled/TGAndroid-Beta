@@ -1,30 +1,37 @@
 package defpackage;
-public final class gf7 implements Runnable {
-    public final byte a;
-    public final mk7 b;
-    public final k2d c;
 
-    public gf7(mk7 mk7Var, k2d k2dVar, byte b) {
-        this.a = b;
-        this.b = mk7Var;
-        this.c = k2dVar;
+import org.telegram.tgnet.TLMethod;
+public final class gf7 extends j81 {
+    public final gg7 e;
+
+    public gf7(gg7 gg7Var) {
+        super(3600000);
+        this.e = gg7Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        k2d k2dVar = this.c;
-        mk7 mk7Var = this.b;
-        switch (b) {
-            case 0:
-                mk7Var.m1.remove(Long.valueOf(k2dVar.id));
-                return;
-            case 1:
-                mk7Var.i3(k2dVar, mk7Var.p1, true, null);
-                return;
-            default:
-                mk7Var.getContactsController().a(k2dVar);
-                return;
-        }
+    public final void e(int i, Object obj, rjf rjfVar) {
+        Void r3 = (Void) obj;
+        wi7.c0(i).a.b(new w03(i, rjfVar, (byte) 28));
+    }
+
+    @Override
+    public final void f(int i, Object obj, long j, i81 i81Var) {
+        Void r2 = (Void) obj;
+        ?? tLMethod = new TLMethod();
+        tLMethod.hash = j;
+        this.e.getConnectionsManager().sendRequestTyped(tLMethod, new mc((byte) 0), new tw4(i81Var, (byte) 21));
+    }
+
+    @Override
+    public final void g(int i, Object obj, Object obj2) {
+        Void r3 = (Void) obj;
+        wi7.c0(i).a.b(new w03(i, (rfd) obj2, (byte) 29));
+    }
+
+    @Override
+    public final boolean j(Object obj) {
+        Void r1 = (Void) obj;
+        return false;
     }
 }

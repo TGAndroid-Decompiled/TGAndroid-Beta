@@ -1,346 +1,171 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.util.Property;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.OvershootInterpolator;
-import android.widget.FrameLayout;
-import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class yc4 extends FrameLayout implements rle {
-    public int H;
-    public int I;
-    public CharSequence J;
-    public int K;
-    public float L;
-    public final ule M;
-    public boolean N;
-    public int O;
-    public int P;
-    public final boolean a;
-    public final TextView b;
-    public final TextView c;
-    public final d69 d;
-    public final TextView e;
-    public juc f;
-    public AnimatorSet h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
-    public boolean w;
-    public final int x;
-    public final Paint y;
+import java.util.HashMap;
+import org.telegram.messenger.a;
+public final class yc4 {
+    public final ud3 a;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public int i;
+    public int k;
+    public vc4 l;
+    public final ArrayList b = new ArrayList();
+    public final HashMap c = new HashMap();
+    public final xx3 d = new xx3(this, (byte) 20);
+    public int j = 100;
 
-    public yc4(int i, ule uleVar, Context context, boolean z, boolean z2) {
-        super(context);
-        ViewGroup.LayoutParams d;
-        ViewGroup.LayoutParams d2;
-        ViewGroup.LayoutParams d3;
-        ViewGroup.LayoutParams d4;
-        this.x = t9f.w0;
-        this.y = new Paint(1);
-        this.a = z2;
-        this.M = uleVar;
-        TextView textView = new TextView(context);
-        this.b = textView;
-        sh4.w(textView, yle.Ef, uleVar, 1, 17.0f);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setSingleLine(true);
-        if (z) {
-            d = euh.i(-2.0f, -2.0f, 8388659, i, 8.0f, 40.0f, 0.0f);
-        } else {
-            d = euh.d(-2, -2.0f, 51, i, 8.0f, 40.0f, 0.0f);
-        }
-        addView(textView, d);
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        ane.X(textView2, yle.If, uleVar);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setEllipsize(truncateAt);
-        textView2.setSingleLine(true);
-        if (z) {
-            d2 = euh.i(-2.0f, -2.0f, 8388659, i, 30.0f, 100.0f, 0.0f);
-        } else {
-            d2 = euh.d(-2, -2.0f, 51, i, 30.0f, 100.0f, 0.0f);
-        }
-        addView(textView2, d2);
-        if (z2) {
-            d69 d69Var = new d69(context);
-            this.d = d69Var;
-            ane.X(d69Var, yle.Bi, uleVar);
-            d69Var.setText(fj6.M0(2131754479, null));
-            if (z) {
-                d3 = euh.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f);
-            } else {
-                d3 = euh.d(-2, 28.0f, 53, 0.0f, 16.0f, 14.0f, 0.0f);
-            }
-            addView(d69Var, d3);
-            TextView textView3 = new TextView(context);
-            this.e = textView3;
-            textView3.setGravity(17);
-            sh4.w(textView3, yle.Ai, uleVar, 1, 14.0f);
-            textView3.setText(fj6.M0(2131744275, null));
-            if (z) {
-                d4 = euh.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f);
-            } else {
-                d4 = euh.d(-2, 28.0f, 53, 0.0f, 16.0f, 14.0f, 0.0f);
-            }
-            addView(textView3, d4);
-        }
-        setWillNotDraw(false);
-        updateColors();
+    public yc4(ud3 ud3Var) {
+        this.a = ud3Var;
     }
 
-    public static void a(ArrayList arrayList, bne bneVar) {
-        arrayList.add(new cne((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, bneVar, yle.wi));
-        arrayList.add(new cne((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, bneVar, yle.xi));
-        arrayList.add(new cne((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, bneVar, yle.zi));
-        arrayList.add(new cne((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, bneVar, yle.k6));
-        arrayList.add(new cne((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, bneVar, yle.If));
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(yle.X6));
-        hashSet.add(Integer.valueOf(yle.Ci));
-    }
-
-    public final void b(boolean z, boolean z2) {
-        if (this.a) {
-            this.d.a(z, z2);
-        }
-    }
-
-    public final void c(juc jucVar, boolean z, boolean z2, int i, int i2, boolean z3) {
-        boolean z4;
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        float f6;
-        AnimatorSet animatorSet = this.h;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            this.h = null;
-        }
-        float f7 = 0.0f;
-        if (this.f != jucVar) {
-            if (z) {
-                f6 = 1.0f;
-            } else {
-                f6 = 0.0f;
-            }
-            this.L = f6;
-            invalidate();
-        }
-        this.f = jucVar;
-        this.H = i;
-        this.I = i2;
-        TextView textView = this.b;
-        if (i2 != 0) {
-            if (i2 != 0) {
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.f.set.title);
-                try {
-                    bt4 bt4Var = new bt4(yle.k6, this.M);
-                    int i3 = this.H;
-                    spannableStringBuilder.setSpan(bt4Var, i3, this.I + i3, 33);
-                } catch (Exception unused) {
-                }
-                textView.setText(spannableStringBuilder);
-            }
-        } else {
-            textView.setText(jucVar.set.title);
-        }
-        TLRPC.StickerSet stickerSet = jucVar.set;
-        boolean z5 = stickerSet.emojis;
-        int i4 = stickerSet.count;
-        TextView textView2 = this.c;
-        if (z5) {
-            textView2.setText(fj6.G(i4, "EmojiCount", new Object[0]));
-        } else {
-            textView2.setText(fj6.G(i4, "Stickers", new Object[0]));
-        }
-        this.w = z;
-        if (this.a) {
-            boolean z6 = this.s;
-            d69 d69Var = this.d;
-            if (z6) {
-                d69Var.setVisibility(0);
-                if (!z3 && !zz6.e0(this.x).E0(jucVar.set.id, true)) {
-                    z4 = false;
-                } else {
-                    z4 = true;
-                }
-                this.r = z4;
-                TextView textView3 = this.e;
-                if (z2) {
-                    if (z4) {
-                        textView3.setVisibility(0);
-                    } else {
-                        d69Var.setVisibility(0);
-                    }
-                    AnimatorSet animatorSet2 = new AnimatorSet();
-                    this.h = animatorSet2;
-                    animatorSet2.setDuration(250L);
-                    AnimatorSet animatorSet3 = this.h;
-                    if (this.r) {
-                        f = 1.0f;
-                    } else {
-                        f = 0.0f;
-                    }
-                    float[] fArr = {f};
-                    Property property = View.ALPHA;
-                    ObjectAnimator ofFloat = ObjectAnimator.ofFloat(textView3, property, fArr);
-                    if (this.r) {
-                        f2 = 1.0f;
-                    } else {
-                        f2 = 0.0f;
-                    }
-                    float[] fArr2 = {f2};
-                    Property property2 = View.SCALE_X;
-                    ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(textView3, property2, fArr2);
-                    if (this.r) {
-                        f3 = 1.0f;
-                    } else {
-                        f3 = 0.0f;
-                    }
-                    float[] fArr3 = {f3};
-                    Property property3 = View.SCALE_Y;
-                    ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(textView3, property3, fArr3);
-                    if (this.r) {
-                        f4 = 0.0f;
-                    } else {
-                        f4 = 1.0f;
-                    }
-                    ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(d69Var, property, f4);
-                    if (this.r) {
-                        f5 = 0.0f;
-                    } else {
-                        f5 = 1.0f;
-                    }
-                    ObjectAnimator ofFloat5 = ObjectAnimator.ofFloat(d69Var, property2, f5);
-                    if (!this.r) {
-                        f7 = 1.0f;
-                    }
-                    animatorSet3.playTogether(ofFloat, ofFloat2, ofFloat3, ofFloat4, ofFloat5, ObjectAnimator.ofFloat(d69Var, property3, f7));
-                    this.h.addListener(new dh2(this, (byte) 25));
-                    this.h.setInterpolator(new OvershootInterpolator(1.02f));
-                    this.h.start();
-                    return;
-                } else if (z4) {
-                    textView3.setVisibility(0);
-                    textView3.setAlpha(1.0f);
-                    textView3.setScaleX(1.0f);
-                    textView3.setScaleY(1.0f);
-                    d69Var.setVisibility(4);
-                    d69Var.setAlpha(0.0f);
-                    d69Var.setScaleX(0.0f);
-                    d69Var.setScaleY(0.0f);
-                    return;
-                } else {
-                    d69Var.setVisibility(0);
-                    d69Var.setAlpha(1.0f);
-                    d69Var.setScaleX(1.0f);
-                    d69Var.setScaleY(1.0f);
-                    textView3.setVisibility(4);
-                    textView3.setAlpha(0.0f);
-                    textView3.setScaleX(0.0f);
-                    textView3.setScaleY(0.0f);
+    public final void a(int i, int i2, ArrayList arrayList) {
+        int intValue;
+        if (i == this.k && this.f) {
+            boolean z = false;
+            this.f = false;
+            int size = arrayList.size();
+            HashMap hashMap = this.c;
+            ArrayList arrayList2 = this.b;
+            if (i2 != -1 && i2 != -2) {
+                long j = 2000;
+                if (i2 >= 0) {
+                    e(Math.max(i2 * 1000, 2000L));
                     return;
                 }
+                if (i2 == -3) {
+                    if (size > 1) {
+                        this.j = size / 2;
+                        e(0L);
+                        return;
+                    }
+                    vc4 vc4Var = (vc4) arrayList2.remove(0);
+                    Integer num = (Integer) hashMap.remove(Long.valueOf(vc4Var.c));
+                    if (num == null) {
+                        intValue = 1;
+                    } else {
+                        intValue = num.intValue() + 1;
+                    }
+                    if (intValue < 3) {
+                        arrayList2.add(vc4Var);
+                        hashMap.put(Long.valueOf(vc4Var.c), Integer.valueOf(intValue));
+                    }
+                    d();
+                    this.j = 100;
+                    int size2 = arrayList2.size();
+                    int i3 = 0;
+                    while (i3 < size2) {
+                        Object obj = arrayList2.get(i3);
+                        i3++;
+                        if (!hashMap.containsKey(Long.valueOf(((vc4) obj).c))) {
+                            e(0L);
+                            return;
+                        }
+                    }
+                }
+                if (i2 != -5) {
+                    this.i = Math.min(this.i + 1, 8);
+                }
+                if (i2 == -3) {
+                    z = true;
+                }
+                this.h = z;
+                if (i2 != -5) {
+                    j = 2000 << (this.i - 1);
+                }
+                e(j);
+                return;
             }
-            d69Var.setVisibility(8);
-        }
-    }
-
-    public final void d(int i, CharSequence charSequence) {
-        this.J = charSequence;
-        this.K = i;
-        ule uleVar = this.M;
-        if (charSequence != null) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.J);
-            try {
-                spannableStringBuilder.setSpan(new bt4(yle.k6, uleVar), 0, this.K, 33);
-                spannableStringBuilder.setSpan(new bt4(yle.If, uleVar), this.K, this.J.length(), 33);
-            } catch (Exception unused) {
+            arrayList2.subList(0, size).clear();
+            int size3 = arrayList.size();
+            int i4 = 0;
+            while (i4 < size3) {
+                Object obj2 = arrayList.get(i4);
+                i4++;
+                hashMap.remove(Long.valueOf(((vc4) obj2).c));
             }
-            this.c.setText(spannableStringBuilder);
-        }
-    }
-
-    public juc getStickerSet() {
-        return this.f;
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yc4.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(60.0f), 1073741824));
-        if (this.a) {
-            int measuredWidth = this.d.getMeasuredWidth();
-            TextView textView = this.e;
-            int measuredWidth2 = textView.getMeasuredWidth();
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
-            if (measuredWidth2 < measuredWidth) {
-                layoutParams.rightMargin = nu8.h(measuredWidth, measuredWidth2, 2, nm.M(14.0f));
-            } else {
-                layoutParams.rightMargin = nm.M(14.0f);
+            d();
+            this.j = 100;
+            this.i = 0;
+            if (!arrayList2.isEmpty()) {
+                e(0L);
             }
-            measureChildWithMargins(this.b, i, measuredWidth, i2, 0);
         }
     }
 
-    public void setAddOnClickListener(View.OnClickListener onClickListener) {
-        if (this.a) {
-            this.s = true;
-            this.d.setOnClickListener(onClickListener);
-            this.e.setOnClickListener(onClickListener);
+    public final void b(vc4 vc4Var) {
+        c();
+        vc4 vc4Var2 = this.l;
+        if (vc4Var2 != null && vc4Var2.c == vc4Var.c) {
+            this.l = null;
         }
+        this.b.add(vc4Var);
+        d();
+        if (this.h) {
+            sc4.e.cancelRunnable(this.d);
+            this.g = false;
+            this.h = false;
+        }
+        e(1000L);
     }
 
-    public void setNeedDivider(boolean z) {
-        this.n = z;
-    }
-
-    @Override
-    public final void updateColors() {
-        d69 d69Var;
-        if (this.a && (d69Var = this.d) != null) {
-            int i = yle.wi;
-            ule uleVar = this.M;
-            d69Var.setProgressColor(yle.u0(i, uleVar));
-            int u0 = yle.u0(yle.xi, uleVar);
-            int u02 = yle.u0(yle.zi, uleVar);
-            if (!this.N || this.O != u0 || this.P != u02) {
-                this.N = true;
-                this.O = u0;
-                this.P = u02;
-                d69Var.setBackground(qle.e(u0, 14.0f));
+    public final void c() {
+        ud3 ud3Var = this.a;
+        if (!this.e) {
+            this.e = true;
+            ArrayList arrayList = new ArrayList();
+            String[] split = a.b.getSharedPreferences("feed_events", 0).getString("outbox" + ud3Var.a, "").split("\n");
+            int length = split.length;
+            boolean z = false;
+            for (int i = 0; i < length; i++) {
+                String trim = split[i].trim();
+                if (!trim.isEmpty()) {
+                    try {
+                        boolean startsWith = trim.startsWith("~");
+                        if (startsWith) {
+                            trim = trim.substring(1);
+                        }
+                        arrayList.add(vc4.a(trim));
+                        z |= startsWith;
+                    } catch (RuntimeException unused) {
+                        z = true;
+                    }
+                }
             }
-            d69Var.invalidate();
+            this.b.addAll(0, arrayList);
+            if (z) {
+                d();
+            }
         }
-        TextView textView = this.b;
-        if (textView != null) {
-            textView.invalidate();
+    }
+
+    public final void d() {
+        StringBuilder sb = new StringBuilder();
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            sb.append(((vc4) obj).b());
+            sb.append('\n');
         }
-        TextView textView2 = this.c;
-        if (textView2 != null) {
-            textView2.invalidate();
+        if (this.l != null) {
+            sb.append('~');
+            sb.append(this.l.b());
+            sb.append('\n');
+        }
+        ud3 ud3Var = this.a;
+        String sb2 = sb.toString();
+        a.b.getSharedPreferences("feed_events", 0).edit().putString("outbox" + ud3Var.a, sb2).apply();
+    }
+
+    public final void e(long j) {
+        if (!this.g && !this.f) {
+            this.g = true;
+            sc4.e.postRunnable(this.d, j);
         }
     }
 }

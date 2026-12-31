@@ -2,22 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class dec extends aec {
-    public long inviter_id;
+public final class dec extends gac {
+    public String text;
 
     @Override
     public final String getName() {
-        return "messageActionBotInvite";
+        return "messageActionWebViewDataSent";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.inviter_id = inputSerializedData.readInt64(z);
+        this.text = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-452349573);
-        outputSerializedData.writeInt64(this.inviter_id);
+        outputSerializedData.writeInt32(-1262252875);
+        outputSerializedData.writeString(this.text);
     }
 }

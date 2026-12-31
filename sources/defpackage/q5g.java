@@ -1,46 +1,28 @@
 package defpackage;
-public final class q5g extends r5g {
-    public final transient int r;
-    public final transient int s;
-    public final r5g w;
 
-    public q5g(r5g r5gVar, int i, int i2) {
-        super((byte) 0);
-        this.w = r5gVar;
-        this.r = i;
-        this.s = i2;
+import com.google.android.gms.tasks.OnFailureListener;
+public final class q5g implements OnFailureListener {
+    public final byte a;
+    public final k61 b;
+
+    public q5g(k61 k61Var, byte b) {
+        this.a = b;
+        this.b = k61Var;
     }
 
     @Override
-    public final int g() {
-        return this.w.h() + this.r + this.s;
-    }
-
-    @Override
-    public final Object get(int i) {
-        p6i.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override
-    public final int h() {
-        return this.w.h() + this.r;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.w.k();
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final r5g subList(int i, int i2) {
-        p6i.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final void onFailure(Exception exc) {
+        byte b = this.a;
+        k61 k61Var = this.b;
+        switch (b) {
+            case 0:
+                qe4.d("wear-auth: /answer send failed: " + exc.getMessage());
+                k61Var.setLoading(false);
+                return;
+            default:
+                qe4.d("wear-auth: /token send failed: " + exc.getMessage());
+                k61Var.setLoading(false);
+                return;
+        }
     }
 }

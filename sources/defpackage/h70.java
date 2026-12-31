@@ -1,42 +1,14 @@
 package defpackage;
-
-import android.accounts.AbstractAccountAuthenticator;
-import android.accounts.Account;
-import android.accounts.AccountAuthenticatorResponse;
-import android.os.Bundle;
-public final class h70 extends AbstractAccountAuthenticator {
-    @Override
-    public final Bundle addAccount(AccountAuthenticatorResponse accountAuthenticatorResponse, String str, String str2, String[] strArr, Bundle bundle) {
-        return null;
-    }
+public final class h70 implements lw7 {
+    public static final h70 a = new Object();
+    public static final hd4 b = hd4.c("clearBlob");
+    public static final hd4 c = hd4.c("encryptedBlob");
 
     @Override
-    public final Bundle confirmCredentials(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, Bundle bundle) {
-        return null;
-    }
-
-    @Override
-    public final Bundle editProperties(AccountAuthenticatorResponse accountAuthenticatorResponse, String str) {
-        return null;
-    }
-
-    @Override
-    public final Bundle getAuthToken(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, String str, Bundle bundle) {
-        return null;
-    }
-
-    @Override
-    public final String getAuthTokenLabel(String str) {
-        return null;
-    }
-
-    @Override
-    public final Bundle hasFeatures(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, String[] strArr) {
-        return null;
-    }
-
-    @Override
-    public final Bundle updateCredentials(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, String str, Bundle bundle) {
-        return null;
+    public final void a(Object obj, Object obj2) {
+        s84 s84Var = (s84) obj;
+        mw7 mw7Var = (mw7) obj2;
+        mw7Var.a(b, ((qb0) s84Var).a);
+        mw7Var.a(c, ((qb0) s84Var).b);
     }
 }

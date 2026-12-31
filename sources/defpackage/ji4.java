@@ -1,22 +1,16 @@
 package defpackage;
 
-import java.io.FileOutputStream;
-public final class ji4 extends xy2 {
-    public FileOutputStream a;
-    public FileOutputStream b;
-    public Object c;
-    public final ki4 d;
-    public int e;
+import android.content.Context;
+public final class ji4 extends m86 {
+    public final wf2 r;
 
-    public ji4(ki4 ki4Var, xy2 xy2Var) {
-        super(xy2Var);
-        this.d = ki4Var;
+    public ji4(wf2 wf2Var, Context context) {
+        super(context);
+        this.r = wf2Var;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.b(null, this);
+    public final void g(android.view.View r6, defpackage.mc9 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ji4.g(android.view.View, mc9):void");
     }
 }

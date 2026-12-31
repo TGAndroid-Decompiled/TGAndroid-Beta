@@ -1,41 +1,15 @@
 package defpackage;
-
-import java.util.concurrent.Executor;
-public final class jg2 implements Executor {
+public final class jg2 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final kg2 b;
 
-    public jg2(Object obj, byte b) {
+    public jg2(kg2 kg2Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = kg2Var;
     }
 
     @Override
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((js3) obj).b(runnable);
-                return;
-            case 1:
-                ((k75) obj).post(runnable);
-                return;
-            case 2:
-                lbf.c0(((l57) obj).l, runnable);
-                return;
-            case 3:
-                ((d67) obj).m0(runnable);
-                return;
-            case 4:
-                ((f77) obj).R(runnable);
-                return;
-            case 5:
-                ((p1a) obj).b.post(runnable);
-                return;
-            default:
-                ((ks3) obj).postRunnable(runnable);
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jg2.run():void");
     }
 }

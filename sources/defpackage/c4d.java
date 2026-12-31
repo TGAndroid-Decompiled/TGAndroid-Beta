@@ -2,30 +2,26 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class c4d extends TLObject {
-    public eoc rect;
+import org.telegram.tgnet.TLRPC;
+public final class c4d extends a2d {
+    public TLRPC.EncryptedChat chat;
+    public int date;
 
     @Override
     public final String getName() {
-        return "videoMessageMappedTrack";
+        return "updateEncryption";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        TLObject tLObject;
-        int readInt32 = inputSerializedData.readInt32(z);
-        if (767576119 != readInt32) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        this.rect = (eoc) TLObject.TLdeserialize("rect", tLObject, inputSerializedData, readInt32, z);
+        this.chat = TLRPC.EncryptedChat.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.date = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-973837270);
-        this.rect.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1264392051);
+        this.chat.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.date);
     }
 }

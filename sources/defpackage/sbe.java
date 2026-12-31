@@ -5,30 +5,23 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class sbe extends TLMethod {
-    public String comment;
-    private int flags;
-    public u8c peer;
-    public int rating;
-    public boolean user_initiative;
+    public int id;
+    public h4c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return y1d.a(inputSerializedData, i, z);
+        return pnd.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "phone.setCallRating";
+        return "messages.getRichMessage";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1508562471);
-        int flag = TLObject.setFlag(this.flags, 1, this.user_initiative);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(1343580623);
         this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.rating);
-        outputSerializedData.writeString(this.comment);
+        outputSerializedData.writeInt32(this.id);
     }
 }

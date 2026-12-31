@@ -1,17 +1,23 @@
 package defpackage;
-public final class g0h implements s08 {
-    public static final g0h a = new Object();
 
-    static {
-        zkg.l(mob.p(jdg.class, new icg(1)));
-    }
+import j$.util.DesugarCollections;
+import java.util.List;
+public abstract class g0h {
+    public static final j1h a = new Object();
+    public static final k1h b = new Object();
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            t08 t08Var = (t08) obj2;
-            throw null;
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) gdh.l(j, obj);
+        if (list instanceof c0h) {
+            unmodifiableList = ((c0h) list).j();
+        } else if (j1h.c.isAssignableFrom(list.getClass())) {
+            return;
+        } else {
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
         }
-        throw new ClassCastException();
+        gdh.d(j, obj, unmodifiableList);
     }
+
+    public abstract void b(kwg kwgVar, kwg kwgVar2, long j);
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class oy {
+public final class oy extends w73 {
 }

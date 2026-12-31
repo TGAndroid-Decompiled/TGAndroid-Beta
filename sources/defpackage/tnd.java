@@ -1,31 +1,59 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class tnd extends TLMethod {
-    public x8c key;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        o6d o6dVar;
-        if (1352683077 != i) {
-            o6dVar = null;
-        } else {
-            o6dVar = new o6d();
-        }
-        return (o6d) TLObject.TLdeserialize("account.privacyRules", o6dVar, inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public class tnd extends pnd {
+    public boolean inexact;
+    public ArrayList<fyb> topics = new ArrayList<>();
 
     @Override
     public final String getName() {
-        return "account.getPrivacy";
+        return "messages.messagesSlice";
+    }
+
+    @Override
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.inexact = TLObject.hasFlag(readInt32, 2);
+        this.count = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.next_rate = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.offset_id_offset = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.search_flood = mtc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.messages = Vector.deserialize(inputSerializedData, new nkb((byte) 11), z);
+        this.topics = Vector.deserialize(inputSerializedData, new mid((byte) 18), z);
+        this.chats = Vector.deserialize(inputSerializedData, new zgc((byte) 27), z);
+        this.users = Vector.deserialize(inputSerializedData, new une((byte) 10), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-623130288);
-        this.key.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1595959062);
+        int flag = TLObject.setFlag(this.flags, 2, this.inexact);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.count);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.next_rate);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeInt32(this.offset_id_offset);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.search_flood.serializeToStream(outputSerializedData);
+        }
+        Vector.serialize(outputSerializedData, this.messages);
+        Vector.serialize(outputSerializedData, this.topics);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

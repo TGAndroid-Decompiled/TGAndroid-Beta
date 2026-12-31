@@ -1,10 +1,6 @@
 package defpackage;
+public interface qf3 {
+    er3 a(long j, rze rzeVar, ux2 ux2Var);
 
-import android.media.RouteDiscoveryPreference;
-public final class qf3 {
-    static {
-        pf3.c();
-        yr4 yr4Var = fv5.b;
-        new RouteDiscoveryPreference.Builder(gj9.e, false).build();
-    }
+    void b(long j, xb1 xb1Var);
 }

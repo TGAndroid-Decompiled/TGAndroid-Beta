@@ -1,79 +1,67 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.ViewParent;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
-public final class bj1 extends FrameLayout implements rle {
-    public final ule a;
-    public final ome b;
-    public final xb6 c;
-    public final int d;
-    public int e;
+import android.content.Context;
+import android.view.ContextThemeWrapper;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.PhotoViewer;
+public final class bj1 extends RadialProgressView {
+    public final byte R;
+    public final Object S;
 
-    public bj1(int i, ule uleVar, Activity activity) {
-        super(activity);
-        this.d = i;
-        this.a = uleVar;
-        ome omeVar = new ome(activity, uleVar, (byte) 1);
-        this.b = omeVar;
-        omeVar.setPadding(nm.M(6.0f), nm.M(5.0f), nm.M(6.0f), 0);
-        omeVar.setClipToPadding(false);
-        omeVar.setAdapter(new zi1(this, activity, uleVar, i));
-        xb6 xb6Var = new xb6();
-        this.c = xb6Var;
-        xb6Var.i1(0);
-        omeVar.setLayoutManager(xb6Var);
-        addView(omeVar, euh.c(-1.0f, -1));
+    public bj1(gr5 gr5Var, Context context, byte b) {
+        super(context, null);
+        this.R = b;
+        this.S = gr5Var;
     }
 
-    public final void a(int i, boolean z) {
-        l01 l01Var = mk7.w1(this.d).K3;
-        int i2 = 0;
-        if (l01Var != null) {
-            ArrayList arrayList = (ArrayList) l01Var.d;
-            int i3 = 0;
-            while (true) {
-                if (i3 >= arrayList.size()) {
-                    break;
-                } else if (((ck7) arrayList.get(i3)).c == i) {
-                    i2 = i3;
-                    break;
-                } else {
-                    i3++;
+    @Override
+    public final void invalidate() {
+        switch (this.R) {
+            case 3:
+                super.invalidate();
+                gi8 gi8Var = ((PhotoViewer) this.S).i0;
+                if (gi8Var != null) {
+                    gi8Var.invalidate();
+                    return;
                 }
-            }
-        }
-        if (i2 != this.e) {
-            this.e = i2;
-            if (!z) {
-                this.c.g1(i2, (nm.q.x - nm.M(56.0f)) / 2);
-            }
-            nm.e0(this.b, new ta(this, z, (byte) 1));
+                return;
+            default:
+                super.invalidate();
+                return;
         }
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (getParent() != null) {
-            ViewParent parent = getParent();
-            boolean z = true;
-            if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
-                z = false;
-            }
-            parent.requestDisallowInterceptTouchEvent(z);
+    public final void setAlpha(float f) {
+        byte b = this.R;
+        Object obj = this.S;
+        switch (b) {
+            case 0:
+                super.setAlpha(f);
+                ((ej1) obj).f.invalidate();
+                return;
+            case 1:
+                super.setAlpha(f);
+                ((qg5) obj).e.invalidate();
+                return;
+            case 2:
+                super.setAlpha(f);
+                ((gk6) obj).h.invalidate();
+                return;
+            default:
+                super.setAlpha(f);
+                gi8 gi8Var = ((PhotoViewer) obj).i0;
+                if (gi8Var != null) {
+                    gi8Var.invalidate();
+                    return;
+                }
+                return;
         }
-        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override
-    public final void updateColors() {
-        nm.e0(this.b, new x0(this, mk7.w1(this.d).K3, (byte) 17));
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public bj1(PhotoViewer photoViewer, ContextThemeWrapper contextThemeWrapper, wue wueVar) {
+        super(contextThemeWrapper, wueVar);
+        this.R = (byte) 3;
+        this.S = photoViewer;
     }
 }

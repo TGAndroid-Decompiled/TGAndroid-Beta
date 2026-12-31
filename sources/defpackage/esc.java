@@ -2,22 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class esc extends dsc {
-    public int permille;
+public final class esc extends urc {
+    public String alt;
+    public long document_id;
 
     @Override
     public final String getName() {
-        return "starGiftAttributeRarity";
+        return "textCustomEmoji";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.permille = inputSerializedData.readInt32(z);
+        this.document_id = inputSerializedData.readInt64(z);
+        this.alt = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(910391095);
-        outputSerializedData.writeInt32(this.permille);
+        outputSerializedData.writeInt32(-1570679104);
+        outputSerializedData.writeInt64(this.document_id);
+        outputSerializedData.writeString(this.alt);
     }
 }

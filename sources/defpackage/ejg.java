@@ -1,8 +1,35 @@
 package defpackage;
-public abstract class ejg {
-    public static final int[] a = {1769172845, 1769172786, 1769172787, 1769172788, 1769172789, 1769172790, 1769172793, 1635148593, 1752589105, 1751479857, 1635135537, 1836069937, 1836069938, 862401121, 862401122, 862417462, 862417718, 862414134, 862414646, 1295275552, 1295270176, 1714714144, 1801741417, 1295275600, 1903435808, 1297305174, 1684175153, 1769172332, 1885955686};
 
-    public static defpackage.rxa a(defpackage.yb4 r23, boolean r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ejg.a(yb4, boolean):rxa");
+import android.os.Parcel;
+import android.os.RemoteException;
+public final class ejg {
+    public final oe1 a;
+
+    public ejg(oe1 oe1Var) {
+        this.a = oe1Var;
+    }
+
+    public final void a() {
+        oe1 oe1Var = this.a;
+        xlg xlgVar = oe1Var.e;
+        if (xlgVar != null) {
+            try {
+                ie9 ie9Var = oe1Var.j;
+                if (ie9Var != null) {
+                    ie9Var.u();
+                }
+                mlg mlgVar = (mlg) xlgVar;
+                Parcel R = mlgVar.R();
+                int i = ytg.a;
+                R.writeInt(0);
+                mlgVar.V(R, 1);
+            } catch (RemoteException e) {
+                oe1.m.a(e, "Unable to call %s on %s.", "onConnected", xlg.class.getSimpleName());
+            }
+            ina inaVar = oe1Var.l;
+            if (inaVar != null) {
+                hm2.Q((hm2) inaVar.b, new cvi(new yj8(3)));
+            }
+        }
     }
 }

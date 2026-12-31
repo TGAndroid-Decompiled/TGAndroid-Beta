@@ -1,33 +1,41 @@
 package defpackage;
+public final class h97 implements Runnable {
+    public final byte a;
+    public final w97 b;
 
-import org.telegram.tgnet.TLRPC;
-public final class h97 extends kq {
-    public final l97 c;
-
-    public h97(l97 l97Var) {
-        this.c = l97Var;
+    public h97(w97 w97Var, byte b) {
+        this.a = b;
+        this.b = w97Var;
     }
 
     @Override
-    public final int i(int i) {
-        l97 l97Var = this.c;
-        d97 d97Var = l97Var.f;
-        if (i != 0) {
-            int i2 = i - 1;
-            Object J = d97Var.J(i2);
-            if (J instanceof e4c) {
-                return 100;
-            }
-            if (J instanceof TLRPC.Document) {
-                return 20;
-            }
-            if (d97Var.I() != null || d97Var.Y != null) {
-                i = i2;
-            }
-            g97 g97Var = l97Var.d;
-            g97Var.z1();
-            return g97Var.R.get(i);
+    public final void run() {
+        byte b = this.a;
+        w97 w97Var = this.b;
+        switch (b) {
+            case 0:
+                w97Var.l();
+                return;
+            case 1:
+                w97Var.getClass();
+                rsa.f(false);
+                rsa rsaVar = w97Var.l0;
+                if (rsaVar != null) {
+                    rsaVar.b(w97Var.I);
+                }
+                pm.h3(new h97(w97Var, (byte) 0));
+                return;
+            case 2:
+                rsa.f(false);
+                rsa rsaVar2 = w97Var.l0;
+                if (rsaVar2 != null) {
+                    rsaVar2.b(w97Var.I);
+                }
+                pm.h3(new h97(w97Var, (byte) 3));
+                return;
+            default:
+                w97Var.k();
+                return;
         }
-        return 100;
     }
 }

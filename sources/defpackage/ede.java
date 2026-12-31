@@ -1,40 +1,27 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class ede extends TLMethod {
-    public long hash;
-    public g8c peer;
+    public int max_id;
+    public h4c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1013417414) {
-            if (i != 1448008427) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.albums = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (fkd) TLObject.TLdeserialize("stories.Albums", tLObject, inputSerializedData, i, z);
+        return xkd.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "stories.getAlbums";
+        return "messages.readHistory";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(632548039);
+        outputSerializedData.writeInt32(238054714);
         this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(this.max_id);
     }
 }

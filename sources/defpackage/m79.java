@@ -1,93 +1,43 @@
 package defpackage;
 
-import android.os.SystemClock;
-import org.telegram.tgnet.RequestTimeDelegate;
-public final class m79 implements RequestTimeDelegate {
-    public final byte a;
-    public final zoa b;
+import java.io.InputStream;
+public final class m79 extends q61 {
+    public final long d;
 
-    public m79(zoa zoaVar, byte b) {
-        this.a = b;
-        this.b = zoaVar;
+    public m79(InputStream inputStream, long j, long j2) {
+        super(inputStream, j);
+        this.d = j + j2;
+    }
+
+    public final long f() {
+        return this.d - this.b;
     }
 
     @Override
-    public final void run(final long j) {
-        byte b = this.a;
-        final zoa zoaVar = this.b;
-        switch (b) {
-            case 0:
-                nm.h3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        long j2 = j;
-                        zoa zoaVar2 = zoaVar;
-                        switch (b2) {
-                            case 0:
-                                zoaVar2.e = SystemClock.elapsedRealtime();
-                                zoaVar2.c = false;
-                                if (j2 == -1) {
-                                    zoaVar2.d = false;
-                                    zoaVar2.b = 0L;
-                                } else {
-                                    zoaVar2.b = j2;
-                                    zoaVar2.d = true;
-                                }
-                                ex7.e().k(288, zoaVar2);
-                                return;
-                            default:
-                                zoaVar2.e = SystemClock.elapsedRealtime();
-                                zoaVar2.c = false;
-                                if (j2 == -1) {
-                                    zoaVar2.d = false;
-                                    zoaVar2.b = 0L;
-                                } else {
-                                    zoaVar2.b = j2;
-                                    zoaVar2.d = true;
-                                }
-                                ex7.e().k(288, zoaVar2);
-                                return;
-                        }
-                    }
-                });
-                return;
-            default:
-                nm.h3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        long j2 = j;
-                        zoa zoaVar2 = zoaVar;
-                        switch (b2) {
-                            case 0:
-                                zoaVar2.e = SystemClock.elapsedRealtime();
-                                zoaVar2.c = false;
-                                if (j2 == -1) {
-                                    zoaVar2.d = false;
-                                    zoaVar2.b = 0L;
-                                } else {
-                                    zoaVar2.b = j2;
-                                    zoaVar2.d = true;
-                                }
-                                ex7.e().k(288, zoaVar2);
-                                return;
-                            default:
-                                zoaVar2.e = SystemClock.elapsedRealtime();
-                                zoaVar2.c = false;
-                                if (j2 == -1) {
-                                    zoaVar2.d = false;
-                                    zoaVar2.b = 0L;
-                                } else {
-                                    zoaVar2.b = j2;
-                                    zoaVar2.d = true;
-                                }
-                                ex7.e().k(288, zoaVar2);
-                                return;
-                        }
-                    }
-                });
-                return;
+    public final int read(byte[] bArr, int i, int i2) {
+        long j = this.b;
+        long j2 = this.d;
+        if (i2 + j > j2 && (i2 = (int) (j2 - j)) == 0) {
+            return -1;
         }
+        return super.read(bArr, i, i2);
+    }
+
+    @Override
+    public final long skip(long j) {
+        long j2 = this.b;
+        long j3 = this.d;
+        if (j2 + j > j3) {
+            j = (int) (j3 - j2);
+        }
+        return super.skip(j);
+    }
+
+    @Override
+    public final int read() {
+        if (this.b == this.d) {
+            return -1;
+        }
+        return super.read();
     }
 }

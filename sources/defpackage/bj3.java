@@ -1,37 +1,60 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.content.DialogInterface;
-import android.widget.ImageView;
-import org.telegram.ui.PhotoViewer;
-public final class bj3 implements DialogInterface.OnDismissListener {
+import android.text.SpannableStringBuilder;
+import java.util.Collections;
+public final class bj3 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final jl3 b;
+    public final long c;
+    public final boolean d;
 
-    public bj3(Object obj, byte b) {
+    public bj3(jl3 jl3Var, long j, boolean z, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = jl3Var;
+        this.c = j;
+        this.d = z;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void run() {
+        String str;
+        iqb iqbVar;
+        SpannableStringBuilder X2;
         byte b = this.a;
-        Object obj = this.b;
+        boolean z = this.d;
+        long j = this.c;
+        jl3 jl3Var = this.b;
         switch (b) {
             case 0:
-                dj3 dj3Var = (dj3) obj;
-                Dialog dialog = dj3Var.z0;
-                if (dialog != null) {
-                    dj3Var.onDismiss(dialog);
-                    return;
+                jl3 jl3Var2 = this.b;
+                t8b S1 = jl3Var2.getMessagesController().S1();
+                long j2 = this.c;
+                boolean z2 = this.d;
+                S1.l0(j2, z2, false);
+                e17 e17Var = new e17((byte) 10);
+                e17Var.b = new bj3(jl3Var2, j2, z2, (byte) 1);
+                e17Var.c = new bj3(jl3Var2, j2, z2, (byte) 2);
+                if (j2 >= 0) {
+                    s8d b2 = jl3Var2.getMessagesController().b2(Long.valueOf(j2));
+                    str = uv2.m(15, b2.first_name, null);
+                    iqbVar = b2;
+                } else {
+                    iqb O0 = jl3Var2.getMessagesController().O0(Long.valueOf(-j2));
+                    str = O0.title;
+                    iqbVar = O0;
                 }
+                if (jl3Var2.N3()) {
+                    X2 = pm.X2(rf6.a0("StoriesMovedToDialogs", null, 2131744176, str));
+                } else {
+                    X2 = pm.X2(rf6.a0("StoriesMovedToContacts", null, 2131744177, uv2.m(15, str, null)));
+                }
+                jl3Var2.W = j41.Y().V(Collections.singletonList(iqbVar), X2, null, e17Var).j();
+                return;
+            case 1:
+                jl3Var.getMessagesController().S1().l0(j, !z, false);
                 return;
             default:
-                ImageView imageView = ((PhotoViewer) obj).H3;
-                if (imageView != null) {
-                    imageView.animate().alpha(0.0f).withEndAction(new zh8(this, (byte) 7)).setDuration(150L).start();
-                    return;
-                }
+                jl3Var.getMessagesController().S1().l0(j, z, true);
                 return;
         }
     }

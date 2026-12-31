@@ -1,19 +1,27 @@
 package defpackage;
-public final class xl7 implements Runnable {
-    public final byte a;
-    public final cn7 b;
-    public final long c;
-    public final boolean d;
 
-    public xl7(cn7 cn7Var, long j, boolean z, byte b) {
-        this.a = b;
-        this.b = cn7Var;
-        this.c = j;
-        this.d = z;
+import android.content.Context;
+public final class xl7 extends t6a {
+    public final byte n;
+
+    public xl7(Context context, wue wueVar, byte b) {
+        super(context, wueVar);
+        this.n = b;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xl7.run():void");
+    public final int getHeaderHeight() {
+        switch (this.n) {
+            case 0:
+                if (getResources().getConfiguration().orientation == 2) {
+                    return pm.M(48.0f);
+                }
+                return pm.M(54.0f);
+            default:
+                if (getResources().getConfiguration().orientation == 2) {
+                    return pm.M(48.0f);
+                }
+                return pm.M(54.0f);
+        }
     }
 }

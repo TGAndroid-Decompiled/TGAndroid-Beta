@@ -1,29 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-public final class ja2 extends k73 {
-    public final ma2 m2;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public final class ja2 implements xq5 {
+    public boolean a;
+    public final f51 b;
+    public final h51 c;
 
-    public ja2(ma2 ma2Var, Context context, ule uleVar, int i) {
-        super(i, uleVar, context);
-        this.m2 = ma2Var;
+    public ja2(h51 h51Var, f51 f51Var) {
+        this.c = h51Var;
+        this.b = f51Var;
     }
 
     @Override
-    public final void H(int i, int i2) {
-        if (i2 > i) {
-            this.m2.I.C0(0, nm.M(30.0f), null);
-        }
-    }
-
-    @Override
-    public final boolean onTextContextMenuItem(int i) {
-        if (i != 2131296496 && i != 16908320) {
-            if (i != 16908322 && i != 16908321) {
-                return super.onTextContextMenuItem(i);
+    public final void t0(int i, Drawable drawable) {
+        a79 a79Var;
+        zl0 zl0Var;
+        if (!this.a) {
+            if ((i == 0 || i == 3) && drawable != null) {
+                this.a = true;
+                boolean z = drawable instanceof a79;
+                f51 f51Var = this.b;
+                if (z && (zl0Var = (a79Var = (a79) drawable).D0) != null && zl0Var.h()) {
+                    a79Var.C0 = new ay1(this, f51Var, (byte) 28);
+                    return;
+                }
+                this.c.d();
+                f51Var.run();
             }
-            return false;
         }
-        return this.m2.o0();
+    }
+
+    @Override
+    public final void I(ImageReceiver imageReceiver) {
+    }
+
+    @Override
+    public final void T(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
     }
 }

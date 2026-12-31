@@ -1,9 +1,10 @@
 package defpackage;
 
-import android.view.View;
-public final class i45 extends re3 {
+import android.graphics.Canvas;
+public final class i45 implements b45 {
+    public static final i45 a = new Object();
+
     @Override
-    public final float A(View view) {
-        return 0.3f;
+    public final void f(float f, float f2, float f3, float f4, Canvas canvas) {
     }
 }

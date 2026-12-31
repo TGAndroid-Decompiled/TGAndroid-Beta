@@ -1,141 +1,153 @@
 package defpackage;
 
-import java.util.List;
-public final class gt2 implements iia {
-    public final gj9 a;
-    public long b;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class gt2 extends e4 {
+    public final int a;
+    public final int b;
+    public final PendingIntent c;
+    public final String d;
+    public final Integer e;
+    public static final gt2 f = new gt2(0, null, null);
+    public static final Parcelable.Creator<gt2> CREATOR = new pig((byte) 2);
 
-    public gt2(List list, List list2) {
-        boolean z;
-        dv5 p = fv5.p();
-        if (list.size() == list2.size()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        wyh.f(z);
-        for (int i = 0; i < list.size(); i++) {
-            p.c(new ft2((iia) list.get(i), (List) list2.get(i)));
-        }
-        this.a = p.g();
-        this.b = -9223372036854775807L;
+    public gt2(int i, int i2, PendingIntent pendingIntent, String str, Integer num) {
+        this.a = i;
+        this.b = i2;
+        this.c = pendingIntent;
+        this.d = str;
+        this.e = num;
     }
 
-    @Override
-    public final boolean f() {
-        int i = 0;
-        while (true) {
-            gj9 gj9Var = this.a;
-            if (i >= gj9Var.d) {
-                return false;
-            }
-            if (((ft2) gj9Var.get(i)).a.f()) {
-                return true;
-            }
-            i++;
-        }
-    }
-
-    @Override
-    public final long j() {
-        int i = 0;
-        long j = Long.MAX_VALUE;
-        while (true) {
-            gj9 gj9Var = this.a;
-            if (i >= gj9Var.d) {
-                break;
-            }
-            long j2 = ((ft2) gj9Var.get(i)).a.j();
-            if (j2 != Long.MIN_VALUE) {
-                j = Math.min(j, j2);
-            }
-            i++;
-        }
-        if (j == Long.MAX_VALUE) {
-            return Long.MIN_VALUE;
-        }
-        return j;
-    }
-
-    @Override
-    public final boolean t(wh6 wh6Var) {
-        boolean z;
-        boolean z2;
-        boolean z3 = false;
-        do {
-            long j = j();
-            if (j == Long.MIN_VALUE) {
-                return z3;
-            }
-            int i = 0;
-            z = false;
-            while (true) {
-                gj9 gj9Var = this.a;
-                if (i < gj9Var.d) {
-                    long j2 = ((ft2) gj9Var.get(i)).a.j();
-                    if (j2 != Long.MIN_VALUE && j2 <= wh6Var.a) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    if (j2 == j || z2) {
-                        z |= ((ft2) gj9Var.get(i)).a.t(wh6Var);
-                    }
-                    i++;
-                } else {
-                    z3 |= z;
+    public static String e(int i) {
+        if (i != 99) {
+            if (i != 1500) {
+                switch (i) {
+                    case -1:
+                        return "UNKNOWN";
+                    case 0:
+                        return "SUCCESS";
+                    case 1:
+                        return "SERVICE_MISSING";
+                    case 2:
+                        return "SERVICE_VERSION_UPDATE_REQUIRED";
+                    case 3:
+                        return "SERVICE_DISABLED";
+                    case 4:
+                        return "SIGN_IN_REQUIRED";
+                    case 5:
+                        return "INVALID_ACCOUNT";
+                    case 6:
+                        return "RESOLUTION_REQUIRED";
+                    case 7:
+                        return "NETWORK_ERROR";
+                    case 8:
+                        return "INTERNAL_ERROR";
+                    case 9:
+                        return "SERVICE_INVALID";
+                    case 10:
+                        return "DEVELOPER_ERROR";
+                    case 11:
+                        return "LICENSE_CHECK_FAILED";
+                    default:
+                        switch (i) {
+                            case 13:
+                                return "CANCELED";
+                            case 14:
+                                return "TIMEOUT";
+                            case 15:
+                                return "INTERRUPTED";
+                            case 16:
+                                return "API_UNAVAILABLE";
+                            case 17:
+                                return "SIGN_IN_FAILED";
+                            case 18:
+                                return "SERVICE_UPDATING";
+                            case 19:
+                                return "SERVICE_MISSING_PERMISSION";
+                            case 20:
+                                return "RESTRICTED_PROFILE";
+                            case 21:
+                                return "API_VERSION_UPDATE_REQUIRED";
+                            case 22:
+                                return "RESOLUTION_ACTIVITY_NOT_FOUND";
+                            case 23:
+                                return "API_DISABLED";
+                            case 24:
+                                return "API_DISABLED_FOR_CONNECTION";
+                            case 25:
+                                return "API_INSTALL_REQUIRED";
+                            default:
+                                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
+                                sb.append("UNKNOWN_ERROR_CODE(");
+                                sb.append(i);
+                                sb.append(")");
+                                return sb.toString();
+                        }
                 }
             }
-        } while (z);
-        return z3;
+            return "DRIVE_EXTERNAL_STORAGE_REQUIRED";
+        }
+        return "UNFINISHED";
+    }
+
+    public final boolean b() {
+        if (this.b != 0 && this.c != null) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean d() {
+        if (this.b == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof gt2)) {
+            return false;
+        }
+        gt2 gt2Var = (gt2) obj;
+        if (this.b == gt2Var.b && t5i.a(this.c, gt2Var.c) && t5i.a(this.d, gt2Var.d) && t5i.a(this.e, gt2Var.e)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), this.c, this.d, this.e});
+    }
+
+    public final String toString() {
+        nw3 nw3Var = new nw3(this);
+        nw3Var.j(e(this.b), "statusCode");
+        nw3Var.j(this.c, "resolution");
+        nw3Var.j(this.d, "message");
+        nw3Var.j(this.e, "clientMethodKey");
+        return nw3Var.toString();
     }
 
     @Override
-    public final long u() {
-        int i = 0;
-        long j = Long.MAX_VALUE;
-        long j2 = Long.MAX_VALUE;
-        while (true) {
-            gj9 gj9Var = this.a;
-            if (i >= gj9Var.d) {
-                break;
-            }
-            ft2 ft2Var = (ft2) gj9Var.get(i);
-            long u = ft2Var.a.u();
-            fv5 fv5Var = ft2Var.b;
-            if ((fv5Var.contains(1) || fv5Var.contains(2) || fv5Var.contains(4)) && u != Long.MIN_VALUE) {
-                j = Math.min(j, u);
-            }
-            if (u != Long.MIN_VALUE) {
-                j2 = Math.min(j2, u);
-            }
-            i++;
-        }
-        if (j != Long.MAX_VALUE) {
-            this.b = j;
-            return j;
-        } else if (j2 == Long.MAX_VALUE) {
-            return Long.MIN_VALUE;
-        } else {
-            long j3 = this.b;
-            if (j3 != -9223372036854775807L) {
-                return j3;
-            }
-            return j2;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = o8i.r(parcel, 20293);
+        o8i.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        o8i.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        o8i.k(parcel, 3, this.c, i);
+        o8i.l(parcel, 4, this.d);
+        o8i.i(parcel, 5, this.e);
+        o8i.s(parcel, r);
     }
 
-    @Override
-    public final void v(long j) {
-        int i = 0;
-        while (true) {
-            gj9 gj9Var = this.a;
-            if (i < gj9Var.d) {
-                ((ft2) gj9Var.get(i)).v(j);
-                i++;
-            } else {
-                return;
-            }
-        }
+    public gt2(int i, PendingIntent pendingIntent, String str) {
+        this(1, i, pendingIntent, str, null);
     }
 }

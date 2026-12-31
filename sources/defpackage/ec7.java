@@ -1,29 +1,35 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class ec7 extends dc7 {
-    public final byte D3;
-    public final hc7 E3;
+import org.telegram.tgnet.RequestDelegate;
+public final class ec7 implements RequestDelegate {
+    public final byte a;
+    public final Object b;
+    public final long c;
+    public final Object d;
 
-    public ec7(hc7 hc7Var, int i, TLRPC.TL_message tL_message, int i2) {
-        super(i, tL_message, true, false);
-        this.E3 = hc7Var;
-        this.D3 = i2;
+    public ec7(j0b j0bVar, gg7 gg7Var, long j) {
+        this.a = (byte) 18;
+        this.d = j0bVar;
+        this.b = gg7Var;
+        this.c = j;
     }
 
     @Override
-    public final boolean D5() {
-        if (this.E3.k) {
-            return false;
-        }
-        return super.D5();
+    public final void run(org.telegram.tgnet.TLObject r25, defpackage.jxb r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ec7.run(org.telegram.tgnet.TLObject, jxb):void");
     }
 
-    @Override
-    public final void o0(k2d k2dVar) {
-        super.o0(k2dVar);
-        if (this.D3 == 2) {
-            this.E3.b(this);
-        }
+    public ec7(Object obj, long j, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = j;
+        this.d = obj2;
+    }
+
+    public ec7(Object obj, Object obj2, long j, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.d = obj2;
+        this.c = j;
     }
 }

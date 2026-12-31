@@ -1,55 +1,43 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class iwc extends rvc {
-    public long channel_id;
-    private int flags;
-    public ArrayList<Integer> messages;
-    public ukc saved_peer_id;
-    public int top_msg_id;
+public final class iwc extends TLObject {
+    public static final int a = 0;
+    public jwc attribute;
+    public int count;
 
     @Override
     public final String getName() {
-        return "updateChannelReadMessagesContents";
+        return "starGiftAttributeCounter";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.channel_id = inputSerializedData.readInt64(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.top_msg_id = inputSerializedData.readInt32(z);
+        TLObject tLObject;
+        int readInt32 = inputSerializedData.readInt32(z);
+        if (readInt32 != 520210263) {
+            if (readInt32 != 1219145276) {
+                if (readInt32 != 1242965043) {
+                    tLObject = null;
+                } else {
+                    tLObject = new TLObject();
+                }
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
         }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.saved_peer_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        this.messages = Vector.deserializeInt(inputSerializedData, z);
+        this.attribute = (jwc) TLObject.TLdeserialize("StarGiftAttributeId", tLObject, inputSerializedData, readInt32, z);
+        this.count = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(636691703);
-        int i = this.flags;
-        if (this.saved_peer_id != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 2, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.channel_id);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.top_msg_id);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.saved_peer_id.serializeToStream(outputSerializedData);
-        }
-        Vector.serializeInt(outputSerializedData, this.messages);
+        outputSerializedData.writeInt32(783398488);
+        this.attribute.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.count);
     }
 }

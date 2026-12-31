@@ -1,20 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-public final class zp8 implements oef {
-    public static final ypb a = t2i.a(new o60((byte) 6));
+import androidx.recyclerview.widget.RecyclerView;
+public final class zp8 extends hc9 {
+    public final byte a;
+    public final gq8 b;
+
+    public zp8(gq8 gq8Var, byte b) {
+        this.a = b;
+        this.b = gq8Var;
+    }
 
     @Override
-    public final qef a(Context context, xn2 xn2Var, boolean z, ui2 ui2Var) {
-        try {
-            Class cls = (Class) a.get();
-            Object newInstance = cls.getConstructor(null).newInstance(null);
-            cls.getMethod("setEnableReplayableCache", Boolean.TYPE).invoke(newInstance, Boolean.FALSE);
-            Object invoke = cls.getMethod("build", null).invoke(newInstance, null);
-            invoke.getClass();
-            return ((oef) invoke).a(context, xn2Var, z, ui2Var);
-        } catch (Exception e) {
-            throw new hef(e);
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        gq8 gq8Var = this.b;
+        switch (b) {
+            case 0:
+                gq8Var.b.invalidate();
+                gq8Var.y0();
+                return;
+            default:
+                gq8Var.b.invalidate();
+                gq8Var.y0();
+                return;
         }
     }
 }

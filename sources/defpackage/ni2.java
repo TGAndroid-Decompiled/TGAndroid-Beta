@@ -1,278 +1,216 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
+import android.content.res.Resources;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
+import android.graphics.Path;
+import android.graphics.Rect;
 import android.graphics.RectF;
+import android.graphics.drawable.Animatable;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.InsetDrawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.q;
-import org.telegram.ui.LaunchActivity;
-public final class ni2 extends LinearLayout {
-    public final byte a;
-    public Object b;
-    public Object c;
-    public View d;
+import android.view.animation.LinearInterpolator;
+public final class ni2 extends Drawable implements Animatable {
+    public static final LinearInterpolator h = new LinearInterpolator();
+    public static final pa4 n = new pa4((byte) 1);
+    public static final int[] r = {-16777216};
+    public final li2 a;
+    public float b;
+    public final Resources c;
+    public final ValueAnimator d;
+    public float e;
+    public boolean f;
 
-    public ni2(Context context, ule uleVar, byte b) {
-        super(context);
-        this.a = b;
-        switch (b) {
-            case 7:
-                super(context);
-                setOrientation(1);
-                FrameLayout frameLayout = new FrameLayout(context);
-                frameLayout.setClipChildren(false);
-                frameLayout.setClipToPadding(false);
-                ufe ufeVar = new ufe(context, 70, 0);
-                frameLayout.addView(ufeVar, euh.c(-1.0f, -1));
-                btf btfVar = new btf(170, context, false);
-                this.b = btfVar;
-                btfVar.setStarParticlesView(ufeVar);
-                frameLayout.addView(btfVar, euh.d(170, 170.0f, 17, 0.0f, 32.0f, 0.0f, 24.0f));
-                btfVar.setPaused(false);
-                addView(frameLayout, euh.c(180.0f, -1));
-                TextView textView = new TextView(context);
-                this.c = textView;
-                eu2.t(textView, 1, 20.0f);
-                int i = yle.d5;
-                ane.X(textView, i, uleVar);
-                textView.setGravity(17);
-                addView(textView, euh.t(-2, -2, 1, 0, 2, 0, 0));
-                TextView textView2 = new TextView(context);
-                this.d = textView2;
-                textView2.setTextSize(1, 14.0f);
-                ane.X(textView2, i, uleVar);
-                textView2.setGravity(17);
-                addView(textView2, euh.t(-2, -2, 1, 0, 9, 0, 18));
-                return;
-            default:
-                setOrientation(1);
-                FrameLayout frameLayout2 = new FrameLayout(context);
-                frameLayout2.setClipChildren(false);
-                frameLayout2.setClipToPadding(false);
-                frameLayout2.addView(new r8b(context, 70, 0), euh.c(-1.0f, -1));
-                cg0 cg0Var = new cg0(context);
-                this.b = cg0Var;
-                cg0Var.setRoundRadius(nm.M(50.0f));
-                frameLayout2.addView(cg0Var, euh.d(100, 100.0f, 17, 0.0f, 32.0f, 0.0f, 24.0f));
-                addView(frameLayout2, euh.c(150.0f, -1));
-                TextView textView3 = new TextView(context);
-                this.c = textView3;
-                eu2.t(textView3, 1, 20.0f);
-                int i2 = yle.d5;
-                ane.X(textView3, i2, uleVar);
-                textView3.setGravity(17);
-                addView(textView3, euh.t(-2, -2, 1, 0, 2, 0, 0));
-                od6 od6Var = new od6(context, uleVar);
-                this.d = od6Var;
-                ane.G(od6Var, yle.Rc, uleVar);
-                od6Var.setTextSize(1, 14.0f);
-                ane.X(od6Var, i2, uleVar);
-                od6Var.setGravity(17);
-                addView(od6Var, euh.t(-2, -2, 1, 0, 9, 0, 18));
-                return;
-        }
+    public ni2(Context context) {
+        context.getClass();
+        this.c = context.getResources();
+        li2 li2Var = new li2();
+        this.a = li2Var;
+        li2Var.i = r;
+        li2Var.a(0);
+        li2Var.h = 2.5f;
+        li2Var.b.setStrokeWidth(2.5f);
+        invalidateSelf();
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        ofFloat.addUpdateListener(new ji2(this, li2Var, (byte) 0));
+        ofFloat.setRepeatCount(-1);
+        ofFloat.setRepeatMode(1);
+        ofFloat.setInterpolator(h);
+        ofFloat.addListener(new ki2(this, li2Var));
+        this.d = ofFloat;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        switch (this.a) {
-            case 1:
-                RectF rectF = (RectF) this.b;
-                Paint paint = (Paint) this.c;
-                q qVar = (q) this.d;
-                paint.setColor(yle.u0(yle.c5, qVar.h0));
-                int left = qVar.I[0].getLeft() - nm.M(13.0f);
-                float M = nm.M(91.0f);
-                c7 c7Var = qVar.J;
-                if (c7Var.getVisibility() == 0) {
-                    f = c7Var.getAlpha() * nm.M(25.0f);
-                } else {
-                    f = 0.0f;
-                }
-                rectF.set(left, nm.M(5.0f), left + ((int) (M + f)), nm.M(37.0f));
-                canvas.drawRoundRect(rectF, nm.M(16.0f), nm.M(16.0f), paint);
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
+    public static void b(float f, li2 li2Var) {
+        if (f > 0.75f) {
+            float f2 = (f - 0.75f) / 0.25f;
+            int[] iArr = li2Var.i;
+            int i = li2Var.j;
+            int i2 = iArr[i];
+            int i3 = iArr[(i + 1) % iArr.length];
+            int i4 = (i2 >> 24) & 255;
+            int i5 = (i2 >> 16) & 255;
+            int i6 = (i2 >> 8) & 255;
+            int i7 = i2 & 255;
+            li2Var.u = ((i4 + ((int) ((((i3 >> 24) & 255) - i4) * f2))) << 24) | ((i5 + ((int) ((((i3 >> 16) & 255) - i5) * f2))) << 16) | ((i6 + ((int) ((((i3 >> 8) & 255) - i6) * f2))) << 8) | (i7 + ((int) (f2 * ((i3 & 255) - i7))));
+            return;
         }
+        li2Var.u = li2Var.i[li2Var.j];
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(32.0f), 1073741824));
-                return;
-            case 4:
-                TextView textView = (TextView) this.c;
-                TextView textView2 = (TextView) this.b;
-                lc9 lc9Var = (lc9) this.d;
-                int size = View.MeasureSpec.getSize(i2);
-                if (View.MeasureSpec.getMode(i2) != 0) {
-                    int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight()), Integer.MIN_VALUE);
-                    textView2.measure(makeMeasureSpec, 0);
-                    textView.measure(makeMeasureSpec, 0);
-                    int z = h50.z(24.0f, (((size - getPaddingTop()) - getPaddingBottom()) - textView2.getMeasuredHeight()) - textView.getMeasuredHeight(), nm.M(130.0f));
-                    LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) lc9Var.getLayoutParams();
-                    if (z < nm.M(56.0f)) {
-                        i3 = 8;
-                    } else {
-                        i3 = 0;
-                    }
-                    if (lc9Var.getVisibility() != i3) {
-                        lc9Var.setVisibility(i3);
-                    }
-                    int max = Math.max(0, z);
-                    layoutParams.height = max;
-                    layoutParams.width = max;
-                }
-                super.onMeasure(i, i2);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final void setOnClickListener(View.OnClickListener onClickListener) {
-        switch (this.a) {
-            case 5:
-                ((ImageView) this.b).setOnClickListener(onClickListener);
-                return;
-            default:
-                super.setOnClickListener(onClickListener);
-                return;
-        }
-    }
-
-    public ni2(q qVar, Context context) {
-        super(context);
-        this.a = (byte) 1;
-        this.d = qVar;
-        this.b = new RectF();
-        this.c = new Paint(1);
-    }
-
-    public ni2(oi2 oi2Var, Context context, int i) {
-        super(context);
-        this.a = (byte) 0;
-        int i2 = yle.A6;
-        ule uleVar = oi2Var.b;
-        yle.u0(i2, uleVar);
-        if (i != 0) {
-            ImageView imageView = new ImageView(context);
-            this.b = imageView;
-            ane.s(imageView, i2, uleVar, PorterDuff.Mode.MULTIPLY);
-            imageView.setImageResource(i);
-        }
-        vo voVar = new vo(context, false, true, false);
-        this.c = voVar;
-        voVar.setTextSize(nm.M(13.0f));
-        ane.U(voVar, i2, uleVar);
-        voVar.setIncludeFontPadding(false);
-        voVar.setTypeface(nm.o());
-        View view = new View(context);
-        this.d = view;
-        Drawable mutate = getContext().getResources().getDrawable(2131230875).mutate();
-        ane.x(this, mutate, i2, uleVar, PorterDuff.Mode.MULTIPLY);
-        view.setBackground(mutate);
-        if (fj6.a0) {
-            addView(view, euh.t(16, 16, 16, 11, 0, 3, 0));
-            addView(voVar, euh.t(-2, 16, 16, 0, 0, ((ImageView) this.b) != null ? 3 : 11, 0));
-            View view2 = (ImageView) this.b;
-            if (view2 != null) {
-                addView(view2, euh.t(16, 16, 16, 0, 0, 11, 0));
-            }
+    public final void a(float f, li2 li2Var, boolean z) {
+        float f2;
+        if (this.f) {
+            b(f, li2Var);
+            float f3 = li2Var.k;
+            float f4 = li2Var.l;
+            li2Var.e = (((f4 - 0.01f) - f3) * f) + f3;
+            li2Var.f = f4;
+            float f5 = li2Var.m;
+            li2Var.g = of4.A((float) (Math.floor(li2Var.m / 0.8f) + 1.0d), f5, f, f5);
+        } else if (f == 1.0f && !z) {
         } else {
-            View view3 = (ImageView) this.b;
-            if (view3 != null) {
-                addView(view3, euh.t(16, 16, 16, 11, 0, 3, 0));
+            float f6 = li2Var.m;
+            int i = (f > 0.5f ? 1 : (f == 0.5f ? 0 : -1));
+            float f7 = li2Var.k;
+            pa4 pa4Var = n;
+            if (i < 0) {
+                f2 = (pa4Var.getInterpolation(f / 0.5f) * 0.79f) + 0.01f + f7;
+            } else {
+                float f8 = f7 + 0.79f;
+                f7 = f8 - (((1.0f - pa4Var.getInterpolation((f - 0.5f) / 0.5f)) * 0.79f) + 0.01f);
+                f2 = f8;
             }
-            addView(voVar, euh.t(-2, 16, 16, ((ImageView) this.b) == null ? 11 : 0, 0, 3, 0));
-            addView(view, euh.t(16, 16, 16, 0, 0, 11, 0));
+            li2Var.e = f7;
+            li2Var.f = f2;
+            li2Var.g = (0.20999998f * f) + f6;
+            this.b = (f + this.e) * 216.0f;
         }
-        int i3 = yle.c6;
-        Drawable W = yle.W(yle.u0(i3, uleVar), 16, 16);
-        wme M = ane.M(i3);
-        setBackground(W);
-        ane.j(this, W, null, M, uleVar);
-        setClickable(true);
     }
 
-    public ni2(Context context, TextView textView, TextView textView2, lc9 lc9Var) {
-        super(context);
-        this.a = (byte) 4;
-        this.b = textView;
-        this.c = textView2;
-        this.d = lc9Var;
-    }
-
-    public ni2(LaunchActivity launchActivity, int i, w0a w0aVar, nn0 nn0Var, String str) {
-        super(launchActivity);
-        this.a = (byte) 5;
-        setOrientation(1);
-        setGravity(1);
-        ImageView imageView = new ImageView(launchActivity);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        imageView.setPadding(nm.M(17.0f), nm.M(17.0f), nm.M(17.0f), nm.M(17.0f));
-        in0 c = w0aVar.c(imageView, nn0Var, false);
-        nu8.s(c, nm.M(26.0f), 3.0f);
-        this.c = c;
-        imageView.setBackground(c);
-        imageView.setForeground(new InsetDrawable((Drawable) yle.g0(nm.M(52.0f), 0, so2.p(-1, 51)), nm.M(3.0f)));
-        imageView.setColorFilter(-1);
-        addView(imageView, euh.t(58, 58, 1, 0, 3, 0, 0));
-        TextView textView = new TextView(launchActivity);
-        this.d = textView;
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 12.0f);
-        textView.setSingleLine(true);
-        textView.setGravity(1);
-        addView(textView, euh.t(-2, -2, 1, 0, 6, 0, 0));
-        imageView.setImageResource(i);
-        textView.setText(str);
-        setContentDescription(str);
-    }
-
-    public ni2(Context context, byte b) {
-        super(context);
-        this.a = b;
-        switch (b) {
-            case 3:
-                super(context);
-                setOrientation(1);
-                cg0 cg0Var = new cg0(context);
-                this.b = cg0Var;
-                cg0Var.setRoundRadius(nm.M(35.0f));
-                addView(cg0Var, euh.r(70, 70, 1));
-                TextView textView = new TextView(context);
-                this.c = textView;
-                textView.setTypeface(nm.o());
-                textView.setTextSize(1, 20.0f);
-                textView.setGravity(17);
-                addView(textView, euh.s(-1, -2, 0, 0.0f, 11.33f, 0.0f, 7.0f));
-                TextView textView2 = new TextView(context);
-                this.d = textView2;
-                textView2.setTextSize(1, 14.0f);
-                textView2.setLineSpacing(nm.M(2.0f), 1.0f);
-                textView2.setGravity(17);
-                addView(textView2, euh.o(-1, -2));
-                return;
-            default:
-                return;
+    @Override
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        canvas.save();
+        canvas.rotate(this.b, bounds.exactCenterX(), bounds.exactCenterY());
+        li2 li2Var = this.a;
+        Paint paint = li2Var.b;
+        RectF rectF = li2Var.a;
+        float f = li2Var.q;
+        float f2 = (li2Var.h / 2.0f) + f;
+        if (f <= 0.0f) {
+            f2 = (Math.min(bounds.width(), bounds.height()) / 2.0f) - Math.max((li2Var.r * li2Var.p) / 2.0f, li2Var.h / 2.0f);
         }
+        rectF.set(bounds.centerX() - f2, bounds.centerY() - f2, bounds.centerX() + f2, bounds.centerY() + f2);
+        float f3 = li2Var.e;
+        float f4 = li2Var.g;
+        float f5 = (f3 + f4) * 360.0f;
+        float f6 = ((li2Var.f + f4) * 360.0f) - f5;
+        paint.setColor(li2Var.u);
+        paint.setAlpha(li2Var.t);
+        float f7 = li2Var.h / 2.0f;
+        rectF.inset(f7, f7);
+        canvas.drawCircle(rectF.centerX(), rectF.centerY(), rectF.width() / 2.0f, li2Var.d);
+        float f8 = -f7;
+        rectF.inset(f8, f8);
+        canvas.drawArc(rectF, f5, f6, false, paint);
+        Paint paint2 = li2Var.c;
+        if (li2Var.n) {
+            Path path = li2Var.o;
+            if (path == null) {
+                Path path2 = new Path();
+                li2Var.o = path2;
+                path2.setFillType(Path.FillType.EVEN_ODD);
+            } else {
+                path.reset();
+            }
+            li2Var.o.moveTo(0.0f, 0.0f);
+            li2Var.o.lineTo(li2Var.r * li2Var.p, 0.0f);
+            Path path3 = li2Var.o;
+            float f9 = li2Var.p;
+            path3.lineTo((li2Var.r * f9) / 2.0f, li2Var.s * f9);
+            li2Var.o.offset((rectF.centerX() + (Math.min(rectF.width(), rectF.height()) / 2.0f)) - ((li2Var.r * li2Var.p) / 2.0f), (li2Var.h / 2.0f) + rectF.centerY());
+            li2Var.o.close();
+            paint2.setColor(li2Var.u);
+            paint2.setAlpha(li2Var.t);
+            canvas.save();
+            canvas.rotate(f5 + f6, rectF.centerX(), rectF.centerY());
+            canvas.drawPath(li2Var.o, paint2);
+            canvas.restore();
+        }
+        canvas.restore();
+    }
+
+    @Override
+    public final int getAlpha() {
+        return this.a.t;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final boolean isRunning() {
+        return this.d.isRunning();
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.t = i;
+        invalidateSelf();
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.b.setColorFilter(colorFilter);
+        invalidateSelf();
+    }
+
+    @Override
+    public final void start() {
+        ValueAnimator valueAnimator = this.d;
+        valueAnimator.cancel();
+        li2 li2Var = this.a;
+        float f = li2Var.e;
+        li2Var.k = f;
+        float f2 = li2Var.f;
+        li2Var.l = f2;
+        li2Var.m = li2Var.g;
+        if (f2 != f) {
+            this.f = true;
+            valueAnimator.setDuration(666L);
+            valueAnimator.start();
+            return;
+        }
+        li2Var.a(0);
+        li2Var.k = 0.0f;
+        li2Var.l = 0.0f;
+        li2Var.m = 0.0f;
+        li2Var.e = 0.0f;
+        li2Var.f = 0.0f;
+        li2Var.g = 0.0f;
+        valueAnimator.setDuration(1332L);
+        valueAnimator.start();
+    }
+
+    @Override
+    public final void stop() {
+        this.d.cancel();
+        this.b = 0.0f;
+        li2 li2Var = this.a;
+        if (li2Var.n) {
+            li2Var.n = false;
+        }
+        li2Var.a(0);
+        li2Var.k = 0.0f;
+        li2Var.l = 0.0f;
+        li2Var.m = 0.0f;
+        li2Var.e = 0.0f;
+        li2Var.f = 0.0f;
+        li2Var.g = 0.0f;
+        invalidateSelf();
     }
 }

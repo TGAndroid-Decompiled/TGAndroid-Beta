@@ -1,16 +1,5 @@
 package defpackage;
-public abstract class hvh {
-    public static void a(long j, String str) {
-        if (j >= 0) {
-            return;
-        }
-        throw new IllegalArgumentException(str + " (" + j + ") must be >= 0");
-    }
-
-    public static void b(boolean z) {
-        if (z) {
-            return;
-        }
-        throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
-    }
+public final class hvh {
+    public static final hvh b = new hvh();
+    public final ksg a = new ksg(new Object());
 }

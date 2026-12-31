@@ -1,19 +1,36 @@
 package defpackage;
-public final class gmg extends idg {
-    public final transient Object[] e;
 
-    public gmg(Object[] objArr) {
+import java.util.Iterator;
+public final class gmg extends jlg {
+    public final transient nmg r;
+    public final transient kmg s;
+
+    public gmg(nmg nmgVar, kmg kmgVar) {
         super((byte) 2);
-        this.e = objArr;
+        this.r = nmgVar;
+        this.s = kmgVar;
     }
 
     @Override
-    public final java.lang.Object get(java.lang.Object r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gmg.get(java.lang.Object):java.lang.Object");
+    public final boolean contains(Object obj) {
+        if (this.r.get(obj) != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.s.listIterator(0);
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        return this.s.p(objArr);
     }
 
     @Override
     public final int size() {
-        return 1;
+        return this.r.h;
     }
 }

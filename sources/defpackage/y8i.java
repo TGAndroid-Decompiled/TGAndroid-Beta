@@ -1,18 +1,15 @@
 package defpackage;
-public final class y8i {
-    public final Long a;
-    public final Long b;
-    public final Long c;
-    public final Long d;
-    public final Long e;
-    public final Long f;
+public abstract class y8i {
+    public static final c9i a;
+    public static final c9i b;
 
-    public y8i(cvh cvhVar) {
-        this.a = cvhVar.a;
-        this.b = cvhVar.b;
-        this.c = cvhVar.c;
-        this.d = cvhVar.d;
-        this.e = cvhVar.e;
-        this.f = cvhVar.f;
+    static {
+        c9i c9iVar = null;
+        try {
+            c9iVar = (c9i) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
+        }
+        a = c9iVar;
+        b = new Object();
     }
 }

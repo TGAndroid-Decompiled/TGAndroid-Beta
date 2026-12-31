@@ -1,13 +1,12 @@
 package defpackage;
 public final class ihi {
-    public final Throwable a;
+    public final Long a;
+    public final uii b;
+    public final Boolean c;
 
-    static {
-        new ihi(new i2("Failure occurred while trying to finish a future.", (byte) 5));
-    }
-
-    public ihi(Throwable th) {
-        th.getClass();
-        this.a = th;
+    public ihi(qqf qqfVar) {
+        this.a = (Long) qqfVar.b;
+        this.b = (uii) qqfVar.c;
+        this.c = (Boolean) qqfVar.d;
     }
 }

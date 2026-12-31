@@ -1,95 +1,42 @@
 package defpackage;
 
-import android.transition.Transition;
-public final class i7 implements Transition.TransitionListener {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import java.util.ArrayList;
+public final class i7 extends AnimatorListenerAdapter {
     public final byte a;
-    public final Object b;
+    public final ArrayList b;
+    public final t7 c;
 
-    public i7(Object obj, byte b) {
+    public i7(t7 t7Var, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = obj;
+        this.c = t7Var;
+        this.b = arrayList;
     }
 
     @Override
-    public final void onTransitionCancel(Transition transition) {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        Object obj = this.b;
+        int i = 0;
+        t7 t7Var = this.c;
+        ArrayList arrayList = this.b;
         switch (b) {
             case 0:
-                ((r7) obj).m0.e();
-                return;
-            case 1:
-                ((jv4) obj).J.e();
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void onTransitionEnd(Transition transition) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((r7) obj).m0.e();
-                return;
-            case 1:
-                ((jv4) obj).J.e();
+                t7Var.J.setAlpha(0.0f);
+                while (i < arrayList.size()) {
+                    ((View) arrayList.get(i)).setAlpha(1.0f);
+                    i++;
+                }
+                t7Var.J.setVisibility(8);
                 return;
             default:
-                ((yl7) obj).run();
+                t7Var.J.setAlpha(1.0f);
+                while (i < arrayList.size()) {
+                    ((View) arrayList.get(i)).setAlpha(0.0f);
+                    i++;
+                }
                 return;
         }
-    }
-
-    @Override
-    public final void onTransitionPause(Transition transition) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTransitionResume(Transition transition) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTransitionStart(Transition transition) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((r7) obj).m0.d();
-                return;
-            case 1:
-                ((jv4) obj).J.d();
-                return;
-            default:
-                return;
-        }
-    }
-
-    private final void a(Transition transition) {
-    }
-
-    private final void b(Transition transition) {
-    }
-
-    private final void c(Transition transition) {
-    }
-
-    private final void d(Transition transition) {
-    }
-
-    private final void e(Transition transition) {
-    }
-
-    private final void f(Transition transition) {
-    }
-
-    private final void g(Transition transition) {
-    }
-
-    private final void h(Transition transition) {
     }
 }

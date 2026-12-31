@@ -1,36 +1,40 @@
 package defpackage;
-public final class d6g {
+public final class d6g implements Runnable {
     public final byte a;
-    public final long b;
+    public final gv b;
 
-    public d6g(int i, long j) {
-        this.a = i;
-        this.b = j;
+    public d6g(gv gvVar, byte b) {
+        this.a = b;
+        this.b = gvVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof d6g) {
-                d6g d6gVar = (d6g) obj;
-                if (this.a == d6gVar.a && this.b == d6gVar.b) {
-                    return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        gv gvVar = this.b;
+        switch (b) {
+            case 0:
+                boolean z = gvVar.d0;
+                yc ycVar = gvVar.f0;
+                if (z) {
+                    ycVar.requestFocus();
+                    pm.J3(ycVar);
+                    return;
                 }
-                return false;
-            }
-            return false;
+                ycVar.clearFocus();
+                pm.x1(ycVar);
+                return;
+            default:
+                gvVar.E0 = true;
+                if (gvVar.getParent() != null) {
+                    gvVar.getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                try {
+                    gvVar.performHapticFeedback(0, 1);
+                    return;
+                } catch (Exception unused) {
+                    return;
+                }
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        long j = this.b;
-        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
-        sb.append((int) this.a);
-        sb.append(", eventTimestamp=");
-        return zt6.r(sb, this.b, "}");
     }
 }

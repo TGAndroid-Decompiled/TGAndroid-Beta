@@ -1,12 +1,11 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class qag implements jp {
-    public final boolean equals(Object obj) {
-        return obj instanceof qag;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{qag.class});
+import android.view.KeyboardShortcutGroup;
+import android.view.Menu;
+import android.view.Window;
+import java.util.List;
+public abstract class qag {
+    public static void a(Window.Callback callback, List<KeyboardShortcutGroup> list, Menu menu, int i) {
+        callback.onProvideKeyboardShortcuts(list, menu, i);
     }
 }

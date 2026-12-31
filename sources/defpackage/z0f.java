@@ -1,54 +1,41 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.text.TextPaint;
-public final class z0f extends Drawable {
-    public final ic9 a;
-    public int b;
-    public final TextPaint c;
+import android.os.Parcel;
+import android.os.Parcelable;
+public enum z0f implements Parcelable {
+    PRESENT("present"),
+    SUPPORTED("supported"),
+    NOT_SUPPORTED("not-supported");
+    
+    public static final Parcelable.Creator<z0f> CREATOR = new bng((byte) 8);
+    public final String a;
 
-    public z0f(TextPaint textPaint) {
-        wo woVar = new wo(this, (byte) 13);
-        this.c = textPaint;
-        float textSize = textPaint.getTextSize() * 0.89f;
-        ic9 ic9Var = new ic9(2131624001, (int) textSize, (int) (textSize * 1.25f));
-        this.a = ic9Var;
-        ic9Var.setCallback(woVar);
-        ic9Var.G(1);
-        ic9Var.I((int) ((((float) SystemClock.elapsedRealtime()) / 16.0f) % 60.0f));
-        ic9Var.F(true);
-        ic9Var.start();
+    z0f(String str) {
+        this.a = str;
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        int color = this.c.getColor();
-        int i = this.b;
-        ic9 ic9Var = this.a;
-        if (color != i) {
-            ic9Var.d0 = true;
-            ic9Var.M(color, "Comp 1");
-            ic9Var.j();
-            ic9Var.F(true);
-            ic9Var.R(0L);
-            this.b = color;
+    public static z0f a(String str) {
+        z0f[] values;
+        for (z0f z0fVar : values()) {
+            if (str.equals(z0fVar.a)) {
+                return z0fVar;
+            }
         }
-        ic9Var.draw(canvas);
+        throw new Exception(zo6.o("TokenBindingStatus ", str, " not supported"));
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final int describeContents() {
+        return 0;
     }
 
     @Override
-    public final void setAlpha(int i) {
+    public final String toString() {
+        return this.a;
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

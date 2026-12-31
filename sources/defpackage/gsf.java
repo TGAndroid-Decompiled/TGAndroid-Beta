@@ -1,56 +1,92 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-public final class gsf extends to2 {
-    public final isf P;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+public class gsf {
+    public static long g;
+    public final t8b a;
+    public final int b;
+    public final long c;
+    public int d;
+    public boolean e;
+    public final tof f = new tof(this, (byte) 2);
 
-    public gsf(isf isfVar) {
-        super(2131232858, 0);
-        this.P = isfVar;
+    public gsf(int i, long j, t8b t8bVar) {
+        this.b = i;
+        this.a = t8bVar;
+        this.c = j;
     }
 
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        isf isfVar = this.P;
-        FrameLayout.LayoutParams layoutParams = isfVar.U;
-        if (!isfVar.n0) {
-            this.x = 1.0f;
-            if (isfVar.a) {
-                float max = Math.max(0.0f, Math.min(1.0f, isfVar.b0));
-                int i6 = (max > 0.0f ? 1 : (max == 0.0f ? 0 : -1));
-                if (i6 == 0) {
-                    float intrinsicWidth = this.c.getIntrinsicWidth() * isfVar.b;
-                    float f2 = isfVar.b;
-                    float intrinsicHeight = this.c.getIntrinsicHeight() * f2;
-                    float f3 = (f2 * f) + layoutParams.leftMargin;
-                    float height = ((isfVar.R.getHeight() / 2.0f) - (intrinsicHeight / 2.0f)) + layoutParams.topMargin;
-                    isfVar.f.set(f3, height, intrinsicWidth + f3, intrinsicHeight + height);
-                }
-                if (max < 1.0f) {
-                    if (isfVar.m0 == null) {
-                        isfVar.m0 = new rsf(this.c.getIntrinsicWidth(), this.c.getIntrinsicHeight());
-                        isfVar.n();
-                    }
-                    Drawable drawable = this.c;
-                    isfVar.m0.setBounds(drawable.getBounds());
-                    rsf rsfVar = isfVar.m0;
-                    rsfVar.i = isfVar.k0.c;
-                    this.c = rsfVar;
-                    this.d = false;
-                    this.x = 1.0f - max;
-                    super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-                    this.c = drawable;
-                    this.d = true;
-                }
-                this.x = max;
-                if (i6 == 0) {
-                    return;
-                }
+    public void a(ArrayList arrayList) {
+        qnc x = this.a.x(this.c);
+        if (x != null && x.stories != null) {
+            int i = 0;
+            while (i < x.stories.size()) {
+                i = zo6.h(x.stories.get(i).id, i, 1, arrayList);
             }
-            super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
         }
+    }
+
+    public final void b(boolean z) {
+        if (this.e == z) {
+            return;
+        }
+        if (z) {
+            this.e = true;
+            c();
+            return;
+        }
+        this.e = false;
+        pm.r(this.f);
+        ConnectionsManager.getInstance(this.b).cancelRequest(this.d, false);
+        this.d = 0;
+    }
+
+    public final void c() {
+        if (!this.e) {
+            return;
+        }
+        long currentTimeMillis = 10000 - (System.currentTimeMillis() - g);
+        if (currentTimeMillis > 0) {
+            tof tofVar = this.f;
+            pm.r(tofVar);
+            pm.i3(tofVar, currentTimeMillis);
+            return;
+        }
+        if (this.d == 0) {
+            ?? tLMethod = new TLMethod();
+            tLMethod.id = new ArrayList<>();
+            a(tLMethod.id);
+            if (!tLMethod.id.isEmpty()) {
+                int i = this.b;
+                tLMethod.peer = gg7.w1(i).n1(this.c);
+                this.d = ConnectionsManager.getInstance(i).sendRequest(tLMethod, new boa(this, tLMethod, (byte) 28));
+                return;
+            }
+        }
+        this.d = 0;
+        this.e = false;
+    }
+
+    public boolean d(ArrayList arrayList, ktd ktdVar) {
+        if (ktdVar != null && ktdVar.views != null) {
+            long j = this.c;
+            t8b t8bVar = this.a;
+            qnc x = t8bVar.x(j);
+            if (x != null && !x.stories.isEmpty()) {
+                for (int i = 0; i < ktdVar.views.size(); i++) {
+                    for (int i2 = 0; i2 < x.stories.size(); i2++) {
+                        if (x.stories.get(i2).id == ((Integer) arrayList.get(i)).intValue()) {
+                            x.stories.get(i2).views = ktdVar.views.get(i);
+                        }
+                    }
+                }
+                e9b e9bVar = t8bVar.k;
+                e9bVar.b.a.b(new d9b(e9bVar, x, (byte) 0));
+                return true;
+            }
+        }
+        return false;
     }
 }

@@ -1,132 +1,84 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BlendMode;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import java.util.NoSuchElementException;
-import java.util.concurrent.ExecutorService;
-import org.telegram.ui.LaunchActivity;
-public final class wa5 implements za5, ya5, yz7, js5, g05, cp4, re, ov2 {
-    public final byte a;
+import android.graphics.Rect;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public abstract class wa5 extends va5 {
+    public final ArrayList Q;
+    public boolean R;
 
-    public wa5(byte b) {
-        this.a = b;
+    public wa5(boolean z) {
+        super(1000, z);
+        this.Q = new ArrayList(4);
+        this.R = true;
     }
 
-    public static BlendMode f(Object obj) {
-        return (BlendMode) obj;
-    }
-
-    public static void i() {
-        throw new AssertionError();
-    }
-
-    public static void j(Object obj, String str) {
-        throw new IllegalStateException((str + obj).toString());
-    }
-
-    public static void l(String str, int i, Object obj, int i2) {
-        throw new IndexOutOfBoundsException(str + i + obj + i2);
-    }
-
-    public static void o() {
-        throw new NoSuchElementException();
-    }
-
-    public static void p(Object obj, String str) {
-        throw new IllegalStateException(str + obj);
-    }
-
-    @Override
-    public final String mo25a(bmd bmdVar) {
-        long j = bmdVar.value;
-        if (j > 0 && j <= 1500000000) {
-            return null;
-        }
-        return "WALLET_STAKING_PREPARED_MISMATCH";
-    }
-
-    @Override
-    public final void accept(Object obj) {
-        ((ExecutorService) obj).shutdown();
-    }
-
-    @Override
-    public final String b(int i) {
-        switch (this.a) {
-            case 4:
-                return String.format("%02d", Integer.valueOf(i));
-            default:
-                return String.format("%02d", Integer.valueOf(i));
-        }
-    }
-
-    @Override
-    public final boolean d(int i, int i2, int i3, int i4, int i5) {
-        switch (this.a) {
-            case 6:
-                return false;
-            default:
-                if (i != 2 ? !(i2 != 65 || i3 != 80 || i4 != 73 || i5 != 67) : !(i2 != 80 || i3 != 73 || i4 != 67)) {
-                    return false;
-                }
-                return true;
-        }
-    }
-
-    @Override
-    public final Object k(Object obj) {
-        Void r7 = (Void) obj;
-        switch (this.a) {
-            case 17:
-                int M = nm.M(150.0f);
-                Bitmap createBitmap = Bitmap.createBitmap(nm.M(200.0f), M, Bitmap.Config.ARGB_8888);
-                Canvas canvas = new Canvas(createBitmap);
-                canvas.drawColor(yle.v0(null, yle.X5, false));
-                Paint paint = new Paint(1);
-                paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-                canvas.drawCircle(createBitmap.getWidth() / 2.0f, createBitmap.getHeight() / 2.0f, M / 2.0f, paint);
-                return createBitmap;
-            case 18:
-                Paint paint2 = new Paint(1);
-                paint2.setColor(-14509328);
-                int M2 = nm.M(150.0f);
-                Bitmap createBitmap2 = Bitmap.createBitmap(M2, M2, Bitmap.Config.ARGB_8888);
-                float f = M2 / 2.0f;
-                new Canvas(createBitmap2).drawCircle(f, f, f, paint2);
-                return createBitmap2;
-            default:
-                String str = LaunchActivity.I1;
-                return new yq6();
-        }
-    }
-
-    @Override
-    public final boolean run() {
-        String str = LaunchActivity.I1;
-        if (apa.q.length() > 0 && !apa.y) {
-            return true;
+    public boolean A1(View view) {
+        if (view instanceof hc2) {
+            return !((hc2) view).getMessageObject().c4();
         }
         return false;
     }
 
     @Override
-    public final void u(ze zeVar, int i) {
-        switch (this.a) {
-            case 24:
-                zeVar.dismiss();
+    public final void Y0(defpackage.xh2 r22, defpackage.oc9 r23, defpackage.j86 r24, defpackage.i86 r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wa5.Y0(xh2, oc9, j86, i86):void");
+    }
+
+    @Override
+    public final void d1(xh2 xh2Var, int i, int i2) {
+        if (i >= 0) {
+            int r = r();
+            if (this.v) {
+                int i3 = r - 1;
+                for (int i4 = i3; i4 >= 0; i4--) {
+                    View q = q(i4);
+                    if (q.getBottom() + ((ViewGroup.MarginLayoutParams) ((dc9) q.getLayoutParams())).bottomMargin <= i) {
+                        if (q.getHeight() + q.getTop() <= i) {
+                        }
+                    }
+                    c1(xh2Var, i3, i4);
+                    return;
+                }
                 return;
-            default:
-                zeVar.dismiss();
+            }
+            for (int i5 = 0; i5 < r; i5++) {
+                View q2 = q(i5);
+                if (q2.getBottom() + ((ViewGroup.MarginLayoutParams) ((dc9) q2.getLayoutParams())).bottomMargin <= i) {
+                    if (q2.getHeight() + q2.getTop() <= i) {
+                    }
+                }
+                c1(xh2Var, 0, i5);
                 return;
+            }
         }
     }
 
     @Override
-    public final long a(bmd bmdVar) {
-        return 0L;
+    public final boolean e() {
+        return this.R;
     }
+
+    @Override
+    public final int[] p1(int i, int i2, int[] iArr) {
+        if (iArr == null || iArr.length != i + 1 || iArr[iArr.length - 1] != i2) {
+            iArr = new int[i + 1];
+        }
+        iArr[0] = 0;
+        for (int i3 = 1; i3 <= i; i3++) {
+            iArr[i3] = (int) Math.ceil((i3 / i) * i2);
+        }
+        return iArr;
+    }
+
+    @Override
+    public final void v1(int i, View view, boolean z) {
+        ua5 ua5Var = (ua5) view.getLayoutParams();
+        Rect rect = ua5Var.b;
+        int i2 = rect.top + rect.bottom + ((ViewGroup.MarginLayoutParams) ua5Var).topMargin + ((ViewGroup.MarginLayoutParams) ua5Var).bottomMargin;
+        w1(cc9.s(false, this.K[ua5Var.f], i, rect.left + rect.right + ((ViewGroup.MarginLayoutParams) ua5Var).leftMargin + ((ViewGroup.MarginLayoutParams) ua5Var).rightMargin, ((ViewGroup.MarginLayoutParams) ua5Var).width), cc9.s(true, this.q.k(), this.l, i2, ((ViewGroup.MarginLayoutParams) ua5Var).height), view, z);
+    }
+
+    public abstract boolean z1(int i);
 }

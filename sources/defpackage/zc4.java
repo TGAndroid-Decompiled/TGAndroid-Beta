@@ -1,91 +1,62 @@
 package defpackage;
 
-import android.content.Context;
-public final class zc4 extends ly4 {
-    public final byte m0;
+import java.util.ArrayList;
+public final class zc4 {
+    public final uc4 a;
+    public final long c;
+    public long d;
+    public long e;
+    public long f;
+    public long g;
+    public boolean h;
+    public float j;
+    public float k;
+    public float m;
+    public float n;
+    public float o;
+    public long p;
+    public final ad4 q;
+    public final long b = ad4.g.nextLong();
+    public final ArrayList i = new ArrayList();
+    public float l = Float.MAX_VALUE;
 
-    public zc4(yv8 yv8Var, Context context, int i, int i2, Context context2) {
-        super(context, i, i2);
-        this.m0 = (byte) 4;
+    public zc4(ad4 ad4Var, uc4 uc4Var, long j) {
+        this.q = ad4Var;
+        this.a = uc4Var;
+        this.p = j;
+        this.f = j;
+        this.c = j;
+        b(uc4Var, j);
     }
 
-    @Override
-    public final void g() {
-        switch (this.m0) {
-            case 4:
-                boolean z = z21.a;
-                return;
-            default:
-                return;
+    public final void a(long j) {
+        long j2 = this.f;
+        if (j2 >= 0 && !this.h) {
+            this.d = (j - j2) + this.d;
+            this.e = Math.max(0L, Math.min(j, this.q.f + 15000) - this.f) + this.e;
+            this.f = j;
         }
     }
 
-    @Override
-    public final void n() {
-        switch (this.m0) {
-            case 5:
-                return;
-            default:
-                super.n();
-                return;
+    public final void b(uc4 uc4Var, long j) {
+        float f = uc4Var.g;
+        float f2 = uc4Var.f;
+        float f3 = this.m;
+        if (f3 > 0.0f && (f2 > this.o || f < this.n)) {
+            if (j - this.p >= 300) {
+                this.i.add(new float[]{this.l, f3});
+            }
+            this.l = Float.MAX_VALUE;
+            this.m = 0.0f;
+            this.p = j;
         }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        switch (this.m0) {
-            case 0:
-                super.onAttachedToWindow();
-                setPaused(false);
-                return;
-            case 1:
-                super.onAttachedToWindow();
-                setPaused(false);
-                return;
-            case 2:
-                super.onAttachedToWindow();
-                setPaused(false);
-                return;
-            case 3:
-                super.onAttachedToWindow();
-                setPaused(false);
-                return;
-            default:
-                super.onAttachedToWindow();
-                return;
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        switch (this.m0) {
-            case 0:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                return;
-            case 1:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                return;
-            case 2:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                return;
-            case 3:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                return;
-            default:
-                super.onDetachedFromWindow();
-                return;
-        }
-    }
-
-    public zc4(Context context, int i, int i2, byte b) {
-        super(context, i, i2);
-        this.m0 = b;
-    }
-
-    private final void p() {
+        float f4 = this.l;
+        this.n = f2;
+        this.l = Math.min(f4, f2);
+        float f5 = this.m;
+        this.o = f;
+        this.m = Math.max(f5, f);
+        this.j = uc4Var.h;
+        this.k = uc4Var.i;
     }
 }

@@ -1,17 +1,14 @@
 package defpackage;
-public final class lf7 implements Runnable {
-    public final byte a;
-    public final mk7 b;
-    public final int c;
+public final class lf7 {
+    public final eub a;
+    public final iqb b;
+    public final s8d c;
+    public final qub d;
 
-    public lf7(mk7 mk7Var, int i, byte b) {
-        this.a = b;
-        this.b = mk7Var;
-        this.c = i;
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lf7.run():void");
+    public lf7(iqb iqbVar, eub eubVar, qub qubVar, s8d s8dVar) {
+        this.a = eubVar;
+        this.b = iqbVar;
+        this.c = s8dVar;
+        this.d = qubVar;
     }
 }

@@ -1,50 +1,71 @@
 package defpackage;
 
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
-import android.view.ViewPropertyAnimator;
-import org.telegram.ui.PhotoViewer;
-public final class vk8 implements ki8 {
-    public final PhotoViewer a;
+import android.view.View;
+import android.view.animation.AnimationUtils;
+public final class vk8 extends Drawable {
+    public final Paint a;
+    public final int b;
+    public boolean c;
+    public float d;
+    public long e;
+    public View f;
+    public int g = 255;
+    public float h = 300.0f;
 
-    public vk8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
+    public vk8(int i) {
+        this.b = pm.M(i);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-1);
     }
 
-    public final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vk8.a():void");
-    }
-
-    public final void b(boolean z) {
+    public final void a(boolean z, boolean z2) {
         float f;
-        boolean z2 = !z;
-        Drawable[] drawableArr = PhotoViewer.m9;
-        PhotoViewer photoViewer = this.a;
-        if (photoViewer.Z0.isClickable() != z2) {
-            photoViewer.Z0.setClickable(z2);
-            photoViewer.Z0.setVisibility(0);
-            photoViewer.Z0.clearAnimation();
-            ViewPropertyAnimator animate = photoViewer.Z0.animate();
-            if (!z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
+        if (this.c != z) {
+            this.c = z;
+            if (!z2) {
+                if (z) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                this.d = f;
             }
-            animate.alpha(f).setInterpolator(i63.f).setDuration(150L).withEndAction(new f18(photoViewer, z2, (byte) 3));
+            this.e = AnimationUtils.currentAnimationTimeMillis();
+            invalidateSelf();
         }
     }
 
-    public final void c() {
-        PhotoViewer photoViewer = this.a;
-        yff yffVar = photoViewer.J2;
-        if (yffVar == null) {
-            return;
-        }
-        yffVar.o0(((float) yffVar.U()) * photoViewer.K8);
-        photoViewer.J2.f0();
-        photoViewer.g8.setProgress(photoViewer.K8);
-        photoViewer.n();
-        zh8 zh8Var = new zh8(this, (byte) 10);
-        photoViewer.L2 = zh8Var;
-        nm.i3(zh8Var, 860L);
+    @Override
+    public final void draw(android.graphics.Canvas r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vk8.draw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return this.b;
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return this.b;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.g = i;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

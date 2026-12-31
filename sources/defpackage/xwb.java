@@ -1,14 +1,24 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class xwb extends vwb {
+import org.telegram.tgnet.TLObject;
+public final class xwb extends TLObject {
+    public String url;
+
     @Override
     public final String getName() {
-        return "channelParticipantsBots";
+        return "emojiURL";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.url = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1328445861);
+        outputSerializedData.writeInt32(-1519029347);
+        outputSerializedData.writeString(this.url);
     }
 }

@@ -1,34 +1,34 @@
 package defpackage;
-public final class gb0 {
-    public Double a;
-    public int b;
-    public boolean c;
-    public int d;
-    public long e;
-    public long f;
-    public byte g;
+public final class gb0 extends c03 {
+    public final String a;
+    public final String b;
 
-    public final hb0 a() {
-        if (this.g != 31) {
-            StringBuilder sb = new StringBuilder();
-            if ((this.g & 1) == 0) {
-                sb.append(" batteryVelocity");
-            }
-            if ((this.g & 2) == 0) {
-                sb.append(" proximityOn");
-            }
-            if ((this.g & 4) == 0) {
-                sb.append(" orientation");
-            }
-            if ((this.g & 8) == 0) {
-                sb.append(" ramUsed");
-            }
-            if ((this.g & 16) == 0) {
-                sb.append(" diskUsed");
-            }
-            rfe.b(eu2.o("Missing required properties:", sb));
-            return null;
+    public gb0(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return new hb0(this.a, this.b, this.c, this.d, this.e, this.f);
+        if (obj instanceof c03) {
+            gb0 gb0Var = (gb0) ((c03) obj);
+            if (this.a.equals(gb0Var.a) && this.b.equals(gb0Var.b)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("RolloutVariant{rolloutId=");
+        sb.append(this.a);
+        sb.append(", variantId=");
+        return c50.k(sb, this.b, "}");
     }
 }

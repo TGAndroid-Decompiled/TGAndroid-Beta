@@ -1,49 +1,16 @@
 package defpackage;
+public final class jze implements Runnable {
+    public final byte a;
+    public final mze b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class jze extends Drawable {
-    public final Drawable a;
-    public final Paint b = new Paint(1);
-    public final RectF c = new RectF();
-
-    public jze(Context context) {
-        this.a = h50.e(context, 2131231917);
+    public jze(mze mzeVar, byte b) {
+        this.a = b;
+        this.b = mzeVar;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Paint paint = this.b;
-        canvas.drawRoundRect(this.c, nm.M(10.0f), nm.M(10.0f), paint);
-        this.a.draw(canvas);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.c.set(rect);
-        int centerX = rect.centerX() - nm.M(12.0f);
-        int centerY = rect.centerY() - nm.M(12.0f);
-        this.a.setBounds(centerX, centerY, nm.M(24.0f) + centerX, nm.M(24.0f) + centerY);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void run() {
+        byte b = this.a;
+        this.b.c();
     }
 }

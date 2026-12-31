@@ -1,13 +1,13 @@
 package defpackage;
-
-import android.hardware.biometrics.BiometricPrompt;
-import android.security.identity.IdentityCredential;
-public abstract class h63 {
-    public static BiometricPrompt.CryptoObject a(IdentityCredential identityCredential) {
-        return new BiometricPrompt.CryptoObject(identityCredential);
-    }
-
-    public static IdentityCredential b(BiometricPrompt.CryptoObject cryptoObject) {
-        return cryptoObject.getIdentityCredential();
+public final class h63 extends bf {
+    @Override
+    public final int f(int i) {
+        if (i == ave.b5) {
+            return -14277082;
+        }
+        if (i != ave.d5 && i != ave.B5 && i != ave.u5) {
+            return ave.u0(i, this.S0);
+        }
+        return -1;
     }
 }

@@ -1,14 +1,23 @@
 package defpackage;
-public final class q80 implements s08 {
-    public static final q80 a = new Object();
-    public static final lf4 b = lf4.c("rolloutId");
-    public static final lf4 c = lf4.c("variantId");
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        r13 r13Var = (r13) obj;
-        t08 t08Var = (t08) obj2;
-        t08Var.a(b, ((lb0) r13Var).a);
-        t08Var.a(c, ((lb0) r13Var).b);
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Set;
+public abstract class q80 {
+    public static final Set a = Collections.newSetFromMap(new ConcurrentHashMap());
+
+    public static void a(File file, ArrayList arrayList) {
+        File[] listFiles;
+        if (file != null && (listFiles = file.listFiles()) != null) {
+            for (File file2 : listFiles) {
+                if (file2.isDirectory()) {
+                    a(file2, arrayList);
+                } else if (!file2.getName().equals(".nomedia") && !a.contains(file2.getAbsolutePath())) {
+                    arrayList.add(new p80(file2));
+                }
+            }
+        }
     }
 }

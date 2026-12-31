@@ -1,169 +1,304 @@
 package defpackage;
 
-import android.accounts.Account;
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.content.SharedPreferences;
-import android.net.Uri;
-import android.text.TextUtils;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.Scope;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.concurrent.locks.ReentrantLock;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class teb {
-    public static final ReentrantLock c = new ReentrantLock();
-    public static teb d;
-    public final ReentrantLock a = new ReentrantLock();
-    public final SharedPreferences b;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.util.SparseArray;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+public final class teb extends cqa {
+    public float a0;
+    public float b0;
+    public float c0;
+    public final float[] d0;
+    final Path e0;
+    public final RectF f0;
+    public final RectF g0;
+    public final RectF h0;
+    public final RectF i0;
+    public final RectF j0;
+    public final SparseArray k0;
+    public final e l0;
+    public final efb m0;
 
-    public teb(Context context) {
-        this.b = context.getSharedPreferences("com.google.android.gms.signin", 0);
+    public teb(efb efbVar, Context context, e eVar) {
+        super(context, null);
+        this.m0 = efbVar;
+        this.l0 = eVar;
+        this.d0 = new float[8];
+        this.e0 = new Path();
+        this.f0 = new RectF();
+        this.g0 = new RectF();
+        this.h0 = new RectF();
+        this.i0 = new RectF();
+        this.j0 = new RectF();
+        this.k0 = new SparseArray();
     }
 
-    public static teb a(Context context) {
-        ryh.h(context);
-        ReentrantLock reentrantLock = c;
-        reentrantLock.lock();
-        try {
-            teb tebVar = d;
-            if (tebVar == null) {
-                tebVar = new teb(context.getApplicationContext());
-                d = tebVar;
+    @Override
+    public final void dispatchDraw(android.graphics.Canvas r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.teb.dispatchDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final boolean dispatchKeyEventPreIme(KeyEvent keyEvent) {
+        int keyCode = keyEvent.getKeyCode();
+        efb efbVar = this.m0;
+        if (keyCode != 24 && keyEvent.getKeyCode() != 25) {
+            if (keyEvent.getKeyCode() == 4 && keyEvent.getAction() == 1) {
+                efbVar.p();
+                return true;
             }
-            return tebVar;
-        } finally {
-            reentrantLock.unlock();
+            return super.dispatchKeyEventPreIme(keyEvent);
         }
+        efbVar.r(keyEvent);
+        return true;
     }
 
-    public static final String f(String str, String str2) {
-        return zt6.q(str, ":", str2, new StringBuilder(str.length() + 1 + String.valueOf(str2).length()));
-    }
-
-    public final GoogleSignInAccount b() {
-        String e;
-        String e2 = e("defaultGoogleSignInAccount");
-        if (!TextUtils.isEmpty(e2) && (e = e(f("googleSignInAccount", e2))) != null) {
-            try {
-                return GoogleSignInAccount.b(e);
-            } catch (JSONException unused) {
-            }
-        }
-        return null;
-    }
-
-    public final void c(GoogleSignInAccount googleSignInAccount, GoogleSignInOptions googleSignInOptions) {
-        ryh.h(googleSignInAccount);
-        ryh.h(googleSignInOptions);
-        String str = googleSignInAccount.n;
-        d("defaultGoogleSignInAccount", str);
-        String f = f("googleSignInAccount", str);
-        JSONObject jSONObject = new JSONObject();
-        try {
-            String str2 = googleSignInAccount.a;
-            if (str2 != null) {
-                jSONObject.put("id", str2);
-            }
-            String str3 = googleSignInAccount.b;
-            if (str3 != null) {
-                jSONObject.put("tokenId", str3);
-            }
-            String str4 = googleSignInAccount.c;
-            if (str4 != null) {
-                jSONObject.put("email", str4);
-            }
-            String str5 = googleSignInAccount.d;
-            if (str5 != null) {
-                jSONObject.put("displayName", str5);
-            }
-            String str6 = googleSignInAccount.s;
-            if (str6 != null) {
-                jSONObject.put("givenName", str6);
-            }
-            String str7 = googleSignInAccount.w;
-            if (str7 != null) {
-                jSONObject.put("familyName", str7);
-            }
-            Uri uri = googleSignInAccount.e;
-            if (uri != null) {
-                jSONObject.put("photoUrl", uri.toString());
-            }
-            String str8 = googleSignInAccount.f;
-            if (str8 != null) {
-                jSONObject.put("serverAuthCode", str8);
-            }
-            jSONObject.put("expirationTime", googleSignInAccount.h);
-            jSONObject.put("obfuscatedIdentifier", str);
-            JSONArray jSONArray = new JSONArray();
-            ArrayList arrayList = googleSignInAccount.r;
-            Scope[] scopeArr = (Scope[]) arrayList.toArray(new Scope[arrayList.size()]);
-            Arrays.sort(scopeArr, b27.f);
-            int i = 0;
-            for (Scope scope : scopeArr) {
-                jSONArray.put(scope.b);
-            }
-            jSONObject.put("grantedScopes", jSONArray);
-            jSONObject.remove("serverAuthCode");
-            d(f, jSONObject.toString());
-            String f2 = f("googleSignInOptions", str);
-            String str9 = googleSignInOptions.n;
-            String str10 = googleSignInOptions.h;
-            JSONObject jSONObject2 = new JSONObject();
-            try {
-                JSONArray jSONArray2 = new JSONArray();
-                ArrayList arrayList2 = googleSignInOptions.b;
-                Collections.sort(arrayList2, GoogleSignInOptions.J);
-                int size = arrayList2.size();
-                while (i < size) {
-                    Object obj = arrayList2.get(i);
-                    i++;
-                    jSONArray2.put(((Scope) obj).b);
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        float floatValue;
+        int i;
+        veb vebVar;
+        int i2;
+        c99 c99Var;
+        efb efbVar = this.m0;
+        float[] fArr = efbVar.s0;
+        xb8 currentPeerView = efbVar.r0.getCurrentPeerView();
+        if (currentPeerView != null) {
+            ib8 ib8Var = currentPeerView.o0;
+            if (ib8Var.c0.w()) {
+                float x = currentPeerView.getX();
+                float y = ((View) currentPeerView.getParent()).getY() + currentPeerView.getY();
+                motionEvent.offsetLocation(-x, -y);
+                if (!ib8Var.c0.m(currentPeerView.getContext()).onTouchEvent(motionEvent)) {
+                    motionEvent.offsetLocation(x, y);
                 }
-                jSONObject2.put("scopes", jSONArray2);
-                Account account = googleSignInOptions.c;
-                if (account != null) {
-                    jSONObject2.put("accountName", account.name);
-                }
-                jSONObject2.put("idTokenRequested", googleSignInOptions.d);
-                jSONObject2.put("forceCodeForRefreshToken", googleSignInOptions.f);
-                jSONObject2.put("serverAuthRequested", googleSignInOptions.e);
-                if (!TextUtils.isEmpty(str10)) {
-                    jSONObject2.put("serverClientId", str10);
-                }
-                if (!TextUtils.isEmpty(str9)) {
-                    jSONObject2.put("hostedDomain", str9);
-                }
-                d(f2, jSONObject2.toString());
-            } catch (JSONException e) {
-                cze.i(e);
+                return true;
             }
-        } catch (JSONException e2) {
-            cze.i(e2);
         }
+        float f = 0.0f;
+        if (efbVar.s1 && currentPeerView != null && (c99Var = currentPeerView.V2) != null) {
+            float f2 = 0.0f;
+            for (View view = currentPeerView; view != null && (view.getParent() instanceof View); view = (View) view.getParent()) {
+                f += view.getX();
+                f2 += view.getY();
+            }
+            if (currentPeerView.V2.getReactionsWindow() != null && currentPeerView.V2.getReactionsWindow().c != null) {
+                motionEvent.offsetLocation(-f, (-f2) - currentPeerView.V2.getReactionsWindow().c.getTranslationY());
+                currentPeerView.V2.getReactionsWindow().c.dispatchTouchEvent(motionEvent);
+                return true;
+            }
+            Rect rect = pm.Q;
+            c99Var.getHitRect(rect);
+            rect.offset((int) f, (int) f2);
+            if (motionEvent.getAction() == 0 && !rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                currentPeerView.Q0(false);
+                return true;
+            }
+            motionEvent.offsetLocation(-rect.left, -rect.top);
+            c99Var.dispatchTouchEvent(motionEvent);
+            return true;
+        }
+        if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
+            z = false;
+        } else {
+            efbVar.n0 = false;
+            pm.r(efbVar.e1);
+            float f3 = efbVar.b0;
+            if (f3 != 0.0f) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(f3, 0.0f);
+                efbVar.K = ofFloat;
+                ofFloat.addUpdateListener(new qeb(this, (byte) 0));
+                efbVar.K.addListener(new reb(this, (byte) 0));
+                efbVar.K.setDuration(250L);
+                efbVar.K.setInterpolator(t43.f);
+                efbVar.K.start();
+            }
+            if (efbVar.Z >= 0.3f) {
+                efbVar.o(true);
+            }
+            efbVar.O(false);
+            efbVar.P(false);
+            z = true;
+        }
+        if (motionEvent.getAction() == 0) {
+            efbVar.e0 = false;
+            if (currentPeerView != null) {
+                c6 c6Var = currentPeerView.c0;
+                ucb ucbVar = currentPeerView.g0;
+                eb8 eb8Var = currentPeerView.G0;
+                wj5 wj5Var = currentPeerView.j0;
+                if (wj5Var != null && wj5Var.c0 && ucbVar != null) {
+                    if (!wj5Var.G0.contains(motionEvent.getX() - (currentPeerView.j0.getX() + (eb8Var.getX() + currentPeerView.getX())), motionEvent.getY() - (currentPeerView.j0.getY() + (eb8Var.getY() + currentPeerView.getY()))) && !currentPeerView.t0(ucbVar, motionEvent)) {
+                        currentPeerView.j0.f(true);
+                    }
+                }
+                wj5 wj5Var2 = currentPeerView.k0;
+                if (wj5Var2 != null && wj5Var2.c0 && c6Var != null && !wj5Var2.G0.contains(motionEvent.getX() - (currentPeerView.k0.getX() + (eb8Var.getX() + currentPeerView.getX())), motionEvent.getY() - (currentPeerView.k0.getY() + (eb8Var.getY() + currentPeerView.getY()))) && !currentPeerView.t0(c6Var, motionEvent)) {
+                    currentPeerView.k0.f(true);
+                }
+            }
+            efbVar.r0.onTouchEvent(MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0));
+        }
+        if (!efbVar.y && !efbVar.K0 && !efbVar.L0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        int i3 = (efbVar.i0 > 0.0f ? 1 : (efbVar.i0 == 0.0f ? 0 : -1));
+        SparseArray sparseArray = this.k0;
+        if (i3 == 0 && !efbVar.n0 && efbVar.r0.J0 == 1 && motionEvent.getAction() == 2 && z2 && (((((Float) sparseArray.get(motionEvent.getPointerId(0), Float.valueOf(0.0f))).floatValue() - motionEvent.getX(0)) != 0.0f && (((i2 = (vebVar = efbVar.r0).M0) == 0 && vebVar.O0 == 0.0f && floatValue < 0.0f) || (i2 == vebVar.getAdapter().b() - 1 && vebVar.O0 == 0.0f && i > 0))) || efbVar.b0 != 0.0f)) {
+            float f4 = efbVar.b0;
+            if (f4 == 0.0f) {
+                efbVar.c0 = -floatValue;
+            }
+            if ((floatValue < 0.0f && efbVar.c0 > 0.0f) || (i > 0 && efbVar.c0 < 0.0f)) {
+                floatValue *= 0.2f;
+            }
+            efbVar.b0 = f4 - floatValue;
+            efbVar.V();
+            float f5 = efbVar.b0;
+            if ((f5 > 0.0f && efbVar.c0 < 0.0f) || (f5 < 0.0f && efbVar.c0 > 0.0f)) {
+                efbVar.b0 = 0.0f;
+            }
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        if (currentPeerView != null && efbVar.i0 == 0.0f && !efbVar.n0 && !efbVar.O0 && !efbVar.L0 && efbVar.r0.J0 != 1) {
+            pm.t1(currentPeerView.G0, this, fArr);
+            motionEvent.offsetLocation(-fArr[0], -fArr[1]);
+            xb8 currentPeerView2 = efbVar.r0.getCurrentPeerView();
+            currentPeerView2.B2.b(motionEvent, currentPeerView2.G0, null, null, 0);
+            motionEvent.offsetLocation(fArr[0], fArr[1]);
+        }
+        if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
+            for (int i4 = 0; i4 < motionEvent.getPointerCount(); i4++) {
+                sparseArray.put(motionEvent.getPointerId(i4), Float.valueOf(motionEvent.getX(i4)));
+            }
+        } else {
+            sparseArray.clear();
+        }
+        if (!z3) {
+            boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
+            if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                if (efbVar.i0 != 0.0f && !efbVar.j1 && efbVar.t0 < pm.M(20.0f)) {
+                    if (efbVar.x.f > 0.5f) {
+                        z4 = true;
+                    } else {
+                        z4 = false;
+                    }
+                    efbVar.k(z4);
+                }
+                xb8 x2 = efbVar.x();
+                if (x2 != null) {
+                    x2.o0.z0 = false;
+                }
+            }
+            if (z && !efbVar.e0) {
+                efbVar.i();
+            }
+            if (!dispatchTouchEvent && (!efb.A1 || !efbVar.u0)) {
+                return false;
+            }
+        }
+        return true;
     }
 
-    public final void d(String str, String str2) {
-        ReentrantLock reentrantLock = this.a;
-        reentrantLock.lock();
-        try {
-            this.b.edit().putString(str, str2).apply();
-        } finally {
-            reentrantLock.unlock();
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.m0.C0) {
+            return false;
         }
+        return super.drawChild(canvas, view, j);
     }
 
-    public final String e(String str) {
-        ReentrantLock reentrantLock = this.a;
-        reentrantLock.lock();
-        try {
-            return this.b.getString(str, null);
-        } finally {
-            reentrantLock.unlock();
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        efb efbVar = this.m0;
+        if (efbVar.b && !efbVar.c) {
+            e eVar = this.l0;
+            pm.a3(eVar.getParentActivity(), eVar.getClassGuid());
         }
+        setTag(2131296353, new seb(this));
+        ws7.f(efbVar.h).b(efbVar, ws7.G5);
+        ws7.f(efbVar.h).b(efbVar, ws7.E5);
+        ws7.f(efbVar.h).b(efbVar, ws7.f1);
+        ws7.f(efbVar.h).b(efbVar, ws7.e1);
+        ws7.f(efbVar.h).b(efbVar, ws7.F5);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        setTag(2131296353, null);
+        efb efbVar = this.m0;
+        ws7.f(efbVar.h).n(efbVar, ws7.G5);
+        ws7.f(efbVar.h).n(efbVar, ws7.E5);
+        ws7.f(efbVar.h).n(efbVar, ws7.f1);
+        ws7.f(efbVar.h).n(efbVar, ws7.e1);
+        ws7.f(efbVar.h).n(efbVar, ws7.F5);
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(android.view.MotionEvent r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.teb.onInterceptTouchEvent(android.view.MotionEvent):boolean");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        efb efbVar = this.m0;
+        ((FrameLayout.LayoutParams) efbVar.g1.getLayoutParams()).topMargin = pm.m - pm.M(2.0f);
+        efbVar.g1.getLayoutParams().height = pm.M(2.0f);
+        super.onMeasure(i, i2);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        ra8 ra8Var;
+        int action = motionEvent.getAction();
+        efb efbVar = this.m0;
+        if (action == 1 || motionEvent.getAction() == 3) {
+            efbVar.n0 = false;
+            efbVar.O(false);
+            if (efbVar.Z >= 1.0f) {
+                efbVar.o(true);
+            } else if (!efbVar.K0) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(efbVar.a0, 0.0f);
+                efbVar.K = ofFloat;
+                ofFloat.addUpdateListener(new qeb(this, (byte) 1));
+                efbVar.K.addListener(new reb(this, (byte) 1));
+                efbVar.K.setDuration(150L);
+                efbVar.K.setInterpolator(t43.f);
+                efbVar.K.start();
+            }
+            xb8 x = efbVar.x();
+            if (x != null && (ra8Var = x.p0) != null) {
+                ra8Var.setAllowTouches(true);
+            }
+        }
+        if (!efbVar.n0 && !efbVar.y && efbVar.d0 == 0.0f && ((efbVar.i0 == 0.0f || (!efbVar.j0 && !efbVar.k0)) && !efbVar.m1)) {
+            return false;
+        }
+        efbVar.m0.onTouchEvent(motionEvent);
+        return true;
+    }
+
+    @Override
+    public final void requestDisallowInterceptTouchEvent(boolean z) {
+        super.requestDisallowInterceptTouchEvent(z);
+        this.m0.j0 = false;
     }
 }

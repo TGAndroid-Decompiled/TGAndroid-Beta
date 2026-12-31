@@ -2,25 +2,24 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class acc extends zbc {
-    public long access_hash;
-    public long id;
+public final class acc extends gac {
+    public int schedule_date;
 
     @Override
     public final String getName() {
-        return "inputWallPaper";
+        return "messageActionGroupCallScheduled";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.id = inputSerializedData.readInt64(z);
-        this.access_hash = inputSerializedData.readInt64(z);
+        this.call = c2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.schedule_date = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-433014407);
-        outputSerializedData.writeInt64(this.id);
-        outputSerializedData.writeInt64(this.access_hash);
+        outputSerializedData.writeInt32(-1281329567);
+        this.call.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.schedule_date);
     }
 }

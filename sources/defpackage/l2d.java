@@ -1,163 +1,71 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-public abstract class l2d extends TLObject {
-    public String about;
-    public osb birthday;
-    public boolean blocked;
-    public boolean blocked_my_stories_from;
-    public TLRPC.TL_chatAdminRights bot_broadcast_admin_rights;
-    public boolean bot_can_manage_emoji_status;
-    public TLRPC.TL_chatAdminRights bot_group_admin_rights;
-    public wsb bot_info;
-    public long bot_manager_id;
-    public vtb bot_profile_widget;
-    public wtb bot_verification;
-    public ytb business_away_message;
-    public fub business_greeting_message;
-    public gub business_intro;
-    public hub business_location;
-    public kub business_work_hours;
-    public boolean can_pin_message;
-    public boolean can_view_revenue;
-    public int common_chats_count;
-    public boolean contact_require_premium;
-    public t0c disallowed_stargifts;
-    public boolean display_gifts_button;
-    public TLRPC.Photo fallback_photo;
-    public int flags;
-    public int flags2;
-    public int folder_id;
-    public boolean has_scheduled;
-    public long id;
-    public pnc main_tab;
-    public boolean noforwards_my_enabled;
-    public boolean noforwards_peer_enabled;
-    public TLRPC.TL_textWithEntities note;
-    public zkc notify_settings;
-    public long personal_channel_id;
-    public int personal_channel_message;
-    public TLRPC.Photo personal_photo;
-    public boolean phone_calls_available;
-    public boolean phone_calls_private;
-    public int pinned_msg_id;
-    public String private_forward_name;
-    public TLRPC.Photo profile_photo;
-    public boolean read_dates_private;
-    public TLRPC.Document saved_music;
-    public long send_paid_messages_stars;
-    public clc settings;
-    public hrc share_theme;
-    public boolean sponsored_enabled;
-    public int stargifts_count;
-    public ctc starref_program;
-    public gtc stars_my_pending_rating;
-    public int stars_my_pending_rating_date;
-    public gtc stars_rating;
-    public flc stories;
-    public boolean stories_pinned_available;
-    public czb theme;
-    public boolean translations_disabled;
-    public int ttl_period;
-    public boolean unofficial_security_risk;
-    public k2d user;
-    public boolean video_calls_available;
-    public boolean voice_messages_forbidden;
-    public TL_wallet.card wallet_card;
-    public m4d wallpaper;
-    public boolean wallpaper_overridden;
+public final class l2d extends a2d {
+    public long chat_instance;
+    public String chat_type;
+    public byte[] data;
+    private int flags;
+    public int msg_id;
+    public bnc peer;
+    public long query_id;
+    public pdd query_type;
+    public long user_id;
+    public oud wallet_card;
+    public long widget_id;
 
-    public static l2d TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        switch (i) {
-            case -1938625919:
-                tLObject = new TLObject();
-                break;
-            case -1901811583:
-                tLObject = new TLRPC.TL_userFull_layer98();
-                break;
-            case -1813324973:
-                tLObject = new TLObject();
-                break;
-            case -1751309450:
-                tLObject = new TLObject();
-                break;
-            case -1712881595:
-                tLObject = new TLObject();
-                break;
-            case -1607745218:
-                tLObject = new TLObject();
-                break;
-            case -1190384899:
-                tLObject = new TLObject();
-                break;
-            case -1179571092:
-                tLObject = new TLObject();
-                break;
-            case -994968513:
-                tLObject = new TLObject();
-                break;
-            case -982010451:
-                tLObject = new TLObject();
-                break;
-            case -862357728:
-                tLObject = new TLObject();
-                break;
-            case -818518751:
-                tLObject = new TLObject();
-                break;
-            case -769438048:
-                tLObject = new TLObject();
-                break;
-            case -694681851:
-                tLObject = new TLRPC.TL_userFull_layer134();
-                break;
-            case -302941166:
-                tLObject = new TLRPC.TL_userFull_layer123();
-                break;
-            case -120378643:
-                tLObject = new TLObject();
-                break;
-            case 114026053:
-                tLObject = new TLObject();
-                break;
-            case 315061421:
-                tLObject = new TLObject();
-                break;
-            case 328899191:
-                tLObject = new TLRPC.TL_userFull_layer131();
-                break;
-            case 525919081:
-                tLObject = new TLObject();
-                break;
-            case 587153029:
-                tLObject = new TLObject();
-                break;
-            case 702447806:
-                tLObject = new TLObject();
-                break;
-            case 1071128104:
-                tLObject = new TLObject();
-                break;
-            case 1301765052:
-                tLObject = new TLObject();
-                break;
-            case 1340198022:
-                tLObject = new TLRPC.TL_userFull_layer162();
-                break;
-            case 1951750604:
-                tLObject = new TLRPC.TL_userFull_layer101();
-                break;
-            case 2120470047:
-                tLObject = new TLObject();
-                break;
-            default:
-                tLObject = null;
-                break;
+    @Override
+    public final String getName() {
+        return "updateBotWidgetQuery";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.query_id = inputSerializedData.readInt64(z);
+        this.query_type = pdd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.user_id = inputSerializedData.readInt64(z);
+        this.peer = bnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.msg_id = inputSerializedData.readInt32(z);
+        this.chat_instance = inputSerializedData.readInt64(z);
+        this.chat_type = inputSerializedData.readString(z);
+        this.data = inputSerializedData.readByteArray(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.widget_id = inputSerializedData.readInt64(z);
         }
-        return (l2d) TLObject.TLdeserialize("UserFull", tLObject, inputSerializedData, i, z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.wallet_card = oud.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-1284243864);
+        int i = this.flags;
+        if (this.wallet_card != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 2, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.query_id);
+        this.query_type.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.user_id);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeInt64(this.chat_instance);
+        outputSerializedData.writeString(this.chat_type);
+        outputSerializedData.writeByteArray(this.data);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt64(this.widget_id);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.wallet_card.serializeToStream(outputSerializedData);
+        }
     }
 }

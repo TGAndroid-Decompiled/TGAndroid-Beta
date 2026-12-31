@@ -1,42 +1,56 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-public final class j5 {
-    public static volatile j5[] b = new j5[4];
-    public int a;
+import android.content.DialogInterface;
+import org.telegram.messenger.MediaController;
+public final class j5 implements DialogInterface.OnDismissListener {
+    public final byte a;
 
-    public static j5 a(int i) {
-        j5 j5Var;
-        j5 j5Var2 = b[i];
-        if (j5Var2 == null) {
-            synchronized (j5.class) {
-                j5Var = b[i];
-                if (j5Var == null) {
-                    j5[] j5VarArr = b;
-                    ?? obj = new Object();
-                    obj.a = i;
-                    j5VarArr[i] = obj;
-                    j5Var = obj;
-                }
-            }
-            return j5Var;
+    public j5(boolean[] zArr) {
+        this.a = (byte) 1;
+    }
+
+    @Override
+    public final void onDismiss(DialogInterface dialogInterface) {
+        switch (this.a) {
+            case 0:
+                rzg.a = false;
+                return;
+            case 1:
+                return;
+            case 2:
+                f9i.a.edit().putInt("dismissed_count", f9i.a.getInt("dismissed_count", 0) + 1).apply();
+                return;
+            case 3:
+            case 4:
+                return;
+            case 5:
+                MediaController.Q1 = false;
+                return;
+            case 6:
+                return;
+            default:
+                q9g.i = false;
+                return;
         }
-        return j5Var2;
     }
 
-    public final mk7 b() {
-        return mk7.w1(this.a);
+    public j5(ud udVar, boolean[] zArr, byte b) {
+        this.a = b;
     }
 
-    public final ex7 c() {
-        return ex7.f(this.a);
+    public j5(byte b) {
+        this.a = b;
     }
 
-    public final SharedPreferences d() {
-        return mk7.w1(this.a).c4;
+    private final void a(DialogInterface dialogInterface) {
     }
 
-    public final t9f e() {
-        return t9f.h(this.a);
+    private final void b(DialogInterface dialogInterface) {
+    }
+
+    private final void c(DialogInterface dialogInterface) {
+    }
+
+    private final void d(DialogInterface dialogInterface) {
     }
 }

@@ -1,61 +1,31 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.RemoteException;
-public final class et6 {
-    public final nbg a;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+public final class et6 implements RequestDelegate {
+    public final byte a;
+    public final boolean b;
+    public final long c;
+    public final jh0 d;
 
-    public et6(nbg nbgVar) {
-        ryh.h(nbgVar);
-        this.a = nbgVar;
+    public et6(jh0 jh0Var, boolean z, long j, byte b) {
+        this.a = b;
+        this.d = jh0Var;
+        this.b = z;
+        this.c = j;
     }
 
-    public final void a(kq6 kq6Var) {
-        try {
-            lni lniVar = (lni) this.a;
-            Parcel R = lniVar.R();
-            smg.c(R, (pr5) kq6Var.b);
-            lniVar.V(R, 18);
-        } catch (RemoteException e) {
-            i3g.k(e);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        boolean z;
-        if (!(obj instanceof et6)) {
-            return false;
-        }
-        try {
-            nbg nbgVar = this.a;
-            nbg nbgVar2 = ((et6) obj).a;
-            lni lniVar = (lni) nbgVar;
-            Parcel R = lniVar.R();
-            smg.c(R, nbgVar2);
-            Parcel Q = lniVar.Q(R, 16);
-            if (Q.readInt() != 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            Q.recycle();
-            return z;
-        } catch (RemoteException e) {
-            i3g.k(e);
-            return false;
-        }
-    }
-
-    public final int hashCode() {
-        try {
-            lni lniVar = (lni) this.a;
-            Parcel Q = lniVar.Q(lniVar.R(), 17);
-            int readInt = Q.readInt();
-            Q.recycle();
-            return readInt;
-        } catch (RemoteException e) {
-            i3g.k(e);
-            return 0;
+    @Override
+    public final void run(TLObject tLObject, jxb jxbVar) {
+        byte b = this.a;
+        jh0 jh0Var = this.d;
+        switch (b) {
+            case 0:
+                pm.h3(new q71((cw6) jh0Var, tLObject, this.b, this.c, (byte) 4));
+                return;
+            default:
+                pm.h3(new q71((gg7) jh0Var, tLObject, this.b, this.c, (byte) 6));
+                return;
         }
     }
 }

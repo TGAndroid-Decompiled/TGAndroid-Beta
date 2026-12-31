@@ -1,112 +1,186 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Outline;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class pq9 extends Drawable implements Drawable.Callback {
-    public final Drawable a;
-    public final Paint b;
-    private final Path c;
-    public final RectF d;
-    public final Outline e;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLRPC;
+public final class pq9 {
+    public static volatile long g;
+    public static volatile long h;
+    public static final HashSet i = new HashSet(Arrays.asList("audio/mpeg3", "audio/mpeg", "audio/ogg", "audio/m4a"));
+    public final long a;
+    public final int c;
+    public int d;
     public boolean f;
-    public final boolean h;
-    public boolean n;
+    public String b = null;
+    public final ArrayList e = new ArrayList();
 
-    public pq9(Drawable drawable) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new Path();
-        this.d = new RectF();
-        this.e = new Outline();
-        this.f = true;
-        this.a = drawable;
-        drawable.setCallback(this);
-        paint.setColor(0);
-        this.h = true;
-        a(yle.I.o());
-    }
-
-    public final void a(boolean z) {
-        float f;
-        this.n = z;
-        float M = nm.M(12.0f);
-        float M2 = nm.M(4.0f);
-        if (z) {
-            f = 0.3f;
-        } else {
-            f = 0.1f;
+    public pq9(int i2) {
+        this.c = i2;
+        this.a = zhf.h(i2).n;
+        SharedPreferences d = d();
+        try {
+            g = d.getLong("hash", 0L);
+            h = d.getLong("lastReload", 0L);
+        } catch (Exception e) {
+            qe4.g(e, true);
         }
-        this.b.setShadowLayer(M, 0.0f, M2, yle.q1(f, -16777216));
+        pm.h3(new nq9(this, (byte) 0));
     }
 
-    @Override
-    public final void draw(android.graphics.Canvas r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pq9.draw(android.graphics.Canvas):void");
+    public final void a(TLRPC.Document document) {
+        if (document == null || c(document.id) != null) {
+            return;
+        }
+        ?? obj = new Object();
+        obj.a = document;
+        int i2 = this.d;
+        this.d = i2 + 1;
+        obj.c = i2;
+        obj.d = false;
+        this.e.add(obj);
+        h();
     }
 
-    @Override
-    public final int getOpacity() {
-        return -3;
+    public final void b() {
+        if (!this.f) {
+            f(true);
+            this.f = true;
+        }
+        Utilities.e.b(new cj9(this, new ArrayList(this.e), (byte) 9));
     }
 
-    @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        invalidateSelf();
+    public final TLRPC.Document c(long j) {
+        ArrayList arrayList = this.e;
+        if (!this.f) {
+            f(true);
+            this.f = true;
+        }
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            try {
+                if (arrayList.get(i2) != null && ((oq9) arrayList.get(i2)).a != null && ((oq9) arrayList.get(i2)).a.id == j) {
+                    return ((oq9) arrayList.get(i2)).a;
+                }
+            } catch (Exception e) {
+                qe4.g(e, true);
+                return null;
+            }
+        }
+        return null;
     }
 
-    @Override
-    public final boolean isStateful() {
-        return this.a.isStateful();
+    public final SharedPreferences d() {
+        if (this.b == null) {
+            this.b = "ringtones_pref_" + this.a;
+        }
+        return a.b.getSharedPreferences(this.b, 0);
     }
 
-    @Override
-    public final void jumpToCurrentState() {
-        this.a.jumpToCurrentState();
+    public final String e(long j) {
+        if (!this.f) {
+            f(true);
+            this.f = true;
+        }
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.e;
+            if (i2 < arrayList.size()) {
+                if (((oq9) arrayList.get(i2)).a != null && ((oq9) arrayList.get(i2)).a.id == j) {
+                    if (!TextUtils.isEmpty(((oq9) arrayList.get(i2)).b)) {
+                        return ((oq9) arrayList.get(i2)).b;
+                    }
+                    le4.I(this.c);
+                    return le4.L(((oq9) arrayList.get(i2)).a).toString();
+                }
+                i2++;
+            } else {
+                return "NoSound";
+            }
+        }
     }
 
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        this.a.setBounds(rect);
-        this.f = true;
+    public final void f(boolean z) {
+        SharedPreferences d = d();
+        int i2 = d.getInt("count", 0);
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        for (int i3 = 0; i3 < i2; i3++) {
+            String string = d.getString("tone_document" + i3, "");
+            String string2 = d.getString("tone_local_path" + i3, "");
+            SerializedData serializedData = new SerializedData(Utilities.w(string));
+            try {
+                TLRPC.Document TLdeserialize = TLRPC.Document.TLdeserialize(serializedData, serializedData.readInt32(true), true);
+                ?? obj = new Object();
+                obj.a = TLdeserialize;
+                obj.b = string2;
+                int i4 = this.d;
+                this.d = i4 + 1;
+                obj.c = i4;
+                arrayList.add(obj);
+            } catch (Throwable th) {
+                boolean z2 = n21.a;
+                qe4.g(th, true);
+            }
+        }
+        if (z) {
+            pm.h3(new nq9(this, (byte) 1));
+        }
     }
 
-    @Override
-    public final boolean onStateChange(int[] iArr) {
-        return this.a.setState(iArr);
+    public final void g(boolean z) {
+        boolean z2;
+        if (!z && System.currentTimeMillis() - h <= 86400000) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        ?? tLMethod = new TLMethod();
+        tLMethod.hash = g;
+        if (z2) {
+            ConnectionsManager.getInstance(this.c).sendRequest(tLMethod, new zg5(this, (byte) 26));
+            return;
+        }
+        if (!this.f) {
+            f(true);
+            this.f = true;
+        }
+        b();
     }
 
-    @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        scheduleSelf(runnable, j);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-    }
-
-    @Override
-    public final void setHotspot(float f, float f2) {
-        this.a.setHotspot(f, f2);
-    }
-
-    @Override
-    public final void setHotspotBounds(int i, int i2, int i3, int i4) {
-        this.a.setHotspotBounds(i, i2, i3, i4);
-    }
-
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        unscheduleSelf(runnable);
+    public final void h() {
+        SharedPreferences d = d();
+        d.edit().clear().apply();
+        SharedPreferences.Editor edit = d.edit();
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            ArrayList arrayList = this.e;
+            if (i2 < arrayList.size()) {
+                if (!((oq9) arrayList.get(i2)).d) {
+                    i3++;
+                    TLRPC.Document document = ((oq9) arrayList.get(i2)).a;
+                    String str = ((oq9) arrayList.get(i2)).b;
+                    SerializedData serializedData = new SerializedData(document.getObjectSize());
+                    document.serializeToStream(serializedData);
+                    edit.putString("tone_document" + i2, Utilities.f(serializedData.toByteArray()));
+                    if (str != null) {
+                        edit.putString("tone_local_path" + i2, str);
+                    }
+                }
+                i2++;
+            } else {
+                edit.putInt("count", i3);
+                edit.apply();
+                ws7.f(this.c).k(ws7.n5, new Object[0]);
+                return;
+            }
+        }
     }
 }

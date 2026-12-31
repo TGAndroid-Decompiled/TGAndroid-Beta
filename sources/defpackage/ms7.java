@@ -1,292 +1,199 @@
 package defpackage;
 
-import j$.util.DesugarTimeZone;
-import java.io.BufferedWriter;
-import java.io.Closeable;
-import java.io.FilterOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.io.OutputStreamWriter;
-import java.io.PrintWriter;
-import java.io.Writer;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.Map;
-import java.util.logging.Level;
-import java.util.zip.GZIPOutputStream;
-public final class ms7 implements Closeable {
-    public final int a;
-    public final String b;
-    public final InputStream c;
-    public final long d;
-    public final k02 e = new k02(this, (byte) 1);
-    public final HashMap f = new HashMap();
-    public int h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ResolveInfo;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import java.lang.reflect.Field;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+import org.telegram.messenger.NotificationBadge$AdwHomeBadger;
+import org.telegram.messenger.NotificationBadge$ApexHomeBadger;
+import org.telegram.messenger.NotificationBadge$AsusHomeBadger;
+import org.telegram.messenger.NotificationBadge$DefaultBadger;
+import org.telegram.messenger.NotificationBadge$HuaweiHomeBadger;
+import org.telegram.messenger.NotificationBadge$NewHtcHomeBadger;
+import org.telegram.messenger.NotificationBadge$NovaHomeBadger;
+import org.telegram.messenger.NotificationBadge$OPPOHomeBader;
+import org.telegram.messenger.NotificationBadge$SamsungHomeBadger;
+import org.telegram.messenger.NotificationBadge$SonyHomeBadger;
+import org.telegram.messenger.NotificationBadge$VivoHomeBadger;
+import org.telegram.messenger.NotificationBadge$XiaomiHomeBadger;
+import org.telegram.messenger.NotificationBadge$ZukHomeBadger;
+import org.telegram.messenger.a;
+public abstract class ms7 {
+    public static final LinkedList a;
+    public static boolean b;
+    public static ks7 c;
+    public static ComponentName d;
 
-    public ms7(int i, String str, InputStream inputStream, long j) {
-        boolean z;
-        this.a = i;
-        this.b = str;
-        this.c = inputStream;
-        this.d = j;
-        if (j < 0) {
-            z = true;
-        } else {
-            z = false;
+    static {
+        LinkedList linkedList = new LinkedList();
+        a = linkedList;
+        linkedList.add(NotificationBadge$AdwHomeBadger.class);
+        linkedList.add(NotificationBadge$ApexHomeBadger.class);
+        linkedList.add(NotificationBadge$NewHtcHomeBadger.class);
+        linkedList.add(NotificationBadge$NovaHomeBadger.class);
+        linkedList.add(NotificationBadge$SonyHomeBadger.class);
+        linkedList.add(NotificationBadge$XiaomiHomeBadger.class);
+        linkedList.add(NotificationBadge$AsusHomeBadger.class);
+        linkedList.add(NotificationBadge$HuaweiHomeBadger.class);
+        linkedList.add(NotificationBadge$OPPOHomeBader.class);
+        linkedList.add(NotificationBadge$SamsungHomeBadger.class);
+        linkedList.add(NotificationBadge$ZukHomeBadger.class);
+        linkedList.add(NotificationBadge$VivoHomeBadger.class);
+    }
+
+    public static boolean a(Intent intent) {
+        List<ResolveInfo> queryBroadcastReceivers = a.b.getPackageManager().queryBroadcastReceivers(intent, 0);
+        if (queryBroadcastReceivers == null || queryBroadcastReceivers.size() <= 0) {
+            return false;
         }
-        this.n = z;
-        this.s = true;
+        return true;
     }
 
-    public static void d(PrintWriter printWriter, String str, String str2) {
-        printWriter.append((CharSequence) str).append(": ").append((CharSequence) str2).append("\r\n");
-    }
-
-    public final String a(String str) {
-        return (String) this.f.get(str.toLowerCase());
-    }
-
-    public final boolean b() {
-        return "close".equals(a("connection"));
-    }
-
-    @Override
-    public final void close() {
-        InputStream inputStream = this.c;
-        if (inputStream != null) {
-            inputStream.close();
-        }
-    }
-
-    public final void e(OutputStream outputStream) {
-        int i;
-        long j;
-        String str;
-        String str2 = this.b;
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("E, d MMM yyyy HH:mm:ss 'GMT'", Locale.US);
-        simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("GMT"));
-        int i2 = this.a;
-        try {
-            if (i2 != 0) {
-                String str3 = new js7(str2).b;
-                if (str3 == null) {
-                    str3 = "US-ASCII";
-                }
-                PrintWriter printWriter = new PrintWriter((Writer) new BufferedWriter(new OutputStreamWriter(outputStream, str3)), false);
-                PrintWriter append = printWriter.append((CharSequence) "HTTP/1.1 ");
-                StringBuilder sb = new StringBuilder("");
-                switch (i2) {
-                    case 1:
-                        i = 101;
+    public static void b() {
+        ks7 ks7Var;
+        ks7 ks7Var2;
+        Context context = a.b;
+        Intent launchIntentForPackage = context.getPackageManager().getLaunchIntentForPackage(context.getPackageName());
+        if (launchIntentForPackage != null) {
+            d = launchIntentForPackage.getComponent();
+            Intent intent = new Intent("android.intent.action.MAIN");
+            intent.addCategory("android.intent.category.HOME");
+            ResolveInfo resolveActivity = context.getPackageManager().resolveActivity(intent, 65536);
+            if (resolveActivity != null) {
+                String str = resolveActivity.activityInfo.packageName;
+                Iterator it = a.iterator();
+                while (true) {
+                    if (!it.hasNext()) {
                         break;
-                    case 2:
-                        i = 200;
-                        break;
-                    case 3:
-                        i = 201;
-                        break;
-                    case 4:
-                        i = 202;
-                        break;
-                    case 5:
-                        i = 204;
-                        break;
-                    case 6:
-                        i = 206;
-                        break;
-                    case 7:
-                        i = 207;
-                        break;
-                    case 8:
-                        i = 301;
-                        break;
-                    case 9:
-                        i = 302;
-                        break;
-                    case 10:
-                        i = 303;
-                        break;
-                    case 11:
-                        i = 304;
-                        break;
-                    case 12:
-                        i = 307;
-                        break;
-                    case 13:
-                        i = 400;
-                        break;
-                    case 14:
-                        i = 401;
-                        break;
-                    case 15:
-                        i = 403;
-                        break;
-                    case 16:
-                        i = 404;
-                        break;
-                    case 17:
-                        i = 405;
-                        break;
-                    case 18:
-                        i = 406;
-                        break;
-                    case 19:
-                        i = 408;
-                        break;
-                    case 20:
-                        i = 409;
-                        break;
-                    case 21:
-                        i = 410;
-                        break;
-                    case 22:
-                        i = 411;
-                        break;
-                    case 23:
-                        i = 412;
-                        break;
-                    case 24:
-                        i = 413;
-                        break;
-                    case 25:
-                        i = 415;
-                        break;
-                    case 26:
-                        i = 416;
-                        break;
-                    case 27:
-                        i = 417;
-                        break;
-                    case 28:
-                        i = 429;
-                        break;
-                    case 29:
-                        i = 500;
-                        break;
-                    case 30:
-                        i = 501;
-                        break;
-                    case 31:
-                        i = 503;
-                        break;
-                    case 32:
-                        i = 505;
-                        break;
-                    default:
-                        throw null;
-                }
-                sb.append(i);
-                sb.append(" ");
-                sb.append(zt6.c(i2));
-                append.append((CharSequence) sb.toString()).append((CharSequence) " \r\n");
-                if (str2 != null) {
-                    d(printWriter, "Content-Type", str2);
-                }
-                if (a("date") == null) {
-                    d(printWriter, "Date", simpleDateFormat.format(new Date()));
-                }
-                for (Map.Entry entry : this.e.entrySet()) {
-                    d(printWriter, (String) entry.getKey(), (String) entry.getValue());
-                }
-                if (a("connection") == null) {
-                    if (this.s) {
-                        str = "keep-alive";
-                    } else {
-                        str = "close";
                     }
-                    d(printWriter, "Connection", str);
-                }
-                if (a("content-length") != null) {
-                    this.r = false;
-                }
-                if (this.r) {
-                    d(printWriter, "Content-Encoding", "gzip");
-                    this.n = true;
-                }
-                InputStream inputStream = this.c;
-                if (inputStream != null) {
-                    j = this.d;
-                } else {
-                    j = 0;
-                }
-                if (this.h != 5 && this.n) {
-                    d(printWriter, "Transfer-Encoding", "chunked");
-                } else if (!this.r) {
-                    j = i(printWriter, j);
-                }
-                printWriter.append((CharSequence) "\r\n");
-                printWriter.flush();
-                if (this.h != 5 && this.n) {
-                    ?? filterOutputStream = new FilterOutputStream(outputStream);
-                    if (this.r) {
-                        GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(filterOutputStream);
-                        f(gZIPOutputStream, -1L);
-                        gZIPOutputStream.finish();
-                    } else {
-                        f(filterOutputStream, -1L);
+                    try {
+                        ks7Var2 = (ks7) ((Class) it.next()).newInstance();
+                    } catch (Exception unused) {
+                        ks7Var2 = null;
                     }
-                    filterOutputStream.a();
-                } else if (this.r) {
-                    GZIPOutputStream gZIPOutputStream2 = new GZIPOutputStream(outputStream);
-                    f(gZIPOutputStream2, -1L);
-                    gZIPOutputStream2.finish();
-                } else {
-                    f(outputStream, j);
+                    if (ks7Var2 != null && ks7Var2.b().contains(str)) {
+                        c = ks7Var2;
+                        break;
+                    }
                 }
-                outputStream.flush();
-                os7.c(inputStream);
-                return;
-            }
-            throw new Error("sendResponse(): Status can't be null.");
-        } catch (IOException e) {
-            os7.d.log(Level.SEVERE, "Could not send response to the client", (Throwable) e);
-        }
-    }
-
-    public final void f(OutputStream outputStream, long j) {
-        boolean z;
-        byte[] bArr = new byte[16384];
-        if (j == -1) {
-            z = true;
-        } else {
-            z = false;
-        }
-        while (true) {
-            if (j > 0 || z) {
-                long j2 = 16384;
-                if (!z) {
-                    j2 = Math.min(j, 16384L);
-                }
-                int read = this.c.read(bArr, 0, (int) j2);
-                if (read <= 0) {
+                if (c != null) {
                     return;
                 }
-                outputStream.write(bArr, 0, read);
-                if (!z) {
-                    j -= read;
+            }
+            List<ResolveInfo> queryIntentActivities = context.getPackageManager().queryIntentActivities(intent, 65536);
+            if (queryIntentActivities != null) {
+                for (int i = 0; i < queryIntentActivities.size(); i++) {
+                    String str2 = queryIntentActivities.get(i).activityInfo.packageName;
+                    Iterator it2 = a.iterator();
+                    while (true) {
+                        if (!it2.hasNext()) {
+                            break;
+                        }
+                        try {
+                            ks7Var = (ks7) ((Class) it2.next()).newInstance();
+                        } catch (Exception unused2) {
+                            ks7Var = null;
+                        }
+                        if (ks7Var != null && ks7Var.b().contains(str2)) {
+                            c = ks7Var;
+                            break;
+                        }
+                    }
+                    if (c != null) {
+                        break;
+                    }
                 }
-            } else {
-                return;
             }
-        }
-    }
+            if (c == null) {
+                String str3 = Build.MANUFACTURER;
+                if (str3.equalsIgnoreCase("Xiaomi")) {
+                    c = new ks7() {
+                        @Override
+                        public final void a(int i2) {
+                            Integer valueOf;
+                            Object obj = "";
+                            try {
+                                Object newInstance = Class.forName("android.app.MiuiNotification").newInstance();
+                                Field declaredField = newInstance.getClass().getDeclaredField("messageCount");
+                                declaredField.setAccessible(true);
+                                if (i2 == 0) {
+                                    valueOf = "";
+                                } else {
+                                    valueOf = Integer.valueOf(i2);
+                                }
+                                declaredField.set(newInstance, String.valueOf(valueOf));
+                            } catch (Throwable unused3) {
+                                Intent intent2 = new Intent("android.intent.action.APPLICATION_MESSAGE_UPDATE");
+                                intent2.putExtra("android.intent.extra.update_application_component_name", ms7.d.getPackageName() + "/" + ms7.d.getClassName());
+                                if (i2 != 0) {
+                                    obj = Integer.valueOf(i2);
+                                }
+                                intent2.putExtra("android.intent.extra.update_application_message_text", String.valueOf(obj));
+                                if (ms7.a(intent2)) {
+                                    pm.h3(new js6(intent2, (byte) 7));
+                                }
+                            }
+                        }
 
-    public final long i(PrintWriter printWriter, long j) {
-        String a = a("content-length");
-        if (a != null) {
-            try {
-                j = Long.parseLong(a);
-            } catch (NumberFormatException unused) {
-                os7.d.severe("content-length was no number ".concat(a));
+                        @Override
+                        public final List b() {
+                            return Arrays.asList("com.miui.miuilite", "com.miui.home", "com.miui.miuihome", "com.miui.miuihome2", "com.miui.mihome", "com.miui.mihome2");
+                        }
+                    };
+                } else if (str3.equalsIgnoreCase("ZUK")) {
+                    c = new NotificationBadge$ZukHomeBadger();
+                } else if (str3.equalsIgnoreCase("OPPO")) {
+                    c = new ks7() {
+                        public int a = -1;
+
+                        @Override
+                        public final void a(int i2) {
+                            if (this.a != i2) {
+                                this.a = i2;
+                                try {
+                                    Bundle bundle = new Bundle();
+                                    bundle.putInt("app_badge_count", i2);
+                                    a.b.getContentResolver().call(Uri.parse("content://com.android.badge/badge"), "setAppBadgeCount", (String) null, bundle);
+                                } catch (Throwable unused3) {
+                                }
+                            }
+                        }
+
+                        @Override
+                        public final List b() {
+                            return Collections.singletonList("com.oppo.launcher");
+                        }
+                    };
+                } else if (str3.equalsIgnoreCase("VIVO")) {
+                    c = new ks7() {
+                        @Override
+                        public final void a(int i2) {
+                            Intent intent2 = new Intent("launcher.action.CHANGE_APPLICATION_NOTIFICATION_NUM");
+                            intent2.setPackage("com.vivo.launcher");
+                            intent2.putExtra("packageName", a.b.getPackageName());
+                            intent2.putExtra("className", ms7.d.getClassName());
+                            intent2.putExtra("notificationNum", i2);
+                            a.b.sendBroadcast(intent2);
+                        }
+
+                        @Override
+                        public final List b() {
+                            return Arrays.asList("com.vivo.launcher");
+                        }
+                    };
+                } else {
+                    c = new NotificationBadge$DefaultBadger();
+                }
             }
         }
-        printWriter.print("Content-Length: " + j + "\r\n");
-        return j;
     }
 }

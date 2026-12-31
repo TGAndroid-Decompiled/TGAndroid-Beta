@@ -1,28 +1,43 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public class b5c extends y4c {
-    public int msg_id;
-    public g8c peer;
+public final class b5c extends z4c {
+    public final byte b;
 
     @Override
     public final String getName() {
-        return "inputChannelFromMessage";
-    }
-
-    @Override
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = g8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.msg_id = inputSerializedData.readInt32(z);
-        this.channel_id = inputSerializedData.readInt64(z);
+        switch (this.b) {
+            case 0:
+                return "inputPrivacyValueAllowBots";
+            case 1:
+                return "inputPrivacyValueAllowPremium";
+            case 2:
+                return "inputPrivacyValueDisallowAll";
+            case 3:
+                return "inputPrivacyValueDisallowBots";
+            default:
+                return "inputPrivacyValueDisallowContacts";
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1536380829);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
-        outputSerializedData.writeInt64(this.channel_id);
+        switch (this.b) {
+            case 0:
+                outputSerializedData.writeInt32(1515179237);
+                return;
+            case 1:
+                outputSerializedData.writeInt32(2009975281);
+                return;
+            case 2:
+                outputSerializedData.writeInt32(-697604407);
+                return;
+            case 3:
+                outputSerializedData.writeInt32(-991594219);
+                return;
+            default:
+                outputSerializedData.writeInt32(195371015);
+                return;
+        }
     }
 }

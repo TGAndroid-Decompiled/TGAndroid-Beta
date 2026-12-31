@@ -6,31 +6,60 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class xae extends TLMethod {
-    public g8c peer;
+    private int flags;
+    public int id;
+    public int limit;
+    public String offset;
+    public h4c peer;
+    public qqc reaction;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
         TLObject tLObject;
-        if (-1343921601 != i) {
+        if (834488621 != i) {
             tLObject = null;
         } else {
             ?? tLObject2 = new TLObject();
-            tLObject2.peers = new ArrayList<>();
+            tLObject2.reactions = new ArrayList<>();
             tLObject2.chats = new ArrayList<>();
             tLObject2.users = new ArrayList<>();
             tLObject = tLObject2;
         }
-        return (njd) TLObject.TLdeserialize("phone.joinAsPeers", tLObject, inputSerializedData, i, z);
+        return (nnd) TLObject.TLdeserialize("messages.messageReactionsList", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "phone.getGroupCallJoinAs";
+        return "messages.getMessageReactionsList";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-277077702);
+        boolean z;
+        outputSerializedData.writeInt32(1176190792);
+        int i = this.flags;
+        boolean z2 = false;
+        if (this.reaction != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        if (this.offset != null) {
+            z2 = true;
+        }
+        int flag2 = TLObject.setFlag(flag, 2, z2);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
         this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.reaction.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.offset);
+        }
+        outputSerializedData.writeInt32(this.limit);
     }
 }

@@ -1,25 +1,47 @@
 package defpackage;
 
-import org.telegram.ui.ProfileActivity;
-public final class a19 extends zm8 {
-    public final ProfileActivity a;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class a19 extends er4 {
+    public final yw9 b;
+    public final pq3 c;
+    public final AtomicBoolean d;
 
-    public a19(ProfileActivity profileActivity) {
-        this.a = profileActivity;
+    public a19(yw9 yw9Var) {
+        super(yw9Var);
+        this.b = yw9Var;
+        this.c = new pq3();
+        this.d = new AtomicBoolean(false);
     }
 
     @Override
-    public final void F() {
-        this.a.i0.getImageReceiver().t0(true, true);
+    public final void a(long j, int i, int i2, int i3, l8f l8fVar) {
+        h().a(j, i, i2, i3, l8fVar);
     }
 
     @Override
-    public final defpackage.gn8 M(defpackage.dc7 r11, org.telegram.tgnet.TLRPC.FileLocation r12, int r13, boolean r14, boolean r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a19.M(dc7, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):gn8");
+    public final void b(h48 h48Var, int i, int i2) {
+        h().b(h48Var, i, i2);
     }
 
     @Override
-    public final void g(String str, String str2, boolean z) {
-        this.a.u0.p(str, str2, z);
+    public final int c(l73 l73Var, int i, boolean z) {
+        return h().c(l73Var, i, z);
+    }
+
+    @Override
+    public final void e(int i, h48 h48Var) {
+        h().e(i, h48Var);
+    }
+
+    @Override
+    public final int f(l73 l73Var, int i, boolean z) {
+        return h().f(l73Var, i, z);
+    }
+
+    public final m8f h() {
+        if (this.d.get()) {
+            return this.c;
+        }
+        return this.b;
     }
 }

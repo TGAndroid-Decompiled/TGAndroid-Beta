@@ -1,93 +1,43 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.s;
-public final class pq1 extends AnimatorListenerAdapter {
+import org.telegram.ui.ActionBar.e;
+public final class pq1 implements Runnable {
     public final byte a;
-    public final yv1 b;
+    public final qq1 b;
+    public final int c;
+    public final boolean d;
+    public final c99 e;
+    public final float f;
+    public final float h;
+    public final p99 n;
 
-    public pq1(yv1 yv1Var, byte b) {
+    public pq1(qq1 qq1Var, int i, boolean z, c99 c99Var, float f, float f2, p99 p99Var, byte b) {
         this.a = b;
-        this.b = yv1Var;
+        this.b = qq1Var;
+        this.c = i;
+        this.d = z;
+        this.e = c99Var;
+        this.f = f;
+        this.h = f2;
+        this.n = p99Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        es1 es1Var;
-        byte b = this.a;
-        yv1 yv1Var = this.b;
-        switch (b) {
+    public final void run() {
+        int i;
+        switch (this.a) {
             case 0:
-                yv1Var.nb = 0.0f;
-                yv1Var.W7();
-                return;
-            case 1:
-                s sVar = yv1Var.u3;
-                if (sVar != null) {
-                    sVar.setIsMessageTransition(false);
-                    yv1Var.u3.v();
-                    yv1Var.u3.setVisibility(4);
-                    return;
-                }
-                return;
-            case 2:
-                yv1Var.ja = nm.M(30.0f);
-                yv1Var.W7();
-                return;
-            case 3:
-                if (yv1Var.fragmentView != null && (es1Var = yv1Var.E0) != null) {
-                    es1Var.invalidate();
-                    yv1Var.fragmentView.invalidate();
-                    return;
-                }
-                return;
-            case 4:
-                yv1Var.V.setVisibility(4);
-                return;
-            case 5:
-                if (animator.equals(yv1Var.z3)) {
-                    yv1Var.z3 = null;
-                    return;
-                }
-                return;
-            case 6:
-                if (animator.equals(yv1Var.z3)) {
-                    yv1Var.z3 = null;
-                    return;
-                }
-                return;
-            case 7:
-                if (animator.equals(yv1Var.A3)) {
-                    yv1Var.B3 = 1.0f;
-                    yv1Var.od();
-                    yv1Var.A3 = null;
-                    return;
-                }
-                return;
-            case 8:
-                if (animator.equals(yv1Var.A3)) {
-                    yv1Var.B3 = 0.0f;
-                    yv1Var.od();
-                    yv1Var.A3 = null;
-                    return;
-                }
-                return;
-            case 9:
-                yv1Var.fa = false;
-                if (animator.equals(yv1Var.z3)) {
-                    yv1Var.z3 = null;
-                    return;
-                }
-                return;
-            case 10:
-                yv1Var.m5 = null;
+                pm.i3(new pq1(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 1), 50L);
                 return;
             default:
-                yv1Var.nb = 1.0f;
-                yv1Var.e0.setVisibility(4);
-                yv1Var.h1.setVisibility(4);
-                yv1Var.W7();
+                wu1 wu1Var = this.b.s;
+                bh0 U6 = wu1Var.U6(this.c, true);
+                if (this.d) {
+                    i = ((e) wu1Var).currentAccount;
+                    l99.d(wu1Var, this.e, U6, null, this.f, this.h, this.n, i, 1);
+                    l99.f();
+                    return;
+                }
                 return;
         }
     }

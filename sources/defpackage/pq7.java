@@ -1,61 +1,27 @@
 package defpackage;
 
-import android.os.ParcelFileDescriptor;
-import androidx.datastore.core.NativeSharedCounter;
-import java.io.File;
-import java.io.IOException;
-public final class pq7 extends y56 implements vw4 {
-    public final byte b;
-    public final sq7 c;
+import android.content.Context;
+import android.graphics.Matrix;
+import android.graphics.Path;
+public final class pq7 extends yi8 implements tx5 {
+    private final Path b;
+    public final Matrix c;
 
-    public pq7(sq7 sq7Var, byte b) {
-        super(0);
-        this.b = b;
-        this.c = sq7Var;
+    public pq7(Context context) {
+        super(context);
+        this.b = new Path();
+        this.c = new Matrix();
     }
 
     @Override
-    public final Object invoke() {
-        ParcelFileDescriptor parcelFileDescriptor;
-        byte b = this.b;
-        sq7 sq7Var = this.c;
-        switch (b) {
-            case 0:
-                System.loadLibrary("datastore_shared_counter");
-                String str = sq7Var.e;
-                File file = new File(sq7Var.b.getAbsolutePath() + str);
-                sq7.f(file);
-                try {
-                    parcelFileDescriptor = ParcelFileDescriptor.open(file, 939524096);
-                    try {
-                        int fd = parcelFileDescriptor.getFd();
-                        NativeSharedCounter nativeSharedCounter = bpa.b;
-                        if (nativeSharedCounter.nativeTruncateFile(fd) == 0) {
-                            long nativeCreateSharedCounter = nativeSharedCounter.nativeCreateSharedCounter(fd);
-                            if (nativeCreateSharedCounter >= 0) {
-                                bpa bpaVar = new bpa(nativeCreateSharedCounter);
-                                parcelFileDescriptor.close();
-                                return bpaVar;
-                            }
-                            throw new IOException("Failed to mmap counter file");
-                        }
-                        throw new IOException("Failed to truncate counter file");
-                    } catch (Throwable th) {
-                        th = th;
-                        if (parcelFileDescriptor != null) {
-                            parcelFileDescriptor.close();
-                        }
-                        throw th;
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
-                    parcelFileDescriptor = null;
-                }
-            default:
-                String str2 = sq7Var.d;
-                File file2 = new File(sq7Var.b.getAbsolutePath() + str2);
-                sq7.f(file2);
-                return file2;
+    public final void e(rx5 rx5Var) {
+        if (getAlpha() > 0.0f && (getBackground() instanceof cn0)) {
+            float scaleX = getScaleX();
+            float scaleY = getScaleY();
+            Matrix matrix = this.c;
+            matrix.setScale(scaleX, scaleY);
+            ((cn0) getBackground()).m().transform(matrix, this.b);
+            rx5Var.a(this.b);
         }
     }
 }

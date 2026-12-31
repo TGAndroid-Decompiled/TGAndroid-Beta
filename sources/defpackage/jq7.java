@@ -1,25 +1,18 @@
 package defpackage;
-
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Set;
 public final class jq7 {
-    public final HashMap a = new HashMap();
-
-    public jq7(Set set) {
-        HashMap hashMap = new HashMap();
-        Iterator it = set.iterator();
-        while (it.hasNext()) {
-            iq7 iq7Var = (iq7) it.next();
-            iq7Var.getClass();
-            if (this.a.containsKey(dt5.class)) {
-                Integer num = (Integer) hashMap.get(dt5.class);
-                ryh.h(num);
-                if (num.intValue() <= 0) {
-                }
-            }
-            this.a.put(dt5.class, iq7Var.a);
-            hashMap.put(dt5.class, 0);
-        }
-    }
+    public float a;
+    public float b;
+    public boolean c;
+    public boolean d;
+    public int e;
+    public float f;
+    public float g;
+    public boolean h;
+    public float i;
+    public float j;
+    public float k;
+    public float l;
+    public float m;
+    public float n;
+    public float o;
 }

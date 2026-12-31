@@ -1,24 +1,22 @@
 package defpackage;
-public final class x67 implements c77, ov2 {
-    public final yo2 a;
 
-    public x67(yo2 yo2Var) {
-        this.a = yo2Var;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import org.telegram.tgnet.TLRPC;
+public final class x67 extends pn {
+    public final y67 a;
+
+    public x67(y67 y67Var, TLRPC.Document document, Paint.FontMetricsInt fontMetricsInt) {
+        super(document, fontMetricsInt);
+        this.a = y67Var;
     }
 
     @Override
-    public final void accept(Object obj) {
-        this.a.e((sq8) obj);
-    }
-
-    @Override
-    public final Object o(l57 l57Var, j47 j47Var, int i) {
-        Object obj = this.a.g;
-        obj.getClass();
-        ad9 ad9Var = (ad9) obj;
-        fm5 fm5Var = l57Var.e;
-        l57Var.q(j47Var);
-        fm5Var.getClass();
-        return uph.c(new gka(-6));
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        y67 y67Var = this.a;
+        int i6 = y67Var.H;
+        int i7 = i5 + i3;
+        int i8 = this.measuredSize;
+        y67Var.c.set((int) f, qp8.h(i7, i8, 2, i6), (int) (f + i8), ((i7 + i8) / 2) + i6);
     }
 }

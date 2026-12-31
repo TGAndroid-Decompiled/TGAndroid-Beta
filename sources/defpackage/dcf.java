@@ -1,3 +1,8 @@
 package defpackage;
-public interface dcf extends s64 {
+
+import java.util.HashSet;
+public final class dcf {
+    public HashSet a;
+    public HashSet b;
+    public HashSet c;
 }

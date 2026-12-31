@@ -2,30 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class i2c extends h2c {
-    public long random_id;
+public final class i2c extends g2c {
+    public int msg_id;
+    public h4c peer;
 
     @Override
     public final String getName() {
-        return "encryptedMessage";
+        return "inputInvoiceMessage";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.random_id = inputSerializedData.readInt64(z);
-        this.chat_id = inputSerializedData.readInt32(z);
-        this.date = inputSerializedData.readInt32(z);
-        this.bytes = inputSerializedData.readByteArray(z);
-        this.file = d2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.peer = h4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.msg_id = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-317144808);
-        outputSerializedData.writeInt64(this.random_id);
-        outputSerializedData.writeInt32(this.chat_id);
-        outputSerializedData.writeInt32(this.date);
-        outputSerializedData.writeByteArray(this.bytes);
-        this.file.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-977967015);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
     }
 }

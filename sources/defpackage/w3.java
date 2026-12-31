@@ -1,14 +1,50 @@
 package defpackage;
+public final class w3 extends Throwable {
+    public final byte a;
 
-import java.util.concurrent.Executor;
-public final class w3 {
-    public static final w3 d = new w3(null, null);
-    public final Runnable a;
-    public final Executor b;
-    public w3 c;
+    public w3(String str, byte b) {
+        super(str);
+        this.a = b;
+    }
 
-    public w3(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+    private final synchronized Throwable a() {
+        return this;
+    }
+
+    private final synchronized Throwable b() {
+        return this;
+    }
+
+    private final synchronized Throwable c() {
+        return this;
+    }
+
+    private final synchronized Throwable d() {
+        return this;
+    }
+
+    private final synchronized Throwable e() {
+        return this;
+    }
+
+    @Override
+    public final synchronized Throwable fillInStackTrace() {
+        switch (this.a) {
+            case 0:
+                a();
+                return this;
+            case 1:
+                b();
+                return this;
+            case 2:
+                c();
+                return this;
+            case 3:
+                d();
+                return this;
+            default:
+                e();
+                return this;
+        }
     }
 }

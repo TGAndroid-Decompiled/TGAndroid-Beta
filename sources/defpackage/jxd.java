@@ -1,35 +1,31 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class jxd extends TLMethod {
-    public ArrayList<f6c> posts;
-    public String to_lang;
+    public z3c credential;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        chd chdVar;
-        if (870003448 != i) {
-            chdVar = null;
+        TLObject tLObject;
+        if (-1738457409 != i) {
+            tLObject = null;
         } else {
-            chdVar = new chd();
+            tLObject = new TLObject();
         }
-        return (chd) TLObject.TLdeserialize("messages.translateResult", chdVar, inputSerializedData, i, z);
+        return (tmc) TLObject.TLdeserialize("passkey", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "feed.translatePosts";
+        return "account.registerPasskey";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-422086306);
-        Vector.serialize(outputSerializedData, this.posts);
-        outputSerializedData.writeString(this.to_lang);
+        outputSerializedData.writeInt32(1437867990);
+        this.credential.serializeToStream(outputSerializedData);
     }
 }
